@@ -194,14 +194,24 @@ function structuralFingerprint(text) {
     countOf(text, /^[-*+] /gm),
     countOf(text, /^\|.*\|/gm),
     countOf(text, /\{\{[^}]*\}\}|\{%[^%]*%\}/g),
+    // Frontmatter keys must survive a translation (a dropped `title:` fails
+    // the build's content checks that the other counters cannot see).
+    frontmatterKeyCount(text),
   ];
+}
+
+// Number of top-level keys inside the frontmatter block, 0 when absent.
+function frontmatterKeyCount(text) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!match) return 0;
+  return countOf(match[1], /^[\w.-]+:/gm);
 }
 
 const fingerprintsMatch = (a, b) =>
   a.every((value, i) => {
     if (YAML_MODE) return i === 0 ? Math.abs(value - b[i]) <= 8 : value === b[i];
     if (HTML_MODE) return i === 3 ? Math.abs(value - b[i]) <= 8 : value === b[i];
-    if (i === 0 || i === 2 || i === 5) return value === b[i];
+    if (i === 0 || i === 2 || i === 5 || i === 6) return value === b[i];
     return Math.abs(value - b[i]) <= 2;
   });
 
@@ -264,6 +274,9 @@ async function translateOnce(userPrompt) {
     model: MODEL,
     temperature: 0,
     stream: true,
+    // Long pages exceed provider default budgets (thinking models share the
+    // same budget); set it explicitly to avoid truncated fragments.
+    max_tokens: 16000,
     messages: [
       { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: userPrompt },
@@ -275,7 +288,13 @@ async function translateOnce(userPrompt) {
   let text = data.trim();
   if (/^```[^\n]*\n/.test(text)) text = text.replace(/^```[^\n]*\n/, "");
   if (/\n```$/.test(text)) text = text.replace(/\n```$/, "");
+  // Strip preambles some models add ("--- 翻译后的中文文本 ---", 以下是翻译：)
+  if (/^---\s*翻译后的中文文本\s*---/.test(text)) {
+    text = text.replace(/^---\s*翻译后的中文文本\s*---\s*/, "").trim();
+  }
   if (!text) throw new Error("empty content from model");
+  // Curly quotes break YAML frontmatter parsing; normalize them.
+  text = text.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
   return text;
 }
 
