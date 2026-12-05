@@ -1,48 +1,48 @@
 ---
-description: Instructions on how to set up AWS S3 bucket to be used as a backup location.
+description: 关于如何设置 AWS S3 存储桶作为备份位置的说明。
 ha_release: 2025.5
 ha_domain: aws_s3
 ---
 
-The **AWS S3** {% term integration %} allows you to use [AWS S3](https://aws.amazon.com/s3/) bucket with Home Assistant Backups.
+**AWS S3** {% term integration %} 集成允许您将 [AWS S3](https://aws.amazon.com/s3/) 存储桶与 Home Assistant Backups 一起使用。
 
-## Prerequisites
+## 前提条件
 
 {% important %}
-This integration is specifically designed to work **only with Amazon AWS S3** and not with third-party storage providers that claim S3 API compatibility. Third-party providers like Wasabi, DigitalOcean Spaces, Backblaze B2, Infomaniak, and others are not supported.
+此集成专为**仅与 Amazon AWS S3** 配合使用而设计，不适用于声称兼容 S3 API 的第三方存储提供商。不支持 Wasabi、DigitalOcean Spaces、Backblaze B2、Infomaniak 等第三方提供商。
 {% endimportant %}
 
-This integration requires an existing S3 bucket and an IAM user that has access to that bucket. For security reasons, it is strongly recommended to scope the IAM policy as narrowly as possible to only the required operations and resources.
+此集成需要一个现有的 S3 存储桶以及一个有权访问该存储桶的 IAM 用户。出于安全原因，强烈建议将 IAM 策略的范围尽可能缩小到仅包含所需的操作和资源。
 
-{% details "Create a new S3 bucket" %}
+{% details "创建新的 S3 存储桶" %}
 
-1. Log in to the [AWS Management Console](https://console.aws.amazon.com/).
-1. Navigate to **S3** from the Services menu.
-1. Click **Create bucket**.
-1. Choose a unique **bucket name** (for example, `home-assistant-backups-123456`).
-1. Select your preferred AWS **region** (for example, `eu-central-1`).
-1. Adjust the settings:
-   - ✅ **Block all public access** (enabled by default, recommended)
-   - ⚠️ **Enable Bucket Versioning** (optional). This lets you recover backups after Home Assistant deletes them, but it **can increase storage costs**. Disable this to allow permanent deletion based on retention settings.
-1. Click **Create bucket**.
+1. 登录 [AWS Management Console](https://console.aws.amazon.com/)。
+1. 从服务菜单中导航到 **S3**。
+1. 点击 **Create bucket**（创建存储桶）。
+1. 选择一个唯一的**存储桶名称**（例如，`home-assistant-backups-123456`）。
+1. 选择您偏好的 AWS **区域**（例如，`eu-central-1`）。
+1. 调整设置：
+   - ✅ **Block all public access**（阻止所有公开访问）（默认启用，推荐）
+   - ⚠️ **Enable Bucket Versioning**（启用存储桶版本控制）（可选）。这使您可以在 Home Assistant 删除备份后恢复它们，但**可能会增加存储成本**。禁用此项以允许根据保留设置进行永久删除。
+1. 点击 **Create bucket**（创建存储桶）。
 
-Make a note of the bucket name — you’ll need it later.
+记下存储桶名称——稍后您会需要它。
 
 {% enddetails %}
 
-{% details "Create an IAM user" %}
+{% details "创建 IAM 用户" %}
 
-To create a new IAM user that can access the S3 bucket:
+要创建一个可以访问 S3 存储桶的新 IAM 用户：
 
-1. Go to **IAM > Users** in the AWS Management Console.
-1. Click **Add users**.
-1. Use a name like `home-assistant-backup`.
-1. Check **Access key - Programmatic access** only.
-1. Click **Next: Permissions**.
+1. 在 AWS Management Console 中转到 **IAM > Users**。
+1. 点击 **Add users**（添加用户）。
+1. 使用类似 `home-assistant-backup` 的名称。
+1. 仅勾选 **Access key - Programmatic access**（访问密钥 - 编程访问）。
+1. 点击 **Next: Permissions**（下一步：权限）。
 
-Now, let's create and attach a custom IAM policy to give the user the necessary permissions to the bucket:
+现在，让我们创建并附加一个自定义 IAM 策略，为用户授予对该存储桶的必要权限：
 
-1. Click **Create policy**, go to the **JSON** tab, and paste the following (replace `YOUR_BUCKET_NAME`):
+1. 点击 **Create policy**（创建策略），转到 **JSON** 选项卡，并粘贴以下内容（替换 `YOUR_BUCKET_NAME`）：
 
     ```json
     {
@@ -67,17 +67,17 @@ Now, let's create and attach a custom IAM policy to give the user the necessary 
     }
     ```
 
-1. Name the policy (for example, `HomeAssistantS3Policy`) and create it.
-1. Return to the user creation wizard and attach the new policy.
-1. Complete the user setup.
-1. Save the **Access Key ID** and **Secret Access Key** — you'll need these when setting up the AWS S3 integration in Home Assistant.
+1. 为策略命名（例如，`HomeAssistantS3Policy`）并创建它。
+1. 返回用户创建向导并附加新策略。
+1. 完成用户设置。
+1. 保存 **Access Key ID**（访问密钥 ID）和 **Secret Access Key**（秘密访问密钥）——在 Home Assistant 中设置 AWS S3 集成时您会需要这些信息。
 
 {% enddetails %}
 
 {% note %}
 
-- Avoid using credentials for your AWS root account or IAM users that have more permissions than is necessary.
-- By limiting credentials to a specific bucket, you reduce risk and help keep your AWS account secure.
+- 避免使用您的 AWS 根账户或拥有超出必要权限的 IAM 用户的凭据。
+- 通过将凭据限制到特定存储桶，您可以降低风险并帮助确保您的 AWS 账户安全。
 
 {% endnote %}
 
@@ -85,42 +85,44 @@ Now, let's create and attach a custom IAM policy to give the user the necessary 
 
 {% configuration_basic %}
 Access Key ID:
-  description: "The access key ID for your AWS S3 account."
+  description: "您的 AWS S3 账户的访问密钥 ID。"
 Secret Access Key:
-  description: "The secret access key for your AWS S3 account."
+  description: "您的 AWS S3 账户的秘密访问密钥。"
 Bucket Name:
-  description: "S3 bucket name to store the backups. Bucket must already exist and be writable by the provided credentials."
+  description: "用于存储备份的 S3 存储桶名称。存储桶必须已存在，并且所提供的凭据对其具有写入权限。"
 Endpoint URL:
-  description: "Endpoint URL provided to [Boto3 Session](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/core/session.html). Region-specific [AWS S3 endpoints](https://docs.aws.amazon.com/general/latest/gr/s3.html) are available in their documentation. Defaults to `https://s3.eu-central-1.amazonaws.com/`."
+  description: "提供给 [Boto3 Session](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/core/session.html) 的端点 URL。特定区域的 [AWS S3 端点](https://docs.aws.amazon.com/general/latest/gr/s3.html)可在其文档中找到。默认为 `https://s3.eu-central-1.amazonaws.com/`。"
 Prefix:
-  description: "Optional path prefix within the S3 bucket where backups will be stored. For example, `home-assistant` will store backups in `s3://bucket-name/home-assistant/`. This is useful for organizing backups when using the same bucket for multiple purposes. Leading and trailing slashes will be automatically removed."
+  description: "S3 存储桶内用于存储备份的可选路径前缀。例如，`home-assistant` 会将备份存储在 `s3://bucket-name/home-assistant/` 中。当将同一存储桶用于多种用途时，这对于整理备份非常有用。前导和尾随斜杠将被自动移除。"
 {% endconfiguration_basic %}
 
-## Setting up the AWS S3 integration in Home Assistant
+## 在 Home Assistant 中设置 AWS S3 集成
 
-1. In Home Assistant, go to **{% my integrations title="Settings > Devices & services" %}**.
-1. Select **Add Integration** and search for **AWS S3**.
-1. Enter the following details:
-   - Access Key ID and Secret Access Key from the IAM user
-   - Your bucket name
-   - The region endpoint (for example, `https://s3.eu-central-1.amazonaws.com/`)
-   - The optional prefix (path inside the bucket for organizing backups; you can leave this empty)
+1. 在 Home Assistant 中，转到 **{% my integrations title="Settings > Devices & services" %}**。
+1. 选择 **Add Integration**（添加集成）并搜索 **AWS S3**。
+1. 输入以下详细信息：
+   - 来自 IAM 用户的 Access Key ID 和 Secret Access Key
+   - 您的存储桶名称
+   - 区域端点（例如，`https://s3.eu-central-1.amazonaws.com/`）
+   - 可选的前缀（存储桶内用于整理备份的路径；您可以将其留空）
 
-The integration will test the connection and confirm access to your S3 bucket.
+该集成将测试连接并确认对您的 S3 存储桶的访问权限。
 
-## Organizing backups with the prefix option
+## 使用前缀选项整理备份
 
-The optional prefix option allows you to organize your backups within a specific path inside your S3 bucket. This is useful when you want to:
+可选的前缀选项允许您在 S3 存储桶内的特定路径中整理备份。当您想要：
 
-- Store backups in a dedicated path (for example, `home-assistant/backups/`)
-- Use the same S3 bucket for multiple purposes
-- Manage multiple Home Assistant instances with separate backup paths
+- 将备份存储在专用路径中（例如，`home-assistant/backups/`）
+- 将同一 S3 存储桶用于多种用途
+- 使用单独的备份路径管理多个 Home Assistant 实例
 
-### Examples
+时，这会非常有用。
 
-#### Without prefix
+### 示例
 
-Backups are stored at the root of your bucket:
+#### 不带前缀
+
+备份存储在存储桶的根目录下：
 
 ```txt
 s3://my-bucket/
@@ -130,9 +132,9 @@ s3://my-bucket/
 └── backup-2025-02-02.metadata.json
 ```
 
-#### With prefix `home-assistant`
+#### 带前缀 `home-assistant`
 
-Backups are stored in a path prefix:
+备份存储在路径前缀中：
 
 ```txt
 s3://my-bucket/home-assistant/
@@ -142,9 +144,9 @@ s3://my-bucket/home-assistant/
 └── backup-2025-02-02.metadata.json
 ```
 
-#### With nested prefix `backups/home-assistant`
+#### 带嵌套前缀 `backups/home-assistant`
 
-Backups are stored in nested prefixes:
+备份存储在嵌套前缀中：
 
 ```txt
 s3://my-bucket/backups/home-assistant/
@@ -154,24 +156,24 @@ s3://my-bucket/backups/home-assistant/
 └── backup-2025-02-02.metadata.json
 ```
 
-The prefix is automatically normalized, so you can enter it with or without leading/trailing slashes. For example, `home-assistant`, `/home-assistant`, and `home-assistant/` all work the same way.
+前缀会自动规范化，因此您可以带或不带前导/尾随斜杠输入它。例如，`home-assistant`、`/home-assistant` 和 `home-assistant/` 的工作方式完全相同。
 
-## Sensors
+## 传感器
 
-The integration provides the following sensor, which is updated every 6 hours:
+该集成提供以下传感器，每 6 小时更新一次：
 
-- **Total size of backups**: The combined size of all Home Assistant backups stored in the configured S3 bucket for this Home Assistant installation.
+- **备份总大小**：为此 Home Assistant 安装在所配置的 S3 存储桶中存储的所有 Home Assistant 备份的总大小。
 
-## Known limitations
+## 已知限制
 
-The AWS S3 integration has the following limitations:
+AWS S3 集成有以下限制：
 
-### No support for third-party S3 API compatible providers
+### 不支持第三方 S3 API 兼容的提供商
 
-This integration is designed to work only with the official Amazon AWS S3 service. Despite claims of S3 API compatibility, third-party storage providers like Wasabi, DigitalOcean Spaces, Backblaze B2, Infomaniak, OVH Cloud, and others have often proven to be incompatible. Even when they appear to work initially, they cannot guarantee ongoing compatibility with this AWS S3 integration in the future.
+此集成设计为仅与官方的 Amazon AWS S3 服务配合使用。尽管声称兼容 S3 API，但 Wasabi、DigitalOcean Spaces、Backblaze B2、Infomaniak、OVH Cloud 等第三方存储提供商经常被证明不兼容。即使它们最初看起来可以正常工作，也无法保证未来与此 AWS S3 集成保持持续兼容。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

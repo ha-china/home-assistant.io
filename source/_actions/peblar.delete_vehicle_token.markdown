@@ -1,8 +1,8 @@
 ---
-title: "Delete autocharge vehicle"
+title: "删除自动充电车辆"
 action: peblar.delete_vehicle_token
 domain: peblar
-description: "Deletes a vehicle from the Peblar charger's autocharge list."
+description: "从 Peblar 充电桩的自动充电列表中删除一辆车。"
 related:
   - docs: /integrations/peblar/
     title: Peblar
@@ -10,40 +10,40 @@ related:
   - action: peblar.add_vehicle_token
 ---
 
-The **Peblar: Delete autocharge vehicle** action removes a vehicle from the Peblar charger's autocharge list. Once removed, that car no longer authorizes itself when it is plugged in.
+**Peblar: Delete autocharge vehicle** 动作会从 Peblar 充电桩的自动充电列表中删除一辆车。删除后，该车辆在插入充电时将不再自动授权。
 
 {% note %}
-Autocharge is only available on Peblar chargers that are equipped with power line communication hardware.
+自动充电仅在配备了电力线通信（power line communication）硬件的 Peblar 充电桩上可用。
 {% endnote %}
 
 {% include actions/try_it.md %}
 
 {% include actions/ui_header.md %}
 
-To delete a vehicle from an automation or a script:
+要在自动化或脚本中删除一辆车：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. In the **Then do** section, select **Add action**.
-4. From the search box, search for and select **Peblar: Delete autocharge vehicle**.
-5. Under **Peblar EV charger**, select the Peblar charger to delete the vehicle from.
-6. Enter the **EVCC ID** of the vehicle to delete.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 新建一个。
+3. 在 **Then do** 部分，选择 **Add action**。
+4. 在搜索框中搜索并选择 **Peblar: Delete autocharge vehicle**。
+5. 在 **Peblar EV charger** 下，选择要从中删除车辆的 Peblar 充电桩。
+6. 输入要删除的车辆的 **EVCC ID**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Peblar EV charger:
-  description: The Peblar EV charger to delete the vehicle from.
+  description: 要从中删除车辆的 Peblar EV 充电桩。
   required: true
 EVCC ID:
-  description: The identifier of the vehicle to delete.
+  description: 要删除的车辆的标识符。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `peblar.delete_vehicle_token`. A basic example looks like this:
+在 YAML 中，此动作引用为 `peblar.delete_vehicle_token`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,32 +53,32 @@ action: |
     evcc_id: "NL-ABC-0123456789-1"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Peblar charger config entry to delete the vehicle from.
+    要从中删除车辆的 Peblar 充电桩配置条目的 ID。
   required: true
   type: string
 evcc_id:
   description: >
-    The identifier of the vehicle to delete.
+    要删除的车辆的标识符。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- Deleting a vehicle is permanent. To restore autocharge for that car, add it again.
-- Use [List autocharge vehicles](/actions/peblar.list_vehicle_tokens/) to look up the identifier of a vehicle you want to remove.
+- 只有管理员才能运行此动作。
+- 删除车辆是永久性的。要恢复该车辆的自动充电，请重新添加它。
+- 使用 [List autocharge vehicles](/actions/peblar.list_vehicle_tokens/) 查找要移除的车辆的标识符。
 
 {% include actions/more_examples.md %}
 
-### Automation: revoke autocharge when guest mode ends
+### 自动化：访客模式结束时撤销自动充电
 
-When you turn off guest mode, remove the guest's car from the autocharge list.
+当您关闭访客模式时，将访客的车辆从自动充电列表中移除。
 
 {% details "YAML example for revoking autocharge for a guest vehicle" %}
 

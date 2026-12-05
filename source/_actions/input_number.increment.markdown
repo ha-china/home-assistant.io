@@ -1,34 +1,34 @@
 ---
-title: "Increment input number"
+title: "递增数字输入"
 action: input_number.increment
 domain: input_number
-description: "Increments the value of an input number by 1 step."
+description: "将数字输入的值增加 1 个步长。"
 related_actions:
   - input_number.decrement
   - input_number.set_value
 ---
 
-Use this action to increase one or more input numbers by their configured step. An input number is a helper you can use in automations and scripts to store and control a numeric value.
+使用此操作可以将一个或多个数字输入（input number）按其配置的步长增加。数字输入是一种辅助元素（helper），您可以在自动化和脚本中使用它来存储和控制数值。
 
 {% include actions/ui_header.md %}
 
-To increment an input number from an automation or a script:
+要从自动化或脚本中递增数字输入：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input number you want to increment.
-6. From the actions shown for that target, under **Input number**, select **Increment input number**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要递增的数字输入。
+6. 在该目标显示的动作中，在 **Input number** 下，选择 **Increment input number**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此操作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_number.increment`. A basic example looks like this:
+在 YAML 中，此操作写作 `input_number.increment`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,18 +37,18 @@ action: |
     entity_id: input_number.target_temperature
 {% endexample %}
 
-This increases the `input_number.target_temperature` helper by its configured step.
+这会将 `input_number.target_temperature` 辅助元素按其配置的步长增加。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此操作没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 注意事项
 
-- The value increases by the `step` you configured for the input number and never goes above the configured `max`.
-- If the input number has a device class and its state is shown in another unit, the value changes by `step` in the helper's own unit. For more information, see [Unit conversion](/integrations/input_number/#unit-conversion).
+- 数值会按您为数字输入配置的 `step` 增加，并且不会超过配置的 `max`。
+- 如果数字输入具有设备类别（device class）且其状态以其他单位显示，则数值会按辅助元素自身单位的 `step` 变化。更多信息，请参见[单位转换](/integrations/input_number/#unit-conversion)。
 
 {% include actions/try_it.md %}
 

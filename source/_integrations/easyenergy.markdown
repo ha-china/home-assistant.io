@@ -1,82 +1,77 @@
 ---
-description: Instructions on how to integrate easyEnergy within Home Assistant.
+description: 如何在 Home Assistant 中集成 easyEnergy 的说明。
 ha_release: 2023.3
 ha_domain: easyenergy
 ---
 
-The **easyEnergy** {% term integration %} integrates the [easyEnergy](https://www.easyenergy.com) API platform with Home Assistant.
+**easyEnergy** {% term integration %} 集成将 [easyEnergy](https://www.easyenergy.com) API 平台与 Home Assistant 集成在一起。
 
-The integration makes it possible to retrieve the dynamic energy/gas prices
-from easyEnergy to gain insight into the price trend of the day and
-to adjust your consumption accordingly.
+该集成可以从 easyEnergy 获取动态能源/天然气价格，帮助您了解当天的价格趋势，并据此调整您的用电用气行为。
 
-Companies that use the data from easyEnergy:
+使用 easyEnergy 数据的公司：
 
 - [NieuweStroom](https://nieuwestroom.nl)
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The easyEnergy integration creates several sensor entities for both gas
-and electricity prices.
+easyEnergy 集成为天然气和电力价格创建多个传感器实体。
 
-#### Energy market prices
+#### 电力市场价格
 
-easyEnergy provides separate prices for electricity that you use (buy) and return (sell).
+easyEnergy 为您使用（购买）和回馈（出售）的电力提供不同的价格。
 
-- The `current hour` and `next hour` electricity market price
-- Average electricity price of the day
-- Lowest energy price
-- Highest energy price
-- Time of day when the price is highest
-- Time of day when the price is at its lowest
-- Percentage of the current price compared to the maximum price
+- `current hour`（当前小时）和 `next hour`（下一小时）电力市场价格
+- 当天平均电价
+- 最低能源价格
+- 最高能源价格
+- 价格最高的时间
+- 价格最低的时间
+- 当前价格相对于最高价格的百分比
 
-For electricity usage, an additional sensor counts the hours with a price equal to or lower than the current usage price. For electricity return, an additional sensor counts the hours with a price equal to or higher than the current return price. With this information, you could switch devices during the cheapest hours of the day, as illustrated in the graph below.
+对于用电，另有一个传感器统计价格等于或低于当前用电价格的小时数。对于电力回馈，另有一个传感器统计价格等于或高于当前回馈价格的小时数。利用这些信息，您可以在一天中最便宜的时段使用设备，如下图所示。
 
 <p class='img'>
-  <img src='/images/integrations/easyenergy/pricegraph.png' alt='Screenshot showing energy price graph.'>
-  Example showing the energy price graph.
+  <img src='/images/integrations/easyenergy/pricegraph.png' alt='显示能源价格图表的截图。'>
+  显示能源价格图表的示例。
 </p>
 
-#### Gas market price
+#### 天然气市场价格
 
-For the dynamic gas prices, only entities are created that display the
-`current hour` and `next hour` price because the price is always fixed for
-24 hours.
+对于动态天然气价格，由于价格在 24 小时内始终固定，因此只创建显示 `current hour`（当前小时）和 `next hour`（下一小时）价格的实体。
 
 {% include integrations/actions.md %}
 
-## Use cases
+## 使用场景
 
-With the [energy dashboard](/energy) you can use the `current hour` price entity to calculate how much the electricity or gas has cost each hour based on the prices from easyEnergy. Or use one of the actions in combination with a [template sensor](#prices-sensor-with-response-data) to show the prices for today in a chart on your dashboard.
+借助[能源仪表盘](/energy)，您可以使用 `current hour` 价格实体，根据 easyEnergy 的价格计算每小时电力或天然气的费用。或者将其中一个动作与[模板传感器](#prices-sensor-with-response-data)结合使用，在仪表盘的图表中显示今天的价格。
 
-## easyEnergy automation examples
+## easyEnergy 自动化示例
 
-These blueprints use the **Current hour** sensor on the easyEnergy **Energy market price - Usage** device. Set your price threshold in EUR/kWh; the sensor price includes VAT but excludes energy tax and purchase costs. Both blueprints run when the price crosses below the threshold. They do not run immediately if you enable them while the price is already below it. They can also run when price data becomes available again with a value below the threshold.
+这些蓝图使用 easyEnergy **Energy market price - Usage** 设备上的 **Current hour** 传感器。请以 EUR/kWh 为单位设置您的价格阈值；传感器价格包含增值税，但不包含能源税和采购成本。两个蓝图都会在价格跌破阈值时运行。如果您在价格已经低于阈值时启用它们，它们不会立即运行。当价格数据重新可用且数值低于阈值时，它们也可以运行。
 
-### Automation: Send a notification when the energy price is low
+### 自动化：能源价格低时发送通知
 
-Receive a notification when the electricity usage price drops below your chosen threshold. Select your easyEnergy price sensor and a notification entity when creating the automation. The message includes the current price.
+当用电价格低于您选择的阈值时接收通知。创建自动化时，请选择您的 easyEnergy 价格传感器和一个通知实体。消息中包含当前价格。
 
 {% blueprint_example blueprint="easyenergy/easyenergy_low_price_notification.yaml" %}
 
-### Automation: Start a dishwasher when the energy price is low
+### 自动化：能源价格低时启动洗碗机
 
-Turn on a switch when the electricity usage price drops below your chosen threshold. For a dishwasher, choose a switch that starts its program; switching on the power supply alone may not start a cycle. You can also use this blueprint for another device controlled by a switch. The switch remains on when prices rise.
+当用电价格低于您选择的阈值时打开一个开关。对于洗碗机，请选择一个能启动其程序的开关；仅接通电源可能无法启动洗涤程序。您也可以将此蓝图用于其他由开关控制的设备。价格上涨时，开关保持开启状态。
 
 {% blueprint_example blueprint="easyenergy/easyenergy_low_price_switch.yaml" %}
 
-## Templates
+## 模板
 
-Create template sensors to display the prices in a chart or to calculate the all-in hour price.
+创建模板传感器以在图表中显示价格，或计算全包小时价格。
 
-### Prices sensor with response data
+### 带响应数据的价格传感器
 
-To use the response data from the actions, you can create a template sensor that updates every hour. This example retrieves today's all-in electricity usage prices at quarter-hour intervals. Replace `YOUR_CONFIG_ENTRY_ID` with your easyEnergy configuration entry ID.
+要使用动作的响应数据，您可以创建一个每小时更新的模板传感器。此示例以一刻钟为间隔获取今天的全包用电价格。请将 `YOUR_CONFIG_ENTRY_ID` 替换为您的 easyEnergy 配置条目 ID。
 
 ```yaml
 template:
@@ -99,48 +94,48 @@ template:
           prices: "{{ prices }}"
 ```
 
-### All-in price sensor
+### 全包价格传感器
 
-Create an all-in electricity price sensor by adding your energy tax and purchase costs to the current easyEnergy usage price.
+通过在当前 easyEnergy 用电价格上加上您的能源税和采购成本，创建一个全包电价传感器。
 
 {% blueprint_example blueprint="easyenergy/easyenergy_all_in_price_sensor.yaml" %}
 
-## Data updates
+## 数据更新
 
-The integration will {% term polling poll %} the easyEnergy API every 10 minutes to update the data in Home Assistant.
+该集成将每 10 分钟{% term polling poll %}一次 easyEnergy API，以更新 Home Assistant 中的数据。
 
-Electricity prices for the following day and gas prices are published daily. You can retrieve published prices for a specific date using the actions.
+次日的电力价格和天然气价格每天发布一次。您可以使用动作获取特定日期已发布的价格。
 
-## Known limitations
+## 已知限制
 
-The sensor prices are bare prices including VAT, however an energy company also charges other rates such as energy tax and purchase costs. The integration has no configuration option to add these values, but you could create a [template sensor](#all-in-price-sensor) for this.
+传感器价格是包含增值税的裸价格，但能源公司还会收取其他费用，例如能源税和采购成本。该集成没有添加这些数值的配置选项，但您可以为此创建一个[模板传感器](#all-in-price-sensor)。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Prices for tomorrow are unavailable" %}
+{% details "无法获取明天的价格" %}
 
-**Symptom:** An action cannot retrieve tomorrow's prices.
+**症状：** 动作无法获取明天的价格。
 
-**Description:** Prices for the requested date may not have been published yet. See [data updates](#data-updates).
+**描述：** 所请求日期的价格可能尚未发布。请参阅[数据更新](#data-updates)。
 
-**Resolution:**
-Wait until easyEnergy has published the prices, then run the action again with `start` and `end` set to the same date in `YYYY-MM-DD` format. In YAML, quote the date values to keep them as strings.
-
-{% enddetails %}
-
-{% details "The prices do not match my energy bill" %}
-
-**Symptom:** The price shown by Home Assistant is lower than the price charged by the energy company.
-
-**Description:** The sensor prices exclude the additional costs described under [known limitations](#known-limitations).
-
-**Resolution:**
-Create a template sensor that adds these extra costs to the current price. See the [all-in price sensor](#all-in-price-sensor) example.
+**解决方法：**
+等待 easyEnergy 发布价格，然后再次运行动作，并将 `start` 和 `end` 设置为 `YYYY-MM-DD` 格式的同一日期。在 YAML 中，请为日期值加上引号，使其保持为字符串。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "价格与我的能源账单不符" %}
 
-This integration follows standard integration removal steps. If you also use the template sensors, you need to remove them manually.
+**症状：** Home Assistant 显示的价格低于能源公司收取的价格。
+
+**描述：** 传感器价格不包含[已知限制](#known-limitations)中所述的额外费用。
+
+**解决方法：**
+创建一个模板传感器，将这些额外费用加到当前价格中。请参阅[全包价格传感器](#all-in-price-sensor)示例。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除步骤。如果您还使用了模板传感器，则需要手动移除它们。
 
 {% include integrations/remove_device_service.md %}

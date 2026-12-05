@@ -1,43 +1,43 @@
 ---
-title: "Send keyboard text"
+title: "发送键盘文本"
 action: system_bridge.send_text
 domain: system_bridge
 response: optional
-description: "Sends text for a System Bridge server to type."
+description: "发送文本，让 System Bridge 服务器进行输入。"
 related_actions:
   - system_bridge.send_keypress
 ---
 
-The **System Bridge: Send keyboard text** action sends text for a System Bridge server to type, as if it was typed on the server's keyboard.
+**System Bridge: 发送键盘文本** 动作会发送文本，让 System Bridge 服务器进行输入，就像在服务器的键盘上键入一样。
 
 {% include actions/ui_header.md %}
 
-To send text from an automation or a script:
+要从自动化或脚本中发送文本：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **System Bridge: Send keyboard text**.
-6. Select the **Bridge** server and enter the **Text** to type.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **System Bridge: 发送键盘文本**。
+6. 选择 **Bridge** 服务器，并输入要键入的 **文本**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you select the System Bridge server through the **Bridge** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在 UI 中，您通过 **Bridge** 字段选择 System Bridge 服务器，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Bridge:
-  description: The System Bridge server to send the text to.
+  description: 要发送文本到的 System Bridge 服务器。
   required: true
 Text:
-  description: The text to type.
+  description: 要键入的文本。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_bridge.send_text`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `system_bridge.send_text`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -48,31 +48,31 @@ action: |
   response_variable: result
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 bridge:
-  description: The device ID of the System Bridge server to send the text to.
+  description: 要发送文本到的 System Bridge 服务器的设备 ID。
   required: true
   type: string
 text:
-  description: The text to type.
+  description: 要键入的文本。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response confirms the text that was sent and includes the following fields:
+响应会确认已发送的文本，并包含以下字段：
 
-- `id`: The ID of the request.
-- `type`: The result type, such as `KEYBOARD_TEXT_SENT`.
-- `data`: The data that was sent, such as the `text` that was typed.
-- `message`: A human-readable result message.
+- `id`：请求的 ID。
+- `type`：结果类型，例如 `KEYBOARD_TEXT_SENT`。
+- `data`：已发送的数据，例如已键入的 `text`。
+- `message`：人类可读的结果消息。
 
-An example of the response looks like this:
+响应示例如下：
 
 ```yaml
 id: abc123

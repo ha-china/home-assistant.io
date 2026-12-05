@@ -1,66 +1,66 @@
 ---
-description: Instructions on how to integrate IMGW-PIB (Polish Institute of Meteorology and Water Management - National Research Institute) hydrological service within Home Assistant.
+description: 在 Home Assistant 中集成 IMGW-PIB（波兰气象与水资源管理研究所 - 国家研究院）水文服务的说明。
 ha_release: 2024.6
 ha_domain: imgw_pib
 ---
 
-The **IMGW-PIB** {% term integration %} uses hydrological data from the [Institute of Meteorology and Water Management - National Research Institute](https://hydro.imgw.pl) to present information about rivers and water reservoirs in Poland.
+**IMGW-PIB** {% term integration 集成 %} 使用来自[气象与水资源管理研究所 - 国家研究院](https://hydro.imgw.pl)的水文数据，展示波兰河流和水库的信息。
 
-Use case: Monitor hydrological alerts to protect your family and property from floods, or track river water levels to gain long-term insight into climate change in your area.
+使用场景：监测水文警报以保护您的家人和财产免受洪水侵害，或跟踪河流水位以长期了解您所在地区的气候变化。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Hydrological station:
-    description: "Select a hydrological station from the list of available stations."
+    description: "从可用站点列表中选择一个水文站。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **IMGW-PIB** integration provides the following entities.
+**IMGW-PIB** 集成提供以下实体。
 
-### Sensors
+### 传感器
 
-- **Water level**
-  - **Description**: Water level in the river or reservoir at the measurement point
-- **Water flow**
-  - **Description**: River water flow at the measurement point
-  - **Remarks**: Not available for all hydrological stations
-- **Water temperature**
-  - **Description**: Water temperature in the river or reservoir at the measurement point
-  - **Remarks**: Not available for all hydrological stations
-- **Hydrological alert**
-  - **Description**: Provides information on hydrological alerts for a given river or reservoir
-- **Ice phenomena**
-  - **Description**: Ice phenomena sensor shows how much of the river surface is affected by ice, such as slush, ice floes, or a frozen cover
-  - **Remarks**: Not available for all hydrological stations
-- **Emergent vegetation cover**
-  - **Description**: Emergent vegetation cover indicates how much of the river cross-section is occupied by plants that grow above the water surface
-  - **Remarks**: Not available for all hydrological stations, [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
-- **Floating vegetation cover**
-  - **Description**: Floating vegetation cover indicates how much of the river cross-section is covered by plants floating on the water surface
-  - **Remarks**: Not available for all hydrological stations, disabled by default
-- **Submerged vegetation cover**
-  - **Description**: Submerged vegetation cover indicates how much of the river cross-section is occupied by plants growing under the water surface
-  - **Remarks**: Not available for all hydrological stations, disabled by default
+- **水位**
+  - **描述**：测量点处河流或水库的水位
+- **水流量**
+  - **描述**：测量点处的河流水流量
+  - **备注**：并非所有水文站都提供此数据
+- **水温**
+  - **描述**：测量点处河流或水库的水温
+  - **备注**：并非所有水文站都提供此数据
+- **水文警报**
+  - **描述**：提供给定河流或水库的水文警报信息
+- **冰现象**
+  - **描述**：冰现象传感器显示河流表面受冰影响的程度，例如冰泥、浮冰或冰封
+  - **备注**：并非所有水文站都提供此数据
+- **挺水植被覆盖**
+  - **描述**：挺水植被覆盖表示河流横截面中被生长在水面以上的植物占据的比例
+  - **备注**：并非所有水文站都提供此数据，[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)
+- **漂浮植被覆盖**
+  - **描述**：漂浮植被覆盖表示河流横截面中被漂浮在水面上的植物覆盖的比例
+  - **备注**：并非所有水文站都提供此数据，默认禁用
+- **沉水植被覆盖**
+  - **描述**：沉水植被覆盖表示河流横截面中被生长在水面以下的植物占据的比例
+  - **备注**：并非所有水文站都提供此数据，默认禁用
 
-## IMGW-PIB automation examples
+## IMGW-PIB 自动化示例
 
-The **Hydrological alert** sensor lets you react when a hydrological alert is detected for your river or reservoir.
-Here is an idea to get you started.
+**水文警报** 传感器让您可以在检测到您的河流或水库出现水文警报时做出反应。
+以下是一个帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Create a hydrological alert notification
+### 自动化：创建水文警报通知
 
-Use the **Hydrological alert** sensor to create a persistent notification with the content and probability of a hydrological alert. Replace the entity ID in the example with the entity ID of your station's **Hydrological alert** sensor.
+使用 **水文警报** 传感器创建包含水文警报内容和概率的持久通知。将示例中的实体 ID 替换为您站点的水文警报传感器的实体 ID。
 
-- **Trigger**: State changed
-  - **Target**: Your station's **Hydrological alert** sensor
-  - **From**: No alert
-- **Action**: Persistent Notification: Create persistent notification
-  - **Title**: `Hydrological alert!`
-  - **Message**: `{{ trigger.to_state.state }}, probability {{ trigger.to_state.attributes.probability }}%`
+- **触发器**：状态改变
+  - **目标**：您站点的水文警报传感器
+  - **从**：无警报
+- **动作**：持久通知：创建持久通知
+  - **标题**：`Hydrological alert!`
+  - **消息**：`{{ trigger.to_state.state }}, probability {{ trigger.to_state.attributes.probability }}%`
 
 {% details "YAML example for creating a hydrological alert notification" %}
 
@@ -82,36 +82,36 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **IMGW-PIB** integration {% term polling polls %} data from the IMGW-PIB API every 30 minutes by default.
+**IMGW-PIB** 集成默认每 30 分钟从 IMGW-PIB API {% term polling 轮询 %} 一次数据。
 
-## Known limitations
+## 已知限制
 
-- The integration provides data for hydrological stations available through the public IMGW-PIB API. Some hydrological stations are not available in this data and therefore the integration does not support them.
-- Not all hydrological stations provide all data, so the set of entities for individual stations may differ.
+- 该集成提供通过公开的 IMGW-PIB API 可用的水文站数据。某些水文站不在此数据中，因此集成不支持它们。
+- 并非所有水文站都提供全部数据，因此各个站点的实体集合可能有所不同。
 
-## Troubleshooting
+## 故障排除
 
 {% details "The entities are unavailable" %}
 
-### Symptom: The entities of the hydrological station become unavailable
+### 症状：水文站的实体变为不可用
 
-The entities of the hydrological station show as unavailable, or {% my logs title="**Settings** > **System** > **Logs**" %} contains messages about connecting to the IMGW-PIB API or retrieving data from it.
+水文站的实体显示为不可用，或者 {% my logs title="**Settings** > **System** > **Logs**" %} 中包含有关连接 IMGW-PIB API 或从中检索数据的消息。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach the IMGW-PIB API, or the API does not return data for the selected hydrological station.
+Home Assistant 无法访问 IMGW-PIB API，或者 API 未返回所选水文站的数据。
 
-#### Resolution
+#### 解决方法
 
-1. Check that Home Assistant has a working internet connection.
-2. Wait for the next data update. The integration retries automatically every 30 minutes, and the entities become available again when the IMGW-PIB API returns data.
+1. 检查 Home Assistant 是否具有可用的互联网连接。
+2. 等待下一次数据更新。集成每 30 分钟自动重试一次，当 IMGW-PIB API 返回数据时，实体将再次变为可用。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

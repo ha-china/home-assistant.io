@@ -1,116 +1,116 @@
 ---
-description: eGauge Energy Monitors
+description: eGauge 能源监测器
 ha_release: 2026.1
 ha_domain: egauge
 related:
   - url: https://www.egauge.net/
-    title: eGauge Home
+    title: eGauge 主页
 ---
 
-The **eGauge** {% term integration %} is used to integrate with [eGauge energy monitors](https://www.egauge.net). eGauge provides energy monitors for residential and commercial applications. They are commonly used with solar energy installations. The eGauge integration can expose sensor readings from eGauge devices into Home Assistant, including energy meters that work with the Energy Dashboard.
+**eGauge** {% term integration %} 集成用于与 [eGauge 能源监测器](https://www.egauge.net) 集成。eGauge 为住宅和商业应用提供能源监测器，通常与太阳能装置配合使用。eGauge 集成可以将 eGauge 设备的传感器读数接入 Home Assistant，包括可与能源仪表盘配合使用的电表。
 
-## Supported devices
+## 支持的设备
 
-This integration supports all eGauge energy monitors running firmware version 4.2 or newer. For instructions on how to check and upgrade the firmware on eGauge devices, see the [eGauge knowledge base](https://kb.egauge.net/configuration/how-to-check-and-upgrade-firmware).
+此集成支持所有运行 4.2 或更新固件版本的 eGauge 能源监测器。有关如何检查和升级 eGauge 设备固件的说明，请参阅 [eGauge 知识库](https://kb.egauge.net/configuration/how-to-check-and-upgrade-firmware)。
 
-## Prerequisites
+## 前提条件
 
-### Creating a read-only user account for Home Assistant
+### 为 Home Assistant 创建只读用户账户
 
-This setup is optional but recommended as a security best practice.
+此设置是可选的，但作为安全最佳实践推荐执行。
 
-1. Go to your eGauge's web dashboard.
-2. Select **Settings**, then **Access Control**.
-3. Add a new user with privileges set to **Allowed to view all data and settings**.
-4. Select **Save**.
-5. Select **Change Password** to create a password for the new account.
+1. 进入 eGauge 的网页仪表盘。
+2. 选择 **Settings**（设置），然后选择 **Access Control**（访问控制）。
+3. 添加一个新用户，权限设置为 **Allowed to view all data and settings**（允许查看所有数据和设置）。
+4. 选择 **Save**（保存）。
+5. 选择 **Change Password**（更改密码）为新账户创建密码。
 
-### Configuring eGauge registers
+### 配置 eGauge 寄存器
 
-This setup is optional, but required for integration with the Energy Dashboard.
+此设置是可选的，但若要与能源仪表盘集成则必须执行。
 
-While eGauge meters are usually configured to measure net usage, Home Assistant needs separate sensors for energy consumed and generated. This section describes how to configure your eGauge to produce these measurements for common installations.
+虽然 eGauge 电表通常配置为测量净用电量，但 Home Assistant 需要单独的传感器来分别测量消耗和产生的电能。本节介绍如何针对常见安装方式配置 eGauge 以产生这些测量数据。
 
-Consult the [eGauge Configuration Guide](https://www.egauge.net/media/support/docs/config-guide.pdf) or ask your installer to determine which type of installation you have. First, follow the basic configuration instructions in the guide. Then, you'll need to create `grid_in` and `grid_out` registers for use with Home Assistant. Note that you can name these whatever you want; you'll select them in the Energy Dashboard configuration screen.
+请查阅 [eGauge 配置指南](https://www.egauge.net/media/support/docs/config-guide.pdf) 或咨询您的安装人员，以确定您使用的是哪种安装类型。首先，按照指南中的基本配置说明操作。然后，您需要创建 `grid_in` 和 `grid_out` 寄存器供 Home Assistant 使用。请注意，您可以随意命名这些寄存器；您将在能源仪表盘的配置界面中选择它们。
 
-#### Split-phase back-fed
+#### 分相反向馈电（Split-phase back-fed）
 
-In this installation, solar inverters are wired into your electrical panel.
+在这种安装方式中，太阳能逆变器接入您的配电盘。
 
 - `grid_in  = [= ] [Power (W)] max(0, $"grid")`
 - `grid_out = [= ] [Power (W)] max(0, -$"grid")`
 
-#### Direct-feed
+#### 直接馈电（Direct-feed）
 
-In this installation, solar inverters feed directly into the grid.
+在这种安装方式中，太阳能逆变器直接馈入电网。
 
 - `grid_in = [= ] [Power (W)] max(0, $"grid"-$"solar")`
 - `grid_out = [= ] [Power (W)] max(0, $"solar"-$"grid")`
 
-#### Other installations
+#### 其他安装方式
 
-For prerequisites of other installation types, consult the [eGauge configuration guide](https://www.egauge.net/media/support/docs/config-guide.pdf).
+有关其他安装类型的前提条件，请查阅 [eGauge 配置指南](https://www.egauge.net/media/support/docs/config-guide.pdf)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of your eGauge device."
+    description: "eGauge 设备的主机名或 IP 地址。"
 Username:
-    description: "Username that Home Assistant should use to access your eGauge device. This user must have permission to view data and settings."
+    description: "Home Assistant 用于访问 eGauge 设备的用户名。该用户必须具有查看数据和设置的权限。"
 Password:
-    description: "The password for the configured user."
+    description: "所配置用户的密码。"
 Uses an SSL certificate:
-    description: "Use SSL for a secure connection to the eGauge device. Leave this on if you're not sure."
+    description: "使用 SSL 与 eGauge 设备建立安全连接。如果不确定，请保持开启。"
 Verify SSL certificate:
-    description: "Verify that the eGauge device's SSL certificate is signed by a trusted certificate authority. By default, eGauge devices use a self-signed certificate, so leave this off unless you've uploaded a custom certificate to your eGauge."
+    description: "验证 eGauge 设备的 SSL 证书是否由受信任的证书颁发机构签名。默认情况下，eGauge 设备使用自签名证书，因此除非您已向 eGauge 上传了自定义证书，否则请保持关闭。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **eGauge** integration provides the following entities:
+**eGauge** 集成提供以下实体：
 
-### Sensors
+### 传感器
 
-- **Power and energy**: Each power register on the eGauge will appear as two Home Assistant sensors: one reporting current power and the other reporting cumulative total energy usage.
-- **Voltage**: Each voltage register on the eGauge will appear as a Home Assistant sensor reporting the electrical voltage in volts (V).
-**Current**: Each current register on the eGauge will appear as a Home Assistant sensor reporting the electrical current in amperes (A).
+- **功率和电能**：eGauge 上的每个功率寄存器都会显示为两个 Home Assistant 传感器：一个报告当前功率，另一个报告累计总用电量。
+- **电压**：eGauge 上的每个电压寄存器都会显示为一个 Home Assistant 传感器，以伏特（V）为单位报告电压。
+**电流**：eGauge 上的每个电流寄存器都会显示为一个 Home Assistant 传感器，以安培（A）为单位报告电流。
 
-### Data updates
+### 数据更新
 
-The **eGauge** integration {% term polling polls %} the device every 30 seconds.
+**eGauge** 集成每 30 秒{% term polling polls %}一次设备。
 
-## Known limitations
+## 已知限制
 
-- The integration currently only supports a subset of register types. See [Sensor](#sensors) for this list of supported types.
-- The integration is currently read-only and cannot modify settings on the eGauge device.
+- 此集成目前仅支持部分寄存器类型。支持的类型列表请参阅[传感器](#sensors)。
+- 此集成目前为只读，无法修改 eGauge 设备上的设置。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the device
+### 无法设置设备
 
-#### Symptom: "Failed to connect"
+#### 症状："Failed to connect"（连接失败）
 
-When trying to set up the integration, the form shows the message "Failed to connect".
+尝试设置集成时，表单显示 "Failed to connect" 消息。
 
-##### Resolution
+##### 解决方法
 
-This means that Home Assistant cannot find an eGauge device at the configured host. Double-check the hostname or IP address and make sure it can be reached from your Home Assistant server. You can also check to ensure that Verify SSL certificate is turned off or that the eGauge has been configured with a custom certificate signed by a certificate authority that the Home Assistant server trusts.
+这意味着 Home Assistant 无法在所配置的主机上找到 eGauge 设备。请仔细检查主机名或 IP 地址，并确保可以从您的 Home Assistant 服务器访问它。您还可以检查“Verify SSL certificate”（验证 SSL 证书）是否已关闭，或者 eGauge 是否已配置为由 Home Assistant 服务器信任的证书颁发机构签名的自定义证书。
 
-#### Symptom: "Invalid authentication"
+#### 症状："Invalid authentication"（身份验证无效）
 
-When trying to set up the integration, the form shows the message "Invalid authentication".
+尝试设置集成时，表单显示 "Invalid authentication" 消息。
 
-##### Resolution
+##### 解决方法
 
-This means that Home Assistant failed to authenticate using the provided username and password. Double-check that the provided credentials are correct and that the configured user has permission to view data and settings.
+这意味着 Home Assistant 使用提供的用户名和密码进行身份验证失败。请仔细检查所提供的凭据是否正确，以及所配置的用户是否具有查看数据和设置的权限。
 
-### Unexpected sensor values
+### 传感器数值异常
 
-Check that your eGauge registers are configured correctly for your installation.
+请检查您的 eGauge 寄存器是否已针对您的安装方式正确配置。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

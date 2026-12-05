@@ -1,11 +1,11 @@
 ---
-description: Serves brand images such as icons and logos for integrations and hardware.
+description: 为集成和硬件提供品牌图像，例如图标和徽标。
 ha_release: 2026.3
 ha_domain: brands
 ---
 
-The **Brands** {% term integration %} serves the brand images (such as icons and logos) that you see throughout the Home Assistant user interface. For example, the icons shown on integration cards, update entities, and media browser items are all served by this integration.
+**Brands** {% term integration %} 提供您在 Home Assistant 用户界面中看到的品牌图像（例如图标和徽标）。例如，集成卡片、更新实体（entity）和媒体浏览器项目上显示的图标都由该集成提供。
 
-Brand images are fetched from the Home Assistant brands repository and cached locally on disk so they remain available even when your internet connection is temporarily unavailable.
+品牌图像从 Home Assistant 品牌仓库获取，并缓存在本地磁盘上，因此即使您的互联网连接暂时不可用，它们仍然可用。
 
-This integration is automatically loaded by Home Assistant and requires no configuration.
+该集成由 Home Assistant 自动加载，无需任何配置。

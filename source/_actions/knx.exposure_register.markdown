@@ -1,66 +1,66 @@
 ---
-title: "Expose to KNX bus"
+title: "暴露到 KNX 总线"
 action: knx.exposure_register
 domain: knx
-description: "Adds or removes exposures to the KNX bus."
+description: "添加或删除到 KNX 总线的暴露。"
 related_actions:
   - knx.send
   - knx.read
   - knx.event_register
 ---
 
-The **KNX: Expose to KNX bus** action adds or removes an exposure that sends a Home Assistant entity state or attribute to a KNX group address. Once registered, state and attribute updates are written to the bus, and GroupValueRead requests for that address are answered.
+**KNX: 暴露到 KNX 总线**动作会添加或删除一个暴露（exposure），用于将 Home Assistant 实体的状态或属性发送到 KNX 组地址。注册后，状态和属性的更新会被写入总线，并且针对该地址的 GroupValueRead 请求会得到应答。
 
-This is useful when you want other KNX devices to react to or read Home Assistant values, and to manage those exposures dynamically instead of defining them all up front.
+当您希望其他 KNX 设备对 Home Assistant 的值做出反应或读取这些值，并且希望动态管理这些暴露而不是预先全部定义时，此动作非常有用。
 
-Exposures defined through your {% term "configuration.yaml" %} cannot be removed with this action. Per address, only one exposure can be registered. For more details, and for additional exposure options like `value_template`, `cooldown`, `periodic_send`, and `respond_to_read`, see the [Exposing entity states, entity attributes or time to KNX bus](/integrations/knx/#exposing-entity-states-entity-attributes-or-time-to-knx-bus) section.
+通过 {% term "configuration.yaml" %} 定义的暴露无法使用此动作删除。每个地址只能注册一个暴露。更多详情以及其他暴露选项（如 `value_template`、`cooldown`、`periodic_send` 和 `respond_to_read`），请参阅[将实体状态、实体属性或时间暴露到 KNX 总线](/integrations/knx/#exposing-entity-states-entity-attributes-or-time-to-knx-bus)部分。
 
 {% tip %}
 
-This action is mainly intended for blueprint creators and for registering exposures on the fly. For exposures that should run all the time, set them up through the UI or YAML expose configuration instead.
+此动作主要面向蓝图创建者，用于动态注册暴露。对于需要持续运行的暴露，请改为通过 UI 或 YAML 的暴露配置进行设置。
 
 {% endtip %}
 
 {% include actions/ui_header.md %}
 
-To register an exposure from an automation or a script:
+要在自动化或脚本中注册一个暴露：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **KNX: Expose to KNX bus**.
-6. Enter the **Group address**, the **Value type**, and the **Entity** to expose. Optionally, set an **Entity attribute** and a **Default value**, or turn on **Remove exposure** to remove the exposure.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **KNX: 暴露到 KNX 总线**。
+6. 输入**组地址**、**值类型**和要暴露的**实体**。可选地，设置**实体属性**和**默认值**，或开启**移除暴露**以删除该暴露。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。只有拥有管理员权限的用户才能运行此动作。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Group address:
-  description: The group address that state or attribute updates are sent to, and that answers GroupValueRead requests.
+  description: 状态或属性更新发送到的组地址，同时也是应答 GroupValueRead 请求的地址。
   required: true
 Value type:
-  description: The DPT that telegrams are encoded as. `binary` and all KNX sensor types are valid values. See the list of types in the [KNX sensor](/integrations/knx/#sensor) section.
+  description: 报文编码所使用的 DPT。`binary` 和所有 KNX 传感器类型都是有效值。类型列表请参阅 [KNX 传感器](/integrations/knx/#sensor)部分。
   required: true
 Entity:
-  description: The entity whose state or attribute is exposed.
+  description: 要暴露其状态或属性的实体。
   required: true
 Entity attribute:
-  description: The attribute of the entity to send to the KNX bus. If not set, the state is sent. For example, for a light the state is either on or off, while the `brightness` attribute exposes its brightness.
+  description: 要发送到 KNX 总线的实体属性。如果未设置，则发送状态。例如，对于灯，状态是开或关，而 `brightness` 属性则暴露其亮度。
   required: false
 Default value:
-  description: The value to send to the bus when the state or attribute value is not available. For example, a light with state off has no brightness attribute, so a default value of `0` could be used. If not set, no value is sent and a GroupValueRead request returns the last known value.
+  description: 当状态或属性值不可用时发送到总线的值。例如，状态为关的灯没有亮度属性，因此可以使用默认值 `0`。如果未设置，则不发送任何值，GroupValueRead 请求将返回最后已知的值。
   required: false
 Remove exposure:
-  description: If turned on, the exposure is removed. Only the group address is required for removal.
+  description: 如果开启，则移除该暴露。移除时只需要组地址。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `knx.exposure_register`. A basic example looks like this:
+在 YAML 中，此动作写作 `knx.exposure_register`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -73,46 +73,43 @@ action: |
     default: 0
 {% endexample %}
 
-This exposes the brightness of `light.living_room` to group address `1/1/0`.
+这会将 `light.living_room` 的亮度暴露到组地址 `1/1/0`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
   description: >
-    The group address that state or attribute updates are sent to, and that
-    answers GroupValueRead requests.
+    状态或属性更新发送到的组地址，同时也是应答 GroupValueRead
+    请求的地址。
   required: true
   type: string
 type:
   description: >
-    The DPT that telegrams are encoded as. `binary` and all KNX sensor types
-    are valid values. See the list of types in the
-    [KNX sensor](/integrations/knx/#sensor) section.
+    报文编码所使用的 DPT。`binary` 和所有 KNX 传感器类型都是有效值。
+    类型列表请参阅
+    [KNX 传感器](/integrations/knx/#sensor)部分。
   required: true
   type: string
 entity_id:
   description: >
-    The entity whose state or attribute is exposed.
+    要暴露其状态或属性的实体。
   required: true
   type: string
 attribute:
   description: >
-    The attribute of the entity to send to the KNX bus. If not set, the state
-    is sent.
+    要发送到 KNX 总线的实体属性。如果未设置，则发送状态。
   required: false
   type: string
 default:
   description: >
-    The value to send to the bus when the state or attribute value is not
-    available. If not set, no value is sent and a GroupValueRead request returns the last
-    known value.
+    当状态或属性值不可用时发送到总线的值。如果未设置，则不发送任何值，
+    GroupValueRead 请求将返回最后已知的值。
   required: false
   type: [string, integer, float]
 remove:
   description: >
-    If set to `true`, the exposure is removed. Only `address` is required for
-    removal.
+    如果设置为 `true`，则移除该暴露。移除时只需要 `address`。
   required: false
   type: boolean
   default: false

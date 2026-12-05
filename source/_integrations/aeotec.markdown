@@ -1,6 +1,6 @@
 ---
 title: Aeotec
-description: Connect and control your Aeotec Z-Wave and Zigbee devices using the Z-Wave and Zigbee integrations
+description: 使用 Z-Wave 和 Zigbee 集成连接并控制您的 Aeotec Z-Wave 和 Zigbee 设备
 ha_release: '2026.12'
 ha_iot_class: Local Push
 ha_categories:
@@ -24,6 +24,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://aeotec.com/" %}
 
-## Works with Home Assistant certified devices
+## 可与 Home Assistant 认证设备配合使用
 
 {% include integrations/device_list.html brand="aeotec" %}

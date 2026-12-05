@@ -1,48 +1,48 @@
 ---
-title: "Set text overlay"
+title: "设置文本叠加"
 action: motioneye.set_text_overlay
 domain: motioneye
-description: "Sets the text overlay for a camera."
+description: "设置摄像头的文本叠加。"
 related_actions:
   - motioneye.snapshot
   - motioneye.action
 ---
 
-Use this action to set the text overlay shown on the left and right side of one or more motionEye cameras. Each side can show a timestamp, the camera name, custom text, or nothing.
+使用此动作设置显示在一个或多个 motionEye 摄像头左右两侧的文本叠加。每一侧可以显示时间戳、摄像头名称、自定义文本，或不显示任何内容。
 
 {% include actions/ui_header.md %}
 
-To set a text overlay from an automation or a script:
+要在自动化或脚本中设置文本叠加：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the motionEye camera you want to change.
-6. From the actions shown for that target, under **motionEye**, select **Set text overlay**.
-7. Choose what to show with **Left text overlay** and **Right text overlay**. If you pick custom text, enter it in **Left custom text** or **Right custom text**.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要更改的 motionEye 摄像头。
+6. 在该目标显示的动作中，在 **motionEye** 下，选择 **Set text overlay**。
+7. 通过 **Left text overlay** 和 **Right text overlay** 选择要显示的内容。如果您选择自定义文本，请在 **Left custom text** 或 **Right custom text** 中输入。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Left text overlay:
-  description: What to show on the left side. One of timestamp, camera name, custom text, or disabled.
+  description: 左侧显示的内容。可选时间戳、摄像头名称、自定义文本或禁用。
   required: false
 Left custom text:
-  description: The custom text to show on the left, when left text overlay is set to custom text.
+  description: 当左侧文本叠加设置为自定义文本时，左侧显示的自定义文本。
   required: false
 Right text overlay:
-  description: What to show on the right side. One of timestamp, camera name, custom text, or disabled.
+  description: 右侧显示的内容。可选时间戳、摄像头名称、自定义文本或禁用。
   required: false
 Right custom text:
-  description: The custom text to show on the right, when right text overlay is set to custom text.
+  description: 当右侧文本叠加设置为自定义文本时，右侧显示的自定义文本。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `motioneye.set_text_overlay`. A basic example looks like this:
+在 YAML 中，此动作引用为 `motioneye.set_text_overlay`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,39 +55,39 @@ action: |
     custom_right_text: "Alarm armed"
 {% endexample %}
 
-This shows a timestamp on the left and the custom text `Alarm armed` on the right of the `camera.office` camera.
+这会在 `camera.office` 摄像头的左侧显示时间戳，右侧显示自定义文本 `Alarm armed`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 left_text:
   description: >
-    What to show on the left side. One of `timestamp`, `camera-name`,
-    `custom-text`, or `disabled`.
+    左侧显示的内容。可选 `timestamp`、`camera-name`、
+    `custom-text` 或 `disabled`。
   required: false
   type: string
 custom_left_text:
-  description: The custom text to show on the left, when `left_text` is set to `custom-text`.
+  description: 当 `left_text` 设置为 `custom-text` 时，左侧显示的自定义文本。
   required: false
   type: string
 right_text:
   description: >
-    What to show on the right side. One of `timestamp`, `camera-name`,
-    `custom-text`, or `disabled`.
+    右侧显示的内容。可选 `timestamp`、`camera-name`、
+    `custom-text` 或 `disabled`。
   required: false
   type: string
 custom_right_text:
-  description: The custom text to show on the right, when `right_text` is set to `custom-text`.
+  description: 当 `right_text` 设置为 `custom-text` 时，右侧显示的自定义文本。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 了解更多
 
-- Calling this action resets the motionEye cameras, which briefly pauses the stream, recordings, and motion detection.
-- Make sure the **Text overlay** switch is turned on so the configured text overlays are actually displayed.
+- 调用此动作会重置 motionEye 摄像头，这会短暂暂停视频流、录像和移动侦测。
+- 请确保 **Text overlay** 开关已打开，这样配置的文本叠加才会实际显示。
 
 {% include actions/try_it.md %}
 

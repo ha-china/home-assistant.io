@@ -1,14 +1,14 @@
 ---
-description: Home Assistant Connect ZBT-2 provides hardware information for the hardware configuration page.
+description: Home Assistant Connect ZBT-2 为硬件配置页面提供硬件信息。
 ha_release: 2025.9
 ha_domain: homeassistant_connect_zbt2
 ---
 
-The **Home Assistant Connect ZBT-2** {% term integration %} provides hardware information for the hardware configuration page.
+**Home Assistant Connect ZBT-2** {% term integration %} 为硬件配置页面提供硬件信息。
 
-For documentation on the Home Assistant Connect ZBT-2, please visit the [documentation page](https://support.nabucasa.com/hc/categories/29400540866973).
-If you are looking to buy one, please visit the [product page](https://home-assistant.io/connect/zbt-2/).
+有关 Home Assistant Connect ZBT-2 的文档，请访问[文档页面](https://support.nabucasa.com/hc/categories/29400540866973)。
+如果您想购买一个，请访问[产品页面](https://home-assistant.io/connect/zbt-2/)。
 
-## Configuration
+## 配置
 
-This integration is not user configurable.
+此集成（integration）不支持用户配置。

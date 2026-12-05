@@ -1,8 +1,8 @@
 ---
-title: "Unmute account"
+title: "取消静音账户"
 action: mastodon.unmute_account
 domain: mastodon
-description: "Unmutes a Mastodon account."
+description: "取消静音一个 Mastodon 账户。"
 related_actions:
   - mastodon.mute_account
   - mastodon.get_account
@@ -10,38 +10,38 @@ related_actions:
   - mastodon.update_profile
 ---
 
-The **Mastodon: Unmute account** action unmutes an account you previously muted, so their posts appear in your timeline again.
+**Mastodon: 取消静音账户**动作会取消静音你之前静音的账户，使其帖子重新出现在你的时间线中。
 
-This is handy at the end of an automation that muted an account temporarily, for example unmuting a news account when you return from a vacation.
+这在自动化结束时非常实用，例如在静音账户一段时间后，当你度假归来时取消静音一个新闻账户。
 
 {% include actions/ui_header.md %}
 
-To unmute an account from an automation or a script:
+要从自动化或脚本中取消静音账户：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mastodon: Unmute account**.
-6. Select the **Mastodon instance** to use and enter the **Account name** to unmute.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Mastodon: 取消静音账户**。
+6. 选择要使用的 **Mastodon 实例**，并输入要取消静音的 **账户名称**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mastodon instance:
-  description: The Mastodon instance to unmute this account on.
+  description: 要在其上取消静音此账户的 Mastodon 实例。
   required: true
 Account name:
-  description: The Mastodon account username to unmute, in the format `@user@instance`.
+  description: 要取消静音的 Mastodon 账户用户名，格式为 `@user@instance`。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mastodon.unmute_account`. A basic example looks like this:
+在 YAML 中，此动作引用为 `mastodon.unmute_account`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,19 +51,19 @@ action: |
     account_name: "@account@instance.online"
 {% endexample %}
 
-To find the `config_entry_id`, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select this action, choose your Mastodon instance, and switch to YAML mode.
+要查找 `config_entry_id`，请前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}，选择此动作，选择你的 Mastodon 实例，然后切换到 YAML 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Mastodon config entry to use.
+    要使用的 Mastodon 配置条目的 ID。
   required: true
   type: string
 account_name:
   description: >
-    The Mastodon account username to unmute, in the format `@user@instance`.
+    要取消静音的 Mastodon 账户用户名，格式为 `@user@instance`。
   required: true
   type: string
 {% endoptions_yaml %}

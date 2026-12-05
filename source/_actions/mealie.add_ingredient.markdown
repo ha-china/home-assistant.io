@@ -1,8 +1,8 @@
 ---
-title: Add ingredient
+title: 添加食材
 action: mealie.add_ingredient
 domain: mealie
-description: "Adds an ingredient to Mealie."
+description: "向 Mealie 添加一种食材。"
 related_actions:
   - mealie.get_recipe
   - mealie.get_shopping_list_items
@@ -10,41 +10,41 @@ related_actions:
   - todo.add_item
 ---
 
-Use this action to add an ingredient to Mealie.
+使用此动作向 Mealie 添加食材。
 
 {% include actions/ui_header.md %}
 
-To add an ingredient from an automation or a script:
+要从自动化或脚本中添加食材：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Mealie shopping lists you want to add the ingredient to.
-6. From the actions shown for that target, under **Mealie**, select **Add ingredient**.
-7. Enter the ingredient you want to add. You can provide a **Food ID** and **Unit ID** available from the responses of the [`Get recipe`](/actions/mealie.get_recipe/) or [`Parse ingredient`](/actions/mealie.parse_ingredient/) actions, or supply a note only.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要添加食材的 Mealie 购物清单。
+6. 在该目标显示的动作中，在 **Mealie** 下，选择 **添加食材**。
+7. 输入您要添加的食材。您可以提供来自 [`Get recipe`](/actions/mealie.get_recipe/) 或 [`Parse ingredient`](/actions/mealie.parse_ingredient/) 动作响应中的 **食材 ID** 和 **单位 ID**，或仅提供备注。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Food ID:
-  description: The food ID to add. If omitted, a note must be added.
+  description: 要添加的食材 ID。如果省略，则必须添加备注。
   required: false
 Note:
-  description: The note to add. If omitted, a food ID must be added.
+  description: 要添加的备注。如果省略，则必须添加食材 ID。
   required: false
 Unit ID:
-  description: The unit ID to add. If omitted, no unit will be added.
+  description: 要添加的单位 ID。如果省略，则不会添加单位。
   required: false
 Quantity:
-  description: The quantity to add. If omitted, the quantity will be set to 0.
+  description: 要添加的数量。如果省略，数量将设置为 0。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mealie.add_ingredient`.
+在 YAML 中，此动作引用为 `mealie.add_ingredient`。
 
 {% example %}
 action: |
@@ -58,35 +58,35 @@ action: |
     note: "Good brand"
 {% endexample %}
 
-This adds the food, note, unit, and quantity to the shopping list. If the food ID or unit ID is invalid, an error will be raised.
+这会将食材、备注、单位和数量添加到购物清单。如果食材 ID 或单位 ID 无效，将引发错误。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 food_id:
-  description: The Mealie food ID to add. Required if no note is provided.
+  description: 要添加的 Mealie 食材 ID。如果未提供备注，则为必填。
   required: false
   type: string
 unit_id:
-  description: The Mealie unit ID to use for the quantity.
+  description: 用于数量的 Mealie 单位 ID。
   required: false
   type: string
 quantity:
-  description: The quantity of the ingredient. Defaults to 0 if omitted.
+  description: 食材的数量。如果省略，默认为 0。
   required: false
   type: float
 note:
-  description: A note for the ingredient. Required if no food ID is provided.
+  description: 食材的备注。如果未提供食材 ID，则为必填。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="todo" %}
 
-## Good to know
+## 须知
 
-- If the food ID or unit ID is invalid in Mealie, the action fails with the message "An error occurred adding an item to YOUR_GROCERY_LIST."
-- If neither a food ID nor a note is specified, the action fails with the message "Provide a food ID or a note to add an ingredient."
+- 如果食材 ID 或单位 ID 在 Mealie 中无效，动作将失败并显示消息 "An error occurred adding an item to YOUR_GROCERY_LIST."
+- 如果既未指定食材 ID 也未指定备注，动作将失败并显示消息 "Provide a food ID or a note to add an ingredient."
 
 {% include actions/stuck.md %}
 

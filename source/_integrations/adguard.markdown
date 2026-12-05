@@ -1,90 +1,90 @@
 ---
-description: Instructions on how to integrate AdGuard Home with Home Assistant.
+description: 有关如何将 AdGuard Home 与 Home Assistant 集成的说明。
 ha_release: 0.95
 ha_domain: adguard
 ---
 
-The **AdGuard Home** {% term integration %} lets you monitor and control your [AdGuard Home](https://adguard.com/adguard-home/overview.html) instance from Home Assistant.
+**AdGuard Home** {% term integration %} 可让你从 Home Assistant 监控和控制你的 [AdGuard Home](https://adguard.com/adguard-home/overview.html) 实例。
 
-AdGuard Home is network-wide software for blocking advertisements and tracking. It works at the DNS level, so once your devices use it as their DNS server, every phone, laptop, tablet, and smart device on your network is protected automatically, with nothing to install on each one. It blocks advertisements, trackers, and known malicious domains across the board.
+AdGuard Home 是一款用于拦截广告和跟踪的全网络软件。它在 DNS 层级工作，因此一旦你的设备将其用作 DNS 服务器，你网络中的每部手机、笔记本电脑、平板电脑和智能设备都会自动受到保护，无需在每台设备上安装任何东西。它会在整个网络中拦截广告、跟踪器和已知的恶意域名。
 
-With this integration, you can keep an eye on how much AdGuard Home is blocking right from your dashboard, and turn its protection features on or off without opening the AdGuard Home interface. Picture stricter filtering switching on the moment guests join your Wi-Fi, parental controls turning on while the kids do their homework, and a notification reaching you when DNS lookups start to slow down. Because every feature is available to your automations, you decide when and how your network protects itself.
+借助此集成，你可以直接在仪表盘中查看 AdGuard Home 的拦截情况，并无需打开 AdGuard Home 界面即可开启或关闭其保护功能。设想一下：访客一加入你的 Wi-Fi，更严格的过滤就会开启；孩子们做作业时，家长控制会开启；DNS 查询开始变慢时，你会收到通知。由于每项功能都可供你的自动化使用，你可以决定网络何时以及如何保护自身。
 
-## Prerequisites
+## 先决条件
 
-Before you set up the integration, make sure you have:
+在设置此集成之前，请确保你已具备：
 
-- AdGuard Home installed and running on your network
-- The IP address or hostname of your AdGuard Home instance
-- Admin access to AdGuard Home
+- 已在你的网络中安装并运行 AdGuard Home
+- 你的 AdGuard Home 实例的 IP 地址或主机名
+- 对 AdGuard Home 的管理员访问权限
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Host:
-  description: "The IP address or hostname of your AdGuard Home instance. For example: `192.168.1.100` or `adguard.local`."
-Port:
-  description: "The port AdGuard Home is running on. Default is `3000` for the web interface."
-Username:
-  description: "Your AdGuard Home admin username."
-Password:
-  description: "Your AdGuard Home admin password."
-Verify SSL certificate:
-  description: "Enable SSL certificate verification when connecting via HTTPS."
+主机:
+  description: "你的 AdGuard Home 实例的 IP 地址或主机名。例如：`192.168.1.100` 或 `adguard.local`。"
+端口:
+  description: "AdGuard Home 运行的端口。Web 界面的默认端口为 `3000`。"
+用户名:
+  description: "你的 AdGuard Home 管理员用户名。"
+密码:
+  description: "你的 AdGuard Home 管理员密码。"
+验证 SSL 证书:
+  description: "通过 HTTPS 连接时启用 SSL 证书验证。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-This integration provides sensors that give you insight into what AdGuard Home is doing on your network:
+此集成提供的传感器可让你深入了解 AdGuard Home 在你的网络中执行的操作：
 
-- **DNS queries**: The total number of DNS lookups AdGuard Home has handled.
-- **DNS queries blocked**: How many of those lookups were blocked.
-- **DNS queries blocked ratio**: The share of all queries that were blocked, as a percentage.
-- **Safe browsing blocked**: The number of requests blocked for matching known phishing or malware sites.
-- **Safe searches enforced**: How many times safe search was enforced on search engines.
-- **Parental control blocked**: The number of requests blocked by parental control.
-- **Rules count**: The total number of active filter rules currently loaded.
-- **Average processing speed**: The average response time of the AdGuard Home DNS server, in milliseconds.
+- **DNS 查询数**：AdGuard Home 已处理的 DNS 查询总数。
+- **已拦截的 DNS 查询数**：其中有多少次查询被拦截。
+- **DNS 查询拦截比例**：所有查询中被拦截的占比（以百分比表示）。
+- **安全浏览拦截数**：因匹配已知钓鱼网站或恶意软件网站而被拦截的请求数。
+- **安全搜索强制执行次数**：在搜索引擎上强制执行安全搜索的次数。
+- **家长控制拦截数**：被家长控制拦截的请求数。
+- **规则数量**：当前加载的活动过滤规则总数。
+- **平均处理速度**：AdGuard Home DNS 服务器的平均响应时间，以毫秒为单位。
 
-### Switches
+### 开关
 
-The integration provides switches to control AdGuard Home features:
+此集成提供用于控制 AdGuard Home 功能的开关：
 
-- **Protection**: The master switch that controls all AdGuard Home protection at once.
-- **Filtering**: Enables DNS filtering using your blocklists.
-- **Safe browsing**: Blocks known phishing and malware sites.
-- **Parental control**: Blocks adult content.
-- **Safe search**: Enforces safe search on search engines.
-- **Query log**: Records DNS queries, which AdGuard Home needs to produce statistics.
-- **DHCP server**: Turns the built-in DHCP server on or off. This switch is available only on AdGuard Home installations that support DHCP.
+- **保护**：一次性控制所有 AdGuard Home 保护的总开关。
+- **过滤**：使用你的阻止列表启用 DNS 过滤。
+- **安全浏览**：拦截已知的钓鱼网站和恶意软件网站。
+- **家长控制**：拦截成人内容。
+- **安全搜索**：在搜索引擎上强制执行安全搜索。
+- **查询日志**：记录 DNS 查询，AdGuard Home 需要这些记录来生成统计数据。
+- **DHCP 服务器**：开启或关闭内置 DHCP 服务器。此开关仅在支持 DHCP 的 AdGuard Home 安装中可用。
 
-These switches enable powerful automations. For example, you could automatically enable parental controls during school hours or disable ad blocking for specific time periods.
+这些开关可实现强大的自动化。例如，你可以在上学时段自动启用家长控制，或在特定时间段内停用广告拦截。
 
-The **Protection** switch acts as a master control. When turned off, it bypasses all AdGuard Home protection, regardless of the individual switch states.
+**保护**开关充当总控。关闭后，无论各个开关的状态如何，它都会绕过 AdGuard Home 的所有保护。
 
-To turn off protection only for a while, use the [Pause protection](/actions/adguard.pause_protection/) action. AdGuard Home turns protection back on by itself when the duration you set ends.
+如果只想暂时关闭保护，请使用[暂停保护](/actions/adguard.pause_protection/)动作。当设置的时长结束后，AdGuard Home 会自行重新开启保护。
 
 {% important %}
-Turning off **Query log** stops all sensor updates. AdGuard Home requires query logging to provide statistics.
+关闭**查询日志**会停止所有传感器更新。AdGuard Home 需要查询日志记录才能提供统计数据。
 {% endimportant %}
 
-### Update
+### 更新
 
-The integration provides an {% term update %} entity to check for and install AdGuard Home software updates.
+此集成提供一个 {% term update %} 实体，用于检查并安装 AdGuard Home 软件更新。
 
 {% note %}
-For Docker-based installations of AdGuard Home, no update entity is available for the AdGuard Home software. If you have installed the [AdGuard Home app for Home Assistant](https://github.com/hassio-addons/addon-adguard-home) (formerly known as AdGuard Home add-on) on {% term "Home Assistant Operating System" %}, Home Assistant provides an update entity for the AdGuard Home app for Home Assistant.
+对于基于 Docker 的 AdGuard Home 安装，不提供用于 AdGuard Home 软件的更新实体。如果你已在 {% term "Home Assistant Operating System" %} 上安装了[适用于 Home Assistant 的 AdGuard Home 应用](https://github.com/hassio-addons/addon-adguard-home)（原名为 AdGuard Home 附加组件），Home Assistant 会为适用于 Home Assistant 的 AdGuard Home 应用提供一个更新实体。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Block social media during work hours
+### 在工作时间屏蔽社交媒体
 
-This automation blocks social media sites during business hours:
+此自动化会在工作时间内屏蔽社交媒体网站：
 
 ```yaml
 automation:
@@ -109,9 +109,9 @@ automation:
           url: "https://raw.githubusercontent.com/example/social-media-blocklist/main/list.txt"
 ```
 
-### Enable strict filtering when guests arrive
+### 有访客到来时启用严格过滤
 
-Automatically enable all protection features when guests connect to your network:
+当访客连接到你的网络时，自动启用所有保护功能：
 
 ```yaml
 automation:
@@ -130,9 +130,9 @@ automation:
             - switch.adguard_safe_search
 ```
 
-### Monitor DNS performance
+### 监控 DNS 性能
 
-Send a notification if DNS response time exceeds threshold:
+如果 DNS 响应时间超过阈值，则发送通知：
 
 
 ```yaml
@@ -152,52 +152,52 @@ automation:
 ```
 
 
-## Data updates
+## 数据更新
 
-The AdGuard Home integration polls for updates every 10 seconds to provide near real-time statistics and ensure switch states remain synchronized.
+AdGuard Home 集成每 10 秒轮询一次更新，以提供近乎实时的统计数据，并确保开关状态保持同步。
 
-## Known limitations
+## 已知限制
 
-AdGuard Home only filters devices that use it as their DNS server. A device on mobile data, connected through a VPN, or set to use a different DNS server bypasses AdGuard Home entirely. For those devices, your blocklists, parental controls, and safe browsing settings do not apply.
+AdGuard Home 仅过滤将其用作 DNS 服务器的设备。使用移动数据的设备、通过 VPN 连接的设备，或设置为使用其他 DNS 服务器的设备会完全绕过 AdGuard Home。对于这些设备，你的阻止列表、家长控制和安全浏览设置不会生效。
 
-## Troubleshooting
+## 故障排除
 
-### Integration fails to connect
+### 集成无法连接
 
-#### Symptom: "Cannot connect to AdGuard Home"
+#### 症状：“无法连接到 AdGuard Home”
 
-When setting up the integration, you receive a connection error.
+设置集成时，你会收到连接错误。
 
-##### Resolution
+##### 解决方法
 
-1. Verify AdGuard Home is running:
+1. 验证 AdGuard Home 正在运行：
 
-   - Access the AdGuard Home web interface at `http://YOUR_IP:3000`.
-   - Check the service status on your server.
+   - 访问位于 `http://YOUR_IP:3000` 的 AdGuard Home Web 界面。
+   - 在你的服务器上检查服务状态。
 
-2. Check network connectivity:
+2. 检查网络连接：
 
-   - Ensure Home Assistant can reach the AdGuard Home instance.
-   - Verify no firewall rules block port 3000.
+   - 确保 Home Assistant 可以访问 AdGuard Home 实例。
+   - 验证没有防火墙规则阻止端口 3000。
 
-3. Confirm credentials:
-   - Test login via the AdGuard Home web interface.
-   - Ensure you're using admin credentials.
+3. 确认凭据：
+   - 通过 AdGuard Home Web 界面测试登录。
+   - 确保你使用的是管理员凭据。
 
-### Sensors show unavailable
+### 传感器显示为不可用
 
-If sensors display as unavailable:
+如果传感器显示为不可用：
 
-1. Check that **Query log** switch is enabled.
-2. Verify AdGuard Home is processing DNS queries.
-3. Ensure at least one device uses AdGuard Home as DNS server.
+1. 检查**查询日志**开关是否已启用。
+2. 验证 AdGuard Home 正在处理 DNS 查询。
+3. 确保至少有一台设备将 AdGuard Home 用作 DNS 服务器。
 
-### Actions fail with "Filter URL not found"
+### 动作失败并显示“未找到过滤器 URL”
 
-This error occurs when trying to enable, disable, or remove a non-existent filter URL. Verify the exact URL using the AdGuard Home web interface under **Filters** > **DNS blocklists**.
+当你尝试启用、停用或移除不存在的过滤器 URL 时，会出现此错误。请在 AdGuard Home Web 界面中的 **过滤器** > **DNS 阻止列表** 下验证确切的 URL。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. After removal, your AdGuard Home instance continues running with its current configuration.
+此集成遵循标准的集成移除流程。移除后，你的 AdGuard Home 实例会继续以其当前配置运行。
 
 {% include integrations/remove_device_service.md %}

@@ -1,42 +1,42 @@
 ---
-title: "Get extra forecast values"
+title: "获取额外预报值"
 action: foreca.get_forecasts_extra
 domain: foreca
 response: required
-description: "Retrieves Foreca forecast values that the standard forecast has no place for, such as precipitation type, snow, solar radiation, sunshine, sunrise, and the range of the daily forecast."
+description: "检索标准预报中没有位置的 Foreca 预报值，例如降水类型、雪、太阳辐射、日照、日出以及每日预报的范围。"
 ---
 
-The **Get extra forecast values** action returns forecast values that the standard [`weather.get_forecasts`](/actions/weather.get_forecasts/) action has no field for, such as the precipitation type, snow accumulation and depth, solar radiation, sunshine duration, sunrise and sunset times, and how certain each day's forecast is.
+**获取额外预报值**动作返回标准 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 动作没有对应字段的预报值，例如降水类型、积雪量和积雪深度、太阳辐射、日照时长、日出和日落时间，以及每天预报的可信度。
 
-Use it, for example, to plan solar charging around the expected solar radiation, to warn about snow on the roads before a morning commute, or to protect plants when even a quarter of the forecast scenarios bring frost.
+例如，可以用它根据预期的太阳辐射规划太阳能充电，在早晨通勤前预警道路积雪，或者当哪怕四分之一的预报场景出现霜冻时保护植物。
 
 {% include actions/targets.md domain="weather" entity_type="Foreca weather entity" example="weather.home" %}
 
 {% include actions/ui_header.md %}
 
-To get the extra forecast values from an automation or a script:
+要在自动化或脚本中获取额外预报值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what data you want to read. Under **By target** (see [Targets](#targets)), pick the Foreca weather entity you want to read. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Get extra forecast values**.
-7. Select the **Forecast type** to retrieve.
-8. In the **Response variable** field, enter a name to store the data in, such as `extra_forecast`.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要读取的数据。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要读取的 Foreca 天气实体。您也可以选择一个区域、一个设备或一个标签。
+6. 从该目标显示的动作中，选择 **Get extra forecast values**。
+7. 选择要检索的 **Forecast type**。
+8. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `extra_forecast`。
+9. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Forecast type:
-  description: The forecast to return the values for. Either daily or hourly.
+  description: 要返回其值的预报。可以是每日或每小时。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `foreca.get_forecasts_extra`. Because this action returns data, use `response_variable` to capture the result. A basic example looks like this:
+在 YAML 中，此动作称为 `foreca.get_forecasts_extra`。由于此动作返回数据，请使用 `response_variable` 来捕获结果。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,49 +48,49 @@ action: |
   response_variable: extra_forecast
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 type:
   description: >
-    The forecast to return the values for. Either `daily` or `hourly`.
+    要返回其值的预报。可以是 `daily` 或 `hourly`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is a mapping of the targeted weather entities, each containing a `forecast` field. The `forecast` field is a list with one entry per hour or day, matching the entries of `weather.get_forecasts`. Values are in the weather entity's units. A value that the forecast doesn't include is `null`, so check for it before using the value in a calculation or a comparison.
+响应是目标天气实体的映射，每个实体包含一个 `forecast` 字段。`forecast` 字段是一个列表，每小时或每天一个条目，与 `weather.get_forecasts` 的条目相对应。数值使用天气实体的单位。预报中不包含的值为 `null`，因此在计算或比较中使用该值之前请先检查。
 
-Each hourly entry includes:
+每个每小时条目包括：
 
-- `datetime`: the time the values are for.
-- `precipitation_type`: `rain`, `mixed`, or `snow`.
-- `snow_accumulation`: the thickness of snow falling during the hour that ends at `datetime`, in the precipitation unit.
-- `snow_depth`: the snow depth on the ground, in the precipitation unit.
-- `solar_radiation`: the ground-level solar radiation, in W/m².
-- `thunderstorm_probability`: the probability of thunder, in percent.
-- `visibility`: the visibility, in the visibility unit.
+- `datetime`：数值对应的时间。
+- `precipitation_type`：`rain`、`mixed` 或 `snow`。
+- `snow_accumulation`：在以 `datetime` 结束的一小时内降落的雪的厚度，单位为降水单位。
+- `snow_depth`：地面上的积雪深度，单位为降水单位。
+- `solar_radiation`：地面处的太阳辐射，单位为 W/m²。
+- `thunderstorm_probability`：雷暴的概率，以百分比表示。
+- `visibility`：能见度，单位为能见度单位。
 
-Each daily entry includes:
+每个每日条目包括：
 
-- `datetime`: the start of the day in your Home Assistant time zone.
-- `apparent_templow`: the minimum apparent temperature.
-- `max_humidity` and `min_humidity`: the highest and lowest relative humidity, in percent.
-- `min_dew_point`: the lowest dew point.
-- `min_visibility`: the lowest visibility.
-- `snow_accumulation`: the thickness of snow falling during the day, in the precipitation unit.
-- `snow_depth`: the snow depth on the ground, in the precipitation unit.
-- `sunshine_duration`: the hours of sunshine.
-- `solar_radiation_sum`: the solar energy reaching the ground over the day, in Wh/m².
-- `sunrise` and `sunset`: the times of sunrise and sunset, in UTC.
-- `confidence`: how confident Foreca is in the forecast: `good`, `normal`, or `low`.
-- `temperature_ensemble` and `templow_ensemble`: the spread of the maximum and minimum temperature across the scenarios of Foreca's ensemble forecast. The keys `p000`, `p025`, `p050`, `p075`, and `p100` are the lowest value, the lower quartile, the median, the upper quartile, and the highest value.
-- `precipitation_ensemble`: the spread of the day's precipitation across the scenarios, in the precipitation unit. The keys `p010` to `p090` are the 10th, 25th, 50th, 75th, and 90th percentiles.
+- `datetime`：您 Home Assistant 时区中一天的开始。
+- `apparent_templow`：最低体感温度。
+- `max_humidity` 和 `min_humidity`：最高和最低相对湿度，以百分比表示。
+- `min_dew_point`：最低露点。
+- `min_visibility`：最低能见度。
+- `snow_accumulation`：当天降落的雪的厚度，单位为降水单位。
+- `snow_depth`：地面上的积雪深度，单位为降水单位。
+- `sunshine_duration`：日照时数。
+- `solar_radiation_sum`：一天内到达地面的太阳能量，单位为 Wh/m²。
+- `sunrise` 和 `sunset`：日出和日落时间，UTC 格式。
+- `confidence`：Foreca 对预报的信心程度：`good`、`normal` 或 `low`。
+- `temperature_ensemble` 和 `templow_ensemble`：Foreca 集合预报各场景中最高和最低温度的分布范围。键 `p000`、`p025`、`p050`、`p075` 和 `p100` 分别为最低值、下四分位数、中位数、上四分位数和最高值。
+- `precipitation_ensemble`：各场景中当天降水量的分布范围，单位为降水单位。键 `p010` 到 `p090` 分别为第 10、25、50、75 和 90 百分位数。
 
-For a `daily` forecast, the response looks similar to this:
+对于 `daily` 预报，响应类似于以下内容：
 
 {% example %}
 output: |
@@ -129,10 +129,10 @@ output: |
           p090: 0
 {% endexample %}
 
-## Good to know
+## 值得了解的信息
 
-- The action reads the forecast the integration has already retrieved, so it uses no extra requests.
-- Snow accumulation and depth are the thickness of the snow, not its water equivalent.
+- 此动作读取集成（integration）已经获取的预报，因此不会使用额外的请求。
+- 积雪量和积雪深度是雪的厚度，而不是其水当量。
 
 {% include actions/try_it.md %}
 

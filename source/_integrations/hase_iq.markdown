@@ -1,67 +1,67 @@
 ---
-description: Instructions on how to read the state of a Hase iQ wood stove in Home Assistant.
+description: 关于如何在 Home Assistant 中读取 Hase iQ 柴火炉状态的说明。
 ha_release: 2026.11
 ha_domain: hase_iq
 ---
 
-The **Hase iQ** {% term integration %} lets you follow a HASE wood stove with the iQ combustion monitoring from Home Assistant: the combustion phase, the firebox temperature, the heat-up progress, and the combustion performance.
+**Hase iQ** {% term integration %} 集成让您可以在 Home Assistant 中关注带有 iQ 燃烧监测功能的 HASE 柴火炉：燃烧阶段、炉膛温度、升温进度以及燃烧性能。
 
-Everything stays in your home: Home Assistant reads the stove directly over your local network, without the vendor app, an account, or any cloud service. You can use these readings in your dashboards, or in automations, for example to get a notification when it's time to add wood.
+所有数据都保留在您的家中：Home Assistant 通过本地网络直接读取柴火炉，无需厂商应用、账户或任何云服务。您可以在仪表盘中使用这些读数，或在自动化中使用它们，例如在需要添加木柴时收到通知。
 
-The integration is read-only. It can't light, adjust, or turn off the stove.
+该集成为只读。它无法点火、调节或关闭柴火炉。
 
-This is an independent integration. It isn't affiliated with, endorsed by, or supported by HASE.
+这是一个独立的集成。它与 HASE 无关联，也未获得 HASE 的认可或支持。
 
-## Supported devices
+## 支持的设备
 
-The integration supports the Hase iQ stoves that you follow with the **flamemonitor** app.
+该集成支持您通过 **flamemonitor** 应用关注的 Hase iQ 柴火炉。
 
-It has been tested with a stove whose web interface reports version 1.4.
+它已在一台 Web 界面报告版本为 1.4 的柴火炉上进行了测试。
 
-The newer Hase iQ stoves, which you follow with the **HASE iQ** app, haven't been tested and might not work. Their protocol is unknown.
+较新的 Hase iQ 柴火炉（通过 **HASE iQ** 应用关注）尚未经过测试，可能无法工作。它们的协议未知。
 
-## Prerequisites
+## 前提条件
 
-1. Make sure the stove is connected to your local network, and that the **flamemonitor** app can see it.
-2. Find the IP address of the stove, for example in your router.
-3. Give the stove a fixed IP address in your router. The integration doesn't discover the stove, so if its IP address changes, Home Assistant can no longer reach it.
+1. 确保柴火炉已连接到您的本地网络，并且 **flamemonitor** 应用能够看到它。
+2. 找到柴火炉的 IP 地址，例如在您的路由器中查找。
+3. 在路由器中为柴火炉分配一个固定的 IP 地址。该集成不会自动发现柴火炉，因此如果其 IP 地址发生变化，Home Assistant 将无法再访问它。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The IP address or hostname of your stove. For example, `192.168.1.100`. The stove is checked before the setup completes."
+    description: "柴火炉的 IP 地址或主机名。例如，`192.168.1.100`。在设置完成之前会检查柴火炉是否可达。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration adds a device for the stove, with the following sensors.
+该集成为柴火炉添加一个设备，包含以下传感器。
 
-### Sensors
+### 传感器
 
-- **Phase**
-  - **Description**: The combustion phase of the stove.
-  - **Values**: Idle (no fire), Heating up, Nominal (the stove has reached its nominal temperature), Needs wood, and Burning out (the fire is dying down, don't add wood).
-- **Temperature**
-  - **Description**: The temperature in the firebox, in °C.
-- **Heat-up**
-  - **Description**: How far the stove is through its heat-up, in percent.
-  - **Remarks**: Only reported while the stove is heating up. Unknown in the other phases.
-- **Performance**
-  - **Description**: The combustion performance index reported by the stove, in percent.
-  - **Remarks**: Only reported once the stove has reached its nominal temperature. Unknown in the other phases.
+- **Phase（阶段）**
+  - **描述**：柴火炉的燃烧阶段。
+  - **取值**：Idle（空闲，无火）、Heating up（升温中）、Nominal（柴火炉已达到额定温度）、Needs wood（需要添加木柴）以及 Burning out（燃烧将尽，请勿添加木柴）。
+- **Temperature（温度）**
+  - **描述**：炉膛内的温度，单位为 °C。
+- **Heat-up（升温）**
+  - **描述**：柴火炉升温过程的进度，以百分比表示。
+  - **备注**：仅在柴火炉升温期间报告。在其他阶段为未知。
+- **Performance（性能）**
+  - **描述**：柴火炉报告的燃烧性能指数，以百分比表示。
+  - **备注**：仅在柴火炉达到额定温度后报告。在其他阶段为未知。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the stove every 30 seconds.
+该集成每 30 秒{% term polling 轮询 %}一次柴火炉。
 
-## Known limitations
+## 已知限制
 
-- The readings are for information only. They aren't a safety device, and don't replace a smoke detector, a carbon monoxide detector, or the regular sweeping of your chimney.
-- The stove's network interface has no authentication. Don't expose it to the internet.
+- 这些读数仅供参考。它们不是安全设备，不能替代烟雾报警器、一氧化碳报警器或定期清扫烟囱。
+- 柴火炉的网络接口没有身份验证。请勿将其暴露在互联网上。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

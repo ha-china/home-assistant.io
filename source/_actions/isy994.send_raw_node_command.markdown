@@ -1,44 +1,44 @@
 ---
-title: Send raw node command
+title: 发送原始节点命令
 action: isy994.send_raw_node_command
 domain: isy994
-description: "Sends a raw ISY REST command to a node using its Home Assistant entity."
+description: "使用节点的 Home Assistant 实体向其发送原始 ISY REST 命令。"
 related_actions:
   - isy994.send_node_command
   - isy994.send_program_command
 ---
 
-With this action, you can send a raw ISY REST command (such as `DON` or `DOF`) to a node using its Home Assistant entity. This is useful for devices that are not fully supported in Home Assistant yet, such as controls for many NodeServer nodes. Refer to the ISY (or PyISY Python module) documentation for the valid commands.
+通过此动作，您可以使用节点的 Home Assistant 实体向其发送原始 ISY REST 命令（例如 `DON` 或 `DOF`）。这对于 Home Assistant 尚未完全支持的设备非常有用，例如许多 NodeServer 节点的控制。有效命令请参阅 ISY（或 PyISY Python 模块）文档。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the ISY entity you want to control. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Universal Devices ISY/IoX**, select **Send raw node command**.
-7. In the **Command** field, enter the ISY REST command, and set any of the other options you need.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要控制的 ISY 实体。您也可以选择区域、设备或标签。
+6. 在该目标显示的动作中，在 **Universal Devices ISY/IoX** 下，选择 **发送原始节点命令**。
+7. 在 **命令** 字段中输入 ISY REST 命令，并根据需要设置其他选项。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Command:
-  description: The ISY REST command to send to the node, such as `DON`.
+  description: 要发送到节点的 ISY REST 命令，例如 `DON`。
 Value:
-  description: The integer value to send with the command, if the command requires one.
+  description: 随命令一起发送的整数值（如果命令需要）。
 Parameters:
-  description: A mapping of parameters to send in the query string, for example to control colored bulbs or additional parameters not exposed through the standard entity controls of Home Assistant.
+  description: 要在查询字符串中发送的参数映射，例如用于控制彩色灯泡或 Home Assistant 标准实体控件未公开的其他参数。
 Unit of measurement:
-  description: The ISY unit of measurement to send with the command, if the command requires one.
+  description: 随命令一起发送的 ISY 计量单位（如果命令需要）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `isy994.send_raw_node_command`. A basic example looks like this:
+在 YAML 中，此动作引用为 `isy994.send_raw_node_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,25 +49,25 @@ action: |
     command: DON
 {% endexample %}
 
-This sends the raw `DON` command to the `light.front_porch` node.
+这会向 `light.front_porch` 节点发送原始 `DON` 命令。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 command:
-  description: The ISY REST command to send to the node, such as `DON`.
+  description: 要发送到节点的 ISY REST 命令，例如 `DON`。
   required: true
   type: string
 value:
-  description: The integer value to send with the command, if the command requires one. From 0 to 255.
+  description: 随命令一起发送的整数值（如果命令需要）。范围为 0 到 255。
   required: false
   type: integer
 parameters:
-  description: A mapping of parameters to send in the query string, for example to control colored bulbs or additional parameters not exposed through the standard entity controls of Home Assistant.
+  description: 要在查询字符串中发送的参数映射，例如用于控制彩色灯泡或 Home Assistant 标准实体控件未公开的其他参数。
   required: false
   type: map
 unit_of_measurement:
-  description: The ISY unit of measurement to send with the command, if the command requires one. From 0 to 120.
+  description: 随命令一起发送的 ISY 计量单位（如果命令需要）。范围为 0 到 120。
   required: false
   type: integer
 {% endoptions_yaml %}
@@ -75,17 +75,17 @@ unit_of_measurement:
 <a id="targets"></a>
 <a id="targets-of-the-action"></a>
 
-## Targets of the action
+## 动作的目标
 
-This action requires a target. The target is the object of the action. You can point the action at a single {% term entity %}, a device, an area, a floor, or a label, and Home Assistant runs the action on every matching ISY entity behind that target.
+此动作需要一个目标。目标是动作的作用对象。您可以将动作指向单个 {% term entity %}、设备、区域、楼层或标签，Home Assistant 会对该目标背后的每个匹配的 ISY 实体运行动作。
 
-- **Entity**: one specific ISY entity, such as `light.front_porch`.
-- **Device**: every ISY entity that belongs to a device.
-- **Area**: every ISY entity in a room or area.
-- **Floor**: every ISY entity on a floor.
-- **Label**: every ISY entity that shares a label.
+- **实体**：一个特定的 ISY 实体，例如 `light.front_porch`。
+- **设备**：属于某个设备的所有 ISY 实体。
+- **区域**：某个房间或区域中的所有 ISY 实体。
+- **楼层**：某个楼层上的所有 ISY 实体。
+- **标签**：共享同一标签的所有 ISY 实体。
 
-You can also select different target types in one action. For example, you can add a specific entity and an area as targets in the same action to run the action on both of them at once.
+您还可以在一个动作中选择不同的目标类型。例如，您可以在同一动作中添加一个特定实体和一个区域作为目标，以便同时对两者运行动作。
 
 {% include actions/try_it.md %}
 

@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to set up Baidu TTS with Home Assistant.
+description: 有关如何为 Home Assistant 设置 Baidu TTS 的说明。
 ha_release: 0.59
 ha_domain: baidu
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Baidu** {% term integration %} uses [Baidu TTS engine](https://cloud.baidu.com/product/speech/tts) to read a text with natural sounding voices.
+**Baidu** {% term integration %} 使用 [Baidu TTS 引擎](https://cloud.baidu.com/product/speech/tts) 以自然流畅的语音朗读文本。
 
-## Configuration
+## 配置
 
-To get started, add the following lines to your {% term "`configuration.yaml`" %} file.
+要开始使用，请将以下行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,37 +25,37 @@ tts:
 
 {% configuration %}
 app_id:
-  description: The App ID for the use this service, must be already registered on Baidu.
+  description: 使用此服务所需的 App ID，必须已在 Baidu 注册。
   required: true
   type: string
 api_key:
-  description: The API key from Baidu.
+  description: 来自 Baidu 的 API key。
   required: true
   type: string
 secret_key:
-  description: The secret key from Baidu.
+  description: 来自 Baidu 的 secret key。
   required: true
   type: string
 speed:
-  description: Audio speed from 0 to 9.
+  description: 音频速度，范围为 0 到 9。
   required: false
   type: integer
   default: 5
 pitch:
-  description: Audio pitch from 0 to 9.
+  description: 音频音调，范围为 0 到 9。
   required: false
   type: integer
   default: 5
 volume:
-  description: Audio volume from 0 to 15.
+  description: 音频音量，范围为 0 到 15。
   required: false
   type: integer
   default: 5
 person:
-  description: The voice type. You choose one from 0, 1, 3, 4, 5, 103, 106, 110 or 111.
+  description: 语音类型。可从 0、1、3、4、5、103、106、110 或 111 中选择一个。
   required: false
   type: integer
   default: 0
 {% endconfiguration %}
 
-At the moment, `zh` is the only supported language and therefore the default value.
+目前，`zh` 是唯一支持的语言，因此也是默认值。

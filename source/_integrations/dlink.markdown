@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate D-Link switches into Home Assistant.
+description: 有关如何将 D-Link 开关集成到 Home Assistant 的说明。
 ha_release: 0.14
 ha_domain: dlink
 ---
 
-The **D-Link Wi-Fi Smart Plugs** {% term integration %} allows you to control the state of your [D-Link Wi-Fi Smart Plugs](https://us.dlink.com/en/consumer/smart-home).
+**D-Link Wi-Fi 智能插座** {% term integration %} 允许您控制 [D-Link Wi-Fi 智能插座](https://us.dlink.com/en/consumer/smart-home) 的状态。
 
 {% include integrations/config_flow.md %}
 
-## Supported devices
+## 支持的设备
 
-The following devices have been tested:
+以下设备已经过测试：
 
 - DSP-W215
 - DSP-W110
 
-Password: The default password is the PIN included on the configuration card or on the back of the unit.
+密码：默认密码是配置卡上或设备背面的 PIN 码。
 
-Use the legacy protocol in case the D-Link Wi-Fi Smart Plugs does not work. This enables limited support for legacy firmware protocols (Tested with v1.24, v1.26). Data such as power consumption will not be available. The temperature will also show a freezing level.
+如果 D-Link Wi-Fi 智能插座无法正常工作，请使用旧版协议。这会启用对旧版固件协议的有限支持（已使用 v1.24、v1.26 测试）。功耗等数据将不可用。温度也会显示为冰点水平。
 
-## Supported functionality
+## 支持的功能
 
-The **D-Link Wi-Fi Smart Plugs** {% term integration %} provides the following entities.
+**D-Link Wi-Fi 智能插座** {% term integration %} 提供以下实体。
 
-### Switch
+### 开关
 
-The integration creates a switch entity for each D-Link Wi-Fi Smart Plug.
+该集成为每个 D-Link Wi-Fi 智能插座创建一个开关实体。
 
-The switch entity exposes the following attributes. These are not available when using the legacy protocol:
+开关实体公开以下属性。使用旧版协议时这些属性不可用：
 
-- **Temperature**: the plug's internal temperature.
-- **Total consumption**: total energy used, in kWh.
-- **Current consumption**: current power draw, in W.
+- **温度**：插座的内部温度。
+- **总耗电量**：使用的总能量，单位为 kWh。
+- **当前耗电量**：当前的功率消耗，单位为 W。

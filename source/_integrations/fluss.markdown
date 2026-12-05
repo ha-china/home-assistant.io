@@ -1,55 +1,55 @@
 ---
-description: Instructions on how to integrate Fluss+ devices within Home Assistant.
+description: 如何在 Home Assistant 中集成 Fluss+ 设备的说明。
 ha_release: 2026.1
 ha_domain: fluss
 ---
 
-The **Fluss+** {% term integration %} allows you to control [Fluss+](https://fluss.io/) devices through Home Assistant. Fluss turns your phone into a remote key that can open your garage, your gate, your door or even the parking at your office - giving you complete control. The Home Assistant integration allows you to trigger Fluss+ devices via Wi-Fi to open or close a connected motor device.
+**Fluss+** {% term integration %} 允许您通过 Home Assistant 控制 [Fluss+](https://fluss.io/) 设备。Fluss 将您的手机变成一把远程钥匙，可以打开您的车库、大门、房门，甚至办公室的停车场——让您完全掌控。Home Assistant 集成允许您通过 Wi-Fi 触发 Fluss+ 设备，以打开或关闭已连接的电机设备。
 
-## Prerequisites
+## 先决条件
 
-- A Fluss+ device [physically connected to your appliance](https://support.fluss.io/portal/en/kb/articles/fluss-installation-guide), for example a garage door opener.
-- A Fluss+ device [claimed](https://support.fluss.io/portal/en/kb/articles/claiming-a-fluss) and [connected to Wi-Fi](https://support.fluss.io/portal/en/kb/articles/how-to-connect-the-fluss-to-wi-fi).
-- An [API key](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus) for your Fluss+ device.
-- A [Home Assistant instance](/installation/) set up and running.
-- _(Optional)_ [Remote access](/link/) to reach your Fluss+ device from anywhere.
+- 一个已[物理连接到您的电器](https://support.fluss.io/portal/en/kb/articles/fluss-installation-guide)的 Fluss+ 设备，例如车库门开门器。
+- 一个已[认领](https://support.fluss.io/portal/en/kb/articles/claiming-a-fluss)并[连接到 Wi-Fi](https://support.fluss.io/portal/en/kb/articles/how-to-connect-the-fluss-to-wi-fi)的 Fluss+ 设备。
+- 用于您的 Fluss+ 设备的 [API 密钥](https://support.fluss.io/portal/en/kb/articles/how-to-get-an-api-key-on-fluss-plus)。
+- 一个已设置并运行的 [Home Assistant 实例](/installation/)。
+- _（可选）_ [远程访问](/link/)，以便从任何地方访问您的 Fluss+ 设备。
 
 {% important %}
-Enabling remote access to your Home Assistant instance—via port forwarding, tunnels, DuckDNS, or any other method—exposes your system to the internet. It increases the risk of unauthorized access, security breaches, or compromise of connected devices, including your Fluss+ controls.
+为您的 Home Assistant 实例启用远程访问——无论是通过端口转发、隧道、DuckDNS 还是任何其他方法——都会将您的系统暴露到互联网。这会增加未经授权访问、安全入侵或已连接设备（包括您的 Fluss+ 控制装置）遭到入侵的风险。
 
-We are not responsible for any security issues, data loss, unauthorized control of your devices, property damage, personal injury, or other consequences that may result from improper configuration, vulnerabilities, weak credentials, or external attacks.
+对于因配置不当、漏洞、弱凭据或外部攻击而可能导致的任何安全问题、数据丢失、设备未经授权控制、财产损失、人身伤害或其他后果，我们概不负责。
 
-Set up remote access only if you fully understand the risks and have implemented strong security measures, such as HTTPS, multi-factor authentication, IP banning, regular updates, and preferably a VPN or [Home Assistant Link](/link/) instead of direct exposure.
+只有在您完全了解风险并已实施强安全措施（例如 HTTPS、多因素认证、IP 封禁、定期更新，并且最好使用 VPN 或 [Home Assistant Link](/link/) 而不是直接暴露）时，才应设置远程访问。
 
-Proceed entirely at your own risk. If in doubt, keep Home Assistant local-only and avoid exposing it remotely.
+请完全自行承担风险。如有疑问，请让 Home Assistant 仅在本地运行，避免将其暴露到远程。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-Every Fluss+ device is exposed as a [button](#button). If the device also has the open/close status sensor installed, a [cover](#cover) entity is added alongside the button.
+每个 Fluss+ 设备都会呈现为一个 [按钮](#button)。如果该设备还安装了开/关状态传感器，则会在按钮旁边添加一个 [cover](#cover) 实体。
 
-### Button
+### 按钮
 
-A button in Home Assistant represents a Fluss device you have access to. You can press the button for a certain device via Wi-Fi, and it will then send a command to the connected device (like a garage door opener).
+Home Assistant 中的按钮代表您有权访问的 Fluss 设备。您可以通过 Wi-Fi 按下某个设备对应的按钮，然后它会向已连接的设备（例如车库门开门器）发送命令。
 
-#### Example
+#### 示例
 
-If you have access to three devices in the Fluss+ app, named "Home Garage Door," "Front Gate," and "Office Park," Home Assistant will display three buttons, each labeled with the corresponding device name. Pressing the "Home Garage Door" button sends a command to the Fluss+ device connected to your garage door opener, which will then trigger the motor to open / close. The same applies to the other devices.
+如果您在 Fluss+ 应用中有权访问三个设备，名称分别为“Home Garage Door”、“Front Gate”和“Office Park”，Home Assistant 将显示三个按钮，每个按钮都用对应的设备名称标注。按下“Home Garage Door”按钮会向连接到您的车库门开门器的 Fluss+ 设备发送命令，然后该设备会触发电机打开/关闭。其他设备也是如此。
 
 ### Cover
 
-If your Fluss+ device reports a status sensor (open or closed state of the connected motor), Home Assistant creates a cover entity for it with the **Garage** device class. You can open and close the cover from the Home Assistant UI or from automations and see its current state.
+如果您的 Fluss+ 设备上报状态传感器（已连接电机的打开或关闭状态），Home Assistant 会为其创建一个带有 **Garage** 设备类别的 cover 实体。您可以从 Home Assistant UI 或自动化中打开和关闭该 cover，并查看其当前状态。
 
-If you don't have a sensor installed yet and would like to see the open or closed status of your device, see the [Fluss+ sensor installation guide](https://support.fluss.io/portal/en/kb/articles/sensor-set-up-instructions).
+如果您尚未安装传感器，并希望查看设备的打开或关闭状态，请参阅 [Fluss+ 传感器安装指南](https://support.fluss.io/portal/en/kb/articles/sensor-set-up-instructions)。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Fluss+ cloud API every 30 minutes for updated device status. After you open or close a cover, the integration also schedules an additional status refresh, so the entity state catches up without waiting for the next scheduled poll. This ensures the entity reflects its new position without waiting for the next scheduled poll.
+该集成 {% term polling polls %} Fluss+ 云 API，每 30 分钟获取一次更新的设备状态。在您打开或关闭某个 cover 后，该集成还会安排一次额外的状态刷新，因此实体状态无需等待下一次计划轮询即可跟上。这确保实体无需等待下一次计划轮询即可反映其新位置。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

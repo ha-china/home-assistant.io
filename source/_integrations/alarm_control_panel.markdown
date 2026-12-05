@@ -1,44 +1,44 @@
 ---
-description: Connect your home alarm system to Home Assistant for automated arming, disarming, and instant notifications when the alarm triggers.
+description: 将家中的报警系统连接到 Home Assistant，实现自动布防、撤防，以及在报警触发时即时通知。
 ha_release: 0.7.3
 ha_domain: alarm_control_panel
 related:
   - docs: /integrations/manual/
-    title: Manual alarm
+    title: 手动报警
   - docs: /integrations/template/#alarm-control-panel
-    title: Template alarm
+    title: 模板报警
 ---
 
-The **Alarm control panel** {% term integration %} brings your home alarm system into Home Assistant. Whether you have a professionally installed security system or a DIY setup, this integration gives you full control over arming and disarming from anywhere. Imagine your alarm arming itself automatically when the last person leaves the house, disarming the moment you arrive home, sending an urgent notification to your phone when the alarm triggers at 3 AM, or quietly switching to night mode when bedtime rolls around. With Home Assistant watching over your security system, you get peace of mind knowing your home protects itself.
+**报警控制面板** {% term integration %} 将家中的报警系统引入 Home Assistant。无论你使用的是专业安装的安防系统，还是自制的方案，此集成都能让你从任何地方完全掌控布防与撤防。想象一下：当最后一个人离开家时，报警系统自动布防；当你回到家的一瞬间自动撤防；当凌晨 3 点报警触发时向你手机发送紧急通知；或者在睡觉时间到来时悄然切换到夜间模式。有 Home Assistant 守护你的安防系统，你就能安心地知道家会保护自己。
 
 {% include integrations/building_block_integration.md %}
 
-## Alarm control panel states
+## 报警控制面板状态
 
-An alarm panel {% term entity %} reflects the current state of your alarm system. Not every alarm panel supports every state or every arming mode. Home Assistant shows only the modes your hardware provides.
+报警面板 {% term entity %} 反映你家报警系统的当前状态。并非每个报警面板都支持所有状态或所有布防模式。Home Assistant 只显示你的硬件所提供的模式。
 
-Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+每一项显示的是你在 Home Assistant 界面中看到的标签，随后是 Home Assistant 存储该状态所用的值。如果你编写模板或在 YAML 中编辑自动化，请使用存储的状态值。
 
-- **Disarmed** (`disarmed`): The alarm is off. Sensors are not being monitored.
-- **Armed home** (`armed_home`): Perimeter protection while you are inside. Doors and windows are monitored, but interior motion sensors are ignored so you move freely around the house.
-- **Armed away** (`armed_away`): Full protection for when nobody is home. All sensors (perimeter and interior) are active.
-- **Armed night** (`armed_night`): Similar to home mode, but tuned for sleeping. Typically covers perimeter sensors and selected interior zones while leaving bedroom areas free.
-- **Armed vacation** (`armed_vacation`): Extended away protection for longer trips. Some systems enable additional monitoring or alerts in this mode.
-- **Armed custom bypass** (`armed_custom_bypass`): Armed with one or more zones deliberately skipped. Useful when you want to leave a specific door or window open while arming the rest of the system.
-- **Arming** (`arming`): The alarm is counting down its exit delay. You have a short window to leave the house before monitoring begins.
-- **Pending** (`pending`): The alarm detected a sensor trip and is counting down its entry delay. You have a short window to disarm before the alarm triggers.
-- **Triggered** (`triggered`): The alarm has gone off. Sirens, notifications, and any other alert actions are active.
-- **Disarming** (`disarming`): The alarm is in the process of being disarmed.
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **已撤防** (`disarmed`)：报警关闭。传感器未被监控。
+- **居家布防** (`armed_home`)：你身在家中时的周边防护。门窗受到监控，但室内移动传感器会被忽略，以便你在屋内自由走动。
+- **外出布防** (`armed_away`)：无人在家时的全面防护。所有传感器（周边和室内）均处于活动状态。
+- **夜间布防** (`armed_night`)：与居家模式类似，但针对睡眠进行了调整。通常覆盖周边传感器和选定的室内区域，同时让卧室区域不受监控。
+- **度假布防** (`armed_vacation`)：针对较长出行的延长外出防护。某些系统在此模式下会启用额外的监控或提醒。
+- **自定义旁路布防** (`armed_custom_bypass`)：布防时有意跳过一个或多个区域。当你希望让某一扇特定的门或窗保持打开、同时对系统其余部分布防时，这非常有用。
+- **布防中** (`arming`)：报警正在倒计时其离开延时。你有一小段时间可以离开房屋，之后监控开始。
+- **等待中** (`pending`)：报警检测到传感器触发，正在倒计时其进入延时。你有一小段时间可以撤防，之后报警触发。
+- **已触发** (`triggered`)：报警已响起。警报器、通知以及任何其他提醒动作均已激活。
+- **撤防中** (`disarming`)：报警正处于撤防过程中。
+- **不可用** (`unavailable`)：该实体当前不可用。
+- **未知** (`unknown`)：状态尚不清楚。
 
-## Using an alarm PIN code in actions
+## 在动作中使用报警 PIN 码
 
-Some alarm panels require a PIN code to arm, disarm, or both. Others work without a PIN code. If your panel requires a PIN and you omit it or enter the wrong one, the action fails silently, and the alarm stays in its current state.
+有些报警面板需要 PIN 码才能布防、撤防或两者皆需。另一些则无需 PIN 码即可工作。如果你的面板需要 PIN 而你没有提供或输入错误，动作会静默失败，报警会保持当前状态。
 
-1. Check your alarm integration's documentation to find out whether a PIN is required for arming, disarming, or both.
-2. In your automation or script, add the alarm action.
-3. If a PIN is needed, under **Data**, add `code` with your PIN:
+1. 查阅你的报警集成文档，了解布防、撤防或两者是否需要 PIN 码。
+2. 在你的自动化或脚本中，添加报警动作。
+3. 如果需要 PIN 码，请在 **数据** 下添加 `code` 并填入你的 PIN：
 
    ```yaml
    actions:
@@ -49,34 +49,34 @@ Some alarm panels require a PIN code to arm, disarm, or both. Others work withou
          code: "1234"
    ```
 
-## About the "Changed by" attribute
+## 关于“Changed by”属性
 
-If your alarm panel supports it, the **Changed by** (`changed_by`) attribute tells you _who_ last changed the alarm state. This is the name or identifier reported by your alarm system, for example a person's name like "Franck Nijhof" or a key fob ID. You can use this attribute in notifications and automations to keep your household informed about who armed or disarmed the alarm.
+如果你的报警面板支持，**Changed by**（`changed_by`）属性会告诉你 _谁_ 最后一次更改了报警状态。这是你的报警系统所报告的名称或标识符，例如人名“Franck Nijhof”或钥匙扣 ID。你可以在通知和自动化中使用此属性，让你的家人了解是谁布防或撤防了报警。
 
-## Alarm automation examples
+## 报警自动化示例
 
-The real power of this integration is combining triggers and conditions into automations that protect your home without you having to think about it. Here are a few ideas to get you started.
+此集成的真正强大之处在于将触发器和条件组合成自动化，让家在你无需操心的情况下得到保护。以下是一些帮你上手的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: arm the alarm when everyone leaves
+### 自动化：所有人都离开时布防
 
-When the last person leaves the house, arm the alarm in away mode automatically. No more wondering whether you remembered to set the alarm after rushing out the door.
+当最后一个人离开家时，自动以外出模式布防。再也不用担心匆匆出门后是否记得设置报警。
 
-- **Trigger**: Zone left
-  - **Target**: Alex
-  - **Zone**: Home
-- **Trigger**: Zone left
-  - **Target**: Jamie
-  - **Zone**: Home
-- **Condition**: Not
-  - **Condition**: Is in zone
-    - **Target**: Alex, Jamie
-    - **Zone**: Home
-- **Action**: Arm alarm away
-  - **Target**: Home alarm
+- **触发器**：离开地理位置区域
+  - **目标**：Alex
+  - **地理位置区域**：家
+- **触发器**：离开地理位置区域
+  - **目标**：Jamie
+  - **地理位置区域**：家
+- **条件**：非
+  - **条件**：在区域内
+    - **目标**：Alex、Jamie
+    - **地理位置区域**：家
+- **动作**：报警外出布防
+  - **目标**：家用报警
 
-{% details "YAML example for arming when everyone leaves" %}
+{% details "所有人离开时布防的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,18 +110,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: disarm when you arrive home
+### 自动化：到家时撤防
 
-When you pull into the driveway, Home Assistant recognizes you are home and disarms the alarm. You walk through the front door without fumbling for a keypad or app.
+当你把车开进车道时，Home Assistant 识别到你已到家并撤防报警。你可以径直从前门走进来，无需摸索键盘或 App。
 
-- **Trigger**: Zone entered
-  - **Target**: Alex
-  - **Zone**: Home
-- **Action**: Disarm alarm
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **触发器**：进入地理位置区域
+  - **目标**：Alex
+  - **地理位置区域**：家
+- **动作**：撤防报警
+  - **目标**：家用报警
+  - **代码**：`1234`
 
-{% details "YAML example for disarming on arrival" %}
+{% details "到家时撤防的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -142,15 +142,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send an urgent notification when the alarm triggers
+### 自动化：报警触发时发送紧急通知
 
-If the alarm goes off, you want to know immediately, even if you are on the other side of town. This automation sends a critical notification to your phone the instant the alarm triggers.
+如果报警响起，你会希望立刻知道，哪怕你人在城市的另一头。此自动化会在报警触发的那一刻向你的手机发送一条关键通知。
 
-- **Trigger**: Alarm triggered
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：报警触发
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for an alarm trigger notification" %}
+{% details "报警触发通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -174,16 +174,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: arm in night mode at bedtime
+### 自动化：就寝时切换到夜间模式
 
-When bedtime arrives, switch the alarm to night mode so perimeter sensors stay active while you move freely inside the house.
+当就寝时间到来时，将报警切换到夜间模式，让周边传感器保持活动状态，同时你可以自由地在屋内走动。
 
-- **Trigger**: Time
-  - **At time**: `23:00`
-- **Action**: Arm alarm night
-  - **Target**: Home alarm
+- **触发器**：时间
+  - **时间**：`23:00`
+- **动作**：报警夜间布防
+  - **目标**：家用报警
 
-{% details "YAML example for arming at bedtime" %}
+{% details "就寝时布防的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -199,16 +199,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify the household who disarmed the alarm
+### 自动化：通知家人是谁撤防了报警
 
-If your alarm panel reports who made the change, you get a notification telling you exactly who disarmed the system. Handy for families who want to know when the kids got home, or for keeping a log of who opened up the house.
+如果你的报警面板会报告是谁做出了更改，你就能收到一条通知，准确告知你是谁撤防了系统。对于想知道孩子何时到家的家庭来说很方便，也便于记录是谁打开了房屋。
 
-- **Trigger**: Alarm disarmed
-- **Action**: Send a notification
-  - **Title**: `Alarm disarmed`
-  - **Message**: `The alarm was disarmed by {{ state_attr( 'alarm_control_panel.home_alarm', 'changed_by') }}.`
+- **触发器**：报警撤防
+- **动作**：发送通知
+  - **标题**：`Alarm disarmed`
+  - **消息**：`The alarm was disarmed by {{ state_attr( 'alarm_control_panel.home_alarm', 'changed_by') }}.`
 
-{% details "YAML example for a changed-by notification" %}
+{% details "changed-by 通知的 YAML 示例" %}
 
 {% example %}
 automation: |

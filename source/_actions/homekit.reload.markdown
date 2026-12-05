@@ -1,66 +1,66 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: homekit.reload
 domain: homekit
-description: "Reloads HomeKit and reprocesses the YAML configuration."
+description: "重新加载 HomeKit 并重新处理 YAML 配置。"
 related_actions:
   - homekit.reset_accessory
   - homekit.unpair
 ---
 
-The **HomeKit Bridge: Reload** action reloads the HomeKit Bridge integration and reprocesses its YAML configuration. Use it after you change YAML-defined HomeKit settings and want Home Assistant to apply those changes without a restart.
+**HomeKit Bridge: Reload**（HomeKit Bridge：重新加载）动作会重新加载 HomeKit Bridge 集成，并重新处理其 YAML 配置。当您更改了以 YAML 定义的 HomeKit 设置，并希望 Home Assistant 在不重启的情况下应用这些更改时，可以使用此动作。
 
-This action only reloads HomeKit instances that are defined in YAML. It does not change instances you manage from the UI.
+此动作仅重新加载在 YAML 中定义的 HomeKit 实例。它不会更改您在 UI 中管理的实例。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomeKit Bridge: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create**（创建）来新建一个。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加触发器。脚本不需要触发器。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **HomeKit Bridge: Reload**。
+6. 选择 **Save**（保存）。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homekit.reload`:
+在 YAML 中，此动作写作 `homekit.reload`：
 
 {% example %}
 action: |
   action: homekit.reload
 {% endexample %}
 
-This reloads HomeKit and reprocesses your YAML configuration.
+这将重新加载 HomeKit 并重新处理您的 YAML 配置。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Only an administrator account can run this action.
-- This action reloads YAML-defined HomeKit instances only. Instances you create in the UI are not changed.
-- If you have not changed your YAML, running this action does not make any visible changes.
+- 只有管理员账户才能运行此动作。
+- 此动作仅重新加载以 YAML 定义的 HomeKit 实例。您在 UI 中创建的实例不会被更改。
+- 如果您没有更改过 YAML，运行此动作不会产生任何可见的变化。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: reload HomeKit after a scheduled YAML sync
+### 自动化：在定时 YAML 同步后重新加载 HomeKit
 
-If another process updates your HomeKit YAML before a set time, you can schedule this action so Home Assistant picks up those changes automatically.
+如果另一个进程在设定时间之前更新了您的 HomeKit YAML，您可以调度此动作，让 Home Assistant 自动获取这些更改。
 
-- **Trigger**: Time
-  - **At time**: `03:05`
-- **Action**: HomeKit Bridge: Reload
+- **触发器**：时间
+  - **At time**（在时间）：`03:05`
+- **动作**：HomeKit Bridge: Reload
 
 {% details "YAML example for reloading HomeKit after a scheduled sync" %}
 

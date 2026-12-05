@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate Amazon Web Services with Home Assistant.
+description: 将 Amazon Web Services 与 Home Assistant 集成的说明。
 ha_release: '0.91'
 ha_domain: aws
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **AWS** {% term integration %} provides a single place to interact with [Amazon Web Services](https://aws.amazon.com/). Currently it provides a notification platform that can send a message to [AWS SQS](https://aws.amazon.com/sqs/), [AWS SNS](https://aws.amazon.com/sns/), or invoke [AWS Lambda](https://aws.amazon.com/lambda/) functions.
+**AWS** {% term integration %} 集成提供了一个与 [Amazon Web Services](https://aws.amazon.com/) 交互的统一入口。目前它提供了一个通知平台，可以向 [AWS SQS](https://aws.amazon.com/sqs/)、[AWS SNS](https://aws.amazon.com/sns/) 发送消息，或调用 [AWS Lambda](https://aws.amazon.com/lambda/) 函数。
 
-## Setup
+## 设置
 
-You have to have an AWS account to use Amazon Web Services, create one [here](https://aws.amazon.com/free/) with a 12 months free tier benefit. Even in the first 12-months, you may still be billed if you use more resources than offered in the free tier. We advise you to monitor your costs in the [AWS Billing Console](https://console.aws.amazon.com/billing/) closely. You can read the [Control your AWS costs](https://aws.amazon.com/getting-started/hands-on/control-your-costs-free-tier-budgets/) guide for more information.
+使用 Amazon Web Services 需要拥有一个 AWS 账户，可以在[这里](https://aws.amazon.com/free/)创建一个并享受 12 个月的免费套餐优惠。即使在最初的 12 个月内，如果您使用的资源超出了免费套餐提供的额度，仍可能会被收费。我们建议您在 [AWS Billing Console](https://console.aws.amazon.com/billing/) 中密切关注您的费用。您可以阅读[控制您的 AWS 成本](https://aws.amazon.com/getting-started/hands-on/control-your-costs-free-tier-budgets/)指南了解更多信息。
 
-The `lambda`, `sns`, `sqs`, and `events` services, used in the `aws` integration, all provide an **Always Free** tier for all users even after the 12-month period. The general usage in Home Automation will most likely not reach the free tier limit. Please read [Lambda Pricing](https://aws.amazon.com/lambda/pricing/), [SNS Pricing](https://aws.amazon.com/sns/pricing/), [SQS Pricing](https://aws.amazon.com/sqs/pricing/), and [EventBridge Pricing](https://aws.amazon.com/eventbridge/pricing/) for more details.
+`aws` 集成中使用的 `lambda`、`sns`、`sqs` 和 `events` 服务，都为所有用户提供**永久免费**（Always Free）套餐，即使在 12 个月期限之后也是如此。家庭自动化中的一般使用很可能不会达到免费套餐的限制。请阅读 [Lambda 定价](https://aws.amazon.com/lambda/pricing/)、[SNS 定价](https://aws.amazon.com/sns/pricing/)、[SQS 定价](https://aws.amazon.com/sqs/pricing/)和 [EventBridge 定价](https://aws.amazon.com/eventbridge/pricing/)了解更多详情。
 
-The `aws` integration is using [botocore](https://botocore.amazonaws.com/v1/documentation/api/latest/index.html) to communicate with Amazon Web Services, which is also used by the [AWS Command Client Interface](https://aws.amazon.com/cli/) tool. Therefore, `aws` shares the same credential and profiles with `awscli` tool. Please read [Configuring the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) to learn how to get access keys and how to manage them on your local system securely.
+`aws` 集成使用 [botocore](https://botocore.amazonaws.com/v1/documentation/api/latest/index.html) 与 Amazon Web Services 通信，[AWS Command Client Interface](https://aws.amazon.com/cli/) 工具也使用它。因此，`aws` 与 `awscli` 工具共享相同的凭证和配置文件。请阅读[配置 AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html) 了解如何获取访问密钥以及如何在本地系统上安全管理它们。
 
-## Configuration
+## 配置
 
-To use the `aws` integration and the `notify` platform in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 `aws` 集成和 `notify` 平台，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -35,75 +35,75 @@ aws:
       region_name: us-east-1
 ```
 
-### Configuration for credentials
+### 凭证配置
 
 {% configuration %}
 name:
-  description: Give your AWS credential a name, so that you can refer it in other AWS platforms.
+  description: 为您的 AWS 凭证指定一个名称，以便在其他 AWS 平台中引用它。
   required: true
   type: string
 aws_access_key_id:
-  description: Your AWS Access Key ID. If provided, you must also provide an `aws_secret_access_key` and must **not** provide a `profile_name`. Required if `aws_secret_access_key` is provided.
+  description: 您的 AWS Access Key ID。如果提供此项，则还必须提供 `aws_secret_access_key`，并且**不得**提供 `profile_name`。如果提供了 `aws_secret_access_key`，则此项为必填。
   required: false
   type: string
 aws_secret_access_key:
-  description: Your AWS Secret Access Key. If provided, you must also provide an `aws_access_key_id` and must **not** provide a `profile_name`. Required if `aws_access_key_id` is provided.
+  description: 您的 AWS Secret Access Key。如果提供此项，则还必须提供 `aws_access_key_id`，并且**不得**提供 `profile_name`。如果提供了 `aws_access_key_id`，则此项为必填。
   required: false
   type: string
 profile_name:
-  description: A credentials profile name.
+  description: 凭证配置文件的名称。
   required: false
   type: string
 validate:
-  description: Whether validate credential before use. Validate credential needs `IAM.GetUser` permission.
+  description: 是否在使用前验证凭证。验证凭证需要 `IAM.GetUser` 权限。
   required: false
   default: true
   type: boolean
 {% endconfiguration %}
 
-### Configuration for notify
+### notify 配置
 
 {% configuration %}
 service:
-  description: Amazon Web Services will be used for notification. You can choose from `lambda`, `sns`, or `sqs`.
+  description: 用于通知的 Amazon Web Services 服务。可以选择 `lambda`、`sns` 或 `sqs`。
   required: true
   type: string
 region_name:
-  description: The region identifier to connect to, for example, `us-east-1`.
+  description: 要连接的区域标识符，例如 `us-east-1`。
   required: true
   type: string
 credential_name:
-  description: A reference to an `aws` credential. Notify platform will use the `default profile` defined in `~/.aws` if none of `credential_name`, `aws_access_key_id`, or `profile_name` was given.
+  description: 对某个 `aws` 凭证的引用。如果未提供 `credential_name`、`aws_access_key_id` 或 `profile_name` 中的任何一项，通知平台将使用 `~/.aws` 中定义的 `default profile`。
   required: false
   type: string
 aws_access_key_id:
-  description: Your AWS Access Key ID. If provided, you must also provide an `aws_secret_access_key`.
+  description: 您的 AWS Access Key ID。如果提供此项，则还必须提供 `aws_secret_access_key`。
   required: false
   type: string
 aws_secret_access_key:
-  description: Your AWS Secret Access Key. If provided, you must also provide an `aws_access_key_id`. Required if aws_access_key_id is provided.
+  description: 您的 AWS Secret Access Key。如果提供此项，则还必须提供 `aws_access_key_id`。如果提供了 aws_access_key_id，则此项为必填。
   required: false
   type: string
 profile_name:
-  description: A credentials profile name.
+  description: 凭证配置文件的名称。
   required: false
   type: string
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 context:
-  description: An optional dictionary you can provide to pass custom context through to the notification handler.
+  description: 一个可选的字典，您可以提供它以将自定义上下文传递给通知处理程序。
   required: false
   type: string
 {% endconfiguration %}
 
-## Lambda notify usage
+## Lambda 通知用法
 
-AWS Lambda is a notification platform and thus can be controlled by calling the `notify` action [as described here](/integrations/notify/). It will invoke a Lambda for all targets given in the notification payload. A target can be formatted as a function name, an entire ARN ([Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)) or a partial ARN. For more information, please see the [botocore documentation](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/lambda/client/invoke.html).
+AWS Lambda 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会为通知负载中给出的所有目标调用一个 Lambda 函数。目标可以格式化为函数名、完整的 ARN（[Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)）或部分 ARN。更多信息请参阅 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/lambda/client/invoke.html)。
 
-The Lambda event payload will contain everything passed in the action payload. Here is an example payload that would be sent to Lambda:
+Lambda 事件负载将包含动作负载中传递的所有内容。以下是一个将发送到 Lambda 的负载示例：
 
 ```json
 {
@@ -116,7 +116,7 @@ The Lambda event payload will contain everything passed in the action payload. H
 }
 ```
 
-The context will look like this:
+上下文将如下所示：
 
 ```json
 {
@@ -127,37 +127,37 @@ The context will look like this:
 }
 ```
 
-## SNS notify usage
+## SNS 通知用法
 
-AWS SNS is a notification platform and thus can be controlled by calling the `notify` action [as described here](/integrations/notify/). It will publish a message to all targets given in the notification payload. A target must be a SNS topic or endpoint ARN ([Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)). For more information, please see the [botocore documentation](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sns/client/publish.html).
+AWS SNS 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会向通知负载中给出的所有目标发布一条消息。目标必须是 SNS 主题或端点 ARN（[Amazon Resource Name](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html)）。更多信息请参阅 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sns/client/publish.html)。
 
-If one exists, the SNS Subject will be set to the title. All attributes from the payload, except the message, will be sent as stringified message attributes.
+如果存在 SNS Subject，它将被设置为标题。负载中除消息之外的所有属性都将作为字符串化的消息属性发送。
 
-### Setting up SNS within AWS
+### 在 AWS 中设置 SNS
 
-- Log into your AWS console and under "Security and Identity", select "Identity & Access Management".
-- On the left-hand side, select "Users" then click "Create New Users". Enter a name here and then click "Create".
-- You can either download the credentials or click the arrow to display them one time.
+- 登录您的 AWS 控制台，在 "Security and Identity" 下选择 "Identity & Access Management"。
+- 在左侧选择 "Users"，然后点击 "Create New Users"。在此输入一个名称，然后点击 "Create"。
+- 您可以下载凭证，或点击箭头一次性显示它们。
 
 {% warning %}
-If you do not download them, you will lose them and will have to recreate a new user.
+如果您不下载它们，将会丢失，并且必须重新创建一个新用户。
 {% endwarning %}
 
-- Copy/Paste the two keys that are shown here in your {% term "`configuration.yaml`" %} file.
-- On the left-hand side of the screen go back to "Users" and select the user you just created. On the "Permissions" tab click the "Attach Policy" icon. Search for "SNS" and attach the policy "AmazonSNSFullAccess".
-- Back to the AWS Console you now need to find "SNS" and click in to that service. It is under the Mobile Services group.
-- On the left-hand side, select "Topics" then "Create new topic".
-- Choose a Topic Name and Display Name.
-- Now check the box next to the Topic you just created and under Actions, select "Subscribe to topic".
-- In the box that pops up, select the Protocol = SMS and enter in the phone number next to "Endpoint" you wish to SMS. Now click "Create".
-- Repeat for additional numbers.
-- Back in the "Users" section you will see a long alphanumeric line that starts with "arn:" and ends with the Topic Name you choose previously. This is what your "target" in Home Assistant will be.
+- 将此处显示的两个密钥复制/粘贴到您的 {% term "`configuration.yaml`" %} 文件中。
+- 在屏幕左侧返回 "Users"，选择您刚创建的用户。在 "Permissions" 选项卡中点击 "Attach Policy" 图标。搜索 "SNS" 并附加 "AmazonSNSFullAccess" 策略。
+- 回到 AWS 控制台，您现在需要找到 "SNS" 并点击进入该服务。它位于 Mobile Services 组下。
+- 在左侧选择 "Topics"，然后选择 "Create new topic"。
+- 选择一个主题名称（Topic Name）和显示名称（Display Name）。
+- 现在勾选您刚创建的主题旁边的复选框，在 Actions 下选择 "Subscribe to topic"。
+- 在弹出的框中，选择 Protocol = SMS，并在 "Endpoint" 旁边输入您希望发送短信的电话号码。然后点击 "Create"。
+- 对其他号码重复上述步骤。
+- 回到 "Users" 部分，您会看到一行以 "arn:" 开头、以您之前选择的主题名称结尾的长字母数字字符串。这就是您在 Home Assistant 中的 "target"（目标）。
 
-## SQS Notify Usage
+## SQS 通知用法
 
-AWS SQS is a notification platform and thus can be controlled by calling the `notify` action [as described here](/integrations/notify/). It will publish a message to the queue for all targets given in the notification payload. A target must be a SQS topic URL. For more information, please see the [SQS documentation](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-message-identifiers.html) and [botocore documentation](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sqs/client/send_message.html)
+AWS SQS 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会向队列发布一条消息，针对通知负载中给出的所有目标。目标必须是一个 SQS 主题 URL。更多信息请参阅 [SQS 文档](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-message-identifiers.html)和 [botocore 文档](https://botocore.amazonaws.com/v1/documentation/api/latest/reference/services/sqs/client/send_message.html)
 
-The SQS event payload will contain everything passed in the action payload. SQS payloads will be published as stringified JSON. All attributes from the payload, except message, will also be sent as stringified message attributes. Here is an example message that would be published to the SQS queue:
+SQS 事件负载将包含动作负载中传递的所有内容。SQS 负载将以字符串化的 JSON 形式发布。负载中除消息之外的所有属性也将作为字符串化的消息属性发送。以下是一个将发布到 SQS 队列的消息示例：
 
 ```json
 {
@@ -169,13 +169,13 @@ The SQS event payload will contain everything passed in the action payload. SQS 
   "message": "Hello world!"
 }
 ```
-## EventBridge Notify Usage
+## EventBridge 通知用法
 
-AWS EventBridge is a notification platform and thus can be controlled by calling the `notify` action [as described here](/integrations/notify/). It will publish a message to the event bus for all targets given in the notification payload. A target must be a name of an event bus accessible by the given credentials. A target is not required, and the default event bus will be used if none are specified. For more information, please see the [EventBridge documentation](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html) and [botocore documentation](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/events/client/put_events.html)
+AWS EventBridge 是一个通知平台，因此可以通过调用 `notify` 动作来控制它，[如这里所述](/integrations/notify/)。它会向事件总线发布一条消息，针对通知负载中给出的所有目标。目标必须是给定凭证可访问的事件总线的名称。目标不是必需的，如果未指定任何目标，将使用默认事件总线。更多信息请参阅 [EventBridge 文档](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html)和 [botocore 文档](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/events/client/put_events.html)
 
-There are two options for generating the event detail based on the action payload. If the `detail` attribute is specified, then its value will be serialized as a JSON object and used for the event detail. If the attribute is not specified, then the value of the `message` attribute is serialized as a simple JSON object with a single key named `message` and the value of the message supplied to the action.
+根据动作负载生成事件详情有两种方式。如果指定了 `detail` 属性，则其值将被序列化为 JSON 对象并用作事件详情。如果未指定该属性，则 `message` 属性的值将被序列化为一个简单的 JSON 对象，其中包含一个名为 `message` 的键，其值为提供给动作的消息。
 
-Here are a couple of examples showing the action input and corresponding API entry:
+以下是几个展示动作输入及对应 API 条目的示例：
 
 ```jsonc
 // Service call payload

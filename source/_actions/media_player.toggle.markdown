@@ -1,34 +1,34 @@
 ---
-title: "Toggle media player"
+title: "切换媒体播放器"
 action: media_player.toggle
 domain: media_player
-description: "Toggles a media player on or off."
+description: "打开或关闭媒体播放器。"
 related_actions:
   - media_player.turn_on
   - media_player.turn_off
 ---
 
-Use this action to toggle a media player, turning it on if it is off and off if it is on.
+使用此动作切换媒体播放器：如果它处于关闭状态则打开，如果处于打开状态则关闭。
 
 {% include actions/ui_header.md %}
 
-To toggle a media player from an automation or a script:
+要从自动化或脚本中切换媒体播放器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to toggle.
-6. From the actions shown for that target, select **Toggle media player**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要切换的媒体播放器。
+6. 从该目标显示的动作中，选择 **Toggle media player**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.toggle`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,30 +37,30 @@ action: |
     entity_id: media_player.living_room
 {% endexample %}
 
-This toggles `media_player.living_room` between on and off.
+这会在打开和关闭之间切换 `media_player.living_room`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with media players that support being turned on and off.
+- 此动作仅支持可被打开和关闭的媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: toggle the speaker with a button
+### 自动化：用按钮切换音箱
 
-Toggle a media player each time you press a button.
+每次按下按钮时切换媒体播放器。
 
-- **Trigger**: State changed
-  - **Entity**: Toggle speaker helper
-- **Action**: Toggle media player
-  - **Target**: Living room speaker
+- **触发器**：状态已更改
+  - **实体**：Toggle speaker 辅助元素
+- **动作**：切换媒体播放器
+  - **目标**：客厅音箱
 
 {% details "Show example YAML" %}
 

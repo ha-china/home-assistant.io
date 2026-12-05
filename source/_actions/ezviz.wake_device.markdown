@@ -1,31 +1,31 @@
 ---
-title: "Wake camera"
+title: "唤醒摄像头"
 action: ezviz.wake_device
 domain: ezviz
-description: "Wakes an EZVIZ camera from sleep mode."
+description: "将处于睡眠模式的 EZVIZ 摄像头唤醒。"
 ---
 
-Use this action to wake an EZVIZ camera that is in sleep mode. This is especially useful for battery-powered cameras, which go to sleep to save power and need to be woken before they can stream or respond.
+使用此动作唤醒处于睡眠模式的 EZVIZ 摄像头。这对于电池供电的摄像头尤其有用，因为它们会进入睡眠以节省电量，在能够进行视频流传输或响应之前需要先被唤醒。
 
 {% include actions/ui_header.md %}
 
-To wake a camera from an automation or a script:
+要从自动化或脚本中唤醒摄像头：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity you want to control.
-6. From the actions shown for that target, under **EZVIZ**, select **Wake camera**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要控制的区域、楼层、设备、标签或实体（entity）。
+6. 在该目标显示的动作中，在 **EZVIZ** 下，选择 **Wake camera**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ezviz.wake_device`. A basic example looks like this:
+在 YAML 中，此动作写作 `ezviz.wake_device`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -34,26 +34,26 @@ action: |
     entity_id: camera.front_door
 {% endexample %}
 
-This wakes `camera.front_door`.
+这会唤醒 `camera.front_door`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 需要了解的信息
 
-- A battery-powered camera will not report fresh data while it is asleep. Wake it first if you need an up-to-date snapshot or stream.
-- The camera returns to sleep mode on its own after a period of inactivity to preserve battery life.
+- 电池供电的摄像头在睡眠期间不会上报新数据。如果您需要最新的快照或视频流，请先将其唤醒。
+- 摄像头会在一段时间无活动后自动返回睡眠模式，以延长电池续航。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: wake the camera before a snapshot
+### 自动化：在拍摄快照前唤醒摄像头
 
-Use this automation to wake a battery camera right before taking a snapshot, so the image is current.
+使用此自动化在拍摄快照前立即唤醒电池摄像头，以确保图像是最新的。
 
 - **Trigger**: State changed
   - **Entity**: Doorbell sensor

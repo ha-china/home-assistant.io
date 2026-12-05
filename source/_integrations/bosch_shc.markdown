@@ -1,215 +1,215 @@
 ---
-description: Integrate Bosch SHC.
+description: 集成 Bosch SHC。
 ha_release: 2021.6
 ha_domain: bosch_shc
 ---
 
-The **Bosch SHC** {% term integration %} allows you to connect your [Bosch Smart Home Controller](https://www.bosch-smarthome.com) to Home Assistant to control and monitor your Bosch Smart Home devices.
-Use case: combine your door and window contacts with your covers and switches to build a home security and comfort setup that reacts to what's actually happening in your home.
+**Bosch SHC** {% term integration %} 允许您将 [Bosch Smart Home Controller](https://www.bosch-smarthome.com) 连接到 Home Assistant，以控制和监控您的 Bosch Smart Home 设备。
+使用场景：将门窗接触传感器与窗帘（cover）和开关结合，构建一套家庭安防与舒适设置，对家中实际发生的情况做出反应。
 
-## Supported devices
+## 支持的设备
 
-The integration supports devices connected to a Bosch Smart Home Controller, including:
+该集成支持连接到 Bosch Smart Home Controller 的设备，包括：
 
-- Door/Window Contacts and Door/Window Contact II
-- Motion Detectors
-- Smoke Detectors
-- Thermostats and Room Thermostats
+- 门窗接触传感器和门窗接触传感器 II
+- 运动探测器
+- 烟雾探测器
+- 温控器和室内温控器
 - Twinguard
-- Smart Plugs and Smart Plug Compact
-- Light Switches
-- Shutter Controls
-- Micromodule Shutter Controls and Micromodule Blinds
-- Light Control micromodule dimmers
-- Bosch Smart Home cameras (selected controls only)
+- 智能插座和智能插座 Compact
+- 灯开关
+- 百叶窗控制
+- 微型模块百叶窗控制和微型模块百叶帘
+- 灯光控制微型模块调光器
+- Bosch Smart Home 摄像头（仅限部分控制功能）
 
-The entities available for a device depend on the capabilities reported by the controller.
+设备可用的实体取决于控制器报告的能力。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration:
+设置集成之前：
 
-1. Make sure the Bosch Smart Home Controller and Home Assistant are on the same local network.
-2. Have the system password of your controller available. This is the password created during the initial setup of the controller.
-3. When Home Assistant asks for the password, press and hold the button on the controller until the LED starts flashing to allow client registration.
+1. 确保 Bosch Smart Home Controller 和 Home Assistant 位于同一本地网络。
+2. 准备好控制器的系统密码。这是控制器初始设置期间创建的密码。
+3. 当 Home Assistant 要求输入密码时，按住控制器上的按钮，直到 LED 开始闪烁，以允许客户端注册。
 
-During registration, Home Assistant generates a client certificate and key and registers them with the controller.
+在注册过程中，Home Assistant 会生成客户端证书和密钥，并将其注册到控制器。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-### Alarm control panel
+### 报警控制面板
 
-The Intrusion Detection System of your Smart Home Controller is exposed as an alarm control panel. It supports **Arm away** (full protection), **Arm home** (partial protection), **Arm custom bypass** (individual protection), and **Disarm**. No code is required.
+您 Smart Home Controller 的入侵检测系统会以报警控制面板的形式提供。它支持 **离家布防**（全面保护）、**在家布防**（部分保护）、**自定义旁路布防**（单独保护）和 **撤防**。无需代码。
 
-### Binary sensors
+### 二元传感器
 
-The binary sensor platform allows you to monitor the states of your shutter contact and battery sensors. Binary sensor devices are added for each of the following devices:
+二元传感器平台允许您监控门窗接触传感器和电池传感器的状态。会为以下每种设备添加二元传感器设备：
 
-- Shutter Contact
-- Shutter Contact II
-- Battery powered devices
+- 门窗接触传感器
+- 门窗接触传感器 II
+- 电池供电设备
 
-A room climate control also gets **Call for heat**, **Schedule override active**, **Heating break**, and **Sustainable ventilation** binary sensors.
+室内气候控制还会获得 **请求供热**、**计划覆盖生效**、**供暖间歇** 和 **可持续通风** 二元传感器。
 
-A Twinguard also gets a **Smoke** binary sensor. It turns on while that Twinguard is the source of an active smoke alarm and turns off when the alarm ends.
+Twinguard 还会获得一个 **烟雾** 二元传感器。当该 Twinguard 是活动烟雾报警的来源时，它会开启；当报警结束时，它会关闭。
 
-An Outdoor Siren gets **Acoustic alarm** and **Visual alarm** binary sensors that turn on while the siren sounds or flashes, and a **Tamper** diagnostic binary sensor.
+户外警报器会获得 **声音报警** 和 **视觉报警** 二元传感器，在警报器发声或闪烁时开启；还会获得一个 **防拆** 诊断二元传感器。
 
-Outdoor Sirens that report their power supply also get diagnostic **AC/DC error**, **Battery defect**, **Battery temperature abnormal**, and **Primary power supply outage** binary sensors that turn on while the fault is present.
+会上报电源状态的户外警报器还会获得诊断二元传感器：**交流/直流错误**、**电池故障**、**电池温度异常** 和 **主电源中断**，这些传感器会在故障存在期间开启。
 
-A Motion Detector II gets an **Occupancy** binary sensor and a **Tamper** diagnostic binary sensor that turns on when the device was tampered with.
+运动探测器 II 会获得一个 **占用** 二元传感器，以及一个 **防拆** 诊断二元传感器；当设备被拆动时，该防拆传感器会开启。
 
-A Smoke Detection System gets a **Smoke** binary sensor. It turns on while the system reports a smoke alarm, including a pre-alarm or a muted alarm, and turns off when the alarm ends.
+烟雾探测系统会获得一个 **烟雾** 二元传感器。当系统报告烟雾报警（包括预警或已静音报警）时，它会开启；当报警结束时，它会关闭。
 
-### Buttons
+### 按钮
 
-- A Smoke Detector gets a **Test alarm** button that starts the device's self-test.
-- A Motion Detector II that supports it gets a **Reset tamper** button that confirms the device is back in place and clears an active tamper alarm.
-- An Outdoor Siren gets a **Test alarm** button that fires a short alarm at the configured sound level.
-- A Smart Plug or Smart Plug Compact gets a **Reset consumption value** button that resets the accumulated energy consumption.
-- A Micromodule Dimmer with a dimmer configuration gets **Preview max brightness** and **Preview min brightness** configuration buttons that flash the connected load at that brightness, to help with calibration. They are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- 烟雾探测器会获得一个 **测试报警** 按钮，用于启动设备自检。
+- 支持该功能的运动探测器 II 会获得一个 **重置防拆** 按钮，用于确认设备已放回原位并清除活动的防拆报警。
+- 户外警报器会获得一个 **测试报警** 按钮，会以配置的音量触发短促报警。
+- 智能插座或智能插座 Compact 会获得一个 **重置用电量值** 按钮，用于重置累计能耗。
+- 具有调光器配置的微型模块调光器会获得 **预览最大亮度** 和 **预览最小亮度** 配置按钮，会以该亮度让所连接的负载闪烁，以帮助校准。它们[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Climate
+### 温控
 
-The climate platform lets you monitor and control each room's climate control. The entity is named after the room and shows the current and target temperature.
+温控平台让您监控和控制每个房间的气候控制。实体以房间命名，并显示当前温度和目标温度。
 
-- **Modes**: **Auto** follows the schedule in the Bosch Smart Home app, **Heat** holds the manual target temperature, and **Off** switches the room off. **Cool** is only available in rooms that support cooling.
-- **Presets**: **Boost** and **Eco** override the current mode temporarily. A preset is only available if the room supports it.
+- **模式**：**自动** 遵循 Bosch Smart Home 应用中的计划，**制热** 保持手动目标温度，**关闭** 会关闭房间。**制冷** 仅在支持制冷的房间中可用。
+- **预设**：**Boost** 和 **Eco** 会临时覆盖当前模式。仅当房间支持某个预设时，该预设才可用。
 
-Setting a target temperature while a room is off has no effect. Turn the room on first, or set the mode in the same action.
+当房间处于关闭状态时设置目标温度不会生效。请先将房间开启，或在同一动作中设置模式。
 
-A heating circuit also gets a climate entity named after the circuit. It shows the target temperature and whether the circuit is heating or idle, but no current temperature. **Auto** follows the schedule in the Bosch Smart Home app and **Heat** holds the manual target temperature. The target temperature range follows the limits set on the circuit.
+供暖回路还会获得一个以该回路命名的温控实体。它会显示目标温度以及该回路是在供暖还是空闲，但不显示当前温度。**自动** 遵循 Bosch Smart Home 应用中的计划，**制热** 保持手动目标温度。目标温度范围遵循在该回路上设置的限制。
 
-### Covers
+### 窗帘
 
-The cover platform allows you to control shutters, awnings, and blinds.
+窗帘平台允许您控制百叶窗、遮阳篷和百叶帘。
 
-Shutter Control and Micromodule Shutter Control devices support opening, closing, stopping, and setting the position. Micromodule Blinds additionally support opening, closing, and setting the tilt position.
+百叶窗控制和微型模块百叶窗控制设备支持打开、关闭、停止和设置位置。微型模块百叶帘还支持打开、关闭和设置倾斜位置。
 
-### Event
+### 事件
 
-- A Motion Detector or Motion Detector II gets an event entity that fires whenever the device detects motion.
-- A Smoke Detector gets an event entity that fires whenever its alarm state changes.
-- A Universal Switch or Universal Switch II gets an event entity for each key that fires short, long, and long-released presses.
+- 运动探测器或运动探测器 II 会获得一个事件实体，只要设备检测到运动就会触发。
+- 烟雾探测器会获得一个事件实体，只要其报警状态发生变化就会触发。
+- 通用开关或通用开关 II 会为每个按键获得一个事件实体，会触发短按、长按和长按释放。
 
-### Light
+### 灯光
 
-- A Light Control micromodule dimmer gets a light entity that supports turning on and off and setting the brightness.
-- A Motion Detector II gets an **Orientation light** entity that supports turning on and off and setting the brightness.
+- 灯光控制微型模块调光器会获得一个灯光实体，支持开启和关闭以及设置亮度。
+- 运动探测器 II 会获得一个 **方向灯** 实体，支持开启和关闭以及设置亮度。
 
-### Number
+### 数值
 
-The number platform lets you fine-tune numeric device settings:
+数值平台让您微调设备的数值设置：
 
-- A Micromodule Relay configured in impulse-switch mode gets a **Pulse length** value, controlling how long the relay stays closed for each trigger.
-- A Shutter Contact II gets a **Break function timeout** value (1 to 15 minutes), controlling how long an active break function stays in effect before it expires automatically. It has no effect while the break function is set to never expire.
-- A Smart Plug or Smart Plug Compact that supports energy-saving mode gets an **Energy-saving power threshold** value (0 to 3680 W), controlling the power draw below which the plug switches off automatically.
-- A Smart Plug or Smart Plug Compact gets an **Energy-saving enter duration** value (1 to 3600 seconds), controlling how long the plug stays below the power threshold before energy-saving mode is entered.
-- A Thermostat, Wall Thermostat, or Room Thermostat II that supports it gets a **Temperature offset** value, letting you correct the measured temperature within the range and step the device allows.
-- A Smart Plug or Smart Plug Compact that supports it gets an **LED brightness** value (0 to 100 %), controlling the brightness of the plug's status LED.
-- A Micromodule Dimmer that supports calibration gets a **Dimming speed** value (1 to 10), controlling how quickly the dimmer changes brightness.
-- A Thermostat II or Room Thermostat II that supports display configuration gets a **Display brightness** value (0 to 100 %) and a **Display on-time** value (0 to 3600 seconds), controlling how bright the display is and how long it stays on after a button press.
-- A Micromodule Dimmer that supports calibration gets a **Minimum brightness** and a **Maximum brightness** value (0 to 100 %), setting the lowest and highest brightness the dimmer outputs.
-- A Heating circuit gets an **Eco temperature** and a **Comfort temperature** value, setting the temperatures used by the eco and comfort levels within the range the controller allows.
+- 配置为脉冲开关模式的微型模块继电器会获得一个 **脉冲长度** 值，用于控制每次触发时继电器保持闭合的时间。
+- 门窗接触传感器 II 会获得一个 **中断功能超时** 值（1 至 15 分钟），用于控制活动的中断功能在自动到期前持续生效的时间。当该中断功能设置为永不过期时，此值无效。
+- 支持节能模式的智能插座或智能插座 Compact 会获得一个 **节能功率阈值** 值（0 至 3680 W），用于控制当功率低于该值时插座会自动关闭。
+- 智能插座或智能插座 Compact 会获得一个 **节能进入持续时间** 值（1 至 3600 秒），用于控制插座在进入节能模式前保持在功率阈值以下的时间。
+- 支持该功能的温控器、壁挂温控器或室内温控器 II 会获得一个 **温度偏移** 值，让您在设备允许的范围和步进内校正测量温度。
+- 支持该功能的智能插座或智能插座 Compact 会获得一个 **LED 亮度** 值（0 至 100 %），用于控制插座状态 LED 的亮度。
+- 支持校准的微型模块调光器会获得一个 **调光速度** 值（1 至 10），用于控制调光器改变亮度的速度。
+- 支持显示配置的温控器 II 或室内温控器 II 会获得一个 **显示亮度** 值（0 至 100 %）和一个 **显示开启时间** 值（0 至 3600 秒），用于控制显示屏的亮度以及按下按钮后保持开启的时间。
+- 支持校准的微型模块调光器会获得一个 **最小亮度** 和一个 **最大亮度** 值（0 至 100 %），用于设置调光器输出的最低和最高亮度。
+- 供暖回路会获得一个 **节能温度** 和一个 **舒适温度** 值，用于在控制器允许的范围内设置节能和舒适级别所使用的温度。
 
-### Select
+### 选择
 
-The select platform lets you choose between a set of predefined options. Select entities are added for the following devices:
+选择平台让您在一组预定义选项之间进行选择。会为以下设备添加选择实体：
 
-- Outdoor Siren: a **Siren volume** select, letting you choose between reduced, medium, or loud
-- Motion Detector II that supports it: a **Motion sensitivity** select, letting you choose between **high**, **medium**, or **low**. In YAML, the medium option is `middle`.
-- Door/Window Contact II Plus: a **Vibration sensitivity** select, letting you choose between **very high**, **high**, **medium**, **low**, or **very low**. In YAML, the options are `very_high`, `high`, `medium`, `low`, and `very_low`.
-- Smoke Detector that supports it: a **Smoke sensitivity** select, letting you choose between **high**, **medium**, or **low**. In YAML, the medium option is `middle`.
-- Thermostat II and Room Thermostat II: a **Display orientation** select, letting you choose between **Normal** and **Rotated by 180°**, and a **Displayed temperature** select, letting you choose between **Set temperature** and **Measured**. In YAML, the display orientation options are `normal` and `reversed`, and the displayed temperature options are `setpoint` and `measured`.
-- Smart Plug and Smart Plug Compact that support it: a **State after power outage** select, letting you choose between **Off**, **On**, or **Last state**. In YAML, the options are `off`, `on`, and `last_state`.
-- Micromodule Relay that supports it: a **Switch type** select, letting you choose between **None**, **Push button**, **Rocker switch**, or **No switch**. In YAML, the options are `none`, `pushbutton`, `switch`, and `no_switch`.
-- Thermostat II that supports it: a **Valve type** select (**normally closed** or **normally open**) and a **Heater type** select (**underfloor heating**, **underfloor heating low energy**, **radiator**, **passive convector**, **active convector**, or **central heating**).
-- Room Thermostat II that supports it: a **Sensor connection** select, letting you choose how an external sensor on the terminal is used: **Not used**, **Floor sensor connected**, **Floor sensor used for regulation**, **Cable temperature sensor (without regulation)**, **Cable temperature sensor (with regulation)**, **Volt-free sensor connected**, **Potential-free contact**, or **Outdoor temperature sensor**. In YAML, the options are `not_connected`, `floor_sensor_connected`, `floor_sensor_used_for_regulation`, `floor_sensor_displayed`, `floor_sensor_displayed_and_used_for_regulation`, `volt_free_sensor_connected`, `volt_free_sensor_connected_and_used_for_operation`, and `outdoor_sensor_connected`.
-- Micromodule Relay that supports it: an **Actuator type** select, letting you choose between **Normally closed**, **Normally open**, or **Unsupported**. In YAML, the options are `normally_closed`, `normally_open`, and `unsupported`.
-- Micromodule Relay that supports it: an **Output mode** select, letting you choose between **Coupled**, **Disconnected on any key press**, **Disconnected on short press**, **Disconnected on long press**, or **Unsupported**. In YAML, the options are `attached`, `detached`, `detached_short_press`, `detached_long_press`, and `unsupported`.
-- Motion Detector II that supports it: a **Sensitivity for alarm system** select and a **Sensitivity for other cases** select, each letting you choose between **High**, **Medium**, or **Low**. In YAML, the medium option is `middle`.
-- Micromodule Dimmer that supports it: a **Dimmer phase control** select, letting you choose between **Trailing edge phase cut** and **Leading edge phase cut**. In YAML, the options are `trailing` and `leading`.
-- Motion Detector II: an **Orientation light response time** select, letting you choose between **Long** and **Short**. In YAML, the options are `long` and `short`.
+- 户外警报器：一个 **警报器音量** 选择，让您在降低、中等或响亮之间选择
+- 支持该功能的运动探测器 II：一个 **运动灵敏度** 选择，让您在 **高**、**中** 或 **低** 之间选择。在 YAML 中，中等选项为 `middle`。
+- 门窗接触传感器 II Plus：一个 **振动灵敏度** 选择，让您在 **非常高**、**高**、**中**、**低** 或 **非常低** 之间选择。在 YAML 中，选项为 `very_high`、`high`、`medium`、`low` 和 `very_low`。
+- 支持该功能的烟雾探测器：一个 **烟雾灵敏度** 选择，让您在 **高**、**中** 或 **低** 之间选择。在 YAML 中，中等选项为 `middle`。
+- 温控器 II 和室内温控器 II：一个 **显示方向** 选择，让您在 **正常** 和 **旋转 180°** 之间选择；以及一个 **显示温度** 选择，让您在 **设定温度** 和 **测量温度** 之间选择。在 YAML 中，显示方向选项为 `normal` 和 `reversed`，显示温度选项为 `setpoint` 和 `measured`。
+- 支持该功能的智能插座和智能插座 Compact：一个 **断电后状态** 选择，让您在 **关闭**、**开启** 或 **最后状态** 之间选择。在 YAML 中，选项为 `off`、`on` 和 `last_state`。
+- 支持该功能的微型模块继电器：一个 **开关类型** 选择，让您在 **无**、**按钮开关**、**翘板开关** 或 **无开关** 之间选择。在 YAML 中，选项为 `none`、`pushbutton`、`switch` 和 `no_switch`。
+- 支持该功能的温控器 II：一个 **阀门类型** 选择（**常闭** 或 **常开**）和一个 **加热器类型** 选择（**地暖**、**低能耗地暖**、**散热器**、**被动对流器**、**主动对流器** 或 **集中供暖**）。
+- 支持该功能的室内温控器 II：一个 **传感器连接** 选择，让您选择如何使用端子上的外部传感器：**未使用**、**已连接地板传感器**、**地板传感器用于调节**、**电缆温度传感器（不调节）**、**电缆温度传感器（调节）**、**已连接无电压传感器**、**无电位触点** 或 **室外温度传感器**。在 YAML 中，选项为 `not_connected`、`floor_sensor_connected`、`floor_sensor_used_for_regulation`、`floor_sensor_displayed`、`floor_sensor_displayed_and_used_for_regulation`、`volt_free_sensor_connected`、`volt_free_sensor_connected_and_used_for_operation` 和 `outdoor_sensor_connected`。
+- 支持该功能的微型模块继电器：一个 **执行器类型** 选择，让您在 **常闭**、**常开** 或 **不支持** 之间选择。在 YAML 中，选项为 `normally_closed`、`normally_open` 和 `unsupported`。
+- 支持该功能的微型模块继电器：一个 **输出模式** 选择，让您在 **已连接**、**任意按键按下时断开**、**短按时断开**、**长按时断开** 或 **不支持** 之间选择。在 YAML 中，选项为 `attached`、`detached`、`detached_short_press`、`detached_long_press` 和 `unsupported`。
+- 支持该功能的运动探测器 II：一个 **报警系统灵敏度** 选择和一个 **其他情况灵敏度** 选择，每个都让您在 **高**、**中** 或 **低** 之间选择。在 YAML 中，中等选项为 `middle`。
+- 支持该功能的微型模块调光器：一个 **调光相位控制** 选择，让您在 **后沿相位切割** 和 **前沿相位切割** 之间选择。在 YAML 中，选项为 `trailing` 和 `leading`。
+- 运动探测器 II：一个 **方向灯响应时间** 选择，让您在 **长** 和 **短** 之间选择。在 YAML 中，选项为 `long` 和 `short`。
 
-### Sensors
+### 传感器
 
-The sensor platform allows you to monitor the states of your temperature, humidity, purity, air quality, power, energy, and valve motor status sensors. Sensor devices are added for each of the following devices:
+传感器平台允许您监控温度、湿度、纯度、空气质量、功率、能耗和阀门电机状态传感器的状态。会为以下每种设备添加传感器设备：
 
-- Thermostat
-- Wall Thermostat
-- Room Thermostat II
+- 温控器
+- 壁挂温控器
+- 室内温控器 II
 - Twinguard
-- Motion Detector II
-- Smart Plug
-- Smart Plug Compact
-- Light Switch
-- Micromodule Light Control
-- Micromodule Shutter Control
-- Micromodule Blinds
+- 运动探测器 II
+- 智能插座
+- 智能插座 Compact
+- 灯开关
+- 微型模块灯光控制
+- 微型模块百叶窗控制
+- 微型模块百叶帘
 
-Outdoor Sirens that support it also provide diagnostic **Siren battery**, **Siren power source** (**Battery**, **Solar**, **12 V**, **230 V**, or **Unknown**), and **Siren solar charging** (**Bad**, **Medium**, **Good**, or **Unknown**) sensors.
+支持该功能的户外警报器还会提供诊断传感器：**警报器电池**、**警报器电源**（**电池**、**太阳能**、**12 V**、**230 V** 或 **未知**）和 **警报器太阳能充电**（**差**、**中**、**好** 或 **未知**）。
 
-Smart Plug Compact devices also provide a communication quality sensor. Thermostats provide diagnostic valve position and valve motor status sensors; the legacy raw valve position sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because the valve entity provides the position directly.
+智能插座 Compact 设备还会提供通信质量传感器。温控器提供诊断阀门位置和阀门电机状态传感器；旧版原始阀门位置传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为阀门实体直接提供位置。
 
-Room Thermostat II devices provide a humidity sensor if the device supports it and a **Floor temperature** sensor if a floor sensor is connected.
+室内温控器 II 设备在支持的情况下会提供湿度传感器；如果连接了地板传感器，还会提供 **地板温度** 传感器。
 
-Battery-powered devices also provide a diagnostic **Battery level** sensor (**OK**, **Low**, or **Critically low**; unknown if the device reports nothing). It is disabled by default because the **Battery** binary sensor already reports when the battery is low; [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) if you need the finer levels.
+电池供电设备还会提供诊断 **电池电量** 传感器（**正常**、**低** 或 **极低**；如果设备未报告任何内容，则为未知）。它默认禁用，因为 **电池** 二元传感器已经会在电池电量低时报告；如果您需要更精细的级别，请[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-In addition, a single **Open doors and windows** sensor is added for the whole home, not tied to a specific device. Its state is the total number of currently open doors, windows, and other openings, with the name of each open item listed in the `open_doors`, `open_windows`, and `open_others` state attributes.
+此外，还会为整个家庭添加一个 **打开的门窗** 传感器，而不绑定到特定设备。其状态是当前打开的门、窗和其他开口的总数，每个打开项的名称列在 `open_doors`、`open_windows` 和 `open_others` 状态属性中。
 
-### Switches
+### 开关
 
-The switch platform allows you to control your outlets, light switches, and select camera functions. Switches are added for each of the following devices:
+开关平台允许您控制插座、灯开关，并选择摄像头功能。会为以下每种设备添加开关：
 
-- Light Switch
-- Smart Plug
-- Smart Plug Compact
+- 灯开关
+- 智能插座
+- 智能插座 Compact
 - Camera Eyes
 - Camera 360
 - Camera Outdoor Gen2
 
-Some devices also get an additional, device-specific switch. These are configuration entities, so they appear under the device's configuration controls rather than with the main controls:
+某些设备还会获得一个额外的、特定于设备的开关。这些是配置实体，因此它们会出现在设备的配置控件下，而不是主控件中：
 
-- Camera Eyes: a **Camera light** switch to turn its built-in light on or off
-- Camera 360: a **Notifications** switch to turn its notifications on or off
-- Camera Eyes: a **Notifications** switch to turn its notifications on or off
-- Outdoor Camera Gen2: **Ambient light** and **Front light** switches to turn its ambient light and front light on or off
-- Motion Detector II: **Pet immunity**, and **Sabotage detection**
-- Motion Detector II that supports it: **Automatic sensitivity**
-- Door/Window Contact II Plus: **Vibration detection**
-- Shutter Contact II: two **Break function** switches, one to exclude the contact from the intrusion alarm, and one to prevent that exclusion from expiring automatically
-- Smoke Detector II: **Intrusion alarm**, to sound or clear its own alarm
-- Thermostat that supports silent operation: **Whisper mode**
-- Thermostat Gen2 or Room Thermostat 2 that supports this feature: **Humidity warning**
-- Smart Plug or Smart Plug Compact that supports energy-saving mode: **Energy-saving mode**
-- Twinguard that supports this feature: **Heartbeat**, which enables or disables its nightly self-test notification
-- Micromodule Relay that supports switch configuration: **Swap inputs** and **Swap outputs**
+- Camera Eyes：一个 **摄像头灯** 开关，用于开启或关闭其内置灯
+- Camera 360：一个 **通知** 开关，用于开启或关闭其通知
+- Camera Eyes：一个 **通知** 开关，用于开启或关闭其通知
+- Outdoor Camera Gen2：**环境光** 和 **前灯** 开关，用于开启或关闭其环境光和前灯
+- 运动探测器 II：**宠物免疫** 和 **破坏检测**
+- 支持该功能的运动探测器 II：**自动灵敏度**
+- 门窗接触传感器 II Plus：**振动检测**
+- 门窗接触传感器 II：两个 **中断功能** 开关，一个用于将接触传感器从入侵报警中排除，另一个用于防止该排除自动到期
+- 烟雾探测器 II：**入侵报警**，用于发出或清除其自身的报警
+- 支持静音运行的温控器：**静音模式**
+- 支持此功能的温控器 Gen2 或室内温控器 2：**湿度警告**
+- 支持节能模式的智能插座或智能插座 Compact：**节能模式**
+- 支持此功能的 Twinguard：**心跳**，用于启用或禁用其夜间自检通知
+- 支持开关配置的微型模块继电器：**交换输入** 和 **交换输出**
 
-### Update
+### 更新
 
-The Bosch Smart Home Controller gets a **Software update** entity. It shows the installed and the available firmware version and lets you start the installation when an update is offered.
+Bosch Smart Home Controller 会获得一个 **软件更新** 实体。它会显示已安装的固件版本和可用固件版本，并在提供更新时让您启动安装。
 
-### Valve
+### 阀门
 
-The valve platform provides a diagnostic entity showing the current valve position of each Thermostat, from fully closed (0%) to fully open (100%).
+阀门平台提供一个诊断实体，显示每个温控器的当前阀门位置，从完全关闭（0%）到完全打开（100%）。
 
-## Bosch SHC automation examples
+## Bosch SHC 自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when a door or window is left open
+### 自动化：门或窗保持打开时通知
 
-Get a reminder if a shutter contact stays open for too long, so an open window doesn't go unnoticed.
+如果门窗接触传感器保持打开时间过长，您会收到提醒，以免打开的窗户被忽视。
 
-- **Trigger**: State changed
-  - **Entity**: Front door (binary sensor)
-  - **To**: On
-  - **For at least**: `00:10:00`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: `The front door has been open for 10 minutes.`
+- **触发器**：状态已更改
+  - **实体**：前门（二元传感器）
+  - **到**：开启
+  - **至少持续**：`00:10:00`
+- **动作**：发送通知消息
+  - **目标**：我的设备 (`notify.my_device`)
+  - **消息**：`The front door has been open for 10 minutes.`
 
 {% details "YAML example for an open-door reminder" %}
 
@@ -232,13 +232,13 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Close covers automatically at sunset
+### 自动化：日落时自动关闭窗帘
 
-Combine the cover platform with a sun trigger to close your shutters as it gets dark.
+将窗帘平台与太阳触发器结合，在天黑时关闭百叶窗。
 
-- **Trigger**: Sunset
-- **Action**: Close cover
-  - **Target**: Living room shutter
+- **触发器**：日落
+- **动作**：关闭窗帘
+  - **目标**：客厅百叶窗
 
 {% details "YAML example for closing covers at sunset" %}
 
@@ -255,66 +255,66 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The Bosch Smart Home Controller pushes state changes to Home Assistant as they happen, over a persistent local connection. This means entities update in near real time and Home Assistant doesn't need to regularly check in with the controller for most of them.
+Bosch Smart Home Controller 会通过持久的本地连接，在状态变化发生时将其推送到 Home Assistant。这意味着实体会近乎实时地更新，对于大多数实体，Home Assistant 不需要定期向控制器查询。
 
-Camera-related switches and the **Open doors and windows** sensor are the exception: they're checked periodically instead, since the controller doesn't push their state changes.
+与摄像头相关的开关和 **打开的门窗** 传感器是例外：它们会改为定期检查，因为控制器不会推送它们的状态变化。
 
-If the connection to the controller drops, for example because of a network hiccup or a controller restart, Home Assistant reconnects automatically once the controller is reachable again.
+如果与控制器的连接断开，例如由于网络短暂故障或控制器重启，Home Assistant 会在控制器再次可达后自动重新连接。
 
-## Known limitations
+## 已知限制
 
-- The Bosch Smart Home Controller communicates with Home Assistant over the local network. The controller itself does not need to be reachable from the internet.
-- Devices you pair with the controller after setting up the integration don't appear automatically. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Bosch SHC**, and select **Reload** to pick up new devices.
-- If authentication with the controller fails, Home Assistant starts reauthentication so the controller can be registered again. If the controller's IP address changes and it is discovered through Zeroconf, Home Assistant updates the configured address automatically.
+- Bosch Smart Home Controller 通过本地网络与 Home Assistant 通信。控制器本身不需要从互联网可达。
+- 在设置集成后与控制器配对的设备不会自动出现。转到 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Bosch SHC**，然后选择 **重新加载** 以获取新设备。
+- 如果与控制器进行身份验证失败，Home Assistant 会启动重新身份验证，以便再次注册控制器。如果控制器的 IP 地址发生变化，并且通过 Zeroconf 被发现，Home Assistant 会自动更新已配置的地址。
 
-## Troubleshooting
+## 故障排除
 
-### The integration can't connect to the controller
+### 集成无法连接到控制器
 
-#### Symptom
+#### 症状
 
-Setup reports that Home Assistant cannot connect to the controller.
+设置过程报告 Home Assistant 无法连接到控制器。
 
-#### Description
+#### 描述
 
-Home Assistant cannot establish a connection to the Bosch Smart Home Controller over the local network.
+Home Assistant 无法通过本地网络与 Bosch Smart Home Controller 建立连接。
 
-#### Resolution
+#### 解决方法
 
-Make sure the controller is powered on and reachable from your Home Assistant instance over the local network. If you entered the address manually, verify that the IP address or hostname is correct.
+确保控制器已开启，并且可从您的 Home Assistant 实例通过本地网络访问。如果您是手动输入地址，请验证 IP 地址或主机名是否正确。
 
-### Setup fails with a pairing error
+### 设置因配对错误而失败
 
-#### Symptom
+#### 症状
 
-Setup reports a pairing or registration error after entering the system password.
+输入系统密码后，设置过程报告配对或注册错误。
 
-#### Description
+#### 描述
 
-The Bosch Smart Home Controller only accepts new client registrations while it is in pairing mode.
+Bosch Smart Home Controller 仅在处于配对模式时接受新的客户端注册。
 
-#### Resolution
+#### 解决方法
 
-Press and hold the button on the controller until the LED starts flashing, then try again.
+按住控制器上的按钮，直到 LED 开始闪烁，然后重试。
 
-### Setup fails with an authentication error
+### 设置因身份验证错误而失败
 
-#### Symptom
+#### 症状
 
-Setup reports that authentication failed after entering the system password.
+输入系统密码后，设置过程报告身份验证失败。
 
-#### Description
+#### 描述
 
-Home Assistant could not authenticate with the Bosch Smart Home Controller using the provided credentials.
+Home Assistant 无法使用提供的凭据与 Bosch Smart Home Controller 进行身份验证。
 
-#### Resolution
+#### 解决方法
 
-Verify that you entered the system password configured for the Bosch Smart Home Controller. If an existing integration needs new credentials, follow the reauthentication flow shown by Home Assistant to register the controller again.
+验证您输入的是为 Bosch Smart Home Controller 配置的系统密码。如果现有集成需要新凭据，请按照 Home Assistant 显示的重新身份验证流程再次注册控制器。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration doesn't delete the client certificate and key files it created on your Home Assistant instance. If you no longer need them, remove them from the `bosch_shc` folder in your Home Assistant configuration directory.
+移除集成不会删除它在您的 Home Assistant 实例上创建的客户端证书和密钥文件。如果您不再需要它们，请从 Home Assistant 配置目录中的 `bosch_shc` 文件夹中删除它们。

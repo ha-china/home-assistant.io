@@ -1,46 +1,46 @@
 ---
-title: "Connect to a printer"
+title: "连接到打印机"
 action: octoprint.printer_connect
 domain: octoprint
-description: "Instructs the OctoPrint server to connect to a printer."
+description: "指示 OctoPrint 服务器连接到打印机。"
 ---
 
-Use this action to tell your OctoPrint server to connect to a printer. You can let OctoPrint pick the connection settings automatically, or specify a printer profile, serial port, and baud rate.
+使用此动作让您的 OctoPrint 服务器连接到打印机。您可以让 OctoPrint 自动选择连接设置，也可以指定打印机配置文件、串口和波特率。
 
-This is handy in automations, for example to reconnect to your printer automatically after the server reboots, so it is ready to start a print without manual steps.
+这在自动化中非常实用，例如在服务器重启后自动重新连接到打印机，使其无需手动操作即可开始打印。
 
 {% include actions/ui_header.md %}
 
-To connect to a printer from an automation or a script:
+要从自动化或脚本中连接到打印机：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OctoPrint: Connect to a printer**.
-6. Select the **Server** that should connect. Optionally, set a profile name, serial port, and baud rate.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **OctoPrint: 连接到打印机**。
+6. 选择应该进行连接的 **服务器**。可选地，设置配置文件名称、串口和波特率。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Server:
-  description: The OctoPrint server that should connect to the printer.
+  description: 应连接到打印机的 OctoPrint 服务器。
   required: true
 Profile name:
-  description: The printer profile to connect with.
+  description: 用于连接的打印机配置文件。
   required: false
 Serial port:
-  description: The port name to connect on.
+  description: 用于连接的端口名称。
   required: false
 Baudrate:
-  description: The baud rate to connect with.
+  description: 用于连接的波特率。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `octoprint.printer_connect`. A basic example looks like this:
+在 YAML 中，此动作引用为 `octoprint.printer_connect`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,52 +49,52 @@ action: |
     device_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
 
-This tells the selected OctoPrint server to connect to its printer using the automatic connection settings.
+这会让所选的 OctoPrint 服务器使用自动连接设置连接到其打印机。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The OctoPrint server that should connect to the printer.
+    应连接到打印机的 OctoPrint 服务器。
   required: true
   type: string
 profile_name:
   description: >
-    The printer profile to connect with.
+    用于连接的打印机配置文件。
   required: false
   type: string
 port:
   description: >
-    The serial port name to connect on.
+    用于连接的串口名称。
   required: false
   type: string
 baudrate:
   description: >
-    The baud rate to connect with. One of 9600, 19200, 38400, 57600,
-    115200, 230400, or 250000.
+    用于连接的波特率。可选值为 9600、19200、38400、57600、
+    115200、230400 或 250000。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- When you leave the profile name, serial port, and baud rate empty, OctoPrint uses its automatic connection settings.
+- 当您将配置文件名称、串口和波特率留空时，OctoPrint 会使用其自动连接设置。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: reconnect to the printer after the server reboots
+### 自动化：服务器重启后重新连接打印机
 
-When the OctoPrint server comes back online, tell it to connect to the printer so it is ready for the next print.
+当 OctoPrint 服务器恢复在线时，让它连接到打印机，以便为下一次打印做好准备。
 
-- **Trigger**: State changed
-  - **Entity**: Octoprint printing sensor
-  - **From**: Unavailable
-- **Action**: OctoPrint: Connect to a printer
+- **触发器**：状态改变
+  - **实体**：Octoprint printing 传感器
+  - **从**：不可用
+- **动作**：OctoPrint: 连接到打印机
 
-{% details "YAML example for reconnecting after a reboot" %}
+{% details "重启后重新连接的 YAML 示例" %}
 
 {% example %}
 automation: |

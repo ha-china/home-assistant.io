@@ -1,56 +1,56 @@
 blueprint:
-  name: "Sleep as Android: Trigger app actions"
+  name: "Sleep as Android：触发应用操作"
   description: >
-    Send commands to the Sleep as Android app on your selected mobile device via Home Assistant.
-    Requires the device to run the official Home Assistant companion app.
+    通过 Home Assistant 向您所选移动设备上的 Sleep as Android 应用发送命令。
+    要求该设备运行官方 Home Assistant 伴侣应用。
   domain: script
   author: tr4nt0r
   input:
     notify_device:
-      name: Target device
+      name: 目标设备
       description: >
-        The mobile device running Sleep as Android. Must have the official
-        Home Assistant companion app installed and connected.
+        运行 Sleep as Android 的移动设备。必须已安装并连接官方
+        Home Assistant 伴侣应用。
       selector:
         device:
           filter:
             - integration: mobile_app
           multiple: false
     sleep_action:
-      name: Action
+      name: 操作
       description: >
-        The specific Sleep as Android command to trigger
+        要触发的特定 Sleep as Android 命令
       selector:
         select:
           options:
-            - label: Start sleep tracking
+            - label: 开始睡眠追踪
               value: com.urbandroid.sleep.alarmclock.START_SLEEP_TRACK
-            - label: Start sleep tracking + Set an alarm for ideal sleep length
+            - label: 开始睡眠追踪 + 为理想睡眠时长设置闹钟
               value: com.urbandroid.sleep.alarmclock.START_SLEEP_TRACK_WITH_IDEAL_ALARM_ACTION
-            - label: Stop sleep tracking
+            - label: 停止睡眠追踪
               value: com.urbandroid.sleep.alarmclock.STOP_SLEEP_TRACK
-            - label: Pause sleep tracking for 5 minutes
+            - label: 暂停睡眠追踪 5 分钟
               value: com.urbandroid.sleep.ACTION_PAUSE_TRACKING
-            - label: Snooze alarm
+            - label: 闹钟贪睡
               value: com.urbandroid.sleep.alarmclock.ALARM_SNOOZE
-            - label: Dismiss alarm
+            - label: 关闭闹钟
               value: com.urbandroid.sleep.alarmclock.ALARM_DISMISS_CAPTCHA
-            - label: Stop lullaby
+            - label: 停止摇篮曲
               value: com.urbandroid.sleep.ACTION_LULLABY_STOP_PLAYBACK
-            - label: Request backup
+            - label: 请求备份
               value: com.urbandroid.sleep.REQUEST_SYNC
-            - label: Change alarm state (when not currently ringing)
+            - label: 更改闹钟状态（当前未响铃时）
               value: com.urbandroid.sleep.alarmclock.ALARM_STATE_CHANGE
     section_extra_snooze_time:
-      name: Snooze alarm extras
+      name: 闹钟贪睡附加选项
       icon: mdi:alarm-snooze
       collapsed: true
       input:
         extra_snooze_time:
-          name: Extra snooze time (optional)
+          name: 额外贪睡时间（可选）
           description: >
-            Override the snooze duration for this alarm (1-60 minutes). 
-            Leave blank to use the default snooze time set in the Sleep as Android app.
+            覆盖此闹钟的贪睡时长（1-60 分钟）。
+            留空则使用 Sleep as Android 应用中设置的默认贪睡时间。
           selector:
             number:
               min: 1
@@ -59,36 +59,36 @@ blueprint:
               mode: box
           default: ""
     section_alarm_state_change:
-      name: Change alarm state extras
+      name: 更改闹钟状态附加选项
       icon: mdi:alarm
-      description: These settings are required when using the "Change alarm state" action.
+      description: 使用“更改闹钟状态”操作时需要这些设置。
       collapsed: true
       input:
         alarm_label:
-          name: Alarm label
+          name: 闹钟标签
           description: >
-            The label of the alarm to modify.
-            Must explicitly set **in the Sleep as Android app** for this action to work.  
-            If multiple alarms share this label, only one will be changed (no guarantee which).
+            要修改的闹钟的标签。
+            必须在 Sleep as Android 应用中**明确设置**此操作才能生效。
+            如果多个闹钟共享此标签，则只会更改其中一个（无法保证是哪一个）。
           selector:
             text:
           default: "Alarm"
         alarm_state:
-          name: Enable or disable
+          name: 启用或禁用
           description: >
-            Select whether the specified alarm should be turned on (enabled) or 
-            turned off (disabled).
+            选择指定的闹钟应开启（启用）还是
+            关闭（禁用）。
           selector:
             boolean:
           default: false
     section_start_in_battery_saving_mode:
-      name: Start sleep tracking extras
+      name: 开始睡眠追踪附加选项
       icon: mdi:record-rec
       collapsed: true
       input:
         start_in_battery_saving_mode:
-          name: Start in battery saving mode
-          description: Start sleep tracking with reduced power usage to save battery.
+          name: 以省电模式开始
+          description: 以降低的功耗开始睡眠追踪以节省电量。
           selector:
             boolean:
           default: false
@@ -101,7 +101,7 @@ sequence:
       extra_snooze_time: !input extra_snooze_time
       start_in_battery_saving_mode: !input start_in_battery_saving_mode
 
-  - alias: Send intent to Sleep as Android
+  - alias: 发送意图到 Sleep as Android
     domain: mobile_app
     type: notify
     device_id: !input notify_device

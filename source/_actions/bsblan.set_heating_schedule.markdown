@@ -1,62 +1,62 @@
 ---
-title: "Set heating schedule"
+title: "设置供暖时间表"
 action: bsblan.set_heating_schedule
 domain: bsblan
-description: "Sets the heating schedule for a BSB-LAN heating circuit."
+description: "为 BSB-LAN 供暖回路设置供暖时间表。"
 related_actions:
   - bsblan.set_hot_water_schedule
   - bsblan.sync_time
 ---
 
-Use this action to set the weekly heating schedule for one BSB-LAN heating circuit. Select the heating-circuit sub-device to configure. Each day of the week can have one or more time slots during which heating is active. You only need to set the days you want to change.
+使用此动作（action）为一个 BSB-LAN 供暖回路设置每周供暖时间表。选择要配置的供暖回路子设备。一周中的每一天可以有一个或多个供暖激活的时间段。您只需设置想要更改的日期。
 
-This is handy in automations, for example to switch between a winter and a summer heating schedule based on the season.
+这在自动化（automation）中非常实用，例如根据季节在冬季和夏季供暖时间表之间切换。
 
 {% include actions/ui_header.md %}
 
-To set the heating schedule from an automation or a script:
+要从自动化或脚本（script）中设置供暖时间表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **BSB-LAN: Set heating schedule**.
-6. Select the **Heating circuit** sub-device to configure.
-7. For each day you want to change, add one or more time slots with a start and end time.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **BSB-LAN: Set heating schedule**。
+6. 选择要配置的 **Heating circuit** 子设备。
+7. 对于您想要更改的每一天，添加一个或多个带有开始和结束时间的时间段。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The BSB-LAN heating-circuit sub-device to configure.
+  description: 要配置的 BSB-LAN 供暖回路子设备。
   required: true
 Monday time slots:
-  description: The time periods for Monday. Add multiple slots for different heating periods throughout the day.
+  description: 周一的时间段。可为一天中不同的供暖时段添加多个时间段。
   required: false
 Tuesday time slots:
-  description: The time periods for Tuesday.
+  description: 周二的时间段。
   required: false
 Wednesday time slots:
-  description: The time periods for Wednesday.
+  description: 周三的时间段。
   required: false
 Thursday time slots:
-  description: The time periods for Thursday.
+  description: 周四的时间段。
   required: false
 Friday time slots:
-  description: The time periods for Friday.
+  description: 周五的时间段。
   required: false
 Saturday time slots:
-  description: The time periods for Saturday.
+  description: 周六的时间段。
   required: false
 Sunday time slots:
-  description: The time periods for Sunday.
+  description: 周日的时间段。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bsblan.set_heating_schedule`. Each day's slots are a list of time periods, where each period has a `start_time` and an `end_time`. A basic example looks like this:
+在 YAML 中，此动作引用为 `bsblan.set_heating_schedule`。每一天的时间段是一个时间段列表，其中每个时间段都有一个 `start_time` 和一个 `end_time`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -70,67 +70,66 @@ action: |
         end_time: "21:00:00"
 {% endexample %}
 
-This sets two heating periods for Monday and leaves the other days unchanged.
+这为周一设置了两个供暖时段，其他日期保持不变。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The BSB-LAN heating-circuit sub-device to configure.
+    要配置的 BSB-LAN 供暖回路子设备。
   required: true
   type: string
 monday_slots:
   description: >
-    The time periods for Monday. Each period has a `start_time` and an
-    `end_time`. Add multiple periods for different heating periods
-    throughout the day.
+    周一的时间段。每个时间段都有一个 `start_time` 和一个
+    `end_time`。可为一天中不同的供暖时段添加多个时间段。
   required: false
   type: list
 tuesday_slots:
   description: >
-    The time periods for Tuesday.
+    周二的时间段。
   required: false
   type: list
 wednesday_slots:
   description: >
-    The time periods for Wednesday.
+    周三的时间段。
   required: false
   type: list
 thursday_slots:
   description: >
-    The time periods for Thursday.
+    周四的时间段。
   required: false
   type: list
 friday_slots:
   description: >
-    The time periods for Friday.
+    周五的时间段。
   required: false
   type: list
 saturday_slots:
   description: >
-    The time periods for Saturday.
+    周六的时间段。
   required: false
   type: list
 sunday_slots:
   description: >
-    The time periods for Sunday.
+    周日的时间段。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- You only need to set the days you want to change. Days you leave out keep their current schedule.
-- BSB-LAN supports a maximum of three time slots per day.
+- 您只需设置想要更改的日期。未设置的日期将保持其当前的时间表。
+- BSB-LAN 每天最多支持三个时间段。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Set a weekday and weekend schedule
+### 设置工作日和周末时间表
 
-This example sets one schedule for the weekdays and a different one for the weekend.
+此示例为工作日设置一个时间表，为周末设置另一个不同的时间表。
 
 {% details "YAML example for a weekday and weekend schedule" %}
 

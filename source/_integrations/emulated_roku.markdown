@@ -1,36 +1,36 @@
 ---
-description: Instructions on how to set up Emulated Roku within Home Assistant.
+description: 在 Home Assistant 中设置 Emulated Roku 的说明。
 ha_release: 0.86
 ha_domain: emulated_roku
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Emulated Roku** {% term integration %} integrates an emulated Roku API into Home Assistant,
-so remotes such as Harmony and Android apps can connect to it through Wi-Fi as if it were a Roku player.
-Home Assistant will see key presses and app launches as Events, which you can use as triggers for automations.
-Multiple Roku servers may be started if you run out of buttons by specifying multiple server entries.
+**Emulated Roku** {% term integration %} 集成将一个模拟的 Roku API 集成到 Home Assistant 中，
+这样 Harmony 遥控器和 Android 应用等就可以通过 Wi-Fi 连接到它，就像它是一台 Roku 播放器一样。
+Home Assistant 会将按键和应用启动视为事件（Event），你可以将其用作自动化的触发器。
+如果按键不够用，可以通过指定多个服务器条目来启动多个 Roku 服务器。
 
 {% note %}
 
-Windows is not supported because Home Assistant uses `ProactorEventLoop` which does not support UDP sockets.
+不支持 Windows，因为 Home Assistant 使用的 `ProactorEventLoop` 不支持 UDP 套接字。
 
 {% endnote %}
 
 {% caution %}
 
-This {% term integration %} opens an unauthenticated API on the host, allowing anything on the local network to access
-your Home Assistant instance through the automations you create with emulated Roku as the trigger.
-Using a proxy with whitelisted IP addresses is recommended. (set `advertise_ip` to the proxy's IP or DNS name)
+此 {% term integration %} 会在主机上打开一个未经身份验证的 API，允许本地网络上的任何设备
+通过你创建的以模拟 Roku 作为触发器的自动化来访问你的 Home Assistant 实例。
+建议使用带有 IP 白名单的代理。（将 `advertise_ip` 设置为代理的 IP 或 DNS 名称）
 
 {% endcaution %}
 
 {% include integrations/config_flow.md %}
 
-## Manual configuration
+## 手动配置
 
-If you wish to configure additional options, you can add the following entry in your {% term "`configuration.yaml`" %} file.
+如果你想配置其他选项，可以在你的 {% term "`configuration.yaml`" %} 文件中添加以下条目。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -43,48 +43,48 @@ emulated_roku:
 
 {% configuration %}
 name:
-  description: Name of the Roku that will be displayed as the serial number in Harmony.
+  description: 将在 Harmony 中显示为序列号的 Roku 名称。
   required: true
   type: string
 listen_port:
-  description: The port the Roku API will run on. This can be any free port on your system.
+  description: Roku API 将运行的端口。可以是系统上任何空闲端口。
   required: true
   type: integer
 host_ip:
-  description: The IP address that your Home Assistant installation is running on. If you do not specify this option, the integration will attempt to determine the IP address on its own.
+  description: 你的 Home Assistant 安装所运行的 IP 地址。如果不指定此选项，集成将尝试自行确定 IP 地址。
   required: false
   type: string
 advertise_ip:
-  description: If you need to override the IP address or DNS name used for UPnP discovery. (For example, using network isolation in Docker or using a proxy)
+  description: 如果你需要覆盖用于 UPnP 发现的 IP 地址或 DNS 名称。（例如，在 Docker 中使用网络隔离或使用代理时）
   required: false
   type: string
 advertise_port:
-  description: If you need to override the advertised UPnP port.
+  description: 如果你需要覆盖通告的 UPnP 端口。
   required: false
   type: integer
 upnp_bind_multicast:
-  description: Whether or not to bind the UPnP (SSDP) listener to the multicast address (239.255.255.250) or instead to the (unicast) host_ip address specified above (or automatically determined). The default is true, which will work in most situations. In special circumstances, like running in a FreeBSD or FreeNAS jail, you may need to disable this.
+  description: 是否将 UPnP (SSDP) 监听器绑定到多播地址 (239.255.255.250)，还是绑定到上面指定的（单播）host_ip 地址（或自动确定的地址）。默认值为 true，这在大多数情况下都可以正常工作。在特殊情况下，例如在 FreeBSD 或 FreeNAS jail 中运行时，你可能需要禁用此选项。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
-After starting up, you can check if the emulated Roku is reachable at the specified ports on your Home Assistant instance (eg.: `http://192.168.1.101:8060/`).
+启动后，你可以检查模拟的 Roku 是否可以在 Home Assistant 实例的指定端口上访问（例如：`http://192.168.1.101:8060/`）。
 
-## Events
+## 事件
 
-### Event `roku_command`
+### 事件 `roku_command`
 
-All Roku commands are sent as `roku_command` events.
+所有 Roku 命令都作为 `roku_command` 事件发送。
 
-| Field         | Description                                                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `source_name` | Name of the emulated Roku instance that sent the event. Only required when using multiple instances to filter event sources. |
-| `type`        | The type of the event that was called on the API.                                                                            |
-| `key`         | the code of the pressed key when the command `type` is `keypress`, `keyup` or `keydown`.                                     |
-| `app_id`      | the id of the app that was launched when command `type` is `launch`.                                                         |
+| 字段          | 描述                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------ |
+| `source_name` | 发送该事件的模拟 Roku 实例的名称。仅在使用多个实例过滤事件来源时需要。 |
+| `type`        | 在 API 上调用的事件类型。                                                                            |
+| `key`         | 当命令 `type` 为 `keypress`、`keyup` 或 `keydown` 时，表示被按下按键的代码。                                     |
+| `app_id`      | 当命令 `type` 为 `launch` 时，表示被启动应用的 id。                                                         |
 
-Available key codes |
+可用的按键代码 |
 ------------------- |
 `Home`
 `Rev`
@@ -103,9 +103,9 @@ Available key codes |
 `Enter`
 `PowerOff`
 
-## Automations
+## 自动化
 
-The following is an example implementation of an automation:
+以下是一个自动化示例实现：
 ```yaml
 # Example automation
 - id: amp_volume_up
@@ -123,25 +123,25 @@ The following is an example implementation of an automation:
       entity_id: media_player.amplifier
 ```
 
-### Video tutorial
+### 视频教程
 
-This comprehensive video tutorial explains how events work in Home Assistant and how you can set up Emulated Roku to control a media player using a physical remote control.
+这个全面的视频教程解释了事件在 Home Assistant 中是如何工作的，以及如何设置 Emulated Roku 以使用物理遥控器控制媒体播放器。
 
 <lite-youtube videoid="nDHh1OjyuMA" videotitle="Event Triggers Unveiled: Control the Home Assistant Media Player with Your Remote Control!" posterquality="maxresdefault"></lite-youtube>
 
-## Troubleshooting
+## 故障排除
 
-If you change your advertised IP or ports, you will have to re-add the emulated Roku in your app.
-When using Harmony, the app should auto-discover any changes via UPnP discovery (if `name` is unchanged) once it detects that the device is unreachable.
-Alternatively, you can trigger the 'Fix' page by pressing a button on the unreachable device's remote in the app and wait ~10 seconds, then click 'Fix it'.
+如果你更改了通告的 IP 或端口，则必须在你的应用中重新添加模拟的 Roku。
+使用 Harmony 时，一旦检测到设备不可达，应用应通过 UPnP 发现自动发现任何更改（如果 `name` 未更改）。
+或者，你可以在应用中按下不可达设备遥控器上的某个按钮来触发“修复”页面，等待约 10 秒，然后点击“修复它”。
 
-Known limitations:
-- Some Android remotes send key up/down events instead of key presses.
-- Functionality other than key presses and app launches are not implemented yet.
-- App ids are limited between 1-10. (The emulated API reports 10 dummy apps)
-- Harmony uses UPnP discovery (UPnP is not needed after pairing), which might not work in Docker. You can:
-  - Change Docker to host networking temporarily, then revert after pairing.
-  - Run the `advertise.py` helper script from the emulated_roku library directly somewhere else and point it to the emulated Roku API.
-- Harmony cannot launch apps as it uses IR instead of the Wi-Fi API and will not display the custom dummy app list.
-- Home control buttons cannot be assigned to emulated Roku on the Harmony Hub Companion remote as they are limited to Hue (and possibly other APIs) within Harmony.
-- Harmony will not set the name of the added emulated Roku device to the specified `name`.
+已知限制：
+- 一些 Android 遥控器发送按键抬起/按下事件而不是按键事件。
+- 除按键和应用启动之外的功能尚未实现。
+- 应用 id 限制在 1-10 之间。（模拟的 API 会报告 10 个虚拟应用）
+- Harmony 使用 UPnP 发现（配对后不再需要 UPnP），这在 Docker 中可能无法工作。你可以：
+  - 临时将 Docker 更改为 host 网络模式，配对后再改回。
+  - 在其他地方直接运行 emulated_roku 库中的 `advertise.py` 辅助脚本，并将其指向模拟的 Roku API。
+- Harmony 无法启动应用，因为它使用红外（IR）而不是 Wi-Fi API，并且不会显示自定义的虚拟应用列表。
+- 在 Harmony Hub Companion 遥控器上，无法将家庭控制按钮分配给模拟的 Roku，因为在 Harmony 中它们仅限于 Hue（可能还有其他 API）。
+- Harmony 不会将添加的模拟 Roku 设备的名称设置为指定的 `name`。

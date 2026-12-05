@@ -1,35 +1,35 @@
 ---
-title: "Return lawn mower to dock"
+title: "让割草机返回充电座"
 action: lawn_mower.dock
 domain: lawn_mower
-description: "Returns a lawn mower to its dock."
+description: "让割草机返回其充电座。"
 related_actions:
   - lawn_mower.start_mowing
   - lawn_mower.pause
   - lawn_mower.stop
 ---
 
-Use this action to send a robotic lawn mower back to its dock, for example to end a run early when it starts to rain.
+使用此动作将机器人割草机送回其充电座，例如在开始下雨时提前结束一次作业。
 
 {% include actions/ui_header.md %}
 
-To send a lawn mower to its dock from an automation or a script:
+要从自动化或脚本中将割草机送回充电座：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lawn mower you want to send to its dock.
-6. From the actions shown for that target, select **Return lawn mower to dock**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要送回充电座的割草机。
+6. 在该目标显示的动作中，选择 **让割草机返回充电座**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+此动作除目标外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lawn_mower.dock`. A basic example looks like this:
+在 YAML 中，此动作写作 `lawn_mower.dock`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,32 +38,32 @@ action: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This sends `lawn_mower.backyard` back to its dock.
+这会将 `lawn_mower.backyard` 送回其充电座。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除目标外没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with lawn mowers that support returning to a dock.
+- 此动作仅适用于支持返回充电座的割草机。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: return the mower to dock when rain starts
+### 自动化：开始下雨时让割草机返回充电座
 
-Send the mower back to its dock when rain is detected while it is mowing.
+当割草机正在割草时检测到下雨，将其送回充电座。
 
-- **Trigger**: State changed: Rain sensor turns on
-- **Condition**: Lawn mower is mowing
-- **Action**: Return lawn mower to dock
-  - **Target**: Backyard mower
+- **触发器**：状态改变：雨量传感器开启
+- **条件**：割草机正在割草
+- **动作**：让割草机返回充电座
+  - **目标**：后院割草机
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

@@ -1,24 +1,24 @@
 ---
-description: Detect and recognize objects with DOODS.
+description: 使用 DOODS 检测和识别物体。
 ha_release: '0.100'
 ha_domain: doods
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **DOODS** image processing {% term integration %} allows you to detect and recognize objects in a camera image using [DOODS](https://github.com/snowzach/doods/). The state of the entity is the number of objects detected and recognized objects are listed in the `summary` attribute along with quantity. The `matches` attribute provides the confidence `score` for recognition and the bounding `box` of the object for each detection category.
+**DOODS** 图像处理{% term integration %}允许您使用 [DOODS](https://github.com/snowzach/doods/) 检测和识别摄像头图像中的物体。实体的状态是检测到的物体数量，识别出的物体及其数量会列在 `summary` 属性中。`matches` 属性为每个检测类别提供识别的置信度 `score` 以及物体的边界 `box`。
 
-## Setup
+## 设置
 
-The DOODS software needs to be running before this integration can be used. Options to run the DOODS software:
+在使用此集成之前，需要先运行 DOODS 软件。运行 DOODS 软件的方式：
 
-- Run as [Home Assistant app](https://github.com/snowzach/hassio-addons)
-- Run as a [Docker container](https://hub.docker.com/r/snowzach/doods)
+- 作为 [Home Assistant 应用](https://github.com/snowzach/hassio-addons)运行
+- 作为 [Docker 容器](https://hub.docker.com/r/snowzach/doods)运行
 
-## Configuration
+## 配置
 
-To enable this integration in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用此集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -33,124 +33,124 @@ image_processing:
 
 {% configuration %}
 source:
-  description: The list of image sources.
+  description: 图像来源列表。
   required: true
   type: map
   keys:
     entity_id:
-      description: A camera entity id to get picture from.
+      description: 用于获取图片的摄像头实体 ID。
       required: true
       type: string
     name:
-      description: This parameter allows you to override the name of your `image_processing` entity.
+      description: 此参数允许您覆盖 `image_processing` 实体的名称。
       required: false
       type: string
 url:
-    description: The URL of the DOODS server.
+    description: DOODS 服务器的 URL。
     required: true
     type: string
 auth_key:
-    description: The authentication key as set in the DOODS configuration file or as a Docker environment variable (DOODS_AUTH_KEY)
+    description: 在 DOODS 配置文件中设置的身份验证密钥，或作为 Docker 环境变量（DOODS_AUTH_KEY）设置。
     required: false
     type: string
 timeout:
-    description: Timeout for requests (in seconds).
+    description: 请求超时时间（以秒为单位）。
     required: false
     type: integer
     default: 90
 detector:
-    description: The DOODS detector to use.
+    description: 要使用的 DOODS 检测器。
     required: true
     type: string
 confidence:
-    description: The default confidence for any detected objects where not explicitly set.
+    description: 未显式设置时，检测到的物体使用的默认置信度。
     required: false
     type: float
 area:
-    description: Global detection area. Objects in this box will be reported. Top of image is 0, bottom is 1.  Same left to right.
+    description: 全局检测区域。此框内的物体将被报告。图像顶部为 0，底部为 1。左右方向同理。
     required: false
     type: map
     keys:
       top:
-        description: Top line defined as % from top of image.
+        description: 顶线，定义为距图像顶部的百分比。
         required: false
         type: float
         default: 0
       left:
-        description: Left line defined as % from left of image.
+        description: 左线，定义为距图像左侧的百分比。
         required: false
         type: float
         default: 0
       bottom:
-        description: Bottom line defined as % from top of image.
+        description: 底线，定义为距图像顶部的百分比。
         required: false
         type: float
         default: 1
       right:
-        description: Right line defined as % from left of image.
+        description: 右线，定义为距图像左侧的百分比。
         required: false
         type: float
         default: 1
       covers:
-        description: If true the detection must be fully in this box. If false any part of the detection in the box will trigger. 
+        description: 如果为 true，则检测目标必须完全位于此框内。如果为 false，则检测目标的任何部分位于框内即会触发。
         required: false
         type: boolean
         default: true
 file_out:
-    description: A [template](/docs/templating/where-to-use/#processing-incoming-data) for the integration to save processed images including bounding boxes. `camera_entity` is available as the `entity_id` string of the triggered source camera.
+    description: 集成用于保存处理后图像（包括边界框）的[模板](/docs/templating/where-to-use/#processing-incoming-data)。`camera_entity` 可作为触发源摄像头的 `entity_id` 字符串使用。
     required: false
     type: list
 labels:
-    description: Information about the selected labels model.
+    description: 所选标签模型的相关信息。
     required: false
     type: map
     keys:
       name:
-        description: The label of the object to select for detection.
+        description: 要选择进行检测的物体标签。
         required: true
         type: string
       confidence:
-       description: The minimum confidence for the selected label.
+       description: 所选标签的最低置信度。
        required: false
        type: float
       area:
-        description: Custom detection area. Only objects fully in this box will be reported. Top of image is 0, bottom is 1.  Same left to right.
+        description: 自定义检测区域。只有完全位于此框内的物体才会被报告。图像顶部为 0，底部为 1。左右方向同理。
         required: false
         type: map
         keys:
           top:
-            description: Top line defined as % from top of image.
+            description: 顶线，定义为距图像顶部的百分比。
             required: false
             type: float
             default: 0
           left:
-            description: Left line defined as % from left of image.
+            description: 左线，定义为距图像左侧的百分比。
             required: false
             type: float
             default: 0
           bottom:
-            description: Bottom line defined as % from top of image.
+            description: 底线，定义为距图像顶部的百分比。
             required: false
             type: float
             default: 1
           right:
-            description: Right line defined as % from left of image.
+            description: 右线，定义为距图像左侧的百分比。
             required: false
             type: float
             default: 1
           covers:
-            description: If true the detection must be fully in this box. If false any part of the detection in the box will trigger. 
+            description: 如果为 true，则检测目标必须完全位于此框内。如果为 false，则检测目标的任何部分位于框内即会触发。
             required: false
             type: boolean
             default: true
 
 {% endconfiguration %}
 
-## Supported labels
+## 支持的标签
 
-Both detectors `default` and `tensorflow` use the labels in [this file](https://raw.githubusercontent.com/amikelive/coco-labels/master/coco-labels-2014_2017.txt).
+`default` 和 `tensorflow` 两种检测器均使用[此文件](https://raw.githubusercontent.com/amikelive/coco-labels/master/coco-labels-2014_2017.txt)中的标签。
 
-## Sample configuration
+## 配置示例
 
 
 ```yaml
@@ -190,10 +190,9 @@ image_processing:
       - truck
 ```
 
+## 优化资源
 
-## Optimizing resources
-
-The [Image processing integration](/integrations/image_processing/) processes the image from a camera at a fixed period given by the `scan_interval`. This leads to excessive processing if the image on the camera hasn't changed, as the default `scan_interval` is 10 seconds. You can override this by adding to your configuration `scan_interval: 10000` (setting the interval to 10,000 seconds) and then call the `image_processing.scan` action when you actually want to perform processing.
+[图像处理集成](/integrations/image_processing/)会按照 `scan_interval` 给定的固定周期处理摄像头图像。由于默认的 `scan_interval` 为 10 秒，即使摄像头图像没有变化，也会导致过多的处理。您可以通过在配置中添加 `scan_interval: 10000`（将间隔设置为 10,000 秒）来覆盖此设置，然后在真正需要执行处理时调用 `image_processing.scan` 动作。
 
 ```yaml
 # Example advanced configuration.yaml entry

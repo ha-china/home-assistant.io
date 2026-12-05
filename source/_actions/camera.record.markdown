@@ -1,8 +1,8 @@
 ---
-title: "Record camera feed"
+title: "录制摄像头画面"
 action: camera.record
 domain: camera
-description: "Creates a recording of a live camera feed."
+description: "创建一段实时摄像头画面的录像。"
 related_actions:
   - camera.snapshot
   - camera.play_stream
@@ -12,38 +12,38 @@ related_actions:
   - camera.disable_motion_detection
 ---
 
-Use this action to record a live camera feed to an `.mp4` file, for example to keep a short clip when motion is detected.
+使用此动作将实时摄像头画面录制为 `.mp4` 文件，例如在检测到移动时保存一段短片。
 
 {% include actions/ui_header.md %}
 
-To record a camera feed from an automation or a script:
+要从自动化或脚本中录制摄像头画面：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the camera you want to record.
-6. From the actions shown for that target, select **Record camera feed**.
-7. Set the **Filename** where the recording is saved. Optionally, set a **Duration** and a **Lookback** period.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要录制的摄像头。
+6. 在该目标显示的动作中，选择 **Record camera feed**。
+7. 设置录像保存的 **Filename**。可选地，设置 **Duration** 和 **Lookback** 时长。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Filename:
-  description: The full path to the file where the recording is saved. It must be an `.mp4` file.
+  description: 录像保存文件的完整路径。必须是 `.mp4` 文件。
   required: true
 Duration:
-  description: The planned length of the recording, in seconds. The actual length can vary.
+  description: 计划的录像时长，单位为秒。实际时长可能有所变化。
   required: false
 Lookback:
-  description: The planned period before the recording starts to include, in seconds. This is added on top of the duration and is only available if there is currently an active HLS stream. The actual length can vary.
+  description: 计划在录像开始前包含的时长，单位为秒。此时间会附加在时长之上，且仅在当前存在活动的 HLS 流时可用。实际时长可能有所变化。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `camera.record`. A basic example looks like this:
+在 YAML 中，此动作写作 `camera.record`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,22 +54,22 @@ action: |
     filename: "/config/www/recording.mp4"
 {% endexample %}
 
-This records `camera.living_room_camera` to `/config/www/recording.mp4`.
+这会将 `camera.living_room_camera` 录制到 `/config/www/recording.mp4`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 filename:
-  description: The full path to the file where the recording is saved. It must be an `.mp4` file.
+  description: 录像保存文件的完整路径。必须是 `.mp4` 文件。
   required: true
   type: string
 duration:
-  description: The planned length of the recording, in seconds. The actual length can vary.
+  description: 计划的录像时长，单位为秒。实际时长可能有所变化。
   required: false
   type: integer
   default: 30
 lookback:
-  description: The planned period before the recording starts to include, in seconds. This is added on top of the duration and is only available if there is currently an active HLS stream. The actual length can vary.
+  description: 计划在录像开始前包含的时长，单位为秒。此时间会附加在时长之上，且仅在当前存在活动的 HLS 流时可用。实际时长可能有所变化。
   required: false
   type: integer
   default: 0
@@ -77,29 +77,29 @@ lookback:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 温馨提示
 
-- The target must be a camera entity.
-- The [stream](/integrations/stream/) integration must be set up.
-- The path in **Filename** must be inside a directory that Home Assistant is allowed to write to.
-- The **Duration** and **Lookback** values are suggestions. The actual length can vary, but it stays consistent per camera, so adjust them to fit your needs.
-- By default, the `www` folder in your configuration directory and each configured [media directory](/integrations/homeassistant/#media_dirs) are allowed, so a path like `/config/www/recording.mp4` or `/media/recording.mp4` works without extra setup. To save somewhere else, such as `/tmp`, add that directory to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in the [`homeassistant:`](/integrations/homeassistant/) section of your {% term "`configuration.yaml`" %} file.
+- 目标必须是摄像头实体（entity）。
+- 必须已设置 [stream](/integrations/stream/) 集成。
+- **Filename** 中的路径必须位于 Home Assistant 有写入权限的目录内。
+- **Duration** 和 **Lookback** 的值只是建议值。实际时长可能有所变化，但对每个摄像头保持一致，因此请根据您的需求进行调整。
+- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/recording.mp4` 或 `/media/recording.mp4` 这样的路径无需额外设置即可使用。若要保存到其他位置（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件中 [`homeassistant:`](/integrations/homeassistant/) 部分的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) 中。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: record a clip with a timestamped filename
+### 自动化：录制带时间戳文件名的短片
 
-Record a short clip when motion is detected and save it with the date and time in the filename, so each recording is kept as a separate file.
+在检测到移动时录制一段短片，并在文件名中保存日期和时间，这样每次录像都会保存为单独的文件。
 
-- **Trigger**: State changed
-  - **Entity**: Front door motion sensor
-  - **To**: Detected
-- **Action**: Record camera feed
-  - **Target**: Front door camera
-  - **Filename**: a path that includes the current date and time
-  - **Lookback**: 5
+- **触发器**：状态改变
+  - **实体**：前门移动传感器
+  - **To**：Detected
+- **动作**：Record camera feed
+  - **目标**：前门摄像头
+  - **Filename**：包含当前日期和时间的路径
+  - **Lookback**：5
 
 {% details "Show example YAML" %}
 

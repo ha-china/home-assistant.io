@@ -1,55 +1,55 @@
 ---
-title: "Start"
+title: "启动"
 action: debugpy.start
 domain: debugpy
-description: "Inject and start the remote Python debugger at runtime."
+description: "在运行时注入并启动远程 Python 调试器。"
 ---
 
-The **Remote Python Debugger: Start** action injects and starts the remote Python debugger while Home Assistant is running.
+**远程 Python 调试器：启动**动作会在 Home Assistant 运行时注入并启动远程 Python 调试器。
 
-It is meant for the case where you loaded the [Remote Python Debugger](/integrations/debugpy/) integration with the `start` option set to `false`. The debugger then stays out of the way until you need it, and this action turns it on without a restart. This keeps the performance and memory cost of the debugger off your system until the moment you want to attach to it.
+它适用于您在加载[远程 Python 调试器](/integrations/debugpy/)集成时将 `start` 选项设置为 `false` 的情况。此时调试器不会干扰系统运行，直到您需要它时，通过此动作即可启用它而无需重启。这样，在您想要连接调试器之前，系统的性能和内存开销都不会受到调试器的影响。
 
 {% important %}
-Only users with administrator privileges can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Remote Python Debugger: Start**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **远程 Python 调试器：启动**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `debugpy.start`:
+在 YAML 中，此动作写作 `debugpy.start`：
 
 {% example %}
 action: |
   action: debugpy.start
 {% endexample %}
 
-This injects and starts the debugger using the host and port from your integration configuration.
+这将使用您集成配置中的主机和端口来注入并启动调试器。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 相关信息
 
-- Once the debugger is started, there is no action to stop it again. To stop it, restart Home Assistant.
-- The host and port the debugger listens on come from the [integration configuration](/integrations/debugpy/), not from this action.
-- Anyone who can reach the debugger port can run code on your Home Assistant instance, so only start it on a network you trust.
+- 调试器一旦启动，就没有可以再次停止它的动作。要停止它，请重启 Home Assistant。
+- 调试器监听的主机和端口来自[集成配置](/integrations/debugpy/)，而不是来自此动作。
+- 任何能够访问调试器端口的人都可以在您的 Home Assistant 实例上运行代码，因此请只在您信任的网络上启动它。
 
 {% include actions/try_it.md %}
 

@@ -1,111 +1,111 @@
 ---
-title: "Send message"
+title: "发送消息"
 action: html5.send_message
 domain: html5
-description: "Send a notification message via web push. Optionally customize the notification with images, action buttons, and other settings."
+description: "通过 Web 推送发送通知消息。可选择使用图像、操作按钮和其他设置来自定义通知。"
 since: "2026.5"
 related_actions:
   - notify.send_message
   - html5.dismiss_message
 ---
 
-The **HTML5 Push Notifications: Send message** action sends a notification to a browser or installed web app (PWA) registered with HTML5 Push Notifications.
+**HTML5 Push Notifications: Send message** 动作会向已注册 HTML5 推送通知的浏览器或已安装的 Web 应用（PWA）发送通知。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HTML5 Push Notifications: Send message**.
-6. Under **Target**, select the notification device to send the message to (see [Targets](#targets)).
-7. Add a title for the message.
-8. _Optional_: add a message, icon, action buttons, or other settings.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HTML5 Push Notifications: Send message**。
+6. 在 **目标** 下，选择要向其发送消息的通知设备（参见[目标](#targets)）。
+7. 为消息添加标题。
+8. _可选_：添加消息、图标、操作按钮或其他设置。
+9. 选择 **保存**。
 
 {% note %}
 
-Keep in mind that support for the features described below can vary depending on the browser and platform you are using. Refer to the [MDN Notifications API documentation](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API#browser_compatibility) for a detailed overview of compatibility across environments.
+请记住，下文所述功能的支持情况可能因您使用的浏览器和平台而异。有关各环境兼容性的详细概述，请参阅 [MDN Notifications API 文档](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API#browser_compatibility)。
 
 {% endnote %}
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Title:
-  description: Title for your notification.
+标题：
+  description: 通知的标题。
   required: true
-Message:
-  description: The message body of the notification.
+消息：
+  description: 通知的消息正文。
   required: false
-Icon:
-  description: URL or relative path of an image to display as the main notification icon. Maximum size is 320px by 320px.
+图标：
+  description: 用作通知主图标的图像的 URL 或相对路径。最大尺寸为 320px × 320px。
   required: false
-Badge:
-  description: URL or relative path of a small image to replace the browser icon on mobile platforms. Maximum size is 96px by 96px.
+徽章：
+  description: 在移动平台上替换浏览器图标的小图像的 URL 或相对路径。最大尺寸为 96px × 96px。
   required: false
-Image:
-  description: URL or relative path of a larger image to display in the main body of the notification. Experimental support; may not be displayed on all platforms.
+图像：
+  description: 用于在通知主体中显示的较大图像的 URL 或相对路径。实验性支持；可能并非在所有平台上都会显示。
   required: false
-Tag:
-  description:  The identifier of the notification. Sending a new notification with the same tag replaces the existing one. If not specified, a unique tag is generated for each notification.
+标签：
+  description: 通知的标识符。发送具有相同标签的新通知会替换现有通知。如果未指定，则会为每个通知生成唯一的标签。
   required: false
-Actions:
-  description: Adds action buttons to the notification. When the user clicks a button, an event is sent back to Home Assistant. The number of actions supported may vary between platforms. ([See action button options](#action-button-options)).
+操作：
+  description: 向通知添加操作按钮。当用户点击按钮时，会向 Home Assistant 发回一个事件。支持的操数量可能因平台而异。（[参见操作按钮选项](#action-button-options)）。
   required: false
-Text direction:
-  description: The direction of the notification's text. Adopts the browser's language setting behavior by default.
+文字方向：
+  description: 通知文字的方向。默认采用浏览器的语言设置行为。
   required: false
-Renotify:
-  description: If enabled, the user is alerted again (sound/vibration) when a notification with the same tag replaces a previous one.
+重新通知：
+  description: 如果启用，当具有相同标签的通知替换上一条通知时，会再次提醒用户（声音/振动）。
   required: false
-Silent:
-  description: If enabled, the notification does not play sounds or trigger vibration, regardless of the device's settings.
+静默：
+  description: 如果启用，无论设备设置如何，通知都不会播放声音或触发振动。
   required: false
-Require interaction:
-  description: If enabled, the notification remains active until the user clicks or dismisses it, rather than automatically closing after a few seconds. This provides the same behavior on desktop as on mobile platforms.
+需要交互：
+  description: 如果启用，通知会保持活动状态，直到用户点击或将其关闭，而不是在几秒后自动关闭。这可以在桌面平台上提供与移动平台相同的行为。
   required: false
-Vibration pattern:
-  description: A vibration pattern to run with the notification. An array of integers representing alternating periods of vibration and silence in milliseconds. For example, `[200, 100, 200]` vibrates for 200ms, pauses for 100ms, then vibrates for another 200ms.
+振动模式：
+  description: 随通知一起执行的振动模式。一个整数数组，表示以毫秒为单位的振动和静默交替时段。例如，`[200, 100, 200]` 表示振动 200ms、暂停 100ms，然后再振动 200ms。
   required: false
-Language:
-  description: The language of the notification's content.
+语言：
+  description: 通知内容的语言。
   required: false
-Timestamp:
-  description: The timestamp of the notification. By default, uses the time when the notification is sent.
+时间戳：
+  description: 通知的时间戳。默认使用发送通知的时间。
   required: false
-Time to live:
-  description: Specifies how long the push service retains the message if the user's browser or device is offline. After this period, the notification expires. A value of `0` means the notification is discarded immediately if the target is not connected. Defaults to 1 day.
+存活时间：
+  description: 指定当用户的浏览器或设备离线时，推送服务保留消息的时长。超过此时间后，通知将过期。值为 `0` 表示如果目标未连接，则立即丢弃该通知。默认为 1 天。
   required: false
-Urgency:
-  description: Whether the push service tries to deliver the notification immediately or defers it in accordance with the user's power-saving preferences.
+紧急程度：
+  description: 推送服务是尝试立即投递通知，还是根据用户的节能偏好推迟投递。
   required: false
-Extra data:
-  description: Additional custom key-value pairs to include in the payload of the push message. This can be used to include extra information that can be accessed in the notification click event.
+额外数据：
+  description: 要包含在推送消息负载中的其他自定义键值对。可用于包含可在通知点击事件中访问的额外信息。
   required: false
 {% endoptions_ui %}
 
-#### Action button options
+#### 操作按钮选项
 
-Action buttons are configured in the **Actions** field. Each item supports:
+操作按钮在 **操作** 字段中配置。每个项支持：
 
 {% options_ui %}
-Action identifier:
-  description: The identifier of the action. This is sent back to Home Assistant when the user clicks the button.
+操作标识符：
+  description: 操作的标识符。当用户点击按钮时，该标识符会发送回 Home Assistant。
   required: true
-Title:
-  description:  The label of the button displayed to the user.
+标题：
+  description: 向用户显示的按钮标签。
   required: true
-Icon:
-  description: URL or relative path of an image displayed as the icon for this button. Maximum size is 128px by 128px.
+图标：
+  description: 用作此按钮图标的图像的 URL 或相对路径。最大尺寸为 128px × 128px。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `html5.send_message`. A basic example looks like this:
+在 YAML 中，此动作为 `html5.send_message`。基本示例如下：
 
 {% example %}
 action: |
@@ -141,121 +141,121 @@ action: |
 
 {% note %}
 
-When using a relative path for an image or icon URL, the path is resolved relative to the base URL of your Home Assistant instance.
+使用图像或图标 URL 的相对路径时，该路径会相对于 Home Assistant 实例的基础 URL 进行解析。
 
 {% endnote %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 title:
   description: >
-    Title for your notification message.
+    通知消息的标题。
   required: true
   type: string
 message:
   description: >
-    The message body of the notification.
+    通知的消息正文。
   required: false
   type: string
 icon:
   description: >
-    URL or relative path of an image to display as the main icon in the notification. Maximum size is 320px by 320px.
+    用作通知主图标的图像的 URL 或相对路径。最大尺寸为 320px × 320px。
   required: false
   type: string
 badge:
   description: >
-    URL or relative path of a small image to replace the browser icon on mobile platforms. Maximum size is 96px by 96px.
+    在移动平台上替换浏览器图标的小图像的 URL 或相对路径。最大尺寸为 96px × 96px。
   required: false
   type: string
 image:
   description: >
-    URL or relative path of a larger image to display in the main body of the notification. Experimental support; may not be displayed on all platforms.
+    用于在通知主体中显示的较大图像的 URL 或相对路径。实验性支持；可能并非在所有平台上都会显示。
   required: false
   type: string
 tag:
   description: >
-    The identifier of the notification. Sending a new notification with the same tag replaces the existing one. If not specified, a unique tag is generated for each notification.
+    通知的标识符。发送具有相同标签的新通知会替换现有通知。如果未指定，则会为每个通知生成唯一的标签。
   required: false
   type: string
 actions:
   description: >
-    Adds action buttons to the notification. When the user clicks a button, an event is sent back to Home Assistant. The number of actions supported may vary between platforms. ([See action button options](#action-button-options-in-yaml)).
+    向通知添加操作按钮。当用户点击按钮时，会向 Home Assistant 发回一个事件。支持的操数量可能因平台而异。（[参见操作按钮选项](#action-button-options-in-yaml)）。
   required: false
   type: list
 dir:
   description: >
-    The direction of the notification's text. Adopts the browser's language setting behavior by default.
+    通知文字的方向。默认采用浏览器的语言设置行为。
   required: false
   type: string
 renotify:
   description: >
-    If enabled, the user is alerted again (sound/vibration) when a notification with the same tag replaces a previous one.
+    如果启用，当具有相同标签的通知替换上一条通知时，会再次提醒用户（声音/振动）。
   required: false
   type: boolean
   default: false
 silent:
   description: >
-    If enabled, the notification does not play sounds or trigger vibration, regardless of the device's settings.
+    如果启用，无论设备设置如何，通知都不会播放声音或触发振动。
   required: false
   type: boolean
   default: false
 require_interaction:
   description: >
-    If enabled, the notification remains active until the user clicks or dismisses it, rather than automatically closing after a few seconds. This provides the same behavior on desktop as on mobile platforms.
+    如果启用，通知会保持活动状态，直到用户点击或将其关闭，而不是在几秒后自动关闭。这可以在桌面平台上提供与移动平台相同的行为。
   required: false
   type: boolean
   default: false
 vibrate:
   description: >
-    A vibration pattern to run with the notification. An array of integers representing alternating periods of vibration and silence in milliseconds. For example, `[200, 100, 200]` vibrates for 200ms, pauses for 100ms, then vibrates for another 200ms.
+    随通知一起执行的振动模式。一个整数数组，表示以毫秒为单位的振动和静默交替时段。例如，`[200, 100, 200]` 表示振动 200ms、暂停 100ms，然后再振动 200ms。
   required: false
   type: list
 lang:
   description: >
-    The language of the notification's content.
+    通知内容的语言。
   required: false
   type: string
 timestamp:
   description: >
-    The timestamp of the notification. By default, uses the time when the notification is sent.
+    通知的时间戳。默认使用发送通知的时间。
   required: false
   type: string
 ttl:
   description: >
-    Specifies how long the push service retains the message if the user's browser or device is offline. After this period, the notification expires. A value of `0` means the notification is discarded immediately if the target is not connected. Defaults to 1 day.
+    指定当用户的浏览器或设备离线时，推送服务保留消息的时长。超过此时间后，通知将过期。值为 `0` 表示如果目标未连接，则立即丢弃该通知。默认为 1 天。
   required: false
   type: map
 urgency:
   description: >
-    Whether the push service tries to deliver the notification immediately or defers it in accordance with the user's power-saving preferences.
+    推送服务是尝试立即投递通知，还是根据用户的节能偏好推迟投递。
   required: false
   type: string
 data:
   description: >
-    Additional custom key-value pairs to include in the payload of the push message. This can be used to include extra information that can be accessed in the notification click event.
+    要包含在推送消息负载中的其他自定义键值对。可用于包含可在通知点击事件中访问的额外信息。
   required: false
   type: map
 {% endoptions_yaml %}
 
-#### Action button options in YAML
+#### YAML 中的操作按钮选项
 
-Action buttons are configured in the `actions` field. Each item supports:
+操作按钮在 `actions` 字段中配置。每个项支持：
 
 {% options_yaml %}
 action:
   description: >
-    The identifier of the action. This is sent back to Home Assistant when the user clicks the button.
+    操作的标识符。当用户点击按钮时，该标识符会发送回 Home Assistant。
   required: true
   type: string
 title:
   description: >
-    The label shown on the button.
+    显示在按钮上的标签。
   required: true
   type: string
 icon:
   description: >
-    Optional URL or relative path to an image for the button. Maximum size is 128px by 128px.
+    按钮图像的可选 URL 或相对路径。最大尺寸为 128px × 128px。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -266,22 +266,22 @@ icon:
 
 {% include actions/more_examples.md %}
 
-### Action: send a doorbell-rang notification with an open-door action button
+### 操作：发送带开门操作按钮的门铃响铃通知
 
-If the doorbell rings, receive an actionable notification with a camera snapshot. Opens the door when you tap the "Open door" action button.
+如果门铃响起，接收带有摄像头快照的可操作通知。当您点击“开门”操作按钮时会打开门。
 
-- **Trigger**: Doorbell rang (`event.doorbell`)
-- **Action**: HTML5 Push Notifications: Send message
-  - **Target**: My desktop (`notify.my_desktop`)
-  - **Title**: `🔔 The doorbell rang.`
-  - **Message**: `Someone is at the entrance door.`
-  - **Icon**: `/local/entrancecamera_snapshot.jpg`
-  - **Action buttons**:
-    - **Action identifier**: `open-door`
-    - **Title**: `Open door`
-  - **Require interaction**: `True`
-  - **Time to live**: `00:05:00`
-  - **Urgency**: High
+- **触发器**：门铃响起（`event.doorbell`）
+- **动作**：HTML5 Push Notifications: Send message
+  - **目标**：我的桌面（`notify.my_desktop`）
+  - **标题**：`🔔 The doorbell rang.`
+  - **消息**：`Someone is at the entrance door.`
+  - **图标**：`/local/entrancecamera_snapshot.jpg`
+  - **操作按钮**：
+    - **操作标识符**：`open-door`
+    - **标题**：`Open door`
+  - **需要交互**：`True`
+  - **存活时间**：`00:05:00`
+  - **紧急程度**：高
 
 {% example %}
 automation: |
@@ -307,12 +307,12 @@ automation: |
         urgency: high
 {% endexample %}
 
-- **Trigger**: Event received
-  - **Target**: Pc event
-  - **Event type**: Clicked
-- **Condition**: Template
-- **Action**: Open lock
-  - **Target**: Entrance door
+- **触发器**：收到事件
+  - **目标**：Pc event
+  - **事件类型**：点击
+- **条件**：模板
+- **动作**：打开锁
+  - **目标**：入口门
 
 {% example %}
 automation: |

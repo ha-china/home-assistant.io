@@ -1,39 +1,39 @@
 ---
-title: "Increase fan speed"
+title: "提高风扇转速"
 action: fan.increase_speed
 domain: fan
-description: "Increase the speed of a fan."
+description: "提高风扇的转速。"
 related_actions:
   - fan.decrease_speed
   - fan.set_percentage
 ---
 
-The **Increase fan speed** action is useful when you want more airflow without choosing an exact final value. Use it to nudge the fan up by one step or by a percentage you choose.
+当你想要更多风量但不想指定确切的最终值时，**提高风扇转速**操作就非常有用。可以用它让风扇按一步或你选择的百分比向上调整。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此操作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Increase fan speed**.
-7. Optional: under **Increment**, set how much the speed should increase.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果你在创建自动化，请在**当**部分添加触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择你要控制的对象。在**按目标**下（参见[目标](#targets)），选择你要控制的风扇。你也可以选择一个区域、楼层、设备或标签。
+6. 在该目标显示的动作中，选择**提高风扇转速**。
+7. 可选：在**增量**下，设置转速应提高多少。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Increment:
-  description: How much the speed should increase, in percent.
+  description: 转速应提高多少，以百分比表示。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.increase_speed`. A basic example looks like this:
+在 YAML 中，此操作写作 `fan.increase_speed`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     percentage_step: 10
 {% endexample %}
 
-This increases `fan.office` by 10 percent.
+这会将 `fan.office` 的转速提高 10%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 percentage_step:
-  description: How much the speed should increase, in percent.
+  description: 转速应提高多少，以百分比表示。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action is available only for fans that support speed control.
-- If you leave **Increment** empty, the integration decides the step size.
-- To set an exact speed instead, use [Set fan speed](/actions/fan.set_percentage/).
+- 此操作仅适用于支持转速控制的风扇。
+- 如果将**增量**留空，集成将决定步长。
+- 若要设置确切的转速，请使用[设置风扇转速](/actions/fan.set_percentage/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: increase the office fan speed at midday
+### 自动化：在中午提高办公室风扇转速
 
-If the room gets warmer as the day goes on, you can raise the fan speed a little without switching straight to full power.
+如果房间在一天中逐渐变暖，你可以稍微提高风扇转速，而不必直接切换到全功率。
 
-- **Trigger**: Time: 12:00
-- **Action**: Increase fan speed
-  - **Target**: Office fan
-  - **Increment**: `10`%
+- **触发器**：时间：12:00
+- **动作**：提高风扇转速
+  - **目标**：办公室风扇
+  - **增量**：`10`%
 
-{% details "YAML example for a midday speed boost" %}
+{% details "中午提速的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,16 +94,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: give the kitchen fan a bigger boost after cooking starts
+### 自动化：开始烹饪后给厨房风扇更大的提升
 
-When cooking begins, you may want to push the fan up more quickly.
+当开始烹饪时，你可能希望更快地提高风扇转速。
 
-- **Trigger**: State changed: Stove hood light changes to on
-- **Action**: Increase fan speed
-  - **Target**: Kitchen fan
-  - **Increment**: `20`%
+- **触发器**：状态改变：炉灶抽油烟机灯变为开启
+- **动作**：提高风扇转速
+  - **目标**：厨房风扇
+  - **增量**：`20`%
 
-{% details "YAML example for a kitchen airflow boost" %}
+{% details "厨房风量提升的 YAML 示例" %}
 
 {% example %}
 automation: |

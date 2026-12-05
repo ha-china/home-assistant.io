@@ -1,10 +1,10 @@
 blueprint:
-  name: Boost Duco ventilation based on CO2
-  description: Boost a Duco fan when CO2 is high and return it to automatic mode when CO2 drops again.
+  name: 基于 CO2 提升 Duco 通风
+  description: 当 CO2 过高时提升 Duco 风扇转速，并在 CO2 回落后恢复自动模式。
   domain: automation
   input:
     co2_sensor:
-      name: CO2 sensor
+      name: CO2 传感器
       selector:
         entity:
           filter:
@@ -12,14 +12,14 @@ blueprint:
               domain: sensor
               device_class: carbon_dioxide
     fan:
-      name: Duco fan
+      name: Duco 风扇
       selector:
         entity:
           filter:
             - integration: duco
               domain: fan
     high_threshold:
-      name: High CO2 threshold
+      name: CO2 高阈值
       default: 1000
       selector:
         number:
@@ -28,7 +28,7 @@ blueprint:
           step: 50
           unit_of_measurement: ppm
     low_threshold:
-      name: Low CO2 threshold
+      name: CO2 低阈值
       default: 800
       selector:
         number:
@@ -37,7 +37,7 @@ blueprint:
           step: 50
           unit_of_measurement: ppm
     boost_percentage:
-      name: Boost fan percentage
+      name: 提升风扇百分比
       default: 100
       selector:
         number:

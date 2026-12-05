@@ -1,104 +1,104 @@
 ---
-description: Instructions on how to integrate a DSC/Honeywell alarm panel with Home Assistant using an AlarmDecoder device.
+description: 关于如何使用 AlarmDecoder 设备将 DSC/Honeywell 报警主机与 Home Assistant 集成的说明。
 ha_release: 0.43
 ha_domain: alarmdecoder
 ---
 
-The **AlarmDecoder** {% term integration %} will allow Home Assistant users who own either a DSC or Honeywell alarm panel to leverage their alarm system and its sensors to provide Home Assistant with rich information about their homes. Connectivity between Home Assistant and the alarm panel is accomplished through a device produced by Nu Tech Software Solutions, known as the AlarmDecoder. The AlarmDecoder devices provide a serial, TCP/IP socket or USB interface to the alarm panel, where it emulates an alarm keypad.
+**AlarmDecoder** {% term integration %} 集成让拥有 DSC 或 Honeywell 报警主机的 Home Assistant 用户能够利用其报警系统及其传感器，为 Home Assistant 提供关于家庭的丰富信息。Home Assistant 与报警主机之间的连接通过 Nu Tech Software Solutions 生产的一款名为 AlarmDecoder 的设备实现。AlarmDecoder 设备提供串口、TCP/IP 套接字或 USB 接口连接到报警主机，并模拟一个报警键盘。
 
-Please visit the [AlarmDecoder website](https://www.alarmdecoder.com/) for further information about the AlarmDecoder devices.
+请访问 [AlarmDecoder 网站](https://www.alarmdecoder.com/) 了解有关 AlarmDecoder 设备的更多信息。
 
-There is currently support for the following {% term device %} types within Home Assistant:
+Home Assistant 目前支持以下 {% term device %} 类型：
 
-- [Alarm control panel](#alarm-control-panel): Reports on alarm status, and can be used to arm/disarm the system
-- Sensor: Emulates a keypad display
-- Binary sensor: Reports on zone status
+- [报警控制面板](#alarm-control-panel)：报告报警状态，可用于布防/撤防系统
+- 传感器：模拟键盘显示屏
+- 二进制传感器：报告防区状态
 
-This is a fully event-based integration. Any {% term event %} sent by the AlarmDecoder device will be immediately reflected within Home Assistant.
+这是一个完全基于事件的集成。AlarmDecoder 设备发送的任何 {% term event %} 都会立即反映在 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-You will be prompted to select a protocol (for example, `socket` or `serial`). Depending on your selection, you will be asked for the following connection information:
+系统会提示您选择一种协议（例如 `socket` 或 `serial`）。根据您的选择，系统会要求您提供以下连接信息：
 
-- **socket**:
-  - **host** - The hostname or IP address of AlarDecoder device that is connected to your alarm panel.
-  - **port** - The port that AlarmDecoder is accessible on (for example, `10000`).
-- **serial**:
-  - **path** - The path to the AlarmDecoder device (for example, `/dev/ttyUSB0`).
-  - **baud rate** - The baud rate of the AlarmDecoder device (for example, `115200`).
+- **socket**：
+  - **host** - 连接到您报警主机的 AlarmDecoder 设备的主机名或 IP 地址。
+  - **port** - AlarmDecoder 可访问的端口（例如 `10000`）。
+- **serial**：
+  - **path** - AlarmDecoder 设备的路径（例如 `/dev/ttyUSB0`）。
+  - **baud rate** - AlarmDecoder 设备的波特率（例如 `115200`）。
 
-## Settings
+## 设置
 
-Once AlarmDecoder has been set up according to the instructions above, the arming settings and zones can be configured by selecting _Options_ on the _AlarmDecoder_ card on the **{% my integrations title="Settings > Devices & services" %}** page.
+按照上述说明完成 AlarmDecoder 的设置后，可以在**{% my integrations title="Settings > Devices & services" %}**页面上的 _AlarmDecoder_ 卡片中选择_选项_来配置布防设置和防区。
 
-### Arming settings
+### 布防设置
 
-There are currently 3 arming settings for AlarmDecoder (shown below).
+AlarmDecoder 目前有 3 项布防设置（如下所示）。
 
-- **Alternative Night Mode** - For Honeywell systems, set to `true` to enable _Night-Stay_ mode instead of _Instant_ mode for night arming. For DSC systems, set to `true` to enable _No-Entry_ mode instead of _Stay_ mode for night arming. For both systems, whenever this option is set to `true`, a code will be required for night arming **regardless of the _Code Required for Arming_ setting.** See [Arming Key Sequences](#arming-key-sequences) section below for more information.
-- **Auto Bypass on Arm** - (Honeywell only) Set to `true` to automatically bypass all open zones by sending `code` + `6#` before arming. This setting requires a code only if there are faulted zones when arming.
-- **Code Required for Arming** - Set to `false` to enable arming without a code. See [Arming Key Sequences](#arming-key-sequences) section below for more information.
+- **Alternative Night Mode（备用夜间模式）** - 对于 Honeywell 系统，设置为 `true` 可在夜间布防时启用 _Night-Stay_ 模式而非 _Instant_ 模式。对于 DSC 系统，设置为 `true` 可在夜间布防时启用 _No-Entry_ 模式而非 _Stay_ 模式。对于这两种系统，只要此选项设置为 `true`，夜间布防时就需要输入密码，**无论_布防需要密码_设置如何。**更多信息请参阅下文的[布防按键序列](#arming-key-sequences)部分。
+- **Auto Bypass on Arm（布防时自动旁路）** - （仅限 Honeywell）设置为 `true` 可在布防前通过发送 `code` + `6#` 自动旁路所有打开的防区。此设置仅在布防时存在故障防区的情况下才需要密码。
+- **Code Required for Arming（布防需要密码）** - 设置为 `false` 可在无需密码的情况下布防。更多信息请参阅下文的[布防按键序列](#arming-key-sequences)部分。
 
-### Zones
+### 防区
 
-To add, edit, or remove a zone, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **AlarmDecoder**, select **Options**, then select **Zones**.
+要添加、编辑或删除防区，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **AlarmDecoder**，选择**选项**，然后选择**防区**。
 
-Each {% term zone %} that's added to AlarmDecoder will have its own [binary sensor](/integrations/binary_sensor/) created.
+添加到 AlarmDecoder 的每个 {% term zone %} 都会创建其对应的[二进制传感器](/integrations/binary_sensor/)。
 
-#### Adding a new zone
+#### 添加新防区
 
-When prompted, enter the number of the {% term zone %} you'd like to add. Select _Submit_ to move to the next screen, where you'll be prompted for the [zone settings](#zone-settings). Select _Submit_ again to save.
+在提示时，输入您要添加的 {% term zone %} 编号。选择_提交_进入下一屏幕，系统会提示您输入[防区设置](#zone-settings)。再次选择_提交_以保存。
 
-**Note:** The zone number that was entered will appear as an attribute on the binary sensor entity that's created to easily edit the zone settings at a later time.
+**注意：**输入的防区编号将作为属性显示在所创建的二进制传感器实体上，以便日后轻松编辑防区设置。
 
-#### Editing an existing zone
+#### 编辑现有防区
 
-When prompted, enter the number of the {% term zone %} you'd like to edit. Select _Submit_ to move to the next screen, where the existing zone settings will be pre-filled. Edit the zone settings and select _Submit_ to save the changes.
+在提示时，输入您要编辑的 {% term zone %} 编号。选择_提交_进入下一屏幕，现有防区设置将被预填充。编辑防区设置并选择_提交_以保存更改。
 
-#### Removing an existing zone
+#### 删除现有防区
 
-When prompted, enter the number of the {% term zone %} you'd like to remove. Select _Submit_ to move to the next screen, where the existing zone settings will be pre-filled. Clear the _Zone Name_ field and select _Submit_.
+在提示时，输入您要删除的 {% term zone %} 编号。选择_提交_进入下一屏幕，现有防区设置将被预填充。清空_防区名称_字段并选择_提交_。
 
-#### Zone settings
+#### 防区设置
 
-The settings for {% term zone %} are described below:
+{% term zone %} 的设置说明如下：
 
-- **Zone Name** - a name for the zone
-- **Zone Type** - the type of sensor (see [Device Classes](/integrations/binary_sensor/#device-class))
-- **RF Serial** - (optional) The RF serial-number associated with wireless RF zones. Providing this field allows Home Assistant to associate raw sensor data to a given zone, allowing direct monitoring of the state, battery, and supervision status.
-- **RF Loop** - (optional) The loop number associated with RF zones (1, 2, 3, or 4). Providing this field allows Home Assistant to read open/closed status from the raw sensor data in addition to from the panel display, meaning it can correctly show a bypassed RF zone as open or closed when the alarm is armed. (This is an alternative to relayaddr/relaychan below for RF zones.)
-- **Relay Address** - (optional) Address of the relay or zone expander board to associate with the zone. (ex: 12, 13, 14, or 15). Typically used in cases where a panel will not send bypassed zones such as motion during an armed home state, the Vista 20P is an example of this. AlarmDecoder can emulate a zone expander board and the panel can be programmed to push zone events to this virtual expander. This allows the bypassed zone binary sensors to be utilized. One example is using bypassed motion sensors at night for motion-based automated lights while the system is armed with the motion sensor bypassed.
-- **Relay Channel** - (optional) Channel of the relay or zone expander board to associate with the zone. (ex: 1, 2, 3, or 4 for relay expander boards, 1 - 8 for zone expander boards)
+- **Zone Name（防区名称）** - 防区的名称
+- **Zone Type（防区类型）** - 传感器类型（参见[设备类别](/integrations/binary_sensor/#device-class)）
+- **RF Serial（RF 序列号）** - （可选）与无线 RF 防区关联的 RF 序列号。提供此字段可让 Home Assistant 将原始传感器数据关联到指定防区，从而直接监控状态、电池和监管状态。
+- **RF Loop（RF 回路）** - （可选）与 RF 防区关联的回路编号（1、2、3 或 4）。提供此字段可让 Home Assistant 除了从主机显示屏读取开/闭状态外，还能从原始传感器数据中读取开/闭状态，这意味着在报警布防时，它可以正确显示被旁路的 RF 防区为打开或关闭。（这是下文 relayaddr/relaychan 针对 RF 防区的替代方案。）
+- **Relay Address（继电器地址）** - （可选）要与该防区关联的继电器或防区扩展板的地址（例如：12、13、14 或 15）。通常用于主机不会发送被旁路防区（如在家布防状态下的移动探测器）的情况，Vista 20P 就是一个例子。AlarmDecoder 可以模拟一块防区扩展板，并且可以将主机编程为向该虚拟扩展板推送防区事件。这样就可以使用被旁路防区的二进制传感器。一个例子是在系统布防且移动探测器被旁路的情况下，夜间使用被旁路的移动探测器实现基于移动的自动灯光。
+- **Relay Channel（继电器通道）** - （可选）要与该防区关联的继电器或防区扩展板的通道（例如：继电器扩展板为 1、2、3 或 4，防区扩展板为 1 - 8）
 
-## Alarm control panel
+## 报警控制面板
 
-There are several attributes available on the alarm panel to give you more information about your alarm.
+报警面板上有多个可用属性，可为您提供有关报警的更多信息。
 
-- `ac_power`: Set to `true` if your system has AC power supplying it.
-- `alarm_event_occurred`: Set to `true` if your system was recently triggered. When `alarm_event_occurred` is `true`, it must be cleared by entering your code + 1 (or calling the `alarm_control_panel.alarm_disarm` action) before attempting to arm your alarm.
-- `backlight_on`: Set to `true` if your keypad's backlight is on.
-- `battery_low`: Set to `true` if your system's back-up battery is low.
-- `check_zone`: Set to `true` if your system detects a problem with a zone.
-- `chime`: Set to `true` if your system's chime is activated. When activated, your system will beep anytime a door or window is faulted while the alarm is disarmed.
-- `entry_delay_off`: Set to `true` if your system is in "Instant" mode, meaning the alarm will sound on any faults.
-- `programming_mode`: Set to `true` if your system is in programming mode.
-- `ready`: Set to `true` if your system is ready to be armed. Any faults, including motions sensors, will make this value `false`.
-- `zone_bypassed`: Set to `true` if your system is currently bypassing a zone.
-- `code_arm_required`: Set to the value specified in your AlarmDecoder options.
+- `ac_power`：如果您的系统有交流电源供电，则设置为 `true`。
+- `alarm_event_occurred`：如果您的系统最近被触发，则设置为 `true`。当 `alarm_event_occurred` 为 `true` 时，必须先输入密码 + 1（或调用 `alarm_control_panel.alarm_disarm` 动作）清除该状态，然后才能尝试布防报警。
+- `backlight_on`：如果键盘背光已开启，则设置为 `true`。
+- `battery_low`：如果系统的备用电池电量低，则设置为 `true`。
+- `check_zone`：如果系统检测到某个防区存在问题，则设置为 `true`。
+- `chime`：如果系统的门铃提示音已激活，则设置为 `true`。激活后，只要在报警撤防状态下门或窗被触发，系统就会发出蜂鸣声。
+- `entry_delay_off`：如果您的系统处于"Instant"（即时）模式，则设置为 `true`，这意味着任何触发都会立即响起警报。
+- `programming_mode`：如果您的系统处于编程模式，则设置为 `true`。
+- `ready`：如果您的系统已准备好布防，则设置为 `true`。任何故障（包括移动传感器）都会使该值变为 `false`。
+- `zone_bypassed`：如果您的系统当前正在旁路某个防区，则设置为 `true`。
+- `code_arm_required`：设置为在 AlarmDecoder 选项中指定的值。
 
 {% include integrations/actions.md %}
 
-Alongside these, the **AlarmDecoder** {% term integration %} supports the standard alarm control panel actions to control your alarm: arm away, arm home, arm night, and disarm.
+除此之外，**AlarmDecoder** {% term integration %} 集成还支持标准的报警控制面板动作来控制您的报警：离家布防、在家布防、夜间布防和撤防。
 
 {% note %}
-`alarm_arm_custom_bypass` and `alarm_trigger`, while available in the actions list in Home Assistant, are not currently implemented in the AlarmDecoder platform.
+`alarm_arm_custom_bypass` 和 `alarm_trigger` 虽然在 Home Assistant 的动作列表中可用，但目前尚未在 AlarmDecoder 平台中实现。
 {% endnote %}
 
-## Examples
+## 示例
 
-### Chime status and control
+### 门铃提示音状态与控制
 
-Using a combination of the available {% term actions %} and attributes, you can create switch templates.
+结合可用的 {% term actions %} 和属性，您可以创建开关模板。
 
 ```yaml
 # Example configuration.yaml entry
@@ -135,52 +135,52 @@ template:
 ```
 
 
-## Arming key sequences
+## 布防按键序列
 
-The tables below show the key press sequences used for arming for the different panel brands and configuration setting combinations. They are taken from the [adext](https://pypi.org/project/adext/) PyPI package.
+下表显示了针对不同主机品牌和配置设置组合进行布防所使用的按键序列。它们取自 [adext](https://pypi.org/project/adext/) PyPI 软件包。
 
 ### Honeywell
 
-#### code_arm_required = true (default)
+#### code_arm_required = true（默认）
 
-| Mode                                                    | Key Sequence  |
+| 模式                                                    | 按键序列      |
 | ------------------------------------------------------- | ------------- |
 | `alarm_arm_home`                                        | `code` + `3`  |
 | `alarm_arm_away`                                        | `code` + `2`  |
-| `alarm_arm_night` (`alt_night_mode` = `false`, default) | `code` + `7`  |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `code` + `7`  |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `code` + `33` |
 
 #### code_arm_required = false
 
-| Mode                                                    | Key Sequence  |
+| 模式                                                    | 按键序列      |
 | ------------------------------------------------------- | ------------- |
 | `alarm_arm_home`                                        | `#3`          |
 | `alarm_arm_away`                                        | `#2`          |
-| `alarm_arm_night` (`alt_night_mode` = `false`, default) | `#7`          |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `#7`          |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `code` + `33` |
 
 ### DSC
 
-#### code_arm_required = true (default)
+#### code_arm_required = true（默认）
 
-| Mode                                                    | Key Sequence  |
+| 模式                                                    | 按键序列      |
 | ------------------------------------------------------- | ------------- |
 | `alarm_arm_home`                                        | `code`        |
 | `alarm_arm_away`                                        | `code`        |
-| `alarm_arm_night` (`alt_night_mode` = `false`, default) | `code`        |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `code`        |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `*9` + `code` |
 
 #### code_arm_required = false
 
 {% note %}
 
-The `chr(4)` and `chr(5)` sequences below are equivalent to pressing the <em>Stay</em> and <em>Away</em> keypad keys respectively (as outlined in the <a href='https://www.alarmdecoder.com/wiki/index.php/Protocol#Special_Keys'>AlarmDecoder documentation</a>).
+下文中的 `chr(4)` 和 `chr(5)` 序列分别等同于按下键盘上的 <em>Stay</em>（在家）和 <em>Away</em>（离家）按键（如 <a href='https://www.alarmdecoder.com/wiki/index.php/Protocol#Special_Keys'>AlarmDecoder 文档</a>所述）。
 
 {% endnote %}
 
-| Mode                                                    | Key Sequence                   |
+| 模式                                                    | 按键序列                       |
 | ------------------------------------------------------- | ------------------------------ |
 | `alarm_arm_home`                                        | `chr(4)` + `chr(4)` + `chr(4)` |
 | `alarm_arm_away`                                        | `chr(5)` + `chr(5)` + `chr(5)` |
-| `alarm_arm_night` (`alt_night_mode` = `false`, default) | `chr(4)` + `chr(4)` + `chr(4)` |
+| `alarm_arm_night` (`alt_night_mode` = `false`，默认)    | `chr(4)` + `chr(4)` + `chr(4)` |
 | `alarm_arm_night` (`alt_night_mode` = `true`)           | `*9` + `code`                  |

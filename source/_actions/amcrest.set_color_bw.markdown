@@ -1,38 +1,38 @@
 ---
-title: "Set color"
+title: "设置颜色"
 action: amcrest.set_color_bw
 domain: amcrest
-description: "Sets the color mode of an Amcrest or Dahua camera."
+description: "设置 Amcrest 或 Dahua 摄像头的颜色模式。"
 related_actions:
   - amcrest.enable_audio
   - amcrest.disable_audio
 ---
 
-With this action, you can set the color mode of your Amcrest or Dahua camera. You can switch between color, black and white, or let the camera decide automatically.
+通过此动作，您可以设置 Amcrest 或 Dahua 摄像头的颜色模式。您可以在彩色、黑白之间切换，或让摄像头自动决定。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Amcrest: Set color**.
-6. In **Entity**, select the camera you want to control.
-7. In the **Color mode** field, select the mode you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Amcrest: Set color**。
+6. 在 **实体（entity）** 中，选择您要控制的摄像头。
+7. 在 **颜色模式** 字段中，选择您想要的模式。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Color mode:
-  description: "The color mode to set. Choose `auto` to let the camera decide, `color` for color, or `bw` for black and white."
+  description: "要设置的颜色模式。选择 `auto` 让摄像头自动决定，`color` 为彩色，或 `bw` 为黑白。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `amcrest.set_color_bw`. A basic example looks like this:
+在 YAML 中，此动作写作 `amcrest.set_color_bw`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,20 +43,20 @@ action: |
     color_bw: auto
 {% endexample %}
 
-This sets the `camera.driveway` camera to automatic color mode.
+这会将 `camera.driveway` 摄像头设置为自动颜色模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 color_bw:
-  description: "The color mode to set. One of `auto`, `color`, or `bw`."
+  description: "要设置的颜色模式。可选 `auto`、`color` 或 `bw` 之一。"
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" entity_type="Amcrest camera" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one camera. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在用户界面中，此动作使用 **实体** 字段而不是目标。在那里，您可以选择一个摄像头。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **在 YAML 中编辑**。
 
 {% include actions/try_it.md %}
 

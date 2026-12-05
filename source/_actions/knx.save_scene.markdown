@@ -1,44 +1,44 @@
 ---
-title: "Save scene"
+title: "保存场景"
 action: knx.save_scene
 domain: knx
-description: "Tells KNX actuators to store their current state in a KNX scene."
+description: "告诉 KNX 执行器将其当前状态存储到 KNX 场景中。"
 related_actions:
   - scene.turn_on
   - knx.send
 ---
 
-The **Save scene** action tells KNX actuators to store their current state in the scene of a KNX scene {% term entity %}. The next time the scene is activated, the actuators restore that state.
+**保存场景**（Save scene）动作会告诉 KNX 执行器将其当前状态存储到 KNX 场景 {% term entity %} 的场景中。下次激活该场景时，执行器会恢复该状态。
 
-This is useful when you want to adjust a scene without changing the device parameters in ETS. For example, dim the lights and move the blinds until the room looks the way you like, then save that state as your evening scene.
+当您想在不更改 ETS 中设备参数的情况下调整场景时，这非常有用。例如，调暗灯光并调整百叶窗，直到房间看起来符合您的喜好，然后将该状态保存为您的晚间场景。
 
-The action sends a DPT 18.001 scene control telegram with the learn bit set to the scene's group address. Every actuator assigned to that group address stores its current state under the scene number of the entity. Saving a scene does not activate it, and does not change the state of the scene entity.
+该动作会向场景的组地址发送一条设置了学习位的 DPT 18.001 场景控制报文。分配给该组地址的每个执行器都会在实体的场景编号下存储其当前状态。保存场景不会激活它，也不会更改场景实体的状态。
 
 {% important %}
 
-The actuators must support scene learning. Some actuators only accept it when it is enabled in their ETS parameters. Check the documentation of your devices.
+执行器必须支持场景学习。某些执行器只有在 ETS 参数中启用了该功能时才接受此操作。请查看您的设备文档。
 
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To save a scene from an automation or a script:
+要从自动化或脚本中保存场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your KNX scene.
-6. From the actions shown for that target, select **Save scene**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您的 KNX 场景。
+6. 从该目标显示的动作中，选择 **Save scene**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `knx.save_scene`. A basic example looks like this:
+在 YAML 中，此动作引用为 `knx.save_scene`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,15 +47,15 @@ action: |
     entity_id: scene.living_room_evening
 {% endexample %}
 
-This tells the actuators of the living room evening scene to store their current state in it.
+这会告诉客厅晚间场景的执行器将其当前状态存储到该场景中。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他 YAML 选项。
 
 {% include actions/targets.md domain="scene" %}
 
-Only KNX scene entities are affected. Other scenes behind a targeted device, area, floor, or label are skipped.
+只有 KNX 场景实体会受到影响。目标设备、区域、楼层或标签背后的其他场景将被跳过。
 
 {% include actions/try_it.md %}
 

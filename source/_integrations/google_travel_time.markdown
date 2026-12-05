@@ -1,66 +1,66 @@
 ---
-description: Instructions on how to add Google Maps travel time to Home Assistant.
+description: 关于如何将 Google Maps 出行时间添加到 Home Assistant 的说明。
 ha_release: 0.19
 ha_domain: google_travel_time
 ---
 
-The **Google Maps Travel Time** {% term integration %} provides travel time from the [Google Maps Routes API](https://developers.google.com/maps/documentation/routes/overview).
+**Google Maps Travel Time** {% term integration %} 集成（integration）可提供来自 [Google Maps Routes API](https://developers.google.com/maps/documentation/routes/overview) 的出行时间。
 
-## Setup
+## 设置
 
-You need to register for an API key by following the instructions [here](https://developers.google.com/maps/documentation/routes/get-api-key-v2). You only need to turn on the Routes API.
+您需要按照[此处](https://developers.google.com/maps/documentation/routes/get-api-key-v2)的说明注册 API 密钥。您只需启用 Routes API。
 
-Google requires billing to be enabled (and a valid credit card loaded) to access Google Maps APIs.
+Google 要求启用结算功能（并加载有效的信用卡）才能访问 Google Maps API。
 
-By default, the integration requests traffic-aware routing, which triggers use of the Compute Routes Pro SKU (5,000 free requests per month). The sensor will update the travel time every 10 minutes, making approximately 144 calls per day. Note that at this rate, using more than 1 sensor will exceed the free credit limit. As the update frequency cannot be decreased, if you require more frequent data updates, consider triggering on-demand updates (see the automation example below).
+默认情况下，该集成会请求考虑路况的路线规划，这会触发使用 Compute Routes Pro SKU（每月 5,000 次免费请求）。传感器每 10 分钟更新一次出行时间，每天大约调用 144 次。请注意，按照此频率，使用超过 1 个传感器将超出免费额度。由于无法降低更新频率，如果您需要更频繁的数据更新，请考虑触发按需更新（参见下方的自动化示例）。
 
-The integration also supports routing without considering live traffic. These requests are billed as Compute Routes Essentials, which provides 10,000 free requests per month. To use this for a sensor, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Google Maps Travel Time** integration, select **Configure**, and set **Travel routing preference** to **Traffic-unaware**. For action calls, set **Travel routing preference** in the [Get travel times](/actions/google_travel_time.get_travel_times/) action.
+该集成还支持不考虑实时路况的路线规划。这些请求按 Compute Routes Essentials 计费，每月提供 10,000 次免费请求。要对某个传感器使用此选项，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Google Maps Travel Time** 集成，选择 **Configure**，并将 **Travel routing preference** 设置为 **Traffic-unaware**。对于动作（action）调用，请在 [Get travel times](/actions/google_travel_time.get_travel_times/) 动作中设置 **Travel routing preference**。
 
-A quota can be set against the API to limit costs. Set the 'quota per day' to a limit of 161 or less to avoid exceeding the free credit for Pro, or 322 if using only Essentials. Details on how to configure a quota can be found [here](https://developers.google.com/maps/documentation/routes/report-monitor#quotas).
+可以为 API 设置配额以限制成本。将“每日配额”设置为不超过 161 以避免超出 Pro 的免费额度，如果仅使用 Essentials 则可设置为 322。有关如何配置配额的详细信息，请参见[此处](https://developers.google.com/maps/documentation/routes/report-monitor#quotas)。
 
 {% include integrations/config_flow.md %}
 
-Notes:
+注意：
 
-- Origin and Destination can be the address or the GPS coordinates of the location (GPS coordinates have to be separated by a comma). You can also enter an entity ID that provides this information in its state, an entity ID with latitude and longitude attributes, or zone friendly name (case sensitive).
-- When selecting a **Travel routing preference** of **Traffic-aware** or **Traffic-unaware**, the **Traffic model** must not be specified.
+- 起点和目的地可以是地址，也可以是位置的 GPS 坐标（GPS 坐标必须用逗号分隔）。您也可以输入一个在其状态（state）中提供此信息的实体（entity）ID、一个带有纬度和经度属性的实体 ID，或地理区域（zone）的友好名称（区分大小写）。
+- 当选择 **Traffic-aware** 或 **Traffic-unaware** 作为 **Travel routing preference** 时，不得指定 **Traffic model**。
 
 {% include integrations/actions.md %}
 
-## Dynamic Configuration
+## 动态配置
 
-Tracking can be set up to track entities of type `device_tracker`, `zone`, `sensor` and `person`. If an entity is placed in the Origin or Destination then every 5 minutes when the platform updates it will use the latest location of that entity.
+可以设置跟踪 `device_tracker`、`zone`、`sensor` 和 `person` 类型的实体。如果将一个实体放在起点或目的地，那么每当平台每 5 分钟更新时，它都会使用该实体的最新位置。
 
-### Examples
+### 示例
 
-#### Tracking entity to entity
+#### 跟踪实体到实体
 
 Origin: device_tracker.mobile_phone
 Destination: zone.home
 
-#### Tracking entity to zone friendly name (e.g. "Eddies House")
+#### 跟踪实体到地理区域友好名称（例如 "Eddies House"）
 
 Origin: zone.home
 Destination: Eddies House
 
-## Entity Tracking
+## 实体跟踪
 
 - **device_tracker**
-  - If state is a zone then the zone location will be used
-  - If state is not a zone it will look for the longitude and latitude attributes
+  - 如果状态是一个地理区域，则将使用该地理区域的位置
+  - 如果状态不是地理区域，则会查找经度和纬度属性
 - **zone**
-  - Uses the longitude and latitude attributes
-  - Can also be referenced by just the zone's friendly name found in the attributes.
+  - 使用经度和纬度属性
+  - 也可以仅通过属性中找到的地理区域友好名称来引用。
 - **sensor**
-  - If state is a zone or zone friendly name then will use the zone location
-  - All other states will be passed directly into the Google API
-    - This includes all valid locations listed in the *Configuration Variables*
+  - 如果状态是地理区域或地理区域友好名称，则将使用该地理区域的位置
+  - 所有其他状态将直接传递给 Google API
+    - 这包括*配置变量*中列出的所有有效位置
 
-## Updating sensors on-demand using Automation
+## 使用自动化按需更新传感器
 
-Using automatic polling can lead to calls that exceed your API limit, especially when you are tracking multiple travel times using the same API key. To use more granular polling, disable automated polling.
+使用自动轮询可能导致调用次数超出您的 API 限制，尤其是在使用同一个 API 密钥跟踪多个出行时间时。要使用更精细的轮询，请禁用自动轮询。
 
-You can use the `homeassistant.update_entity` action to update the sensor on-demand. For example, if you want to update `sensor.morning_commute` every 2 minutes on weekday mornings, you can use the following automation:
+您可以使用 `homeassistant.update_entity` 动作按需更新传感器。例如，如果您想在每个工作日早上每 2 分钟更新一次 `sensor.morning_commute`，可以使用以下自动化：
 
 ```yaml
 - alias: "Commute - Update morning commute sensor"
@@ -85,8 +85,8 @@ You can use the `homeassistant.update_entity` action to update the sensor on-dem
         entity_id: sensor.morning_commute
 ```
 
-For more detailed steps on how to define a custom polling interval, follow the procedure below.
+有关如何定义自定义轮询间隔的更详细步骤，请按照以下步骤操作。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}

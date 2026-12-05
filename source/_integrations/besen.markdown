@@ -1,119 +1,119 @@
 ---
-description: Instructions on how to integrate Besen EV chargers over Bluetooth Low Energy with Home Assistant.
+description: 如何在 Home Assistant 中通过低功耗蓝牙集成 Besen 电动汽车充电桩的说明。
 ha_release: 2026.9
 ha_domain: besen
 ---
 
-The **Besen** {% term integration %} connects Home Assistant to Besen EV chargers over Bluetooth Low Energy.
+**Besen** {% term integration %} 通过低功耗蓝牙将 Home Assistant 连接到 Besen 电动汽车充电桩。
 
-This integration talks directly to the charger through Home Assistant's [Bluetooth](/integrations/bluetooth) stack.
+此集成通过 Home Assistant 的 [蓝牙](/integrations/bluetooth) 协议栈直接与充电桩通信。
 
-## Supported devices
+## 支持的设备
 
-The following device has been verified to work with this integration:
+以下设备已验证可与此集成配合使用：
 
-- [Besen BS20 EV Charging Station](https://www.besen-group.com/products/ev-charging-station/bs20/)
+- [Besen BS20 电动汽车充电站](https://www.besen-group.com/products/ev-charging-station/bs20/)
 
-Other Besen chargers using the same `ACP#` Bluetooth protocol may also work.
+其他使用相同 `ACP#` 蓝牙协议的 Besen 充电桩也可能可用。
 
-## Prerequisites
+## 前提条件
 
-- A Besen charger advertising as `ACP#...`.
-- The charger's 6-digit PIN.
-- A Bluetooth adapter or ESPHome Bluetooth proxy that supports active GATT connections.
+- 一个广播为 `ACP#...` 的 Besen 充电桩。
+- 充电桩的 6 位 PIN 码。
+- 一个支持主动 GATT 连接的蓝牙适配器或 ESPHome 蓝牙代理。
 
-ESPHome Bluetooth proxies need active connections enabled. Each connected charger uses one active GATT connection slot on the selected proxy.
+ESPHome 蓝牙代理需要启用主动连接。每个已连接的充电桩会占用所选代理上的一个主动 GATT 连接槽位。
 
 {% include integrations/config_flow.md %}
 
-Home Assistant can discover chargers that advertise as `ACP#...`. If your charger is not discovered automatically, add the integration manually and select it from the list of Besen chargers currently visible over Bluetooth. If no charger is found, follow the [discovery troubleshooting steps](#the-charger-is-not-discovered).
+Home Assistant 可以发现广播为 `ACP#...` 的充电桩。如果您的充电桩未被自动发现，请手动添加集成，并从当前通过蓝牙可见的 Besen 充电桩列表中选择它。如果未找到任何充电桩，请按照[发现故障排除步骤](#the-charger-is-not-discovered)操作。
 
 {% configuration_basic %}
 Device:
-  description: "The discovered Besen charger to set up."
+  description: "要设置的已发现的 Besen 充电桩。"
 PIN:
-  description: "The charger's 6-digit Bluetooth PIN. Many units default to 123456."
+  description: "充电桩的 6 位蓝牙 PIN 码。许多设备的默认值为 123456。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Switch
+### 开关
 
-The {% term integration %} provides a **Charge** switch to start or stop charging.
+此 {% term integration %} 提供一个 **充电** 开关，用于开始或停止充电。
 
-The switch state follows the charging state reported by the charger. It stays off while a scheduled start is pending. To cancel a scheduled start, use the [**Turn off switch**](/actions/switch.turn_off/) action on the **Charge** switch. Because the switch is already off at that point, its toggle on a dashboard cannot send that command.
+开关状态跟随充电桩报告的充电状态。在计划启动待执行期间，开关保持关闭。要取消计划启动，请对 **充电** 开关使用[**关闭开关**](/actions/switch.turn_off/)动作。由于此时开关已经处于关闭状态，仪表盘上的开关切换无法发送该命令。
 
-### Number
+### 数值
 
-The **Charging current** number sets the maximum current the charger can use. The available range starts at 6&nbsp;A and ends at the maximum reported by the charger. Home Assistant uses 32&nbsp;A if the charger does not report a maximum.
+**充电电流** 数值用于设置充电桩可使用的最大电流。可用范围从 6&nbsp;A 开始，到充电桩报告的最大值结束。如果充电桩未报告最大值，Home Assistant 使用 32&nbsp;A。
 
-### Select
+### 选择
 
-The **Temperature unit** select sets the temperature display on the charger's screen to **Celsius** or **Fahrenheit**. This setting does not change the unit system or temperature sensor display units in Home Assistant.
+**温度单位** 选择用于将充电桩屏幕上的温度显示设置为 **摄氏度** 或 **华氏度**。此设置不会更改 Home Assistant 中的单位制或温度传感器的显示单位。
 
-### Sensors
+### 传感器
 
-The following sensors are enabled by default:
+以下传感器默认启用：
 
-- **Charging power**: Current charging power reported by the charger in watts (W).
-- **Total energy**: Lifetime energy reported by the charger in kilowatt-hours (kWh). Use this sensor when adding the charger to the [Energy dashboard](/home-energy-management).
-- **Session energy**: Energy delivered during the current or most recently completed charging session in kilowatt-hours (kWh). This value can reset when a new session starts, so it is not recommended for the Energy dashboard.
-- **Session start**: When the charger started the current or most recently completed charging session.
-- **Session duration**: Elapsed time of the current or most recently completed charging session reported by the charger in seconds (s).
-- **Internal temperature**: Temperature measured inside the charger in degrees Celsius (°C).
-- **Charging status**: High-level charging state reported by the charger.
-- **Charging message**: Additional guidance reported for the current charging state.
+- **充电功率**：充电桩报告的当前充电功率，单位为瓦特（W）。
+- **总电量**：充电桩报告的累计电量，单位为千瓦时（kWh）。将充电桩添加到[能源仪表盘](/home-energy-management)时请使用此传感器。
+- **本次充电电量**：当前或最近一次完成的充电会话期间输送的电量，单位为千瓦时（kWh）。此值可能会在新会话开始时重置，因此不建议用于能源仪表盘。
+- **会话开始时间**：充电桩开始当前或最近一次完成的充电会话的时间。
+- **会话时长**：充电桩报告的当前或最近一次完成的充电会话的已用时间，单位为秒（s）。
+- **内部温度**：充电桩内部测得的温度，单位为摄氏度（°C）。
+- **充电状态**：充电桩报告的高层级充电状态。
+- **充电消息**：针对当前充电状态报告的附加指引。
 
-The **Charging status** sensor reports **Scheduled** (`scheduled`) while a scheduled start is pending. If your automations, scripts, or templates use `canceled` for this state, change it to `scheduled`.
+在计划启动待执行期间，**充电状态** 传感器报告 **已计划**（`scheduled`）。如果您的自动化、脚本或模板为此状态使用了 `canceled`，请将其改为 `scheduled`。
 
-The following sensors are disabled by default:
+以下传感器默认禁用：
 
-- **Session current limit**: Current limit recorded for the charging session in amperes (A). This usually matches the **Charging current** setting.
-- **Scheduled start**: Start time of a scheduled charging session. For a session that starts immediately, such as one started with the **Charge** switch, this is the time charging was requested.
-- **Charging time limit**: Time after which the charger ends the charging session in minutes (min). The value is unknown when no limit is set, which includes sessions started with the **Charge** switch.
+- **会话电流限制**：为充电会话记录的电流限制，单位为安培（A）。通常与 **充电电流** 设置一致。
+- **计划开始时间**：计划充电会话的开始时间。对于立即开始的会话（例如使用 **充电** 开关启动的会话），这是请求充电的时间。
+- **充电时间限制**：充电桩结束充电会话的时间阈值，单位为分钟（min）。未设置限制时该值未知，包括使用 **充电** 开关启动的会话。
 
-The **Scheduled start** and **Charging time limit** sensors report values only while a scheduled start is pending or a charging session is running. Otherwise, their state is unknown.
+**计划开始时间** 和 **充电时间限制** 传感器仅在计划启动待执行或充电会话进行中时报告值。其他情况下，其状态为未知。
 
-To set a scheduled start or a charging time limit from Home Assistant, use the [**Start charging** action](/actions/besen.start_charging/). The sensors also report values set elsewhere, for example in the charger's mobile app.
+要在 Home Assistant 中设置计划开始时间或充电时间限制，请使用[**开始充电**动作](/actions/besen.start_charging/)。这些传感器也会报告在其他位置设置的值，例如充电桩的手机应用中。
 
-The following diagnostic sensors are disabled by default:
+以下诊断传感器默认禁用：
 
-- **External temperature**: External temperature reported by the charger in degrees Celsius (°C).
-- **Error state**: Detailed charger fault state.
-- **Plug state**: Connection and lock state reported for the charging plug.
-- **Output state**: Low-level state of the charger output.
-- **Current state**: Low-level operating state reported by the charger.
-- **L1 voltage** and **L1 current**: Voltage and current reported for phase L1.
-- **L2 voltage**, **L2 current**, **L3 voltage**, and **L3 current**: Voltage and current reported for phases L2 and L3. These sensors are created only for three-phase chargers.
+- **外部温度**：充电桩报告的外部温度，单位为摄氏度（°C）。
+- **错误状态**：详细的充电桩故障状态。
+- **插头状态**：充电插头报告的连接和锁定状态。
+- **输出状态**：充电桩输出的底层状态。
+- **电流状态**：充电桩报告的底层运行状态。
+- **L1 电压** 和 **L1 电流**：为 L1 相报告的电压和电流。
+- **L2 电压**、**L2 电流**、**L3 电压** 和 **L3 电流**：为 L2 和 L3 相报告的电压和电流。这些传感器仅为三相充电桩创建。
 
-To use an entity that is disabled by default, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the charger device page.
+要使用默认禁用的实体，请从充电桩设备页面[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-## Actions
+## 动作
 
-Use the standard entity actions to control the charger:
+使用标准实体动作控制充电桩：
 
-- `switch.turn_on` starts charging.
-- `switch.turn_off` stops charging and cancels a scheduled start.
-- `number.set_value` sets the charging current.
-- `select.select_option` changes the temperature unit shown on the charger's screen.
+- `switch.turn_on` 开始充电。
+- `switch.turn_off` 停止充电并取消计划启动。
+- `number.set_value` 设置充电电流。
+- `select.select_option` 更改充电桩屏幕上显示的温度单位。
 
 {% include integrations/actions.md %}
 
-## Besen automation examples
+## Besen 自动化示例
 
-Charging when electricity is cheapest is a common use of this integration. Here are a few ideas to get you started. To let the charger start and stop by itself, see the examples for the [**Start charging**](/actions/besen.start_charging/) action.
+在电价最低时充电是此集成的常见用法。以下是一些帮助您入门的思路。若要让充电桩自行启动和停止，请参阅[**开始充电**](/actions/besen.start_charging/)动作的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: start charging when the off-peak tariff starts
+### 自动化：在低谷电价开始时开始充电
 
-Start charging every evening when your off-peak tariff begins.
+每晚在您的低谷电价开始时开始充电。
 
-- **Trigger**: Time: 23:00
-- **Action**: Turn on switch
-  - **Target**: Charge switch of the charger (`switch.besen_charge`)
+- **触发器**：时间：23:00
+- **动作**：打开开关
+  - **目标**：充电桩的充电开关（`switch.besen_charge`）
 
-{% details "YAML example for starting charging when the off-peak tariff starts" %}
+{% details "在低谷电价开始时开始充电的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -129,15 +129,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop charging before the peak tariff starts
+### 自动化：在高峰电价开始前停止充电
 
-Stop charging every afternoon before your peak tariff begins.
+每天下午在您的高峰电价开始前停止充电。
 
-- **Trigger**: Time: 17:00
-- **Action**: Turn off switch
-  - **Target**: Charge switch of the charger (`switch.besen_charge`)
+- **触发器**：时间：17:00
+- **动作**：关闭开关
+  - **目标**：充电桩的充电开关（`switch.besen_charge`）
 
-{% details "YAML example for stopping charging before the peak tariff starts" %}
+{% details "在高峰电价开始前停止充电的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -153,90 +153,90 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The charger sends status updates over Bluetooth notifications after login. Home Assistant keeps one active Bluetooth connection open, listens for notifications, and responds to charger heartbeats. If notifications stop, the integration reconnects automatically.
+登录后，充电桩会通过蓝牙通知发送状态更新。Home Assistant 保持一个活动的蓝牙连接打开，监听通知，并响应充电桩心跳。如果通知停止，集成会自动重新连接。
 
-Sensor values update when the charger sends status and charging-session notifications. The temperature unit select updates after a command is sent successfully and when the charger reports the setting. An entity shows an `unknown` value until the charger reports its corresponding value. All charger entities become `unavailable` while the Bluetooth connection is unavailable or authentication is incomplete.
+传感器值会在充电桩发送状态和充电会话通知时更新。温度单位选择会在命令成功发送后以及充电桩报告该设置时更新。在充电桩报告相应值之前，实体显示 `unknown` 值。当蓝牙连接不可用或身份验证未完成时，所有充电桩实体都会变为 `unavailable`。
 
-This is a local push integration. There is no cloud dependency.
+这是一个本地推送集成。不依赖云端。
 
-## Known limitations
+## 已知限制
 
-The integration does not support:
+此集成不支持：
 
-- Changing charger settings such as language, LCD brightness, or device name.
-- Reporting Bluetooth signal strength as an entity.
-- Wi-Fi provisioning.
-- Password reset.
-- Device reset.
-- Charging history download.
-- Firmware updates through Home Assistant.
-- Safety-certified load balancing.
+- 更改充电桩设置，例如语言、LCD 亮度或设备名称。
+- 将蓝牙信号强度作为实体报告。
+- Wi-Fi 配网。
+- 密码重置。
+- 设备重置。
+- 充电历史记录下载。
+- 通过 Home Assistant 进行固件更新。
+- 经安全认证的负载均衡。
 
-## Troubleshooting
+## 故障排除
 
-### The charger is not discovered
+### 未发现充电桩
 
-#### Symptom: The charger is missing from setup
+#### 症状：设置时缺少充电桩
 
-Home Assistant does not discover the charger automatically.
+Home Assistant 不会自动发现充电桩。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Confirm the charger appears in **Settings** > **Connectivity** > **Bluetooth** > **Advertisement monitor** as `ACP#...`.
-2. Move an ESPHome Bluetooth proxy closer to the charger.
-3. Make sure the proxy is added to Home Assistant through the ESPHome integration.
-4. Run an active scan or temporarily place a local Bluetooth adapter near the charger.
+1. 确认充电桩在 **设置** > **连接性** > **蓝牙** > **广播监视器** 中显示为 `ACP#...`。
+2. 将 ESPHome 蓝牙代理移近充电桩。
+3. 确保代理已通过 ESPHome 集成添加到 Home Assistant。
+4. 运行主动扫描，或临时将本地蓝牙适配器放置在充电桩附近。
 
-### No connectable Bluetooth path is available
+### 没有可连接的蓝牙路径
 
-#### Symptom: "No connectable Bluetooth path is available"
+#### 症状：“No connectable Bluetooth path is available”
 
-When setting up or loading the integration, Home Assistant reports that no connectable Bluetooth path is available.
+在设置或加载集成时，Home Assistant 报告没有可连接的蓝牙路径。
 
-#### Description
+#### 描述
 
-The charger may be visible only through a passive or non-connectable adapter. The charger can keep only one active Bluetooth client connection.
+充电桩可能仅通过被动或不可连接的适配器可见。充电桩只能保持一个活动的蓝牙客户端连接。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Use an ESPHome Bluetooth proxy with active connections enabled, or a local Bluetooth adapter supported by Home Assistant.
-2. Stop any app, bridge, container, add-on, or service that may already be connected to the charger.
+1. 使用启用了主动连接的 ESPHome 蓝牙代理，或使用 Home Assistant 支持的本地蓝牙适配器。
+2. 停止任何可能已连接到充电桩的应用、桥接、容器、加载项或服务。
 
-### The charger becomes unavailable
+### 充电桩变为不可用
 
-#### Symptom: The charge switch is unavailable
+#### 症状：充电开关不可用
 
-The charge switch becomes unavailable after the integration was set up.
+集成设置完成后，充电开关变为不可用。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check **Settings** > **Connectivity** > **Bluetooth** > **Connection monitor**.
-2. Verify the proxy has free active connection slots.
-3. Stop any old MQTT bridge or companion process that may still hold the charger's Bluetooth connection.
-4. Prefer Ethernet ESPHome Bluetooth proxies when possible.
-5. Avoid placing the proxy next to strong Wi-Fi or USB 3.0 interference sources.
+1. 检查 **设置** > **连接性** > **蓝牙** > **连接监视器**。
+2. 确认代理有可用的主动连接槽位。
+3. 停止任何可能仍占用充电桩蓝牙连接的旧 MQTT 桥接或配套进程。
+4. 尽可能优先使用以太网 ESPHome 蓝牙代理。
+5. 避免将代理放置在强 Wi-Fi 或 USB 3.0 干扰源附近。
 
-### The PIN is rejected
+### PIN 被拒绝
 
-#### Symptom: The charger rejected the PIN
+#### 症状：充电桩拒绝了 PIN
 
-During setup, Home Assistant reports that the charger rejected the PIN. If the PIN is changed on the charger after setup, Home Assistant detects the rejected PIN and starts a reauthentication flow. The charger's entities stay unavailable, and the integration stops reconnecting until you enter the current PIN.
+在设置期间，Home Assistant 报告充电桩拒绝了 PIN。如果在设置后于充电桩上更改了 PIN，Home Assistant 会检测到被拒绝的 PIN 并启动重新认证流程。充电桩的实体将保持不可用，集成会停止重新连接，直到您输入当前 PIN。
 
-#### Resolution
+#### 解决方法
 
-- During setup, enter the current 6-digit PIN.
-- If Home Assistant asks you to reauthenticate, follow the reauthentication notification and enter the current 6-digit PIN. Home Assistant checks the PIN with the charger and reloads the integration without removing your entities or automations.
+- 在设置期间，输入当前的 6 位 PIN。
+- 如果 Home Assistant 要求您重新认证，请按照重新认证通知操作并输入当前的 6 位 PIN。Home Assistant 会与充电桩核对 PIN，并重新加载集成，而不会移除您的实体或自动化。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

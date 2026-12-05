@@ -1,37 +1,37 @@
 ---
-title: "Unrestrict all watering"
+title: "解除所有浇水限制"
 action: rainmachine.unrestrict_watering
 domain: rainmachine
-description: "Removes all watering restrictions."
+description: "移除所有浇水限制。"
 related_actions:
   - rainmachine.restrict_watering
 ---
 
-The **RainMachine: Unrestrict all watering** action removes any watering restriction on a RainMachine controller that was set with [Restrict all watering](/actions/rainmachine.restrict_watering/). After this, watering can start again according to the controller's schedule.
+**RainMachine: Unrestrict all watering** 动作会移除之前通过[限制所有浇水](/actions/rainmachine.restrict_watering/)在 RainMachine 控制器上设置的所有浇水限制。此后，浇水将根据控制器的计划重新开始。
 
 {% include actions/ui_header.md %}
 
-To remove watering restrictions from an automation or a script:
+要从自动化或脚本中移除浇水限制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **RainMachine: Unrestrict all watering**.
-6. Select the **Controller**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **RainMachine: Unrestrict all watering**。
+6. 选择 **Controller**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Controller:
-  description: The controller whose watering activities should be unrestricted.
+  description: 需要解除浇水活动限制的控制器。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rainmachine.unrestrict_watering`. A basic example looks like this:
+在 YAML 中，此动作写作 `rainmachine.unrestrict_watering`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,12 +40,12 @@ action: |
     device_id: 4de41b1e3d8f0b6e3c0e2a3b1f5a7c9d
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The controller whose watering activities should be unrestricted.
+    需要解除浇水活动限制的控制器。
   required: true
   type: string
 {% endoptions_yaml %}

@@ -1,64 +1,64 @@
 ---
-title: Remove orphaned entries
+title: 移除孤立条目
 action: deconz.remove_orphaned_entries
 domain: deconz
-description: "Clean up device and entity registry entries that deCONZ no longer provides."
+description: "清理 deCONZ 不再提供的设备和实体注册表条目。"
 related_actions:
   - deconz.configure
   - deconz.device_refresh
 ---
 
-Use this action to clean up devices and {% term entities %} that are still listed in Home Assistant but are no longer provided by deCONZ. This keeps your device and entity registries in sync with deCONZ after you remove hardware.
+使用此动作清理仍列在 Home Assistant 中但已不再由 deCONZ 提供的设备和{% term 实体 %}。这样可以在您移除硬件后，使您的设备和实体注册表与 deCONZ 保持同步。
 
 {% important %}
-Only users with administrator privileges can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **deCONZ: Remove orphaned entries**.
-6. Fill in the options you want to use.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 搜索并选择 **deCONZ: 移除孤立条目**。
+6. 填写您想要使用的选项。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Bridge identifier:
-  description: A unique string for each piece of deCONZ hardware. You can find it as part of the integration name. This is useful if you run multiple deCONZ integrations.
+  description: 每台 deCONZ 硬件的唯一字符串。您可以在集成名称中找到它。如果您运行多个 deCONZ 集成，这会很有用。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `deconz.remove_orphaned_entries`. A basic example looks like this:
+在 YAML 中，此动作写作 `deconz.remove_orphaned_entries`。一个基本示例如下：
 
 {% example %}
 action: |
   action: deconz.remove_orphaned_entries
 {% endexample %}
 
-This removes orphaned entries on your main deCONZ gateway.
+这会移除您主 deCONZ 网关上的孤立条目。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 bridgeid:
-  description: A unique string for each piece of deCONZ hardware. You can find it as part of the integration name. This is useful if you run multiple deCONZ integrations.
+  description: 每台 deCONZ 硬件的唯一字符串。您可以在集成名称中找到它。如果您运行多个 deCONZ 集成，这会很有用。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- It is a good idea to run this action after restarting Home Assistant so the deCONZ integration properly mirrors what deCONZ provides.
-- If you do not provide a bridge identifier and you run more than one deCONZ integration, the action uses your main deCONZ gateway.
+- 建议在重启 Home Assistant 后运行此动作，以便 deCONZ 集成正确镜像 deCONZ 提供的内容。
+- 如果您未提供网桥标识符，并且运行了多个 deCONZ 集成，此动作将使用您的主 deCONZ 网关。
 
 {% include actions/try_it.md %}
 

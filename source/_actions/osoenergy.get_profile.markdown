@@ -1,32 +1,32 @@
 ---
-title: "Get heater profile"
+title: "获取热水器配置文件"
 action: osoenergy.get_profile
 domain: osoenergy
 response: required
-description: "Gets the temperature profile of an OSO Energy water heater."
+description: "获取 OSO Energy 热水器的温度配置文件。"
 related_actions:
   - osoenergy.set_profile
 ---
 
-Use this action to get the temperature profile of a water heater. The profile is a list of 24 temperatures, one for each hour of the current day in your local time. For example, the temperature at index 1 corresponds to 01:00 local time.
+使用此动作获取热水器的温度配置文件。该配置文件是一个包含 24 个温度的列表，对应您本地时间当天每个小时的温度。例如，索引 1 处的温度对应本地时间 01:00。
 
 {% include actions/ui_header.md %}
 
-To get the heater profile from an automation or a script:
+要在自动化或脚本中获取热水器配置文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to read.
-6. From the actions shown for that target, under **OSO Energy**, select **Get heater profile**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要读取的热水器。
+6. 在该目标显示的动作中，在 **OSO Energy** 下，选择 **Get heater profile**。
+7. 选择 **Save**。
 
-This action has no additional options beyond the target.
+此动作除了目标之外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `osoenergy.get_profile`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `osoenergy.get_profile`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -36,17 +36,17 @@ action: |
   response_variable: heater_profile
 {% endexample %}
 
-This fetches the temperature profile of `water_heater.heater`.
+这将获取 `water_heater.heater` 的温度配置文件。
 
 {% include actions/targets.md domain="water_heater" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is keyed by the water heater entity ID. Each entity contains a `profile` list of 24 temperatures, one for each hour of the current day in your local time.
+响应以热水器实体 ID 为键。每个实体包含一个 `profile` 列表，其中有 24 个温度，对应您本地时间当天每个小时的温度。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 water_heater.heater:

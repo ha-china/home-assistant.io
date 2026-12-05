@@ -1,44 +1,44 @@
 ---
-title: "Abort an active quest"
+title: "中止进行中的任务"
 action: habitica.abort_quest
 domain: habitica
 response: optional
-description: "Terminates your Habitica party's ongoing quest and resets all progress."
+description: "终止你的 Habitica 队伍正在进行的任务，并重置所有进度。"
 ---
 
-Use this action to terminate your party's ongoing quest. All progress is lost, and the quest scroll is returned to the owner's inventory.
+使用此动作来终止你的队伍正在进行的任务。所有进度都会丢失，任务卷轴会返还给所有者的物品栏。
 
 {% important %}
 
-Only the quest leader or group leader can abort a quest.
+只有任务发起者或队伍队长才能中止任务。
 
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To abort a quest from an automation or a script:
+要从自动化或脚本中中止任务：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Habitica: Abort an active quest**.
-6. Select the **Config entry** of the character that aborts the quest.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Habitica: 中止进行中的任务**。
+6. 选择中止任务的角色的 **配置条目**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Select character:
-  description: The Habitica character that aborts the quest.
+  description: 中止任务的 Habitica 角色。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `habitica.abort_quest`:
+在 YAML 中，此动作写作 `habitica.abort_quest`：
 
 {% example %}
 action: |
@@ -47,16 +47,16 @@ action: |
     config_entry: 6b4be47a1fa7c3764f14cf756dc9899d
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Habitica character that aborts the quest.
+  description: 中止任务的 Habitica 角色。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

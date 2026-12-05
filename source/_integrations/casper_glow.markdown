@@ -1,124 +1,124 @@
 ---
-description: Instructions on how to integrate Casper Glow lights into Home Assistant.
+description: 有关如何将 Casper Glow 灯具集成到 Home Assistant 的说明。
 ha_release: 2026.4
 ha_domain: casper_glow
 ---
 
-The **Casper Glow** {% term integration %} allows you to control your [Casper Glow](https://casper.com/products/glow) light from Home Assistant over Bluetooth. The Casper Glow is a portable dimmable light designed as a sleep aid, featuring a gentle dimming sequence that gradually lowers brightness to help you fall asleep. You can incorporate it into your bedtime automations to control brightness levels.
+**Casper Glow** {% term integration %} 允许您通过蓝牙从 Home Assistant 控制 [Casper Glow](https://casper.com/products/glow) 灯具。Casper Glow 是一款便携式可调光灯，专为辅助睡眠而设计，具有柔和的渐暗序列，可逐渐降低亮度以帮助您入睡。您可以将其加入睡前自动化（automation）中，以控制亮度级别。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported:
+支持以下设备：
 
-- Casper Glow (identified as "Jar" over Bluetooth)
+- Casper Glow（在蓝牙中识别为 "Jar"）
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, make sure:
+在设置集成之前，请确保：
 
-1. Your Home Assistant host has a Bluetooth adapter.
-2. The Casper Glow is powered on and within Bluetooth range.
+1. 您的 Home Assistant 主机配有蓝牙适配器。
+2. Casper Glow 已开机并在蓝牙范围内。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Bluetooth address:
-  description: "The Bluetooth address of your Casper Glow light. Discovered devices are shown automatically."
+  description: "您的 Casper Glow 灯具的蓝牙地址。发现的设备会自动显示。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Casper Glow** {% term integration %} provides the following entities.
+**Casper Glow** {% term integration %} 提供以下实体（entity）。
 
-#### Binary sensors
+#### 二进制传感器
 
 - **Dimming paused**
-  - **Description**: Indicates whether the Glow's dimming sequence is currently paused.
+  - **描述**：指示 Glow 的渐暗序列当前是否已暂停。
 - **Charging**
-  - **Description**: Indicates whether the Glow is currently charging.
+  - **描述**：指示 Glow 当前是否正在充电。
 
-#### Buttons
+#### 按钮
 
 - **Pause dimming**
-  - **Description**: Pauses dimming, holding the current brightness level until resumed.
+  - **描述**：暂停渐暗，保持当前亮度级别，直到恢复。
 
 - **Resume dimming**
-  - **Description**: Resumes dimming from where it left off.
+  - **描述**：从上次中断的地方恢复渐暗。
 
-#### Lights
+#### 灯
 
 - **Casper Glow**
-  - **Description**: Controls the on/off state and brightness of the Glow light. Brightness is mapped to five levels.
+  - **描述**：控制 Glow 灯的开关状态和亮度。亮度映射为五个级别。
 
-#### Sensors
+#### 传感器
 
 - **Battery**
-  - **Description**: Reports the current battery level of the Glow as a percentage.
+  - **描述**：以百分比报告 Glow 当前的电池电量。
 
-- **Dimming end time** ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
-  - **Description**: Shows the projected time when the current dimming sequence will end. This value is a timestamp that updates only when there is a significant change during a poll interval. Such as pausing or resuming dimming, or manually adjusting the physical light.
+- **Dimming end time**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+  - **描述**：显示当前渐暗序列预计结束的时间。该值是一个时间戳，仅在轮询间隔内发生显著变化时更新，例如暂停或恢复渐暗，或手动调整实体灯具。
 
-#### Selects
+#### 选择器
 
 - **Dimming time**
-  - **Description**: Configures how long the dimming sequence lasts before the light turns off. You can choose between 15, 30, 45, 60, or 90 minutes. The new dimming time takes effect the next time the light is turned on.
+  - **描述**：配置渐暗序列在灯关闭之前持续多长时间。您可以选择 15、30、45、60 或 90 分钟。新的渐暗时间将在下次开灯时生效。
 
-## Examples
+## 示例
 
-### Bedtime routine
+### 睡前例行程序
 
-Start a dimming sequence at a set time each night. This blueprint lets you pick your bedtime and how long the light takes to dim, so your Glow is ready when you are.
+每晚在设定的时间开始渐暗序列。此蓝图（blueprint）让您选择就寝时间和灯具渐暗所需的时间，以便在您就寝时 Glow 已准备就绪。
 
 {% blueprint_example blueprint="casper_glow/bedtime_routine.yaml" %}
 
-### Pause on motion
+### 检测到移动时暂停
 
-Keep the light from dimming while you're still up. This blueprint pauses the dimming sequence whenever motion is detected, so the light holds its brightness until you settle in.
+在您还没睡下时防止灯具变暗。此蓝图会在检测到移动时暂停渐暗序列，使灯具保持其亮度，直到您安顿下来。
 
 {% blueprint_example blueprint="casper_glow/pause_on_motion.yaml" %}
 
-### Turn on and hold at nightlight level
+### 开灯并保持在小夜灯级别
 
-Turn on the Glow and let it dim down to a soft nightlight, then hold it there. This blueprint starts the dimming sequence and automatically pauses it when a set number of minutes remain, leaving a gentle glow in the room through the night.
+打开 Glow 并让它渐暗至柔和的小夜灯亮度，然后保持在该级别。此蓝图会启动渐暗序列，并在剩余设定分钟数时自动暂停，让房间整夜保持柔和的光晕。
 
 {% note %}
-The `sensor.jar_dimming_end_time` sensor is disabled by default. You must enable it manually for this blueprint to work correctly.
+`sensor.jar_dimming_end_time` 传感器默认处于禁用状态。您必须手动启用它，此蓝图才能正常工作。
 {% endnote %}
 
 {% blueprint_example blueprint="casper_glow/turn_on_pause_nightlight.yaml" %}
 
-## Data updates
+## 数据更新
 
-The **Casper Glow** {% term integration %} detects the device through passive Bluetooth advertisements. All state updates are retrieved by actively {% term polling %} the device every 30 seconds — for example, to detect changes made directly on the light or through the Casper app.
+**Casper Glow** {% term integration %} 通过被动蓝牙广播检测设备。所有状态更新均通过每 30 秒主动{% term polling %}设备来获取——例如，用于检测直接在灯具上或通过 Casper 应用程序所做的更改。
 
-## Known limitations
+## 已知限制
 
-- Brightness is limited to five discrete levels. The integration maps these to the Home Assistant 0-255 brightness scale, snapping to the nearest supported level.
-- The integration communicates over Bluetooth, so the light must remain within range of the Home Assistant Bluetooth adapter.
-- Only one Bluetooth connection to the Glow can be active at a time. If the Casper app is connected, Home Assistant may not be able to reach the device.
+- 亮度仅限于五个离散级别。集成会将这些级别映射到 Home Assistant 的 0-255 亮度范围，并吸附到最接近的支持级别。
+- 集成通过蓝牙通信，因此灯具必须保持在 Home Assistant 蓝牙适配器的范围内。
+- 一次只能有一个与 Glow 的活动蓝牙连接。如果 Casper 应用程序已连接，Home Assistant 可能无法连接到设备。
 
-## Troubleshooting
+## 故障排除
 
-### The device is not discovered
+### 未发现设备
 
-Make sure the Glow light is powered on and within Bluetooth range. If it still doesn't appear, try toggling the light off and on by flipping it over. Ensure no other Bluetooth device (like the Casper app) is actively connected to it.
+请确保 Glow 灯已开机并在蓝牙范围内。如果仍未出现，请尝试将其翻转以关闭再打开灯具。确保没有其他蓝牙设备（如 Casper 应用程序）正与其保持连接。
 
-### The light shows as unavailable
+### 灯具显示为不可用
 
-This typically means the Bluetooth connection was lost. Check that the light is powered on and within range. Moving the light closer to the Bluetooth adapter may help.
+这通常意味着蓝牙连接已丢失。请检查灯具是否已开机并在范围内。将灯具移近蓝牙适配器可能会有所帮助。
 
-### Resetting the light
+### 重置灯具
 
-If the light remains unresponsive, a reboot or factory reset may help.
+如果灯具仍然无响应，重启或恢复出厂设置可能会有所帮助。
 
-- To reboot, hold both buttons on the Glow until it briefly turns on. This takes about 30 seconds.
-- To factory reset the Glow, press one of the buttons 6 times while holding the other button down.
-  - This returns the device to default settings and removes it from any configured Glow light groups (configured outside Home Assistant in the Casper app).
+- 要重启，请按住 Glow 上的两个按钮，直到它短暂亮起。这大约需要 30 秒。
+- 要将 Glow 恢复出厂设置，请在按住其中一个按钮的同时，按下另一个按钮 6 次。
+  - 这会将设备恢复为默认设置，并将其从任何已配置的 Glow 灯组中移除（在 Home Assistant 之外的 Casper 应用程序中配置）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

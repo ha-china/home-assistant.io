@@ -1,8 +1,8 @@
 ---
-title: "Play camera stream"
+title: "播放摄像头视频流"
 action: camera.play_stream
 domain: camera
-description: "Plays a camera stream on a supported media player."
+description: "在受支持的媒体播放器上播放摄像头视频流。"
 related_actions:
   - camera.snapshot
   - camera.record
@@ -12,35 +12,35 @@ related_actions:
   - camera.disable_motion_detection
 ---
 
-Use this action to send a live camera stream to a media player, for example to show the front door camera on a TV when someone rings the doorbell.
+使用此动作将实时摄像头视频流发送到媒体播放器，例如当有人按门铃时，在电视上显示前门摄像头。
 
 {% include actions/ui_header.md %}
 
-To play a camera stream from an automation or a script:
+要从自动化或脚本中播放摄像头视频流：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the camera you want to stream.
-6. From the actions shown for that target, select **Play camera stream**.
-7. Set the **Media player** to stream to. Optionally, set a **Format**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要播放视频流的摄像头。
+6. 在该目标显示的动作中，选择 **Play camera stream**。
+7. 设置要播放到的 **Media player**。可选地，设置一个 **Format**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Media player:
-  description: The media player to stream to.
+  description: 要播放到的媒体播放器。
   required: true
 Format:
-  description: The stream format to use. It must be supported by both the stream integration and the media player.
+  description: 要使用的视频流格式。它必须同时被 stream 集成和媒体播放器支持。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `camera.play_stream`. A basic example looks like this:
+在 YAML 中，此动作引用为 `camera.play_stream`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,17 +51,17 @@ action: |
     media_player: media_player.living_room_tv
 {% endexample %}
 
-This streams `camera.living_room_camera` to `media_player.living_room_tv`.
+这会将 `camera.living_room_camera` 播放到 `media_player.living_room_tv`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 media_player:
-  description: The media player to stream to.
+  description: 要播放到的媒体播放器。
   required: true
   type: string
 format:
-  description: The stream format to use. It must be supported by both the stream integration and the media player.
+  description: 要使用的视频流格式。它必须同时被 stream 集成和媒体播放器支持。
   required: false
   type: string
   default: hls
@@ -69,25 +69,25 @@ format:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The target must be a camera entity.
-- The [stream](/integrations/stream/) integration must be set up.
+- 目标必须是摄像头实体（entity）。
+- 必须已设置 [stream](/integrations/stream/) 集成。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: show the front door camera when the doorbell rings
+### 自动化：门铃响起时显示前门摄像头
 
-Stream the front door camera to a TV when someone presses the doorbell.
+当有人按门铃时，将前门摄像头的视频流播放到电视上。
 
-- **Trigger**: State changed
-  - **Entity**: Doorbell sensor
-  - **To**: On
-- **Action**: Play camera stream
-  - **Target**: Front door camera
-  - **Media player**: Living room TV
+- **Trigger**：State changed
+  - **Entity**：门铃传感器
+  - **To**：On
+- **Action**：Play camera stream
+  - **Target**：前门摄像头
+  - **Media player**：客厅电视
 
 {% details "Show example YAML" %}
 

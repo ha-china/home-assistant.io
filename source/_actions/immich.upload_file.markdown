@@ -1,46 +1,45 @@
 ---
-title: "Upload file"
+title: "上传文件"
 action: immich.upload_file
 domain: immich
-description: "Uploads a file to your Immich instance."
+description: "将文件上传到你的 Immich 实例。"
 ---
 
-The **Immich: Upload file** action sends a media file, such as a photo or video, to your Immich instance. Optionally, you can place the uploaded file directly into one of your albums.
+**Immich：上传文件** 动作会将媒体文件（例如照片或视频）发送到你的 Immich 实例。你还可以选择将上传的文件直接放入你的某个相册中。
 
 {% include actions/ui_header.md %}
 
-To upload a file from an automation or a script:
+要从自动化或脚本上传文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Immich: Upload file**.
-6. Select the **Immich instance** to upload to.
-7. Select the **File** to upload.
-8. Optionally, enter an **Album ID** to place the file in a specific album.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Immich：上传文件**。
+6. 选择要上传到的 **Immich 实例**。
+7. 选择要上传的 **文件**。
+8. 可选：输入 **相册 ID**，将文件放入特定相册。
+9. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Immich instance:
-  description: The Immich instance to upload the file to.
+Immich 实例:
+  description: 要将文件上传到的 Immich 实例。
   required: true
-File:
-  description: The media file to upload.
+文件:
+  description: 要上传的媒体文件。
   required: true
-Album ID:
+相册 ID:
   description: >
-    The album to place the file in after uploading. To find the album ID, open
-    the album in the Immich web interface. The ID is the last part of the URL,
-    `https://your-immich-instance/albums/<ALBUM-ID>`.
+    上传后将文件放入的相册。要查找相册 ID，请在 Immich Web 界面中打开该相册。
+    ID 是 URL 的最后一部分，`https://your-immich-instance/albums/<ALBUM-ID>`。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `immich.upload_file`:
+在 YAML 中，将此动作称为 `immich.upload_file`：
 
 {% example %}
 action: |
@@ -53,31 +52,30 @@ action: |
     album_id: YOUR_ALBUM_ID
 {% endexample %}
 
-This uploads a local photo to the selected Immich instance and places it in the given album.
+这会将本地照片上传到所选的 Immich 实例，并将其放入指定的相册。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The Immich instance to upload the file to.
+  description: 要将文件上传到的 Immich 实例。
   required: true
   type: string
 file:
-  description: The media file to upload.
+  description: 要上传的媒体文件。
   required: true
   type: map
   keys:
     media_content_id:
-      description: The media source URL of the file to upload.
+      description: 要上传文件的媒体源 URL。
       type: string
     media_content_type:
-      description: The MIME type of the file to upload, for example `image/jpeg`.
+      description: 要上传文件的 MIME 类型，例如 `image/jpeg`。
       type: string
 album_id:
   description: >
-    The album to place the file in after uploading. To find the album ID, open
-    the album in the Immich web interface. The ID is the last part of the URL,
-    `https://your-immich-instance/albums/<ALBUM-ID>`.
+    上传后将文件放入的相册。要查找相册 ID，请在 Immich Web 界面中打开该相册。
+    ID 是 URL 的最后一部分，`https://your-immich-instance/albums/<ALBUM-ID>`。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -86,9 +84,9 @@ album_id:
 
 {% include actions/more_examples.md %}
 
-### Script: upload a camera snapshot
+### 脚本：上传摄像头快照
 
-Take a snapshot of a camera entity with the [`camera.snapshot`](/actions/camera.snapshot) action, store it using a [local media](/integrations/media_source/#local-media) path, then upload it to a specific album in your Immich instance.
+使用 [`camera.snapshot`](/actions/camera.snapshot) 动作拍摄摄像头实体的快照，使用 [本地媒体](/integrations/media_source/#local-media) 路径存储它，然后将其上传到你的 Immich 实例中的特定相册。
 
 {% details "YAML example for uploading a camera snapshot" %}
 

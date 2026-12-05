@@ -1,43 +1,43 @@
 ---
-description: This integration provides a doorbell automation trigger.
+description: 此集成提供门铃自动化触发器。
 ha_release: 2026.5
 ha_domain: doorbell
 ---
 
-The **Doorbell** {% term integration %} provides an automation trigger for [event entities](/integrations/event/) with the [doorbell device class](/integrations/event/#device-class).
+**Doorbell** {% term integration %} 为具有[门铃设备类别](/integrations/event/#device-class)的[事件实体](/integrations/event/)提供自动化触发器。
 
-## Supported entities
+## 支持的实体
 
-The **Doorbell** integration supports the following entity types:
+**Doorbell** 集成支持以下实体类型：
 
-- Event entities with the doorbell device class.
+- 具有门铃设备类别的事件实体。
 
-## Configuration
+## 配置
 
-The **Doorbell** integration does not require any configuration.
+**Doorbell** 集成无需任何配置。
 
-## Supported functionality
+## 支持的功能
 
-The **Doorbell** integration provides the following automation trigger for doorbell event entities.
+**Doorbell** 集成为门铃事件实体提供以下自动化触发器。
 
 {% include integrations/triggers.md %}
 
-## Doorbell automation examples
+## 门铃自动化示例
 
-You can use this trigger to get a notification when someone is at the door, or to turn on a light when someone rings.
+你可以使用此触发器在有人来到门口时收到通知，或在有人按门铃时打开灯光。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send a notification when someone rings the doorbell
+### 自动化：有人按门铃时发送通知
 
-Get a notification on your phone when someone rings the front door, so you know someone is there even when you can't hear the chime.
+当有人按前门门铃时，在你的手机上收到通知，这样即使你听不到门铃声，也能知道有人在那里。
 
-- **Trigger**: Doorbell rang
-  - **Target**: Front door doorbell
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：门铃响起
+  - **目标**：前门门铃
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
-{% details "YAML example for a doorbell notification" %}
+{% details "门铃通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -56,19 +56,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on the porch light when someone rings after sunset
+### 自动化：日落后有人按门铃时打开门廊灯
 
-When someone rings the doorbell after sunset, turn on the porch light so you can see who is at the door.
+当有人在日落后按门铃时，打开门廊灯，以便你能看到门口是谁。
 
-- **Trigger**: Doorbell rang
-  - **Target**: Front door doorbell
-- **Condition**: State
-  - **Entity**: Sun
-  - **State**: Below horizon
-- **Action**: Turn on light
-  - **Target**: Porch light
+- **触发器**：门铃响起
+  - **目标**：前门门铃
+- **条件**：状态
+  - **实体**：太阳
+  - **状态**：地平线以下
+- **动作**：打开灯光
+  - **目标**：门廊灯
 
-{% details "YAML example for turning on the porch light" %}
+{% details "打开门廊灯的 YAML 示例" %}
 
 {% example %}
 automation: |

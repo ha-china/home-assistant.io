@@ -1,57 +1,57 @@
 ---
-title: "Register knx_event"
+title: "注册 knx_event"
 action: knx.event_register
 domain: knx
-description: "Adds or removes group addresses in the knx_event filter."
+description: "在 knx_event 过滤器中添加或移除组地址。"
 related_actions:
   - knx.send
   - knx.read
   - knx.exposure_register
 ---
 
-The **KNX: Register knx_event** action adds or removes group addresses in the `knx_event` filter. When a group address is registered, telegrams sent to that address fire a `knx_event` on the Home Assistant event bus, which you can use as an automation trigger.
+**KNX: Register knx_event** 动作会在 `knx_event` 过滤器中添加或移除组地址。当一个组地址被注册后，发送到该地址的电报会在 Home Assistant 事件总线上触发一个 `knx_event`，你可以将其用作自动化触发器。
 
-This is useful when you want to react to KNX addresses that are not modeled as entities, and to do so only at certain times by registering and unregistering them on the fly.
+当你想要对未建模为实体的 KNX 地址做出反应，并且只在特定时间通过动态注册和注销它们来实现时，这个功能非常有用。
 
-Group addresses configured through the `event` key in your {% term "configuration.yaml" %} are always active and cannot be removed with this action. For more details, see the [Events](/integrations/knx/#events) section.
+通过 {% term "configuration.yaml" %} 中的 `event` 键配置的组地址始终处于活动状态，无法通过此动作移除。更多详情，请参阅[事件](/integrations/knx/#events)部分。
 
 {% tip %}
 
-This action is mainly intended for blueprint creators and for registering group addresses on the fly. To react to telegrams in an automation, use the [KNX telegram](/integrations/knx/#telegram-trigger) trigger instead.
+此动作主要面向蓝图创建者，以及用于动态注册组地址。要在自动化中对电报做出反应，请改用 [KNX 电报](/integrations/knx/#telegram-trigger)触发器。
 
 {% endtip %}
 
 {% include actions/ui_header.md %}
 
-To register a group address from an automation or a script:
+要从自动化或脚本中注册组地址：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **KNX: Register knx_event**.
-6. Enter the **Group address** to register. Optionally, set a **Value type** to decode the payload, or turn on **Remove event registration** to remove the address.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **KNX: Register knx_event**。
+6. 输入要注册的 **Group address**。可选地，设置一个 **Value type** 来解码有效载荷，或者打开 **Remove event registration** 来移除该地址。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。只有拥有管理员权限的用户才能运行此动作。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Group address:
-  description: The group address(es) to add or remove. Provide a list to register multiple group addresses.
+  description: 要添加或移除的组地址。提供列表可注册多个组地址。
   required: true
 Value type:
-  description: If set, the payload is decoded as the given DPT and written to the event data `value` key. The KNX sensor types are valid values. See the list of types in the [KNX sensor](/integrations/knx/#sensor) section.
+  description: 如果设置，有效载荷将按给定的 DPT 解码，并写入事件数据的 `value` 键。KNX 传感器类型是有效值。请参阅 [KNX 传感器](/integrations/knx/#sensor)部分中的类型列表。
   required: false
 Remove event registration:
-  description: If turned on, the group address(es) are removed from the filter.
+  description: 如果打开，组地址将从过滤器中移除。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `knx.event_register`. A basic example looks like this:
+在 YAML 中，此动作引用为 `knx.event_register`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,27 +60,26 @@ action: |
     address: "0/4/20"
 {% endexample %}
 
-This registers group address `0/4/20` so that telegrams sent to it fire a `knx_event`.
+这会注册组地址 `0/4/20`，使发送到该地址的电报触发一个 `knx_event`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
   description: >
-    The group address(es) to add or remove. A list registers multiple group
-    addresses.
+    要添加或移除的组地址。列表可注册多个组地址。
   required: true
   type: [string, list]
 type:
   description: >
-    If set, the payload is decoded as the given DPT and written to the event
-    data `value` key. The KNX sensor types are valid values. See the list of
-    types in the [KNX sensor](/integrations/knx/#sensor) section.
+    如果设置，有效载荷将按给定的 DPT 解码，并写入事件数据的
+    `value` 键。KNX 传感器类型是有效值。请参阅
+    [KNX 传感器](/integrations/knx/#sensor)部分中的类型列表。
   required: false
   type: [string, integer]
 remove:
   description: >
-    If set to `true`, the group address(es) are removed from the filter.
+    如果设置为 `true`，组地址将从过滤器中移除。
   required: false
   type: boolean
   default: false
@@ -90,9 +89,9 @@ remove:
 
 {% include actions/more_examples.md %}
 
-### Automation: register a group address on startup
+### 自动化：在启动时注册组地址
 
-This automation registers a cover-move group address when Home Assistant starts, so that its telegrams fire a `knx_event` you can act on.
+此自动化在 Home Assistant 启动时注册一个窗帘移动组地址，使其电报触发一个你可以据此采取行动的 `knx_event`。
 
 {% details "YAML example for registering a group address on startup" %}
 

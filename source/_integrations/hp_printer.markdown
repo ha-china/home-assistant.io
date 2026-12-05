@@ -1,143 +1,143 @@
 ---
-description: Instructions on how to integrate HP printers into Home Assistant.
+description: 将 HP 打印机集成到 Home Assistant 的说明。
 ha_release: 2026.11
 ha_domain: hp_printer
 ---
 
-The **HP Printer** {% term integration %} connects Home Assistant to [HP](https://www.hp.com/) printers on your local network.
+**HP Printer** {% term integration %} 将 Home Assistant 连接到本地网络中的 [HP](https://www.hp.com/) 打印机。
 
-It reads the information the printer publishes through its built-in web server: the printer status, the ink or toner levels, and the page counters for printing, scanning, copying, and faxing. No cloud account is needed.
+它读取打印机通过其内置 Web 服务器发布的信息：打印机状态、墨水或碳粉余量，以及打印、扫描、复印和传真的页数计数器。无需云账户。
 
-## Use cases
+## 使用场景
 
-- Get notified when an ink or toner cartridge is running low, so you can order a replacement in time.
-- Get notified when the paper tray is empty.
-- Track how many pages you print, scan, and copy over time, for example to compare color and black and white usage.
+- 当墨水或碳粉盒余量不足时收到通知，以便及时订购替换耗材。
+- 当纸盒为空时收到通知。
+- 跟踪一段时间内打印、扫描和复印的页数，例如比较彩色和黑白使用情况。
 
-## Supported devices
+## 支持的设备
 
-The integration works with HP printers that have a built-in web server (the page that opens when you enter the printer's IP address in a browser) and report their data through it.
+该集成适用于具有内置 Web 服务器（在浏览器中输入打印机 IP 地址时打开的页面）并通过该服务器报告数据的 HP 打印机。
 
-The following printers are known to work:
+以下打印机已知可以正常工作：
 
 - HP Color LaserJet M255dw
 - HP ENVY Photo 7830 All-in-One
 - HP OfficeJet Pro 9022e
 
-Which sensors are created depends on the printer model. For example, a printer without a scanner or fax does not get the scanner or fax sensors.
+创建哪些传感器取决于打印机型号。例如，没有扫描仪或传真功能的打印机不会获得扫描仪或传真传感器。
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported:
+以下设备不受支持：
 
-- Printers that are only connected over USB, without a network connection.
-- Printers whose built-in web server only answers over HTTPS.
-- Printers that do not report a serial number.
+- 仅通过 USB 连接、没有网络连接的打印机。
+- 内置 Web 服务器仅通过 HTTPS 响应的打印机。
+- 不报告序列号的打印机。
 
-## Prerequisites
+## 前提条件
 
-1. Connect the printer to your network.
-2. Find the printer's IP address. You can usually print it from the printer's control panel, for example in the network settings or by printing a network configuration page.
-3. Optional, but recommended: in your router, give the printer a fixed IP address, so it does not change after a restart.
-4. Check that the printer's built-in web server is reachable: in a browser, open `http://<printer IP address>/DevMgmt/ProductConfigDyn.xml` and `http://<printer IP address>/DevMgmt/ProductStatusDyn.xml`, replacing `<printer IP address>` with your printer's IP address. The browser should show an XML document for both.
+1. 将打印机连接到您的网络。
+2. 找到打印机的 IP 地址。通常可以从打印机的控制面板打印出来，例如在网络设置中，或通过打印网络配置页。
+3. 可选但建议：在路由器中为打印机分配固定 IP 地址，这样重启后地址不会改变。
+4. 检查打印机的内置 Web 服务器是否可访问：在浏览器中打开 `http://<printer IP address>/DevMgmt/ProductConfigDyn.xml` 和 `http://<printer IP address>/DevMgmt/ProductStatusDyn.xml`，将 `<printer IP address>` 替换为您打印机的 IP 地址。浏览器应显示两个 XML 文档。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your printer. For example, `192.168.1.12`."
+  description: "打印机的 IP 地址或主机名。例如，`192.168.1.12`。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-Each printer is added as a device in Home Assistant, with the following entities.
-Some entities are disabled by default. To use them, [enable them](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity) first.
+每台打印机在 Home Assistant 中作为一个设备添加，并带有以下实体。
+某些实体默认处于禁用状态。要使用它们，请先[启用它们](/docs/configuration/customizing-devices/#disabling-or-enabling-an-entity)。
 
-### Sensors
+### 传感器
 
-- **Status**
-  - **Description**: What the printer is currently doing.
-  - **Values**: Canceling job, Copying, Power save, Off, Printing, Ready, Scanning, Paper tray empty.
-  - **Remarks**: If the printer reports a status that is not in this list, the sensor shows as unknown.
-- **Cyan level**, **Magenta level**, **Yellow level**, **Black level**, **Tri-color level**
-  - **Description**: Estimated ink or toner remaining in the cartridge as a percentage.
-  - **Remarks**: One sensor is created for each cartridge the printer reports. Tri-color is used for combined cyan, magenta, and yellow cartridges. While a cartridge is removed, its sensors show as unavailable.
-- **Cyan pages remaining**, **Magenta pages remaining**, **Yellow pages remaining**, **Black pages remaining**, **Tri-color pages remaining**
-  - **Description**: Estimated number of pages the cartridge can still print.
-  - **Remarks**: Only created when the printer reports this estimate. Many inkjet printers don't.
-- **Printed pages**
-  - **Description**: Total number of pages printed.
-- **Printed black and white pages**
-  - **Description**: Number of pages printed in black and white.
-- **Printed color pages**
-  - **Description**: Number of pages printed in color.
-- **Printed single-sided sheets**
-  - **Description**: Number of sheets printed on one side.
-  - **Remarks**: Disabled by default.
-- **Printed double-sided sheets**
-  - **Description**: Number of sheets printed on both sides.
-  - **Remarks**: Disabled by default.
-- **Paper jams**
-  - **Description**: Number of paper jams while printing. Shown as diagnostic information on the device page.
-- **Paper mispicks**
-  - **Description**: Number of times the printer failed to pick up a sheet of paper. Shown as diagnostic information on the device page.
-  - **Remarks**: Disabled by default.
-- **Scanned pages**
-  - **Description**: Total number of pages scanned.
-- **Scanned pages from document feeder**
-  - **Description**: Number of pages scanned from the automatic document feeder.
-  - **Remarks**: Disabled by default.
-- **Scanned pages from glass**
-  - **Description**: Number of pages scanned from the scanner glass.
-  - **Remarks**: Disabled by default.
-- **Scanned double-sided sheets**
-  - **Description**: Number of sheets scanned on both sides.
-  - **Remarks**: Disabled by default.
-- **Scanner jams**
-  - **Description**: Number of paper jams in the document feeder. Shown as diagnostic information on the device page.
-  - **Remarks**: Disabled by default.
-- **Scanner mispicks**
-  - **Description**: Number of times the document feeder failed to pick up a sheet of paper. Shown as diagnostic information on the device page.
-  - **Remarks**: Disabled by default.
-- **Copied pages**
-  - **Description**: Total number of pages copied.
-- **Faxed pages**
-  - **Description**: Total number of pages faxed.
+- **状态（Status）**
+  - **描述**：打印机当前正在执行的操作。
+  - **值**：正在取消任务、正在复印、省电模式、关机、正在打印、就绪、正在扫描、纸盒为空。
+  - **备注**：如果打印机报告的状态不在此列表中，传感器将显示为未知。
+- **青色余量（Cyan level）**、**品红色余量（Magenta level）**、**黄色余量（Yellow level）**、**黑色余量（Black level）**、**三色余量（Tri-color level）**
+  - **描述**：墨盒或碳粉盒中剩余墨水或碳粉的估计百分比。
+  - **备注**：打印机报告的每个墨盒都会创建一个传感器。三色（Tri-color）用于青色、品红色和黄色组合在一起的墨盒。当墨盒被取出时，其传感器将显示为不可用。
+- **青色剩余页数（Cyan pages remaining）**、**品红色剩余页数（Magenta pages remaining）**、**黄色剩余页数（Yellow pages remaining）**、**黑色剩余页数（Black pages remaining）**、**三色剩余页数（Tri-color pages remaining）**
+  - **描述**：墨盒还能打印的估计页数。
+  - **备注**：仅在打印机报告此估计值时创建。许多喷墨打印机不报告。
+- **已打印页数（Printed pages）**
+  - **描述**：已打印的总页数。
+- **已打印黑白页数（Printed black and white pages）**
+  - **描述**：以黑白方式打印的页数。
+- **已打印彩色页数（Printed color pages）**
+  - **描述**：以彩色方式打印的页数。
+- **单面打印张数（Printed single-sided sheets）**
+  - **描述**：单面打印的张数。
+  - **备注**：默认禁用。
+- **双面打印张数（Printed double-sided sheets）**
+  - **描述**：双面打印的张数。
+  - **备注**：默认禁用。
+- **卡纸次数（Paper jams）**
+  - **描述**：打印时卡纸的次数。在设备页面上显示为诊断信息。
+- **取纸失败次数（Paper mispicks）**
+  - **描述**：打印机未能拾取纸张的次数。在设备页面上显示为诊断信息。
+  - **备注**：默认禁用。
+- **已扫描页数（Scanned pages）**
+  - **描述**：已扫描的总页数。
+- **从进纸器扫描的页数（Scanned pages from document feeder）**
+  - **描述**：从自动进纸器扫描的页数。
+  - **备注**：默认禁用。
+- **从玻璃面板扫描的页数（Scanned pages from glass）**
+  - **描述**：从扫描仪玻璃面板扫描的页数。
+  - **备注**：默认禁用。
+- **双面扫描张数（Scanned double-sided sheets）**
+  - **描述**：双面扫描的张数。
+  - **备注**：默认禁用。
+- **扫描仪卡纸次数（Scanner jams）**
+  - **描述**：进纸器中卡纸的次数。在设备页面上显示为诊断信息。
+  - **备注**：默认禁用。
+- **扫描仪取纸失败次数（Scanner mispicks）**
+  - **描述**：进纸器未能拾取纸张的次数。在设备页面上显示为诊断信息。
+  - **备注**：默认禁用。
+- **已复印页数（Copied pages）**
+  - **描述**：已复印的总页数。
+- **已传真页数（Faxed pages）**
+  - **描述**：已传真的总页数。
 
-### Binary sensors
+### 二进制传感器
 
-- **Ethernet**
-  - **Description**: Whether the printer's wired network port is connected. Shown as diagnostic information on the device page.
+- **以太网（Ethernet）**
+  - **描述**：打印机的有线网络端口是否已连接。在设备页面上显示为诊断信息。
 - **Wi-Fi**
-  - **Description**: Whether the printer is connected to a Wi-Fi network. Shown as diagnostic information on the device page.
+  - **描述**：打印机是否已连接到 Wi-Fi 网络。在设备页面上显示为诊断信息。
 - **USB**
-  - **Description**: Whether a computer is connected to the printer's USB port. Shown as diagnostic information on the device page.
-  - **Remarks**: Disabled by default.
-- **Cloud registered**
-  - **Description**: Whether the printer is registered with HP's cloud printing service. Shown as diagnostic information on the device page.
-- **Cloud services**
-  - **Description**: Whether HP's cloud services are turned on in the printer. Shown as diagnostic information on the device page.
+  - **描述**：是否有计算机连接到打印机的 USB 端口。在设备页面上显示为诊断信息。
+  - **备注**：默认禁用。
+- **云注册（Cloud registered）**
+  - **描述**：打印机是否已注册到 HP 的云打印服务。在设备页面上显示为诊断信息。
+- **云服务（Cloud services）**
+  - **描述**：打印机中是否已开启 HP 的云服务。在设备页面上显示为诊断信息。
 
-Which binary sensors are created depends on what the printer reports. For example, a printer without a wired network port does not get the **Ethernet** sensor.
+创建哪些二进制传感器取决于打印机报告的内容。例如，没有有线网络端口的打印机不会获得**以太网（Ethernet）**传感器。
 
-## HP Printer automation examples
+## HP Printer 自动化示例
 
-The sensors of this integration are a good basis for supply and maintenance automations.
-Here are a few ideas to get you started.
+此集成的传感器是耗材和维护自动化的良好基础。
+以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the ink is running low
+### 自动化：墨水不足时通知
 
-Send a notification to your phone when the black cartridge drops below 10%, so you can order a new one in time.
+当黑色墨盒低于 10% 时向您的手机发送通知，以便及时订购新的墨盒。
 
-- **Trigger**: Numeric state
-  - **Entity**: Black level (`sensor.office_printer_black_level`)
-  - **Below**: 10
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：数值状态
+  - **实体**：黑色余量（Black level）（`sensor.office_printer_black_level`）
+  - **低于**：10
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for notifying when the ink is running low" %}
+{% details "墨水不足时通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -158,17 +158,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Notify when the paper tray is empty
+### 自动化：纸盒为空时通知
 
-Send a notification to your phone when the printer runs out of paper.
+当打印机纸张用完时向您的手机发送通知。
 
-- **Trigger**: State
-  - **Entity**: Status (`sensor.office_printer_status`)
-  - **To**: Paper tray empty
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态
+  - **实体**：状态（Status）（`sensor.office_printer_status`）
+  - **变为**：纸盒为空
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for notifying when the paper tray is empty" %}
+{% details "纸盒为空时通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -187,54 +187,54 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **HP Printer** integration {% term polling polls %} the printer every minute.
+**HP Printer** 集成每分钟{% term polling 轮询 %}一次打印机。
 
-When the printer is switched off or cannot be reached, its entities become unavailable. They recover on the next update after the printer is back online.
+当打印机关闭或无法访问时，其实体将变为不可用。打印机重新上线后的下一次更新时它们会恢复。
 
-## Known limitations
+## 已知限制
 
-- The integration is read-only. It cannot manage print jobs or change printer settings.
-- The integration connects over HTTP on port 80. Printers that only accept HTTPS are not supported.
-- Printheads are not shown as consumables.
-- If the printer's IP address changes, remove the integration and add it again with the new address.
+- 该集成是只读的。它无法管理打印任务或更改打印机设置。
+- 该集成通过端口 80 上的 HTTP 连接。不支持仅接受 HTTPS 的打印机。
+- 打印头不作为耗材显示。
+- 如果打印机的 IP 地址发生变化，请移除该集成并使用新地址重新添加。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the printer
+### 无法设置打印机
 
-#### Symptom: "Failed to connect" during setup
+#### 症状：设置过程中出现“连接失败”
 
-When trying to set up the integration, the form shows a message that it failed to connect.
+尝试设置集成时，表单显示连接失败的消息。
 
-#### Description
+#### 描述
 
-Home Assistant could not read the printer's information from its built-in web server.
+Home Assistant 无法从打印机的内置 Web 服务器读取打印机信息。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the printer is switched on and connected to the network.
-2. In a browser, open `http://<printer IP address>/DevMgmt/ProductConfigDyn.xml` and `http://<printer IP address>/DevMgmt/ProductStatusDyn.xml`, replacing `<printer IP address>` with your printer's IP address.
-   - If the pages do not load, check the IP address and make sure Home Assistant and the printer are on the same network.
-   - If either page loads but shows no XML document, your printer model is not supported.
+1. 确保打印机已开机并连接到网络。
+2. 在浏览器中打开 `http://<printer IP address>/DevMgmt/ProductConfigDyn.xml` 和 `http://<printer IP address>/DevMgmt/ProductStatusDyn.xml`，将 `<printer IP address>` 替换为您打印机的 IP 地址。
+   - 如果页面无法加载，请检查 IP 地址，并确保 Home Assistant 和打印机在同一网络中。
+   - 如果任一页面可以加载但未显示 XML 文档，则您的打印机型号不受支持。
 
-### Entities are unavailable
+### 实体不可用
 
-#### Symptom: All the printer's entities show as unavailable
+#### 症状：打印机的所有实体都显示为不可用
 
-#### Description
+#### 描述
 
-The printer did not respond to the last update. This is expected while the printer is switched off. Some printers also stop responding when they go into a deep sleep mode.
+打印机未响应最后一次更新。打印机关闭时这是正常现象。某些打印机进入深度睡眠模式时也会停止响应。
 
-#### Resolution
+#### 解决方法
 
-1. Switch on the printer. The entities recover within a minute.
-2. If the printer has an auto-off or deep sleep setting, consider changing it in the printer's settings.
-3. If the printer's IP address has changed, remove the integration and add it again with the new address.
+1. 打开打印机。实体会在一分钟内恢复。
+2. 如果打印机有自动关机或深度睡眠设置，请考虑在打印机设置中更改它。
+3. 如果打印机的 IP 地址已更改，请移除该集成并使用新地址重新添加。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

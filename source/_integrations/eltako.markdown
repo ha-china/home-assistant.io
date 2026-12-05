@@ -1,6 +1,6 @@
 ---
 title: Eltako
-description: Connect and control your Eltako Matter devices using the Matter integration
+description: 使用 Matter 集成连接并控制您的 Eltako Matter 设备
 ha_release: '2025.10'
 ha_iot_class: Local Push
 ha_categories:
@@ -20,13 +20,13 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://www.eltako.com" name="Eltako" %}
 
-## Works with Home Assistant certified devices
+## 经 Works with Home Assistant 认证的设备
 
 {% include integrations/device_list.html brand="eltako" %}
 
-## Other supported devices
+## 其他支持的设备
 
-In addition to the certified devices, the following devices are also supported:
+除了经认证的设备外，还支持以下设备：
 
-- [4-channel-remote FMH4S](https://www.eltako.com/en/catalog/products/281/fmh4s-an) (via [EnOcean add-on](https://www.eltako.com/en/catalog/products/1762/eoa64))
-- [Door / window sensor FPE-1](https://www.eltako.com/en/catalog/products/483/fpe-1) (via [EnOcean add-on](https://www.eltako.com/en/catalog/products/1762/eoa64))
+- [4 通道遥控器 FMH4S](https://www.eltako.com/en/catalog/products/281/fmh4s-an)（通过 [EnOcean 附加组件](https://www.eltako.com/en/catalog/products/1762/eoa64)）
+- [门/窗传感器 FPE-1](https://www.eltako.com/en/catalog/products/483/fpe-1)（通过 [EnOcean 附加组件](https://www.eltako.com/en/catalog/products/1762/eoa64)）

@@ -1,33 +1,33 @@
 ---
-title: "Stop recording"
+title: "停止录制"
 action: agent_dvr.stop_recording
 domain: agent_dvr
-description: "Stops continuous recording on an Agent DVR camera."
+description: "停止 Agent DVR 摄像头上的持续录制。"
 related_actions:
   - agent_dvr.start_recording
 ---
 
-Use this action to stop continuous recording on an Agent DVR camera that you previously started with the [Start recording](/actions/agent_dvr.start_recording/) action.
+使用此动作可以停止之前通过[开始录制](/actions/agent_dvr.start_recording/)动作启动的 Agent DVR 摄像头上的持续录制。
 
 {% include actions/ui_header.md %}
 
-To stop recording from an automation or a script:
+要从自动化或脚本中停止录制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Agent DVR camera.
-6. From the actions shown for that target, select **Stop recording**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您的 Agent DVR 摄像头。
+6. 在该目标显示的动作中，选择 **Stop recording**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `agent_dvr.stop_recording`. A basic example looks like this:
+在 YAML 中，此动作写作 `agent_dvr.stop_recording`。一个基本示例如下：
 
 {% example %}
 action: |

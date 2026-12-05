@@ -1,43 +1,43 @@
 ---
-description: Instructions on how to integrate Amber Electric live prices within Home Assistant.
+description: 如何在 Home Assistant 中集成 Amber Electric 实时电价的说明。
 ha_release: '2021.10'
 ha_domain: amberelectric
 ---
 
-[Amber](https://www.amber.com.au/) is an Australian electricity retailer that provides access to wholesale electricity prices. Customers monitor the wholesale price and shift their energy usage to cheaper, greener times. This saves them money and supports Australia's shift towards more renewable energy. Customers can also sell their unused electricity for fluctuating prices. This differs from other wholesale providers, where selling prices vary based on grid demand.
+[Amber](https://www.amber.com.au/) 是一家澳大利亚电力零售商，提供批发电价访问。客户可以监控批发价格，并将能源使用转移到更便宜、更环保的时段。这能为他们节省开支，并支持澳大利亚向更多可再生能源转型。客户还可以按波动的价格出售未使用的电力。这与其他批发供应商不同，后者的售电价格会根据电网需求而变化。
 
-Using the **Amber Electric** {% term integration %}, customers can go a step further - setting up devices to automatically shift energy usage to cheaper and greener times, based on real-time electricity prices and forecasts
+使用 **Amber Electric** {% term integration %}，客户可以更进一步——根据实时电价和预测，设置设备自动将能源使用转移到更便宜、更环保的时段。
 
-## Getting an API Key
+## 获取 API 密钥
 
-To use this {% term integration %}, you will need to generate an API key.
+要使用此 {% term integration %}，您需要生成一个 API 密钥。
 
-1. Log in to your [Amber account](https://app.amber.com.au)
-2. Click _Settings_
-3. Enable _Developer Mode_
-4. Click _Generate API Key_
-5. Give your API Key a memorable name (say, Home Assistant)
-6. Copy the code that is generated. Note: It will disappear after you reload the page, so make sure you make note of it!
+1. 登录您的 [Amber 账户](https://app.amber.com.au)
+2. 点击 _Settings_
+3. 启用 _Developer Mode_
+4. 点击 _Generate API Key_
+5. 为您的 API 密钥取一个容易记住的名称（例如 Home Assistant）
+6. 复制生成的代码。注意：重新加载页面后它就会消失，因此请务必记下来！
 
 {% include integrations/config_flow.md %}
 
-## How the integration works
+## 集成的工作方式
 
-Prices are split up into three channel types:
+价格分为三种通道类型：
 
-- **General** - This is the channel that records all your power usage from your lights and appliances
-- **Controlled Load** - A special channel that is only activated during off-peak times. Often electric hot water systems are connected to the controlled load channel.
-- **Feed In** - A channel that records exported power from solar panels and batteries.
+- **General** - 这是记录您灯光和电器所有用电量的通道
+- **Controlled Load** - 一种特殊通道，仅在非高峰时段激活。电热水系统通常连接到受控负载通道。
+- **Feed In** - 记录太阳能板和电池输出电力的通道。
 
-It exposes the following {% term sensors %} for each channel type:
+它为每种通道类型公开以下 {% term sensors %}：
 
-- **Price** - Your current electricity price in $/kWh
-- **Forecast** - The forecasted prices for the next 12 hours
-- **Descriptor** - A description of the price. Useful if you want to create an Amber light that matches the app. Possible values: `extremely_low`, `very_low`, `low`, `neutral`, `high`, and `spike`.
+- **Price** - 您当前的电价，单位为 $/kWh
+- **Forecast** - 未来 12 小时的预测价格
+- **Descriptor** - 价格的描述。如果您想创建一个与应用程序匹配的 Amber 灯，这会很有用。可能的值：`extremely_low`、`very_low`、`low`、`neutral`、`high` 和 `spike`。
 
-There are two additional sensors:
+还有两个额外的传感器：
 
-- **Price Spike** - A binary sensor that indicates when the current price is over $3/kWh.
-- **Renewables** - The percentage of renewable energy currently in the grid.
+- **Price Spike** - 一个二进制传感器，指示当前价格是否超过 $3/kWh。
+- **Renewables** - 当前电网中可再生能源的百分比。
 
 {% include integrations/actions.md %}

@@ -1,42 +1,42 @@
 ---
-title: "Stop"
+title: "停止"
 action: ffmpeg.stop
 domain: ffmpeg
-description: "Stops analyzing the stream of an FFmpeg-based sensor."
+description: "停止分析基于 FFmpeg 的传感器的数据流。"
 related_actions:
   - ffmpeg.start
   - ffmpeg.restart
 ---
 
-Use this action to stop an FFmpeg sensor. The sensor stops analyzing its camera or audio stream, which also saves the processing power FFmpeg uses.
+使用此动作停止 FFmpeg 传感器。传感器将停止分析其摄像头或音频流，同时还能节省 FFmpeg 占用的处理能力。
 
-This action works with the binary sensors of the [FFmpeg motion](/integrations/ffmpeg_motion/) and [FFmpeg noise](/integrations/ffmpeg_noise/) integrations, which use [FFmpeg](/integrations/ffmpeg/) to analyze a camera or audio stream.
+此动作适用于 [FFmpeg motion](/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/integrations/ffmpeg_noise/) 集成的二进制传感器，它们使用 [FFmpeg](/integrations/ffmpeg/) 来分析摄像头或音频流。
 
 {% include actions/ui_header.md %}
 
-To stop an FFmpeg sensor from an automation or a script:
+要从自动化或脚本中停止 FFmpeg 传感器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **FFmpeg: Stop**.
-6. Optional: In **Entity**, select the FFmpeg sensor. Leave it empty to stop all FFmpeg sensors.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **FFmpeg: Stop**。
+6. 可选：在 **实体** 中选择 FFmpeg 传感器。留空则停止所有 FFmpeg 传感器。
+7. 选择 **保存**。
 
-This action does not support targets. You choose the sensor with the **Entity** option instead.
+此动作不支持目标。您需要改用 **实体** 选项来选择传感器。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity:
-  description: The FFmpeg sensor to stop. If you leave it empty, the action applies to all FFmpeg sensors.
+  description: 要停止的 FFmpeg 传感器。如果留空，该动作将应用于所有 FFmpeg 传感器。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ffmpeg.stop`. A basic example looks like this:
+在 YAML 中，此动作写作 `ffmpeg.stop`。基本示例如下：
 
 {% example %}
 action: |
@@ -45,37 +45,37 @@ action: |
     entity_id: binary_sensor.driveway_motion
 {% endexample %}
 
-This stops the `binary_sensor.driveway_motion` sensor.
+这将停止 `binary_sensor.driveway_motion` 传感器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The FFmpeg sensor or sensors to stop. If omitted, the action applies to all FFmpeg sensors.
+  description: 要停止的一个或多个 FFmpeg 传感器。如果省略，该动作将应用于所有 FFmpeg 传感器。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- While a sensor is stopped, it's unavailable.
-- A stopped sensor stays stopped until you start it again, or until Home Assistant restarts and the sensor has `initial_state` enabled.
+- 传感器停止期间处于不可用状态。
+- 已停止的传感器会保持停止状态，直到您再次启动它，或者直到 Home Assistant 重启且该传感器启用了 `initial_state`。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: stop motion analysis when you get home
+### 自动化：到家时停止移动侦测分析
 
-When you're home, you don't need motion alerts from the driveway camera. Stopping the sensor also saves the processing power FFmpeg uses.
+当您在家时，不需要车道摄像头的移动警报。停止传感器还能节省 FFmpeg 占用的处理能力。
 
-- **Trigger**: Zone entered
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: FFmpeg: Stop
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
+- **触发器**：进入地理位置区域（zone）
+  - **目标**：您
+  - **地理位置区域**：家
+- **动作**：FFmpeg: Stop
+  - **实体**：车道移动（`binary_sensor.driveway_motion`）
 
-{% details "YAML example for stopping motion analysis when you get home" %}
+{% details "到家时停止移动侦测分析的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,16 +94,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop listening in the nursery in the morning
+### 自动化：早上停止婴儿房的监听
 
-Stop the FFmpeg noise sensor of the nursery camera at 07:00, when everyone is up.
+在 07:00，当大家都起床后，停止婴儿房摄像头的 FFmpeg 噪声传感器。
 
-- **Trigger**: Time
-  - **At time**: 07:00
-- **Action**: FFmpeg: Stop
-  - **Entity**: Nursery noise (`binary_sensor.nursery_noise`)
+- **触发器**：时间
+  - **时间**：07:00
+- **动作**：FFmpeg: Stop
+  - **实体**：婴儿房噪声（`binary_sensor.nursery_noise`）
 
-{% details "YAML example for stopping a noise sensor in the morning" %}
+{% details "早上停止噪声传感器的 YAML 示例" %}
 
 {% example %}
 automation: |

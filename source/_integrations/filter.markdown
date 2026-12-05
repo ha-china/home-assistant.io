@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Data Filter Sensors into Home Assistant.
+description: 将数据过滤器传感器集成到 Home Assistant 的说明。
 ha_release: 0.65
 ha_domain: filter
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Filter** {% term integration %} enables sensors that process the states of other entities.
+**Filter**（过滤器）{% term integration %} 集成提供了能够处理其他实体状态的传感器。
 
-`filter` applies a signal processing algorithm to a sensor, previous and current states, and generates a `new state` given the chosen algorithm. The next image depicts an original sensor and the filter sensor of that same sensor using the [History Graph](/dashboards/history-graph/) integration.
+`filter` 会对传感器的前一个状态和当前状态应用信号处理算法，并根据所选算法生成一个 `new state`（新状态）。下图展示了原始传感器以及使用 [历史图表](/dashboards/history-graph/) 集成创建的该传感器的过滤器传感器。
 
 <p class='img'>
   <img src='/images/screenshots/filter-sensor.png' />
@@ -18,37 +18,37 @@ The **Filter** {% term integration %} enables sensors that process the states of
 {% include integrations/config_flow.md %}
 
 {% note %}
-The UI configuration only supports setting one filter. For more advanced configurations where multiple filters are needed, please use the YAML configuration option to configure your filter sensor.
+UI 配置仅支持设置一个过滤器。对于需要多个过滤器的更高级配置，请使用 YAML 配置选项来配置您的过滤器传感器。
 {% endnote %}
 
-Further information about these configuration options can be found under the [YAML configuration](#yaml-configuration)
+有关这些配置选项的更多信息，请参阅 [YAML 配置](#yaml-configuration)
 
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have.
+  description: 传感器应具有的名称。
 Entity:
-  description: The entity that provides the input. Only `sensor` entities are supported.
+  description: 提供输入的实体。仅支持 `sensor` 实体。
 Filter:
-  description: Algorithm to be used to filter data. Available filters are  "Lowpass", "Outlier", "Range", "Throttle", "Time throttle" and "Moving Average (Time based)".
+  description: 用于过滤数据的算法。可用的过滤器有 "Lowpass"、"Outlier"、"Range"、"Throttle"、"Time throttle" 和 "Moving Average (Time based)"。
 Precision:
-  description: Defines the precision of the filtered state.
+  description: 定义过滤后状态的精度。
 Window size:
-  description: Size of the window of previous states. Time-based filters require a time period, while other filters require an integer.
+  description: 之前状态窗口的大小。基于时间的过滤器需要时间段，而其他过滤器需要整数。
 Time constant:
-  description: Loosely relates to the amount of time it takes for a state to influence the output.
+  description: 大致对应于一个状态影响输出所需的时间量。
 Radius:
-  description: Band radius from median of previous states.
+  description: 与之前状态中位数的距离半径。
 Type:
-  description: Defines the type of Simple Moving Average.
+  description: 定义简单移动平均的类型。
 Lower bound:
-  description: Lower bound for filter range.
+  description: 过滤范围的下限。
 Upper bound:
-  description: Upper bound for filter range.
+  description: 过滤范围的上限。
 {% endconfiguration_basic %}
 
-## YAML Configuration
+## YAML 配置
 
-To enable Filter Sensors in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用过滤器传感器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -78,78 +78,78 @@ sensor:
         precision: 2
 ```
 
-Filters can be chained and are applied according to the order present in the configuration file.
+过滤器可以串联使用，并按照配置文件中出现的顺序依次应用。
 
 {% configuration %}
 entity_id:
-  description: The entity ID of the sensor to be filtered.
+  description: 要过滤的传感器的实体 ID。
   required: true
   type: string
 name:
-  description: Name to use in the frontend.
+  description: 在前端中使用的名称。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies the filter sensor. Set this to a unique value to allow customization through the UI.
+  description: 唯一标识过滤器传感器的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
   required: false
   type: string
 filters:
-  description: Filters to be used.
+  description: 要使用的过滤器。
   required: true
   type: list
   keys:
     filter:
-      description: Algorithm to be used to filter data. Available filters are  `lowpass`, `outlier`, `range`, `throttle`, `time_throttle` and `time_simple_moving_average`.
+      description: 用于过滤数据的算法。可用的过滤器有 `lowpass`、`outlier`、`range`、`throttle`、`time_throttle` 和 `time_simple_moving_average`。
       required: true
       type: string
     precision:
-      description: Defines the precision of the filtered state, through the argument of round().
+      description: 通过 round() 的参数定义过滤后状态的精度。
       required: false
       type: integer
       default: 2
     window_size:
-      description: Size of the window of previous states. Time based filters such as `time_simple_moving_average` will require a time period (size in time), while other filters such as `outlier` will require an integer (size in number of states). Time periods are in _hh:mm_ format and must be quoted.
+      description: 之前状态窗口的大小。基于时间的过滤器（如 `time_simple_moving_average`）需要时间段（以时间表示的大小），而其他过滤器（如 `outlier`）需要整数（以状态数量表示的大小）。时间段采用 _hh:mm_ 格式，且必须加引号。
       required: false
       type: [integer, time]
       default: 1
     time_constant:
-      description: See [_lowpass_](#low-pass) filter. Loosely relates to the amount of time it takes for a state to influence the output.
+      description: 参见 [_lowpass_](#low-pass) 过滤器。大致对应于一个状态影响输出所需的时间量。
       required: false
       type: integer
       default: 10
     radius:
-      description: See [_outlier_](#outlier) filter. Band radius from median of previous states.
+      description: 参见 [_outlier_](#outlier) 过滤器。与之前状态中位数的距离半径。
       required: false
       type: float
       default: 2.0
     type:
-      description: See [_time_simple_moving_average_](#time-simple-moving-average) filter. Defines the type of Simple Moving Average.
+      description: 参见 [_time_simple_moving_average_](#time-simple-moving-average) 过滤器。定义简单移动平均的类型。
       required: false
       type: string
       default: last
     lower_bound:
-      description: See [_range_](#range) filter. Lower bound for filter range.
+      description: 参见 [_range_](#range) 过滤器。过滤范围的下限。
       required: false
       type: float
       default: negative infinity
     upper_bound:
-      description: See [_range_](#range) filter. Upper bound for filter range.
+      description: 参见 [_range_](#range) 过滤器。过滤范围的上限。
       required: false
       type: float
       default: positive infinity
 {% endconfiguration %}
 
 {% warning %}
-When configuring a `window_size` that is not a time and with a value larger than the default of `1`, the database must examine nearly every stored state for that entity during Home Assistant startup. If you have modified the [Recorder `purge_keep_days`](/integrations/recorder/#purge_keep_days) value or have many states stored in the database for the filtered entity, this can cause your Home Assistant instance to respond poorly during startup.
+当配置的 `window_size` 不是时间且其值大于默认值 `1` 时，数据库在 Home Assistant 启动期间必须检查该实体几乎每一个已存储的状态。如果您修改了 [Recorder 的 `purge_keep_days`](/integrations/recorder/#purge_keep_days) 值，或者数据库中为被过滤的实体存储了大量状态，这可能会导致您的 Home Assistant 实例在启动期间响应缓慢。
 {% endwarning %}
 
-## Filters
+## 过滤器
 
-### Low-pass
+### 低通（Low-pass）
 
-The Low-pass filter (`lowpass`) is one of signal processing most common filters, as it smooths data by shortcutting peaks and valleys.
+低通过滤器（`lowpass`）是信号处理中最常见的过滤器之一，它通过削减峰值和谷值来平滑数据。
 
-The included Low-pass filter is very basic and is based on [exponential smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing), in which the previous data point is weighted with the new data point.
+内置的低通过滤器非常基础，基于 [指数平滑](https://en.wikipedia.org/wiki/Exponential_smoothing)，其中前一个数据点会与新数据点进行加权。
 
 ```python
 B = 1.0 / time_constant
@@ -157,11 +157,11 @@ A = 1.0 - B
 LowPass(state) = A * previous_state + B * state
 ```
 
-### Outlier
+### 离群值（Outlier）
 
-The Outlier filter (`outlier`) is a basic Band-pass filter, as it cuts out any value outside a specific range.
+离群值过滤器（`outlier`）是一种基本的带通过滤器，它会剔除特定范围之外的任何值。
 
-The included Outlier filter will discard any value beyond a band centered on the median of the previous values, replacing it with the median value of the previous values. If inside the band, the current state is returned.
+内置的离群值过滤器会丢弃超出以之前值的中位数为中心的频带之外的任何值，并用之前值的中位数替换它。如果当前状态在频带之内，则返回当前状态。
 
 ```python
 distance = abs(state - median(previous_states))
@@ -172,37 +172,37 @@ else:
     state
 ```
 
-### Throttle
+### 节流（Throttle）
 
-The Throttle filter (`throttle`) will only update the state of the sensor for the first state in the window. This means the filter will skip all other values.
+节流过滤器（`throttle`）只会为窗口中的第一个状态更新传感器的状态。这意味着该过滤器会跳过所有其他值。
 
-To adjust the rate you need to set the window_size. To throttle a sensor down to 10%, the `window_size` should be set to 10, for 50% should be set to 2.
+要调整速率，您需要设置 window_size。要将传感器节流至 10%，`window_size` 应设置为 10；节流至 50% 则应设置为 2。
 
-This filter is relevant when you have a sensor which produces states at a very high-rate, which you might want to throttle down for storing or visualization purposes.
+当您有一个以非常高的速率产生状态的传感器，并且您可能希望为了存储或可视化目的而对其进行节流时，此过滤器非常有用。
 
-### Time throttle
+### 时间节流（Time throttle）
 
-The Time Throttle filter (`time_throttle`) will only update the state of the sensor for the first state in the window. This means the filter will skip all other values.
+时间节流过滤器（`time_throttle`）只会为窗口中的第一个状态更新传感器的状态。这意味着该过滤器会跳过所有其他值。
 
-To adjust the rate you need to set the window_size. To throttle a sensor down to 1 value per minute, the `window_size` should be set to "00:01".
+要调整速率，您需要设置 window_size。要将传感器节流至每分钟 1 个值，`window_size` 应设置为 "00:01"。
 
-This filter is relevant when you have a sensor which produces states at a very high inconstant rate, which you might want to throttle down to some constant rate for storing or visualization purposes.
+当您有一个以非常高的不稳定速率产生状态的传感器，并且您可能希望为了存储或可视化目的而将其节流到某个恒定速率时，此过滤器非常有用。
 
-### Time Simple Moving Average
+### 时间简单移动平均（Time Simple Moving Average）
 
-The Time SMA filter (`time_simple_moving_average`) is based on the paper [Algorithms for Unevenly Spaced Time Series: Moving Averages and Other Rolling Operators](http://www.eckner.com/papers/Algorithms%20for%20Unevenly%20Spaced%20Time%20Series.pdf) by Andreas Eckner.
+时间 SMA 过滤器（`time_simple_moving_average`）基于 Andreas Eckner 的论文 [Algorithms for Unevenly Spaced Time Series: Moving Averages and Other Rolling Operators](http://www.eckner.com/papers/Algorithms%20for%20Unevenly%20Spaced%20Time%20Series.pdf)。
 
-The paper defines three types/versions of the Simple Moving Average (SMA): *last*, *next* and *linear*. Currently only *last* is implemented.
+该论文定义了简单移动平均（SMA）的三种类型/版本：*last*、*next* 和 *linear*。目前仅实现了 *last*。
 
-Theta, as described in the paper, is the `window_size` parameter, and can be expressed using time notation (e.g., "00:05" for a five minutes time window).
+如论文中所述，Theta 即 `window_size` 参数，可以使用时间表示法表示（例如，"00:05" 表示五分钟的时间窗口）。
 
-### Range
+### 范围（Range）
 
 
-The Range filter (`range`) restricts incoming data to a range specified by a lower and upper bound.
+范围过滤器（`range`）将传入数据限制在由下限和上限指定的范围内。
 
-All values greater then the upper bound are replaced by the upper bound and all values lower than the lower bound are replaced by the lower bound.
-Per default there are neither upper nor lower bound.
+所有大于上限的值都会被替换为上限值，所有小于下限的值都会被替换为下限值。
+默认情况下，既没有上限也没有下限。
 
 ```python
 if new_state > upper_bound:

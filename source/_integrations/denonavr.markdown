@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate Denon AVR Network Receivers into Home Assistant.
+description: 将 Denon AVR 网络接收机集成到 Home Assistant 的说明。
 ha_release: 0.7.2
 ha_domain: denonavr
 ---
 
-The **Denon AVR Network Receivers** {% term integration %} allows you to control [Denon Network Receivers](https://www.denon.com/category/heos) from Home Assistant. It might be that your device is supported by the [Denon] platform.
+**Denon AVR 网络接收机**{% term integration %}允许您从 Home Assistant 控制 [Denon 网络接收机](https://www.denon.com/category/heos)。您的设备可能也受 [Denon] 平台支持。
 
-Known supported devices:
+已知支持的设备：
 
 - Denon AVR-X1000
 - Denon AVR-X1100W
@@ -109,47 +109,47 @@ Known supported devices:
 - Marantz NR1609
 - Marantz NR1710
 - Marantz NR1711
-- Other Denon AVR receivers (untested)
-- Marantz receivers (experimental)
+- 其他 Denon AVR 接收机（未经测试）
+- Marantz 接收机（实验性）
 
-If your model is not on the list then give it a test, if everything works correctly then add it to the list by clicking on the **Edit** link at the bottom of this page.
+如果您的型号不在列表中，请进行测试，如果一切正常，请点击本页面底部的**编辑**链接将其添加到列表中。
 
-If you are using VLANs, Home Assistant needs access to the following ports on the AVR: 23, 8080, and 60006 (all TCP).
+如果您使用 VLAN，Home Assistant 需要访问 AVR 上的以下端口：23、8080 和 60006（均为 TCP）。
 
 {% warning %}
-If you have something else using the IP controller for your Denon AVR 3808CI, such as your URC controller, it will not work! There is either a bug or security issue with some models where only one device could be controlling the IP functionality.
+如果有其他设备（例如您的 URC 控制器）正在使用 Denon AVR 3808CI 的 IP 控制功能，它将无法工作！某些型号存在一个错误或安全问题，即只能有一个设备控制其 IP 功能。
 {% endwarning %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 host:
-  description: IP address of the device, for example, `192.168.1.32`. If not set, auto-discovery is used.
+  description: 设备的 IP 地址，例如 `192.168.1.32`。如果未设置，则使用自动发现。
 show_all_sources:
-  description: If True all sources are displayed in sources list even if they are marked as deleted in the receiver. If False deleted sources are not displayed. Some receivers have a bug that marks all sources as deleted in the interface. In this case, this option could help.
+  description: 如果为 True，即使源在接收机中被标记为已删除，所有源也会显示在源列表中。如果为 False，则不显示已删除的源。某些接收机存在一个错误，会在接口中将所有源标记为已删除。在这种情况下，此选项可能会有所帮助。
 zone2:
-  description: Specifies if zone 2 should be activated. Zones are displayed as additional media players with the same functionality as the Main Zone of the device supports.
+  description: 指定是否应激活区域 2。区域将显示为额外的媒体播放器，其功能与设备的主区域（Main Zone）支持的功能相同。
 zone3:
-  description: Specifies if zone 3 should be activated. Zones are displayed as additional media players with the same functionality as the Main Zone of the device supports. Some receivers do not support a second zone.
+  description: 指定是否应激活区域 3。区域将显示为额外的媒体播放器，其功能与设备的主区域（Main Zone）支持的功能相同。某些接收机不支持第二个区域。
 update_audyssey:
-  description: Specifies if Audyssey settings should be updated. This can take up to 10 seconds for some receivers.
+  description: 指定是否应更新 Audyssey 设置。对于某些接收机，这可能需要长达 10 秒的时间。
 use_telnet:
-  description: Specifies if a telnet connection should be used to receive device status updates. Using telnet provides realtime updates (local push) for many values but each receiver is limited to a single connection. If you enable this setting, no other connection to your device can be made via telnet. This will be set to true for new installations of the integration but false for existing installs to prevent compatibility issues.
+  description: 指定是否应使用 telnet 连接来接收设备状态更新。使用 telnet 可为许多值提供实时更新（本地推送），但每台接收机仅限一个连接。如果启用此设置，则无法再通过 telnet 建立到您设备的其他连接。对于新安装的集成，此项将设置为 true，而对于现有安装则设置为 false，以避免兼容性问题。
 {% endconfiguration_basic %}
 
-A few notes:
+几点说明：
 
-- An additional option for the control of Denon AVR receivers with a built-in web server is using the HTTP interface with `denonavr` platform.
-- The `denonavr` platform supports some additional functionalities like album covers, custom input source names and auto discovery.
-- Marantz receivers seem to a have quite a similar interface. Thus if you own one, give it a try.
-- To remotely power on Marantz receivers with Home Assistant, the Auto-Standby feature must be enabled in the receiver's settings.
-- Sound mode: The command to set a specific sound mode is different from the value of the current sound mode reported by the receiver (sound_mode_raw). There is a key-value structure (sound_mode_dict) that matches the raw sound mode to one of the possible commands to set a sound mode (for instance {'MUSIC':['PLII MUSIC']}. If you get a "Not able to match sound mode" warning, please open an issue on the [denonavr library](https://github.com/ol-iver/denonavr), stating which raw sound mode could not be matched so it can be added to the matching dictionary. You can find the current raw sound mode under {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+- 控制带有内置 Web 服务器的 Denon AVR 接收机的另一种方法是使用 `denonavr` 平台的 HTTP 接口。
+- `denonavr` 平台支持一些额外的功能，如专辑封面、自定义输入源名称和自动发现。
+- Marantz 接收机的接口似乎非常相似。因此，如果您拥有一台，不妨试一试。
+- 要使用 Home Assistant 远程开启 Marantz 接收机，必须在接收机设置中启用 Auto-Standby 功能。
+- 声音模式：设置特定声音模式的命令与接收机报告的当前声音模式值（sound_mode_raw）不同。存在一个键值结构（sound_mode_dict），将原始声音模式与设置声音模式的可能命令之一进行匹配（例如 {'MUSIC':['PLII MUSIC']}。如果您收到“Not able to match sound mode”警告，请在 [denonavr 库](https://github.com/ol-iver/denonavr)上提交 issue，说明无法匹配的原始声音模式，以便将其添加到匹配字典中。您可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 下找到当前的原始声音模式。
 
 {% include integrations/actions.md %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}
 

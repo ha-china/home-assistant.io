@@ -1,42 +1,42 @@
 ---
-title: "Save recent clips"
+title: "保存最近的片段"
 action: blink.save_recent_clips
 domain: blink
-description: "Saves all recent video clips of a Blink camera to a local directory."
+description: "将 Blink 摄像头的所有最近视频片段保存到本地目录。"
 related_actions:
   - blink.save_video
   - blink.record
   - blink.trigger_camera
 ---
 
-The **Blink: Save recent clips** action saves all recent video clips of a Blink camera to a local directory.
+**Blink: 保存最近的片段**动作会将 Blink 摄像头的所有最近视频片段保存到本地目录。
 
-This is handy when you want to keep your own copies of recent recordings. Blink keeps recent clips available for download for up to an hour, and a clip is removed from the list once it has been downloaded. Each clip is saved with the file pattern `%Y%m%d_%H%M%S_[camera name].mp4`.
+当你希望保留最近录像的自己的副本时，这很方便。Blink 会让最近的片段最多在一小时内可供下载，并且片段一旦被下载就会从列表中移除。每个片段按文件模式 `%Y%m%d_%H%M%S_[camera name].mp4` 保存。
 
 {% include actions/ui_header.md %}
 
-To save recent clips from an automation or a script:
+要通过自动化或脚本保存最近的片段：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Blink camera whose clips you want to save.
-6. From the actions shown for that target, under **Blink**, select **Save recent clips**.
-7. Enter the **Output directory** where the clips are saved.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。当其他内容调用它们时，它们就会运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择你想要控制的内容。在**按目标**（参见[目标](#targets)）下，选择要保存其片段的 Blink 摄像头。
+6. 从该目标显示的动作中，在 **Blink** 下，选择**保存最近的片段**。
+7. 输入保存片段的**输出目录**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Output directory:
-  description: The path to the directory where the clips are saved.
+输出目录:
+  description: 保存片段的目录路径。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `blink.save_recent_clips`. A basic example looks like this:
+在 YAML 中，将此动作称为 `blink.save_recent_clips`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,38 +47,38 @@ action: |
     file_path: "/config/www/blink"
 {% endexample %}
 
-This saves the recent clips of `camera.blink_front_door` to the `/config/www/blink` directory.
+这会将 `camera.blink_front_door` 的最近片段保存到 `/config/www/blink` 目录。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 file_path:
-  description: The path to the directory where the clips are saved.
+  description: 保存片段的目录路径。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 须知
 
-- The directory in `file_path` must be one that Home Assistant is allowed to write to. By default, the `www` folder in your configuration directory and each configured [media directory](/integrations/homeassistant/#media_dirs) are allowed. To save somewhere else, such as `/tmp`, add that directory to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in the [`homeassistant:`](/integrations/homeassistant/) section of your {% term "`configuration.yaml`" %} file.
-- The filename of each saved clip follows the pattern `%Y%m%d_%H%M%S_[camera name].mp4` and is not configurable.
-- Keep a minimum of 5 seconds between sequential Blink actions. Calls made too quickly after each other can be throttled and ignored.
+- `file_path` 中的目录必须是 Home Assistant 被允许写入的目录。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的。要保存到其他地方，例如 `/tmp`，请将该目录添加到 {% term "`configuration.yaml`" %} 文件中 [`homeassistant:`](/integrations/homeassistant/) 部分的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- 每个已保存片段的文件名遵循模式 `%Y%m%d_%H%M%S_[camera name].mp4`，且不可配置。
+- 在连续 Blink 动作之间至少保留 5 秒。调用彼此间隔太短可能会被限流并忽略。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: save recent clips on a schedule
+### 自动化：按计划保存最近的片段
 
-Save the recent clips of a camera every few minutes, so new recordings are downloaded before they expire.
+每隔几分钟保存摄像头的最近片段，以便新录像在过期前被下载。
 
-- **Trigger**: Time pattern
-  - **Minutes**: `/3`
-- **Action**: Blink: Save recent clips
-  - **Target**: Front door camera
-  - **Output directory**: the directory where the clips are saved
+- **触发器**：时间模式
+  - **分钟**：`/3`
+- **动作**：Blink: 保存最近的片段
+  - **目标**：前门摄像头
+  - **输出目录**：保存片段的目录
 
 {% details "YAML example for saving recent clips on a schedule" %}
 

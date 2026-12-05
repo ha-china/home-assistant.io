@@ -1,49 +1,49 @@
 ---
-title: "Upgrade firmware"
+title: "升级固件"
 action: guardian.upgrade_firmware
 domain: guardian
-description: "Upgrades the device firmware."
+description: "升级设备固件。"
 related_actions:
   - guardian.pair_sensor
   - guardian.unpair_sensor
 ---
 
-The **Elexa Guardian: Upgrade firmware** action upgrades the firmware on a Guardian valve controller.
+**Elexa Guardian: 升级固件** 动作用于升级 Guardian 阀门控制器的固件。
 
-By default, the valve controller upgrades to the latest firmware published by Guardian. If you need to install a specific firmware image, you can point the action at a custom URL, port, and filename.
+默认情况下，阀门控制器会升级到 Guardian 发布的最新固件。如果需要安装特定的固件镜像，可以将该动作指向自定义的 URL、端口和文件名。
 
 {% include actions/ui_header.md %}
 
-To upgrade the firmware from an automation or a script:
+要从自动化或脚本中升级固件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elexa Guardian: Upgrade firmware**.
-6. Select the **Valve controller** to upgrade. Optionally, enter a custom **URL**, **Port**, and **Filename**.
-7. Select **Save**.
-This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. You select the valve controller through the **Valve controller** option instead.
-### Options in the UI
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Elexa Guardian: 升级固件**。
+6. 选择要升级的 **阀门控制器**。可选地，输入自定义的 **URL**、**端口** 和 **文件名**。
+7. 选择 **保存**。
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、实体或标签。您需要通过 **阀门控制器** 选项来选择阀门控制器。
+### 用户界面中的选项
 
 {% options_ui %}
 Valve controller:
-  description: The valve controller to upgrade.
+  description: 要升级的阀门控制器。
   required: true
 URL:
-  description: The URL of the server hosting the firmware image. If not provided, the latest firmware from Guardian is used.
+  description: 托管固件镜像的服务器的 URL。如果未提供，则使用 Guardian 的最新固件。
   required: false
 Port:
-  description: The port on the server hosting the firmware image.
+  description: 托管固件镜像的服务器上的端口。
   required: false
 Filename:
-  description: The filename of the firmware image on the server.
+  description: 服务器上固件镜像的文件名。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `guardian.upgrade_firmware`. A basic example looks like this:
+在 YAML 中，此动作引用为 `guardian.upgrade_firmware`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,30 +52,30 @@ action: |
     device_id: 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d
 {% endexample %}
 
-This upgrades the selected valve controller to the latest firmware from Guardian.
+这会将所选阀门控制器升级到 Guardian 的最新固件。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the valve controller device to upgrade.
+    要升级的阀门控制器设备的 ID。
   required: true
   type: string
 url:
   description: >
-    The URL of the server hosting the firmware image. If not provided, the
-    latest firmware from Guardian is used.
+    托管固件镜像的服务器的 URL。如果未提供，则使用
+    Guardian 的最新固件。
   required: false
   type: string
 port:
   description: >
-    The port on the server hosting the firmware image.
+    托管固件镜像的服务器上的端口。
   required: false
   type: integer
 filename:
   description: >
-    The filename of the firmware image on the server.
+    服务器上固件镜像的文件名。
   required: false
   type: string
 {% endoptions_yaml %}

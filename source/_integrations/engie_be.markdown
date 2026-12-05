@@ -1,170 +1,170 @@
 ---
 title: ENGIE Belgium
-description: Instructions on how to integrate ENGIE Belgium energy prices and capacity tariff peaks into Home Assistant.
+description: 如何将 ENGIE Belgium 的能源价格和容量费率峰值集成到 Home Assistant 的说明。
 ha_release: 2026.11
 ha_domain: engie_be
 ---
 
-The **ENGIE Belgium** {% term integration %} integrates the [ENGIE Belgium](https://www.engie.be) API with Home Assistant.
+**ENGIE Belgium** {% term integration %} 将 [ENGIE Belgium](https://www.engie.be) API 与 Home Assistant 集成。
 
-The integration makes it possible to retrieve the electricity and gas prices from your ENGIE Belgium contracts, to gain insight into your rate and to adjust your consumption accordingly. It creates one set of price sensors per address (business agreement) on your account, plus sensors for the capacity tariff peaks of each address. An address on a dynamic tariff gets sensors for the Belgian EPEX day-ahead wholesale prices.
+该集成可以从你的 ENGIE Belgium 合同中获取电力和天然气价格，帮助你了解自己的费率并据此调整用电用气。它会为账户上的每个地址（商业协议）创建一组价格传感器，并为每个地址创建容量费率峰值传感器。采用动态费率的地址会获得比利时 EPEX 日前批发价格的传感器。
 
-Use case: Follow the current electricity and gas prices for each meter on a dashboard and see them change whenever your tariff is revised. Use the price sensors in automations that estimate the cost of running appliances. On a dynamic tariff, run flexible appliances, such as a dishwasher or a tumble dryer, during the cheap hours of the EPEX day-ahead prices. Compare the offtake and injection prices to decide when it pays to use your solar production yourself instead of sending it back to the grid.
+使用场景：在仪表盘上跟踪每个表计的当前电力和天然气价格，并在费率调整时看到价格变化。在自动化中使用价格传感器来估算运行电器的成本。在动态费率下，在 EPEX 日前价格的廉价时段运行洗碗机或烘干机等可灵活安排的电器。比较取电价格和注入价格，判断何时自用太阳能发电比送回电网更划算。
 
-## Prerequisites
+## 前提条件
 
-- An ENGIE Belgium account (engie.be). New accounts have two-factor authentication enabled by default.
-- Access to the phone number or email address that receives the code, since signing in asks for a one-time verification code.
+- 一个 ENGIE Belgium 账户（engie.be）。新账户默认启用双重认证。
+- 能够访问接收验证码的手机号码或电子邮件地址，因为登录时需要输入一次性验证码。
 
 {% important %}
-Use a dedicated ENGIE user for Home Assistant rather than your everyday login. Signing in to the same account from engie.be or the ENGIE Smart App revokes the integration's session and stops its sensors from updating. You can create a separate user on the [ENGIE user management page](https://www.engie.be/nl/energiedesk/usermanagement/manage-access/).
+请为 Home Assistant 使用专用的 ENGIE 用户，而不要使用你的日常登录账户。从 engie.be 或 ENGIE Smart App 登录同一账户会使集成的会话失效，并导致其传感器停止更新。你可以在 [ENGIE 用户管理页面](https://www.engie.be/nl/energiedesk/usermanagement/manage-access/) 创建单独的用户。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email address:
-  description: The email address of your dedicated ENGIE Belgium account.
+  description: 你的专用 ENGIE Belgium 账户的电子邮件地址。
 Password:
-  description: The password of your ENGIE Belgium account. It is only used to sign in, and is never stored.
+  description: 你的 ENGIE Belgium 账户的密码。它仅用于登录，绝不会被存储。
 Two-factor authentication method:
-  description: How you want to receive the one-time verification code, by SMS or email.
+  description: 你希望如何接收一次性验证码：通过短信或电子邮件。
 Verification code:
-  description: The six-digit code ENGIE sends you while signing in.
+  description: ENGIE 在登录时发送给你的六位验证码。
 {% endconfiguration_basic %}
 
-Once you are signed in, the integration finds every active business agreement (address) on the account. Each address becomes a device, and the meters (EANs) on that address get their price sensors.
+登录后，集成会找到账户上的所有有效商业协议（地址）。每个地址都会成为一个设备，该地址上的表计（EAN）会获得其价格传感器。
 
-## Supported functionality
+## 支持的功能
 
-The **ENGIE Belgium** integration provides the following entities.
+**ENGIE Belgium** 集成提供以下实体。
 
-### Sensors
+### 传感器
 
-The integration looks at the contract on each meter and creates the price sensors that fit it. Every address also gets sensors for the capacity tariff peaks.
+集成会查看每个表计上的合同，并创建与之匹配的价格传感器。每个地址还会获得容量费率峰值传感器。
 
-#### Fixed and variable tariff prices
+#### 固定和可变费率价格
 
-Prices are in EUR/kWh, shown with six decimals. The gas price per m³ is in EUR/m³.
+价格单位为 EUR/kWh，显示六位小数。每立方米天然气价格单位为 EUR/m³。
 
-These sensors show the supplier energy price only. They do not include network and distribution costs, energy taxes and levies, green energy contributions, or other charges on your bill, so your total cost per kWh is higher than the value shown. The default sensors include VAT, and each one has an excluding-VAT version that is turned off by default. You can turn it on from the entity settings if you need the price before VAT.
+这些传感器仅显示供应商能源价格。它们不包含网络和配电成本、能源税和附加费、绿色能源贡献或账单上的其他费用，因此你每千瓦时的总成本高于所显示的值。默认传感器包含增值税，每个传感器都有一个默认关闭的不含增值税版本。如果你需要税前价格，可以在实体设置中将其开启。
 
-Entity IDs are derived from the device name, which is the full address, so a meter at an address like Main Street 1, 1000 Brussels ends up with IDs like `sensor.main_street_1_1000_brussels_electricity_offtake_price`. When an address has two meters of the same energy type, the last four digits of the meter's EAN are added so the two stay apart.
+实体 ID 派生自设备名称，即完整地址，因此位于 Main Street 1, 1000 Brussels 这样的地址上的表计会得到类似 `sensor.main_street_1_1000_brussels_electricity_offtake_price` 的 ID。当一个地址有两个相同能源类型的表计时，会添加表计 EAN 的最后四位数字，以便区分两者。
 
-Gas is always billed at a single rate:
+天然气始终按单一费率计费：
 
-- **Gas offtake price**: energy price per kWh of gas
-- **Gas offtake price per m³**: energy price per m³ of gas
+- **天然气取用价格**：每千瓦时天然气的能源价格
+- **每立方米天然气取用价格**：每立方米天然气的能源价格
 
-The integration calculates the price per m³ with the gas conversion factor ENGIE lists for your meter. This sensor only appears when ENGIE provides that factor.
+集成使用 ENGIE 为你的表计列出的天然气转换系数来计算每立方米价格。仅当 ENGIE 提供该系数时，此传感器才会出现。
 
-A meter on a single electricity rate gets an offtake price, and an injection price when the contract supports it:
+采用单一电力费率的表计会获得取电价格，并在合同支持时获得注入价格：
 
-- **Electricity offtake price**: energy price per kWh you consume
-- **Electricity injection price**: compensation per kWh you inject
+- **电力取电价格**：你消耗的每千瓦时能源价格
+- **电力注入价格**：你注入的每千瓦时补偿价格
 
-On a dual-rate contract, a peak and an off-peak sensor take the place of the single-rate ones for that meter:
+在双费率合同上，该表计会以峰时和谷时传感器取代单一费率传感器：
 
-- **Electricity peak offtake price**: offtake price during peak hours
-- **Electricity off-peak offtake price**: offtake price during off-peak hours
-- **Electricity peak injection price**: injection price during peak hours
-- **Electricity off-peak injection price**: injection price during off-peak hours
+- **电力峰时取电价格**：峰时时段的取电价格
+- **电力谷时取电价格**：谷时时段的取电价格
+- **电力峰时注入价格**：峰时时段的注入价格
+- **电力谷时注入价格**：谷时时段的注入价格
 
-A tri-rate contract adds a super off-peak sensor on top of the peak and off-peak ones:
+三费率合同会在峰时和谷时传感器之外再增加一个超谷时传感器：
 
-- **Electricity super off-peak offtake price**: offtake price during super off-peak hours
-- **Electricity super off-peak injection price**: injection price during super off-peak hours
+- **电力超谷时取电价格**：超谷时时段的取电价格
+- **电力超谷时注入价格**：超谷时时段的注入价格
 
-Injection sensors only appear when your contract includes injection, for example when you have solar panels.
+仅当你的合同包含注入时（例如你安装了太阳能电池板），注入传感器才会出现。
 
-#### Dynamic tariff (EPEX) prices
+#### 动态费率（EPEX）价格
 
-A dynamic tariff has no fixed or variable electricity prices: the EPEX day-ahead auction sets the price of every hour and quarter hour of the coming day. A dynamic address gets the sensors below instead of the prices above. Meters on a fixed or variable rate, like gas, keep their price sensors.
+动态费率没有固定或可变电力价格：EPEX 日前拍卖决定次日每个小时和每刻钟的价格。动态地址会获得以下传感器，而不是上面的价格传感器。采用固定或可变费率（如天然气）的表计则保留其价格传感器。
 
-The integration always creates both the hourly and the quarter-hourly sensors, regardless of the interval your contract bills you in. They sit on the same address device and follow the same entity ID pattern.
+无论你的合同按什么时间间隔计费，集成始终会同时创建每小时和每刻钟传感器。它们位于同一地址设备上，并遵循相同的实体 ID 模式。
 
-- **EPEX current hour price**: price of the hour you are in
-- **EPEX next hour price**: price of the next hour
-- **EPEX lowest hour price today**: today's cheapest hour
-- **EPEX highest hour price today**: today's most expensive hour
-- **EPEX current quarter-hourly price**: price of the quarter hour you are in
-- **EPEX next quarter-hourly price**: price of the next quarter hour
-- **EPEX lowest quarter-hourly price today**: today's cheapest quarter hour
-- **EPEX highest quarter-hourly price today**: today's most expensive quarter hour
+- **EPEX 当前小时价格**：你当前所在小时的价格
+- **EPEX 下一小时价格**：下一小时的价格
+- **EPEX 今日最低小时价格**：今天最便宜的小时
+- **EPEX 今日最高小时价格**：今天最昂贵的小时
+- **EPEX 当前刻钟价格**：你当前所在刻钟的价格
+- **EPEX 下一刻钟价格**：下一刻钟的价格
+- **EPEX 今日最低刻钟价格**：今天最便宜的刻钟
+- **EPEX 今日最高刻钟价格**：今天最昂贵的刻钟
 
-All EPEX prices are in EUR/kWh, shown with four decimals. They are the raw wholesale market prices, without VAT, taxes and levies, or network costs, so the price you pay per kWh is higher. Wholesale prices can be negative: when supply exceeds demand, the raw price drops below zero.
+所有 EPEX 价格单位均为 EUR/kWh，显示四位小数。它们是原始批发市场价格，不含增值税、税费和附加费以及网络成本，因此你每千瓦时支付的价格更高。批发价格可能为负：当供应超过需求时，原始价格会降至零以下。
 
-Tomorrow's prices are published in the early afternoon, Brussels time. Until they are in, the next price sensors have no value whenever the next hour or quarter hour falls on the unpublished day.
+次日的价格会在布鲁塞尔时间下午早些时候发布。在发布之前，如果下一小时或下一刻钟落在尚未发布的日期，则下一价格传感器没有值。
 
-To follow the cost of your consumption, go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %} and set up grid consumption with the **Use an entity with current price** option. Select **EPEX current hour price** when your contract bills you per hour, or **EPEX current quarter-hourly price** when it bills you per quarter hour. The Energy dashboard then shows a wholesale-only estimate, which is lower than your actual ENGIE bill.
+要跟踪你的用电成本，请转到 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}，并使用 **Use an entity with current price** 选项设置电网用电量。如果你的合同按小时计费，请选择 **EPEX 当前小时价格**；如果按刻钟计费，请选择 **EPEX 当前刻钟价格**。能源仪表盘随后会显示仅基于批发价格的估算值，该值低于你实际的 ENGIE 账单。
 
-#### Capacity tariff peak sensors
+#### 容量费率峰值传感器
 
-In Flanders, part of your electricity network costs is billed as a [capacity tariff](https://www.fluvius.be/thema/factuur-en-tarieven/capaciteitstarief) based on your monthly peak. With a digital meter, the network operator measures your consumption every 15 minutes, and the tariff uses the highest 15-minute average of the month, expressed in kilowatts (kW). Unless you have the social tariff, you pay at least a minimum contribution, so spreading heavy appliances, such as an electric car or a heat pump, over time lowers what you pay. See the [Vlaamse Nutsregulator](https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief) for how the tariff is calculated and the current rates.
+在法兰德斯，部分电网成本按 [容量费率](https://www.fluvius.be/thema/factuur-en-tarieven/capaciteitstarief) 计费，该费率基于你的月度峰值。使用数字表计时，网络运营商每 15 分钟测量一次你的用电量，费率采用当月最高的 15 分钟平均值，单位为千瓦（kW）。除非你享有社会费率，否则你至少要支付最低费用，因此将电动汽车或热泵等大功率电器分散使用可降低你的费用。有关该费率的计算方式和当前费率，请参阅 [Vlaamse Nutsregulator](https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/capaciteitstarief)。
 
-Every address gets the following peak sensors:
+每个地址都会获得以下峰值传感器：
 
-- **Capacity tariff monthly power peak**: highest 15-minute average power of the month, in kW
-- **Capacity tariff monthly energy peak**: energy you consumed during that 15-minute peak window, in kWh
-- **Capacity tariff monthly peak start**: when the monthly peak window started
-- **Capacity tariff monthly peak end**: when the monthly peak window ended
-- **Capacity tariff daily power peak**: power of the most recent daily peak, in kW
+- **容量费率月度功率峰值**：当月最高的 15 分钟平均功率，单位为 kW
+- **容量费率月度电量峰值**：在该 15 分钟峰值窗口内消耗的电量，单位为 kWh
+- **容量费率月度峰值开始时间**：月度峰值窗口开始的时间
+- **容量费率月度峰值结束时间**：月度峰值窗口结束的时间
+- **容量费率每日功率峰值**：最近一次每日峰值的功率，单位为 kW
 
-The peak start and peak end sensors are diagnostic sensors. Power and energy values are shown with two decimals.
+峰值开始和峰值结束传感器是诊断传感器。功率和电量值显示两位小数。
 
-Early in the month, ENGIE has not published a peak for the current month yet. The monthly sensors then show the peak of the previous month instead. When neither month has a peak, for example on a new address, the monthly sensors have no value yet.
+每月初，ENGIE 尚未发布当月峰值。此时月度传感器会改为显示上个月的峰值。当两个月都没有峰值时（例如在新地址上），月度传感器还没有值。
 
-The **Capacity tariff daily power peak** sensor does not fall back to the previous month, so it has no value until the first daily peak of the month is published.
+**容量费率每日功率峰值** 传感器不会回退到上个月，因此在当月第一个每日峰值发布之前，它没有值。
 
-ENGIE publishes peaks after the fact, so these sensors tell you that a peak has been set rather than warning you while one is forming.
+ENGIE 是在事后发布峰值的，因此这些传感器是告诉你已经设定了一个峰值，而不是在峰值形成过程中发出警告。
 
-### Binary sensors
+### 二元传感器
 
-Addresses on a dynamic tariff get the **EPEX tomorrow prices available** binary sensor. It turns on once the hourly and the quarter-hourly prices for tomorrow are both published.
+采用动态费率的地址会获得 **EPEX 次日价格可用** 二元传感器。一旦次日的小时价格和刻钟价格都已发布，它就会开启。
 
-## Multiple households
+## 多个家庭
 
-A single ENGIE login can cover more than one address or meter. The integration adds every active business agreement on the account as its own device, named after the address, and groups that address's price sensors under it. An address that has an agreement but no priced meters still shows up as a device, so you can tell it was found.
+一个 ENGIE 登录账户可以覆盖多个地址或表计。集成会将账户上的每个有效商业协议作为独立设备添加，以地址命名，并将该地址的价格传感器归入其下。即使某个地址有协议但没有带价格的表计，它仍会显示为设备，以便你确认它已被找到。
 
-## Data updates
+## 数据更新
 
-The integration polls the ENGIE API once an hour. Contracted prices only change when your tariff is revised, so there is nothing to gain from polling more often. The sign-in tokens it uses are refreshed on their own, so it keeps working without you signing in again. The gas conversion factor is updated once a day.
+集成每小时轮询一次 ENGIE API。合同价格仅在费率调整时才会变化，因此更频繁地轮询没有好处。它使用的登录令牌会自动刷新，因此无需你再次登录即可持续工作。天然气转换系数每天更新一次。
 
-For an address on a dynamic tariff, the integration also fetches the EPEX day-ahead prices once an hour. The EPEX sensors refresh on every quarter-hour boundary, so the current and next prices switch on time. If the prices cannot be fetched during startup, the sensors stay unavailable and come back once a retry succeeds.
+对于采用动态费率的地址，集成还会每小时获取一次 EPEX 日前价格。EPEX 传感器会在每个刻钟边界刷新，因此当前价格和下一价格会按时切换。如果启动期间无法获取价格，传感器将保持不可用，并在重试成功后恢复。
 
-The capacity tariff peak sensors are polled once an hour as well, so they pick up a newly published peak on the next poll.
+容量费率峰值传感器同样每小时轮询一次，因此它们会在下一次轮询时获取新发布的峰值。
 
-If the session is revoked, the integration can no longer reach the API and its sensors become unavailable. The usual cause is signing in to the same ENGIE account somewhere else, so a dedicated user (see [Prerequisites](#prerequisites)) avoids it. Home Assistant will ask you to sign in again.
+如果会话被撤销，集成将无法再访问 API，其传感器会变为不可用。常见原因是在其他地方登录了同一 ENGIE 账户，因此使用专用用户（参见[前提条件](#prerequisites)）可以避免此问题。Home Assistant 会要求你重新登录。
 
-Your password is only used to sign in, and it is never stored. The integration keeps only the tokens ENGIE hands back, and refreshes them when needed.
+你的密码仅用于登录，绝不会被存储。集成只保留 ENGIE 返回的令牌，并在需要时刷新它们。
 
-## Known limitations
+## 已知限制
 
-- Price sensors appear only while a price period covers the current day. During a gap between contract periods, they become unavailable until a new price period starts.
-- If Home Assistant restarts at the exact moment the sign-in tokens are being renewed, the integration can lose the session and its sensors stay unavailable until you sign in again.
+- 价格传感器仅在一个价格周期覆盖当天时出现。在合同周期之间的空档期，它们会变为不可用，直到新的价格周期开始。
+- 如果 Home Assistant 恰好在登录令牌续期的那一刻重启，集成可能会丢失会话，其传感器会保持不可用，直到你再次登录。
 
-## Troubleshooting
+## 故障排除
 
-### Sensors stopped updating
+### 传感器停止更新
 
-This almost always means the ENGIE account is shared between the integration and engie.be or the ENGIE Smart App. Every sign-in somewhere else revokes the integration's session, so its sensors become unavailable. Set up a dedicated ENGIE user (see [Prerequisites](#prerequisites)) to avoid this, then sign in again when prompted.
+这几乎总是意味着 ENGIE 账户在集成与 engie.be 或 ENGIE Smart App 之间共享。在其他任何地方每次登录都会撤销集成的会话，因此其传感器会变为不可用。请设置专用的 ENGIE 用户（参见[前提条件](#prerequisites)）以避免此问题，然后在提示时重新登录。
 
-### The EPEX price sensors are unavailable
+### EPEX 价格传感器不可用
 
-The integration could not fetch the EPEX day-ahead prices, for example because the ENGIE API was unreachable during startup. It retries on its own, so the sensors come back once a fetch succeeds. To try again right away, call the [Update entity](/actions/homeassistant.update_entity/) action on one of the EPEX sensors.
+集成无法获取 EPEX 日前价格，例如启动期间 ENGIE API 无法访问。它会自行重试，因此一旦获取成功，传感器就会恢复。若要立即重试，请对其中一个 EPEX 传感器调用 [Update entity](/actions/homeassistant.update_entity/) 动作。
 
-### The EPEX price sensors did not appear
+### EPEX 价格传感器没有出现
 
-The integration could not look up your tariff while it was starting, for example because the ENGIE API was unreachable. It retries the lookup in the background, so the sensors of a dynamic address appear once it succeeds.
+集成在启动时无法查询你的费率，例如因为 ENGIE API 无法访问。它会在后台重试查询，因此动态地址的传感器会在查询成功后出现。
 
-### The capacity tariff peak sensors show an old peak
+### 容量费率峰值传感器显示旧峰值
 
-Early in the month, ENGIE has not yet published a peak for the current month, so the monthly sensors show the previous month's peak until the new one is published. To check which peak you are seeing, look at the **Capacity tariff monthly peak start** sensor, which shows when that peak started.
+每月初，ENGIE 尚未发布当月峰值，因此月度传感器会显示上个月的峰值，直到新峰值发布。要检查你看到的是哪个峰值，请查看 **容量费率月度峰值开始时间** 传感器，它显示该峰值开始的时间。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal steps.
+此集成遵循标准的集成移除步骤。
 
 {% include integrations/remove_device_service.md %}
 
-If you no longer need the dedicated user, you can remove it from the ENGIE user management page.
+如果你不再需要该专用用户，可以在 ENGIE 用户管理页面将其移除。

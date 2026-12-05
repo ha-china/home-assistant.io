@@ -1,41 +1,41 @@
 ---
-title: "Create memory profile"
+title: "创建内存分析"
 action: profiler.memory
 domain: profiler
-description: "Starts the memory profiler for a set number of seconds."
+description: "在设定的秒数内启动内存分析器。"
 related_actions:
   - profiler.start
   - profiler.start_log_objects
   - profiler.lru_stats
 ---
 
-Use this action to start the memory profiler for the specified number of seconds. It helps you analyze how Home Assistant uses memory.
+使用此动作（action）可在指定的秒数内启动内存分析器。它可以帮助你分析 Home Assistant 如何使用内存。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To start the memory profiler from an automation or a script:
+要从自动化（automation）或脚本（script）中启动内存分析器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Create memory profile**.
-6. Optionally, set the number of **Seconds** to run the profile.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Profiler: 创建内存分析**。
+6. 可选：设置运行分析的 **秒数**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Seconds:
-  description: The number of seconds to run the profile. Defaults to 60.
+  description: 运行分析的秒数。默认为 60。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.memory`. A basic example looks like this:
+在 YAML 中，此动作引用为 `profiler.memory`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,24 +44,24 @@ action: |
     seconds: 120
 {% endexample %}
 
-This runs the memory profiler for 120 seconds.
+这会运行内存分析器 120 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 seconds:
-  description: The number of seconds to run the profile. Defaults to 60.
+  description: 运行分析的秒数。默认为 60。
   required: false
   type: float
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标（target）。
 
-## Good to know
+## 了解更多
 
-When the memory profile is complete, the profiler generates a `.hpy` file in your configuration directory. The exact path appears in a notification, so you can find and copy it.
+内存分析完成后，分析器会在你的配置目录中生成一个 `.hpy` 文件。确切路径会显示在通知中，方便你查找和复制。
 
-You can open the `hpy` file with any text editor. For a visual representation, use the [Heapy Profile Browser](https://guppy-pe.sourceforge.net/ProfileBrowser.html), which is part of the guppy3 package and can be launched with the following script:
+你可以使用任何文本编辑器打开 `hpy` 文件。若要查看可视化表示，可以使用 [Heapy Profile Browser](https://guppy-pe.sourceforge.net/ProfileBrowser.html)，它是 guppy3 软件包的一部分，可以通过以下脚本启动：
 
 ```python
 #!/usr/bin/python3

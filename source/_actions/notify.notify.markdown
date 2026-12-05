@@ -1,51 +1,51 @@
 ---
-title: "Send a notification"
+title: "发送通知"
 action: notify.notify
 domain: notify
-description: "Sends a notification message to selected targets."
+description: "向选定的目标发送通知消息。"
 related_actions:
   - notify.send_message
   - notify.persistent_notification
 ---
 
-The **Send a notification** action sends a message through the legacy notify action. Use it when a notify integration has not moved to notify entities yet, or when an existing automation still uses the generic `notify.notify` action.
+**发送通知**动作通过旧版 notify 动作发送消息。当某个 notify 集成尚未迁移到 notify 实体（entity），或者现有自动化仍在使用通用的 `notify.notify` 动作时，可以使用它。
 
-When possible, choose a specific notify entity and use [Send a notification message](/actions/notify.send_message/) instead. Specific targets make it clearer where the message goes.
+如果可能，请选择一个特定的 notify 实体，并改用[发送通知消息](/actions/notify.send_message/)。明确的目标能让消息的去向更清晰。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本中发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Send a notification**.
-6. In **Message**, enter the notification text.
-7. _Optional_: In **Title**, enter a title for the notification.
-8. _Optional_: Use **Target** or **Data** if the notify integration supports those fields.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择**发送通知**。
+6. 在**消息**中输入通知文本。
+7. _可选_：在**标题**中输入通知的标题。
+8. _可选_：如果 notify 集成支持这些字段，可以使用**目标**或**数据**。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Message:
-  description: Message body of the notification.
+  description: 通知的消息正文。
   required: true
 Title:
-  description: Title for your notification.
+  description: 通知的标题。
   required: false
 Target:
-  description: Some integrations allow you to specify which recipients receive the notification. Support and accepted values depend on the notify integration.
+  description: 某些集成允许您指定哪些接收者会收到通知。支持情况和可接受的值取决于 notify 集成。
   required: false
 Data:
-  description: Additional data for integrations that provide extended notification features. Support and accepted values depend on the notify integration.
+  description: 为提供扩展通知功能的集成提供的附加数据。支持情况和可接受的值取决于 notify 集成。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `notify.notify`. A basic example looks like this:
+在 YAML 中，此动作写作 `notify.notify`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,54 +54,54 @@ action: |
     message: "The garage door has been open for 10 minutes."
 {% endexample %}
 
-This sends a message through the first notify action Home Assistant can find.
+这会通过 Home Assistant 找到的第一个 notify 动作发送消息。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 message:
   description: >
-    Message body of the notification.
+    通知的消息正文。
   required: true
   type: string
 title:
   description: >
-    Title for your notification.
+    通知的标题。
   required: false
   type: string
 target:
   description: >
-    Optional recipient targets. Support and accepted values depend on the notify integration.
+    可选的接收目标。支持情况和可接受的值取决于 notify 集成。
   required: false
   type: list
 data:
   description: >
-    Additional data for integrations that provide extended notification features. Support and accepted values depend on the notify integration.
+    为提供扩展通知功能的集成提供的附加数据。支持情况和可接受的值取决于 notify 集成。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 值得了解
 
-- `notify.notify` is shorthand for the first notify action Home Assistant can find. It might not send the message to the place you expect.
-- Prefer a specific action, such as `notify.send_message` with a notify entity, when one is available.
-- The `target` and `data` fields are integration-specific. Check the documentation for the notify integration you use before adding them.
+- `notify.notify` 是 Home Assistant 找到的第一个 notify 动作的简写。它可能不会把消息发送到您期望的地方。
+- 如果有可用的特定动作，例如配合 notify 实体使用的 `notify.send_message`，请优先使用。
+- `target` 和 `data` 字段因集成而异。添加它们之前，请查阅您所使用的 notify 集成的文档。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: send a generic reminder notification
+### 自动化：发送通用提醒通知
 
-Send a reminder through the generic notify action every weekday morning.
+每个工作日早上通过通用 notify 动作发送一条提醒。
 
-- **Trigger**: Time: 08:00
-- **Condition**: Time
-  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, Friday
-- **Action**: Send a notification
-  - **Message**: Remember to check today's calendar.
+- **触发器**：时间：08:00
+- **条件**：时间
+  - **星期几**：星期一、星期二、星期三、星期四、星期五
+- **动作**：发送通知
+  - **消息**：记得查看今天的日历。
 
-{% details "YAML example for a weekday reminder notification" %}
+{% details "工作日提醒通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -125,21 +125,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a generic notification when motion is detected
+### 自动化：检测到移动时发送通用通知
 
-Send a notification when motion is detected while nobody is home.
+当家中无人时检测到移动，则发送通知。
 
-- **Trigger**: State changed
-  - **Entity**: Hall motion (`binary_sensor.hall_motion`)
-  - **To**: On
-- **Condition**: State
-  - **Entity**: Paulus (`person.paulus`)
-  - **State**: Not home
-- **Action**: Send a notification
-  - **Title**: Motion detected
-  - **Message**: Hall motion was detected while nobody was home.
+- **触发器**：状态改变
+  - **实体**：走廊移动传感器（`binary_sensor.hall_motion`）
+  - **到**：开启
+- **条件**：状态
+  - **实体**：Paulus（`person.paulus`）
+  - **状态**：不在家
+- **动作**：发送通知
+  - **标题**：检测到移动
+  - **消息**：家中无人时检测到走廊有移动。
 
-{% details "YAML example for a motion notification" %}
+{% details "移动通知的 YAML 示例" %}
 
 {% example %}
 automation: |

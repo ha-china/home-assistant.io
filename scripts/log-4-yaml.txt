@@ -1,0 +1,94 @@
+57/58 file(s) still to translate (rest already Chinese or missing)
+translated: source/_data/community-faq.yml (19s, 185.8/h, 1/57)
+  fingerprint source/_data/bio.yml
+    source:      [178,59,14]
+    1st attempt: [165,59,14]
+translated: source/_data/community_cards.yml (20s, 180.5/h, 2/57)
+translated: source/_data/bio.yml (45s, 237.8/h, 3/57)
+translated: source/_data/dashboard_demos.yml (82s, 112.2/h, 4/57)
+  fingerprint source/_data/glossary.yml
+    source:      [835,340,160]
+    1st attempt: [833,339,160]
+    2nd attempt: [661,339,160]
+skipped, structure mismatch: source/_data/glossary.yml (438s, 31.7/h, 5/57)
+translated: source/_data/product_press.yml (41s, 35.5/h, 6/57)
+translated: source/_data/products.yml (107s, 35.2/h, 7/57)
+translated: source/_data/wth-faq.yml (6s, 39.8/h, 8/57)
+translated: source/blueprints/blog/2023-07/notify_agent_agenda.yaml (9s, 44.2/h, 9/57)
+  fingerprint source/blueprints/blog/2023-08/cast_dall_e.yaml
+    source:      [73,60,8]
+    1st attempt: [72,59,8]
+    2nd attempt: [72,59,8]
+skipped, structure mismatch: source/blueprints/blog/2023-08/cast_dall_e.yaml (13s, 48.2/h, 10/57)
+  fingerprint source/blueprints/blog/2025-07/ask_yes_no_question.yaml
+    source:      [261,151,120]
+    1st attempt: [259,151,119]
+translated: source/blueprints/blog/2025-07/ask_yes_no_question.yaml (25s, 51.3/h, 11/57)
+translated: source/blueprints/integrations/blebox/close_covers_on_high_wind.yaml (5s, 55.6/h, 12/57)
+translated: source/blueprints/integrations/blebox/close_gate_on_leave.yaml (8s, 59.5/h, 13/57)
+translated: source/blueprints/integrations/blebox/close_shutters_at_sunset.yaml (11s, 63.2/h, 14/57)
+translated: source/blueprints/integrations/casper_glow/bedtime_routine.yaml (12s, 66.6/h, 15/57)
+translated: source/blueprints/integrations/casper_glow/pause_on_motion.yaml (10s, 70.2/h, 16/57)
+translated: source/blueprints/integrations/casper_glow/turn_on_pause_nightlight.yaml (15s, 73.2/h, 17/57)
+translated: source/blueprints/integrations/conversation/notify_agent_agenda.yaml (22s, 75.4/h, 18/57)
+  fingerprint source/blueprints/integrations/data_grand_lyon/refresh_during_time_window.yaml
+    source:      [62,50,3]
+    1st attempt: [58,49,3]
+  fingerprint source/_data/countries.yaml
+    source:      [4610,180,4352]
+    1st attempt: [4608,69,4351]
+    2nd attempt: [61,49,3]
+skipped, structure mismatch: source/blueprints/integrations/data_grand_lyon/refresh_during_time_window.yaml (22s, 77.6/h, 19/57)
+translated: source/blueprints/integrations/duco/co2_ventilation.yaml (10s, 80.7/h, 20/57)
+translated: source/blueprints/integrations/duco/humidity_ventilation.yaml (7s, 84.1/h, 21/57)
+translated: source/blueprints/integrations/easyenergy/easyenergy_all_in_price_sensor.yaml (9s, 87.1/h, 22/57)
+translated: source/blueprints/integrations/easyenergy/easyenergy_low_price_notification.yaml (9s, 90.2/h, 23/57)
+translated: source/blueprints/integrations/easyenergy/easyenergy_low_price_switch.yaml (5s, 93.5/h, 24/57)
+translated: source/blueprints/integrations/freshr/high_co2.yaml (8s, 96.5/h, 25/57)
+translated: source/blueprints/integrations/freshr/high_humidity.yaml (3s, 100.0/h, 26/57)
+translated: source/blueprints/integrations/guntamatic/low-buffer-load.yaml (2s, 103.5/h, 27/57)
+  fingerprint source/blueprints/integrations/guntamatic/maintenance-reminders.yaml
+    source:      [83,62,5]
+    1st attempt: [80,61,5]
+translated: source/blueprints/integrations/guntamatic/maintenance-reminders.yaml (68s, 100.1/h, 28/57)
+translated: source/blueprints/integrations/huum/sauna_ready.yaml (4s, 103.2/h, 29/57)
+translated: source/blueprints/integrations/hydroquebec_peak/peak_event_actions.yaml (7s, 106.0/h, 30/57)
+translated: source/blueprints/integrations/indevolt/manage_auto_emergency_soc.yaml (3s, 109.2/h, 31/57)
+translated: source/blueprints/integrations/indevolt/smart_discharge.yaml (8s, 111.8/h, 32/57)
+translated: source/blueprints/integrations/lifx/clean_cycle_overnight.yaml (5s, 114.6/h, 33/57)
+translated: source/_data/countries.yaml (997s, 118.0/h, 34/57)
+translated: source/blueprints/integrations/lifx/sky_effect_at_sunset.yaml (5s, 120.8/h, 35/57)
+translated: source/blueprints/integrations/litterrobot/clean_area_on_cycle.yaml (5s, 123.7/h, 36/57)
+translated: source/blueprints/integrations/lifx/pulse_on_state_change.yaml (17s, 126.5/h, 37/57)
+translated: source/blueprints/integrations/lyngdorf_cinema_mode.yaml (7s, 129.6/h, 38/57)
+translated: source/blueprints/integrations/lyngdorf_surround_scene.yaml (5s, 132.3/h, 39/57)
+translated: source/blueprints/integrations/lyngdorf_lip_sync_per_source.yaml (9s, 135.5/h, 40/57)
+translated: source/blueprints/integrations/midea/midea_cool_room_when_too_warm.yaml (5s, 138.3/h, 41/57)
+translated: source/blueprints/integrations/midea/midea_turn_off_climate_on_window_open.yaml (5s, 141.5/h, 42/57)
+translated: source/blueprints/integrations/minecraft_server/minecraft_server_offline_alert.yaml (4s, 144.3/h, 43/57)
+translated: source/blueprints/integrations/minecraft_server/minecraft_server_latency_alert.yaml (9s, 147.2/h, 44/57)
+  fingerprint source/blueprints/integrations/minecraft_server/minecraft_server_player_count_changed.yaml
+    source:      [56,35,4]
+    1st attempt: [51,34,4]
+translated: source/blueprints/integrations/minecraft_server/minecraft_server_player_count_changed.yaml (9s, 149.6/h, 45/57)
+translated: source/blueprints/integrations/monzo/reimburse_merchant_from_pot.yaml (6s, 152.0/h, 46/57)
+translated: source/blueprints/integrations/monzo/keep_account_at_target.yaml (19s, 154.4/h, 47/57)
+translated: source/blueprints/integrations/openuv/daylight_refresh.yaml (6s, 157.6/h, 48/57)
+translated: source/blueprints/integrations/sleep_as_android/sleep_as_android_trigger_app_actions.yaml (12s, 159.2/h, 49/57)
+translated: source/blueprints/integrations/solarman/solarman_voltage_threshold_notification.yaml (12s, 162.3/h, 50/57)
+  fingerprint source/blueprints/integrations/traccar_server/device_enter_geofence.yaml
+    source:      [53,42,4]
+    1st attempt: [52,41,4]
+translated: source/blueprints/integrations/technove/charging_completed_notification.yaml (16s, 163.4/h, 51/57)
+  fingerprint source/blueprints/integrations/traccar_server/device_speed_limit.yaml
+    source:      [52,42,3]
+    1st attempt: [51,41,3]
+    2nd attempt: [52,41,4]
+skipped, structure mismatch: source/blueprints/integrations/traccar_server/device_enter_geofence.yaml (21s, 165.6/h, 52/57)
+    2nd attempt: [51,41,3]
+skipped, structure mismatch: source/blueprints/integrations/traccar_server/device_speed_limit.yaml (15s, 167.5/h, 53/57)
+translated: source/blueprints/integrations/unifi_access/doorbell_notification.yaml (11s, 170.3/h, 54/57)
+translated: source/blueprints/integrations/unifi_access/door_access_notification.yaml (2s, 173.4/h, 55/57)
+translated: source/blueprints/integrations/wiim/play_preset.yaml (8s, 175.2/h, 56/57)
+translated: source/blueprints/integrations/wattwaechter_high_power_alert.yaml (12s, 177.8/h, 57/57)
+done: 57 translated, 5 failed -> scripts/failed-4-data-yaml.txt

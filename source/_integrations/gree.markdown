@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate Gree Smart devices within Home Assistant.
+description: 如何在 Home Assistant 中集成 Gree 智能设备的说明。
 ha_release: 0.117
 ha_domain: gree
 ---
 
-The **Gree** {% term integration %} allows you to control a [Gree Smart HVAC](https://global.gree.com/) in Home Assistant.
+**Gree** {% term integration %} 集成允许您在 Home Assistant 中控制 [Gree 智能暖通空调设备](https://global.gree.com/)。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
 - [Climate](#climate)
 - [Switch](#switch)
@@ -14,12 +14,12 @@ There is currently support for the following device types within Home Assistant:
 {% include integrations/config_flow.md %}
 
 {% important %}
-Devices must first be bound to WiFi using the Gree+ app, or app provided by the device manufacturer. It is not possible to connect devices to WiFi using this integration at the current time.
+设备必须先使用 Gree+ 应用或设备制造商提供的应用绑定到 WiFi。目前无法通过此集成将设备连接到 WiFi。
 {% endimportant %}
 
-## Supported models
+## 支持的型号
 
-Any Gree Smart device working with the Gree+ app should be supported, including non-Gree branded devices such some sold by:
+任何能与 Gree+ 应用配合使用的 Gree 智能设备都应受支持，包括非 Gree 品牌的设备，例如以下厂商销售的某些设备：
 
 - Trane
 - Innova
@@ -34,7 +34,7 @@ Any Gree Smart device working with the Gree+ app should be supported, including 
 
 ## Climate
 
-The `gree` climate platform integrates Gree HVAC systems into Home Assistant, enabling control of setting the following parameters:
+`gree` climate 平台将 Gree 暖通空调系统集成到 Home Assistant 中，可控制以下参数的设置：
 
 - [`set_hvac_mode`](/integrations/climate/#action-set-hvac-mode)
 - [`target temperature`](/integrations/climate/#action-set-temperature)
@@ -45,52 +45,52 @@ The `gree` climate platform integrates Gree HVAC systems into Home Assistant, en
 - [`set_preset_mode`](/integrations/climate/#action-set-preset-mode)
 
 {% note %}
-Preset mode **Away** represents Gree's "8°C heating mode."
+预设模式 **Away** 代表 Gree 的“8°C 制热模式”。
 {% endnote %}
 
-### Swing modes
+### 摆风模式
 
-Both the vertical and horizontal airflow directions can be controlled independently, with granular position control.
+垂直和水平气流方向均可独立控制，并支持精细的位置控制。
 
 {% important %}
-The vertical swing mode values changed in Home Assistant 2026.x. If you have automations or scripts that use the old values (`off`, `vertical`, `horizontal`, or `both`), you will need to update them to use the new values listed below.
+垂直摆风模式的取值在 Home Assistant 2026.x 中发生了变化。如果您的自动化或脚本使用了旧值（`off`、`vertical`、`horizontal` 或 `both`），则需要将其更新为下面列出的新值。
 {% endimportant %}
 
-The vertical swing mode controls the up/down airflow direction and supports the following positions:
+垂直摆风模式控制上/下气流方向，支持以下位置：
 
-- `default`: device default position
-- `full_swing`: full vertical sweep
-- `fixed_upper`: fixed at the upper position
-- `fixed_upper_middle`: fixed at the upper-middle position
-- `fixed_middle`: fixed at the middle position
-- `fixed_lower_middle`: fixed at the lower-middle position
-- `fixed_lower`: fixed at the lower position
-- `swing_upper`: oscillates in the upper range
-- `swing_upper_middle`: oscillates in the upper-middle range
-- `swing_middle`: oscillates in the middle range
-- `swing_lower_middle`: oscillates in the lower-middle range
-- `swing_lower`: oscillates in the lower range
+- `default`：设备默认位置
+- `full_swing`：全垂直扫风
+- `fixed_upper`：固定在上部位置
+- `fixed_upper_middle`：固定在中上部位置
+- `fixed_middle`：固定在中间位置
+- `fixed_lower_middle`：固定在中下部位置
+- `fixed_lower`：固定在下部位置
+- `swing_upper`：在上部范围内摆动
+- `swing_upper_middle`：在中上部范围内摆动
+- `swing_middle`：在中间范围内摆动
+- `swing_lower_middle`：在中下部范围内摆动
+- `swing_lower`：在下部范围内摆动
 
-The horizontal swing mode controls the left/right airflow direction and supports the following positions:
+水平摆风模式控制左/右气流方向，支持以下位置：
 
-- `default`: device default position
-- `full_swing`: full horizontal sweep
-- `left`: fixed at the left position
-- `left_center`: fixed at the left-center position
-- `center`: fixed at the center position
-- `right_center`: fixed at the right-center position
-- `right`: fixed at the right position
+- `default`：设备默认位置
+- `full_swing`：全水平扫风
+- `left`：固定在左侧位置
+- `left_center`：固定在左中位置
+- `center`：固定在中间位置
+- `right_center`：固定在右中位置
+- `right`：固定在右侧位置
 
 ## Switch
 
-Gree devices expose multiple switches to control various features:
+Gree 设备提供多个开关以控制各种功能：
 
-- **Panel light**: turns the front panel light on/off.
-- **Quiet mode**: enables/disables the quiet mode feature.
-- **Xtra fan**: enables/disables extra fan mode to help remove moisture from coils.
+- **面板灯**：打开/关闭前面板灯。
+- **静音模式**：启用/禁用静音模式功能。
+- **Xtra fan**：启用/禁用额外风扇模式，以帮助去除盘管上的湿气。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

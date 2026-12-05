@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to set up Foobot Air Quality sensor in Home Assistant.
+description: 在 Home Assistant 中设置 Foobot 空气质量传感器的说明。
 ha_release: 0.66
 ha_domain: foobot
 ---
 
-The **Foobot** {% term integration %} will fetch air quality data from your or yours [Foobot device(s)](https://foobot.io/features/).
+**Foobot** {% term integration %} 将从你自己的 [Foobot 设备](https://foobot.io/features/)获取空气质量数据。
 
-This sensor requires an API token. Please obtain one at [Foobot API site](https://api.foobot.io/apidoc/index.html).
+此传感器需要 API 令牌。请在 [Foobot API 网站](https://api.foobot.io/apidoc/index.html)获取。
 
-## Configuring the Platform
+## 配置平台
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file:
+要启用此传感器，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 sensor:
@@ -21,22 +21,22 @@ sensor:
 
 {% configuration %}
   token:
-    description: The token for the Foobot API.
+    description: Foobot API 的令牌。
     required: true
     type: string
   username:
-    description: Your Foobot username, used to fetch devices associated with an account.
+    description: 你的 Foobot 用户名，用于获取与账户关联的设备。
     required: true
     type: string
 {% endconfiguration %}
 
-## Available metrics
+## 可用的指标
 
-Every ten minutes, it'll fetch the last ten minutes average of the following measurements:
+每十分钟，它将获取以下测量值在过去十分钟的平均值：
 
-  - Temperature
-  - Humidity
+  - 温度
+  - 湿度
   - Co2
   - VOC
   - PM2.5
-  - [Index](https://help.foobot.io/hc/en-us/articles/204814371-What-does-central-number-mean-)
+  - [指数](https://help.foobot.io/hc/en-us/articles/204814371-What-does-central-number-mean-)

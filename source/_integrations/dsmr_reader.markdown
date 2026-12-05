@@ -1,36 +1,36 @@
 ---
-description: Instructions on how to integrate DSMR Reader.
+description: 关于如何集成 DSMR Reader 的说明。
 ha_release: 0.103
 ha_domain: dsmr_reader
 ---
 
-The **DSMR Reader** {% term integration %} allows you to easily add all sensors that [DSMR Reader](https://dsmr-reader.readthedocs.io/en/latest/) (Dutch Smart Meter Requirements Reader) exposes to MQTT. It adds a separate sensor for every field in the MQTT topics which is named `sensor_dsmr_<mqtt_topic>`.
+**DSMR Reader** {% term integration %} 集成允许您轻松添加 [DSMR Reader](https://dsmr-reader.readthedocs.io/en/latest/)（Dutch Smart Meter Requirements Reader）发布到 MQTT 的所有传感器。它会为 MQTT 主题中的每个字段添加一个单独的传感器，命名为 `sensor_dsmr_<mqtt_topic>`。
 
-## Prerequisites
+## 前提条件
 
-To use this DSMR Reader sensor integration, you need to have a DSMR Reader instance running and an MQTT broker to send sensor data through.
+要使用此 DSMR Reader 传感器集成，您需要有一个正在运行的 DSMR Reader 实例，以及一个用于发送传感器数据的 MQTT 代理（broker）。
 
-1. Add the MQTT broker integration in Home Assistant, if you haven't done so already
-2. Configure the MQTT broker in the DSMR Reader application
-3. Enable the following data sources in the DSMR Reader administration pages with the default mappings:
-   - Day consumption: Split topic
-   - Gas consumption: Split topic
-   - Meter Statistics: Split topic
-   - Quarter-hour peak consumption: Split topic
-   - Telegram: Split topic
+1. 如果尚未添加，请在 Home Assistant 中添加 MQTT 代理集成
+2. 在 DSMR Reader 应用程序中配置 MQTT 代理
+3. 在 DSMR Reader 管理页面中启用以下数据源，并使用默认映射：
+   - Day consumption（每日消耗）：Split topic
+   - Gas consumption（燃气消耗）：Split topic
+   - Meter Statistics（电表统计）：Split topic
+   - Quarter-hour peak consumption（一刻钟峰值消耗）：Split topic
+   - Telegram：Split topic
 
 {% include integrations/config_flow.md %}
 
-## Configuring the energy dashboard
+## 配置能源仪表盘
 
-It is most advisable to not use the "total" and "daily" sources. The regular "reading" sensors provide the most stable source of data for Home Assistant to use. These MQTT values are part of the "Telegram: Split topic" MQTT values within DSMR Reader, so make sure to enable them.
+最建议的做法是不要使用“total”和“daily”数据源。常规的“reading”传感器为 Home Assistant 提供最稳定的数据来源。这些 MQTT 值属于 DSMR Reader 中“Telegram: Split topic”的 MQTT 值的一部分，因此请确保启用它们。
 
-| Section          | Sensors to configure                        |
+| 部分             | 需要配置的传感器                            |
 | ---------------- | ------------------------------------------- |
-| Grid consumption | Low tariff usage, High tariff usage         |
-| Return to grid   | Low tariff returned, High tariff returned   |
-| Gas consumption  | Gas meter usage                             |
+| 电网消耗         | Low tariff usage、High tariff usage         |
+| 回馈电网         | Low tariff returned、High tariff returned   |
+| 燃气消耗         | Gas meter usage                             |
 
-## Difference with the DSMR integration
+## 与 DSMR 集成的区别
 
-This integration relies on the presence of an existing DSMR Reader application setup. It processes the events triggered by the MQTT publishing feature to create sensor entities within Home Assistant. This integration uses the data published on the MQTT broker, no matter how or where the application is installed. By comparison, the [DSMR](/integrations/dsmr/) integration connects directly to the smart meter within Home Assistant and doesn't use the DSMR Reader application.
+此集成依赖于已有的 DSMR Reader 应用程序设置。它处理由 MQTT 发布功能触发的事件，以在 Home Assistant 中创建传感器实体。此集成使用发布在 MQTT 代理上的数据，无论该应用程序是如何安装或安装在哪里。相比之下，[DSMR](/integrations/dsmr/) 集成直接在 Home Assistant 内连接智能电表，不使用 DSMR Reader 应用程序。

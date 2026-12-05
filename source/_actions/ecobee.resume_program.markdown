@@ -1,43 +1,43 @@
 ---
-title: "Resume program"
+title: "恢复程序"
 action: ecobee.resume_program
 domain: ecobee
-description: "Resumes the programmed schedule on an ecobee thermostat."
+description: "恢复 ecobee 温控器上已编程的时间表。"
 related_actions:
   - ecobee.create_vacation
   - ecobee.delete_vacation
 ---
 
-The **ecobee: Resume program** action resumes the programmed schedule of presets on an ecobee thermostat. This cancels any manual temperature settings or selected preset.
+**ecobee: Resume program**（恢复程序）动作会恢复 ecobee 温控器上预设的已编程时间表。这会取消任何手动温度设置或选定的预设。
 
-This is handy at the end of an automation that sets a temporary temperature, so the thermostat returns to its normal schedule afterward. To cancel a vacation, use the [Delete vacation](/actions/ecobee.delete_vacation/) action instead.
+这在设置临时温度的自动化结束时非常有用，这样温控器之后会回到其正常的时间表。要取消度假模式，请改用 [Delete vacation](/actions/ecobee.delete_vacation/)（删除度假）动作。
 
 {% include actions/ui_header.md %}
 
-To resume the program from an automation or a script:
+要从自动化或脚本中恢复程序：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **ecobee: Resume program**.
-6. Optionally, select the **Entity** to resume and turn on **Resume all**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **ecobee: Resume program**。
+6. 可选：选择要恢复的 **Entity**（实体），并打开 **Resume all**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The ecobee thermostat, or thermostats, to resume. Omit to resume all ecobee thermostats.
+  description: 要恢复的 ecobee 温控器（一个或多个）。省略则恢复所有 ecobee 温控器。
   required: false
 Resume all:
-  description: When on, resumes all events and returns to the scheduled program. When off, only the latest active event is cancelled, which is rarely needed.
+  description: 开启时，恢复所有事件并返回到已计划的时间表。关闭时，仅取消最新的活动事件，这种情况很少需要。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ecobee.resume_program`. A basic example looks like this:
+在 YAML 中，此动作引用为 `ecobee.resume_program`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,21 +47,21 @@ action: |
     resume_all: true
 {% endexample %}
 
-This resumes the scheduled program on `climate.living_room`.
+这会恢复 `climate.living_room` 上已计划的时间表。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The ecobee thermostat, or list of thermostats, to resume. Omit to resume
-    all ecobee thermostats.
+    要恢复的 ecobee 温控器，或温控器列表。省略则恢复
+    所有 ecobee 温控器。
   required: false
   type: string
 resume_all:
   description: >
-    When on, resumes all events and returns to the scheduled program. When
-    off, only the latest active event is cancelled, which is rarely needed.
+    开启时，恢复所有事件并返回到已计划的时间表。关闭时，
+    仅取消最新的活动事件，这种情况很少需要。
   required: false
   type: boolean
   default: false

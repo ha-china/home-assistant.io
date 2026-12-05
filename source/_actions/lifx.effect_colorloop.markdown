@@ -1,8 +1,8 @@
 ---
-title: "Color loop effect"
+title: "彩色循环效果"
 action: lifx.effect_colorloop
 domain: lifx
-description: "Run an effect on LIFX lights that loops colors around the color wheel."
+description: "在 LIFX 灯上运行一种让颜色沿色轮循环的效果。"
 related_actions:
   - lifx.effect_pulse
   - lifx.effect_move
@@ -10,59 +10,59 @@ related_actions:
   - lifx.effect_stop
 ---
 
-The **LIFX: Color loop effect** action runs an effect with looping colors, moving each light steadily around the color wheel. It's a nice fit for parties, holidays, or any time you want gentle, shifting color in a room.
+**LIFX: 彩色循环效果**动作会运行一种颜色循环的效果，让每盏灯沿色轮平稳移动。它非常适合派对、节日，或任何你想让房间里有柔和变幻色彩的场合。
 
-This is a software effect, which means Home Assistant drives each color change over your network. It needs color-capable LIFX lights, so white-only models can't run it. It also runs on lights connected over Thread. When you target more than one light, they coordinate so their colors stay related but not identical. The effect keeps running until you stop it.
+这是一种软件效果，也就是说 Home Assistant 会通过网络驱动每一次颜色变化。它需要支持彩色的 LIFX 灯，因此仅支持白色的型号无法运行。它也可以在通过 Thread 连接的灯上运行。当你选择多盏灯时，它们会相互协调，使颜色保持相关但不完全相同。该效果会一直运行，直到你将其停止。
 
 {% include actions/ui_header.md %}
 
-To run the color loop effect from an automation or a script:
+要在自动化或脚本中运行彩色循环效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Color loop effect**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Set **Period** to control how long one full trip around the color wheel takes.
-8. _Optional_: set **Spread** to control how different the colors of your lights are from each other, and **Minimum saturation** and **Maximum saturation** to control how vivid they get.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **LIFX: 彩色循环效果**。
+6. 选择你要控制的对象。在**按目标**下（参见[目标](#targets)），选择你的 LIFX 灯所在的区域（例如客厅或卧室）。你也可以选择楼层、设备、特定实体或标签。
+7. 设置**周期**以控制绕色轮一整圈所需的时间。
+8. _可选_：设置**扩散**以控制各灯颜色之间的差异程度，并设置**最小饱和度**和**最大饱和度**以控制颜色的鲜艳程度。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Brightness value:
-  description: How bright the color loop is, from 0 to 255. Leave it out to keep each light's current brightness.
+  description: 彩色循环的亮度，范围为 0 到 255。省略此项可保持每盏灯当前的亮度。
   required: false
 Brightness:
-  description: An alternative to the brightness value, as a percentage from 0 to 100. Use either this or the brightness value, not both.
+  description: 亮度值的替代方案，以 0 到 100 的百分比表示。只能使用此项或亮度值之一，不能同时使用。
   required: false
 Minimum saturation:
-  description: The lower bound for how vivid the colors are, as a percentage from 1 to 100. The effect uses the midpoint between the minimum and the maximum as a steady saturation, so lower values make the colors look paler. Defaults to 80.
+  description: 颜色鲜艳程度的下限，以 1 到 100 的百分比表示。该效果使用最小值和最大值之间的中点作为稳定饱和度，因此较低的值会让颜色显得更淡。默认为 80。
   required: false
 Maximum saturation:
-  description: The upper bound for how vivid the colors are, as a percentage from 1 to 100. Higher values make the colors look more vivid. Defaults to 100.
+  description: 颜色鲜艳程度的上限，以 1 到 100 的百分比表示。较高的值会让颜色显得更鲜艳。默认为 100。
   required: false
 Transition:
-  description: How long each light takes to fade from one color to the next, in seconds from 0 to 3600. Leave it out to fade over the whole step. A shorter fade makes the light change color, then hold it until the next step.
+  description: 每盏灯从一种颜色渐变到下一种颜色所需的时间，以秒为单位，范围为 0 到 3600。省略此项则在整个步骤内渐变。较短的渐变会让灯先改变颜色，然后保持到下一步。
   required: false
 Period:
-  description: How long one full trip around the color wheel takes, in seconds. Accepts 0.05 to 3600 seconds. Shorter periods make the colors move faster. Defaults to 60 seconds.
+  description: 绕色轮一整圈所需的时间，以秒为单位。接受 0.05 到 3600 秒。周期越短，颜色移动越快。默认为 60 秒。
   required: false
 Change:
-  description: How many degrees of the color wheel each step covers. Accepts 1 to 179 degrees. Each light gets one color update per step, so smaller values give smoother changes and more network traffic. A step lasts the period times the change, divided by 360. Defaults to 20.
+  description: 每个步骤覆盖色轮的度数。接受 1 到 179 度。每盏灯在每个步骤中更新一次颜色，因此较小的值会带来更平滑的变化和更多的网络流量。一个步骤的持续时间为周期乘以变化度数再除以 360。默认为 20。
   required: false
 Spread:
-  description: How far apart the colors of your lights are, in degrees on a color wheel from 0 to 360. Each additional light is offset by this much. Use 0 to keep every light on the same color. Defaults to 30.
+  description: 各灯颜色之间的间隔，以色轮上的度数表示，范围为 0 到 360。每增加一盏灯就偏移这么多。使用 0 可让所有灯保持相同颜色。默认为 30。
   required: false
 Power on:
-  description: Turn this off to skip lights that are currently off. When it's on, those lights are temporarily turned on for the effect. On by default.
+  description: 关闭此项可跳过当前处于关闭状态的灯。开启时，这些灯会被临时打开以运行效果。默认开启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.effect_colorloop`. A basic example looks like this:
+在 YAML 中，此动作写作 `lifx.effect_colorloop`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -74,59 +74,59 @@ action: |
     period: 10
 {% endexample %}
 
-This loops colors across the living room lights at a fixed brightness, taking 10 seconds for each full trip around the color wheel.
+这会让客厅的灯以固定亮度循环颜色，绕色轮一整圈需要 10 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 brightness:
   description: >
-    How bright the color loop is, from 0 to 255. Leave it out to keep each light's current brightness. Cannot be combined with `brightness_pct`.
+    彩色循环的亮度，范围为 0 到 255。省略此项可保持每盏灯当前的亮度。不能与 `brightness_pct` 同时使用。
   required: false
   type: integer
 brightness_pct:
   description: >
-    An alternative to `brightness`, as a percentage from 0 to 100. Cannot be combined with `brightness`.
+    `brightness` 的替代方案，以 0 到 100 的百分比表示。不能与 `brightness` 同时使用。
   required: false
   type: float
 saturation_min:
   description: >
-    The lower bound for how vivid the colors are, as a percentage from 1 to 100. The effect uses the midpoint between the minimum and the maximum as a steady saturation, so lower values make the colors look paler.
+    颜色鲜艳程度的下限，以 1 到 100 的百分比表示。该效果使用最小值和最大值之间的中点作为稳定饱和度，因此较低的值会让颜色显得更淡。
   required: false
   type: integer
   default: 80
 saturation_max:
   description: >
-    The upper bound for how vivid the colors are, as a percentage from 1 to 100. Higher values make the colors look more vivid.
+    颜色鲜艳程度的上限，以 1 到 100 的百分比表示。较高的值会让颜色显得更鲜艳。
   required: false
   type: integer
   default: 100
 transition:
   description: >
-    How long each light takes to fade from one color to the next, in seconds from 0 to 3600. Leave it out to fade over the whole step. A shorter fade makes the light change color, then hold it until the next step.
+    每盏灯从一种颜色渐变到下一种颜色所需的时间，以秒为单位，范围为 0 到 3600。省略此项则在整个步骤内渐变。较短的渐变会让灯先改变颜色，然后保持到下一步。
   required: false
   type: float
 period:
   description: >
-    How long one full trip around the color wheel takes, in seconds. Accepts 0.05 to 3600 seconds, in steps of 0.05. Shorter periods make the colors move faster.
+    绕色轮一整圈所需的时间，以秒为单位。接受 0.05 到 3600 秒，步长为 0.05。周期越短，颜色移动越快。
   required: false
   type: float
   default: 60
 change:
   description: >
-    How many degrees of the color wheel each step covers. Accepts 1 to 179 degrees. Each light gets one color update per step, so smaller values give smoother changes and more network traffic. A step lasts `period` times `change`, divided by 360.
+    每个步骤覆盖色轮的度数。接受 1 到 179 度。每盏灯在每个步骤中更新一次颜色，因此较小的值会带来更平滑的变化和更多的网络流量。一个步骤的持续时间为 `period` 乘以 `change` 再除以 360。
   required: false
   type: float
   default: 20
 spread:
   description: >
-    How far apart the colors of your lights are, in degrees on a color wheel from 0 to 360. Each additional light is offset by this much. Use 0 to keep every light on the same color.
+    各灯颜色之间的间隔，以色轮上的度数表示，范围为 0 到 360。每增加一盏灯就偏移这么多。使用 0 可让所有灯保持相同颜色。
   required: false
   type: float
   default: 30
 power_on:
   description: >
-    Set to false to skip lights that are currently off. When true, those lights are temporarily turned on for the effect.
+    设置为 false 可跳过当前处于关闭状态的灯。为 true 时，这些灯会被临时打开以运行效果。
   required: false
   type: boolean
   default: true
@@ -134,31 +134,31 @@ power_on:
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 了解更多
 
-- This action only works on lights that belong to the LIFX {% term integration %}. When you target lights by entity and none of them is a LIFX light, Home Assistant reports an error: "The targets of action lifx.effect_colorloop include no LIFX light". When you target an area, floor, device, or label that holds no LIFX light, nothing happens and no error is returned.
-- The effect needs color-capable lights. White-only LIFX lights can run [Pulse effect](/actions/lifx.effect_pulse/) instead.
-- Color loop runs on LIFX lights connected over Thread. It sends each light one update per step instead of a stream of frames, so Thread lights can keep up with it.
-- The color loop runs until something stops it. Use [Stop effect](/actions/lifx.effect_stop/) to end it, or turn the lights off.
-- If you set the minimum saturation higher than the maximum, Home Assistant swaps the two values for you, so you only need to set one of them.
-- Each time the effect starts, it picks a direction around the color wheel at random, so two runs of the same automation can move in opposite directions.
-- Each light starts from the color it is showing when the effect starts, so the colors you see also depend on what the lights were doing beforehand.
-- Because this is a software effect, Home Assistant sends each color change over your network. Each light gets one update per step and fades between steps on its own, so long periods and large changes use less network traffic than short ones.
-- Starting a color loop replaces a software effect that's already running on the same light, such as [Pulse effect](/actions/lifx.effect_pulse/). It doesn't clear a firmware effect such as Move, Flame, Morph, or Sky, so run [Stop effect](/actions/lifx.effect_stop/) first if one of those is running.
-- On multizone and matrix lights, the firmware effects [Move effect](/actions/lifx.effect_move/) and [Morph effect](/actions/lifx.effect_morph/) run on the light itself and stay smooth even if Home Assistant restarts.
-- You can also start this effect with its default options from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_colorloop`. Use this dedicated action when you want to control the speed, colors, or brightness.
+- 此动作仅适用于属于 LIFX {% term integration %} 的灯。当你按实体选择灯且其中没有 LIFX 灯时，Home Assistant 会报告错误：“动作 lifx.effect_colorloop 的目标中不包含 LIFX 灯”。当你选择不包含 LIFX 灯的区域、楼层、设备或标签时，则什么都不会发生，也不会返回错误。
+- 该效果需要支持彩色的灯。仅支持白色的 LIFX 灯可以改用[脉冲效果](/actions/lifx.effect_pulse/)。
+- 彩色循环可在通过 Thread 连接的 LIFX 灯上运行。它为每盏灯在每个步骤发送一次更新，而不是连续的帧流，因此 Thread 灯能够跟上。
+- 彩色循环会一直运行，直到有东西将其停止。使用[停止效果](/actions/lifx.effect_stop/)来结束它，或者关闭灯。
+- 如果你设置的最小饱和度高于最大饱和度，Home Assistant 会自动为你交换这两个值，因此你只需设置其中一个。
+- 每次效果启动时，它都会随机选择沿色轮移动的方向，因此同一自动化两次运行的方向可能相反。
+- 每盏灯都从效果启动时它所显示的颜色开始，因此你看到的颜色也取决于灯之前的状态。
+- 由于这是一种软件效果，Home Assistant 会通过网络发送每一次颜色变化。每盏灯在每个步骤收到一次更新，并在步骤之间自行渐变，因此较长的周期和较大的变化比较短的周期使用更少的网络流量。
+- 启动彩色循环会替换同一盏灯上已在运行的软件效果，例如[脉冲效果](/actions/lifx.effect_pulse/)。它不会清除固件效果（如 Move、Flame、Morph 或 Sky），因此如果这些效果正在运行，请先运行[停止效果](/actions/lifx.effect_stop/)。
+- 在多区域灯和矩阵灯上，固件效果[移动效果](/actions/lifx.effect_move/)和 [Morph 效果](/actions/lifx.effect_morph/)在灯本身上运行，即使 Home Assistant 重启也能保持流畅。
+- 你也可以通过常规的 [`light.turn_on`](/actions/light.turn_on/) 动作并将其 effect 设置为 `effect_colorloop`，以默认选项启动此效果。当你想控制速度、颜色或亮度时，请使用这个专用动作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start a slow color loop at sunset
+### 自动化：日落时启动缓慢的彩色循环
 
-At sunset, start a slow, gentle color loop in the living room, and stop it again at 11 pm.
+在日落时，在客厅启动一个缓慢、柔和的彩色循环，并在晚上 11 点停止。
 
-- **Trigger**: Sunset
-- **Action**: Color loop effect
-  - **Target**: Living room lights (`light.living_room`)
+- **触发器**：日落
+- **动作**：彩色循环效果
+  - **目标**：客厅的灯（`light.living_room`）
 
 {% example %}
 automation: |
@@ -190,17 +190,17 @@ automation: |
                 entity_id: light.living_room
 {% endexample %}
 
-### Automation: celebrate when someone gets home
+### 自动化：有人回家时庆祝
 
-When you arrive home, run a fast color loop in the hallway for 30 seconds, then stop it.
+当你到家时，在走廊运行一个快速的彩色循环 30 秒，然后停止。
 
-- **Trigger**: State changed
-  - **Entity**: Paulus person
-  - **To**: Home
-- **Action**: LIFX: Color loop effect
-  - **Target**: Hallway light (`light.hallway`)
-- **Action**: LIFX: Stop effect
-  - **Target**: Hallway light (`light.hallway`)
+- **触发器**：状态改变
+  - **实体**：Paulus person
+  - **到**：Home
+- **动作**：LIFX: 彩色循环效果
+  - **目标**：走廊的灯（`light.hallway`）
+- **动作**：LIFX: 停止效果
+  - **目标**：走廊的灯（`light.hallway`）
 
 {% example %}
 automation: |

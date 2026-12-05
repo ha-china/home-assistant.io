@@ -1,43 +1,43 @@
 ---
-title: "Set clock"
+title: "设置时钟"
 action: opentherm_gw.set_clock
 domain: opentherm_gw
-description: "Sets the clock and day of the week on the connected thermostat."
+description: "在已连接的恒温器上设置时钟和星期几。"
 ---
 
-The **OpenTherm Gateway: Set clock** action provides the time and day of the week to your OpenTherm Gateway. The value is forwarded to the thermostat on its next date or time request. The OpenTherm Gateway cannot accurately keep track of time, so it only retains this information for about 61 seconds.
+**OpenTherm Gateway: Set clock** 动作为您的 OpenTherm Gateway 提供时间和星期几。该值会在恒温器下一次请求日期或时间时转发给它。OpenTherm Gateway 无法准确记录时间，因此它只会保留此信息约 61 秒。
 
 {% include actions/ui_header.md %}
 
-To set the clock from an automation or a script:
+要从自动化或脚本中设置时钟：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Set clock**.
-6. Enter the **Gateway ID**, then optionally set the **Date** and **Time**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Set clock**。
+6. 输入 **Gateway ID**，然后可选地设置 **Date** 和 **Time**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
 Date:
-  description: The date from which the day of the week is extracted, in `YYYY-MM-DD` format. Defaults to today.
+  description: 用于提取星期几的日期，格式为 `YYYY-MM-DD`。默认为今天。
   required: false
 Time:
-  description: The time in 24-hour format. Defaults to the current time.
+  description: 24 小时制的时间。默认为当前时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.set_clock`. A basic example looks like this:
+在 YAML 中，此操作称为 `opentherm_gw.set_clock`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,25 +48,25 @@ action: |
     time: "19:34"
 {% endexample %}
 
-This sets the thermostat clock to the given date and time.
+这会将恒温器时钟设置为给定的日期和时间。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
   type: string
 date:
   description: >
-    The date from which the day of the week is extracted, in
-    `YYYY-MM-DD` format. Defaults to today.
+    用于提取星期几的日期，格式为
+    `YYYY-MM-DD`。默认为今天。
   required: false
   type: string
 time:
   description: >
-    The time in 24-hour format. Defaults to the current time.
+    24 小时制的时间。默认为当前时间。
   required: false
   type: string
 {% endoptions_yaml %}

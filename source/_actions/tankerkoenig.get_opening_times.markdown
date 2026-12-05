@@ -1,36 +1,36 @@
 ---
-title: "Get opening times"
+title: "获取营业时间"
 action: tankerkoenig.get_opening_times
 domain: tankerkoenig
-description: "Retrieves the opening times of a gas station and their temporary changes."
+description: "获取加油站的营业时间及其临时变更。"
 ---
 
-The **Tankerkoenig: Get opening times** action retrieves the regular opening times of one or more gas stations from [tankerkoenig.de](https://www.tankerkoenig.de/), together with temporary changes such as a closure over the holidays.
+**Tankerkoenig: 获取营业时间** 动作会从 [tankerkoenig.de](https://www.tankerkoenig.de/) 获取一个或多个加油站的常规营业时间，以及临时变更，例如节假日期间的停业。
 
-This is useful when you want a dashboard, an automation, or a script to show when a gas station opens or closes, beyond whether it is open right now. That part is already covered by the `Status` binary sensor.
+当你希望仪表盘、自动化或脚本显示加油站的开门或关门时间（而不只是当前是否营业）时，这会很有用。后者已由 `Status` 二元传感器涵盖。
 
 {% include actions/targets.md domain="binary_sensor" %}
 
 {% include actions/ui_header.md %}
 
-To get the opening times from an automation or a script:
+要从自动化或脚本中获取营业时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tankerkoenig: Get opening times**.
-6. Select the `Status` binary sensor of each gas station as the target.
-7. In the **Response variable** field, enter a name to store the opening times in, such as `opening_times`. You'll use this name to read the opening times in later steps.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化和场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在别处调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Tankerkoenig: 获取营业时间**。
+6. 选择每个加油站的 `Status` 二元传感器作为目标。
+7. 在 **响应变量** 字段中，输入一个用于存储营业时间的名称，例如 `opening_times`。你将在后续步骤中使用此名称来读取营业时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tankerkoenig.get_opening_times`. Because this action returns data, use `response_variable` to capture the result. A basic example looks like this:
+在 YAML 中，将此动作引用为 `tankerkoenig.get_opening_times`。由于此动作会返回数据，请使用 `response_variable` 来捕获结果。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -40,20 +40,20 @@ action: |
   response_variable: opening_times
 {% endexample %}
 
-This retrieves the opening times of the gas station and stores them in the `opening_times` variable.
+这会获取加油站的营业时间，并将其存储在 `opening_times` 变量中。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他 YAML 选项。
 
-## Response data
+## 响应数据
 
-The response is a mapping of the targeted `Status` binary sensors, each containing these fields:
+响应是目标 `Status` 二元传感器的映射，每个都包含以下字段：
 
-- `opening_times`: The regular opening times. Each entry has `days`, `start_time`, and `end_time`. A gas station that is open 24 hours a day returns a single entry with `days` `Mo-So`, `start_time` `00:00:00`, and `end_time` `23:59:59`. A gas station without any known opening times returns an empty list.
-- `overrides`: Temporary changes to the regular opening times, such as a closure over the holidays or different hours on a single day, as the text Tankerkönig provides. It is empty when there are none.
+- `opening_times`：常规营业时间。每个条目包含 `days`、`start_time` 和 `end_time`。全天 24 小时营业的加油站会返回单个条目，其中 `days` 为 `Mo-So`、`start_time` 为 `00:00:00`、`end_time` 为 `23:59:59`。没有任何已知营业时间的加油站会返回空列表。
+- `overrides`：常规营业时间的临时变更，例如节假日期间的停业或某一天的不同营业时段，以 Tankerkönig 提供的文本形式给出。没有变更时为空。
 
-The response looks similar to this:
+响应类似于以下内容：
 
 {% example %}
 output: |
@@ -69,10 +69,10 @@ output: |
       - "24.12.2026, 14:00:00 - 26.12.2026, 23:59:00: geschlossen"
 {% endexample %}
 
-## Good to know
+## 须知
 
-- To stay within the API limits, the opening times are fetched from Tankerkönig at most once an hour. Within that hour, the action returns the stored opening times without contacting Tankerkönig.
-- Once the stored opening times are older than an hour, the action fetches them again. If Tankerkönig can't be reached at that point, the action fails with an error instead of returning the older opening times.
+- 为了保持在 API 限制范围内，营业时间最多每小时从 Tankerkönig 获取一次。在该小时内，动作会返回已存储的营业时间，而不会联系 Tankerkönig。
+- 一旦已存储的营业时间超过一小时，动作会重新获取它们。如果此时无法访问 Tankerkönig，动作会失败并报错，而不是返回较旧的营业时间。
 
 {% include actions/try_it.md %}
 

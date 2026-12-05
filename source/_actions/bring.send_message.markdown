@@ -1,47 +1,47 @@
 ---
-title: "Send a notification"
+title: "发送通知"
 action: bring.send_message
 domain: bring
-description: "Sends a push notification to members of a shared Bring! list."
+description: "向共享 Bring! 列表的成员发送推送通知。"
 related_actions:
   - bring.send_reaction
 ---
 
-Use this action to send a push notification to the other members of a shared Bring! shopping list. The Bring! mobile app has four predefined notification types, like letting everyone know you are going shopping or that an item is urgently needed.
+使用此操作向共享 Bring! 购物清单的其他成员发送推送通知。Bring! 移动应用有四种预定义的通知类型，例如让所有人知道你要去购物，或某件物品急需购买。
 
-This is handy in automations, for example to remind the household that the shopping is done when you arrive back home.
+这在自动化中非常实用，例如当你到家时提醒家人购物已经完成。
 
 {% note %}
-To receive these notifications, you need to use a dedicated account, as outlined in the [known limitations](/integrations/bring/#known-limitations).
+要接收这些通知，你需要使用一个专用账户，如[已知限制](/integrations/bring/#known-limitations)中所述。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本中发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select a Bring! shopping list.
-6. From the actions shown for that target, under **Bring!**, select **Send a notification**.
-7. Select the **Notification type** to send. When you select **Urgent message**, also enter the **Item** to include.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择一个 Bring! 购物清单。
+6. 在该目标显示的动作中，在 **Bring!** 下，选择 **发送通知**。
+7. 选择要发送的 **通知类型**。当你选择 **紧急消息** 时，还需输入要包含的 **物品**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Notification type:
-  description: The type of push notification to send to list members. Choose from **I'm going shopping**, **I changed the list**, **The shopping is done**, or **Urgent message**.
+  description: 要发送给列表成员的推送通知类型。可选择 **我要去购物**、**我修改了列表**、**购物已完成** 或 **紧急消息**。
   required: true
 Item:
-  description: The item name to include in an urgent message, for example `Cilantro`. Required when the notification type is **Urgent message"**.
+  description: 要包含在紧急消息中的物品名称，例如 `Cilantro`。当通知类型为 **紧急消息** 时必填。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bring.send_message`. A basic example looks like this:
+在 YAML 中，此操作写作 `bring.send_message`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,41 +52,41 @@ action: |
     message: going_shopping
 {% endexample %}
 
-This sends a `going_shopping` notification to the members of the selected list.
+这会向所选列表的成员发送一条 `going_shopping` 通知。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 message:
   description: >
-    The type of push notification to send to list members. One of
-    `going_shopping`, `changed_list`, `shopping_done`, or `urgent_message`.
+    要发送给列表成员的推送通知类型。可选值为
+    `going_shopping`、`changed_list`、`shopping_done` 或 `urgent_message`。
   required: true
   type: string
 item:
   description: >
-    The item name to include in an urgent message, for example "Cilantro".
-    Required when `message` is `urgent_message`.
+    要包含在紧急消息中的物品名称，例如 "Cilantro"。
+    当 `message` 为 `urgent_message` 时必填。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="todo" %}
 
-## Good to know
+## 了解更多
 
-- The `item` field is required when you send an `urgent_message`. For the other notification types, it is ignored.
-- The notification that list members receive can differ from the labels shown here. It depends on the recipient's language settings, your profile name, and the Bring! app version.
+- 发送 `urgent_message` 时，`item` 字段为必填项。对于其他通知类型，该字段会被忽略。
+- 列表成员收到的通知可能与这里显示的标签不同，这取决于接收者的语言设置、你的个人资料名称以及 Bring! 应用版本。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Send an urgent message
+### 发送紧急消息
 
-When you need an item urgently, send an urgent message that includes the item name.
+当你急需某件物品时，可以发送一条包含物品名称的紧急消息。
 
-{% details "YAML example for sending an urgent message" %}
+{% details "发送紧急消息的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -104,19 +104,19 @@ action: |
 
 {% include actions/more_examples.md %}
 
-### Automation: notify list members when you are heading out to shop
+### 自动化：当你出门购物时通知列表成员
 
-When you leave the home zone, send an urgent message to the shared shopping list so other household members have a last chance to add items before you arrive at the shop.
+当你离开家庭地理位置区域（zone）时，向共享购物清单发送一条紧急消息，让其他家庭成员在你到达商店之前还有最后一次机会添加物品。
 
-- **Trigger**: Zone left
-  - **Target**: Your name
-  - **Zone**: Home
-- **Action**: Bring!: Send a notification
-  - **Notification type**: `Attention! Attention! - We still urgently need: [Items]`
-  - **Target**: Bring shoppinglist to-do list
-  - **Item**: `Item 1`
+- **触发器**：离开地理区域（zone）
+  - **目标**：你的名字
+  - **地理区域（zone）**：Home
+- **动作**：Bring!：发送通知
+  - **通知类型**：`Attention! Attention! - We still urgently need: [Items]`
+  - **目标**：Bring shoppinglist 待办列表
+  - **物品**：`Item 1`
 
-{% details "YAML example for notifying list members when leaving home to shop" %}
+{% details "离家购物时通知列表成员的 YAML 示例" %}
  
 {% example %}
 automation: |

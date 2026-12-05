@@ -1,103 +1,103 @@
 ---
-description: Read real-time electricity data from your smart meter with the Bitvis Power Hub integration for Home Assistant.
+description: 通过适用于 Home Assistant 的 Bitvis Power Hub 集成从智能电表读取实时用电数据。
 ha_release: '2026.10'
 ha_domain: bitvis
 ---
 
-The **Bitvis Power Hub** {% term integration %} reads real-time electricity data from a [Bitvis Power Hub](https://bitvis.se/) device. The Power Hub connects to the <abbr title="Home Area Network">HAN</abbr> port (a standard port on European smart meters) on your smart electricity meter and pushes measurements to Home Assistant over your local network using UDP.
+**Bitvis Power Hub** {% term integration %} 集成可从 [Bitvis Power Hub](https://bitvis.se/) 设备读取实时用电数据。Power Hub 连接到智能电表上的 <abbr title="Home Area Network">HAN</abbr> 端口（欧洲智能电表上的标准端口），并通过本地网络使用 UDP 将测量数据推送到 Home Assistant。
 
-Because data is pushed directly from the device, no cloud connection or polling is required.
+由于数据由设备直接推送，因此无需云连接或轮询。
 
-## Prerequisites
+## 前提条件
 
-Before adding the integration, make sure:
+在添加该集成之前，请确保：
 
-- Your Bitvis Power Hub is connected to your local network.
-- Your router or firewall allows UDP traffic from the Power Hub to Home Assistant on port 58220.
+- 您的 Bitvis Power Hub 已连接到本地网络。
+- 您的路由器或防火墙允许 Power Hub 通过端口 58220 向 Home Assistant 发送 UDP 流量。
 
 {% note %}
-The Bitvis Power Hub and Home Assistant must be on the same network subnet, or your router/firewall must be configured to forward UDP traffic between them.
+Bitvis Power Hub 和 Home Assistant 必须位于同一网络子网中，否则必须将您的路由器/防火墙配置为在两者之间转发 UDP 流量。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The hostname or IP address of your Bitvis Power Hub on your local network.
+  description: 您的 Bitvis Power Hub 在本地网络中的主机名或 IP 地址。
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-The following sensors are provided, depending on the capabilities of your smart meter:
+根据您的智能电表的功能，提供以下传感器：
 
-### Power
+### 功率
 
-- **Active power import**
-  - **Description**: Total active power consumed from the grid (kW).
+- **正向有功功率**
+  - **描述**：从电网消耗的总有功功率（kW）。
 
-- **Active power export**
-  - **Description**: Total active power delivered to the grid (kW).
+- **反向有功功率**
+  - **描述**：输送到电网的总有功功率（kW）。
 
-- **Active power import L1/L2/L3**
-  - **Description**: Per-phase active power consumed (kW).
+- **正向有功功率 L1/L2/L3**
+  - **描述**：每相消耗的有功功率（kW）。
 
-- **Active power export L1/L2/L3**
-  - **Description**: Per-phase active power delivered (kW).
+- **反向有功功率 L1/L2/L3**
+  - **描述**：每相输送的有功功率（kW）。
 
-- **Reactive power import**
-  - **Description**: Total reactive power consumed (kvar).
+- **正向无功功率**
+  - **描述**：消耗的总无功功率（kvar）。
 
-- **Reactive power export**
-  - **Description**: Total reactive power delivered (kvar).
+- **反向无功功率**
+  - **描述**：输送的总无功功率（kvar）。
 
-- **Reactive power import L1/L2/L3**
-  - **Description**: Per-phase reactive power consumed (kvar).
+- **正向无功功率 L1/L2/L3**
+  - **描述**：每相消耗的无功功率（kvar）。
 
-- **Reactive power export L1/L2/L3**
-  - **Description**: Per-phase reactive power delivered (kvar).
+- **反向无功功率 L1/L2/L3**
+  - **描述**：每相输送的无功功率（kvar）。
 
-### Voltage and current
+### 电压和电流
 
-- **Voltage L1/L2/L3**
-  - **Description**: Phase voltages (V).
+- **电压 L1/L2/L3**
+  - **描述**：相电压（V）。
 
-- **Current L1/L2/L3**
-  - **Description**: Phase currents (A).
+- **电流 L1/L2/L3**
+  - **描述**：相电流（A）。
 
-### Energy
+### 电能
 
-- **Active energy import**
-  - **Description**: Cumulative active energy consumed from the grid (kWh).
+- **正向有功电能**
+  - **描述**：从电网消耗的累计有功电能（kWh）。
 
-- **Active energy export**
-  - **Description**: Cumulative active energy delivered to the grid (kWh).
+- **反向有功电能**
+  - **描述**：输送到电网的累计有功电能（kWh）。
 
-- **Reactive energy import**
-  - **Description**: Cumulative reactive energy consumed (kvarh).
+- **正向无功电能**
+  - **描述**：消耗的累计无功电能（kvarh）。
 
-- **Reactive energy export**
-  - **Description**: Cumulative reactive energy delivered (kvarh).
+- **反向无功电能**
+  - **描述**：输送的累计无功电能（kvarh）。
 
-## Diagnostic sensors
+## 诊断传感器
 
-The following diagnostic sensors are also available:
+还提供以下诊断传感器：
 
-- **Uptime**
-  - **Description**: Estimated time the device was last started. Timestamp.
+- **运行时间**
+  - **描述**：设备上次启动的估计时间。时间戳。
 
-- **Wi-Fi signal strength**
-  - **Description**: Received signal strength (dBm).
+- **Wi-Fi 信号强度**
+  - **描述**：接收信号强度（dBm）。
 
-- **HAN messages successfully parsed**
-  - **Description**: Counter of successfully parsed HAN port messages.
+- **成功解析的 HAN 消息**
+  - **描述**：成功解析的 HAN 端口消息计数器。
 
-- **HAN buffer overflows**
-  - **Description**: Counter of HAN port buffer overflow events.
+- **HAN 缓冲区溢出**
+  - **描述**：HAN 端口缓冲区溢出事件计数器。
 
-## Known limitations
+## 已知限制
 
-The Power Hub protocol is unauthenticated UDP. Any host on the local network can send a datagram using the device's MAC address and inject readings. The integration binds the UDP listener on all interfaces.
+Power Hub 协议是未经身份验证的 UDP。本地网络上的任何主机都可以使用该设备的 MAC 地址发送数据报并注入读数。该集成将 UDP 监听器绑定在所有网络接口上。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

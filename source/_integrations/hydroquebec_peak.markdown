@@ -1,71 +1,71 @@
 ---
-description: Instructions on how to integrate Hydro-Québec peak events into Home Assistant.
+description: 将 Hydro-Québec 峰值事件集成到 Home Assistant 的说明。
 ha_release: 2026.11
 ha_domain: hydroquebec_peak
 related:
   - url: https://www.hydroquebec.com/residential/energy-wise/offers-to-save-this-winter/
-    title: Hydro-Québec winter savings offers
+    title: Hydro-Québec 冬季节省优惠
   - url: https://www.hydroquebec.com/documents-data/open-data/
-    title: Hydro-Québec open data
+    title: Hydro-Québec 开放数据
   - url: https://donnees.hydroquebec.com/explore/dataset/evenements-pointe/information/
-    title: Peak demand events – Winter dataset
+    title: 峰值需求事件 – 冬季数据集
 ---
 
-The **Hydro-Québec Peak Events** {% term integration %} tracks winter peak demand events (_événements de pointe_) published by [Hydro-Québec](https://www.hydroquebec.com/), the electricity utility of Québec, Canada.
+**Hydro-Québec 峰值事件**{% term integration 集成 %}用于跟踪由加拿大魁北克省电力公司 [Hydro-Québec](https://www.hydroquebec.com/) 发布的冬季峰值需求事件（_événements de pointe_）。
 
-Peak events occur during Québec winters (December 1 to March 31). Hydro-Québec announces them when cold weather drives electricity demand high. Customers enrolled in a peak savings offer, such as the Winter Credit Option or Rate Flex D, reduce their consumption during these events. In return, they receive bill credits or lower rates. This integration exposes the event schedule so your automations can prepare for and react to peak events. For example, you can preheat your home before an event starts and lower thermostats while one is in progress.
+峰值事件发生在魁北克的冬季（12 月 1 日至 3 月 31 日）。当寒冷天气导致电力需求升高时，Hydro-Québec 会发布这些事件。参加了峰值节省优惠（例如冬季信用选项或 Rate Flex D）的用户会在这些事件期间减少用电量，作为回报，他们将获得账单抵扣或更低的费率。此集成公开事件时间表，以便您的自动化能够为峰值事件做好准备并作出响应。例如，您可以在事件开始前预热房屋，并在事件进行期间调低恒温器。
 
-The integration uses [Hydro-Québec's public open data](https://www.hydroquebec.com/documents-data/open-data/). It does not connect to your Hydro-Québec account and requires no credentials.
+该集成使用 [Hydro-Québec 的公开开放数据](https://www.hydroquebec.com/documents-data/open-data/)。它不会连接到您的 Hydro-Québec 账户，也不需要任何凭据。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Offer:
-  description: The Hydro-Québec peak savings offer you are enrolled in. The list is retrieved from Hydro-Québec's open data for the current season and includes residential and business offers.
+  description: 您所参加的 Hydro-Québec 峰值节省优惠。该列表从 Hydro-Québec 开放数据中获取当前季度的数据，包括住宅和商业优惠。
 {% endconfiguration_basic %}
 
-To track more than one offer, add the integration again and select another offer. Each configured offer appears as its own device with its own set of entities.
+要跟踪多个优惠，请再次添加该集成并选择另一个优惠。每个已配置的优惠都会显示为独立的设备，并拥有自己的一组实体。
 
-## Supported functionality
+## 支持的功能
 
-For each configured offer, the integration provides the following entities. Events are published by Hydro-Québec a few hours before they occur, typically the day before.
+对于每个已配置的优惠，该集成提供以下实体。事件由 Hydro-Québec 在发生前几小时发布，通常是前一天。
 
-### Binary sensors
+### 二进制传感器
 
-- **Peak event in progress**
-  - **Description**: On while a peak event is in progress.
-- **Peak event today AM** and **Peak event today PM**
-  - **Description**: On when a morning or evening peak event is scheduled for today. Useful for residential offers with fixed event windows, where only whether an event occurs changes from day to day.
-- **Peak event tomorrow AM** and **Peak event tomorrow PM**
-  - **Description**: On when a morning or evening peak event is scheduled for tomorrow. For example, you can decide in the evening whether to charge your car overnight or preheat early.
+- **峰值事件进行中**
+  - **描述**：当峰值事件正在进行时为开启。
+- **今日上午峰值事件**和**今日下午峰值事件**
+  - **描述**：当今天安排了上午或下午的峰值事件时为开启。适用于具有固定事件时间窗口的住宅优惠，此类优惠中每天变化的只是是否发生事件。
+- **明日上午峰值事件**和**明日下午峰值事件**
+  - **描述**：当明天安排了上午或下午的峰值事件时为开启。例如，您可以在晚上决定是否在夜间为汽车充电或提前预热。
 
-### Sensors
+### 传感器
 
-- **Peak event begins**
-  - **Description**: Start time of the peak event in progress, or of the next upcoming event. The state is `unknown` when no event is scheduled.
-- **Peak event ends**
-  - **Description**: End time of the peak event in progress, or of the next upcoming event. The state is `unknown` when no event is scheduled.
+- **峰值事件开始**
+  - **描述**：正在进行的峰值事件或下一个即将发生事件的开始时间。当没有安排事件时，状态为 `unknown`。
+- **峰值事件结束**
+  - **描述**：正在进行的峰值事件或下一个即将发生事件的结束时间。当没有安排事件时，状态为 `unknown`。
 
-## Hydro-Québec Peak Events automation examples
+## Hydro-Québec 峰值事件自动化示例
 
-### Automation: Run actions around a peak event
+### 自动化：在峰值事件前后运行动作
 
-This blueprint runs actions at three moments: a configurable time before a peak event begins, when the event begins, and when the event ends. For example, the automation can preheat the home ahead of the event, lower the thermostats when it begins, and restore the normal temperature when it ends. Hydro-Québec recommends preheating about two hours before an event begins.
+此蓝图在三个时刻运行动作：峰值事件开始前的可配置时间、事件开始时以及事件结束时。例如，自动化可以在事件开始前预热房屋，在事件开始时调低恒温器，并在事件结束时恢复正常温度。Hydro-Québec 建议在事件开始前约两小时进行预热。
 
 {% blueprint_example blueprint="hydroquebec_peak/peak_event_actions.yaml" %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} Hydro-Québec's open data every 15 minutes. Between updates, the entities also refresh automatically when an event starts or ends, and at midnight, so the information stays current.
+该集成每 15 分钟{% term polling 轮询 %}一次 Hydro-Québec 的开放数据。在两次更新之间，当事件开始或结束时以及午夜时分，实体也会自动刷新，以确保信息保持最新。
 
-## Known limitations
+## 已知限制
 
-- Event availability, timing, and lead time are determined entirely by Hydro-Québec. The integration displays the data as published. Outside the winter season (December through March), no events are published for most offers.
-- This integration covers Hydro-Québec peak events only. It is not related to the Hilo demand response program, which is a separate service with its own eligibility and scheduling.
-- The integration provides the event schedule only. It does not report your consumption or the credits you earn; those are available in your Hydro-Québec account.
+- 事件的可用性、时间和提前期完全由 Hydro-Québec 决定。该集成按发布的数据进行显示。在冬季（12 月至 3 月）之外，大多数优惠不会发布任何事件。
+- 此集成仅涵盖 Hydro-Québec 峰值事件。它与 Hilo 需求响应计划无关，后者是一项独立的服务，有自己的资格要求和时间安排。
+- 该集成仅提供事件时间表。它不会报告您的用电量或您获得的抵扣；这些信息可在您的 Hydro-Québec 账户中查看。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,17 +1,17 @@
 ---
-description: Send data and events to Apache Kafka.
+description: 将数据和事件发送到 Apache Kafka。
 ha_release: 0.97
 ha_domain: apache_kafka
 ---
 
-The **Apache Kafka** {% term integration %} sends all state changes to a
-[Apache Kafka](https://kafka.apache.org/) topic.
+**Apache Kafka** {% term integration %} 会将所有状态变化发送到
+[Apache Kafka](https://kafka.apache.org/) 主题。
 
-Apache Kafka is a real-time data pipeline that can read and write streams of data. It
-stores its data safely in a distributed, replicated, fault-tolerant cluster.
+Apache Kafka 是一个实时数据管道，可以读取和写入数据流。它
+将数据安全地存储在分布式、可复制、容错的集群中。
 
-To use the **Apache Kafka** {% term integration %} in your installation, add the following to your
-`configuration.yaml` file:
+要在您的安装中使用 **Apache Kafka** {% term integration %}，请在您的
+`configuration.yaml` 文件中添加以下内容：
 
 ```yaml
 apache_kafka:
@@ -22,64 +22,64 @@ apache_kafka:
 
 {% configuration %}
 ip_address:
-  description: The IP address or hostname of an Apache Kafka cluster.
+  description: Apache Kafka 集群的 IP 地址或主机名。
   required: true
   type: string
 port:
-  description: The port to use.
+  description: 要使用的端口。
   required: true
   type: integer
 username:
-  description: The username of Apache Kafka cluster for SASL authentication. Required with `SASL_SSL` security protocol only.
+  description: Apache Kafka 集群用于 SASL 身份验证的用户名。仅在使用 `SASL_SSL` 安全协议时需要。
   required: false
   type: string
 password:
-  description: The password of Apache Kafka cluster for SASL authentication. Required with `SASL_SSL` security protocol only.
+  description: Apache Kafka 集群用于 SASL 身份验证的密码。仅在使用 `SASL_SSL` 安全协议时需要。
   required: false
   type: string
 security_protocol:
-  description: The security protocol used to communicate with brokers. Use `SSL` for secure or `SASL_SSL` for secure with SASL authentication. (only `SASL_PLAINTEXT` SASL mechanism is supported)
+  description: 用于与 broker 通信的安全协议。使用 `SSL` 表示安全连接，或使用 `SASL_SSL` 表示带 SASL 身份验证的安全连接。（仅支持 `SASL_PLAINTEXT` SASL 机制）
   required: false
   default: PLAINTEXT
   type: string
 topic:
-  description: The Kafka topic to send data to.
+  description: 要发送数据到的 Kafka 主题。
   required: true
   type: string
 filter:
-  description: Filters for entities to be included/excluded. ([Configure Filter](#configure-filter))
+  description: 用于包含/排除实体的过滤器。（[配置过滤器](#configure-filter)）
   required: false
   type: map
   keys:
     include_domains:
-      description: Domains to be included.
+      description: 要包含的域。
       required: false
       type: list
     include_entity_globs:
-      description: Include all entities matching a listed pattern.
+      description: 包含所有匹配所列模式的实体。
       required: false
       type: list
     include_entities:
-      description: Entities to be included.
+      description: 要包含的实体。
       required: false
       type: list
     exclude_domains:
-      description: Domains to be excluded.
+      description: 要排除的域。
       required: false
       type: list
     exclude_entity_globs:
-      description: Exclude all entities matching a listed pattern.
+      description: 排除所有匹配所列模式的实体。
       required: false
       type: list
     exclude_entities:
-      description: Entities to be excluded.
+      description: 要排除的实体。
       required: false
       type: list
 {% endconfiguration %}
 
-## Configure filter
+## 配置过滤器
 
-By default, no entity will be excluded. To limit which entities are being exposed to `Apache Kafka`, you can use the `filter` parameter.
+默认情况下，不会排除任何实体。要限制哪些实体被暴露给 `Apache Kafka`，您可以使用 `filter` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities

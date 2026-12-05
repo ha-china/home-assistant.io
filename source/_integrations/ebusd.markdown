@@ -1,17 +1,17 @@
 ---
-description: The ebusd integration allows the integration between eBUS heating system and Home Assistant.
+description: ebusd 集成可实现 eBUS 供暖系统与 Home Assistant 之间的集成。
 ha_release: 0.88
 ha_domain: ebusd
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Integration between the [ebusd](https://github.com/john30/ebusd/) daemon (used for communication with the eBUS heating systems), and Home Assistant. The ebusd integrations uses the sensor integration.
+[ebusd](https://github.com/john30/ebusd/) 守护进程（用于与 eBUS 供暖系统通信）与 Home Assistant 之间的集成。ebusd 集成使用 sensor 集成。
 
-## Configuration
+## 配置
 
-Enable the sensor by adding the following to your {% term "`configuration.yaml`" %} file.
+通过将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件来启用 sensor。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,112 +23,112 @@ ebusd:
 
 {% configuration %}
 host:
-  description: This is the IP address of your ebus daemon, e.g., `127.0.0.1`.
+  description: 这是你的 ebus 守护进程的 IP 地址，例如 `127.0.0.1`。
   required: true
   type: string
 circuit:
-  description: The heating circuit name to monitor, e.g., '700', 'ehp' or 'bai'.
+  description: 要监控的供暖回路名称，例如 '700'、'ehp' 或 'bai'。
   required: true
   type: string
 port:
-  description: The port your ebus daemon uses.
+  description: 你的 ebus 守护进程使用的端口。
   type: integer
   required: false
   default: 8888
 name:
-  description: The name to use when displaying this ebusd instance.
+  description: 显示此 ebusd 实例时使用的名称。
   type: string
   required: false
   default: ebusd
 monitored_conditions:
-  description: List of conditions to monitor. Note that not all monitored_conditions listed here can be supported by your circuit. This integration maps limited set of keys to circuit specific ebusd values.
+  description: 要监控的条件列表。请注意，此处列出的并非所有 monitored_conditions 都能被你的回路支持。此集成将一组有限的键映射到回路特定的 ebusd 值。
   type: list
   required: false
   keys:
     ActualFlowTemperatureDesired:
-      description: Heating circuit flow temperature desired.
+      description: 供暖回路目标供水温度。
     MaxFlowTemperatureDesired:
-      description: Heating circuit maximum flow temperature.
+      description: 供暖回路最高供水温度。
     MinFlowTemperatureDesired:
-      description: Heating circuit minimum flow temperature.
+      description: 供暖回路最低供水温度。
     PumpStatus:
-      description: Heating circuit pump status.
+      description: 供暖回路泵状态。
     HCSummerTemperatureLimit:
-      description: Heating circuit summer temperature limit.
+      description: 供暖回路夏季温度限值。
     HolidayTemperature:
-      description: Heating circuit holiday temperature.
+      description: 供暖回路假期温度。
     HWTemperature:
-      description: Hot water circuit actual temperature.
+      description: 热水回路实际温度。
     HWTemperatureDesired:
-      description: Hot water circuit desired temperature.
+      description: 热水回路目标温度。
     HWTimerMonday:
-      description: Hot water circuit monday timer.
+      description: 热水回路星期一定时器。
     HWTimerTuesday:
-      description: Hot water circuit tuesday timer.
+      description: 热水回路星期二定时器。
     HWTimerWednesday:
-      description: Hot water circuit wednesday timer.
+      description: 热水回路星期三定时器。
     HWTimerThursday:
-      description: Hot water circuit thursday timer.
+      description: 热水回路星期四定时器。
     HWTimerFriday:
-      description: Hot water circuit friday timer.
+      description: 热水回路星期五定时器。
     HWTimerSaturday:
-      description: Hot water circuit saturday timer.
+      description: 热水回路星期六定时器。
     HWTimerSunday:
-      description: Hot water circuit sunday timer.
+      description: 热水回路星期日定时器。
     WaterPressure:
-      description: Water pressure (bar).
+      description: 水压（bar）。
     Zone1RoomZoneMapping:
-      description: Room controller assignment zone 1.
+      description: 房间控制器分配区域 1。
     Zone1NightTemperature:
-      description: Heating circuit night temperature desired on zone 1.
+      description: 区域 1 的供暖回路目标夜间温度。
     Zone1DayTemperature:
-      description: Heating circuit day temperature desired on zone 1.
+      description: 区域 1 的供暖回路目标白天温度。
     Zone1HolidayTemperature:
-      description: Heating circuit holiday temperature desired on zone 1.
+      description: 区域 1 的供暖回路目标假期温度。
     Zone1RoomTemperature:
-      description: Actual room temperature on zone 1.
+      description: 区域 1 的实际房间温度。
     Zone1ActualRoomTemperatureDesired:
-      description: Actual room temperature desired on zone 1.
+      description: 区域 1 的目标实际房间温度。
     Zone1TimerMonday:
-      description: Heating circuit monday timer on zone 1.
+      description: 区域 1 的供暖回路星期一定时器。
     Zone1TimerTuesday:
-      description: Heating circuit tuesday timer on zone 1.
+      description: 区域 1 的供暖回路星期二定时器。
     Zone1TimerWednesday:
-      description: Heating circuit wednesday timer on zone 1.
+      description: 区域 1 的供暖回路星期三定时器。
     Zone1TimerThursday:
-      description: Heating circuit thursday timer on zone 1.
+      description: 区域 1 的供暖回路星期四定时器。
     Zone1TimerFriday:
-      description: Heating circuit friday timer on zone 1.
+      description: 区域 1 的供暖回路星期五定时器。
     Zone1TimerSaturday:
-      description: Heating circuit saturday timer on zone 1.
+      description: 区域 1 的供暖回路星期六定时器。
     Zone1TimerSunday:
-      description: Heating circuit sunday timer on zone 1.
+      description: 区域 1 的供暖回路星期日定时器。
     Zone1OperativeMode:
-      description: Heating circuit operative mode (on/off/day/night).
+      description: 供暖回路运行模式（开/关/白天/夜间）。
     ContinuosHeating:
-      description: Continuous heating.
+      description: 持续供暖。
     PowerEnergyConsumptionLastMonth:
-      description: Power energy consumption from last month.
+      description: 上个月的电能消耗。
     PowerEnergyConsumptionThisMonth:
-      description: Power energy consumption from the actual month.
+      description: 当月的电能消耗。
     HotWaterTemperature:
-      description: Hot water circuit temperature.
+      description: 热水回路温度。
     StorageTemperature:
-      description: Boiler temperature.
+      description: 锅炉温度。
     DesiredStorageTemperature:
-      description: Target boiler temperature.
+      description: 目标锅炉温度。
     OutdoorsTemperature:
-      description: Temperature used for weather dependent calculations.
+      description: 用于天气相关计算的温度。
     AverageIgnitionTime:
-      description: Average flame ignition time (seconds).
+      description: 平均火焰点火时间（秒）。
     MaximumIgnitionTime:
-      description: Maximum flame ignition time (seconds).
+      description: 最大火焰点火时间（秒）。
     MinimumIgnitionTime:
-      description: Minimum flame ignition time (seconds).
+      description: 最小火焰点火时间（秒）。
     ReturnTemperature:
-      description: Temperature returned into heater from water circuit.
+      description: 从水回路返回加热器的温度。
     DesiredFlowTemperature:
-      description: Target heat temperature.
+      description: 目标供热温度。
     FlowTemperature:
-      description: Out temperature.
+      description: 出水温度。
 {% endconfiguration %}

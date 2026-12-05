@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate Bang & Olufsen devices into Home Assistant.
+description: 将 Bang & Olufsen 设备集成到 Home Assistant 的说明。
 ha_release: 2024.2
 ha_domain: bang_olufsen
 ---
 
-The **Bang & Olufsen** {% term integration %} enables control of some of the features of certain [Bang & Olufsen](https://www.bang-olufsen.com/) devices through Home Assistant.
+**Bang & Olufsen** {% term integration %} 集成可通过 Home Assistant 控制某些 [Bang & Olufsen](https://www.bang-olufsen.com/) 设备的部分功能。
 
-## Compatible devices
+## 兼容设备
 
-Devices that have been tested and _should_ work without any trouble are:
+经过测试且_应该_能正常工作的设备包括：
 
 - [Beoconnect Core](https://www.bang-olufsen.com/en/dk/accessories/beoconnect-core)
 - [Beolab 8](https://www.bang-olufsen.com/en/dk/speakers/beolab-8)
@@ -21,51 +21,51 @@ Devices that have been tested and _should_ work without any trouble are:
 - [Beosound Level](https://www.bang-olufsen.com/en/dk/speakers/beosound-level)
 - [Beosound Premiere](https://www.bang-olufsen.com/en/dk/soundbars/beosound-premiere)
 - [Beosound Theatre](https://www.bang-olufsen.com/en/dk/soundbars/beosound-theatre)
-- [Beoremote One](https://www.bang-olufsen.com/en/dk/accessories/beoremote-one) through paired devices
+- [Beoremote One](https://www.bang-olufsen.com/en/dk/accessories/beoremote-one)（通过已配对的设备）
 
-and any other [Mozart](https://support.bang-olufsen.com/hc/en-us/articles/24766979863441-Which-platform-is-my-Connected-Audio-product-based-on) based products. This means all [Connected Speakers](https://www.bang-olufsen.com/en/dk/story/connected-speakers) that have been launched after 2020.
+以及任何其他基于 [Mozart](https://support.bang-olufsen.com/hc/en-us/articles/24766979863441-Which-platform-is-my-Connected-Audio-product-based-on) 的产品。这意味着所有 2020 年之后发布的 [Connected Speakers](https://www.bang-olufsen.com/en/dk/story/connected-speakers)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 IP Address:
-  description: The IP address of your device. Can be found by navigating to the device on the [Bang & Olufsen app](https://www.bang-olufsen.com/en/dk/story/apps) and selecting `Settings` → `About` → `IP address`.
+  description: 设备的 IP 地址。可以在 [Bang & Olufsen 应用](https://www.bang-olufsen.com/en/dk/story/apps)中导航到该设备并选择 `Settings` → `About` → `IP address` 找到。
 Device model:
-  description: The model name of your Bang & Olufsen device. This is used to determine some capabilities of the device. If the device is not in the list yet, choose a product similar to yours.
+  description: Bang & Olufsen 设备的型号名称。用于确定设备的部分功能。如果设备尚未在列表中，请选择与您的产品类似的产品。
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The **Bang & Olufsen** integration uses the [Mozart API](https://bang-olufsen.github.io/mozart-open-api), which is a local REST API with a WebSocket notification channel for immediate state information such as media metadata, playback progress, and volume. The only exception is that the repeat and shuffle controls are polled every 30 seconds.
+**Bang & Olufsen** 集成使用 [Mozart API](https://bang-olufsen.github.io/mozart-open-api)，这是一个本地 REST API，带有 WebSocket 通知通道，可即时获取媒体元数据、播放进度和音量等状态信息。唯一的例外是重复播放和随机播放控件每 30 秒轮询一次。
 
-## Supported features
+## 支持的功能
 
-Currently, for each added physical device, a single device is created that includes a `media_player` entity and, if available, `event` entities.
+目前，每添加一台物理设备，都会创建一个设备，其中包含一个 `media_player` 实体，以及（如果可用）`event` 实体。
 
-### Media player
+### 媒体播放器
 
-Several features are available through the media player entity:
+通过媒体播放器实体可以使用多项功能：
 
-- See current metadata, progress, volume, and more.
-- Control next/previous, play/pause, shuffle/repeat settings, volume, sound mode, audio and video sources, and more.
-- Play various media through the [media player play media action](#playing-media).
-- Control multiroom audio through [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom):
-  - Control with Home Assistant media_player grouping.
-  - Monitor current [Beolink state](#beolink) through media player properties.
-  - Dedicated [Beolink actions](#beolink-multiroom) have been defined to provide further control:
-    - Connect or expand to [ASE](https://support.bang-olufsen.com/hc/en-us/articles/24766979863441-Which-platform-is-my-Connected-Audio-product-based-on) products not available in Home Assistant.
-    - Expand sessions to all discovered devices.
-    - Connect to, expand to or unexpand devices.
-    - Set all connected Beolink devices to standby.
+- 查看当前元数据、进度、音量等。
+- 控制下一个/上一个、播放/暂停、随机/重复设置、音量、声音模式、音频和视频源等。
+- 通过[媒体播放器播放媒体动作](#playing-media)播放各种媒体。
+- 通过 [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) 控制多房间音频：
+  - 使用 Home Assistant 的 media_player 分组进行控制。
+  - 通过媒体播放器属性监控当前的 [Beolink 状态](#beolink)。
+  - 已定义专用的 [Beolink 动作](#beolink-multiroom)以提供更多控制：
+    - 连接或扩展到 Home Assistant 中不可用的 [ASE](https://support.bang-olufsen.com/hc/en-us/articles/24766979863441-Which-platform-is-my-Connected-Audio-product-based-on) 产品。
+    - 将会话扩展到所有已发现的设备。
+    - 连接到、扩展到或取消扩展设备。
+    - 将所有已连接的 Beolink 设备设为待机。
 
-### Events
+### 事件
 
-#### Mozart device controls
+#### Mozart 设备控件
 
-Event entities are created for each of the available physical controls on your device. These controls usually have their own behaviors, so using them for automations is not always ideal.
-Available event entities:
+会为设备上每个可用的物理控件创建事件实体。这些控件通常有自己的行为，因此将它们用于自动化并不总是理想的选择。
+可用的事件实体：
 
-- Bluetooth (Not available on Beosound Premiere)
+- Bluetooth（Beosound Premiere 上不可用）
 - Microphone
 - Next
 - Play / Pause
@@ -76,110 +76,110 @@ Available event entities:
 - Previous
 - Volume
 
-All of these event entities support the following event types:
+所有这些事件实体都支持以下事件类型：
 
-- Release of short press
-- Long press
-- Release of long press
-- Very long press
-- Release of very long press
+- 短按释放
+- 长按
+- 长按释放
+- 超长按
+- 超长按释放
 
-##### Button variations
+##### 按钮差异
 
-Many devices have the same button layout, but not all of them. These are the differences:
+许多设备具有相同的按钮布局，但并非所有设备都如此。以下是差异：
 
-- The [Beoconnect Core](https://www.bang-olufsen.com/en/dk/accessories/beoconnect-core) does not support device controls.
-- The [Beosound A9 5th gen](https://www.bang-olufsen.com/en/dk/speakers/beosound-a9) and the [Beosound Premiere](https://www.bang-olufsen.com/en/dk/soundbars/beosound-premiere) do not have Bluetooth or Microphone buttons
-- The [Beosound A5](https://www.bang-olufsen.com/en/dk/speakers/beosound-a5) does not have a Microphone button
+- [Beoconnect Core](https://www.bang-olufsen.com/en/dk/accessories/beoconnect-core) 不支持设备控件。
+- [Beosound A9 5th gen](https://www.bang-olufsen.com/en/dk/speakers/beosound-a9) 和 [Beosound Premiere](https://www.bang-olufsen.com/en/dk/soundbars/beosound-premiere) 没有 Bluetooth 或 Microphone 按钮
+- [Beosound A5](https://www.bang-olufsen.com/en/dk/speakers/beosound-a5) 没有 Microphone 按钮
 
 #### Beoremote One
 
-A Home Assistant device is created for each paired Beoremote One via their paired Mozart device. Event entities are created for each of the compatible keys on the remote. These event entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+每台通过其配对的 Mozart 设备配对的 Beoremote One 都会创建一个 Home Assistant 设备。会为遥控器上每个兼容的按键创建事件实体。这些事件实体[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-Beoremote One devices are automatically added as they are detected.
+Beoremote One 设备在被检测到时会自动添加。
 
-##### Triggering events
+##### 触发事件
 
-There are 4 different types of key events:
+共有 4 种不同类型的按键事件：
 
-- Control functions
-- Control keys
-- Light functions
-- Light keys
+- Control 功能
+- Control 按键
+- Light 功能
+- Light 按键
 
-Functions can be accessed by pressing the `Right` key while either `Control` or `Light` are highlighted and can be triggered by pressing `Select`.
+在 `Control` 或 `Light` 高亮显示时按下 `Right` 按键即可访问功能，并可通过按下 `Select` 触发。
 
-Keys can be triggered by pressing the `Select` key while either `Control` or `Light` are highlighted, and then pressing one of the compatible keys. The `Select` press can also be skipped, by simply pressing one of the compatible keys while the desired submenu is highlighted.
+在 `Control` 或 `Light` 高亮显示时按下 `Select` 按键，然后按下其中一个兼容按键即可触发按键。也可以跳过 `Select` 按键，直接在所需子菜单高亮显示时按下其中一个兼容按键。
 
-Each of these triggers have two different event states:
+每个触发器都有两种不同的事件状态：
 
 - key_press
 - key_release
 
-In total, this amounts to 90 different remote key Event entities per remote.
+总计，每个遥控器共有 90 个不同的遥控按键事件实体。
 
-##### Configuring light and control functions
+##### 配置 Light 和 Control 功能
 
-Several functions are available on the Beoremote One. These are available as `function` 1-17 for the **Light** submenu and 1-27 for the **Control** submenu.
+Beoremote One 上提供了多项功能。这些功能在 **Light** 子菜单中为 `function` 1-17，在 **Control** 子菜单中为 1-27。
 
-Only a subset of these functions are enabled by default. Change settings for the **Control** and **Light** submenus following these steps:
+默认情况下仅启用其中一部分功能。按照以下步骤更改 **Control** 和 **Light** 子菜单的设置：
 
-- Press up and select the name of the currently selected paired device. This will show a list of the paired devices.
-- Select **Beovision**
-- Navigate to **Settings** > **Advanced** > **Light menu** / **Control menu**.
-  - Use the **Show** setting to change which functions are visible.
-  - Use the **Rename** setting to rename the visible functions.
-  - Use the **Move** setting to reorder the visible functions.
+- 向上按并选择当前已选配对设备的名称。这将显示已配对设备的列表。
+- 选择 **Beovision**
+- 导航到 **Settings** > **Advanced** > **Light menu** / **Control menu**。
+  - 使用 **Show** 设置更改哪些功能可见。
+  - 使用 **Rename** 设置重命名可见的功能。
+  - 使用 **Move** 设置对可见的功能重新排序。
 
-The function names are not available to the Mozart device, so enable [debug logging](#diagnostics-and-troubleshooting) and trigger functions to see what function IDs are associated with which functions on the remote.
+功能名称对 Mozart 设备不可用，因此请启用[调试日志](#diagnostics-and-troubleshooting)并触发功能，以查看哪些功能 ID 与遥控器上的哪些功能相关联。
 
-### Sensor
+### 传感器
 
-#### Mozart battery level
+#### Mozart 电池电量
 
-Mozart devices that have a built-in battery, such as the [Beosound A5](https://www.bang-olufsen.com/en/dk/speakers/beosound-a5) and [Beosound Level](https://www.bang-olufsen.com/en/dk/speakers/beosound-level), will have a battery level sensor.
+带有内置电池的 Mozart 设备，例如 [Beosound A5](https://www.bang-olufsen.com/en/dk/speakers/beosound-a5) 和 [Beosound Level](https://www.bang-olufsen.com/en/dk/speakers/beosound-level)，将具有电池电量传感器。
 
-#### Beoremote One battery level
+#### Beoremote One 电池电量
 
-Any paired Beoremote One remotes will have an associated battery level sensor. Battery level reporting from the remote is currently not very accurate, but can still be useful.
+任何已配对的 Beoremote One 遥控器都将具有关联的电池电量传感器。目前遥控器的电池电量报告不太准确，但仍然有用。
 
-### Binary sensor
+### 二进制传感器
 
-#### Mozart battery charging
+#### Mozart 电池充电
 
-Mozart devices that have a built-in battery, such as the [Beosound A5](https://www.bang-olufsen.com/en/dk/speakers/beosound-a5) and [Beosound Level](https://www.bang-olufsen.com/en/dk/speakers/beosound-level), have a battery charging binary sensor.
+带有内置电池的 Mozart 设备，例如 [Beosound A5](https://www.bang-olufsen.com/en/dk/speakers/beosound-a5) 和 [Beosound Level](https://www.bang-olufsen.com/en/dk/speakers/beosound-level)，具有电池充电二进制传感器。
 
-## Limitations
+## 限制
 
-Currently, some features of the Mozart platform are not available through the [public API](https://github.com/bang-olufsen/mozart-open-api). Some may become available at a later point, but until then the [Bang & Olufsen App](https://www.bang-olufsen.com/en/dk/story/apps) can be used to configure these settings and features:
+目前，Mozart 平台的某些功能无法通过[公开 API](https://github.com/bang-olufsen/mozart-open-api) 使用。有些功能以后可能会可用，但在那之前，可以使用 [Bang & Olufsen 应用](https://www.bang-olufsen.com/en/dk/story/apps)来配置这些设置和功能：
 
-- Creating timers and alarms
-- Retrieving detailed alarm and timer information
+- 创建定时器和闹钟
+- 获取详细的闹钟和定时器信息
 
-And more app-centric features such as:
+以及更多以应用为中心的功能，例如：
 
-- Creating presets
-- Creating listening positions
-- Creating sound modes
-- Creating stereo pairs
-- Adjusting specific sound settings
-- Pairing remotes
+- 创建预设
+- 创建聆听位置
+- 创建声音模式
+- 创建立体声配对
+- 调整特定声音设置
+- 配对遥控器
 
 ### Beoremote One
 
-Several remote controls can be paired to the same Mozart device and are still created as Home Assistant devices and Event entities. These remote controls will trigger the same WebSocket notification, meaning that a press on remote A will also trigger Remote B's associated Event entity.
+多个遥控器可以配对到同一台 Mozart 设备，并且仍会创建为 Home Assistant 设备和事件实体。这些遥控器会触发相同的 WebSocket 通知，这意味着在遥控器 A 上按键也会触发遥控器 B 的关联事件实体。
 
-This has the benefit of being able to trigger automations mapped to remote A with remote B, but also means that each Mozart device _only_ supports the 90 Event entities that a single remote provides.
+这样做的好处是可以用遥控器 B 触发映射到遥控器 A 的自动化，但也意味着每台 Mozart 设备_仅_支持单个遥控器提供的 90 个事件实体。
 
 {% include integrations/actions.md %}
 
-## Playing media
+## 播放媒体
 
-The Bang & Olufsen integration supports different playback types in the `media_player.play_media` action: playback from URL, activating a favorite, playback from a local file, playing a radio station, activating a Deezer flow and Deezer playlists, albums, tracks, and playing files and text-to-speech (TTS) as an overlay.
+Bang & Olufsen 集成在 `media_player.play_media` 动作中支持不同的播放类型：从 URL 播放、激活收藏、从本地文件播放、播放电台、激活 Deezer flow 以及 Deezer 播放列表、专辑和曲目，以及以叠加方式播放文件和文本转语音（TTS）。
 
-### Playback examples
+### 播放示例
 
-Playing [DR P1](https://www.dr.dk/lyd/p1) from a URL:
+从 URL 播放 [DR P1](https://www.dr.dk/lyd/p1)：
 
 ```yaml
 action: media_player.play_media
@@ -190,7 +190,7 @@ data:
   media_content_id: http://live-icy.dr.dk/A/A03H.mp3
 ```
 
-Activating the first favourite:
+激活第一个收藏：
 
 ```yaml
 action: media_player.play_media
@@ -201,7 +201,7 @@ data:
   media_content_id: 1
 ```
 
-Playing a local file:
+播放本地文件：
 
 ```yaml
 action: media_player.play_media
@@ -212,7 +212,7 @@ data:
   media_content_type: music
 ```
 
-Playing a radio station:
+播放电台：
 
 ```yaml
 action: media_player.play_media
@@ -223,7 +223,7 @@ data:
   media_content_type: radio
 ```
 
-Playing a Deezer flow. Optionally define a Deezer user ID:
+播放 Deezer flow。可选定义 Deezer 用户 ID：
 
 ```yaml
 action: media_player.play_media
@@ -236,7 +236,7 @@ data:
     id: 1234567890
 ```
 
-Playing a Deezer playlist. Optionally define starting position for the playlist:
+播放 Deezer 播放列表。可选定义播放列表的起始位置：
 
 ```yaml
 action: media_player.play_media
@@ -249,7 +249,7 @@ data:
     start_from: 123
 ```
 
-Playing a Deezer album. Optionally define starting position for the album:
+播放 Deezer 专辑。可选定义专辑的起始位置：
 
 ```yaml
 action: media_player.play_media
@@ -262,7 +262,7 @@ data:
     start_from: 123
 ```
 
-Playing a Deezer track:
+播放 Deezer 曲目：
 
 ```yaml
 action: media_player.play_media
@@ -273,7 +273,7 @@ data:
   media_content_id: 1234567890
 ```
 
-Playing a Tidal playlist. Optionally define starting position for the playlist:
+播放 Tidal 播放列表。可选定义播放列表的起始位置：
 
 ```yaml
 action: media_player.play_media
@@ -286,7 +286,7 @@ data:
     start_from: 123
 ```
 
-Playing a Tidal album. Optionally define starting position for the album:
+播放 Tidal 专辑。可选定义专辑的起始位置：
 
 ```yaml
 action: media_player.play_media
@@ -299,7 +299,7 @@ data:
     start_from: 123
 ```
 
-Playing a Tidal track:
+播放 Tidal 曲目：
 
 ```yaml
 action: media_player.play_media
@@ -310,22 +310,22 @@ data:
   media_content_id: 123456789
 ```
 
-#### Overlay
+#### 叠加
 
-Interrupts currently playing media to play an audio message.
+中断当前正在播放的媒体以播放音频消息。
 
-To use the Bang & Olufsen Cloud TTS, use `overlay_tts` as the `media_content_type` and enter a message into the `media_content_id` field.
-Bang & Olufsen Cloud TTS messages are limited to 100 unique messages a day and are cached for 24 hours.
+要使用 Bang & Olufsen Cloud TTS，请将 `overlay_tts` 用作 `media_content_type`，并在 `media_content_id` 字段中输入消息。
+Bang & Olufsen Cloud TTS 消息每天限制为 100 条唯一消息，并缓存 24 小时。
 
-Extra keys available:
+可用的额外键：
 
-- `overlay_absolute_volume`: Specify an absolute volume for the overlay.
-- `overlay_offset_volume`: Specify a volume offset to be added to the current volume level.
-- `overlay_tts_language`: Specify the language used for text-to-speech. Uses the BCP 47 standard. The default is `en-us`.
+- `overlay_absolute_volume`：为叠加指定绝对音量。
+- `overlay_offset_volume`：指定要添加到当前音量级别的音量偏移量。
+- `overlay_tts_language`：指定用于文本转语音的语言。使用 BCP 47 标准。默认值为 `en-us`。
 
-##### Examples
+##### 示例
 
-Playing a local file with an absolute volume as an overlay:
+以绝对音量叠加播放本地文件：
 
 ```yaml
 action: media_player.play_media
@@ -339,7 +339,7 @@ data:
     overlay_absolute_volume: 60
 ```
 
-Playing a Bang & Olufsen Cloud TTS message with an offset volume (as TTS messages can be quiet):
+以偏移音量播放 Bang & Olufsen Cloud TTS 消息（因为 TTS 消息可能音量较小）：
 
 ```yaml
 action: media_player.play_media
@@ -353,7 +353,7 @@ data:
     overlay_offset_volume: 10
 ```
 
-Playing a Bang & Olufsen Cloud TTS message with a local language:
+以本地语言播放 Bang & Olufsen Cloud TTS 消息：
 
 ```yaml
 action: media_player.play_media
@@ -367,38 +367,37 @@ data:
     overlay_tts_language: da-dk
 ```
 
-## Beolink multiroom
+## Beolink 多房间
 
-[Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) is Bang & Olufsen's multiroom audio solution. This integration supports Home Assistant's `media_player` grouping, but to fully benefit from Beolink, such as joining legacy devices that are not added to Home Assistant, the integration provides dedicated actions.
+[Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) 是 Bang & Olufsen 的多房间音频解决方案。此集成支持 Home Assistant 的 `media_player` 分组，但要充分受益于 Beolink（例如加入未添加到 Home Assistant 的旧设备），该集成提供了专用动作。
 
-Attempting to run an invalid Beolink action results in either a Home Assistant error or an audible error indication from your device.
+尝试运行无效的 Beolink 动作会导致 Home Assistant 错误，或设备发出可听见的错误提示。
 
+## 自动化
 
-## Automations
+从设备接收到的 WebSocket 通知会作为事件在 Home Assistant 中触发。可以通过监听 `bang_olufsen_websocket_event` 事件类型来接收这些事件，其中可以使用 `device_id` 或 `serial_number` 来区分设备。
 
-WebSocket notifications received from the device are fired as events in Home Assistant. These can be received by listening to `bang_olufsen_websocket_event` event types, where `device_id` or `serial_number` can be used to differentiate devices.
+### 获取 Deezer URI
 
-### Getting Deezer URIs
+要查找 Deezer 播放列表、专辑 URI 以及用于 Deezer flow 的用户 ID，需要访问 Deezer 网站。导航到某张专辑时，URL 类似于：<https://www.deezer.com/en/album/ALBUM_ID>，需要将其转换为：`album:ALBUM_ID`，播放列表也一样，其格式为：`playlist:PLAYLIST_ID`。
 
-To find Deezer playlist, album URIs, and user IDs for Deezer flows, the Deezer website has to be accessed. When navigating to an album, the URL will look something like: <https://www.deezer.com/en/album/ALBUM_ID>, and this needs to be converted to: `album:ALBUM_ID` and the same applies to playlists, which have the format: `playlist:PLAYLIST_ID`.
+Deezer 用户 ID 可以在 <https://www.deezer.com/en/profile/USER_ID> 找到，方法是在网页浏览器中选择当前用户。
 
-Deezer user IDs can be found at <https://www.deezer.com/en/profile/USER_ID> by selecting the active user in a web browser.
+此外，当前播放曲目的 Deezer ID 可以在 `media_player` 实体的 `media_content_id` 属性中找到。
 
-Additionally, Deezer IDs for currently playing tracks can be found in the `media_content_id` attribute in the `media_player` entity.
+### 获取 Tidal URI
 
-### Getting Tidal URIs
+Tidal 播放列表、专辑 URI 和曲目 ID 可通过 Tidal 网站获取。导航到某张专辑时，URL 类似于 <https://listen.tidal.com/album/ALBUM_ID/>，需要将其转换为 `album:ALBUM_ID`。播放列表也一样，其格式为 `playlist:PLAYLIST_ID`。单个曲目可以通过分享曲目并选择 `Copy track link` 方式找到，这会生成一个格式为 <https://tidal.com/browse/track/TRACK_ID?u> 的链接，可以通过提取曲目 ID `TRACK_ID` 来播放。
 
-Tidal playlists, album URIs and track IDs are available via the Tidal website. When navigating to an album, the URL will look something like <https://listen.tidal.com/album/ALBUM_ID/>, and this needs to be converted to `album:ALBUM_ID`. The same applies to playlists, which have the format `playlist:PLAYLIST_ID`. Individual tracks can be found by sharing the track and selecting the `Copy track link` method, which should yield a link of the format <https://tidal.com/browse/track/TRACK_ID?u>, this can be played by extracting the track id `TRACK_ID`.
+此外，当前播放曲目的 Tidal ID 可以在 `media_player` 实体的 `media_content_id` 属性中找到。
 
-Additionally, Tidal IDs for currently playing tracks can be found in the `media_content_id` attribute in the `media_player` entity.
+### 获取 B&O 电台 ID
 
-### Getting B&O Radio station IDs
-
-Radio station IDs for currently playing stations can be found in the `media_content_id` attribute in the `media_player` entity.
+当前播放电台的电台 ID 可以在 `media_player` 实体的 `media_content_id` 属性中找到。
 
 ### Beolink
 
-Discovered devices and devices in an active Beolink experience are available in the properties of the media_player entity. A device is represented by its friendly name and JID, used for connecting devices.
+已发现的设备和处于活动 Beolink 体验中的设备可在 media_player 实体的属性中查看。设备由其友好名称和 JID 表示，JID 用于连接设备。
 
 ```yaml
 beolink:
@@ -408,25 +407,25 @@ beolink:
   peers: Beolink peers (if available)
 ```
 
-## Diagnostics and troubleshooting
+## 诊断与故障排除
 
-The **Bang & Olufsen** integration supports [Home Assistant debug logs and diagnostics](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics).
-Where all received WebSocket events are provided through debug logs and the following is provided in the diagnostics:
+**Bang & Olufsen** 集成支持 [Home Assistant 调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
+所有接收到的 WebSocket 事件都通过调试日志提供，诊断中提供以下内容：
 
-- Config entry
-- Mozart device
-  - WebSocket connection state
-  - Media player state
-  - Button Event states (if available)
-  - Battery level sensor (if available)
-  - Battery charging binary sensor (if available)
-- Beoremote One remotes (if available)
-  - Key Event states (if available)
-  - Overall status
-  - Battery level sensor (if available)
+- 配置条目
+- Mozart 设备
+  - WebSocket 连接状态
+  - 媒体播放器状态
+  - 按钮事件状态（如果可用）
+  - 电池电量传感器（如果可用）
+  - 电池充电二进制传感器（如果可用）
+- Beoremote One 遥控器（如果可用）
+  - 按键事件状态（如果可用）
+  - 整体状态
+  - 电池电量传感器（如果可用）
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

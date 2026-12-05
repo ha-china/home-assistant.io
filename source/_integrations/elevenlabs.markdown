@@ -1,81 +1,81 @@
 ---
-description: Instructions on how to set up ElevenLabs text-to-speech with Home Assistant.
+description: 关于如何在 Home Assistant 中设置 ElevenLabs 文本转语音的说明。
 ha_release: 2024.8
 ha_domain: elevenlabs
 ---
 
-The **ElevenLabs** {% term integrations %} adds support for [ElevenLabs](https://elevenlabs.io/) as text-to-speech to read a text with natural sounding voices and speech-to-text to convert speech into text.
+**ElevenLabs** {% term integrations %} 集成添加了对 [ElevenLabs](https://elevenlabs.io/) 的支持，可用作文本转语音（以自然的声音朗读文本）以及语音转文本（将语音转换为文本）。
 
-## Prerequisites
+## 前提条件
 
-- You need an ElevenLabs account to use this integration. A free account suffices for basic usage.
-- For custom voices or more quota you need a subscription.
-- You need your API key from the ElevenLabs website.
-- Your API key requires the following permissions:
-  - Text to Speech
-  - Speech to Text
-  - Voices (Read only)
-  - Models (Read only)
+- 使用此集成需要 ElevenLabs 账户。免费账户即可满足基本使用。
+- 如需自定义语音或更多配额，则需要订阅。
+- 你需要从 ElevenLabs 网站获取你的 API 密钥。
+- 你的 API 密钥需要以下权限：
+  - Text to Speech（文本转语音）
+  - Speech to Text（语音转文本）
+  - Voices（只读）
+  - Models（只读）
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "Your ElevenLabs API key. It needs the permissions listed under [Prerequisites](#prerequisites)."
+  description: "你的 ElevenLabs API 密钥。它需要具备[前提条件](#prerequisites)中列出的权限。"
 {% endconfiguration_basic %}
 
-### Text-to-speech
+### 文本转语音
 
-For an overview of which languages can be used, check the [complete list of supported languages](https://elevenlabs.io/languages).
+有关可以使用哪些语言的概览，请查看[支持语言的完整列表](https://elevenlabs.io/languages)。
 
-For a description of which voices are available for use, check your VoiceLab voices.
+有关哪些语音可供使用的说明，请查看你的 VoiceLab 语音。
 
-To see the available models and their benefits, check the [models documentation](https://elevenlabs.io/docs/speech-synthesis/models).
+要查看可用模型及其优势，请查看[模型文档](https://elevenlabs.io/docs/speech-synthesis/models)。
 
-### Speech-to-text
+### 语音转文本
 
-An overview of supported languages is available at [complete list of supported languages](https://elevenlabs.io/docs/capabilities/speech-to-text#supported-languages).
+支持语言的概览可在[支持语言的完整列表](https://elevenlabs.io/docs/capabilities/speech-to-text#supported-languages)中查看。
 
-List of models and their capabilities can be determined at [models documentation](https://elevenlabs.io/docs/capabilities/speech-to-text#models).
+模型列表及其功能可在[模型文档](https://elevenlabs.io/docs/capabilities/speech-to-text#models)中确定。
 
-## Using ElevenLabs text-to-speech in automations
+## 在自动化中使用 ElevenLabs 文本转语音
 
-To use ElevenLabs text-to-speech from an automation or a script, use the [**Speak**](/actions/tts.speak/) action and select your ElevenLabs text-to-speech entity as the target. The entity is named ElevenLabs by default.
+要在自动化或脚本中使用 ElevenLabs 文本转语音，请使用 [**Speak**](/actions/tts.speak/) 动作，并选择你的 ElevenLabs 文本转语音实体（entity）作为目标。该实体默认命名为 ElevenLabs。
 
-You can set ElevenLabs-specific `voice` and `model` options in the action's **Options** field. For supported options, see [Configuration](#configuration).
+你可以在动作的 **Options** 字段中设置 ElevenLabs 特有的 `voice` 和 `model` 选项。有关支持的选项，请参阅[配置](#configuration)。
 
-### Configuration
+### 配置
 
-Below settings can be configured in the options of the integration and in the `options` parameter of the `tts.speak` service.
+以下设置可以在集成的选项中以及 `tts.speak` 服务的 `options` 参数中进行配置。
 
 {% configuration %}
 
 voice:
-  description: "Voice ID for the ElevenLabs voice to use. Will override the default voice of the entity!"
+  description: "要使用的 ElevenLabs 语音的 Voice ID。将覆盖实体的默认语音！"
   required: false
   type: string
 model:
-  description: "Model ID for the text-to-speech model to use. Will override the default model of the entity!"
+  description: "要使用的文本转语音模型的 Model ID。将覆盖实体的默认模型！"
   required: false
   type: string
 Speech-to-text model:
-  description: "Model ID for the speech-to-text model to use. Will override the default model of the entity!"
+  description: "要使用的语音转文本模型的 Model ID。将覆盖实体的默认模型！"
   required: false
   type: string
 Auto-detect language:
-  description: "Should speech-to-text auto-detect the language spoken, overrides the language selected in voice assistant!"
+  description: "是否让语音转文本自动检测所使用的语言，将覆盖语音助手中选择的语言！"
   required: false
   type: boolean
   default: false
 
 {% endconfiguration %}
 
-For more information about using text-to-speech with Home Assistant and more details on all the options it provides, see the [TTS documentation](/integrations/tts/).
+有关在 Home Assistant 中使用文本转语音的更多信息以及所有可用选项的更多详情，请参阅 [TTS 文档](/integrations/tts/)。
 
-For more information about using speech-to-text with Home Assistant and more details on all the options it provides, see the [STT documentation](/integrations/stt/).
+有关在 Home Assistant 中使用语音转文本的更多信息以及所有可用选项的更多详情，请参阅 [STT 文档](/integrations/stt/)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

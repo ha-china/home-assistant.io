@@ -1,8 +1,8 @@
 ---
-title: "Enable camera motion detection"
+title: "启用摄像头移动侦测"
 action: camera.enable_motion_detection
 domain: camera
-description: "Enables the motion detection of a camera."
+description: "启用摄像头的移动侦测。"
 related_actions:
   - camera.disable_motion_detection
   - camera.turn_on
@@ -12,27 +12,27 @@ related_actions:
   - camera.play_stream
 ---
 
-Use this action to enable motion detection on a camera, for example to start watching for movement when you leave home. Not all cameras support this action. Check the documentation of the integration that provides your camera.
+使用此动作（action）启用摄像头的移动侦测，例如在您离家时开始监视移动。并非所有摄像头都支持此动作。请查阅为您的摄像头提供支持的集成（integration）的文档。
 
 {% include actions/ui_header.md %}
 
-To enable motion detection from an automation or a script:
+要从自动化（automation）或脚本（script）中启用移动侦测：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the camera you want to set.
-6. From the actions shown for that target, select **Enable camera motion detection**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（target）](#targets)），选择您要设置的摄像头。
+6. 从该目标显示的动作中，选择 **Enable camera motion detection**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+此动作除了目标之外没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `camera.enable_motion_detection`. A basic example looks like this:
+在 YAML 中，此动作引用为 `camera.enable_motion_detection`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -41,29 +41,29 @@ action: |
     entity_id: camera.living_room_camera
 {% endexample %}
 
-This enables motion detection on `camera.living_room_camera`.
+这将在 `camera.living_room_camera` 上启用移动侦测。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除了目标之外没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with camera entities, and only with cameras that support motion detection.
+- 此动作仅适用于摄像头实体（entity），且仅适用于支持移动侦测的摄像头。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: enable motion detection when everyone leaves
+### 自动化：当所有人离开时启用移动侦测
 
-Turn on a camera's motion detection when the last person leaves home.
+当最后一个人离开家时，开启摄像头的移动侦测。
 
-- **Trigger**: State changed: Person changes to not_home
-- **Action**: Enable camera motion detection
-  - **Target**: Living room camera
+- **触发器**：状态（state）已更改：Person 更改为 not_home
+- **动作**：启用摄像头移动侦测
+  - **目标**：客厅摄像头
 
 {% details "Show example YAML" %}
 

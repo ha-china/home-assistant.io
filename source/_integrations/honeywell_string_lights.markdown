@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate Honeywell String Lights into Home Assistant.
+description: 有关如何将 Honeywell String Lights 集成到 Home Assistant 的说明。
 ha_release: 2026.5
 ha_domain: honeywell_string_lights
 ---
 
-The **Honeywell String Lights** {% term integration %} lets you control a Honeywell radio frequency (RF) remote-controlled string light set from Home Assistant.
+**Honeywell String Lights** {% term integration %}（集成）允许您从 Home Assistant 控制通过 Honeywell 射频（RF）遥控的灯串套装。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/radio_frequency_controlled.md %}
 
-The transmitter must support 433.92&nbsp;MHz OOK transmissions. For example, you can use an ESPHome device with an OOK transmitter.
+发射器必须支持 433.92&nbsp;MHz OOK 传输。例如，您可以使用带有 OOK 发射器的 ESPHome 设备。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Radio frequency transmitter:
-  description: "Select the RF transmitter that Home Assistant should use to control the lights. Only transmitters that support 433.92&nbsp;MHz OOK transmissions are shown."
+  description: "选择 Home Assistant 应用于控制灯光的射频发射器。仅显示支持 433.92&nbsp;MHz OOK 传输的发射器。"
 {% endconfiguration_basic %}
 
-## Assumed state
+## 假定状态
 
-Because RF transmission is a one-way broadcast, Home Assistant cannot confirm whether the lights actually turned on or off. The integration therefore uses the [assumed state](/integrations/light#assumed-state) pattern: the state is the last state Home Assistant set, and it is restored across restarts.
+由于射频传输是单向广播，Home Assistant 无法确认灯光是否真的被打开或关闭。因此该集成采用[假定状态](/integrations/light#assumed-state)模式：状态为 Home Assistant 最后设置的状态，并会在重启后恢复。
 
-## Supported devices
+## 支持的设备
 
-The integration has been tested with the Honeywell String Lights sold with a 433.92&nbsp;MHz OOK remote.
+该集成已使用随附 433.92&nbsp;MHz OOK 遥控器出售的 Honeywell String Lights 进行过测试。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

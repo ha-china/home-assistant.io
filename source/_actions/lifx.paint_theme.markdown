@@ -1,8 +1,8 @@
 ---
-title: "Paint theme"
+title: "绘制主题"
 action: lifx.paint_theme
 domain: lifx
-description: "Paints either a provided theme or custom palette across one or more LIFX lights."
+description: "在一个或多个 LIFX 灯上绘制提供的主题或自定义调色板。"
 related_actions:
   - lifx.effect_morph
   - lifx.effect_move
@@ -10,43 +10,43 @@ related_actions:
   - lifx.effect_stop
 ---
 
-Use this action to paint a set of colors across one or more LIFX lights in a single step. You pick one of the [predefined themes](/integrations/lifx/#themes), or supply your own palette of 2 to 16 colors. Unlike the effect actions, it paints a still arrangement of colors, and the lights hold it until something else changes them.
+使用此动作可在一步中向一个或多个 LIFX 灯绘制一组颜色。你可以选择一种[预定义主题](/integrations/lifx/#themes)，或提供你自己包含 2 到 16 种颜色的调色板。与效果动作不同，它会绘制静态的颜色排列，灯光会保持该排列，直到其他操作改变它们。
 
-This works well for setting a mood in a room, decorating for a holiday, or giving a group of lights a coordinated look without picking a color for each one. Lights that have several zones, such as LIFX Z, Lightstrip, Beam, Tile, and Candle, show the most of a theme, because the colors are spread across the zones of the light.
+这非常适合营造房间氛围、为节日装饰，或让一组灯光呈现协调的外观，而无需为每盏灯单独选择颜色。具有多个区域的灯，例如 LIFX Z、Lightstrip、Beam、Tile 和 Candle，最能展现主题，因为颜色会分布到灯光的各个区域。
 
 {% include actions/ui_header.md %}
 
-To paint a theme from an automation or a script:
+要从自动化或脚本绘制主题：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Paint theme**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Pick a value in **Theme**, or fill in **Palette** with your own colors. Use **Transition** to control how long the change takes.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **LIFX：绘制主题**。
+6. 选择要控制的对象。在 **按目标**（参见[目标](#targets)）下，选择 LIFX 灯光所在的区域（例如客厅或卧室）。你也可以选择楼层、设备、特定实体或标签。
+7. 在 **主题** 中选择一个值，或在 **调色板** 中填入你自己的颜色。使用 **过渡** 控制变化所需的时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Palette:
-  description: Your own list of 2 to 16 colors to paint across the target lights, each defined as hue (0 to 360), saturation (0 to 100), brightness (0 to 100), and Kelvin (1500 to 9000). Use this instead of a theme, not alongside one.
+调色板:
+  description: 你自己提供的 2 到 16 种颜色列表，用于绘制到目标灯光上，每种颜色均以色相（0 到 360）、饱和度（0 到 100）、亮度（0 到 100）和 Kelvin（1500 到 9000）定义。请使用此项代替主题，而不要与主题同时使用。
   required: false
-Theme:
-  description: A predefined color theme to paint. Use this instead of a palette, not alongside one. Defaults to `exciting`.
+主题:
+  description: 要绘制的预定义颜色主题。请使用此项代替调色板，而不要与调色板同时使用。默认为 `exciting`。
   required: false
-Transition:
-  description: How long the change takes, in seconds. Accepts a whole number between 0 and 3600, and defaults to 1.
+过渡:
+  description: 变化所需的时间，以秒为单位。接受 0 到 3600 之间的整数，默认为 1。
   required: false
-Power on:
-  description: Turn the lights on before the theme is painted. This is on by default. Turn it off to leave lights that are already off untouched.
+打开电源:
+  description: 在绘制主题之前打开灯光。默认开启。关闭此项可让已经关闭的灯光保持原状。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.paint_theme`. A basic example looks like this:
+在 YAML 中，将此动作称为 `lifx.paint_theme`。基本示例如下：
 
 {% example %}
 action: |
@@ -58,61 +58,61 @@ action: |
     transition: 2
 {% endexample %}
 
-This paints the `halloween` theme across the living room lights over two seconds.
+这会在两秒内将 `halloween` 主题绘制到客厅灯光上。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 palette:
-  description: Your own list of 2 to 16 colors to paint across the target lights, each defined as hue (0 to 360), saturation (0 to 100), brightness (0 to 100), and Kelvin (1500 to 9000). Can't be combined with a theme.
+  description: 你自己提供的 2 到 16 种颜色列表，用于绘制到目标灯光上，每种颜色均以色相（0 到 360）、饱和度（0 到 100）、亮度（0 到 100）和 Kelvin（1500 到 9000）定义。不能与主题组合使用。
   required: false
   type: list
 theme:
-  description: A predefined color theme to paint. Can't be combined with a palette. If you provide neither, the `exciting` theme is used.
+  description: 要绘制的预定义颜色主题。不能与调色板组合使用。如果两者都未提供，则使用 `exciting` 主题。
   required: false
   type: string
   default: exciting
 transition:
-  description: How long the change takes, in seconds. Accepts a whole number between 0 and 3600.
+  description: 变化所需的时间，以秒为单位。接受 0 到 3600 之间的整数。
   required: false
   type: integer
   default: 1
 power_on:
-  description: Turn the lights on before the theme is painted. Set to `false` to leave lights that are already off untouched.
+  description: 在绘制主题之前打开灯光。设置为 `false` 可让已经关闭的灯光保持原状。
   required: false
   type: boolean
   default: true
 {% endoptions_yaml %}
 
-## Available themes
+## 可用主题
 
-The [Themes](/integrations/lifx/#themes) section of the LIFX integration page lists every theme by category, along with the renamed and retired themes and their replacements.
+LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代项。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 须知
 
-- This action works with every LIFX light, not just the ones that support firmware effects. When you target lights by entity and none of them is a LIFX light, the action fails with the message "The targets of action lifx.paint_theme include no LIFX light". When you target an area, floor, device, or label that holds no LIFX light, nothing happens and no error is returned.
-- **Palette** and **Theme** are mutually exclusive. Setting both is rejected. If you set neither, the `exciting` theme is used.
-- Each palette color is a list of four numbers in the order hue, saturation, brightness, Kelvin. A palette needs at least 2 and at most 16 colors. A saturation or brightness of 1 or less is read as a fraction, so `0.5` and `50` both mean 50%, and `1` means 100%, not 1%.
-- Painting a theme is not an animation, so there is nothing to stop afterwards. To clear a running firmware effect first, use the [Stop effect](/actions/lifx.effect_stop/) action.
-- Every paint arranges the colors at random, even when you paint the same theme again. If you repaint a theme over and over with a long transition, the light drifts slowly from one arrangement to the next and looks animated. The action returns as soon as the colors are sent, so wait for the transition to finish before painting again. For an example, refer to [slowly drift through a theme](#automation-slowly-drift-through-a-theme-in-the-evening).
-- On multizone and matrix lights, the **Theme** select shows a theme painted by this action, for as long as the light still shows it. A custom palette leaves it unknown.
-- The same themes are also available on the [Move effect](/actions/lifx.effect_move/) and the [Morph effect](/actions/lifx.effect_morph/), and from the theme selector on the device page. To lay a theme out the way the LIFX app does, use the [Set mood](/actions/lifx.set_mood/) action.
+- 此动作适用于所有 LIFX 灯，而不仅仅是支持固件效果的灯。当你按实体定位灯光且其中没有 LIFX 灯时，该动作会失败并显示消息 "The targets of action lifx.paint_theme include no LIFX light"。当你定位的区域、楼层、设备或标签中不包含 LIFX 灯时，不会发生任何事，也不会返回错误。
+- **调色板** 和 **主题** 互斥。同时设置两者会被拒绝。如果两者都未设置，则使用 `exciting` 主题。
+- 每个调色板颜色都是一个包含四个数字的列表，顺序为色相、饱和度、亮度、Kelvin。调色板至少需要 2 种、最多 16 种颜色。饱和度或亮度小于等于 1 时会被视为小数比例，因此 `0.5` 和 `50` 都表示 50%，而 `1` 表示 100%，不是 1%。
+- 绘制主题不是动画，因此之后没有需要停止的内容。要首先清除正在运行的固件效果，请使用[停止效果](/actions/lifx.effect_stop/)动作。
+- 每次绘制都会随机排列颜色，即使你再次绘制同一主题也是如此。如果你使用较长的过渡反复重绘同一主题，灯光会缓慢地从一个排列漂移到下一个排列，看起来像在播放动画。颜色发送后该动作会立即返回，因此请等待过渡完成后再进行下一次绘制。有关示例，请参阅[傍晚时让主题缓慢漂移](#automation-slowly-drift-through-a-theme-in-the-evening)。
+- 在多区域和矩阵灯上，只要灯光仍显示该主题，**主题**选择器就会显示此动作绘制的主题。自定义调色板会使其显示为未知。
+- 相同的主题也可在[移动效果](/actions/lifx.effect_move/)和[变形效果](/actions/lifx.effect_morph/)中使用，并可从设备页面上的主题选择器中使用。要像 LIFX 应用那样布置主题，请使用[设置氛围](/actions/lifx.set_mood/)动作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: paint a warm theme in the living room at sunset
+### 自动化：日落时在客厅绘制暖色主题
 
-When the sun sets, ease the living room lights into the `warming` theme over ten seconds so the room shifts to an evening mood on its own.
+日落时，让客厅灯光在十秒内逐渐过渡到 `warming` 主题，使房间自行切换到夜晚氛围。
 
-- **Trigger**: Sunset
-- **Action**: LIFX: Paint theme
-  - **Target**: Living room (`light.living_room`)
-  - **Theme**: Warming
-  - **Transition**: `10` seconds
+- **触发器**：日落
+- **动作**：LIFX：绘制主题
+  - **目标**：客厅（`light.living_room`）
+  - **主题**：Warming
+  - **过渡**：`10` 秒
 
 {% example %}
 automation: |
@@ -128,19 +128,19 @@ automation: |
         transition: 10
 {% endexample %}
 
-### Automation: welcome someone home with a custom palette
+### 自动化：用自定义调色板欢迎某人回家
 
-When a person arrives home, paint your own two-color palette across the hallway lights and send a notification to your phone.
+当有人到家时，在走廊灯光上绘制你自己提供的双色调色板，并向你的手机发送通知。
 
-- **Trigger**: Zone entered
-  - **Target**: Me
-  - **Zone**: Home
-- **Action**: LIFX: Paint theme
-  - **Target**: Hallway (`light.hallway`)
-  - **Palette**: `[[30, 70, 80, 3000], [200, 60, 60, 4000]]`
-  - **Transition**: `3` seconds
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：进入地理位置区域
+  - **目标**：我
+  - **地理位置区域**：家
+- **动作**：LIFX：绘制主题
+  - **目标**：走廊（`light.hallway`）
+  - **调色板**：`[[30, 70, 80, 3000], [200, 60, 60, 4000]]`
+  - **过渡**：`3` 秒
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% example %}
 automation: |
@@ -168,17 +168,17 @@ automation: |
           Welcome home. The hallway lights are on.
 {% endexample %}
 
-### Automation: slowly drift through a theme in the evening
+### 自动化：傍晚时让主题缓慢漂移
 
-At sunset, repaint the `tranquil` theme across the living room strip every minute with a one-minute transition, until the strip is turned off. Each paint arranges the colors differently, so the strip drifts slowly from one arrangement to the next.
+日落时，每隔一分钟在客厅灯带上重绘 `tranquil` 主题，并使用一分钟的过渡，直到灯带被关闭。每次绘制都会以不同方式排列颜色，因此灯带会缓慢地从一个排列漂移到下一个排列。
 
-- **Trigger**: Sunset
-- **Action**: Repeat while the strip is on
-  - **Action**: Paint theme
-    - **Target**: Living room strip (`light.living_room_strip`)
-    - **Theme**: tranquil
-    - **Transition**: 60
-  - **Action**: Delay of 60 seconds
+- **触发器**：日落
+- **动作**：在灯带开启期间重复
+  - **动作**：绘制主题
+    - **目标**：客厅灯带（`light.living_room_strip`）
+    - **主题**：tranquil
+    - **过渡**：60
+  - **动作**：延迟 60 秒
 
 {% example %}
 automation: |
@@ -203,7 +203,7 @@ automation: |
               seconds: 60
 {% endexample %}
 
-Setting **Power on** to `false` means the loop never switches the strip back on after someone turns it off, and the next check ends the loop.
+将**打开电源**设置为 `false` 意味着在有人关闭灯带后，循环不会再将灯带打开，而下一次检查会结束循环。
 
 {% include actions/stuck.md %}
 

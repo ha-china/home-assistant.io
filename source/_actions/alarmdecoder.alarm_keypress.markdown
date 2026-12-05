@@ -1,38 +1,38 @@
 ---
-title: "Key press"
+title: "按键"
 action: alarmdecoder.alarm_keypress
 domain: alarmdecoder
-description: "Sends custom key presses to an AlarmDecoder alarm panel."
+description: "向 AlarmDecoder 报警面板发送自定义按键。"
 related_actions:
   - alarmdecoder.alarm_toggle_chime
 ---
 
-Use this action to send a string of characters to your AlarmDecoder alarm panel, as if you had pressed those keys on a keypad.
+使用此操作向您的 AlarmDecoder 报警面板发送一串字符，就像您在键盘上按下了这些按键一样。
 
 {% include actions/ui_header.md %}
 
-To send key presses from an automation or a script:
+要从自动化或脚本中发送按键：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the alarm panel you want to send key presses to.
-6. From the actions shown for that target, select **Key press**.
-7. In the **Key press** field, enter the string to send.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要向其发送按键的报警面板。
+6. 在该目标显示的动作中，选择 **Key press**。
+7. 在 **Key press** 字段中，输入要发送的字符串。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Key press:
-  description: The string to send to the alarm panel.
+  description: 要发送到报警面板的字符串。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alarmdecoder.alarm_keypress`. A basic example looks like this:
+在 YAML 中，此操作写作 `alarmdecoder.alarm_keypress`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,13 +43,13 @@ action: |
     keypress: "*71"
 {% endexample %}
 
-This sends the key sequence `*71` to the alarm panel.
+这会向报警面板发送按键序列 `*71`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 keypress:
-  description: The string to send to the alarm panel.
+  description: 要发送到报警面板的字符串。
   required: true
   type: string
 {% endoptions_yaml %}

@@ -1,37 +1,37 @@
 ---
-title: "Get PIN codes"
+title: "获取 PIN 码"
 action: schlage.get_codes
 domain: schlage
 response: required
-description: "Returns all PIN codes stored on a Schlage lock."
+description: "返回存储在 Schlage 锁上的所有 PIN 码。"
 related_actions:
   - schlage.add_code
   - schlage.delete_code
 ---
 
-Use this action to retrieve all PIN codes stored on a Schlage lock. For example, you can use it to check which codes are set before adding or removing one.
+使用此动作可以检索存储在 Schlage 锁上的所有 PIN 码。例如，你可以在添加或删除某个 PIN 码之前，用它来查看当前设置了哪些 PIN 码。
 
-This action returns its result as [response data](/docs/automation/action/#action-response-data) and does not change anything on the lock.
+此动作以[响应数据](/docs/automation/action/#action-response-data)的形式返回结果，并且不会对锁进行任何更改。
 
 {% include actions/ui_header.md %}
 
-To get the PIN codes from an automation or a script:
+要在自动化或脚本中获取 PIN 码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Schlage lock.
-6. From the actions shown for that target, under **Schlage**, select **Get PIN codes**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择 Schlage 锁。
+6. 在该目标显示的动作中，在 **Schlage** 下，选择 **获取 PIN 码**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `schlage.get_codes`. A basic example looks like this:
+在 YAML 中，此动作写作 `schlage.get_codes`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,24 +41,24 @@ action: |
   response_variable: codes
 {% endexample %}
 
-This stores the PIN codes of `lock.front_door` in a variable named `codes`.
+这会将 `lock.front_door` 的 PIN 码存储在名为 `codes` 的变量中。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="lock" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the result for each targeted lock, keyed by entity ID. For each lock, it returns a mapping of the stored codes, keyed by a unique code identifier. Each code has the following fields:
+此动作会为每个目标锁返回结果，以实体 ID 为键。对于每把锁，它返回一个以唯一代码标识符为键的已存储 PIN 码映射。每个 PIN 码包含以下字段：
 
-- **name**: The name of the PIN code.
-- **code**: The PIN value.
-- **access_code_id**: A unique access code identifier.
-- **schedule**: The schedule for this PIN, or `null` for permanent PINs.
+- **name**：PIN 码的名称。
+- **code**：PIN 值。
+- **access_code_id**：唯一的访问代码标识符。
+- **schedule**：此 PIN 的时间表，永久 PIN 为 `null`。
 
 ```yaml
 lock.front_door:
@@ -77,11 +77,11 @@ lock.front_door:
       end_datetime: "2026-09-01T16:00:00+00:00"
 ```
 
-### Schedule formats
+### 时间表格式
 
-The `schedule` field describes when a PIN is active. It is `null` for permanent PINs, or one of the following shapes:
+`schedule` 字段描述 PIN 何时处于活动状态。对于永久 PIN，它为 `null`，否则为以下几种形式之一：
 
-**Temporary**: set via the `start_datetime` and `end_datetime` fields:
+**临时**：通过 `start_datetime` 和 `end_datetime` 字段设置：
 
 ```json
 {
@@ -91,7 +91,7 @@ The `schedule` field describes when a PIN is active. It is `null` for permanent 
 }
 ```
 
-**Recurring**: a single recurring schedule set through the Schlage app:
+**循环**：通过 Schlage 应用设置的单个循环时间表：
 
 ```json
 {
@@ -110,13 +110,13 @@ The `schedule` field describes when a PIN is active. It is `null` for permanent 
 }
 ```
 
-A recurring schedule has the following fields:
+循环时间表包含以下字段：
 
-- **days_of_week**: One boolean per day of the week, indicating whether the schedule is active on that day.
-- **start_time**: The time of day the schedule starts, as a string in `HH:MM:SS` format.
-- **end_time**: The time of day the schedule ends, as a string in `HH:MM:SS` format.
+- **days_of_week**：每周每天一个布尔值，表示该时间表在当天是否处于活动状态。
+- **start_time**：时间表每天开始的时间，格式为 `HH:MM:SS` 的字符串。
+- **end_time**：时间表每天结束的时间，格式为 `HH:MM:SS` 的字符串。
 
-**Multi-recurring**: two time windows, also set through the Schlage app:
+**多重循环**：两个时间窗口，同样通过 Schlage 应用设置：
 
 ```json
 {
@@ -152,13 +152,13 @@ A recurring schedule has the following fields:
 }
 ```
 
-Each window in a multi_recurring schedule uses the same fields as a recurring schedule.
+多重循环（multi_recurring）时间表中的每个窗口使用与循环时间表相同的字段。
 
-Recurring and multi_recurring schedules are configured through the Schlage app and cannot be set through Home Assistant service actions.
+循环和多重循环时间表通过 Schlage 应用配置，无法通过 Home Assistant 服务动作设置。
 
-## Good to know
+## 注意事项
 
-- Only administrators can run this action. Automations can still run it, but a script started by a non-admin user can't.
+- 只有管理员才能运行此动作。自动化仍然可以运行它，但由非管理员用户启动的脚本则不行。
 
 {% include actions/try_it.md %}
 

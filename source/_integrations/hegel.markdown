@@ -1,32 +1,32 @@
 ---
-description: Instructions on integrating Hegel amplifiers into Home Assistant.
+description: 将 Hegel 功放集成到 Home Assistant 的说明。
 ha_release: 2026.3
 ha_domain: hegel
 ---
 
-The **Hegel** {% term integration %} allows you to control your [Hegel Music Systems](https://www.hegel.com/) amplifiers from Home Assistant. It uses Hegel's official IP control protocol over TCP and supports real-time push updates for a responsive experience.
+**Hegel** {% term integration %} 集成允许您从 Home Assistant 控制 [Hegel Music Systems](https://www.hegel.com/) 功放。它通过 TCP 使用 Hegel 官方的 IP 控制协议，并支持实时推送更新，带来灵敏的体验。
 
-This integration provides complete control over your Hegel amplifier including power management, volume control, input selection, and mute functionality, all with instant feedback when changes are made via the front panel or remote control.
+该集成为您的 Hegel 功放提供完整的控制，包括电源管理、音量控制、输入选择和静音功能，当通过前面板或遥控器进行更改时，所有操作都能即时反馈。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: Hostname or IP address of your Hegel amplifier.
+  description: 您的 Hegel 功放的主机名或 IP 地址。
 Model:
-  description: Your specific Hegel amplifier model for proper input mapping.
+  description: 您的具体 Hegel 功放型号，用于正确的输入映射。
 {% endconfiguration_basic %}
 
-## Prerequisites
+## 前提条件
 
-- Your Hegel amplifier must be connected to the same network as Home Assistant.
-- The amplifier must support IP control (models H95, H120, H190, H190V, H390, H590, and Röst).
-- TCP port 50001 must be accessible between Home Assistant and your amplifier.
-- UPnP/SSDP should be enabled on your network for automatic discovery.
+- 您的 Hegel 功放必须与 Home Assistant 连接到同一网络。
+- 功放必须支持 IP 控制（型号 H95、H120、H190、H190V、H390、H590 和 Röst）。
+- Home Assistant 与您的功放之间必须可以访问 TCP 端口 50001。
+- 您的网络中应启用 UPnP/SSDP 以实现自动发现。
 
-## Supported models
+## 支持的型号
 
-The following Hegel amplifiers are confirmed to work with this integration:
+以下 Hegel 功放已确认可与该集成配合使用：
 
 - **Röst**
 - **H95**
@@ -36,45 +36,45 @@ The following Hegel amplifiers are confirmed to work with this integration:
 - **H390**
 - **H590**
 
-Other Hegel models with IP control support may also work. If your model is not listed but supports network control, try the integration and report compatibility via the Home Assistant Community Forum.
+其他支持 IP 控制的 Hegel 型号也可能可以使用。如果您的型号未列出但支持网络控制，请尝试该集成，并通过 Home Assistant 社区论坛报告兼容性情况。
 
-## Features
+## 功能特性
 
-### Real-time control
+### 实时控制
 
-The integration provides instant bidirectional communication with your amplifier:
+该集成提供与功放的即时双向通信：
 
-- **Power control**: Turn your amplifier on or off
-- **Volume control**: Set precise volume levels (0-100%) with fine adjustment capability
-- **Mute toggle**: Quickly mute and unmute audio
-- **Source selection**: Switch between available inputs based on your specific model
-- **Live status updates**: Changes made via front panel, remote, or other sources instantly appear in Home Assistant
+- **电源控制**：打开或关闭您的功放
+- **音量控制**：设置精确的音量级别（0-100%），并支持微调
+- **静音切换**：快速静音和取消静音音频
+- **音源选择**：根据您的具体型号在可用输入之间切换
+- **实时状态更新**：通过前面板、遥控器或其他来源进行的更改会立即显示在 Home Assistant 中
 
-### Connection reliability
+### 连接可靠性
 
-The integration features robust connection management:
+该集成具有强大的连接管理功能：
 
-- **Automatic discovery**: Finds compatible amplifiers on your network via SSDP/UPnP
-- **Connection recovery**: Automatically reconnects if network connection is temporarily lost
-- **Exponential backoff**: Smart retry logic prevents network spam during outages
-- **Connection validation**: Tests connectivity during setup to prevent configuration issues
+- **自动发现**：通过 SSDP/UPnP 在您的网络上查找兼容的功放
+- **连接恢复**：如果网络连接暂时丢失，会自动重新连接
+- **指数退避**：智能重试逻辑可防止在中断期间产生网络垃圾流量
+- **连接验证**：在设置期间测试连接性，以防止配置问题
 
-### Model-specific features
+### 型号特定功能
 
-Each Hegel model has specific input configurations that are automatically mapped:
+每个 Hegel 型号都有特定的输入配置，会自动进行映射：
 
-- **H95**: Analog 1, Analog 2, Coaxial, Optical 1-3, USB, Network
-- **H190**: Balanced, Analog 1-2, Coaxial, Optical 1-3, USB, Network
-- **H190V**: XLR, Analog 1-2, Coaxial, Optical 1-3, USB, Network, Phono
-- **H390**: XLR, Analog 1-2, BNC, Coaxial, Optical 1-3, USB, Network
-- **H590**: XLR 1-2, Analog 1-2, BNC, Coaxial, Optical 1-3, USB, Network
-- **Röst**: Balanced, Analog 1-2, Coaxial, Optical 1-3, USB, Network
+- **H95**：Analog 1、Analog 2、Coaxial、Optical 1-3、USB、Network
+- **H190**：Balanced、Analog 1-2、Coaxial、Optical 1-3、USB、Network
+- **H190V**：XLR、Analog 1-2、Coaxial、Optical 1-3、USB、Network、Phono
+- **H390**：XLR、Analog 1-2、BNC、Coaxial、Optical 1-3、USB、Network
+- **H590**：XLR 1-2、Analog 1-2、BNC、Coaxial、Optical 1-3、USB、Network
+- **Röst**：Balanced、Analog 1-2、Coaxial、Optical 1-3、USB、Network
 
-## Using the integration
+## 使用集成
 
-### Automation examples
+### 自动化示例
 
-**Turn on amplifier with TV:**
+**随电视打开功放：**
 ```yaml
 automation:
   - alias: "Turn on Hegel with TV"
@@ -93,7 +93,7 @@ automation:
           source: "Optical 1"
 ```
 
-**Automatic volume adjustment for different sources:**
+**针对不同音源的自动音量调节：**
 ```yaml
 automation:
   - alias: "Adjust Hegel volume by source"
@@ -127,7 +127,7 @@ automation:
                 volume_level: 0.4
 ```
 
-**Late night quiet mode:**
+**深夜安静模式：**
 ```yaml
 automation:
   - alias: "Hegel quiet mode at night"
@@ -146,72 +146,72 @@ automation:
           volume_level: 0.3
 ```
 
-## Network configuration
+## 网络配置
 
-### Firewall requirements
+### 防火墙要求
 
-Ensure the following network access is available:
+确保以下网络访问可用：
 
-- **TCP port 50001**: Home Assistant → Hegel amplifier (for control commands)
-- **UDP port 1900**: For SSDP discovery (optional, for automatic setup)
-- **Multicast traffic**: For UPnP discovery (optional)
+- **TCP 端口 50001**：Home Assistant → Hegel 功放（用于控制命令）
+- **UDP 端口 1900**：用于 SSDP 发现（可选，用于自动设置）
+- **组播流量**：用于 UPnP 发现（可选）
 
-### Static IP recommendation
+### 静态 IP 建议
 
-For best reliability, configure your Hegel amplifier with a static IP address or DHCP reservation to prevent connection issues if the IP address changes.
+为获得最佳可靠性，请为您的 Hegel 功放配置静态 IP 地址或 DHCP 保留，以防止 IP 地址变化导致连接问题。
 
-## Troubleshooting
+## 故障排除
 
-### Setup issues
+### 设置问题
 
-**Integration cannot find amplifier during automatic discovery:**
+**自动发现期间集成找不到功放：**
 
-1. Verify the amplifier is powered on and connected to the network
-2. Check that UPnP/SSDP is enabled on your router
-3. Ensure Home Assistant and the amplifier are on the same network segment
-4. Try manual setup using the amplifier's IP address
+1. 确认功放已通电并连接到网络
+2. 检查路由器上是否启用了 UPnP/SSDP
+3. 确保 Home Assistant 和功放位于同一网段
+4. 尝试使用功放的 IP 地址进行手动设置
 
-**"Cannot connect to amplifier" error during setup:**
+**设置期间出现“无法连接到功放”错误：**
 
-1. Verify the IP address is correct
-2. Test connectivity: `telnet <amplifier_ip> 50001` should connect
-3. Check firewall settings on your router and Home Assistant host
-4. Ensure the amplifier model supports IP control
-5. Try power cycling the amplifier
+1. 确认 IP 地址正确
+2. 测试连接性：`telnet <amplifier_ip> 50001` 应能连接
+3. 检查路由器和 Home Assistant 主机上的防火墙设置
+4. 确保功放型号支持 IP 控制
+5. 尝试将功放断电重启
 
-### Connection problems
+### 连接问题
 
-**Integration frequently loses connection:**
+**集成频繁失去连接：**
 
-1. Check network stability between Home Assistant and amplifier
-2. Verify the amplifier has a static IP or DHCP reservation
-3. Check router logs for connection drops
-4. Consider network infrastructure issues (Wi-Fi range, switch problems)
+1. 检查 Home Assistant 与功放之间的网络稳定性
+2. 确认功放具有静态 IP 或 DHCP 保留
+3. 检查路由器日志中的连接中断记录
+4. 考虑网络基础设施问题（Wi-Fi 覆盖范围、交换机问题）
 
-**Delayed response to manual changes:**
+**对手动更改的响应延迟：**
 
-1. The integration uses push updates - delays suggest connection issues
-2. Check debug logs for connection problems
-3. Verify network latency between devices
+1. 该集成使用推送更新——出现延迟说明存在连接问题
+2. 检查调试日志中的连接问题
+3. 验证设备之间的网络延迟
 
-### Control issues
+### 控制问题
 
-**Wrong input names or missing inputs:**
+**输入名称错误或缺少输入：**
 
-1. Ensure you selected the correct Hegel model during setup
-2. Different models have different available inputs
-3. You can reconfigure the integration to change the model
-4. Entity names can be customized in Home Assistant's device settings
+1. 确保您在设置期间选择了正确的 Hegel 型号
+2. 不同型号具有不同的可用输入
+3. 您可以重新配置集成以更改型号
+4. 实体名称可以在 Home Assistant 的设备设置中自定义
 
-**Volume or mute commands not working:**
+**音量或静音命令不起作用：**
 
-1. Verify the amplifier is powered on
-2. Check for firmware issues - try manual control via front panel
-3. Some models may have maximum volume limits set
+1. 确认功放已通电
+2. 检查固件问题——尝试通过前面板手动控制
+3. 某些型号可能设置了最大音量限制
 
-### Debug logging
+### 调试日志
 
-Enable debug logging to diagnose connection and control issues:
+启用调试日志以诊断连接和控制问题：
 
 ```yaml
 logger:
@@ -219,16 +219,16 @@ logger:
     homeassistant.components.hegel: debug
 ```
 
-Debug logs show:
-- Connection attempts and status
-- Command transmission (TX) and responses (RX)
-- Push notification handling
-- Reconnection attempts with timing
-- Error conditions and recovery
+调试日志显示：
+- 连接尝试和状态
+- 命令发送（TX）和响应（RX）
+- 推送通知处理
+- 带时间信息的重新连接尝试
+- 错误情况和恢复
 
-**Key log messages:**
-- `Opening connection to <ip>:50001` - Normal connection establishment
-- `Connected to Hegel at <ip>:50001` - Successful connection
-- `TX: <command>` - Commands sent to amplifier
-- `RX (push): <response>` - Real-time updates from amplifier
-- `Connection attempt failed: <error> — retrying in X.Xs` - Temporary connection loss with automatic retry
+**关键日志消息：**
+- `Opening connection to <ip>:50001` - 正常建立连接
+- `Connected to Hegel at <ip>:50001` - 连接成功
+- `TX: <command>` - 发送到功放的命令
+- `RX (push): <response>` - 来自功放的实时更新
+- `Connection attempt failed: <error> — retrying in X.Xs` - 连接暂时丢失并自动重试

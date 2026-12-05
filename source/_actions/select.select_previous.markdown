@@ -1,8 +1,8 @@
 ---
-title: "Select previous option"
+title: "选择上一个选项"
 action: select.select_previous
 domain: select
-description: "Selects the previous option of a select entity."
+description: "选择 select 实体的上一个选项。"
 related_actions:
   - select.select_first
   - select.select_last
@@ -10,32 +10,32 @@ related_actions:
   - select.select_option
 ---
 
-Use this action to move a select entity to the previous option in its list, for example to step back through a list of presets one at a time.
+使用此操作将 select 实体移动到其列表中的上一个选项，例如逐个回退浏览预设列表。
 
 {% include actions/ui_header.md %}
 
-To select the previous option from an automation or a script:
+要在自动化或脚本中选择上一个选项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the select entity you want to step back.
-6. From the actions shown for that target, select **Select previous option**.
-7. Optionally, turn off **Cycle** if you do not want the first option to wrap back to the last.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要回退的 select 实体。
+6. 从该目标显示的动作中，选择 **Select previous option**。
+7. 可选：如果您不希望从第一个选项回绕到最后一个选项，请关闭 **Cycle**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Cycle:
-  description: Whether the selection cycles from the first option back to the last. Enabled by default.
+  description: 选择是否从第一个选项回绕到最后一个选项。默认启用。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `select.select_previous`. A basic example looks like this:
+在 YAML 中，此操作写作 `select.select_previous`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,13 +44,13 @@ action: |
     entity_id: select.washing_machine_program
 {% endexample %}
 
-This moves `select.washing_machine_program` to its previous option.
+这会将 `select.washing_machine_program` 移动到其上一个选项。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 cycle:
-  description: Whether the selection cycles from the first option back to the last.
+  description: 选择是否从第一个选项回绕到最后一个选项。
   required: false
   type: boolean
   default: true
@@ -58,24 +58,24 @@ cycle:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with select entities.
-- If the current option is unknown, the last option is selected.
-- By default, moving past the first option wraps back to the last. Set `cycle` to `false` to stop at the first option instead.
+- 此操作仅适用于 select 实体。
+- 如果当前选项未知，则会选择最后一个选项。
+- 默认情况下，越过第一个选项后会回绕到最后一个选项。将 `cycle` 设置为 `false` 可改为在第一个选项处停止。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: step to the previous option with a button
+### 自动化：通过按钮切换到上一个选项
 
-Move a select entity to its previous option each time you press a button.
+每次按下按钮时，将 select 实体移动到其上一个选项。
 
-- **Trigger**: State changed
-  - **Entity**: Previous scene helper
-- **Action**: Select previous option
-  - **Target**: Light scene preset
+- **触发器**：状态已更改
+  - **实体**：Previous scene 辅助元素
+- **动作**：Select previous option
+  - **目标**：Light scene preset
 
 {% details "Show example YAML" %}
 

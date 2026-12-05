@@ -1,42 +1,42 @@
 ---
-title: "Set outside temperature"
+title: "设置室外温度"
 action: opentherm_gw.set_outside_temperature
 domain: opentherm_gw
-description: "Provides an outside temperature to the thermostat."
+description: "向恒温器提供室外温度。"
 related_actions:
   - opentherm_gw.set_setback_temperature
 ---
 
-The **OpenTherm Gateway: Set outside temperature** action provides an outside temperature to your thermostat. If your thermostat cannot display an outside temperature and does not support outside temperature correction (OTC), this has no effect. Not all thermostats can display the full supported range.
+**OpenTherm Gateway: Set outside temperature**（设置室外温度）动作会向您的恒温器提供室外温度。如果您的恒温器无法显示室外温度，且不支持室外温度补偿（OTC），则此操作无效。并非所有恒温器都能显示完整支持的范围。
 
 {% include actions/ui_header.md %}
 
-To set the outside temperature from an automation or a script:
+要在自动化或脚本中设置室外温度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Set outside temperature**.
-6. Enter the **Gateway ID** and the **Temperature**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Set outside temperature**。
+6. 输入 **Gateway ID** 和 **Temperature**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
 Temperature:
-  description: "The temperature to provide to the thermostat. Values between -40.0 and 64.0 are accepted, but not all thermostats can display the full range. Any value above 64.0 clears a previously configured value (suggestion: 99)."
+  description: "要提供给恒温器的温度。接受 -40.0 到 64.0 之间的值，但并非所有恒温器都能显示完整范围。任何高于 64.0 的值都会清除之前配置的值（建议：99）。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.set_outside_temperature`. A basic example looks like this:
+在 YAML 中，此动作引用为 `opentherm_gw.set_outside_temperature`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,22 +46,21 @@ action: |
     temperature: 12.5
 {% endexample %}
 
-This provides an outside temperature of 12.5 degrees to the thermostat.
+这会向恒温器提供 12.5 度的室外温度。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
   type: string
 temperature:
   description: >
-    The temperature to provide to the thermostat. Values between -40.0
-    and 64.0 are accepted, but not all thermostats can display the full
-    range. Any value above 64.0 clears a previously configured value
-    (suggestion: 99).
+    要提供给恒温器的温度。接受 -40.0 到 64.0 之间的值，
+    但并非所有恒温器都能显示完整范围。任何高于 64.0 的值
+    都会清除之前配置的值（建议：99）。
   required: true
   type: float
 {% endoptions_yaml %}

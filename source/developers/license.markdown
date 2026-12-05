@@ -1,9 +1,9 @@
 ---
-title: "The Apache 2.0 License"
-description: "The License that all Home Assistant projects are licensed under"
+title: "Apache 2.0 许可证"
+description: "所有 Home Assistant 项目所采用的许可证"
 ---
 
-The Home Assistant source code is released under the following license.
+Home Assistant 源代码依据以下许可证发布。
 
 ```txt
                                  Apache License

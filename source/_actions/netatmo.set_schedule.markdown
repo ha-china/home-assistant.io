@@ -1,8 +1,8 @@
 ---
-title: "Set heating schedule"
+title: "设置供暖计划"
 action: netatmo.set_schedule
 domain: netatmo
-description: "Activates a heating schedule for a Netatmo climate device."
+description: "为 Netatmo 温控设备激活一个供暖计划。"
 related_actions:
   - netatmo.set_preset_mode_with_end_datetime
   - netatmo.set_temperature_with_end_datetime
@@ -10,31 +10,31 @@ related_actions:
   - netatmo.clear_temperature_setting
 ---
 
-Use this action to switch a Netatmo climate device to one of the heating schedules you created in the Netatmo app. The schedule name you provide must match a schedule configured at Netatmo.
+使用此动作将 Netatmo 温控设备切换到您在 Netatmo 应用中创建的某个供暖计划。您提供的计划名称必须与在 Netatmo 端配置的计划相匹配。
 
 {% include actions/ui_header.md %}
 
-To activate a heating schedule from an automation or a script:
+要从自动化或脚本中激活供暖计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Netatmo climate device you want to control.
-6. From the actions shown for that target, under **Netatmo**, select **Set heating schedule**.
-7. Enter the **Schedule name** you want to activate.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择您要控制的 Netatmo 温控设备。
+6. 在该目标显示的动作中，在 **Netatmo** 下，选择 **设置供暖计划**。
+7. 输入您要激活的 **计划名称**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Schedule name:
-  description: The name of the schedule to activate. It must match a schedule configured at Netatmo.
+  description: 要激活的计划名称。它必须与在 Netatmo 端配置的计划相匹配。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netatmo.set_schedule`. A basic example looks like this:
+在 YAML 中，此动作写作 `netatmo.set_schedule`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,37 +45,37 @@ action: |
     schedule_name: Standard
 {% endexample %}
 
-This activates the schedule named `Standard` for `climate.living_room`.
+这将为 `climate.living_room` 激活名为 `Standard` 的计划。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 schedule_name:
-  description: The name of the schedule to activate. It must match a schedule configured at Netatmo.
+  description: 要激活的计划名称。它必须与在 Netatmo 端配置的计划相匹配。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Netatmo thermostat" example="climate.living_room" %}
 
-## Good to know
+## 温馨提示
 
-- You create and name heating schedules in the Netatmo app. The name you use here must match one of those schedules exactly.
+- 您在 Netatmo 应用中创建并命名供暖计划。此处使用的名称必须与其中一个计划完全一致。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch to your away schedule when everyone leaves
+### 自动化：当所有人都离开时切换到离家计划
 
-Activate an energy-saving schedule when nobody is home.
+当家中无人时激活节能计划。
 
-- **Trigger**: State changed
-  - **Entity**: Home zone
-  - **To**: 0
-- **Action**: Netatmo: Set heating schedule
-  - **Target**: Living room thermostat
-  - **Schedule**: `Away`
+- **触发器**：状态改变
+  - **实体**：Home 地理位置区域
+  - **到**：0
+- **动作**：Netatmo：设置供暖计划
+  - **目标**：客厅温控器
+  - **计划**：`Away`
 
 {% details "Show example YAML" %}
 

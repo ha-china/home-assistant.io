@@ -1,6 +1,6 @@
 ---
 title: Croma Infrared
-description: Integration to control Croma TVs using an infrared emitter.
+description: 使用红外发射器控制 Croma 电视的集成。
 ha_categories:
   - media_entertainment.tv_streaming
 ha_release: '2026.12'
@@ -15,7 +15,7 @@ ha_integration_type: device
 ha_quality_scale: bronze
 ---
 
-The **Croma Infrared** {% term integration %} lets you control a Croma Google TV using any infrared emitter previously configured in Home Assistant. Croma TVs are sold in India by Croma, the Tata Group electronics retailer.
+**Croma Infrared** {% term integration %} lets you control a Croma Google TV using any infrared emitter previously configured in Home Assistant. Croma TVs are sold in India by Croma, the Tata Group electronics retailer.
 
 Use case: Home Assistant can turn the TV off at bedtime, pause it when someone rings the doorbell, or open YouTube, Netflix, or Prime Video as part of a scene, without needing the TV on your network.
 

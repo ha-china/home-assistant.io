@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to set up the browser integration with Home Assistant.
+description: 如何在 Home Assistant 中设置 browser 集成的说明。
 ha_release: pre 0.7
 ha_domain: browser
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Browser** {% term integration %} provides an action to open URLs in the default browser on the host machine.
+**Browser** {% term integration %} 提供了一个动作，用于在主机上的默认浏览器中打开 URL。
 
-## Configuration
+## 配置
 
-To load this integration, add the following lines to your {% term "`configuration.yaml`" %} file.
+要加载此集成，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下几行。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml

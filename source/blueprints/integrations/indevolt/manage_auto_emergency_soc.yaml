@@ -1,11 +1,11 @@
 blueprint:
-  name: Battery Management (weather-based emergency SOC)
-  description: Set Emergency SOC based on upcoming lowest temperature in line with recommendations
+  name: 电池管理（基于天气的紧急 SOC）
+  description: 根据即将到来的最低温度并按照建议设置紧急 SOC
   domain: automation
   input:
     upcoming_low_temp:
-      name: Upcoming lowest temperature
-      description: Sensor or input_number representing the lowest temp (today/tomorrow)
+      name: 即将到来的最低温度
+      description: 表示最低温度（今天/明天）的传感器或 input_number
       selector:
         entity:
           domain:
@@ -13,7 +13,7 @@ blueprint:
             - input_number
 
     soc_target:
-      name: SOC target entity
+      name: SOC 目标实体
       selector:
         entity:
           domain: number

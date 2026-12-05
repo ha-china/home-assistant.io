@@ -1,67 +1,67 @@
 ---
-title: "Send a notification message"
+title: "发送通知消息"
 action: nfandroidtv.send_message
 domain: nfandroidtv
-description: "Send a notification to your Android TV or Fire TV with support for images, icons, and dialog appearance customization."
+description: "向您的 Android TV 或 Fire TV 发送通知，支持图片、图标以及对话框外观自定义。"
 since: "2026.7"
 related_actions:
   - notify.send_message
 ---
 
-The **Send a notification message** action sends a notification to an Android TV or Fire TV with the **Notifications for Android TV / Fire TV** app installed.
+**发送通知消息**动作会向安装了 **Notifications for Android TV / Fire TV** 应用的 Android TV 或 Fire TV 发送通知。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本中发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts do not need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Notifications for Android TV / Fire TV: Send a notification message**.
-6. Under **Target**, select the notification device to send the message to (see [Targets](#targets)).
-7. Add a message for the notification.
-8. _Optional_: add a title, image, icon, or other settings.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Notifications for Android TV / Fire TV: Send a notification message**。
+6. 在 **目标** 下，选择要发送消息的通知设备（参见[目标](#targets)）。
+7. 为通知添加一条消息。
+8. _可选_：添加标题、图片、图标或其他设置。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Title:
-  description: Title for your notification.
+  description: 通知的标题。
   required: false
 Message:
-  description: The notification text.
+  description: 通知文本。
   required: true
 Image:
-  description: The image displayed above the notification text.
+  description: 显示在通知文本上方的图片。
   required: false
 Icon:
-  description: The image displayed as the notification icon to the left of the notification text.
+  description: 显示为通知图标的图片，位于通知文本左侧。
   required: false
 Position:
-  description: The screen location where the notification dialog appears. One of bottom right, bottom left, top right, top left, or center.
+  description: 通知对话框在屏幕上出现的位置。可选右下、左下、右上、左上或居中。
   required: false
 Duration:
-  description: The time the notification remains visible.
+  description: 通知保持可见的时间。
   required: false
 Interactive:
-  description: Interactive mode that enables manual dismissal or expansion for additional details via the remote control.
+  description: 交互模式，允许通过遥控器手动关闭通知或展开查看更多详情。
   required: false
 Background color:
-  description: The color of the notification dialog background. One of <!-- textlint-disable -->grey<!-- textlint-enable -->, black, indigo, green, red, cyan, teal, amber, or pink.
+  description: 通知对话框背景的颜色。可选 <!-- textlint-disable -->grey<!-- textlint-enable -->、black、indigo、green、red、cyan、teal、amber 或 pink。
   required: false
 Font size:
-  description: The size of the title and message text. One of small, medium, large, or maximum.
+  description: 标题和消息文本的大小。可选 small、medium、large 或 maximum。
   required: false
 Transparency:
-  description: The transparency of the background. One of 0% (solid), 25%, 50%, 75%, or 100% (invisible).
+  description: 背景的透明度。可选 0%（不透明）、25%、50%、75% 或 100%（不可见）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nfandroidtv.send_message`. A basic example looks like this:
+在 YAML 中，此动作写作 `nfandroidtv.send_message`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -72,58 +72,58 @@ action: |
     message: "There is a frog in the garden!"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 title:
   description: >
-    Title for your notification.
+    通知的标题。
   required: false
   type: string
 message:
   description: >
-    The notification text.
+    通知文本。
   required: true
   type: string
 image:
   description: >
-    The image displayed above the notification text.
+    显示在通知文本上方的图片。
   required: false
   type: map
 icon:
   description: >
-    The image displayed as the notification icon to the left of the notification text.
+    显示为通知图标的图片，位于通知文本左侧。
   required: false
   type: map
 position:
   description: >
-    The screen location where the notification dialog appears. One of `bottom-right`, `bottom-left`, `top-right`, `top-left`, or `center`.
+    通知对话框在屏幕上出现的位置。可选 `bottom-right`、`bottom-left`、`top-right`、`top-left` 或 `center`。
   required: false
   type: string
 duration:
   description: >
-    The time the notification remains visible.
+    通知保持可见的时间。
   required: false
   type: map
 interactive:
   description: >
-    Interactive mode that enables manual dismissal or expansion for additional details via the remote control.
+    交互模式，允许通过遥控器手动关闭通知或展开查看更多详情。
   required: false
   type: boolean
   default: false
 background_color:
   description: >
-    The color of the notification dialog background. One of `grey`, `black`, `indigo`, `green`, `red`, `cyan`, `teal`, `amber`, or `pink`.
+    通知对话框背景的颜色。可选 `grey`、`black`、`indigo`、`green`、`red`、`cyan`、`teal`、`amber` 或 `pink`。
   required: false
   type: string
 fontsize:
   description: >
-    The size of the title and message text. One of `small`, `medium`, `large`, or `max`.
+    标题和消息文本的大小。可选 `small`、`medium`、`large` 或 `max`。
   required: false
   type: string
 transparency:
   description: >
-    The transparency of the background. One of `0%` (solid), `25%`, `50%`, `75%`, or `100%` (invisible).
+    背景的透明度。可选 `0%`（不透明）、`25%`、`50%`、`75%` 或 `100%`（不可见）。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -134,14 +134,14 @@ transparency:
 
 {% include actions/more_examples.md %}
 
-### Action: send a notification with a front door camera snapshot
+### 动作：发送带有前门摄像头快照的通知
 
-Send a notification that includes a snapshot from the front door camera.
+发送一条包含前门摄像头快照的通知。
 
-- **Action**: Notifications for Android TV / Fire TV: Send a notification message
-  - **Target**: Living room TV (`notify.living_room_tv`)
-  - **Message**: Someone is at the front door
-  - **Image**: Snapshot from `camera.front_door`
+- **动作**：Notifications for Android TV / Fire TV: Send a notification message
+  - **目标**：客厅电视（`notify.living_room_tv`）
+  - **消息**：有人在前门
+  - **图片**：来自 `camera.front_door` 的快照
 
 {% example %}
 action: |
@@ -155,21 +155,21 @@ action: |
       media_content_type: application/vnd.apple.mpegurl
 {% endexample %}
 
-### Automation: send a one-time password to your TV when starting Final Fantasy XIV
+### 自动化：启动 Final Fantasy XIV 时向电视发送一次性密码
 
-When you launch Final Fantasy XIV on your PlayStation console, automatically send a one-time password from an [OTP sensor](/integrations/otp/) to your TV, making it easy to log in without reaching for another device.
+当您在 PlayStation 主机上启动 Final Fantasy XIV 时，自动将来自 [OTP 传感器](/integrations/otp/) 的一次性密码发送到您的电视，无需拿起其他设备即可轻松登录。
 
-- **Trigger**: State changed, media title changes to `FINAL FANTASY XIV Online`
-- **Action**: Notifications for Android TV / Fire TV: Send a notification message
-  - **Target**: Living room TV (`notify.living_room_tv`)
-  - **Title**: Your One-Time Password
-  - **Message**: Template using the current state of `sensor.otp_final_fantasy_xiv`
-  - **Icon**: `ffxiv_meteor.png` from the local media source
-  - **Fontsize**: Medium
-  - **Position**: Bottom right
-  - **Duration**: 30 seconds
-  - **Transparency**: 75%
-  - **Background color**: Amber
+- **触发器**：状态改变，媒体标题变为 `FINAL FANTASY XIV Online`
+- **动作**：Notifications for Android TV / Fire TV: Send a notification message
+  - **目标**：客厅电视（`notify.living_room_tv`）
+  - **标题**：您的一次性密码
+  - **消息**：使用 `sensor.otp_final_fantasy_xiv` 当前状态的模板
+  - **图标**：来自本地媒体源的 `ffxiv_meteor.png`
+  - **字体大小**：Medium
+  - **位置**：右下
+  - **持续时间**：30 秒
+  - **透明度**：75%
+  - **背景颜色**：Amber
 
 {% example %}
 automation: |

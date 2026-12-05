@@ -1,10 +1,10 @@
 blueprint:
-  name: "Casper Glow bedtime routine"
-  description: "Turns on the Casper Glow at a set time with a configured dimming duration for bedtime."
+  name: "Casper Glow 睡前例程"
+  description: "在设定的时间打开 Casper Glow，并按配置的调光时长为入睡调暗灯光。"
   domain: automation
   input:
     bedtime:
-      name: Bedtime
+      name: 就寝时间
       selector:
         time:
     glow_device:
@@ -14,7 +14,7 @@ blueprint:
           filter:
             - integration: casper_glow
     dimming_minutes:
-      name: Dimming duration
+      name: 调光时长
       default: "30"
       selector:
         select:

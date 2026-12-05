@@ -1,40 +1,40 @@
 ---
-title: "Set the alarm panel time"
+title: "设置警报面板时间"
 action: risco.set_time
 domain: risco
-description: "Sets the time of a Risco alarm panel."
+description: "设置 Risco 警报面板的时间。"
 ---
 
-Use this action to set the clock on your Risco alarm panel, for example to keep it in sync with Home Assistant after a power loss or a time change.
+使用此操作来设置 Risco 警报面板的时钟，例如在断电或时间变更后使其与 Home Assistant 保持同步。
 
 {% include actions/ui_header.md %}
 
-To set the alarm panel time from an automation or a script:
+要从自动化或脚本中设置警报面板时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Risco: Set the alarm panel time**.
-6. Select the **Config entry** for the alarm panel you want to set, and optionally a **Time**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Risco: Set the alarm panel time**。
+6. 选择要设置的警报面板对应的 **Config entry**，并可选择设置 **Time**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Risco alarm panel to set the time for.
+  description: 要设置时间的 Risco 警报面板。
   required: true
 Time:
-  description: The time to send to the alarm panel. Leave it empty to use the Home Assistant system time.
+  description: 要发送到警报面板的时间。留空则使用 Home Assistant 系统时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `risco.set_time`:
+在 YAML 中，此操作引用为 `risco.set_time`：
 
 {% example %}
 action: |
@@ -43,36 +43,36 @@ action: |
     config_entry_id: 1b9a8a9d2c3e4f5061728394a5b6c7d8
 {% endexample %}
 
-This sets the alarm panel clock to the current Home Assistant system time.
+这会将警报面板的时钟设置为当前的 Home Assistant 系统时间。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The Risco alarm panel to set the time for.
+  description: 要设置时间的 Risco 警报面板。
   required: true
   type: string
 time:
-  description: The time to send to the alarm panel. Leave it empty to use the Home Assistant system time.
+  description: 要发送到警报面板的时间。留空则使用 Home Assistant 系统时间。
   required: false
   type: datetime
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Setting the panel time is only available on a local connection, not over Risco Cloud.
+- 仅在本地连接时才能设置面板时间，通过 Risco Cloud 则不可用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: keep the alarm panel clock in sync
+### 自动化：保持警报面板时钟同步
 
-Re-sync the alarm panel clock with the Home Assistant system time every night, so it stays accurate after a power loss or a daylight saving time change.
+每晚将警报面板时钟与 Home Assistant 系统时间重新同步，使其在断电或夏令时变更后仍保持准确。
 
-- **Trigger**: Time: 03:00:00
-- **Action**: Risco: Set the alarm panel time
-  - **Config entry**: Your Risco alarm panel
+- **触发器**：时间：03:00:00
+- **动作**：Risco: Set the alarm panel time
+  - **Config entry**：您的 Risco 警报面板
 
 {% details "Show example YAML" %}
 

@@ -1,104 +1,104 @@
 ---
-description: Instructions on how to integrate ecosmart wholesale electricity prices into Home Assistant.
+description: 如何将 ecosmart 批发电价集成到 Home Assistant 的说明。
 ha_release: 2026.11
 ha_domain: ecosmart
 related:
   - url: https://www.ecosmart.co.nz/electricity/api/home-assistant/
-    title: ecosmart API documentation
+    title: ecosmart API 文档
 ---
 
-[ecosmart](https://www.ecosmart.co.nz/) is a New Zealand electricity retailer that passes the half-hourly wholesale (spot) price of electricity straight through to its customers.
+[ecosmart](https://www.ecosmart.co.nz/) 是一家新西兰电力零售商，它将每半小时的批发（现货）电价直接传递给客户。
 
-The **ecosmart** {% term integration %} brings that price into Home Assistant, so you can move consumption into the cheap half hours.
+**ecosmart** {% term integration %} 将该价格引入 Home Assistant，以便你可以将用电转移到价格较低的半小时时段。
 
-ecosmart publishes the price signal. It never controls your inverter, battery, or charger.
+ecosmart 只发布价格信号。它从不控制你的逆变器、电池或充电器。
 
-## Prerequisites
+## 前提条件
 
-You need an ecosmart electricity account with at least one connected property, and an API key that you create yourself.
+你需要一个至少关联了一处房产的 ecosmart 电力账户，以及一个由你自己创建的 API 密钥。
 
-To create a key, open the ecosmart app and go to **More** > **Settings** > **Advanced** > **API keys**.
+要创建密钥，请打开 ecosmart 应用并前往 **More** > **Settings** > **Advanced** > **API keys**。
 
 {% important %}
-Creating a new key disables the previous one. If you already use your ecosmart API key somewhere else, creating a key for Home Assistant stops that other tool working. If you create another key later, Home Assistant asks you for it; see [Replacing the API key](#replacing-the-api-key).
+创建新密钥会禁用之前的密钥。如果你已在其他地方使用 ecosmart API 密钥，为 Home Assistant 创建密钥会导致那个工具停止工作。如果你之后又创建了另一个密钥，Home Assistant 会要求你提供它；请参阅[替换 API 密钥](#replacing-the-api-key)。
 {% endimportant %}
 
-If your switch to ecosmart has not completed yet, a key can already exist while no connection point is attached to it. Setup then reports that the key has no connection points. Try again once the property is live.
+如果你切换到 ecosmart 的流程尚未完成，密钥可能已经存在，但尚未附加任何连接点。此时设置会报告该密钥没有连接点。请在房产启用后重试。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "The API key you created in the ecosmart app under **More** > **Settings** > **Advanced** > **API keys**."
+  description: "你在 ecosmart 应用中 **More** > **Settings** > **Advanced** > **API keys** 下创建的 API 密钥。"
 {% endconfiguration_basic %}
 
-## Replacing the API key
+## 替换 API 密钥
 
-Creating a new key in the ecosmart app disables the one Home Assistant is using. You do not need to remove the integration. Give Home Assistant the new key in either of these ways:
+在 ecosmart 应用中创建新密钥会禁用 Home Assistant 正在使用的密钥。你无需删除集成。可以通过以下任一方式将新密钥提供给 Home Assistant：
 
-If Home Assistant has already noticed that the old key was rejected, the ecosmart entry shows under **Needs attention**. This happens within about five minutes. Select **Reconfigure** there and enter the new key.
+如果 Home Assistant 已经发现旧密钥被拒绝，ecosmart 条目会显示在 **Needs attention** 下。这大约在五分钟内发生。在那里选择 **Reconfigure** 并输入新密钥。
 
-To enter the new key straight away:
+要立即输入新密钥：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **ecosmart**.
-2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. Enter the new key and select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **ecosmart**。
+2. 在条目旁边，选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
+3. 输入新密钥并选择 **Submit**。
 
-The new key must belong to the same ecosmart account. A key for a different account is refused and the old key stays in place. To add another account, add the integration again.
+新密钥必须属于同一个 ecosmart 账户。来自其他账户的密钥会被拒绝，旧密钥会保留。要添加其他账户，请再次添加该集成。
 
-## Supported functionality
+## 支持的功能
 
-The integration creates one service device for every <abbr title="Installation Control Point">ICP</abbr> the API key can reach. An ICP is the fifteen-character number that identifies a New Zealand electricity connection, and it appears on your bill. If you have several properties, you get one device per property, each named by its ICP and modeled by its grid exit point, which is the substation where the local network draws power off the national grid.
+对于 API 密钥可以访问的每个 <abbr title="Installation Control Point">ICP</abbr>，该集成都会创建一个服务设备。ICP 是标识新西兰电力连接点的十五位字符编号，会出现在你的账单上。如果你有多处房产，每处房产会获得一个设备，每个设备以其 ICP 命名，并按并网点建模，并网点即本地网络从国家电网取电的变电站。
 
-Every device carries one sensor. It reports cents per kWh including <abbr title="goods and services tax">GST</abbr>, the unit New Zealand power bills are written in. This is the wholesale energy price, not the complete retail rate; network losses, lines charges, metering, levies, and the ecosmart service fee are not included. Prices can be negative when the market is oversupplied. That is genuine, and the sensor passes it straight through.
+每个设备都带有一个传感器。它以每千瓦时纽分（含 <abbr title="goods and services tax">GST</abbr>）为单位报告价格，这是新西兰电费账单使用的单位。这是批发电能价格，而非完整的零售费率；不包含网络损耗、线路费用、计量、税费以及 ecosmart 服务费。当市场供过于求时，价格可能为负值。这是真实情况，传感器会直接传递该值。
 
-### Sensors
+### 传感器
 
 - **Spot price**
-  - **Description**: The wholesale price at your grid exit point right now.
+  - **Description**: 你的并网点当前的批发价格。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the ecosmart API for each grid exit point rather than for each ICP, so several properties behind the same substation share one request.
+该集成针对每个并网点（而非每个 ICP）{% term polling polls %} ecosmart API，因此同一变电站后的多处房产共享一次请求。
 
-The market republishes the spot price roughly every five minutes, and the integration polls on the same cadence.
+市场大约每五分钟重新发布一次现货价格，集成也以相同的频率轮询。
 
-## Known limitations
-### Price availability
+## 已知限制
+### 价格可用性
 
-The sensor does not guess. When it does not have a value it can stand behind, it reports `unavailable`, and your automations should handle that.
+传感器不会猜测。当它没有可以确信的值时，它会报告 `unavailable`，你的自动化应处理这种情况。
 
-- The spot price is unavailable when the most recent published price is stale, or carries no value. A price more than about fifteen minutes old must never be what tells a battery to charge.
-- The spot price is unavailable while the ecosmart API cannot be reached, and it recovers on the next successful poll.
+- 当最近发布的价格已过期或不包含值时，现货价格不可用。超过约十五分钟的价格绝不应该成为指示电池充电的依据。
+- 当无法访问 ecosmart API 时，现货价格不可用，并在下一次成功轮询时恢复。
 
-### Energy dashboard costs
+### 能源仪表盘成本
 
-The spot price is in cents per kWh, and it is the wholesale price only. Don't use it as the electricity price in the [Energy dashboard](/docs/energy/). The dashboard would treat the value as dollars per kWh, so costs would come out 100 times too high, and they would still leave out line charges, losses, and fees.
+现货价格以每千瓦时纽分为单位，且仅为批发价格。不要将其用作[能源仪表盘](/docs/energy/)中的电价。仪表盘会将此值视为每千瓦时美元，因此成本会高出 100 倍，而且仍会遗漏线路费用、损耗和手续费。
 
-### Adding or removing a property
+### 添加或移除房产
 
-New properties on your ecosmart account are added when you reload the integration. A property that leaves your account keeps its device in Home Assistant until you remove the integration and add it again.
+当你重新加载集成时，ecosmart 账户上的新房产会被添加。从账户中移除的房产会在 Home Assistant 中保留其设备，直到你删除集成并重新添加。
 
-## Troubleshooting
+## 故障排查
 
-{% details "Setup reports that the key has no connection points" %}
+{% details "设置报告该密钥没有连接点" %}
 
-### Symptom: The API key has no connection points
+### 症状：API 密钥没有连接点
 
-During setup, the form reports that the key has no connection points yet. The key is valid, but no property is attached to it. This is normal while a switch to ecosmart is still in progress.
+在设置期间，表单报告该密钥尚无任何连接点。密钥有效，但未附加任何房产。在切换到 ecosmart 仍在进行时，这是正常现象。
 
-#### Resolution
+#### 解决方法
 
-Try again once the property is live.
+请在房产启用后重试。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+该集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-Removing the integration does not revoke the API key. To revoke it, create a new key in the ecosmart app, which disables the old one.
+移除集成不会撤销 API 密钥。要撤销它，请在 ecosmart 应用中创建新密钥，这会禁用旧密钥。

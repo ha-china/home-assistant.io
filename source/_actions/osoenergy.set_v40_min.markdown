@@ -1,39 +1,39 @@
 ---
-title: "Set V40 min"
+title: "设置 V40 最小值"
 action: osoenergy.set_v40_min
 domain: osoenergy
-description: "Sets the minimum quantity of water at 40°C for an OSO Energy water heater."
+description: "为 OSO Energy 热水器设置 40°C 下的最小水量。"
 related_actions:
   - osoenergy.turn_on
   - osoenergy.turn_off
 ---
 
-Use this action to set the minimum quantity of water at 40°C for a water heater. When the available capacity drops below this value, the heater turns on to guard against running out of warm water.
+使用此动作设置热水器在 40°C 下的最小水量。当可用容量低于该值时，热水器会自动开启，以防止热水用尽。
 
 {% include actions/ui_header.md %}
 
-To set the minimum quantity from an automation or a script:
+要从自动化或脚本中设置最小水量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to set.
-6. From the actions shown for that target, select **OSO Energy: Set V40 min**.
-7. Set the **V40 min** value you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要设置的热水器。
+6. 在该目标显示的动作中，选择 **OSO Energy: Set V40 min**。
+7. 设置您要应用的 **V40 min** 值。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 V40 min:
-  description: The minimum quantity of water at 40°C, in liters. Must be between 200 and 550.
+  description: 40°C 下的最小水量，单位为升。必须在 200 到 550 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `osoenergy.set_v40_min`. A basic example looks like this:
+在 YAML 中，此动作引用为 `osoenergy.set_v40_min`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,15 +44,15 @@ action: |
     v40_min: 240
 {% endexample %}
 
-This sets the minimum quantity of water at 40°C to 240 liters.
+这会将 40°C 下的最小水量设置为 240 升。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 v40_min:
   description: >
-    The minimum quantity of water at 40°C, in liters. Must be between 200
-    and 550.
+    40°C 下的最小水量，单位为升。必须在 200
+    到 550 之间。
   required: true
   type: float
 {% endoptions_yaml %}

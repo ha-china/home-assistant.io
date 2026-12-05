@@ -1,51 +1,48 @@
 ---
-title: Home Assistant Conference 2020
+title: Home Assistant 大会 2020
 show_title: false
 feedback: false
-description: December 13, 2020 we will host the first online Home Assistant Conference.
+description: 2020 年 12 月 13 日，我们将举办首届线上 Home Assistant 大会。
 og_image: /images/conference/social.png
 ---
 
 <img src='/images/conference/conference-header.png' alt='Home Assistant Conference header' class='no-shadow'>
 <br><br>
 
-The Home Assistant Conference is an online event to celebrate the community. It’s where the Home Assistant community will share their ideas, creations and major milestones. The event will take place on December 13, 2020.
+Home Assistant 大会是一项旨在庆祝社区的线上活动。在这里，Home Assistant 社区将分享他们的想法、创作和重要里程碑。活动将于 2020 年 12 月 13 日举行。
 
-The conference will contain three different tracks: everyone, advanced users and developers. For each track we have 5-6 speakers to share their creations, deep-dive into certain topics or share their epic automations.
+大会将包含三个不同的分会场：面向所有人、面向高级用户和面向开发者。每个分会场我们安排了 5-6 位演讲者，分享他们的创作、深入探讨特定主题或分享他们精彩的自动化。
 
-Paulus Schoutsen, the founder of Home Assistant, will give the opening and closing keynote, aided by other Home Assistant developers.
+Home Assistant 创始人 Paulus Schoutsen 将在其他 Home Assistant 开发者的协助下致开幕词和闭幕词。
 
-After the talks, attendees will be able to join various sessions about different topics like automations, Lovelace and Q&A with Home Assistant developers.
+演讲结束后，参会者可以参加关于自动化、Lovelace 等不同主题的各种会议，以及与 Home Assistant 开发者的问答环节。
 
-## Watching the conference
+## 观看大会
 
-The conference is over! All talks have been [published online on YouTube](https://www.youtube.com/playlist?list=PLKsVm4cWHDQDGRXnybFUOLlcDWPsroGGB) and are also embedded below:
+大会已经结束！所有演讲均已[发布在 YouTube 上](https://www.youtube.com/playlist?list=PLKsVm4cWHDQDGRXnybFUOLlcDWPsroGGB)，也嵌入在下方：
 
 <lite-youtube videoid="eh7BO_qro7c" playlistid="PLKsVm4cWHDQDGRXnybFUOLlcDWPsroGGB" videotitle="Home Assistant Conference 2020" posterquality="maxresdefault"></lite-youtube>
 
-## Keynotes & Talks schedule
+## 主题演讲与演讲日程
 
-The line-up consists of 16 talks in between 2 keynotes: an opening and a closing
-keynote.
+阵容包括 2 场主题演讲（一场开幕主题演讲和一场闭幕主题演讲）之间的 16 场演讲。
 
-The opening keynote will mainly focus on what has been done the last year. The
-closing keynote will be spoiling all kinds of new goodness that is coming.
+开幕主题演讲将主要聚焦过去一年所完成的工作。闭幕主题演讲将预告即将到来的各种新亮点。
 
 <img src='/images/conference/schedule.png' alt='Home Assistant Conference schedule' class='no-shadow'>
 
-The schedule is also available on our Hopin page. Which has more information
-available about our speakers.
+日程也可在我们的 Hopin 页面上查看，那里有关于演讲者的更多信息。
 
-[View the Home Assistant Conference schedule on Hopin](https://hopin.to/events/home-assistant-conference#schedule)
+[在 Hopin 上查看 Home Assistant 大会议程](https://hopin.to/events/home-assistant-conference#schedule)
 
-## Attending
+## 参会
 
-The Home Assistant Conference will be hosted on [Hopin](https://hopin.to/events/home-assistant-conference), an online conference platform. Tickets to attend will cost $1, which will cover the cost of the platform.
+Home Assistant 大会将在线上会议平台 [Hopin](https://hopin.to/events/home-assistant-conference) 上举办。参会门票价格为 $1，用于支付平台费用。
 
-<a class="btn" href="https://hopin.to/events/home-assistant-conference">Get your ticket</a>
+<a class="btn" href="https://hopin.to/events/home-assistant-conference">获取门票</a>
 
-The conference will also be available as a free YouTube live stream. The live stream will be limited to the keynotes and the "everyone" track. You won't have access to the chat and have that online conference feeling, so we recommend getting a ticket!
+大会也将通过免费的 YouTube 直播提供。直播将仅限于主题演讲和"所有人"分会场。你将无法使用聊天功能，也无法获得那种线上会议的体验，因此我们建议购买门票！
 
-To be notified when the live stream is online, [visit YouTube](https://www.youtube.com/watch?v=xSB_MuKkgxE) and click "Set Reminder".
+如需在直播上线时收到通知，请[访问 YouTube](https://www.youtube.com/watch?v=xSB_MuKkgxE) 并点击"设置提醒"。
 
-Recordings of the keynote and all tracks and sessions will be made available on YouTube after the conference.
+主题演讲以及所有分会场和会议的录像将在大会结束后发布在 YouTube 上。

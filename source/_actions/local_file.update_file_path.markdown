@@ -1,40 +1,40 @@
 ---
-title: "Update file path"
+title: "更新文件路径"
 action: local_file.update_file_path
 domain: local_file
-description: "Changes the image file that a local file camera displays."
+description: "更改本地文件摄像头显示的图像文件。"
 ---
 
-Use this action to change which image file a local file camera shows. This is useful when another process saves a new image, for example a snapshot from another camera or a graph you render periodically, and you want the camera to start displaying that file.
+使用此动作可以更改本地文件摄像头显示的图像文件。当其他进程保存了新图像（例如另一台摄像头的快照，或你定期生成的图表），而你想让摄像头开始显示该文件时，这个动作很有用。
 
 {% important %}
-The new file path must be added to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs). Without this, Home Assistant cannot read the file and the action returns an error.
+新的文件路径必须添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，Home Assistant 无法读取该文件，动作会返回错误。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To change the displayed file from an automation or a script:
+要从自动化或脚本中更改显示的文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the local file camera entity you want to update.
-6. From the actions shown for that target, under **Local file**, select **Update file path**.
-7. In the **File path** field, enter the full path to the new image file.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择你想要更新的本地文件摄像头实体。
+6. 从该目标显示的动作中，在 **本地文件** 下选择 **更新文件路径**。
+7. 在 **文件路径** 字段中，输入新图像文件的完整路径。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 File path:
-  description: The full path to the new image file to display. The path must be allowed in `allowlist_external_dirs`.
+  description: 要显示的新图像文件的完整路径。该路径必须在 `allowlist_external_dirs` 中被允许。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `local_file.update_file_path`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `local_file.update_file_path`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,24 +45,24 @@ action: |
     file_path: /config/www/images/front_door.jpg
 {% endexample %}
 
-This makes the `camera.front_door` local file camera display the image at the given path.
+这会使 `camera.front_door` 本地文件摄像头显示给定路径下的图像。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 file_path:
   description: >
-    The full path to the new image file to display. The path must be allowed
-    in `allowlist_external_dirs`.
+    要显示的新图像文件的完整路径。该路径必须在 `allowlist_external_dirs`
+    中被允许。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 须知
 
-- The new file path must be added to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs). Otherwise, the action cannot read the file and returns an error.
+- 新的文件路径必须添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作无法读取该文件并返回错误。
 
 {% include actions/try_it.md %}
 

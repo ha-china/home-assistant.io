@@ -1,24 +1,24 @@
 ---
-description: Instructions on how to integrate an Elgato Light with Home Assistant.
+description: 如何将 Elgato Light 与 Home Assistant 集成的说明。
 ha_release: 0.104
 ha_domain: elgato
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The **Elgato Light** {% term integration %} lets you control [Elgato](https://www.elgato.com/) LED lighting devices locally over your network. Elgato Lights are designed for streamers, content creators, and home studio setups, and are commonly used on platforms like YouTube and Twitch.
+**Elgato Light** {% term integration %} 集成可让您通过网络在本地控制 [Elgato](https://www.elgato.com/) LED 照明设备。Elgato Lights 专为直播主播、内容创作者和家庭工作室而设计，常用于 YouTube 和 Twitch 等平台。
 
-Use cases for this integration include:
+此集成的用例包括：
 
-- Turning your studio lights on and off automatically when your streaming software starts or stops.
-- Adjusting brightness and color temperature based on the time of day.
-- Using a light as a visual notification, for example, to flash when a doorbell is pressed or a timer finishes.
-- Monitoring the battery level of portable Key Light Mini devices.
+- 当您的直播软件启动或停止时，自动开关工作室灯光。
+- 根据一天中的时间调整亮度和色温。
+- 将灯光用作视觉通知，例如在门铃按下或计时器结束时闪烁。
+- 监测便携式 Key Light Mini 设备的电池电量。
 
-## Supported devices
+## 支持的设备
 
-The following Elgato lighting devices are known to be supported:
+以下 Elgato 照明设备已知受支持：
 
 - [Elgato Key Light](https://www.elgato.com/en/key-light)
 - [Elgato Key Light Air](https://www.elgato.com/en/key-light-air)
@@ -26,84 +26,84 @@ The following Elgato lighting devices are known to be supported:
 - [Elgato Ring Light](https://www.elgato.com/en/ring-light)
 - [Elgato Light Strip](https://www.elgato.com/en/light-strip)
 
-## Prerequisites
+## 前提条件
 
-Your Elgato Light must be powered on and connected to your local network. In most cases, the integration automatically discovers the device on your network.
+您的 Elgato Light 必须已通电并连接到本地网络。在大多数情况下，该集成会自动发现网络上的设备。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your Elgato Light device. This is only shown when adding the device manually. Devices discovered automatically through zeroconf are added without any input required."
+  description: "您的 Elgato Light 设备的主机名或 IP 地址。仅在手动添加设备时显示。通过 zeroconf 自动发现的设备无需任何输入即可添加。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Lights
+### 灯光
 
-The integration creates a light entity for each Elgato Light device. You can control:
+该集成为每个 Elgato Light 设备创建一个灯光实体（entity）。您可以控制：
 
-- On/off state
-- Brightness
-- Color temperature
-- Color (for devices that support color, such as the Light Strip, detected automatically)
+- 开/关状态
+- 亮度
+- 色温
+- 颜色（适用于支持颜色的设备，例如 Light Strip，会自动检测）
 
-### Buttons
+### 按钮
 
 - **Identify**
-  - **Description**: Briefly flashes the Elgato Light so you can identify which device it is. Also usable as a visual notification.
-  - **Entity category**: Configuration
+  - **描述**：让 Elgato Light 短暂闪烁，以便您识别是哪个设备。也可用作视觉通知。
+  - **实体类别**：配置
 
 - **Restart**
-  - **Description**: Restarts the Elgato Light device.
-  - **Entity category**: Configuration
+  - **描述**：重启 Elgato Light 设备。
+  - **实体类别**：配置
 
-### Numbers
+### 数字
 
 - **Power-on brightness**
-  - **Description**: The brightness the light uses when it powers on, as a percentage. Only applied when **Power-on behavior** is set to **Use defaults**.
-  - **Entity category**: Configuration
+  - **描述**：灯光通电时使用的亮度，以百分比表示。仅在 **Power-on behavior** 设置为 **Use defaults** 时生效。
+  - **实体类别**：配置
 
 - **Power-on color temperature**
-  - **Description**: The color temperature the light uses when it powers on. Only applied when **Power-on behavior** is set to **Use defaults**. Shows as unknown on a light configured to power on to a color instead of a color temperature.
-  - **Entity category**: Configuration
+  - **描述**：灯光通电时使用的色温。仅在 **Power-on behavior** 设置为 **Use defaults** 时生效。对于配置为通电时显示颜色而非色温的灯光，将显示为未知。
+  - **实体类别**：配置
 
-### Selects
+### 选择
 
 - **Power-on behavior**
-  - **Description**: What the light does when it regains power. **Restore last state** returns it to how it was before it lost power. **Use defaults** applies the stored power-on brightness and color temperature instead.
+  - **描述**：灯光重新通电时的行为。**Restore last state** 会将其恢复到断电前的状态。**Use defaults** 则应用存储的通电亮度和色温。
 
-### Sensors
+### 传感器
 
 - **Battery**
-  - **Description**: The current battery level of your Elgato Key Light Mini, as a percentage. Only available on Key Light Mini.
+  - **描述**：您的 Elgato Key Light Mini 的当前电池电量，以百分比表示。仅 Key Light Mini 可用。
 
 - **Wi-Fi signal strength**
-  - **Description**: How good the connection to your Wi-Fi network is, as a percentage. Useful for tracking down a device that keeps becoming unavailable.
-  - **Entity category**: Diagnostic
+  - **描述**：与 Wi-Fi 网络连接的质量，以百分比表示。有助于排查经常不可用的设备。
+  - **实体类别**：诊断
 
 - **Wi-Fi RSSI**
-  - **Description**: The same signal in dBm, the unit the device itself reports. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-  - **Entity category**: Diagnostic
+  - **描述**：以 dBm 为单位的相同信号，即设备自身报告的单位。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - **实体类别**：诊断
 
-### Switches
+### 开关
 
 - **Studio mode**
-  - **Description**: Toggles studio mode on the Key Light Mini. When studio mode is enabled, the device bypasses the battery and runs directly from the power adapter. Only available on Key Light Mini.
+  - **描述**：切换 Key Light Mini 的工作室模式。启用工作室模式后，设备将绕过电池，直接由电源适配器供电。仅 Key Light Mini 可用。
 
-### Updates
+### 更新
 
 - **Firmware**
-  - **Description**: The firmware on your Elgato Light, and whichever version Elgato currently ships for it. Installing takes about a minute, during which the light restarts.
-  - **Entity category**: Configuration
+  - **描述**：您的 Elgato Light 上的固件，以及 Elgato 当前为其发布的版本。安装大约需要一分钟，期间灯光会重启。
+  - **实体类别**：配置
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Turn on lights when streaming software starts
+### 直播软件启动时打开灯光
 
-Automatically turn on your Elgato Key Light when OBS (or any other streaming software) starts streaming, using an entity exposed by an OBS integration:
+当 OBS（或任何其他直播软件）开始推流时，使用 OBS 集成提供的实体自动打开您的 Elgato Key Light：
 
 ```yaml
 alias: "Turn on key light when streaming"
@@ -120,9 +120,9 @@ actions:
       color_temp_kelvin: 5600
 ```
 
-### Low battery notification for Key Light Mini
+### Key Light Mini 低电量通知
 
-Send a mobile notification when the Key Light Mini battery drops below 20%:
+当 Key Light Mini 电池电量低于 20% 时发送移动设备通知：
 
 ```yaml
 alias: "Key Light Mini low battery"
@@ -139,32 +139,32 @@ actions:
       message: "Battery is below 20%."
 ```
 
-## Data updates
+## 数据更新
 
-The integration polls the Elgato Light device every 10 seconds over the local network for its current state.
+该集成每 10 秒通过本地网络轮询一次 Elgato Light 设备的当前状态。
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with the Elgato Light device over the local network. If the device is not reachable, its entities become unavailable.
-- Color control is only available on devices that support it, such as the Light Strip. Color temperature and brightness are available on all supported models.
-- The battery level sensor and studio mode switch are only available on the Key Light Mini, as other models do not have a built-in battery.
-- The power-on settings are stored on the device itself, so they also apply when the light is switched on at the wall rather than through Home Assistant.
-- Elgato does not publish firmware separately; it ships inside the Elgato Control Center application. Home Assistant reads the firmware from the copy Elgato publishes, so checking for updates needs an internet connection. Everything else in this integration works entirely on your local network.
+- 该集成通过本地网络与 Elgato Light 设备通信。如果设备无法访问，其实体将变为不可用。
+- 颜色控制仅在支持该功能的设备上可用，例如 Light Strip。所有受支持的型号均支持色温和亮度。
+- 电池电量传感器和工作室模式开关仅在 Key Light Mini 上可用，因为其他型号没有内置电池。
+- 通电设置存储在设备本身上，因此即使灯光是通过墙壁开关而非 Home Assistant 打开的，这些设置同样生效。
+- Elgato 不单独发布固件；固件随 Elgato Control Center 应用程序一起发布。Home Assistant 从 Elgato 发布的副本中读取固件，因此检查更新需要互联网连接。此集成的其他所有功能均完全在本地网络上运行。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect during setup
+### 设置期间无法连接
 
-If you see a "Cannot connect" error during setup, verify that:
+如果您在设置期间看到“无法连接”错误，请验证：
 
-1. The Elgato Light device is powered on and connected to your network.
-2. The hostname or IP address you entered in **Host** is correct.
-3. Home Assistant can reach the device on the local network.
+1. Elgato Light 设备已通电并连接到您的网络。
+2. 您在 **Host** 中输入的主机名或 IP 地址正确。
+3. Home Assistant 可以在本地网络上访问该设备。
 
-Most Elgato Lights are discovered automatically via zeroconf, so manual setup is rarely needed. If the device is not discovered, check that zeroconf/mDNS traffic is not blocked on your network.
+大多数 Elgato Lights 会通过 zeroconf 自动发现，因此很少需要手动设置。如果未发现设备，请检查您网络上的 zeroconf/mDNS 流量是否未被阻止。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

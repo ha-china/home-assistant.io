@@ -1,31 +1,31 @@
 ---
-description: Setup for Azure Service Bus integration
+description: Azure Service Bus 集成的设置
 ha_release: 0.102
 ha_domain: azure_service_bus
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Azure Service Bus** {% term integration %} allows you to send messages to [Azure Service Bus](https://azure.microsoft.com/products/service-bus/) from within Home Assistant.
+**Azure Service Bus** {% term integration %} 集成允许您从 Home Assistant 内部向 [Azure Service Bus](https://azure.microsoft.com/products/service-bus/) 发送消息。
 
-## First-time setup
+## 首次设置
 
-This assumes you already have an Azure account. Otherwise, create a free account [here](https://azure.microsoft.com/free/).
+这里假设您已经拥有 Azure 账户。如果没有，请[在此处](https://azure.microsoft.com/free/)创建一个免费账户。
 
-You need to create a Service Bus namespace; you can follow [this guide](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-quickstart-portal#create-a-namespace-in-the-azure-portal).
+您需要创建一个 Service Bus 命名空间，可以按照[此指南](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-quickstart-portal#create-a-namespace-in-the-azure-portal)操作。
 
-You must then create a Shared Access Policy for the Service Bus with `Send` claims or use the RootManageAccessKey from your namespace (this key has additional claims, including managing the event hub and listening, which are not needed for this purpose), for more details on the security of Service Bus [go here](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-authentication-and-authorization#shared-access-signature). Alternatively you can create a dedicated key for only one queue or topic, to restrict access to only that queue or topic.
+然后，您必须为 Service Bus 创建一个具有 `Send` 权限的共享访问策略（Shared Access Policy），或者使用命名空间中的 RootManageAccessKey（该密钥具有额外的权限，包括管理事件中心（event hub）和侦听，这些对于此用途并非必需）。有关 Service Bus 安全性的更多详细信息，请[前往此处](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-authentication-and-authorization#shared-access-signature)。或者，您也可以仅为一个队列或主题创建专用密钥，以将访问限制为仅该队列或主题。
 
-Once you have the connection string with `Send` policy, you can set up the integration itself.
+一旦您获得了带有 `Send` 策略的连接字符串，就可以设置集成本身了。
 
 {% important %}
-The queue or topic that you are sending to needs to exists with the service bus namespace before you use it within Home Assistant. See [here](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quickstart-portal) for how to set up a queue and [here](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quickstart-topics-subscriptions-portal) for setting up a topic and subscriptions.
+在 Home Assistant 中使用之前，您要发送到的队列或主题必须已存在于 Service Bus 命名空间中。有关如何设置队列，请参见[此处](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quickstart-portal)；有关如何设置主题和订阅，请参见[此处](https://docs.microsoft.com/en-us/azure/service-bus-messaging/service-bus-quickstart-topics-subscriptions-portal)。
 {% endimportant %}
 
-## Configuration
+## 配置
 
-Add the following lines to your {% term "`configuration.yaml`" %} file.
+将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -41,33 +41,33 @@ notify:
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器（notifier）。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   type: string
   default: notify
 connection_string:
-  description: Connection string found in the Azure portal, with `send` claim in the key.
+  description: 在 Azure 门户中找到的连接字符串，密钥中需带有 `send` 权限。
   required: true
   type: string
 queue:
-  description: Which queue to send notifications on.
+  description: 用于发送通知的队列。
   required: exclusive
   type: string
 topic:
-  description: Which topic to send notifications on.
+  description: 用于发送通知的主题。
   required: exclusive
   type: string
 {% endconfiguration %}
 
 {% tip %}
-If you plan to send all state changes from one or more entities within Home Assistant, you should consider using the [Azure Event Hub](/integrations/azure_event_hub/) integration instead.
+如果您计划发送 Home Assistant 中一个或多个实体的所有状态变化，应考虑改用 [Azure Event Hub](/integrations/azure_event_hub/) 集成。
 {% endtip %}
 
-## Usage
+## 用法
 
-The notification service will translate the data given to a JSON object on the service bus. The `message` field will always be set, but the fields `target` and `title` are optional and are only included in the service bus message if set. Any input given in the `data` section, will be flattened to the root of the JSON object and follow the structure given. All input given in the data section will be included in the message.
+通知服务会将提供的数据转换为服务总线上的 JSON 对象。`message` 字段始终会被设置，而 `target` 和 `title` 字段是可选的，只有在设置了的情况下才会包含在服务总线消息中。在 `data` 部分中提供的任何输入，都会被平铺到 JSON 对象的根层级，并遵循所给定的结构。data 部分中提供的所有输入都将包含在消息中。
 
-See the example below for how an automation trigger translates to a message on the service bus.
+请参见下面的示例，了解自动化触发器如何转换为服务总线上的消息。
 
 ```yaml
 automation:
@@ -87,7 +87,7 @@ automation:
               explain: "It's starting to get dark"
 ```
 
-The message that can be retrieved from a queue or topic subscription:
+可以从队列或主题订阅中获取的消息：
 
 ```json
 {

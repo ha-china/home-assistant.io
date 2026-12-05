@@ -1,70 +1,70 @@
 ---
-description: Instructions on how to integrate your Acaia smart coffee scale with Home Assistant.
+description: 关于如何将您的 Acaia 智能咖啡秤集成到 Home Assistant 的说明。
 ha_release: 2024.12
 ha_domain: acaia
 ---
 
-The **Acaia** {% term integration %} allows you to control [Acaia](https://acaia.co/) scales through Home Assistant.
+**Acaia** {% term integration %} 允许您通过 Home Assistant 控制 [Acaia](https://acaia.co/) 秤。
 
-If your machine is within Bluetooth range to your Home Assistant host and the [Bluetooth](/integrations/bluetooth) integration is fully loaded, the scale should be discovered automatically. If you are configuring the device manually, your scale needs to be turned on during setup.
+如果您的机器位于 Home Assistant 主机的蓝牙范围内，并且 [Bluetooth](/integrations/bluetooth) 集成已完全加载，秤应会被自动发现。如果您要手动配置该设备，则需要在设置过程中开启秤的电源。
 
-Once the integration is set up, Home Assistant will try to connect to your scale every 15 seconds. This means there is sometimes a small delay between you turning the scale on and Home Assistant connecting to it. Because the scale only runs its own auto-off timer while nothing is connected to it, a permanent connection keeps it from turning off by itself. Use the **Idle disconnect timeout** option to change this.
+集成设置完成后，Home Assistant 将每 15 秒尝试连接一次您的秤。这意味着在您开启秤与 Home Assistant 连接到它之间有时会存在小的延迟。由于秤仅在没有设备连接时运行自身的自动关机计时器，因此保持永久连接可防止其自行关机。使用 **空闲断开超时** 选项可更改此行为。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Device:
-  description: "The Bluetooth device that is your scale."
+  description: "作为您秤的蓝牙设备。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Idle disconnect timeout:
-  description: "Minutes without a weight change after which Home Assistant disconnects from the scale, so the scale can turn itself off. Set to `0` (the default) to stay connected."
+  description: "重量无变化达到该分钟数后，Home Assistant 会断开与秤的连接，以便秤可以自行关机。设置为 `0`（默认值）则保持连接。"
 {% endconfiguration_basic %}
 
-## Available platforms & entities
+## 可用的平台与实体
 
-### Binary sensors
+### 二元传感器
 
-- **Timer running**: Whether the timer is currently running on the scale
+- **计时器运行中**：秤上的计时器当前是否正在运行
 
-### Buttons
+### 按钮
 
-- **Tare**: Tares the scale.
-- **Reset timer**: Resets the timer. If the timer is running, it will continue to run.
-- **Start/stop timer**: Starts or stops the timer, depending on whether the timer is currently running. Does not reset, but continue the timer.
+- **去皮**：对秤进行去皮。
+- **重置计时器**：重置计时器。如果计时器正在运行，它将继续运行。
+- **启动/停止计时器**：根据计时器当前是否正在运行来启动或停止计时器。不会重置计时器，而是继续计时。
 
-### Sensors
+### 传感器
 
-- **Battery**: Current battery level of the scale.
-- **Volume flow rate**: Calculates the current flow rate (in mL/s) while brewing.
-- **Weight**: The weight currently shown on the scale.
+- **电池**：秤的当前电池电量。
+- **体积流量**：在冲煮过程中计算当前流量（单位：mL/s）。
+- **重量**：秤当前显示的重量。
 
-## Supported devices
+## 支持的设备
 
-The following devices have been tested successfully with this integration:
+以下设备已成功通过此集成进行测试：
 
 - Lunar
 - Pyxis
 - Pearl
 - Pearl S
 
-If you have successfully tested this integration with another Acaia model, please let us know by enhancing this documentation, or by opening an issue in GitHub.
+如果您已成功使用其他 Acaia 型号测试此集成，请通过完善本文档或在 GitHub 中提交 issue 来告知我们。
 
-## Possible use-cases
+## 可能的用例
 
-This integration can be used in combination with integrations for smart coffee machines, such as the [La Marzocco integration](/integrations/lamarzocco/) integration.
-It could also be used to display the weight on secondary displays when brewing on a Pyxis or Lunar where you cannot see the display.
+此集成可与智能咖啡机的集成结合使用，例如 [La Marzocco 集成](/integrations/lamarzocco/)。
+当在 Pyxis 或 Lunar 上冲煮而无法看到显示屏时，它也可用于在辅助显示屏上显示重量。
 
-## Automations
+## 自动化
 
-Get started with these automation examples.
+从这些自动化示例开始。
 
-### Tare & start timer when brew starts
+### 冲煮开始时去皮并启动计时器
 
-{% details "Example YAML configuration" %}
+{% details "示例 YAML 配置" %}
 
 
 ```yaml
@@ -92,27 +92,27 @@ actions:
 
 {% enddetails %}
 
-## Letting the scale turn off automatically
+## 让秤自动关机
 
-Acaia scales only run their auto-off timer while no device is connected to them over Bluetooth. By default, Home Assistant stays connected at all times, so the scale never turns itself off and its battery drains even when it is not in use.
+Acaia 秤仅在没有设备通过蓝牙连接到它们时运行其自动关机计时器。默认情况下，Home Assistant 始终保持连接，因此秤永远不会自行关机，即使在不使用时电池也会耗尽。
 
-To change this, set the **Idle disconnect timeout** option to a number of minutes. Once the weight hasn't changed for that long, Home Assistant disconnects and leaves the scale alone until it turns itself off. It reconnects within about 15 seconds of the scale being turned on again.
+要更改此行为，请将 **空闲断开超时** 选项设置为若干分钟。一旦重量在该时长内未发生变化，Home Assistant 就会断开连接并让秤保持独立，直至其自行关机。当秤再次开启后，它会在大约 15 秒内重新连接。
 
-If you want to use the scale again before it has turned itself off, turn it off for more than 30 seconds and then back on. Reloading the integration also reconnects it.
+如果您想在秤自行关机之前再次使用它，请将其关闭超过 30 秒后再重新开启。重新加载集成也会重新连接它。
 
-## Known limitations
+## 已知限制
 
-- While this integration is configured for your device, you won't be able to use the official app, as only one connection at a time is supported.
+- 当此集成已为您的设备配置后，您将无法使用官方应用，因为同一时间仅支持一个连接。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Troubleshooting
+## 故障排查
 
-{% details "Device not discovered or found" %}
+{% details "设备未被发现或找到" %}
 
-Make sure your scale is turned on and in Bluetooth range to your Home Assistant instance. [ESPHome Bluetooth Proxies](https://esphome.io/components/bluetooth_proxy/) are a great way to increase the range if your instance is too far away. Turn on debug settings in the acaia integration and check your logs.
+请确保您的秤已开启并处于 Home Assistant 实例的蓝牙范围内。如果您的实例距离太远，[ESPHome Bluetooth Proxies](https://esphome.io/components/bluetooth_proxy/) 是扩大范围的绝佳方式。开启 acaia 集成中的调试设置并检查您的日志。
 {% enddetails %}

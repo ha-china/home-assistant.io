@@ -1,47 +1,47 @@
 ---
-title: "Update alarm"
+title: "更新闹钟"
 action: sonos.update_alarm
 domain: sonos
-description: "Updates the time, volume, and other settings of an existing Sonos alarm."
+description: "更新现有 Sonos 闹钟的时间、音量及其他设置。"
 ---
 
-Use this action to update an existing Sonos alarm with a new time, volume, or other settings. The alarm itself is created in the Sonos app, and this action changes its settings, for example to shift your wake-up time or turn an alarm on or off from an automation.
+使用此动作（action）更新现有 Sonos 闹钟的时间、音量或其他设置。闹钟本身在 Sonos 应用中创建，此动作用于更改其设置，例如调整唤醒时间，或通过自动化（automation）开启或关闭闹钟。
 
 {% include actions/ui_header.md %}
 
-To update a Sonos alarm from an automation or a script:
+要通过自动化或脚本更新 Sonos 闹钟：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sonos speaker with the alarm you want to update. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Sonos**, select **Update alarm**.
-7. Set the **Alarm ID** and the settings you want to change.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择带有要更新闹钟的 Sonos 扬声器。你也可以选择区域（area）、设备（device）或标签（label）。
+6. 在该目标显示的动作中，在 **Sonos** 下，选择 **更新闹钟**。
+7. 设置 **闹钟 ID** 以及要更改的设置。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Alarm ID:
-  description: The ID of the alarm to update, as used by Sonos.
+  description: 要更新的闹钟 ID，与 Sonos 使用的 ID 相同。
 Time:
-  description: The new time for the alarm.
+  description: 闹钟的新时间。
   required: false
 Volume:
-  description: The alarm volume level, between 0 and 1.
+  description: 闹钟音量级别，介于 0 和 1 之间。
   required: false
 Alarm enabled:
-  description: Whether the alarm is enabled.
+  description: 闹钟是否启用。
   required: false
 Include linked zones:
-  description: Whether the alarm also plays on grouped speakers.
+  description: 闹钟是否也在已分组的扬声器上播放。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sonos.update_alarm`. A basic example looks like this:
+在 YAML 中，此动作引用为 `sonos.update_alarm`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,28 +55,28 @@ action: |
     enabled: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 alarm_id:
-  description: The ID of the alarm to update, as used by Sonos.
+  description: 要更新的闹钟 ID，与 Sonos 使用的 ID 相同。
   required: true
   type: integer
 time:
-  description: The new time for the alarm.
+  description: 闹钟的新时间。
   required: false
   type: time
 volume:
-  description: The alarm volume level, between 0 and 1.
+  description: 闹钟音量级别，介于 0 和 1 之间。
   required: false
   type: float
 enabled:
-  description: Whether the alarm is enabled.
+  description: 闹钟是否启用。
   required: false
   type: boolean
   default: true
 include_linked_zones:
-  description: Whether the alarm also plays on grouped speakers.
+  description: 闹钟是否也在已分组的扬声器上播放。
   required: false
   type: boolean
   default: false
@@ -84,9 +84,9 @@ include_linked_zones:
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 温馨提示
 
-- You can find the alarm ID by checking the alarm sensor or the Sonos app. Each alarm keeps the same ID until you delete it.
+- 你可以通过查看闹钟传感器或 Sonos 应用来找到闹钟 ID。每个闹钟在你删除之前都保持相同的 ID。
 
 {% include actions/stuck.md %}
 

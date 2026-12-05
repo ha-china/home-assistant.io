@@ -1,40 +1,40 @@
 ---
-title: "Dismiss all persistent notifications"
+title: "关闭所有持久通知"
 action: persistent_notification.dismiss_all
 domain: persistent_notification
-description: "Removes all persistent notifications from the Home Assistant frontend."
+description: "从 Home Assistant 前端移除所有持久通知。"
 related_actions:
   - persistent_notification.create
   - persistent_notification.dismiss
 ---
 
-The **Persistent Notification: Dismiss all persistent notifications** action removes every persistent notification from the Home Assistant frontend at once. Use it to clear the list in a single step instead of dismissing notifications one by one.
+**持久通知：关闭所有持久通知**动作会一次性从 Home Assistant 前端移除所有持久通知。使用它可以一步清空列表，而无需逐个关闭通知。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Persistent Notification: Dismiss all persistent notifications**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 新建一个。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Persistent Notification: Dismiss all persistent notifications**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `persistent_notification.dismiss_all`. A basic example looks like this:
+在 YAML 中，此动作写作 `persistent_notification.dismiss_all`。一个基本示例如下：
 
 {% example %}
 action: |
   action: persistent_notification.dismiss_all
 {% endexample %}
 
-This removes all persistent notifications.
+这将移除所有持久通知。
 
 {% include actions/try_it.md %}
 

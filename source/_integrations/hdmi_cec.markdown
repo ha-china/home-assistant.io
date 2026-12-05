@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to interact with HDMI-CEC via Home Assistant.
+description: 通过 Home Assistant 与 HDMI-CEC 交互的说明。
 ha_release: 0.23
 ha_domain: hdmi_cec
 ---
 
-The **HDMI-CEC** {% term integration %} provides actions that allow selecting the active device, powering on all devices, setting all devices to standby and creates switch entities for HDMI devices. Devices are defined in the configuration file by associating HDMI port number and a device name. Connected devices that provide further HDMI ports, such as sound-bars and AVRs are also supported. Devices are listed from the perspective of the CEC-enabled Home Assistant device. Any connected device can be listed, regardless of whether it supports CEC. Ideally the HDMI port number on your device will map correctly the CEC physical address. If it does not, use `cec-client` (part of the `libcec` package) to listen to traffic on the CEC bus and discover the correct numbers.
+**HDMI-CEC** {% term integration %} 提供了一些动作（action），可用于选择活动设备、打开所有设备电源、将所有设备设为待机，并为 HDMI 设备创建开关实体（entity）。设备在配置文件中通过关联 HDMI 端口号和设备名称来定义。也支持提供更多 HDMI 端口的已连接设备，例如回音壁和 AV 功放。设备列表是从启用了 CEC 的 Home Assistant 设备的角度列出的。任何已连接的设备都可以列出，无论其是否支持 CEC。理想情况下，设备上的 HDMI 端口号应与 CEC 物理地址正确对应。如果不对应，请使用 `cec-client`（`libcec` 软件包的一部分）监听 CEC 总线上的流量，以发现正确的编号。
 
-## CEC Setup
+## CEC 设置
 
 ### Home Assistant OS
 
-To test if HDMI-CEC will work on your Home Assistant OS installation, you can use the official CEC Scanner app for Home Assistant (formerly known as CEC Scanner add-on). Run this app to see if your hardware has HDMI-CEC capabilities and which devices are connected. Do not have this app **Start on boot**, as it will interfere with the integration. To turn off **Start on boot**, refer to [Changing the options of an app](/common-tasks/os/apps/#changing-the-options-of-an-app).
+要测试 HDMI-CEC 在你的 Home Assistant OS 安装上是否可用，你可以使用官方的 CEC Scanner 应用（以前称为 CEC Scanner 加载项）。运行此应用以查看你的硬件是否具有 HDMI-CEC 功能以及连接了哪些设备。不要让此应用**开机自启**，因为它会干扰该集成。要关闭**开机自启**，请参阅[更改应用的选项](/common-tasks/os/apps/#changing-the-options-of-an-app)。
 
-Once you've run the CEC Scanner app, you can use the resulting scan information to configure the integration.
+运行 CEC Scanner 应用后，你可以使用扫描结果信息来配置该集成。
 
-### Adapter
+### 适配器
 
-The computer running Home Assistant must support CEC, and of course be connected via HDMI to a device also supporting CEC. You can purchase a [USB CEC adapter](https://www.pulse-eight.com/p/104/usb-hdmi-cec-adapter) to add support if necessary. Note that all Raspberry Pi models support CEC natively.
+运行 Home Assistant 的计算机必须支持 CEC，并且当然要通过 HDMI 连接到同样支持 CEC 的设备。如有需要，你可以购买 [USB CEC 适配器](https://www.pulse-eight.com/p/104/usb-hdmi-cec-adapter)来添加支持。请注意，所有 Raspberry Pi 型号都原生支持 CEC。
 
 ### libcec
 
-This section only applies to users of Home Assistant Core in a Python virtual environment.
+本节仅适用于在 Python 虚拟环境中使用 Home Assistant Core 的用户。
 
-[libcec](https://github.com/Pulse-Eight/libcec) must be installed for this integration to work. Follow the installation instructions for your environment, provided at the link. `libcec` installs Python 3 bindings by default as a system Python module. If you are running Home Assistant in a [Python virtual environment](/docs/installation/virtualenv/), make sure it can access the system module, by either symlinking it or using the `--system-site-packages` flag.
+必须安装 [libcec](https://github.com/Pulse-Eight/libcec) 此集成才能工作。请按照链接中提供的适用于你环境的安装说明进行操作。`libcec` 默认将 Python 3 绑定作为系统 Python 模块安装。如果你在 [Python 虚拟环境](/docs/installation/virtualenv/)中运行 Home Assistant，请确保它可以访问系统模块，方法是通过符号链接或使用 `--system-site-packages` 标志。
 
-#### Symlinking into virtual environment
+#### 符号链接到虚拟环境
 
-Create a symlink to the `cec` installation including the _cec.so file. Keep in mind different installation methods will result in different locations of cec.
+创建指向包含 _cec.so 文件的 `cec` 安装目录的符号链接。请记住，不同的安装方法会导致 cec 位于不同的位置。
 
 ```bash
 ln -s /path/to/your/installation/of/cec.py /path/to/your/venv/lib/python*/site-packages
@@ -34,9 +34,9 @@ ln -s /path/to/your/installation/of/_cec.so /path/to/your/venv/lib/python*/site-
 
 ```
 
-##### Symlinking examples
+##### 符号链接示例
 
-For the default virtual environment of a [Manual install for Raspberry Pi](/installation/raspberrypi) the command would be as follows.
+对于 [Raspberry Pi 手动安装](/installation/raspberrypi)的默认虚拟环境，命令如下。
 
 ```bash
 ln -s /usr/local/lib/python*/dist-packages/cec.py /srv/homeassistant/lib/python*/site-packages
@@ -44,27 +44,27 @@ ln -s /usr/local/lib/python*/dist-packages/_cec.so /srv/homeassistant/lib/python
 ```
 
 {% note %}
-If after symlinking and adding `hdmi_cec:` to your configuration you are getting the following error in your logs,
-`* failed to open vchiq instance` you will also need to add the user account Home Assistant runs under, to the `video` group. To add the Home Assistant user account to the `video` group, run the following command. `$ usermod -a -G video <hass_user_account>`
+如果在符号链接并将 `hdmi_cec:` 添加到配置后，你在日志中看到以下错误，
+`* failed to open vchiq instance`，你还需要将运行 Home Assistant 的用户账户添加到 `video` 组。要将 Home Assistant 用户账户添加到 `video` 组，请运行以下命令。`$ usermod -a -G video <hass_user_account>`
 {% endnote %}
 
-## Testing your installation
+## 测试你的安装
 
-- Log in to Raspberry Pi
+- 登录到 Raspberry Pi
 
 ```bash
 ssh pi@your_raspberry_pi_ip
 ```
 
-- at the command line type:
+- 在命令行中输入：
 
 ```bash
 echo scan | cec-client -s -d 1
 ```
 
-Note: to use this command you have to install cec-utils package. In Debian based should be: ```sudo apt install cec-utils```
+注意：要使用此命令，你必须安装 cec-utils 软件包。在基于 Debian 的系统上应为：```sudo apt install cec-utils```
 
-- This will give you the list of devices that are on the bus
+- 这将为你提供总线上设备的列表
 
 ```bash
 opening a connection to the CEC adapter...
@@ -82,14 +82,14 @@ language:      ???
 ```
 
 {% note %}
-`address:` entry above this will be used to configure Home Assistant, this address is represented below as 3: BlueRay player.
+上方的 `address:` 条目将用于配置 Home Assistant，此地址在下方表示为 3: BlueRay 播放器。
 {% endnote %}
 
-## Configuration Example
+## 配置示例
 
-In the following example, a Pi Zero running Home Assistant is on a TV's HDMI port 1. HDMI port 2 is attached to a AV receiver. Three devices are attached to the AV receiver on HDMI ports 1 through 3.
+在以下示例中，一台运行 Home Assistant 的 Pi Zero 连接到电视的 HDMI 端口 1。HDMI 端口 2 连接到一台 AV 功放。三台设备连接到 AV 功放的 HDMI 端口 1 至 3。
 
-You can use either direct mapping name to physical address of device
+你可以使用直接将设备名称映射到物理地址的方式
 
 ```yaml
 hdmi_cec:
@@ -102,7 +102,7 @@ hdmi_cec:
     BlueRay player: 3.0.0.0
 ```
 
-or port mapping tree:
+或端口映射树：
 
 ```yaml
 hdmi_cec:
@@ -115,16 +115,16 @@ hdmi_cec:
     3: BlueRay player
 ```
 
-Choose just one schema. Mixing both approaches is not possible.
+只能选择一种方案。无法混合使用这两种方式。
 
-Another option you can use in configuration is `platform` which specifying of default platform of HDMI devices. "switch" and "media_player" are supported. Switch is default.
+配置中可以使用的另一个选项是 `platform`，它指定 HDMI 设备的默认平台。支持 "switch" 和 "media_player"。默认为 Switch。
 
 ```yaml
 hdmi_cec:
   platform: media_player
 ```
 
-Then you set individual platform for devices in customizations:
+然后你可以在自定义中为各个设备设置单独的平台：
 
 ```yaml
 hdmi_cec:
@@ -132,7 +132,7 @@ hdmi_cec:
     hdmi_cec.hdmi_5: media_player
 ```
 
-And the last option is `host`. PyCEC supports bridging CEC commands over TCP. When you start pyCEC on machine with HDMI port (`python -m pycec`), you can then run Home Assistant on another machine and connect to CEC over TCP. Specify TCP address of pyCEC server:
+最后一个选项是 `host`。PyCEC 支持通过 TCP 桥接 CEC 命令。当你在具有 HDMI 端口的机器上启动 pyCEC（`python -m pycec`）时，你可以在另一台机器上运行 Home Assistant，并通过 TCP 连接到 CEC。指定 pyCEC 服务器的 TCP 地址：
 
 ```yaml
 hdmi_cec:
@@ -141,7 +141,7 @@ hdmi_cec:
 
 {% include integrations/actions.md %}
 
-## Useful References
+## 实用参考
 
-- [CEC overview](https://kwikwai.com/knowledge-base/the-hdmi-cec-bus/)
+- [CEC 概述](https://kwikwai.com/knowledge-base/the-hdmi-cec-bus/)
 - [CEC-o-matic](https://www.cec-o-matic.com/)

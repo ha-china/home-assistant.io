@@ -1,49 +1,49 @@
 ---
-description: Instructions on how to integrate EPH Controls EMBER thermostats within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 EPH Controls EMBER 温控器的说明。
 ha_release: 0.57
 ha_domain: ephember
 ha_config_flow: true
 ---
 
-The **EPH Controls** {% term integration %} lets you control [EPH Controls](https://emberapp.ephcontrols.com/) thermostats and hot water zones.
+**EPH Controls** {% term integration 集成 %} 让您可以控制 [EPH Controls](https://emberapp.ephcontrols.com/) 的温控器和热水区域。
 
-## Prerequisites
+## 前提条件
 
-You need an EPH Wi-Fi gateway connected to your EPH system, and an account on the EMBER app.
+您需要一个连接到 EPH 系统的 EPH Wi-Fi 网关，以及一个 EMBER 应用账户。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-  description: The email address you use to sign in to the EMBER app.
+  description: 您用于登录 EMBER 应用的电子邮箱地址。
 Password:
-  description: The password you use to sign in to the EMBER app.
+  description: 您用于登录 EMBER 应用的密码。
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
-Each zone of your EPH system becomes a climate entity. A single gateway can handle up to 32 connected devices.
+EPH 系统的每个区域都会成为一个气候实体。单个网关最多可以处理 32 个已连接的设备。
 
-Hot water zones show the cylinder temperature and can be switched between modes, but their target temperature can't be changed.
+热水区域会显示水缸温度，并且可以在不同模式之间切换，但其目标温度无法更改。
 
-The supported operation modes map to the ON/OFF period selection of your timeswitch / EMBER app:
+支持的操作模式对应您的时间开关 / EMBER 应用中的开启/关闭时段选择：
 
-- **Heat/Cool** (`heat_cool`): Follows your EPH schedule; the timeswitch operates 3 on / off periods per day.
-- **Heat** (`heat`): The timeswitch is permanently on.
-- **Off** (`off`): The timeswitch is permanently off.
+- **Heat/Cool**（`heat_cool`）：遵循您的 EPH 计划；时间开关每天运行 3 个开启/关闭时段。
+- **Heat**（`heat`）：时间开关永久开启。
+- **Off**（`off`）：时间开关永久关闭。
 
-If **All Day** is selected in the EMBER app, it shows as **Heat/Cool** in Home Assistant.
+如果在 EMBER 应用中选择了 **All Day**，则在 Home Assistant 中会显示为 **Heat/Cool**。
 
-## Data updates
+## 数据更新
 
-The **EPH Controls** integration keeps a live connection to the EPH Ember cloud. Changes made in the EMBER app, on a thermostat, or in Home Assistant show up within seconds.
+**EPH Controls** 集成与 EPH Ember 云保持实时连接。在 EMBER 应用、温控器或 Home Assistant 中所做的更改会在几秒钟内显示出来。
 
-The integration also {% term polling polls %} the cloud every 2 minutes. If the live connection can't be made or is interrupted, polling keeps your entities up to date, but changes can take up to 2 minutes to appear.
+该集成还会每 2 分钟{% term polling 轮询 %}一次云端。如果无法建立实时连接或连接中断，轮询可以保持您的实体处于最新状态，但更改可能需要长达 2 分钟才能显示。
 
-If a poll can't reach the cloud, the entities become unavailable until the cloud responds again.
+如果轮询无法连接到云端，实体将变为不可用，直到云端再次响应。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

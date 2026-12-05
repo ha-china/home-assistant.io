@@ -1,39 +1,39 @@
 ---
-title: Set Z-Wave lock user code
+title: 设置 Z-Wave 锁用户代码
 action: isy994.set_zwave_lock_user_code
 domain: isy994
-description: "Sets a user code on a Z-Wave lock through the ISY."
+description: "通过 ISY 在 Z-Wave 锁上设置用户代码。"
 related_actions:
   - isy994.delete_zwave_lock_user_code
 ---
 
-With this action, you can set a user code on a Z-Wave lock through the ISY. Each code is stored in a numbered user slot on the lock.
+通过此动作，您可以在 ISY 上为 Z-Wave 锁设置用户代码。每个代码都存储在锁上一个带编号的用户插槽中。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the ISY Z-Wave lock you want to update.
-6. From the actions shown for that target, under **Universal Devices ISY/IoX**, select **Set Z-Wave lock user code**.
-7. Enter the **User slot number** and the **Code**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要更新的 ISY Z-Wave 锁。
+6. 在该目标显示的动作中，在 **Universal Devices ISY/IoX** 下，选择 **Set Z-Wave lock user code**。
+7. 输入 **User slot number** 和 **Code**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 User slot number:
-  description: The user slot number to set on the lock.
+  description: 要在锁上设置的用户插槽编号。
 Code:
-  description: The lock code to set for the user slot.
+  description: 要为该用户插槽设置的锁代码。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `isy994.set_zwave_lock_user_code`. A basic example looks like this:
+在 YAML 中，此动作写作 `isy994.set_zwave_lock_user_code`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,17 +45,17 @@ action: |
     code: 33491663
 {% endexample %}
 
-This sets the code `33491663` for user slot 8 on the `lock.front_door` lock.
+这会在 `lock.front_door` 锁上为用户插槽 8 设置代码 `33491663`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 user_num:
-  description: The user slot number to set on the lock.
+  description: 要在锁上设置的用户插槽编号。
   required: true
   type: integer
 code:
-  description: The lock code to set for the user slot.
+  description: 要为该用户插槽设置的锁代码。
   required: true
   type: integer
 {% endoptions_yaml %}

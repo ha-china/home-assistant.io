@@ -1,39 +1,39 @@
 ---
-title: "Set media player volume"
+title: "设置媒体播放器音量"
 action: media_player.volume_set
 domain: media_player
-description: "Sets the volume level of a media player."
+description: "设置媒体播放器的音量级别。"
 related_actions:
   - media_player.volume_up
   - media_player.volume_down
   - media_player.volume_mute
 ---
 
-Use this action to set a media player to a specific volume level.
+使用此动作将媒体播放器设置为特定的音量级别。
 
 {% include actions/ui_header.md %}
 
-To set the volume from an automation or a script:
+要从自动化或脚本中设置音量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to control.
-6. From the actions shown for that target, select **Set media player volume**.
-7. Set the **Level** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要控制的媒体播放器。
+6. 在该目标显示的动作中，选择 **设置媒体播放器音量**。
+7. 设置您要应用的 **级别**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Level:
-  description: The volume level, from 0 (inaudible) to 1 (maximum).
+  description: 音量级别，从 0（无声）到 1（最大）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.volume_set`. A basic example looks like this:
+在 YAML 中，此动作称为 `media_player.volume_set`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,37 +44,37 @@ action: |
     volume_level: 0.5
 {% endexample %}
 
-This sets `media_player.living_room` to half volume.
+这会将 `media_player.living_room` 设置为一半音量。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 volume_level:
-  description: The volume level, from 0 (inaudible) to 1 (maximum).
+  description: 音量级别，从 0（无声）到 1（最大）。
   required: true
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- The volume level is a value between 0 and 1, where 0 is inaudible and 1 is the maximum volume.
+- 音量级别是介于 0 和 1 之间的值，其中 0 为无声，1 为最大音量。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set a comfortable volume in the morning
+### 自动化：在早晨设置舒适的音量
 
-Set a media player to a fixed volume at a set time, for example to ease into the day.
+在设定的时间将媒体播放器设置为固定音量，例如让一天轻松开始。
 
-- **Trigger**: Time: 07:00
-- **Action**: Set media player volume
-  - **Target**: Kitchen speaker
-  - **Level**: 0.3
+- **触发器**：时间：07:00
+- **动作**：设置媒体播放器音量
+  - **目标**：厨房音箱
+  - **级别**：0.3
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

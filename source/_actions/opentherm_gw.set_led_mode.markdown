@@ -1,45 +1,45 @@
 ---
-title: "Set LED mode"
+title: "设置 LED 模式"
 action: opentherm_gw.set_led_mode
 domain: opentherm_gw
-description: "Changes the function of the LEDs of the gateway."
+description: "更改网关上 LED 的功能。"
 related_actions:
   - opentherm_gw.set_gpio_mode
 ---
 
-The **OpenTherm Gateway: Set LED mode** action changes the function of the LEDs on your OpenTherm Gateway. For a list of the available modes with an explanation, see [LED modes](/integrations/opentherm_gw/#led-modes).
+**OpenTherm Gateway: Set LED mode** 动作会更改 OpenTherm Gateway 上 LED 的功能。有关可用模式及其说明的列表，请参阅 [LED 模式](/integrations/opentherm_gw/#led-modes)。
 
 {% include actions/ui_header.md %}
 
-To set an LED mode from an automation or a script:
+要从自动化或脚本中设置 LED 模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Set LED mode**.
-6. Enter the **Gateway ID**, choose the LED **ID**, and set the **Mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Set LED mode**。
+6. 输入 **Gateway ID**，选择 LED 的 **ID**，并设置 **模式**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
 ID:
-  description: "The ID of the LED. One of `A` through `F`."
+  description: "LED 的 ID。为 `A` 到 `F` 之一。"
   required: true
 Mode:
-  description: "The function to assign to the LED. See [LED modes](/integrations/opentherm_gw/#led-modes) for an explanation of the values."
+  description: "要分配给 LED 的功能。有关这些值的说明，请参阅 [LED 模式](/integrations/opentherm_gw/#led-modes)。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.set_led_mode`. A basic example looks like this:
+在 YAML 中，此动作引用为 `opentherm_gw.set_led_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,26 +50,25 @@ action: |
     mode: F
 {% endexample %}
 
-This assigns the flame on function to LED `A` on the selected gateway.
+这会将火焰显示开启功能分配给所选网关上的 LED `A`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
   type: string
 id:
   description: >
-    The ID of the LED. One of `A` through `F`.
+    LED 的 ID。为 `A` 到 `F` 之一。
   required: true
   type: string
 mode:
   description: >
-    The function to assign to the LED. See
-    [LED modes](/integrations/opentherm_gw/#led-modes) for an
-    explanation of the values.
+    要分配给 LED 的功能。有关这些值的说明，请参阅
+    [LED 模式](/integrations/opentherm_gw/#led-modes)。
   required: true
   type: string
 {% endoptions_yaml %}

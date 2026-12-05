@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Hitachi Hi Kumo devices using the Overkiz integration
+description: 使用 Overkiz 集成连接并控制您的 Hitachi Hi Kumo 设备
 ha_domain: hi_kumo
 ha_release: 2022.2
 ---

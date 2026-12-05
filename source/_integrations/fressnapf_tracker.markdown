@@ -1,55 +1,55 @@
 ---
-description: Instructions on how to integrate Fressnapf GPS Trackers into Home Assistant.
+description: 有关如何将 Fressnapf GPS 追踪器集成到 Home Assistant 的说明。
 ha_release: 2026.1
 ha_domain: fressnapf_tracker
 ---
 
-The **Fressnapf Tracker** {% term integration %} allows you to integrate [Fressnapf GPS Trackers](https://tracker.fressnapf.de/) into Home Assistant.
+**Fressnapf Tracker** {% term integration 集成 %} 允许您将 [Fressnapf GPS 追踪器](https://tracker.fressnapf.de/) 集成到 Home Assistant 中。
 
-You can use this integration to track the location of your pets and monitor their activity in Home Assistant.
+您可以使用此集成来追踪您宠物的位置，并在 Home Assistant 中监控它们的活动。
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Fressnapf Tracker** integration provides the following entities.
+**Fressnapf Tracker** 集成提供以下实体。
 
-- **Device tracker**
-  - **Description**: Shows the current location of your pet.
-- **Battery**
-  - **Description**: Shows the current battery level of your tracker.
-- **Charging status**
-  - **Description**: Indicates whether the tracker is currently charging.
-- **Flashlight**
-  - **Description**: Allows you to turn on the flashlight of the tracker to help locate your pet in the dark.
-- **Sleep mode**
-  - **Description**: Allows you to control the sleep mode of the tracker to conserve battery.
-- **Last seen**
-  - **Description**: Shows when the tracker was last seen.
-- **Seen recently**
-  - **Description**: Indicates whether the tracker has moved recently. You can only turn on the **Flashlight** while this is on.
-- **Subscription end**
-  - **Description**: Shows when the subscription of the tracker ends.
+- **设备追踪器**
+  - **描述**：显示您宠物的当前位置。
+- **电池**
+  - **描述**：显示追踪器的当前电池电量。
+- **充电状态**
+  - **描述**：指示追踪器当前是否正在充电。
+- **手电筒**
+  - **描述**：允许您打开追踪器的手电筒，以便在黑暗中帮助找到您的宠物。
+- **睡眠模式**
+  - **描述**：允许您控制追踪器的睡眠模式以节省电量。
+- **最后出现时间**
+  - **描述**：显示追踪器最后一次被看到的时间。
+- **最近出现**
+  - **描述**：指示追踪器最近是否有移动。只有在此状态开启时，您才能打开**手电筒**。
+- **订阅到期时间**
+  - **描述**：显示追踪器的订阅到期时间。
 
-**Battery**, **Charging status**, **Last seen**, **Seen recently**, and **Subscription end** are diagnostic entities. You find them under **Diagnostic** on the device page of the tracker.
+**电池**、**充电状态**、**最后出现时间**、**最近出现**和**订阅到期时间**是诊断实体。您可以在追踪器的设备页面上的**诊断**下找到它们。
   
-## Prerequisites
+## 前提条件
 
-You have to use the mobile app to add the trackers to your Fressnapf Tracker account.
-The phone number you used to register can then be used to set up the integration.
+您必须使用移动应用将追踪器添加到您的 Fressnapf Tracker 账户中。
+注册时使用的手机号码随后可用于设置此集成。
 
-During the setup, you will receive a verification code via SMS to confirm your identity.
+在设置过程中，您将通过短信收到一个验证码以确认您的身份。
 
 {% include integrations/config_flow.md %}
 
-## Defining a custom polling interval
+## 定义自定义轮询间隔
 
-The **Fressnapf Tracker** {% term polling polls %} data from the cloud every 15 minutes.
+**Fressnapf Tracker** {% term polling 每 15 分钟 %}从云端轮询一次数据。
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

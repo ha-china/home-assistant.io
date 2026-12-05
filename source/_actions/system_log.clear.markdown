@@ -1,30 +1,30 @@
 ---
-title: "Clear system log"
+title: "清除系统日志"
 action: system_log.clear
 domain: system_log
-description: "Clears all stored entries from the Home Assistant system log."
+description: "清除 Home Assistant 系统日志中所有已存储的条目。"
 related_actions:
   - system_log.write
 ---
 
-The **System Log: Clear system log** action removes all stored errors and warnings from the system log. Use it to start with a clean slate, for example after you have fixed a problem and want to confirm that the error does not come back.
+**系统日志：清除系统日志** 动作会从系统日志中移除所有已存储的错误和警告。使用它可以从头开始，例如在您修复了某个问题并想确认该错误不会再次出现时。
 
 {% include actions/ui_header.md %}
 
-To clear the system log from an automation or a script:
+要从自动化或脚本中清除系统日志：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **System Log: Clear system log**.
-6. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **系统日志：清除系统日志**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示您选择区域、设备、实体或标签。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_log.clear`. This action takes no options:
+在 YAML 中，将此动作称为 `system_log.clear`。此动作不接受任何选项：
 
 {% example %}
 action: |

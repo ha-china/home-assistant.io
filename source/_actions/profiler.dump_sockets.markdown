@@ -1,45 +1,45 @@
 ---
-title: "Dump used sockets"
+title: "转储已使用的套接字"
 action: profiler.dump_sockets
 domain: profiler
-description: "Logs all sockets used by Home Assistant."
+description: "记录 Home Assistant 使用的所有套接字。"
 related_actions:
   - profiler.log_current_tasks
   - profiler.log_event_loop_scheduled
   - profiler.log_thread_frames
 ---
 
-Use this action to log all sockets used by Home Assistant. This helps you identify which network connections are currently open, mainly to track down connections that are not being closed properly.
+使用此操作记录 Home Assistant 使用的所有套接字。这可以帮助你识别当前打开了哪些网络连接，主要用于排查未被正确关闭的连接。
 
-This action requires an administrator account.
+此操作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To dump sockets from an automation or a script:
+要从自动化或脚本中转储套接字：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Dump used sockets**.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Dump used sockets**。
+6. 选择 **Save**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.dump_sockets`. A basic example looks like this:
+在 YAML 中，此操作写作 `profiler.dump_sockets`。一个基本示例如下：
 
 {% example %}
 action: |
   action: profiler.dump_sockets
 {% endexample %}
 
-This logs all sockets used by Home Assistant.
+这将记录 Home Assistant 使用的所有套接字。
 
-This action does not support targets.
+此操作不支持目标。
 
-## Good to know
+## 相关信息
 
-The sockets are logged, similar to this example:
+套接字会被记录下来，类似于此示例：
 
 ```txt
 [homeassistant.components.profiler] Sockets used by Home Assistant:

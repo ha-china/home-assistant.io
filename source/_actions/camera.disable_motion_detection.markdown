@@ -1,8 +1,8 @@
 ---
-title: "Disable camera motion detection"
+title: "禁用摄像头移动侦测"
 action: camera.disable_motion_detection
 domain: camera
-description: "Disables the motion detection of a camera."
+description: "禁用摄像头的移动侦测。"
 related_actions:
   - camera.enable_motion_detection
   - camera.turn_on
@@ -12,27 +12,27 @@ related_actions:
   - camera.play_stream
 ---
 
-Use this action to disable motion detection on a camera, for example to stop watching for movement when you are home. Not all cameras support this action. Check the documentation of the integration that provides your camera.
+使用此动作可以禁用摄像头的移动侦测，例如当你在家时停止监视移动。并非所有摄像头都支持此动作。请查阅为你提供摄像头的集成（integration）的文档。
 
 {% include actions/ui_header.md %}
 
-To disable motion detection from an automation or a script:
+要从自动化或脚本中禁用移动侦测：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the camera you want to set.
-6. From the actions shown for that target, select **Disable camera motion detection**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要设置的摄像头。
+6. 从该目标显示的动作中，选择 **禁用摄像头移动侦测**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `camera.disable_motion_detection`. A basic example looks like this:
+在 YAML 中，此动作写作 `camera.disable_motion_detection`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,31 +41,31 @@ action: |
     entity_id: camera.living_room_camera
 {% endexample %}
 
-This disables motion detection on `camera.living_room_camera`.
+这会禁用 `camera.living_room_camera` 上的移动侦测。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解
 
-- This action only works with camera entities, and only with cameras that support motion detection.
+- 此动作仅适用于摄像头实体（entity），且仅适用于支持移动侦测的摄像头。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: disable motion detection when someone arrives home
+### 自动化：当有人到家时禁用移动侦测
 
-Turn off a camera's motion detection when someone arrives home.
+当有人到家时，关闭摄像头的移动侦测。
 
-- **Trigger**: State changed: Person changes to home
-- **Action**: Disable camera motion detection
-  - **Target**: Living room camera
+- **触发器**：状态改变：Person 变为 home
+- **动作**：禁用摄像头移动侦测
+  - **目标**：客厅摄像头
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

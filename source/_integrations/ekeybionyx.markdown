@@ -1,43 +1,43 @@
 ---
-description: Instructions on how to integrate ekey bionyx devices into Home Assistant.
+description: 有关如何将 ekey bionyx 设备集成到 Home Assistant 的说明。
 ha_release: '2025.10'
 ha_domain: ekeybionyx
 ---
 
-The **ekey bionyx** {% term integration %} allows Home Assistant to receive events from your [ekey fingerprint reader](https://www.ekey.net).
+**ekey bionyx** {% term integration %} 允许 Home Assistant 接收来自你的 [ekey 指纹读取器](https://www.ekey.net) 的事件。
 
-## Prerequisites
+## 前提条件
 
-- The **ekey bionyx** app.
-- The ekey device needs to be set up in **plus mode** in the app.
-- The ekey bionyx Third-Party API needs to be enabled in the app.
+- **ekey bionyx** 应用。
+- 需要在应用中把 ekey 设备设置为 **plus 模式**。
+- 需要在应用中启用 ekey bionyx 第三方 API。
 
-![Activate ekey bionyx Third Party API](/images/integrations/ekeybionyx/activate_third_party_api.png)
+![启用 ekey bionyx 第三方 API](/images/integrations/ekeybionyx/activate_third_party_api.png)
 
 {% include integrations/config_flow.md %}
 
 {% tip %}
-Prefer using local IPs when setting up the {% term integration %} instead of domain names because the events will be more responsive.
+设置 {% term integration %} 时，优先使用本地 IP 而不是域名，因为这样事件响应会更及时。
 {% endtip %}
 
-Once the {% term integration %} is added, open the ekey app and assign events to the fingers you wish to use as triggers.
+添加 {% term integration %} 后，打开 ekey 应用，并将事件分配给你想用作触发器的指纹。
 
-## Supported functionality
+## 支持的功能
 
-The **ekey bionyx** {% term integration %} provides the following entities.
+**ekey bionyx** {% term integration %} 提供以下实体。
 
-### Events
+### 事件
 
-The functions defined during setup are represented in Home Assistant as events. You can use these events as triggers in automations.
+设置期间定义的功能在 Home Assistant 中表示为事件。你可以将这些事件用作自动化中的触发器。
 
-## Limitations
+## 限制
 
-- The ekey {% term integration %} allows only five functions per ekey system.
-- You cannot link multiple Home Assistant instances to the same ekey system.
+- ekey {% term integration %} 每个 ekey 系统仅允许五个功能。
+- 你不能将多个 Home Assistant 实例关联到同一个 ekey 系统。
 
-## Removing the integration
+## 移除集成
 
-Based on the limited lifetime of the token, you have two options for cleanly resetting the connection to Home Assistant:
+考虑到令牌的有效期有限，要干净地重置与 Home Assistant 的连接，你有两种选择：
 
-- Delete the {% term integration %} in Home Assistant, set it up again (triggering the deletion process), and abort when you are in the step of naming the functions.
-- Delete the {% term integration %} in Home Assistant, then disable and re-enable the Third-Party API in the ekey app (this resets all functions and webhooks, even outside of Home Assistant).
+- 在 Home Assistant 中删除 {% term integration %}，再次设置它（触发删除流程），然后在命名功能的步骤中止。
+- 在 Home Assistant 中删除 {% term integration %}，然后在 ekey 应用中禁用并重新启用第三方 API（这会重置所有功能和 webhooks，即使在 Home Assistant 之外也是如此）。

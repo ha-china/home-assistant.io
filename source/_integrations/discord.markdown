@@ -1,168 +1,168 @@
 ---
-description: Instructions on how to add Discord notifications to Home Assistant.
+description: 关于如何向 Home Assistant 添加 Discord 通知的说明。
 ha_release: 0.37
 ha_domain: discord
 ---
 
-The **Discord** {% term integration %} lets you send notifications from Home Assistant to [Discord](https://discord.com/) channels and users via a bot. You can add channels or users as notification targets to send messages from the UI. You can use the notify action to attach files (such as images or videos) from local paths or remote URLs, and use Discord embeds for rich formatting.
+**Discord** {% term integration %} 集成让你可以通过机器人从 Home Assistant 向 [Discord](https://discord.com/) 频道和用户发送通知。你可以将频道或用户添加为通知目标，以便从 UI 发送消息。你可以使用 notify 动作从本地路径或远程 URL 附加文件（例如图片或视频），并使用 Discord embeds 实现富文本格式。
 
 {% note %}
-This integration is for outgoing messages only. It cannot read incoming Discord messages or use them as triggers for automations.
+此集成仅用于发送消息。它无法读取传入的 Discord 消息，也无法将其用作自动化的触发器。
 {% endnote %}
 
-## Prerequisites
+## 前提条件
 
-### Creating a Discord application
+### 创建 Discord 应用
 
-To send notifications from Home Assistant, first create a Discord application with a bot user:
+要从 Home Assistant 发送通知，首先需要创建一个带有机器人的 Discord 应用：
 
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and select **New Application**.
-2. Give the application a name and create it.
-3. In the application settings, open **Bot**.
-4. Under **Token**, select **Reset Token** to generate a bot token and store it securely. You will need this token when adding the Discord integration to Home Assistant.
+1. 打开 [Discord Developer Portal](https://discord.com/developers/applications)，选择 **New Application**。
+2. 为应用命名并创建它。
+3. 在应用设置中，打开 **Bot**。
+4. 在 **Token** 下，选择 **Reset Token** 生成机器人令牌并妥善保存。将 Discord 集成添加到 Home Assistant 时需要此令牌。
 
 {% important %}
-Use the **bot token** from the **Bot** page. Do not use the **Public Key** or another application credential. Treat the bot token like a password and do not share it.
+请使用 **Bot** 页面中的 **bot token**。不要使用 **Public Key** 或其他应用凭据。请像对待密码一样保管机器人令牌，不要与他人分享。
 {% endimportant %}
 
-The name you give your application determines the name of the notify action. For example, if you enter "Home Assistant Notifications", the action will be named `notify.home_assistant_notifications`.
+你为应用指定的名称决定了 notify 动作的名称。例如，如果你输入 "Home Assistant Notifications"，该动作将被命名为 `notify.home_assistant_notifications`。
 
-![Screenshot of the Bot page in the Discord Developer Portal showing the bot username and token controls](/images/integrations/discord/bot.png)
+![Discord Developer Portal 中 Bot 页面的截图，显示机器人用户名和令牌控件](/images/integrations/discord/bot.png)
 
-### Installing the bot on a Discord server
+### 在 Discord 服务器上安装机器人
 
-To allow the bot to send messages to a server:
+要允许机器人向服务器发送消息：
 
-1. In the Discord Developer Portal, open **Installation** for your application.
-2. Under **Installation Contexts**, make sure **Guild Install** is enabled. **User Install** is not used by this Home Assistant integration and can be disabled.
-3. Under **Install Link**, select **Discord Provided Link**.
-4. Under **Default Install Settings** for **Guild Install**, add the `bot` scope.
-5. Select the permissions the bot needs. To send notifications, grant **Send Messages**. Also grant **Embed Links** or **Attach Files** if you plan to use embeds or attachments.
-6. Save the changes, copy the install link, and open it in your browser.
-7. Select **Add to server**, choose the server, and authorize the application.
+1. 在 Discord Developer Portal 中，打开你的应用的 **Installation**。
+2. 在 **Installation Contexts** 下，确保 **Guild Install** 已启用。**User Install** 不会被此 Home Assistant 集成使用，可以禁用。
+3. 在 **Install Link** 下，选择 **Discord Provided Link**。
+4. 在 **Guild Install** 的 **Default Install Settings** 下，添加 `bot` scope。
+5. 选择机器人所需的权限。要发送通知，请授予 **Send Messages**。如果你计划使用 embeds 或附件，还需授予 **Embed Links** 或 **Attach Files**。
+6. 保存更改，复制安装链接，并在浏览器中打开它。
+7. 选择 **Add to server**，选择服务器，并授权该应用。
 
-You need permission to manage the server to install the application.
+你需要拥有管理服务器的权限才能安装该应用。
 
-![Screenshot of the Installation page in the Discord Developer Portal showing Guild Install scopes and permissions](/images/integrations/discord/installation.png)
+![Discord Developer Portal 中 Installation 页面的截图，显示 Guild Install 的 scopes 和权限](/images/integrations/discord/installation.png)
 
-![Screenshot of the Discord authorization dialog for adding the Home Assistant Notifications bot to a server](/images/integrations/discord/authorize.png)
+![将 Home Assistant Notifications 机器人添加到服务器的 Discord 授权对话框截图](/images/integrations/discord/authorize.png)
 
-For more information, see Discord's [application installation documentation](https://docs.discord.com/developers/resources/application#install-links).
+更多信息，请参阅 Discord 的[应用安装文档](https://docs.discord.com/developers/resources/application#install-links)。
 
-### Getting a channel ID
+### 获取频道 ID
 
-After the bot has been added to your server, get the channel ID of the channel you want the bot to send messages to:
+机器人添加到你的服务器后，获取你希望机器人向其发送消息的频道的频道 ID：
 
-1. Open Discord and go to **User Settings** > **Advanced**.
-2. Enable **Developer Mode**.
-3. Right-click the channel name and select **Copy Channel ID**.
+1. 打开 Discord，进入 **User Settings** > **Advanced**。
+2. 启用 **Developer Mode**。
+3. 右键点击频道名称，选择 **Copy Channel ID**。
 
-The channel ID, or a user ID for direct messages, is used when adding a notification target or when calling the notification action.
+添加通知目标或调用通知动作时，需要使用频道 ID，或用于私信的用户 ID。
 
-## Add Discord integration to Home Assistant
+## 将 Discord 集成添加到 Home Assistant
 
 {% include integrations/config_flow.md %}
 
-When adding the Discord integration, enter the **bot token** from the Discord application's **Bot** page when asked for the API key.
+添加 Discord 集成时，在要求输入 API 密钥时，请输入 Discord 应用 **Bot** 页面中的 **bot token**。
 
-## Notification targets
+## 通知目标
 
-A notification target is a Discord channel, user, or direct message that the bot can send messages to. Each target you add becomes a {% term entity %} of the type `notify`, so you can send a message to it from the UI, an automation, or a script without needing the channel or user ID each time.
+通知目标是机器人可以向其发送消息的 Discord 频道、用户或私信。你添加的每个目标都会成为一个 `notify` 类型的 {% term entity %} 实体（entity），因此你可以从 UI、自动化或脚本向它发送消息，而无需每次都提供频道或用户 ID。
 
-### Add a notification target
+### 添加通知目标
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the Discord integration.
-2. Next to the Discord bot, select **Add target**.
-3. In **Target ID**, enter the ID of the channel, user, or direct message you want to send notifications to.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 Discord 集成。
+2. 在 Discord 机器人旁边，选择 **Add target**。
+3. 在 **Target ID** 中，输入你想要向其发送通知的频道、用户或私信的 ID。
+4. 选择 **Submit**。
 
-Home Assistant creates a notify entity named after the channel or user. Repeat these steps to add more targets.
+Home Assistant 会创建一个以频道或用户命名的 notify 实体。重复这些步骤以添加更多目标。
 
-### Test a notification target
+### 测试通知目标
 
-After adding a target, you can test it without creating an automation first:
+添加目标后，你可以先进行测试而无需创建自动化：
 
-1. Go to {% my developer_services title="**Settings** > **Tools** > **Actions**" %}.
-2. Select the **Notify entity: Send a message** action.
-3. In **Target**, select the notify entity for your Discord target.
-4. Enter a message.
-5. Select **Perform action**.
+1. 前往 {% my developer_services title="**Settings** > **Tools** > **Actions**" %}。
+2. 选择 **Notify entity: Send a message** 动作。
+3. 在 **Target** 中，选择你的 Discord 目标对应的 notify 实体。
+4. 输入一条消息。
+5. 选择 **Perform action**。
 
-## Legacy notify action
+## 旧版 notify 动作
 
-Discord also provides a `notify` action that matches the name of your Discord application. Use this action when you need Discord embeds or file attachments, which the notify entity does not support.
+Discord 还提供一个与你的 Discord 应用名称匹配的 `notify` 动作。当你需要使用 Discord embeds 或文件附件时，请使用此动作，因为 notify 实体不支持这些功能。
 
-### Test a Discord notification
+### 测试 Discord 通知
 
-After setting up the integration, you can test the legacy action without creating an automation first:
+设置好集成后，你可以先测试旧版动作而无需创建自动化：
 
-1. In Home Assistant, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
-2. Select the `notify` action that matches the name of your Discord application, for example `notify.home_assistant_notifications`.
-3. Enter a message.
-4. In **Target**, enter the Discord channel ID or user ID.
-5. Select **Perform action**.
+1. 在 Home Assistant 中，前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}。
+2. 选择与你的 Discord 应用名称匹配的 `notify` 动作，例如 `notify.home_assistant_notifications`。
+3. 输入一条消息。
+4. 在 **Target** 中，输入 Discord 频道 ID 或用户 ID。
+5. 选择 **Perform action**。
 
-If the action does not appear, check that the Discord integration is configured successfully.
+如果该动作没有出现，请检查 Discord 集成是否已成功配置。
 
-## Use Discord in an automation
+## 在自动化中使用 Discord
 
-To send a message to a notification target from the automation editor:
+要从自动化编辑器向通知目标发送消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create or edit an automation.
-2. Add an action and select **Notify entity: Send a message**.
-3. In **Target**, select the notify entity for your Discord target and enter the message.
-4. Save the automation.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，创建或编辑一个自动化。
+2. 添加一个动作，并选择 **Notify entity: Send a message**。
+3. 在 **Target** 中，选择你的 Discord 目标对应的 notify 实体，并输入消息。
+4. 保存自动化。
 
-To use Discord embeds or file attachments, use the legacy `notify` action instead. The examples below show the available Discord-specific options.
+要使用 Discord embeds 或文件附件，请改用旧版 `notify` 动作。下面的示例展示了可用的 Discord 特有选项。
 
-## Set Message entry
+## 设置 Message 条目
 
-The `message` field treats all input as literal text, including quotation marks.
+`message` 字段将所有输入视为字面文本，包括引号。
 
-For example: `message: Hello, world!` will appear exactly as is, while `message: "Hello, world!"` will include the quotation marks in the message.
+例如：`message: Hello, world!` 将按原样显示，而 `message: "Hello, world!"` 则会在消息中包含引号。
 
-## Set Channel IDs as necessary
+## 根据需要设置频道 ID
 
-The `target` field is for the channel IDs where the message should be sent. Accepted data type is `string` for a single channel or `string[]` for multiple channels.
+`target` 字段用于指定消息应发送到的频道 ID。接受的数据类型为单个频道使用 `string`，多个频道使用 `string[]`。
 
-For example: `"someChannelID"` or `["someChannelID", "anotherChannelID"]`
+例如：`"someChannelID"` 或 `["someChannelID", "anotherChannelID"]`
 
-## Pinging users, roles, or linking to other channels in the same server
+## 在同一服务器中提醒用户、角色或链接到其他频道
 
-You can use standard Discord methods to ping users, roles, and channels within the server.
+你可以使用标准的 Discord 方法在服务器内提醒用户、角色和频道。
 
-| Type      | Format         |
+| 类型      | 格式           |
 | --------- | -------------- |
 | `User`    | `<@userID>`    |
 | `Role`    | `<@&roleID>`   |
 | `Channel` | `<#channelID>` |
 
-## Discord action data
+## Discord 动作数据
 
-The following attributes can be placed inside the `data` key of the action for extended functionality:
+以下属性可以放在动作的 `data` 键内以实现扩展功能：
 
-| Attribute    | Optional | Description                                                                                                                                  |
+| 属性         | 可选 | 描述                                                                                                                                         |
 | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `images`     | yes      | The file(s) to attach to message.                                                                                                            |
-| `urls`       | yes      | The file(s) to download from a remote URL and attach to message.                                                                             |
-| `verify_ssl` | yes      | A boolean to determine if SSL certs should be verified when calling the remote URLs in the `url` attribute. Defaults to `True`.              |
-| `embed`      | yes      | Array of [Discord embeds](https://discordpy.readthedocs.io/en/latest/api.html#embed). *NOTE*: if using `embed`, `message` is still required. |
+| `images`     | 是       | 要附加到消息的文件。                                                                                                                         |
+| `urls`       | 是       | 要从远程 URL 下载并附加到消息的文件。                                                                                                        |
+| `verify_ssl` | 是       | 一个布尔值，用于确定在调用 `url` 属性中的远程 URL 时是否应验证 SSL 证书。默认为 `True`。                                                     |
+| `embed`      | 是       | [Discord embeds](https://discordpy.readthedocs.io/en/latest/api.html#embed) 数组。*注意*：如果使用 `embed`，`message` 仍然是必需的。         |
 
-To include messages with embedding, use these attributes underneath the `embed` key:
+要在消息中包含嵌入内容，请在 `embed` 键下使用这些属性：
 
-| Attribute     | Optional | Description                                                                                          |
+| 属性          | 可选 | 描述                                                                                                 |
 | ------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `title`       | yes      | Title of the embed.                                                                                  |
-| `description` | yes      | Description of the embed.                                                                            |
-| `color`       | yes      | Color code of the embed. This value is an *int*.                                                    |
-| `url`         | yes      | Sets an embedded link for the title.                                                                  |
-| `author`      | yes      | Sets the author for the embed content.                                                               |
-| `footer`      | yes      | Sets the footer for the embed content.                                                               |
-| `thumbnail`   | yes      | Sets the thumbnail for the embed content.                                                            |
-| `image`       | yes      | Sets the image for the embed content.                                                                |
-| `fields`      | yes      | Adds a field to the embed object. `name` and `value` are *required*, `inline` is *true* by default. |
+| `title`       | 是       | 嵌入内容的标题。                                                                                     |
+| `description` | 是       | 嵌入内容的描述。                                                                                     |
+| `color`       | 是       | 嵌入内容的颜色代码。此值为 *int* 类型。                                                              |
+| `url`         | 是       | 为标题设置一个嵌入链接。                                                                             |
+| `author`      | 是       | 设置嵌入内容的作者。                                                                                 |
+| `footer`      | 是       | 设置嵌入内容的页脚。                                                                                 |
+| `thumbnail`   | 是       | 设置嵌入内容的缩略图。                                                                               |
+| `image`       | 是       | 设置嵌入内容的图片。                                                                                 |
+| `fields`      | 是       | 向嵌入对象添加字段。`name` 和 `value` 为*必填*，`inline` 默认为 *true*。                             |
 
-### Example action
+### 动作示例
 
 ```yaml
 - action: notify.home_assistant_notifications
@@ -175,7 +175,7 @@ To include messages with embedding, use these attributes underneath the `embed` 
         - "/tmp/garage.jpg"
 ```
 
-### Example action with attachments sourced from remote URLs
+### 从远程 URL 获取附件的动作示例
 
 ```yaml
 - action: notify.home_assistant_notifications
@@ -189,9 +189,9 @@ To include messages with embedding, use these attributes underneath the `embed` 
         - "https://example.com/video.mp4"
 ```
 
-Note that `verify_ssl` defaults to `True`, and that any remote hosts will need to be in your [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) list. Discord limits attachment size to 8MB, so anything exceeding this will be skipped and noted in the error log.
+请注意，`verify_ssl` 默认为 `True`，并且任何远程主机都需要添加到你的 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) 列表中。Discord 将附件大小限制为 8MB，超过此大小的任何内容都将被跳过并记录在错误日志中。
 
-### Example embed action
+### 嵌入动作示例
 
 ```yaml
 - action: notify.home_assistant_notifications
@@ -228,12 +228,12 @@ Note that `verify_ssl` defaults to `True`, and that any remote hosts will need t
             inline: false
 ```
 
-## Notes
+## 备注
 
-You can tag any user inside a channel by using their user ID in the message like so: `<@userid>` replacing `userid` with the ID you copied. To get the user ID, right-click on the username to copy the ID like you did for the channel ID up above.
+你可以在频道内通过在消息中使用用户 ID 来提醒任何用户，例如：`<@userid>`，将 `userid` 替换为你复制的 ID。要获取用户 ID，请像上面获取频道 ID 那样，右键点击用户名以复制 ID。
 
-For more information about creating and authorizing bots, see Discord's [developer documentation](https://docs.discord.com/developers/quick-start/getting-started).
+有关创建和授权机器人的更多信息，请参阅 Discord 的[开发者文档](https://docs.discord.com/developers/quick-start/getting-started)。
 
-To use notifications effectively, see the [getting started with automation page](/getting-started/automation/).
+要有效使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-Images are uploaded to Discord when a message is sent. As such, a local path to the image is required (that is, `/config/www/garage.jpg` as opposed to `/local/garage.jpg`), and updating an image after sending it in a message will not update the message in Discord.
+图片在消息发送时会上传到 Discord。因此，需要提供图片的本地路径（即 `/config/www/garage.jpg`，而不是 `/local/garage.jpg`），并且在消息中发送图片后更新图片不会更新 Discord 中的消息。

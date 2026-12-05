@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Govee lights with Govee local API
+description: 关于如何通过 Govee 本地 API 集成 Govee 灯的说明
 ha_release: 2024.2
 ha_domain: govee_light_local
 ---
 
-Integrates [Govee](https://www.govee.com/) lights into Home Assistant using Local API control.
+通过本地 API 控制将 [Govee](https://www.govee.com/) 灯集成到 Home Assistant 中。
 
-To enable local control on your Govee device, refer to the instructions available [here](https://app-h5.govee.com/user-manual/wlan-guide).
+要在您的 Govee 设备上启用本地控制，请参阅[此处](https://app-h5.govee.com/user-manual/wlan-guide)提供的说明。
 
 {% include integrations/config_flow.md %}
 
-## Supported devices
+## 支持的设备
 
 H1232,
 H1250,
@@ -286,5 +286,5 @@ H8840,
 H8841
 
 {% note %}
-Some scenes may not be supported from all devices. If you find a scene that's not working with a specific model, please open an issue at the [underlying library](https://github.com/Galorhallen/govee-local-api/issues)
+并非所有设备都支持所有场景。如果您发现某个场景在特定型号上无法使用，请在[底层库](https://github.com/Galorhallen/govee-local-api/issues)中提交 issue。
 {% endnote %}

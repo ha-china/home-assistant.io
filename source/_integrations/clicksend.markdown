@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to add ClickSend notifications to Home Assistant.
+description: 将 ClickSend 通知添加到 Home Assistant 的说明。
 ha_release: 0.48
 ha_domain: clicksend
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **ClickSend SMS** {% term integration %} uses [ClickSend](https://clicksend.com) to deliver notifications from Home Assistant.
+**ClickSend SMS** {% term integration %} 集成使用 [ClickSend](https://clicksend.com) 从 Home Assistant 发送通知。
 
-## Prerequisites
+## 前提条件
 
-Go to your [ClickSend Dashboard](https://dashboard.clicksend.com) section and create your new project. After creating your project, you should now be able to obtain your `username` and `api_key`.
+前往您的 [ClickSend Dashboard](https://dashboard.clicksend.com) 页面并创建新项目。创建项目后，您现在应该能够获取您的 `username` 和 `api_key`。
 
-## Configuration
+## 配置
 
-To add ClickSend to your installation, add the following to your Home Assistant {% term "`configuration.yaml`" %} file.
+要将 ClickSend 添加到您的安装中，请在您的 Home Assistant {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -38,26 +38,26 @@ notify:
 
 {% configuration %}
 name:
-  description: "Setting the optional parameter name allows multiple notifiers to be created. The default value is `ClickSend`. The notifier will bind to the `notify.NOTIFIER_NAME` action."
+  description: "设置可选参数 name 可以创建多个通知器。默认值为 `ClickSend`。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   type: string
 username:
-  description: Your Clicksend username.
+  description: 您的 Clicksend 用户名。
   required: true
   type: string
 api_key:
-  description: Your Clicksend API Key.
+  description: 您的 Clicksend API 密钥。
   required: true
   type: string
 recipient:
-  description: "A single or multiple phone numbers. This is where you want to send your SMS notification messages, for example, `09171234567` or `[09171234567, 09177654321]`."
+  description: "一个或多个电话号码。这是您想要发送 SMS 通知消息的目标号码，例如 `09171234567` 或 `[09171234567, 09177654321]`。"
   required: true
   type: [string, list]
 sender:
-  description: "The ClickSend Sender ID to use for SMS messages, such as an approved Alpha Tag or phone number configured in your ClickSend account. Sender ID availability and requirements vary by country. If your account requires an approved Sender ID, configure this option instead of using the default."
+  description: "用于 SMS 消息的 ClickSend 发送者 ID（Sender ID），例如在您的 ClickSend 账户中配置的已批准的 Alpha 标签或电话号码。发送者 ID 的可用性和要求因国家/地区而异。如果您的账户需要已批准的发送者 ID，请配置此选项而不是使用默认值。"
   required: false
   type: string
   default: "`hass`"
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

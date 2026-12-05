@@ -1,42 +1,42 @@
 ---
-title: "Start session"
+title: "开始会话"
 action: saunum.start_session
 domain: saunum
-description: "Starts a sauna session with a custom duration, target temperature, and fan duration."
+description: "以自定义时长、目标温度和风扇运行时长启动桑拿会话。"
 ---
 
-Use this action to start a sauna session with a custom duration, target temperature, and fan duration. It gives you more granular control than the climate entity, letting you set all session parameters in a single call.
+使用此动作以自定义时长、目标温度和风扇运行时长启动桑拿会话。它比气候（climate）实体提供更细粒度的控制，让您可以在一次调用中设置所有会话参数。
 
 {% include actions/ui_header.md %}
 
-To start a sauna session from an automation or a script:
+要从自动化或脚本中启动桑拿会话：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Saunum: Start session**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Saunum climate entity.
-7. Optionally, set a **Duration**, a **Target temperature**, and a **Fan duration**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Saunum: Start session**。
+6. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您的 Saunum 气候实体。
+7. 可选：设置 **时长**、**目标温度** 和 **风扇时长**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the sauna session runs. Defaults to 2 hours.
+  description: 桑拿会话运行的时长。默认为 2 小时。
   required: false
 Target temperature:
-  description: The target temperature in degrees Celsius. Must be between 40 and 100. Defaults to 80.
+  description: 以摄氏度为单位的温度。必须在 40 到 100 之间。默认为 80。
   required: false
 Fan duration:
-  description: How long the fan runs. Defaults to 10 minutes.
+  description: 风扇运行的时长。默认为 10 分钟。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `saunum.start_session`. A basic example looks like this:
+在 YAML 中，此动作引用为 `saunum.start_session`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,36 +51,36 @@ action: |
       minutes: 10
 {% endexample %}
 
-This starts a two-hour session at 80°C, with the fan running for the first 10 minutes.
+这将以 80°C 启动一个两小时的会话，风扇在前 10 分钟运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
   description: >
-    How long the sauna session runs. Accepts a duration object with `hours`,
-    `minutes`, and `seconds` keys. Defaults to 2 hours.
+    桑拿会话运行的时长。接受包含 `hours`、
+    `minutes` 和 `seconds` 键的时长对象。默认为 2 小时。
   required: false
   type: time
 target_temperature:
   description: >
-    The target temperature in degrees Celsius. Must be between 40 and 100.
-    Defaults to 80.
+    以摄氏度为单位的温度。必须在 40 到 100 之间。
+    默认为 80。
   required: false
   type: integer
 fan_duration:
   description: >
-    How long the fan runs. Accepts a duration object with `hours`, `minutes`,
-    and `seconds` keys. Defaults to 10 minutes.
+    风扇运行的时长。接受包含 `hours`、`minutes`
+    和 `seconds` 键的时长对象。默认为 10 分钟。
   required: false
   type: time
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Good to know
+## 了解更多
 
-- You cannot start a sauna session when the sauna door is open. The control unit prevents heating as a safety measure.
+- 当桑拿房门打开时，您无法启动桑拿会话。控制单元会作为安全措施阻止加热。
 
 {% include actions/try_it.md %}
 

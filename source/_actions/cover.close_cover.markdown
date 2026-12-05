@@ -1,8 +1,8 @@
 ---
-title: "Close cover"
+title: "关闭卷帘"
 action: cover.close_cover
 domain: cover
-description: "Closes a cover."
+description: "关闭卷帘。"
 related_actions:
   - cover.open_cover
   - cover.stop_cover
@@ -10,32 +10,32 @@ related_actions:
   - cover.set_cover_position
 ---
 
-Use this action to close a cover, such as a roller shutter, blind, awning, or garage door.
+使用此动作关闭卷帘（cover），例如卷帘窗、百叶窗、遮阳篷或车库门。
 
 {% include actions/ui_header.md %}
 
-To close a cover from an automation or a script:
+要从自动化或脚本中关闭卷帘：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to close.
-6. From the actions shown for that target, select **Close cover**.
-7. _Optional_: Set the **Speed** if your cover supports multiple speeds.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要关闭的卷帘。
+6. 在该目标显示的动作中，选择 **关闭卷帘**。
+7. _可选_：如果您的卷帘支持多种速度，请设置 **速度**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Speed:
-  description: The speed at which to close the cover. This option only appears if your cover supports it, and the available speeds are listed in the `supported_speeds` attribute of the cover entity.
+  description: 关闭卷帘的速度。仅当您的卷帘支持此选项时才会显示，可用速度列在卷帘实体（entity）的 `supported_speeds` 属性中。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.close_cover`. A basic example looks like this:
+在 YAML 中，此动作称为 `cover.close_cover`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,9 +44,9 @@ action: |
     entity_id: cover.living_room_blind
 {% endexample %}
 
-This closes `cover.living_room_blind`.
+这将关闭 `cover.living_room_blind`。
 
-If your cover supports multiple speeds, you can set the speed in the `data` section:
+如果您的卷帘支持多种速度，可以在 `data` 部分设置速度：
 
 {% example %}
 action: |
@@ -57,34 +57,34 @@ action: |
     speed: "fast"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
-  description: The speed at which to close the cover. Use one of the values listed in the `supported_speeds` attribute of the cover entity. Only use this if your cover supports it.
+  description: 关闭卷帘的速度。使用卷帘实体的 `supported_speeds` 属性中列出的值之一。仅当您的卷帘支持时才使用此选项。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解
 
-- This action only works with cover entities that support closing.
+- 此动作仅适用于支持关闭的卷帘实体。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: close a shutter at sunset
+### 自动化：日落时关闭卷帘窗
 
-Close a cover at sunset, for example to keep heat in for the night.
+在日落时关闭卷帘，例如为了在夜间保持室内温度。
 
-- **Trigger**: Sunset
-- **Action**: Close cover
-  - **Target**: Bedroom shutter
+- **触发器**：日落
+- **动作**：关闭卷帘
+  - **目标**：卧室卷帘窗
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

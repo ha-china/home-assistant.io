@@ -1,39 +1,39 @@
 ---
-title: "Set away mode"
+title: "设置离家模式"
 action: osoenergy.turn_away_mode_on
 domain: osoenergy
-description: "Turns on away mode for an OSO Energy water heater for a set period."
+description: "在设定的时间段内为 OSO Energy 热水器开启离家模式。"
 related_actions:
   - osoenergy.turn_on
   - osoenergy.turn_off
 ---
 
-Use this action to turn on away mode for a water heater for a set number of days, for example while you are on holiday. Away mode activates the holiday mode of the water heater.
+使用此动作可以在设定的天数内为热水器开启离家模式，例如在您度假时使用。离家模式会激活热水器的假日模式。
 
 {% include actions/ui_header.md %}
 
-To turn on away mode from an automation or a script:
+要从自动化或脚本中开启离家模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to set.
-6. From the actions shown for that target, under **OSO Energy**, select **Set away mode**.
-7. Set the number of **Duration days** to keep away mode active.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要设置的热水器。
+6. 在该目标显示的动作中，在 **OSO Energy** 下，选择 **Set away mode**。
+7. 设置保持离家模式激活的 **Duration days** 天数。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Duration days:
-  description: The number of days to keep away mode active. Must be between 1 and 365.
+  description: 保持离家模式激活的天数。必须在 1 到 365 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `osoenergy.turn_away_mode_on`. A basic example looks like this:
+在 YAML 中，此动作写作 `osoenergy.turn_away_mode_on`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,14 +44,14 @@ action: |
     duration_days: 7
 {% endexample %}
 
-This turns on away mode for seven days.
+这会开启离家模式七天。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration_days:
   description: >
-    The number of days to keep away mode active. Must be between 1 and 365.
+    保持离家模式激活的天数。必须在 1 到 365 之间。
   required: true
   type: integer
 {% endoptions_yaml %}

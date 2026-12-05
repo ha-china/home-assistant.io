@@ -1,88 +1,88 @@
 ---
-description: Instructions on how to use holiday calendars in Home Assistant.
+description: 在 Home Assistant 中使用节假日日历的说明。
 ha_release: 2024.1
 ha_domain: holiday
 related:
   - docs: /integrations/calendar/
-    title: Calendar integration
+    title: 日历集成
   - docs: /integrations/workday/
-    title: Workday integration
+    title: 工作日集成
 ---
 
-The **Holiday** {% term integration %} adds a {% term calendar %} with the public holidays for a country, and optionally a region within that country, to Home Assistant. You can use it to view upcoming holidays on your calendar dashboard and to power automations, for example, to keep the blinds closed on public holidays or turn on festive lights on a specific holiday.
+**Holiday** {% term integration %} 集成会向 Home Assistant 添加一个包含某个国家（以及可选的该国某个地区）公共节假日的 {% term calendar %}。您可以用它在日历仪表盘上查看即将到来的节假日，并驱动自动化，例如在公共节假日保持百叶窗关闭，或在特定节假日打开节日彩灯。
 
-The holiday data comes from the [holidays](https://pypi.org/project/holidays/) library, which covers a large number of countries and their regions. No account or internet connection is needed.
+节假日数据来自 [holidays](https://pypi.org/project/holidays/) 库，该库涵盖大量国家及其地区。无需账户或互联网连接。
 
-## Supported countries
+## 支持的国家
 
-The integration supports all countries and regions that the [holidays](https://pypi.org/project/holidays/) library supports. When you add the integration, the **Country** list only shows supported countries. For the full list of countries, regions, and holiday categories, refer to the [supported entities list of the holidays library](https://holidays.readthedocs.io/en/latest/#available-countries).
+该集成支持 [holidays](https://pypi.org/project/holidays/) 库所支持的所有国家和地区。添加集成时，**国家/地区**列表仅显示受支持的国家。有关国家、地区和节假日类别的完整列表，请参阅 [holidays 库的受支持实体列表](https://holidays.readthedocs.io/en/latest/#available-countries)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Country:
-  description: "The country to show holidays for. Defaults to the country set in your Home Assistant [general settings](/docs/configuration/basic/)."
+  description: "要显示节假日所在的国家。默认为您在 Home Assistant [常规设置](/docs/configuration/basic/)中设置的国家。"
 Province:
-  description: "The province, state, or other region of the country. Some regions have extra or different holidays. Only shown if the selected country has regions."
+  description: "国家的省、州或其他地区。某些地区有额外或不同的节假日。仅当所选国家有地区时才显示。"
 Categories:
-  description: "Additional holiday categories to include, such as bank or school holidays. Public holidays are always included. Only shown if the selected country has additional categories. For the categories each country supports, refer to the [holidays](https://pypi.org/project/holidays/) library."
+  description: "要包含的其他节假日类别，例如银行或学校节假日。公共节假日始终包含在内。仅当所选国家有其他类别时才显示。有关每个国家支持的类别，请参阅 [holidays](https://pypi.org/project/holidays/) 库。"
 Include Sundays as holidays:
-  description: "Adds all Sundays to the holidays of the country. Only shown for countries that support it, such as Sweden and Norway. By default, off."
+  description: "将所有星期日添加为该国的节假日。仅对支持此功能的国家显示，例如瑞典和挪威。默认关闭。"
 Mark estimated Islamic holidays:
-  description: "Adds \"estimated\" to the name of Islamic holidays that have an estimated date. Only shown for countries that support it. The default depends on the country."
+  description: "在日期为估算值的伊斯兰节假日名称中添加“estimated（估算）”。仅对支持此功能的国家显示。默认值取决于国家。"
 Mark estimated Hindu holidays:
-  description: "Adds \"estimated\" to the name of Hindu holidays that have an estimated date. Only shown for countries that support it, such as Bhutan. By default, on."
+  description: "在日期为估算值的印度教节假日名称中添加“estimated（估算）”。仅对支持此功能的国家显示，例如不丹。默认开启。"
 {% endconfiguration_basic %}
 
-You can add the integration more than once, for example, to show holidays for several countries or regions. Each combination of country, region, categories, and options can only be added once.
+您可以多次添加该集成，例如显示多个国家或地区的节假日。每个国家、地区、类别和选项的组合只能添加一次。
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Categories:
-  description: "Additional holiday categories to include. Public holidays are always included. Only shown if the selected country has additional categories."
+  description: "要包含的其他节假日类别。公共节假日始终包含在内。仅当所选国家有其他类别时才显示。"
 Include Sundays as holidays:
-  description: "Adds all Sundays to the holidays of the country. Only shown for countries that support it, such as Sweden and Norway. By default, off."
+  description: "将所有星期日添加为该国的节假日。仅对支持此功能的国家显示，例如瑞典和挪威。默认关闭。"
 Mark estimated Islamic holidays:
-  description: "Adds \"estimated\" to the name of Islamic holidays that have an estimated date. Only shown for countries that support it. The default depends on the country."
+  description: "在日期为估算值的伊斯兰节假日名称中添加“estimated（估算）”。仅对支持此功能的国家显示。默认值取决于国家。"
 Mark estimated Hindu holidays:
-  description: "Adds \"estimated\" to the name of Hindu holidays that have an estimated date. Only shown for countries that support it, such as Bhutan. By default, on."
+  description: "在日期为估算值的印度教节假日名称中添加“estimated（估算）”。仅对支持此功能的国家显示，例如不丹。默认开启。"
 {% endconfiguration_basic %}
 
-If the country has no additional categories and none of these options, the options are not available.
+如果该国家没有其他类别且没有这些选项，则这些选项不可用。
 
-To change the province or region, or the categories, of an existing entry, use **Reconfigure** from the three dots {% icon "mdi:dots-vertical" %} menu on the entry.
+要更改现有条目的省份或地区，或类别，请使用该条目上三点 {% icon "mdi:dots-vertical" %} 菜单中的**重新配置**。
 
-## Supported functionality
+## 支持的功能
 
-Each entry of the **Holiday** integration creates a service {% term device %} with one {% term entity %}.
+**Holiday** 集成的每个条目都会创建一个包含一个 {% term entity %} 的服务 {% term device %}。
 
-### Calendar
+### 日历
 
-- **Holiday calendar**
-  - **Description**: A read-only calendar with one all-day event for each holiday. The calendar is named after the country, and the region if you selected one, for example, `calendar.germany`. The event title is the name of the holiday, and the event location is the name of the calendar. If several holidays fall on the same date, they share one event, and the title lists all holiday names in alphabetical order, separated by a semicolon. For example, `Christmas Day; Some other holiday`.
-  - **State**: **On** during a holiday, and **Off** on all other days.
-  - **Attributes**: The attributes show the next upcoming holiday, such as its name (`message`), start and end time, and location.
+- **节假日日历**
+  - **描述**：一个只读日历，每个节假日都有一个全天事件。日历以国家命名，如果选择了地区，还会加上地区名，例如 `calendar.germany`。事件标题是节假日的名称，事件位置是日历的名称。如果多个节假日落在同一天，它们共享一个事件，标题按字母顺序列出所有节假日名称，用分号分隔。例如 `Christmas Day; Some other holiday`。
+  - **状态**：节假日当天为**开启**，其他所有日子为**关闭**。
+  - **属性**：属性显示下一个即将到来的节假日，例如其名称（`message`）、开始和结束时间以及位置。
 
-A {% term calendar %} entity has a state and attributes that represent the next upcoming event (only). A calendar trigger is a much more flexible way to power automations with fewer limitations than using the entity state.
+{% term calendar %} 实体具有表示下一个即将到来事件（仅此一个）的状态和属性。日历触发器是一种更灵活的方式来驱动自动化，比使用实体状态限制更少。
 
-## Holiday automation examples
+## 节假日自动化示例
 
-Each holiday date is a calendar event, so you can use a calendar trigger to start an automation when a holiday begins or ends. Holidays on the same date share one event with a combined title, so check whether the title contains the holiday name instead of matching the full title. You can also use the calendar state in a condition to check whether today is a holiday. For an overview, refer to [calendar automations](/integrations/calendar#automation). You can use [calendar trigger variables](/docs/automation/trigger-data/#calendar-triggers), such as the event `summary` and `location`, in conditions and actions.
+每个节假日日期都是一个日历事件，因此您可以使用日历触发器在节假日开始或结束时启动自动化。同一天的节假日共享一个标题合并后的事件，因此请检查标题是否包含节假日名称，而不是匹配完整标题。您还可以在条件中使用日历状态来检查今天是否为节假日。有关概览，请参阅[日历自动化](/integrations/calendar#automation)。您可以在条件和动作中使用[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)，例如事件的 `summary` 和 `location`。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Turn on the Christmas lights on Christmas Day
+### 自动化：在圣诞节打开圣诞彩灯
 
-Turn on your festive lights when Christmas Day starts. The condition checks the name of the holiday, so the automation only runs on Christmas Day and not on other holidays. It also works when another holiday falls on the same date. The holiday name must match the name shown on your calendar, which depends on your language.
+在圣诞节开始时打开您的节日彩灯。条件会检查节假日的名称，因此自动化只在圣诞节运行，而不会在其他节假日运行。当另一个节假日落在同一天时它也能正常工作。节假日名称必须与日历上显示的名称一致，这取决于您的语言。
 
-- **Trigger**: Calendar event starts
-  - **Target**: Germany (`calendar.germany`)
-- **Condition**: The event title includes `Christmas Day`
-- **Action**: Turn on light
-  - **Target**: Christmas lights (`light.christmas_lights`)
+- **触发器**：日历事件开始
+  - **目标**：德国（`calendar.germany`）
+- **条件**：事件标题包含 `Christmas Day`
+- **动作**：打开灯
+  - **目标**：圣诞彩灯（`light.christmas_lights`）
 
-{% details "YAML example for turning on the Christmas lights" %}
+{% details "打开圣诞彩灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -101,16 +101,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Keep the covers closed on public holidays
+### 自动化：在公共节假日保持窗帘关闭
 
-Open your covers in the morning on regular days, but let you sleep in on public holidays. The condition checks that the holiday calendar is **Off**, which means today is not a holiday.
+在平常的日子早上打开窗帘，但在公共节假日让您睡个懒觉。条件会检查节假日日历是否为**关闭**，这意味着今天不是节假日。
 
-- **Trigger**: Time is 07:00
-- **Condition**: Germany (`calendar.germany`) is **Off**
-- **Action**: Open cover
-  - **Target**: Bedroom blinds (`cover.bedroom_blinds`)
+- **触发器**：时间为 07:00
+- **条件**：德国（`calendar.germany`）为**关闭**
+- **动作**：打开窗帘
+  - **目标**：卧室百叶窗（`cover.bedroom_blinds`）
 
-{% details "YAML example for keeping the covers closed on public holidays" %}
+{% details "在公共节假日保持窗帘关闭的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -130,108 +130,108 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The holiday data is included in the integration, so no data is fetched from the internet. The calendar updates its state at the start of each day. New holidays and corrections come from updates of the holidays library, which are included in Home Assistant updates.
+节假日数据包含在集成中，因此不会从互联网获取数据。日历在每天开始时更新其状态。新的节假日和修正来自 holidays 库的更新，这些更新包含在 Home Assistant 的更新中。
 
-## Known limitations
+## 已知限制
 
-- The calendar is read-only. You cannot add, change, or remove holidays.
-- All holidays are all-day events. Holidays from the **Half day** category also show as all-day events.
-- Holidays on the same date share one event. The event title combines the holiday names, separated by a semicolon.
-- The country of an existing entry cannot be changed. To show holidays for another country, add the integration again.
-- Holiday names use the system language of Home Assistant, set under **Settings** > **System** > **General**, if the country supports it. Otherwise, they use the main language of the country. The language you select in your user profile is not used. The language is set when the integration starts, so after you change the system language, reload the integration.
-- The name of the calendar is set in the system language when you add the integration. It does not change when you change the language later.
-- The calendar only shows holidays, not regular workdays or weekends. To check whether a day is a workday, use the [Workday](/integrations/workday/) integration.
+- 日历是只读的。您无法添加、更改或删除节假日。
+- 所有节假日都是全天事件。来自**半天**类别的节假日也显示为全天事件。
+- 同一天的节假日共享一个事件。事件标题合并节假日名称，用分号分隔。
+- 现有条目的国家无法更改。要显示另一个国家的节假日，请重新添加该集成。
+- 如果国家支持，节假日名称使用 Home Assistant 的系统语言，该语言在**设置** > **系统** > **常规**下设置。否则，它们使用该国的主要语言。不会使用您在用户配置文件中选择的语言。语言在集成启动时设置，因此更改系统语言后，请重新加载该集成。
+- 日历的名称在添加集成时以系统语言设置。之后更改语言时它不会改变。
+- 日历只显示节假日，不显示普通工作日或周末。要检查某天是否为工作日，请使用 [Workday](/integrations/workday/) 集成。
 
-## Troubleshooting
+## 故障排除
 
-{% details "My country is not in the list" %}
+{% details "我的国家不在列表中" %}
 
-### Symptom: The country is not available when adding the integration
+### 症状：添加集成时国家不可用
 
-When you add the integration, your country does not show up in the **Country** list.
+添加集成时，您的国家没有出现在**国家/地区**列表中。
 
-#### Description
+#### 描述
 
-The **Country** list only shows countries supported by the [holidays](https://pypi.org/project/holidays/) library.
+**国家/地区**列表仅显示 [holidays](https://pypi.org/project/holidays/) 库支持的国家。
 
-#### Resolution
+#### 解决方法
 
-Check the [list of supported countries](https://holidays.readthedocs.io/en/latest/#available-countries). If your country is not supported, you can request it in the [holidays library repository](https://github.com/vacanza/holidays/issues). Once support is added, it becomes available in a later Home Assistant release.
-
-{% enddetails %}
-
-{% details "\"Already configured\" when adding the integration" %}
-
-### Symptom: "Already configured"
-
-When you add the integration or change its settings, the form shows the message "Already configured. Only a single configuration for country/province/categories combination is possible."
-
-#### Description
-
-An entry with the same country, region, and categories already exists.
-
-#### Resolution
-
-Use the existing entry, or select a different region or different categories.
+查看[受支持国家列表](https://holidays.readthedocs.io/en/latest/#available-countries)。如果您的国家不受支持，您可以在 [holidays 库仓库](https://github.com/vacanza/holidays/issues)中提出请求。一旦添加支持，它将在以后的 Home Assistant 版本中可用。
 
 {% enddetails %}
 
-{% details "\"The country has no additional categories to configure\"" %}
+{% details "添加集成时提示“已配置”" %}
 
-### Symptom: The options cannot be opened
+### 症状：“已配置”
 
-When you select **Configure** on the entry, the message "The country has no additional categories to configure" is shown.
+当您添加集成或更改其设置时，表单显示消息“已配置。国家/省份/类别的每种组合只能有一个配置。”
 
-#### Description
+#### 描述
 
-The selected country only has public holidays, so there are no extra categories to choose from.
+具有相同国家、地区和类别的条目已存在。
 
-#### Resolution
+#### 解决方法
 
-No action is needed. Public holidays are always included.
-
-{% enddetails %}
-
-{% details "Holiday names are in the wrong language" %}
-
-### Symptom: Holiday names are shown in another language
-
-The names of the holidays on the calendar are not in the language you use in Home Assistant.
-
-#### Description
-
-The integration uses the system language of Home Assistant, not the language you select in your user profile. The holidays library also does not have translations for every country. If your language is not available for the country, the names use the main language of that country. The language is only set when the integration starts.
-
-#### Resolution
-
-1. Go to {% my general title="**Settings** > **System** > **General**" %} and check that **Language** is set to the language you want.
-2. If you changed the language, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Holiday**, and reload the entry.
-3. If the names are still in another language, your language is not available for this country in the holidays library.
+使用现有条目，或选择不同的地区或不同的类别。
 
 {% enddetails %}
 
-{% details "A holiday is missing or on the wrong date" %}
+{% details "“该国家没有可配置的其他类别”" %}
 
-### Symptom: A holiday is missing or has the wrong date
+### 症状：无法打开选项
 
-A holiday you expect is not on the calendar, or it shows on the wrong day.
+当您在条目上选择**配置**时，显示消息“该国家没有可配置的其他类别”。
 
-#### Description
+#### 描述
 
-Some holidays only apply to a region or to an additional category, such as bank or school holidays. The holiday data itself comes from the holidays library.
+所选国家只有公共节假日，因此没有可供选择的额外类别。
 
-#### Resolution
+#### 解决方法
 
-1. Check that you selected the correct region. To change it, use **Reconfigure** from the three dots {% icon "mdi:dots-vertical" %} menu on the entry.
-2. Check whether the holiday belongs to an additional category. To add categories, select **Configure** on the entry.
-3. If the holiday is still missing or wrong, report it in the [holidays library repository](https://github.com/vacanza/holidays/issues).
+无需任何操作。公共节假日始终包含在内。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "节假日名称语言错误" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：节假日名称以其他语言显示
+
+日历上的节假日名称不是您在 Home Assistant 中使用的语言。
+
+#### 描述
+
+该集成使用 Home Assistant 的系统语言，而不是您在用户配置文件中选择的语言。holidays 库也并非为每个国家都提供翻译。如果您的语言对该国家不可用，名称将使用该国的主要语言。语言仅在集成启动时设置。
+
+#### 解决方法
+
+1. 前往 {% my general title="**设置** > **系统** > **常规**" %}，检查**语言**是否已设置为您想要的语言。
+2. 如果您更改了语言，请前往 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Holiday**，然后重新加载该条目。
+3. 如果名称仍以其他语言显示，则您的语言在 holidays 库中对该国家不可用。
+
+{% enddetails %}
+
+{% details "节假日缺失或日期错误" %}
+
+### 症状：节假日缺失或日期错误
+
+您期望的节假日不在日历上，或者显示在错误的日期。
+
+#### 描述
+
+某些节假日仅适用于某个地区或某个附加类别，例如银行或学校节假日。节假日数据本身来自 holidays 库。
+
+#### 解决方法
+
+1. 检查您是否选择了正确的地区。要更改它，请使用该条目上三点 {% icon "mdi:dots-vertical" %} 菜单中的**重新配置**。
+2. 检查该节假日是否属于某个附加类别。要添加类别，请在条目上选择**配置**。
+3. 如果节假日仍然缺失或错误，请在 [holidays 库仓库](https://github.com/vacanza/holidays/issues)中报告。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

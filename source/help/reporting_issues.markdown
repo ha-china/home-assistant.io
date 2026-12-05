@@ -1,89 +1,89 @@
 ---
-title: "Reporting issues"
-description: "Reporting issues about Home Assistant"
+title: "报告问题"
+description: "报告关于 Home Assistant 的问题"
 related:
   - docs: /docs/configuration/
-    title: Configuration.yaml file
+    title: Configuration.yaml 文件
   - docs: /docs/configuration/troubleshooting/
-    title: Enable debug logging
+    title: 启用调试日志
   - docs: /more-info/system-information/
-    title: System information
+    title: 系统信息
   - url: https://community.home-assistant.io/
-    title: Forum
+    title: 论坛
   - docs: /help/
-    title: Bug trackers
+    title: Bug 跟踪器
 ---
 
-If you have an installation, a setup or a configuration issue, please use our [Forum](https://community.home-assistant.io/) to get help. We have a big community which will help you if they can.
+如果您遇到安装、设置或配置方面的问题，请使用我们的[论坛](https://community.home-assistant.io/)寻求帮助。我们拥有庞大的社区，大家会尽力为您提供帮助。
 
-If you found a bug, please report it in one of our [trackers](/help/#bugs-and-feature-requests). To help you and our developers identify the issue quickly, please fill out the provided template.
+如果您发现了 bug，请在我们的[跟踪器](/help/#bugs-and-feature-requests)之一中报告。为了帮助您和我们的开发人员快速定位问题，请填写提供的模板。
 
-## Finding system information
+## 查找系统信息
 
-Many issue reports require details about your Home Assistant installation. To find this information:
+许多问题报告都需要有关您的 Home Assistant 安装的详细信息。要查找这些信息：
 
-1. Go to {% my system_health title="**Settings** > **System** > **Repairs**" %}.
-2. From the three dots {% icon "mdi:dots-vertical" %} menu, select **System information**.
-   - This [system information dialog](/more-info/system-health/) shows your Home Assistant version, installation type, operating system, and other system details.
-3. To copy the system information, at the bottom of the dialog, select the **Copy** button. 
+1. 前往 {% my system_health title="**Settings** > **System** > **Repairs**" %}。
+2. 在三个点 {% icon "mdi:dots-vertical" %} 菜单中，选择 **System information**。
+   - 此[系统信息对话框](/more-info/system-health/)会显示您的 Home Assistant 版本、安装类型、操作系统以及其他系统详细信息。
+3. 要复制系统信息，请在对话框底部选择 **Copy** 按钮。
    
 
-## Description of the problem
+## 问题描述
 
-Provide a summary of your issue and tell us what's wrong. Tell us what you were trying to do and what happened.
+请概述您的问题并告诉我们哪里出了问题。请说明您当时想做什么以及实际发生了什么。
 
-There are integrations which require additional steps (installing third-party tools, compilers, etc.) to get your setup working. Please describe the steps you took and the ones to reproduce the issue if needed.
+有些集成（integration）需要额外的步骤（安装第三方工具、编译器等）才能使您的设置正常工作。请描述您所采取的步骤，以及必要时重现该问题的步骤。
 
-## First Home Assistant version with the issue
+## 出现该问题的首个 Home Assistant 版本
 
-Please provide the version that contains the issue. See [Finding system information](#finding-system-information) for instructions on finding the version.
+请提供包含该问题的版本。有关查找版本的说明，请参阅[查找系统信息](#finding-system-information)。
 
-## Last working Home Assistant release (if known)
+## 最后一个正常工作的 Home Assistant 版本（如果已知）
 
-If possible, provide the latest release that you know was working. Home Assistant is evolving very fast and issues may already be addressed or be introduced by a recent change. See [Finding system information](#finding-system-information) for instructions on finding the version.
+如果可能，请提供您所知的最后一个正常工作的版本。Home Assistant 发展非常迅速，问题可能已经得到解决，或者是由最近的更改引入的。有关查找版本的说明，请参阅[查找系统信息](#finding-system-information)。
 
-## Operating environment
+## 运行环境
 
-There are many different ways to run Home Assistant. In this section, please mention which you are using: {% term "Home Assistant Operating System" %} or {% term "Home Assistant Container" %} in Docker. It would be helpful to mention which operating system you are using because not all are supported on the same level. See [Finding system information](#finding-system-information) for instructions on how to find this information.
+运行 Home Assistant 有许多不同的方式。在本节中，请说明您使用的是哪一种：{% term "Home Assistant Operating System" %} 还是 Docker 中的 {% term "Home Assistant Container" %}。说明您使用的操作系统会很有帮助，因为并非所有操作系统都得到同等程度的支持。有关如何查找此信息的说明，请参阅[查找系统信息](#finding-system-information)。
 
-## Integration
+## 集成
 
-Please add the link to the documentation of the integration in question. For example:
+请添加相关集成文档的链接。例如：
 
-- Issue with the `random` sensor: [/integrations/random#sensor](/integrations/random#sensor).
-- Issue with the `hue` integration: [/integrations/hue/](/integrations/hue/).
+- `random` 传感器的问题：[/integrations/random#sensor](/integrations/random#sensor)。
+- `hue` 集成的问题：[/integrations/hue/](/integrations/hue/)。
 
-### Diagnostics information
+### 诊断信息
 
-Consider uploading [the diagnostics file](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) along with your issue report to allow faster triaging and pinpointing the issue.
-The information contained in the generated diagnostics file is redacted to avoid any sensitive information while still remaining useful for developers to fix the issue.
+建议在提交问题报告时一并上传[诊断文件](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，以便更快地分类和定位问题。
+生成的诊断文件中包含的信息已经过脱敏处理，以避免泄露任何敏感信息，同时仍能帮助开发人员修复问题。
 
-### Problem-relevant `configuration.yaml` entries
+### 与问题相关的 `configuration.yaml` 条目
 
-To exclude configuration issues and allow the developers to quickly test, and perhaps reproduce, your issue, add the relevant part of your {% term "`configuration.yaml`" %} file. This file is located in your [configuration folder](/docs/configuration/).
+为了排除配置问题，并让开发人员能够快速测试（或许还能重现）您的问题，请添加 {% term "`configuration.yaml`" %} 文件中的相关部分。该文件位于您的[配置文件夹](/docs/configuration/)中。
 
 ```yaml
 sensor:
   - platform: random
 ```
 
-Make sure that you don't post your username, password, API key, access token or other [secrets](/docs/configuration/secrets/).
+请确保不要发布您的用户名、密码、API 密钥、访问令牌或其他[机密信息](/docs/configuration/secrets/)。
 
-### Traceback and log information (if applicable)
+### 回溯和日志信息（如适用）
 
-If things go wrong, there will be a so-called traceback or an error message in your logs under {% my logs title="**Settings** > **System** > **Logs**" %}. Please include this. It starts with **Traceback** and can contain information about where the error was triggered in the code.
+如果出现问题，在 {% my logs title="**Settings** > **System** > **Logs**" %} 下的日志中会出现所谓的回溯（traceback）或错误消息。请将其包含在内。它以 **Traceback** 开头，可能包含有关错误在代码中何处被触发的信息。
 
 ```bash
 Traceback (most recent call last):
 ...
 ```
 
-In some cases, it is also necessary to [enable debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) to get detailed logs to triage an issue.
-Enabling this will instruct Home Assistant to log a lot of fine-grained information about the integration. This is helpful for debugging and fixing the issue.
-In contrast to the diagnostics information, debug logs are not automatically redacted. Make sure to include only the parts you think are relevant to the issue.
+在某些情况下，还需要[启用调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)以获取详细的日志来对问题进行分类。
+启用此功能后，Home Assistant 将记录大量关于该集成的细粒度信息。这有助于调试和修复问题。
+与诊断信息不同，调试日志不会自动脱敏。请确保只包含您认为与问题相关的部分。
 
-[Download the logs](/integrations/logger/#viewing-logs) and see if there are any errors related to your integration.
+[下载日志](/integrations/logger/#viewing-logs)，查看是否有与您的集成相关的错误。
 
-### Additional information
+### 其他信息
 
-This section can contain additional details or other observation. Often the little things can help as well.
+本节可以包含其他详细信息或其他观察结果。往往一些小细节也能提供帮助。

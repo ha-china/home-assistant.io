@@ -1,45 +1,45 @@
 ---
-title: "Remove PIN"
+title: "移除 PIN"
 action: simplisafe.remove_pin
 domain: simplisafe
-description: "Removes a SimpliSafe PIN by its label or value."
+description: "通过标签或值移除 SimpliSafe PIN。"
 related_actions:
   - simplisafe.set_pin
   - simplisafe.set_system_properties
 ---
 
-The **SimpliSafe: Remove PIN** action deletes a PIN from your SimpliSafe system. You can identify the PIN to remove either by the label it shows in the SimpliSafe app or by the PIN value itself.
+**SimpliSafe: Remove PIN** 动作会从您的 SimpliSafe 系统中删除一个 PIN。您可以通过它在 SimpliSafe 应用中显示的标签来识别要移除的 PIN，也可以通过 PIN 值本身来识别。
 
-This is handy for cleaning up access automatically, for example removing a guest's temporary PIN once their stay ends.
+这对于自动清理访问权限非常方便，例如在访客的住宿结束后移除其临时 PIN。
 
 {% include actions/ui_header.md %}
 
-To remove a PIN from an automation or a script:
+要在自动化或脚本中移除 PIN：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SimpliSafe: Remove PIN**.
-6. Choose the **System** to remove the PIN from, and enter the **Label/PIN** to remove.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **SimpliSafe: Remove PIN**。
+6. 选择要从中移除 PIN 的 **System**，并输入要移除的 **Label/PIN**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签（label）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 System:
-  description: The SimpliSafe system to remove the PIN from.
+  description: 要从中移除 PIN 的 SimpliSafe 系统。
   required: true
 Label/PIN:
-  description: The label or value of the PIN to remove.
+  description: 要移除的 PIN 的标签或值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `simplisafe.remove_pin`. A basic example looks like this:
+在 YAML 中，此动作写作 `simplisafe.remove_pin`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,19 +49,19 @@ action: |
     label_or_pin: "Guest"
 {% endexample %}
 
-This removes the PIN labeled `Guest` from the selected system.
+这会从所选系统中移除标签为 `Guest` 的 PIN。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The SimpliSafe system to remove the PIN from.
+    要从中移除 PIN 的 SimpliSafe 系统。
   required: true
   type: string
 label_or_pin:
   description: >
-    The label or value of the PIN to remove.
+    要移除的 PIN 的标签或值。
   required: true
   type: string
 {% endoptions_yaml %}

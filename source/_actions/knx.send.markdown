@@ -1,52 +1,52 @@
 ---
-title: "Send to KNX bus"
+title: "发送到 KNX 总线"
 action: knx.send
 domain: knx
-description: "Sends arbitrary data directly to the KNX bus."
+description: "将任意数据直接发送到 KNX 总线。"
 related_actions:
   - knx.read
   - knx.event_register
   - knx.exposure_register
 ---
 
-The **KNX: Send to KNX bus** action writes data directly to one or more KNX group addresses. You can send a raw payload or have Home Assistant encode a value using a KNX datapoint type (DPT).
+**KNX: 发送到 KNX 总线**动作将数据直接写入一个或多个 KNX 组地址。您可以发送原始负载（payload），也可以让 Home Assistant 使用 KNX 数据点类型（DPT）对值进行编码。
 
-This is useful when you want to control a KNX device or update a value on the bus from an automation or script, without modeling that device as a separate {% term entity %} in Home Assistant.
+当您想从自动化或脚本中控制 KNX 设备或更新总线上的值，而无需将该设备建模为 Home Assistant 中的单独{% term 实体 %}时，此操作非常有用。
 
 {% include actions/ui_header.md %}
 
-To send data to the KNX bus from an automation or a script:
+要从自动化或脚本向 KNX 总线发送数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **KNX: Send to KNX bus**.
-6. Enter the **Group address** and the **Payload** to send. Optionally, set a **Value type** to encode the payload as a DPT.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **KNX: 发送到 KNX 总线**。
+6. 输入要发送的**组地址**和**负载**。可选地，设置**值类型**以将负载编码为 DPT。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Group address:
-  description: The group address(es) to write to. Provide a list to send to multiple group addresses one after another.
+  description: 要写入的组地址。提供列表可依次发送到多个组地址。
   required: true
 Payload:
-  description: The payload to send to the bus. When no value type is set, the payload is sent as raw bytes. Integers are then treated as DPT 1, 2, or 3 payloads. For DPTs larger than 6 bits, send a list where each value represents one octet (0-255), and pad the list with `0` to match the DPT byte length.
+  description: 要发送到总线的负载。未设置值类型时，负载将作为原始字节发送。此时整数会被视为 DPT 1、2 或 3 的负载。对于大于 6 位的 DPT，请发送一个列表，其中每个值代表一个字节（0-255），并用 `0` 填充列表以匹配 DPT 的字节长度。
   required: true
 Value type:
-  description: If set, the payload is encoded as the given DPT instead of being sent as raw bytes. The KNX sensor types are valid values. See the list of types in the [KNX sensor](/integrations/knx/#sensor) section.
+  description: 如果设置，负载将编码为给定的 DPT，而不是作为原始字节发送。KNX 传感器类型是有效值。请参阅 [KNX 传感器](/integrations/knx/#sensor)部分中的类型列表。
   required: false
 Send as response:
-  description: If turned on, the telegram is sent as a `GroupValueResponse` instead of a `GroupValueWrite`.
+  description: 如果开启，报文将作为 `GroupValueResponse` 而不是 `GroupValueWrite` 发送。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `knx.send`. A basic example looks like this:
+在 YAML 中，此动作称为 `knx.send`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -57,36 +57,35 @@ action: |
     payload: 50
 {% endexample %}
 
-This sends the value `50` to group address `1/1/1`, encoded as a percentage.
+这会将值 `50` 发送到组地址 `1/1/1`，并编码为百分比。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
   description: >
-    The group address(es) to write to. A list sends to multiple group
-    addresses one after another.
+    要写入的组地址。列表会依次发送到多个组地址。
   required: true
   type: [string, list]
 payload:
   description: >
-    The payload to send to the bus. When `type` is not set, raw bytes are
-    sent. Integers are then treated as DPT 1, 2, or 3 payloads. For DPTs
-    larger than 6 bits, send a list where each value represents one octet
-    (0-255), and pad the list with `0` to match the DPT byte length.
+    要发送到总线的负载。未设置 `type` 时，将发送原始字节。
+    此时整数会被视为 DPT 1、2 或 3 的负载。对于大于 6 位的 DPT，
+    请发送一个列表，其中每个值代表一个字节（0-255），
+    并用 `0` 填充列表以匹配 DPT 的字节长度。
   required: true
   type: [integer, list]
 type:
   description: >
-    If set, the payload is encoded as the given DPT instead of being sent as
-    raw bytes. The KNX sensor types are valid values. See the list of types
-    in the [KNX sensor](/integrations/knx/#sensor) section.
+    如果设置，负载将编码为给定的 DPT，而不是作为原始字节发送。
+    KNX 传感器类型是有效值。请参阅 [KNX 传感器](/integrations/knx/#sensor)
+    部分中的类型列表。
   required: false
   type: [string, integer, float]
 response:
   description: >
-    If set to `true`, the telegram is sent as a `GroupValueResponse` instead
-    of a `GroupValueWrite`.
+    如果设置为 `true`，报文将作为 `GroupValueResponse` 而不是
+    `GroupValueWrite` 发送。
   required: false
   type: boolean
   default: false
@@ -96,11 +95,11 @@ response:
 
 {% include actions/more_examples.md %}
 
-### Script: send a fixed value and an entity state
+### 脚本：发送固定值和实体状态
 
-This script sends a value to the bus in three different ways: encoded as a DPT, as a raw byte value, and from a Home Assistant entity state.
+此脚本以三种不同方式向总线发送值：编码为 DPT、作为原始字节值，以及从 Home Assistant 实体状态获取。
 
-{% details "YAML example for sending values to the KNX bus" %}
+{% details "向 KNX 总线发送值的 YAML 示例" %}
 
 {% example %}
 script: |

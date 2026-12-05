@@ -1,52 +1,52 @@
 ---
-title: "Display message"
+title: "显示消息"
 action: icloud.display_message
 domain: icloud
-description: "Displays a message on an Apple device."
+description: "在 Apple 设备上显示一条消息。"
 related_actions:
   - icloud.play_sound
   - icloud.lost_device
   - icloud.update
 ---
 
-The **Apple iCloud: Display message** action shows a message on one of your Apple devices. It can also play a sound at the same time.
+**Apple iCloud：显示消息** 动作会在你的某台 Apple 设备上显示一条消息。它还可以同时播放声音。
 
-This is useful for getting a note to a device, for example to leave instructions on a lost device or to alert whoever has it.
+这对于向设备发送一条留言很有用，例如在丢失的设备上留下说明，或提醒持有该设备的人。
 
 {% include actions/ui_header.md %}
 
-To display a message from an automation or a script:
+要从自动化或脚本中显示消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Apple iCloud: Display message**.
-6. Enter the **Account**, the **Device name**, and the **Message** to show. Optionally, enable **Sound**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Apple iCloud：显示消息**。
+6. 输入 **账户**、**设备名称** 以及要显示的 **消息**。可选地，启用 **声音**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Account:
-  description: The Apple Account username (email) the device belongs to.
+  description: 该设备所属的 Apple 账户用户名（电子邮件）。
   required: true
 Device name:
-  description: The name of the Apple device to show the message on, as it appears in Find My.
+  description: 要显示消息的 Apple 设备名称，与“查找”中显示的一致。
   required: true
 Message:
-  description: The content of the message to display.
+  description: 要显示的消息内容。
   required: true
 Sound:
-  description: Play a sound when the message is displayed.
+  description: 显示消息时播放声音。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `icloud.display_message`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `icloud.display_message`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,30 +58,30 @@ action: |
     sound: true
 {% endexample %}
 
-This shows the message on the device and plays a sound.
+这会在设备上显示消息并播放声音。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 account:
   description: >
-    The Apple Account username (email) the device belongs to.
+    该设备所属的 Apple 账户用户名（电子邮件）。
   required: true
   type: string
 device_name:
   description: >
-    The name of the Apple device to show the message on, as it appears in
-    Find My.
+    要显示消息的 Apple 设备名称，与“查找”中显示的
+    一致。
   required: true
   type: string
 message:
   description: >
-    The content of the message to display.
+    要显示的消息内容。
   required: true
   type: string
 sound:
   description: >
-    Play a sound when the message is displayed.
+    显示消息时播放声音。
   required: false
   type: boolean
   default: false
@@ -91,15 +91,15 @@ sound:
 
 {% include actions/more_examples.md %}
 
-### Automation: remind a family member to come home for dinner
+### 自动化：提醒家庭成员回家吃晚饭
 
-When dinner time arrives, show a message on a family member's phone.
+当晚饭时间到来时，在某位家庭成员的手机上显示一条消息。
 
-- **Trigger**: Time
-  - **At time**: `18:00`
-- **Action**: Apple iCloud: Display message
+- **触发器**：时间
+  - **时间**：`18:00`
+- **动作**：Apple iCloud：显示消息
 
-{% details "YAML example for showing a dinner reminder" %}
+{% details "显示晚饭提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

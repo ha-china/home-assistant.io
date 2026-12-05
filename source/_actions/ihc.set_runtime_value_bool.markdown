@@ -1,47 +1,47 @@
 ---
-title: "Set runtime value boolean"
+title: "设置运行时布尔值"
 action: ihc.set_runtime_value_bool
 domain: ihc
-description: "Sets a boolean runtime value on the IHC controller."
+description: "在 IHC 控制器上设置布尔运行时值。"
 related_actions:
   - ihc.set_runtime_value_int
   - ihc.set_runtime_value_float
   - ihc.pulse
 ---
 
-The **IHC Controller: Set runtime value boolean** action sets a boolean (on/off) runtime value on a resource of your IHC controller. This lets you write directly to an IHC resource by its ID, even when that resource is not exposed as an entity in Home Assistant.
+**IHC Controller: 设置运行时布尔值** 动作会在 IHC 控制器的资源上设置一个布尔（开/关）运行时值。这使您可以通过资源的 ID 直接写入 IHC 资源，即使该资源未在 Home Assistant 中作为实体公开。
 
 {% include actions/ui_header.md %}
 
-To set a boolean runtime value from an automation or a script:
+要从自动化或脚本设置布尔运行时值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IHC Controller: Set runtime value boolean**.
-6. Enter the **IHC ID** of the resource and the boolean **Value** to set.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您要设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **IHC Controller: 设置运行时布尔值**。
+6. 输入资源的 **IHC ID** 和要设置的布尔 **值**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Controller ID:
-  description: If you have multiple controllers, this is the index of your controller, starting with 0.
+控制器 ID:
+  description: 如果您有多个控制器，这是控制器的索引，从 0 开始。
   required: false
 IHC ID:
-  description: The IHC resource ID.
+  description: IHC 资源 ID。
   required: true
-Value:
-  description: The boolean value to set.
+值:
+  description: 要设置的布尔值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ihc.set_runtime_value_bool`. A basic example looks like this:
+在 YAML 中，将此动作称为 `ihc.set_runtime_value_bool`。基本示例如下：
 
 {% example %}
 action: |
@@ -51,26 +51,26 @@ action: |
     value: true
 {% endexample %}
 
-This sets the resource with ID `12345` to `true`.
+这会将 ID 为 `12345` 的资源设置为 `true`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 controller_id:
   description: >
-    If you have multiple controllers, this is the index of your controller,
-    starting with 0.
+    如果您有多个控制器，这是控制器的索引，
+    从 0 开始。
   required: false
   default: 0
   type: integer
 ihc_id:
   description: >
-    The IHC resource ID.
+    IHC 资源 ID。
   required: true
   type: integer
 value:
   description: >
-    The boolean value to set.
+    要设置的布尔值。
   required: true
   type: boolean
   default: false

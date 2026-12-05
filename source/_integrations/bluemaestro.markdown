@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate BlueMaestro devices into Home Assistant.
+description: 关于如何将 BlueMaestro 设备集成到 Home Assistant 的说明。
 ha_release: 2022.9
 ha_domain: bluemaestro
 ---
 
-Integrates [BlueMaestro](https://www.sigmawit.com/) devices into Home Assistant.
+将 [BlueMaestro](https://www.sigmawit.com/) 设备集成到 Home Assistant 中。
 
-## Supported devices
+## 支持的设备
 
 - Tempo Disc THD
 - Tempo Disc THPD
 
-The **BlueMaestro** {% term integration %}  will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，**BlueMaestro** {% term integration %} 将自动发现设备。
 
 {% include integrations/config_flow.md %}

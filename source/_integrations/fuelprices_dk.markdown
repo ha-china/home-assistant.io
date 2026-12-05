@@ -1,5 +1,5 @@
 ---
-description: Use current fuel prices from Danish fuel stations in Home Assistant using the Fuelprices.dk API.
+description: 使用 Fuelprices.dk API 在 Home Assistant 中获取丹麦加油站的当前燃油价格。
 ha_release: 2026.8
 ha_domain: fuelprices_dk
 related:
@@ -7,69 +7,69 @@ related:
     title: Fuelprices.dk
 ---
 
-The **Fuelprices.dk** {% term integration %} uses the [Fuelprices.dk API](https://fuelprices.dk) as a source for fuel price data from Danish fuel companies.
+**Fuelprices.dk** {% term integration 集成 %} 使用 [Fuelprices.dk API](https://fuelprices.dk) 作为来自丹麦燃油公司的燃油价格数据来源。
 
-All station data and prices are provided by [Fuelprices.dk](https://fuelprices.dk) and the fuel companies.
+所有加油站数据和价格均由 [Fuelprices.dk](https://fuelprices.dk) 及各燃油公司提供。
 
-## Companies currently supported
+## 目前支持的公司
 
-To view a list of currently supported companies, refer to [Fuelprices.dk Companies](https://fuelprices.dk/selskaber).
+要查看当前支持的公司列表，请参阅 [Fuelprices.dk Companies](https://fuelprices.dk/selskaber)。
 
-## Prerequisites
+## 前提条件
 
-To set up the integration, you need a valid [Fuelprices.dk](https://fuelprices.dk) API key.
+要设置该集成，您需要一个有效的 [Fuelprices.dk](https://fuelprices.dk) API 密钥。
 
-1. Go to [Fuelprices.dk](https://fuelprices.dk).
-2. Select **Registrering**.
-3. Enter your `name` and `email address`.
-4. Select **Opret bruger**.
-5. Check your email and copy your API key.
+1. 前往 [Fuelprices.dk](https://fuelprices.dk)。
+2. 选择 **Registrering**。
+3. 输入您的 `name` 和 `email address`。
+4. 选择 **Opret bruger**。
+5. 查看您的电子邮件并复制您的 API 密钥。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: Your personal API key from the Fuelprices.dk registration email.
+  description: 您在 Fuelprices.dk 注册邮件中收到的个人 API 密钥。
 Select company:
-  description: Choose a fuel company to show only its stations in the station list.
+  description: 选择一家燃油公司，以便在加油站列表中仅显示其加油站。
 Select station:
-  description: Choose the first station you want Home Assistant to create price sensors for.
+  description: 选择您希望 Home Assistant 为其创建价格传感器的第一个加油站。
 {% endconfiguration_basic %}
 
-### Add another station
+### 添加其他加油站
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **Fuelprices.dk**.
-3. On the integration page, select **Add station**. If prompted, select the entry you want to add the station to.
-4. In **Select company**, choose the fuel company and select **Submit**.
-5. In **Select station**, choose the station you want to add and select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Fuelprices.dk**。
+3. 在集成页面上，选择 **Add station**。如果出现提示，请选择要将加油站添加到的条目。
+4. 在 **Select company** 中，选择燃油公司并选择 **Submit**。
+5. 在 **Select station** 中，选择要添加的加油站并选择 **Submit**。
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-For each station you add, Home Assistant automatically creates one price sensor for every fuel product Fuelprices.dk reports for that station.
+对于您添加的每个加油站，Home Assistant 会自动为 Fuelprices.dk 报告的该加油站每种燃油产品创建一个价格传感器。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} [Fuelprices.dk](https://fuelprices.dk) every hour.
+该集成每小时{% term polling 轮询 %}一次 [Fuelprices.dk](https://fuelprices.dk)。
 
-The integration does not modify values. Home Assistant shows the values exactly as returned by [Fuelprices.dk](https://fuelprices.dk).
+该集成不会修改数值。Home Assistant 显示的数值与 [Fuelprices.dk](https://fuelprices.dk) 返回的数值完全一致。
 
-## Known limitations
+## 已知限制
 
-- Data availability and freshness depend on [Fuelprices.dk](https://fuelprices.dk) and the fuel companies.
-- Some stations may not provide all products.
+- 数据的可用性和新鲜度取决于 [Fuelprices.dk](https://fuelprices.dk) 及各燃油公司。
+- 某些加油站可能不提供所有产品。
 
-## Troubleshooting
+## 故障排除
 
-- **Invalid API key**: Verify that your API key is correct and still active.
-- **Cannot connect**: Check your internet connection and try again later.
-- **Rate limit exceeded**: Wait and try again later.
-- **Missing prices for a product**: Verify that the selected station provides that product on [Fuelprices.dk](https://fuelprices.dk).
+- **API 密钥无效**：请确认您的 API 密钥正确且仍然有效。
+- **无法连接**：请检查您的互联网连接，稍后再试。
+- **超出速率限制**：请稍候再试。
+- **缺少某产品的价格**：请确认所选加油站在 [Fuelprices.dk](https://fuelprices.dk) 上提供该产品。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}

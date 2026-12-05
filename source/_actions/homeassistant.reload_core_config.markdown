@@ -1,51 +1,51 @@
 ---
-title: "Reload Core configuration"
+title: "重新加载核心配置"
 action: homeassistant.reload_core_config
 domain: homeassistant
-description: "Reloads the Core configuration under the homeassistant section of your YAML."
+description: "重新加载 YAML 中 homeassistant 部分下的核心配置。"
 related_actions:
   - homeassistant.reload_all
   - homeassistant.set_location
 ---
 
-Use this action to reload the Core configuration found under the `homeassistant:` section of your YAML, along with the files it links to. Once reloaded, the new configuration is applied. A common use is to apply changes to the `homeassistant:` section without a full restart.
+使用此操作可以重新加载 YAML 中 `homeassistant:` 部分下的核心配置，以及它所链接的文件。重新加载后，新配置即被应用。一个常见用途是在不完整重启的情况下应用对 `homeassistant:` 部分的更改。
 
-New `customize:` settings are applied the next time the state of the affected entity updates.
+新的 `customize:` 设置将在受影响实体（entity）的状态下次更新时生效。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此操作。
 
 {% include actions/ui_header.md %}
 
-To reload the Core configuration from an automation or a script:
+要从自动化（automation）或脚本（script）中重新加载核心配置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Reload Core configuration**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Core Integration: Reload Core configuration**。
+6. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options.
+此操作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.reload_core_config`. A basic example looks like this:
+在 YAML 中，此操作写作 `homeassistant.reload_core_config`。一个基本示例如下：
 
 {% example %}
 action: |
   action: homeassistant.reload_core_config
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此操作没有任何选项。
 
-## Good to know
+## 了解更多
 
-- New `customize:` settings take effect the next time the state of the affected entity updates.
-- To reload everything at once, use the [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/) action.
+- 新的 `customize:` 设置将在受影响实体的状态下次更新时生效。
+- 要一次性重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/) 操作。
 
 {% include actions/stuck.md %}
 

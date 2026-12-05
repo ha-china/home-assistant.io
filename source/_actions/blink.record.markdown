@@ -1,35 +1,35 @@
 ---
-title: "Record"
+title: "录制"
 action: blink.record
 domain: blink
-description: "Requests a Blink camera to record a new video clip."
+description: "请求 Blink 摄像头录制一段新的视频片段。"
 related_actions:
   - blink.trigger_camera
   - blink.save_video
   - blink.save_recent_clips
 ---
 
-The **Blink: Record** action asks a Blink camera to record a new video clip.
+**Blink: Record**（录制）动作会请求 Blink 摄像头录制一段新的视频片段。
 
-This is handy when you want to capture a clip from an automation or a script, for example when motion is detected somewhere else in your home.
+当您想通过自动化（automation）或脚本（script）来捕捉一段视频时，这个功能非常实用，例如在家中其他位置检测到移动时。
 
 {% include actions/ui_header.md %}
 
-To record a clip from an automation or a script:
+要从自动化或脚本中录制一段视频：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Blink camera you want to record with.
-6. From the actions shown for that target, under **Blink**, select **Record**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要用于录制的 Blink 摄像头。
+6. 在该目标显示的动作中，在 **Blink** 下，选择 **录制**。
+7. 选择 **保存**。
 
-This action has no additional options in the UI.
+此动作在用户界面中没有额外选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `blink.record`. A basic example looks like this:
+在 YAML 中，此动作写作 `blink.record`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,13 +38,13 @@ action: |
     entity_id: camera.blink_front_door
 {% endexample %}
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有额外选项。
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 温馨提示
 
-- Keep a minimum of 5 seconds between sequential Blink actions. Calls made too quickly after each other can be throttled and ignored.
+- 连续执行 Blink 动作之间请至少间隔 5 秒。调用过快可能会被限流并忽略。
 
 {% include actions/try_it.md %}
 

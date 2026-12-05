@@ -1,45 +1,45 @@
 ---
-title: "Play specified media"
+title: "播放指定媒体"
 action: media_player.play_media
 domain: media_player
-description: "Plays specific media on a media player."
+description: "在媒体播放器上播放特定媒体。"
 related_actions:
   - media_player.browse_media
   - media_player.search_media
   - media_player.select_source
 ---
 
-Use this action to play specific media on a media player, such as a song, a playlist, or a video.
+使用此动作在媒体播放器上播放特定媒体，例如歌曲、播放列表或视频。
 
 {% include actions/ui_header.md %}
 
-To play media from an automation or a script:
+要在自动化或脚本中播放媒体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to control.
-6. From the actions shown for that target, select **Play specified media**.
-7. Select the **Media** you want to play, and set the other options if you need them.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的媒体播放器。
+6. 从该目标显示的动作中，选择 **Play specified media**。
+7. 选择您想要播放的 **Media**，并根据需要设置其他选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Media:
-  description: The media to play. Use the media picker to browse the content available on the media player.
+  description: 要播放的媒体。使用媒体选择器浏览媒体播放器上可用的内容。
 Enqueue:
-  description: How the new media interacts with the current queue, such as playing now or adding to the queue. Only available on media players that support a queue.
+  description: 新媒体如何与当前队列交互，例如立即播放或添加到队列。仅适用于支持队列的媒体播放器。
   required: false
 Announce:
-  description: Turn on to play the media as an announcement, temporarily interrupting current playback. Only available on media players that support announcements.
+  description: 开启后将以公告形式播放媒体，暂时中断当前播放。仅适用于支持公告的媒体播放器。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.play_media`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.play_media`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,106 +51,106 @@ action: |
     media_content_type: music
 {% endexample %}
 
-This plays the given stream on `media_player.living_room`.
+这会在 `media_player.living_room` 上播放给定的流。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 media_content_id:
-  description: A media identifier. The format depends on the media player. For example, you can provide a URL to Sonos and Cast, but only a playlist ID to iTunes.
+  description: 媒体标识符。格式取决于媒体播放器。例如，对于 Sonos 和 Cast 可以提供 URL，但对于 iTunes 只能提供播放列表 ID。
   required: true
   type: string
 media_content_type:
-  description: "The type of media, such as music, tvshow, video, episode, channel, or playlist."
+  description: "媒体类型，例如 music、tvshow、video、episode、channel 或 playlist。"
   required: true
   type: string
 enqueue:
-  description: "How the new media interacts with the current queue, one of add, next, play, or replace. If the media player does not support this, the new media plays and this option is ignored."
+  description: "新媒体如何与当前队列交互，取值为 add、next、play 或 replace 之一。如果媒体播放器不支持此选项，则播放新媒体并忽略此选项。"
   required: false
   type: string
 announce:
-  description: Set to true to play the media as an announcement, temporarily interrupting current playback and resuming afterward. If the media player does not support this, the announcement plays but the interrupted media does not resume.
+  description: 设置为 true 时以公告形式播放媒体，暂时中断当前播放并在之后恢复。如果媒体播放器不支持此功能，公告会播放，但被中断的媒体不会恢复播放。
   required: false
   type: boolean
   default: false
 extra:
-  description: Extra data to send to the media player, such as a title or thumbnail. The supported values depend on the media player.
+  description: 发送给媒体播放器的额外数据，例如标题或缩略图。支持的值取决于媒体播放器。
   required: false
   type: map
 {% endoptions_yaml %}
 
-#### Extra dictionary data
+#### extra 字典数据
 
-The `extra` option accepts the following values. Support depends on the media player, and most of these apply to Cast devices.
+`extra` 选项接受以下值。支持情况取决于媒体播放器，其中大部分仅适用于 Cast 设备。
 
 {% configuration %}
 title:
   type: string
-  description: Title of the media.
+  description: 媒体的标题。
   required: false
 thumb:
   type: string
-  description: Thumbnail image URL.
+  description: 缩略图 URL。
   required: false
 current_time:
   type: float
-  description: Seconds since the beginning of the content. For live content with no position specified, the stream starts at the live position.
+  description: 距内容开始的秒数。对于未指定位置的直播内容，流将从直播位置开始。
   required: false
 autoplay:
   type: boolean
-  description: Whether the media plays automatically.
+  description: 媒体是否自动播放。
   default: true
   required: false
 stream_type:
   type: string
-  description: "Describes the type of media artifact, one of NONE, BUFFERED, or LIVE."
+  description: "描述媒体内容的类型，取值为 NONE、BUFFERED 或 LIVE 之一。"
   required: false
 subtitles:
   type: string
-  description: URL of the subtitle file to show on Cast.
+  description: 在 Cast 上显示的字幕文件的 URL。
   required: false
 subtitles_lang:
   type: string
-  description: Language for the subtitles.
+  description: 字幕的语言。
   required: false
 subtitles_mime:
   type: string
-  description: Mimetype of the subtitles.
+  description: 字幕的 MIME 类型。
   required: false
 subtitle_id:
   type: integer
-  description: ID of the subtitle to load.
+  description: 要加载的字幕的 ID。
   required: false
 enqueue:
   type: boolean
-  description: If true, enqueue the media instead of playing it.
+  description: 如果为 true，则将媒体加入队列而不是播放。
   default: false
   required: false
 media_info:
   type: map
-  description: Additional MediaInformation attributes not explicitly listed.
+  description: 未明确列出的其他 MediaInformation 属性。
   required: false
 metadata:
   type: map
-  description: "Media metadata object, one of GenericMediaMetadata, MovieMediaMetadata, TvShowMediaMetadata, MusicTrackMediaMetadata, or PhotoMediaMetadata."
+  description: "媒体元数据对象，取值为 GenericMediaMetadata、MovieMediaMetadata、TvShowMediaMetadata、MusicTrackMediaMetadata 或 PhotoMediaMetadata 之一。"
   required: false
 {% endconfiguration %}
 
-For more details on the Cast values, see the [Google Cast MediaData](https://developers.google.com/cast/docs/reference/messages#MediaData) and [MediaInformation](https://developers.google.com/cast/docs/reference/web_receiver/cast.framework.messages.MediaInformation) documentation.
+有关 Cast 值的更多详细信息，请参阅 [Google Cast MediaData](https://developers.google.com/cast/docs/reference/messages#MediaData) 和 [MediaInformation](https://developers.google.com/cast/docs/reference/web_receiver/cast.framework.messages.MediaInformation) 文档。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The format of `media_content_id` and the supported `extra` values depend on the media player.
+- `media_content_id` 的格式以及支持的 `extra` 值取决于媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Example: play a stream with a title and thumbnail
+### 示例：播放带有标题和缩略图的流
 
-This example plays an audio stream on a Cast device and sets a title and thumbnail image:
+此示例在 Cast 设备上播放音频流，并设置标题和缩略图：
 
 {% example %}
 action: |

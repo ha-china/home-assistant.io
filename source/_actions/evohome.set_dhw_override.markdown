@@ -1,41 +1,41 @@
 ---
-title: "Set DHW override"
+title: "设置生活热水覆盖"
 action: evohome.set_dhw_override
 domain: evohome
-description: "Overrides the domestic hot water state, either indefinitely or for a set time."
+description: "覆盖生活热水的状态，可以无限期覆盖，也可以在设定的时间内覆盖。"
 related_actions:
   - evohome.set_zone_override
   - evohome.set_system_mode
 ---
 
-Use this action to override the scheduled state of a <abbr title="domestic hot water">DHW</abbr> controller, for example to heat the water now rather than waiting for the next scheduled period. The override can be indefinite, or it can run for a set time after which the controller goes back to following its schedule.
+使用此操作可以覆盖 <abbr title="domestic hot water">DHW</abbr>（生活热水）控制器的计划状态，例如立即加热热水，而不用等待下一个计划时段。覆盖可以是无限期的，也可以运行一段设定的时间，之后控制器将恢复遵循其计划。
 
 {% include actions/ui_header.md %}
 
-To override the hot water state from an automation or a script:
+要在自动化或脚本中覆盖热水状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the hot water controller you want to override.
-6. From the actions shown for that target, under **Honeywell Total Connect Comfort (Europe)**, select **Set DHW override**.
-7. Set the **State** and, optionally, a **Duration**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要覆盖的热水控制器。
+6. 在该目标显示的动作中，在 **Honeywell Total Connect Comfort (Europe)** 下，选择 **Set DHW override**。
+7. 设置 **State**，以及可选的 **Duration**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 State:
-  description: Turn the hot water on to heat up to the setpoint, or off.
+  description: 打开热水以加热至设定点，或关闭。
 Duration:
-  description: How long the override lasts before the controller returns to its schedule. If left empty, the override is indefinite. If set to zero, the override lasts until the next scheduled state change.
+  description: 覆盖持续多长时间后控制器恢复其计划。如果留空，覆盖为无限期。如果设置为零，覆盖将持续到下一个计划的状态变更。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `evohome.set_dhw_override`. A basic example looks like this:
+在 YAML 中，此操作写作 `evohome.set_dhw_override`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,41 +47,40 @@ action: |
     duration: "02:00"
 {% endexample %}
 
-This heats the water for two hours, then lets the controller return to its schedule.
+这会加热热水两个小时，然后让控制器恢复其计划。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 state:
   description: >
-    Turn the hot water on (`true`) to heat up to the setpoint, or off
-    (`false`).
+    打开热水（`true`）以加热至设定点，或关闭
+    （`false`）。
   required: true
   type: boolean
   default: false
 duration:
   description: >
-    How long the override lasts before the controller returns to its
-    schedule, up to 24 hours. If omitted, the override is indefinite. If set
-    to zero, the override lasts until the next scheduled state change.
+    覆盖持续多长时间后控制器恢复其计划，最长 24 小时。如果省略，覆盖为无限期。如果设置
+    为零，覆盖将持续到下一个计划的状态变更。
   required: false
   type: time
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="water_heater" %}
 
-## Good to know
+## 了解更多
 
-- Leave the duration empty for a permanent override that stays until you change it. Set a duration for a temporary override that reverts on its own.
-- A duration of zero is a special case: the override lasts only until the next scheduled state change.
+- 将时长留空可获得永久覆盖，直到您手动更改为止。设置时长可获得临时覆盖，它会自动恢复。
+- 时长为零是一种特殊情况：覆盖仅持续到下一个计划的状态变更。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: heat the water when off-peak electricity starts
+### 自动化：在低谷电价开始时加热热水
 
-When your off-peak electricity rate begins, override the hot water on for two hours so it heats up while power is cheaper.
+当您的低谷电价时段开始时，将热水覆盖为开启两小时，以便在电价较低时加热。
 
 - **Trigger**: State changed
   - **Entity**: Off peak tariff sensor

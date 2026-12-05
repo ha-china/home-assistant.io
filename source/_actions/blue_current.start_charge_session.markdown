@@ -1,40 +1,40 @@
 ---
-title: "Start charge session"
+title: "开始充电会话"
 action: blue_current.start_charge_session
 domain: blue_current
-description: "Starts a new charge session on a Blue Current charge point."
+description: "在 Blue Current 充电桩上启动一个新的充电会话。"
 ---
 
-Use this action to start a new charge session on one of your Blue Current charge points. You can optionally provide a charging card ID to start the session with a specific card.
+使用此动作在您的某个 Blue Current 充电桩上启动一个新的充电会话。您可以选择提供一张充电卡 ID，以使用特定卡片启动会话。
 
-This is handy in an automation, for example, to start charging your car automatically when cheaper night-time electricity rates begin.
+这在自动化中非常实用，例如，当更便宜的夜间电价开始时，自动为您的汽车充电。
 
 {% include actions/ui_header.md %}
 
-To start a charge session from an automation or a script:
+要从自动化或脚本中启动充电会话：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Blue Current: Start charge session**.
-6. Select the **Device** to start the session on. Optionally, set **Charging card ID**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Blue Current: Start charge session**。
+6. 选择要在其上启动会话的 **Device**。可选地，设置 **Charging card ID**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Blue Current charge point to start the session on.
+  description: 要在其上启动会话的 Blue Current 充电桩。
   required: true
 Charging card ID:
-  description: The charging card ID used to start the session. When not provided, no charging card is used.
+  description: 用于启动会话的充电卡 ID。未提供时不使用充电卡。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `blue_current.start_charge_session`. A basic example looks like this:
+在 YAML 中，此动作引用为 `blue_current.start_charge_session`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,35 +43,35 @@ action: |
     device_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
 
-This starts a charge session on the selected charge point without a charging card.
+这将在所选充电桩上启动一个不使用充电卡的充电会话。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The Blue Current charge point to start the session on.
+    要在其上启动会话的 Blue Current 充电桩。
   required: true
   type: string
 charging_card_id:
   description: >
-    The charging card ID used to start the session. When not provided,
-    no charging card is used.
+    用于启动会话的充电卡 ID。未提供时，
+    不使用充电卡。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 需要了解的信息
 
-- When you do not provide a charging card ID, the session starts without a charging card.
+- 当您不提供充电卡 ID 时，会话将在不使用充电卡的情况下启动。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start charging when night rates begin
+### 自动化：夜间电价开始时开始充电
 
-When the cheaper night-time electricity rate starts, begin a charge session on your charge point.
+当更便宜的夜间电价开始时，在您的充电桩上启动一个充电会话。
 
 - **Trigger**: State changed
   - **Entity**: Night tariff sensor

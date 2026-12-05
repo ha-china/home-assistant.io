@@ -1,8 +1,8 @@
 ---
-title: "Add autocharge vehicle"
+title: "添加自动充电车辆"
 action: peblar.add_vehicle_token
 domain: peblar
-description: "Adds a vehicle to the Peblar charger's autocharge list."
+description: "将一辆车辆添加到 Peblar 充电桩的自动充电列表中。"
 related:
   - docs: /integrations/peblar/
     title: Peblar
@@ -10,44 +10,44 @@ related:
   - action: peblar.delete_vehicle_token
 ---
 
-The **Peblar: Add autocharge vehicle** action adds a vehicle to the Peblar charger's autocharge list. Once added, that car authorizes itself as soon as it is plugged in: the charger recognizes the identifier the car's own controller presents, so no card or app is needed.
+**Peblar: Add autocharge vehicle** 动作会将一辆车辆添加到 Peblar 充电桩的自动充电列表中。添加后，该车辆在插入充电枪时会自动完成授权：充电桩会识别车辆自身控制器提供的标识符，因此无需刷卡或使用应用。
 
 {% note %}
-Autocharge is only available on Peblar chargers that are equipped with power line communication hardware.
+自动充电仅在配备了电力线通信硬件的 Peblar 充电桩上可用。
 {% endnote %}
 
 {% include actions/try_it.md %}
 
 {% include actions/ui_header.md %}
 
-To add a vehicle from an automation or a script:
+要从自动化或脚本中添加车辆：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. In the **Then do** section, select **Add action**.
-4. From the search box, search for and select **Peblar: Add autocharge vehicle**.
-5. Under **Peblar EV charger**, select the Peblar charger to add the vehicle to.
-6. Enter the **EVCC ID** of the vehicle.
-7. Enter an **Alias** to identify the vehicle, for example, the name of the car.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 新建一个。
+3. 在 **Then do** 部分，选择 **Add action**。
+4. 在搜索框中搜索并选择 **Peblar: Add autocharge vehicle**。
+5. 在 **Peblar EV charger** 下，选择要添加车辆到的 Peblar 充电桩。
+6. 输入车辆的 **EVCC ID**。
+7. 输入一个 **Alias**（别名）以标识该车辆，例如车辆的名称。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Peblar EV charger:
-  description: The Peblar EV charger to add the vehicle to.
+  description: 要将车辆添加到的 Peblar EV 充电桩。
   required: true
 EVCC ID:
-  description: The identifier the vehicle presents to the charger.
+  description: 车辆向充电桩提供的标识符。
   required: true
 Alias:
-  description: A human-readable label for this vehicle.
+  description: 该车辆的人类可读标签。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `peblar.add_vehicle_token`. A basic example looks like this:
+在 YAML 中，此动作引用为 `peblar.add_vehicle_token`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,37 +58,37 @@ action: |
     alias: "The blue one"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Peblar charger config entry to add the vehicle to.
+    要将车辆添加到的 Peblar 充电桩配置条目的 ID。
   required: true
   type: string
 evcc_id:
   description: >
-    The identifier the vehicle presents to the charger over the power line.
+    车辆通过电力线向充电桩提供的标识符。
   required: true
   type: string
 alias:
   description: >
-    A human-readable label for this vehicle, for example, the name of the car.
+    该车辆的人类可读标签，例如车辆的名称。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- To find a vehicle's identifier, plug the car in and look it up in the charger's local web interface, which shows the last vehicle it saw.
-- A vehicle is added as authorized, so it can charge straight away.
+- 只有管理员才能运行此动作。
+- 要查找车辆的标识符，请将车辆插入充电桩，并在充电桩的本地网页界面中查找，该界面会显示其最近识别到的车辆。
+- 车辆添加后即为已授权状态，因此可以立即充电。
 
 {% include actions/more_examples.md %}
 
-### Automation: add a vehicle when an input text is updated
+### 自动化：当输入文本更新时添加车辆
 
-When you update an input text helper with an identifier and a name, automatically add that vehicle to the charger.
+当您更新包含标识符和名称的输入文本辅助元素（helper）时，自动将该车辆添加到充电桩。
 
 {% details "YAML example for adding a vehicle from an input text" %}
 

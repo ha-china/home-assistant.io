@@ -1,37 +1,37 @@
 ---
-title: Delete Z-Wave lock user code
+title: 删除 Z-Wave 锁用户代码
 action: isy994.delete_zwave_lock_user_code
 domain: isy994
-description: "Deletes a user code from a Z-Wave lock through the ISY."
+description: "通过 ISY 删除 Z-Wave 锁上的用户代码。"
 related_actions:
   - isy994.set_zwave_lock_user_code
 ---
 
-With this action, you can delete a user code from a Z-Wave lock through the ISY. You remove the code by its numbered user slot.
+通过此动作，您可以经由 ISY 删除 Z-Wave 锁上的用户代码。您通过编号的用户槽位来移除代码。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the ISY Z-Wave lock you want to update.
-6. From the actions shown for that target, under **Universal Devices ISY/IoX**, select **Delete Z-Wave lock user code**.
-7. In the **User slot number** field, enter the slot you want to clear.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要更新的 ISY Z-Wave 锁。
+6. 在该目标显示的动作中，在 **Universal Devices ISY/IoX** 下，选择 **删除 Z-Wave 锁用户代码**。
+7. 在 **用户槽位编号** 字段中，输入您想要清除的槽位。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 User slot number:
-  description: The user slot number to delete the code from on the lock.
+  description: 要在锁上删除代码的用户槽位编号。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `isy994.delete_zwave_lock_user_code`. A basic example looks like this:
+在 YAML 中，此动作引用为 `isy994.delete_zwave_lock_user_code`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,13 +42,13 @@ action: |
     user_num: 8
 {% endexample %}
 
-This deletes the code in user slot 8 on the `lock.front_door` lock.
+这将删除 `lock.front_door` 锁上用户槽位 8 中的代码。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 user_num:
-  description: The user slot number to delete the code from on the lock.
+  description: 要在锁上删除代码的用户槽位编号。
   required: true
   type: integer
 {% endoptions_yaml %}

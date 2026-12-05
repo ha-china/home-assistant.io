@@ -1,105 +1,105 @@
 ---
-description: Integrate EZVIZ camera within Home Assistant.
+description: 在 Home Assistant 中集成 EZVIZ 摄像头。
 ha_release: 0.107
 ha_domain: ezviz
 related:
   - docs: /dashboards/picture-glance/#creating-a-card-to-control-the-camera
-    title: Controlling the camera from the dashboard
+    title: 从仪表盘控制摄像头
 ---
 
-The **EZVIZ** integration uses the ezvizlife.com API to interact with the devices.
-It also exposes an RTSP stream, by using the local camera IPs (so the device hosting Home Assistant has to be able to access the local IP of the cameras).
+**EZVIZ** 集成使用 ezvizlife.com API 与设备进行交互。
+它还通过使用摄像头的本地 IP 暴露 RTSP 流（因此托管 Home Assistant 的设备必须能够访问摄像头的本地 IP）。
 
-The integration retrieves data from the API used in the EZVIZ mobile app, [hosted here](https://apiieu.ezvizlife.com).
+该集成从 EZVIZ 移动应用所使用的 API 获取数据，[API 托管在此处](https://apiieu.ezvizlife.com)。
 
-The password for each camera is usually written near the QR code. This could be underneath the device or in the user manual. It is usually referred to as the camera "verification code".
+每个摄像头的密码通常写在二维码附近。它可能位于设备底部或用户手册中。通常被称为摄像头的“验证码”。
 
-The local RTSP server on your camera needs to be enabled. To do that:
+摄像头上的本地 RTSP 服务器需要启用。操作方法如下：
 
-- Open the EZVIZ mobile app.
-- Select the profile icon.
-- Navigate to **Settings** > **LAN Live View** > **Start Scanning**.
-- Select your camera.
-- Select the gear-like icon in the top-right corner > **Local Server Settings** > **enable RTSP**.
+- 打开 EZVIZ 移动应用。
+- 选择个人资料图标。
+- 依次进入 **设置** > **局域网实时查看** > **开始扫描**。
+- 选择您的摄像头。
+- 选择右上角的齿轮状图标 > **本地服务器设置** > **启用 RTSP**。
 
 {% include integrations/config_flow.md %}
 
-If two-step verification is enabled on your EZVIZ account, EZVIZ sends you a verification code during setup. Enter this code in the **Verification code** field to finish the setup.
+如果您的 EZVIZ 账户启用了两步验证，EZVIZ 会在设置过程中向您发送一个验证码。在 **验证码** 字段中输入此验证码以完成设置。
 
-Your cameras will now show under integration options as "discovered devices". Please complete the setup for each camera to see the video stream within Home Assistant.
+您的摄像头现在会在集成选项中显示为“已发现的设备”。请为每个摄像头完成设置，以便在 Home Assistant 中查看视频流。
 
-You can also change the camera options should you need to access a high or low res stream. Generally, though it will just work without any modification to options.
+如果需要访问高分辨率或低分辨率视频流，您也可以更改摄像头选项。不过通常情况下，无需对选项进行任何修改即可正常工作。
 
-### Integration entity options
+### 集成实体选项
 
-`Request Timeout (seconds)`:
+`Request Timeout (seconds)`（请求超时（秒））：
 
-- This option determines the duration Home Assistant waits for data from the EZVIZ API before giving up. This timeout is specified in seconds. If the API response takes longer than the specified timeout, Home Assistant will stop waiting and assume the request has failed. Adjust this value according to your network conditions and the responsiveness of the EZVIZ API. A higher timeout may be necessary for slower connections.
+- 此选项决定 Home Assistant 在放弃之前等待 EZVIZ API 返回数据的时长。此超时以秒为单位。如果 API 响应时间超过指定的超时时间，Home Assistant 将停止等待并认为请求已失败。请根据您的网络状况和 EZVIZ API 的响应速度调整此值。对于较慢的网络连接，可能需要设置更长的超时时间。
 
-- Example: If you set the **Request Timeout** to 30 seconds (default option), Home Assistant will wait up to 30 seconds for a response from the EZVIZ API before timing out.
+- 示例：如果您将 **Request Timeout**（请求超时）设置为 30 秒（默认选项），Home Assistant 将最多等待 30 秒以获取 EZVIZ API 的响应，之后才会超时。
 
-- This only works on the main EZVIZ cloud entity.
+- 此选项仅对主 EZVIZ 云实体有效。
 
-`Arguments passed to ffmpeg for cameras`:
+`Arguments passed to ffmpeg for cameras`（传递给摄像头 ffmpeg 的参数）：
 
-- This option allows you to define additional parameters for capturing footage from your EZVIZ cameras. While camera resolution and codec settings are typically configured in the "Ezviz Studio" desktop application, you can use this option to select the desired stream or substream for capturing the footage.
+- 此选项允许您为从 EZVIZ 摄像头捕获视频定义额外参数。虽然摄像头分辨率和编解码器设置通常在“Ezviz Studio”桌面应用中配置，但您可以使用此选项来选择用于捕获视频的所需视频流或子码流。
 
-- To choose the appropriate stream or substream, specify the corresponding channel path in the `Arguments passed to ffmpeg for cameras` field. The channel path identifies the specific stream or substream of the camera.
+- 要选择合适的视频流或子码流，请在 `Arguments passed to ffmpeg for cameras` 字段中指定相应的通道路径。通道路径用于标识摄像头的特定视频流或子码流。
 
-- Example: If you want to use the camera's substream, you can specify the channel path as `/Streaming/Channels/102`. Alternatively, if you prefer the main stream, use `/Streaming/Channels/101`. You can also configure multiple stream/substream options based on your camera's capabilities and resource requirements.
+- 示例：如果您想使用摄像头的子码流，可以将通道路径指定为 `/Streaming/Channels/102`。或者，如果您偏好主码流，则使用 `/Streaming/Channels/101`。您还可以根据摄像头的功能和资源需求配置多个视频流/子码流选项。
 
-- Cameras typically default to the main stream if this is invalid or not specified.
+- 如果此设置无效或未指定，摄像头通常默认使用主码流。
 
-- This only works on the camera entities.
+- 此选项仅对摄像头实体有效。
 
-### Alarm control panel entity
+### 防盗报警控制面板实体
 
-The Alarm control panel entity in the EZVIZ platform allows users to manage and control the armed status of all their EZVIZ devices. With this entity, users can choose between three options: **Arm Away**, **Arm Sleep**, and **Disarm**.
+EZVIZ 平台中的防盗报警控制面板实体允许用户管理和控制其所有 EZVIZ 设备的布防状态。通过此实体，用户可以在三个选项之间进行选择：**外出布防**、**在家布防（睡眠）** 和 **撤防**。
 
-### OTA update
+### OTA 更新
 
-Trigger device OTA firmware update process for latest stable version.
+触发设备 OTA 固件更新流程以获取最新的稳定版本。
 
-### Motion detection sensitivity
+### 移动侦测灵敏度
 
-The motion detection sensitivity can be adjusted using the "Detection sensitivity" Number entity. It's important to note that this entity fetches information from the device and will not update if your battery-powered camera is in sleep mode, as this measure is implemented to preserve battery life and prevent excessive drainage.
+移动侦测灵敏度可以通过“Detection sensitivity”（侦测灵敏度）数字（number）实体进行调整。需要注意的是，此实体从设备获取信息，如果您的电池供电摄像头处于睡眠模式，它将不会更新，因为此措施旨在延长电池寿命并防止过度耗电。
 
-### Siren
+### 警笛
 
-The Siren entity allows you to activate the Alarm function on the device. In most cameras, the Alarm function incorporates a strobe light and/or an audible siren that is designed to deter potential intruders.
-Once triggered, the siren will automatically deactivate after 60 seconds (EZVIZ does this, not done via integration). Alternatively, you can manually deactivate the siren by using the entity.
+警笛（Siren）实体允许您激活设备上的报警功能。在大多数摄像头中，报警功能包含频闪灯和/或声音警报，旨在威慑潜在的入侵者。
+一旦触发，警笛将在 60 秒后自动关闭（这是 EZVIZ 的行为，并非通过集成实现）。或者，您也可以通过该实体手动关闭警笛。
 
 ### PTZ
 
-<abbr title="pan, tilt, and zoom">PTZ</abbr> up/down/left/right buttons are available on supported <abbr title="pan, tilt, and zoom">PTZ</abbr> cameras for pan and tilt control.
+在支持 PTZ（云台）的摄像头上，提供上/下/左/右按钮用于平移和俯仰控制。
 
-### Warning sound
+### 警告音
 
-If your camera supports motion detection warning sounds, you can use this entity to select the level.
+如果您的摄像头支持移动侦测警告音，您可以使用此实体来选择级别。
 
-### Battery work mode
+### 电池工作模式
 
-For battery powered cameras, you can use this entity to select the battery work mode to optimize your battery consumption.
+对于电池供电的摄像头，您可以使用此实体选择电池工作模式，以优化电池消耗。
 
-| Battery work mode              | Description                                                                                          |
+| 电池工作模式              | 描述                                                                                          |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| Plugged in             | The camera will keep recording. The camera should be plugged in.                                     |
-| High performance       | One video clip is longer but saves less power.                                                       |
-| Power save             | One video clip is shorter and saves more power.                                                      |
-| Super power saving     | Sleep mode is on. Active live view can wake up the camera.                                           |
-| Custom                 | The camera will use the schedules registered in the app.                                            |
+| 已接入电源             | 摄像头将持续录像。摄像头应保持接入电源。                                     |
+| 高性能       | 单个视频片段更长，但耗电更多。                                                       |
+| 省电             | 单个视频片段更短，但更省电。                                                      |
+| 超级省电     | 睡眠模式开启。主动实时查看可以唤醒摄像头。                                           |
+| 自定义                 | 摄像头将使用在应用中注册的时间表。                                            |
 
-### Light entity
+### 灯光实体
 
-A light entity will be added to cameras + light combos. You can turn it on/off and set the brightness.
+摄像头与灯光组合设备将添加灯光（light）实体。您可以将其打开/关闭并设置亮度。
 
-### Image entity
+### 图像实体
 
-The image entity represents the last detected event from a camera and visually represents the event within Home Assistant.
+图像（image）实体表示摄像头最近侦测到的事件，并在 Home Assistant 中以可视化方式呈现该事件。
 
 {% include integrations/actions.md %}
 
-## Troubleshooting
+## 故障排除
 
-- `authentication failed`: Google, Facebook, TikTok, or other OAuth-based accounts will not work. Use an EZVIZ account that signs in with a username and password.
-- `The verification code is invalid or has expired`: Enter the latest code that EZVIZ sent you. If the code still does not work, start the setup again to receive a new code.
+- `authentication failed`（身份验证失败）：Google、Facebook、TikTok 或其他基于 OAuth 的账户将无法使用。请使用通过用户名和密码登录的 EZVIZ 账户。
+- `The verification code is invalid or has expired`（验证码无效或已过期）：请输入 EZVIZ 发送给您的最新验证码。如果验证码仍然无效，请重新开始设置以接收新的验证码。

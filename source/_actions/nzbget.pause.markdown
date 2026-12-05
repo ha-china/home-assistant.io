@@ -1,63 +1,63 @@
 ---
-title: "Pause"
+title: "暂停"
 action: nzbget.pause
 domain: nzbget
-description: "Pauses the NZBGet download queue."
+description: "暂停 NZBGet 下载队列。"
 related_actions:
   - nzbget.resume
   - nzbget.set_speed
 ---
 
-The **NZBGet: Pause** action pauses the NZBGet download queue. Downloads stop until you resume them again with [Resume](/actions/nzbget.resume/).
+**NZBGet: 暂停** 动作会暂停 NZBGet 下载队列。下载将停止，直到您使用 [恢复](/actions/nzbget.resume/) 再次恢复。
 
-This is handy for freeing up your internet connection automatically, for example, pausing downloads while you are on a video call or streaming a movie.
+这个动作非常适合自动释放您的网络连接，例如，在进行视频通话或观看流媒体电影时暂停下载。
 
 {% include actions/ui_header.md %}
 
-To pause the download queue from an automation or a script:
+要在自动化或脚本中暂停下载队列：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NZBGet: Pause**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当……时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **NZBGet: 暂停**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nzbget.pause`. A basic example looks like this:
+在 YAML 中，此动作写作 `nzbget.pause`。一个基本示例如下：
 
 {% example %}
 action: |
   action: nzbget.pause
 {% endexample %}
 
-This pauses the download queue.
+这会暂停下载队列。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: pause downloads during a video call
+### 自动化：视频通话期间暂停下载
 
-When a video call starts, pause NZBGet so it does not compete for bandwidth.
+当视频通话开始时，暂停 NZBGet，以免它占用带宽。
 
-- **Trigger**: State changed
-  - **Entity**: Video call helper
-  - **To**: On
-- **Action**: NZBGet: Pause
+- **触发器**：状态改变
+  - **实体**：视频通话辅助元素（helper）
+  - **到**：开启
+- **动作**：NZBGet: 暂停
 
-{% details "YAML example for pausing downloads during a call" %}
+{% details "通话期间暂停下载的 YAML 示例" %}
 
 {% example %}
 automation: |

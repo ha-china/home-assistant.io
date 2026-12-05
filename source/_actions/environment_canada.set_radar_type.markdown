@@ -1,40 +1,40 @@
 ---
-title: "Set radar type"
+title: "设置雷达类型"
 action: environment_canada.set_radar_type
 domain: environment_canada
-description: "Sets the type of radar imagery shown by an Environment Canada radar camera."
+description: "设置 Environment Canada 雷达摄像头显示的雷达图像类型。"
 related_actions:
   - environment_canada.get_alerts
   - environment_canada.get_forecasts
   - environment_canada.get_precipitation_forecast
 ---
 
-Use this action to set the type of radar imagery that an Environment Canada radar camera retrieves. By default, the camera shows rain radar from 1 April to 30 November and snow radar from 1 December to 31 March. With this action, you can switch the layer yourself, for example to show snow radar during an early cold snap.
+使用此动作设置 Environment Canada 雷达摄像头获取的雷达图像类型。默认情况下，摄像头在 4 月 1 日至 11 月 30 日显示降雨雷达，在 12 月 1 日至 3 月 31 日显示降雪雷达。通过此动作，你可以自行切换图层，例如在提前到来的寒潮期间显示降雪雷达。
 
 {% include actions/ui_header.md %}
 
-To set the radar type from an automation or a script:
+要从自动化（automation）或脚本（script）设置雷达类型：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the radar camera you want to change.
-6. From the actions shown for that target, under **Environment Canada**, select **Set radar type**.
-7. Select the **Radar type** you want the camera to show.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你要创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择你要更改的雷达摄像头。
+6. 在该目标显示的动作中，在 **Environment Canada** 下，选择 **Set radar type**。
+7. 选择你希望摄像头显示的 **Radar type**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Radar type:
-  description: The radar layer to show. One of Auto, Rain, Snow, or Precipitation type.
+  description: 要显示的雷达图层。可选 Auto、Rain、Snow 或 Precipitation 类型。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `environment_canada.set_radar_type`. A basic example looks like this:
+在 YAML 中，此动作引用为 `environment_canada.set_radar_type`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,16 +45,15 @@ action: |
     radar_type: Rain
 {% endexample %}
 
-This sets `camera.home_radar` to show the rain radar layer.
+这会将 `camera.home_radar` 设置为显示降雨雷达图层。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 radar_type:
   description: >
-    The radar layer to show. One of Auto, Rain, Snow, or Precipitation type.
-    When set to Auto, the camera selects rain or snow based on the time of
-    year.
+    要显示的雷达图层。可选 Auto、Rain、Snow 或 Precipitation 类型。
+    设置为 Auto 时，摄像头会根据一年中的时间自动选择降雨或降雪。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -65,18 +64,18 @@ radar_type:
 
 {% include actions/more_examples.md %}
 
-### Automation: switch to snow radar when it gets cold
+### 自动化：天气变冷时切换到降雪雷达
 
-When the outdoor temperature drops below freezing, switch the radar camera to show the snow layer.
+当室外温度降至冰点以下时，将雷达摄像头切换为显示降雪图层。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Home temperature
-  - **Below**: `0`
-- **Action**: Environment Canada: Set radar type
-  - **Target**: Home radar
-  - **Radar type**: Snow
+- **触发器**：数值状态越过阈值
+  - **实体（entity）**：Home temperature
+  - **低于**：`0`
+- **动作**：Environment Canada: Set radar type
+  - **目标**：Home radar
+  - **Radar type**：Snow
 
-{% details "YAML example for switching to snow radar" %}
+{% details "切换到降雪雷达的 YAML 示例" %}
 
 {% example %}
 automation: |

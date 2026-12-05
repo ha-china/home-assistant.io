@@ -1,34 +1,34 @@
 ---
-title: "Get schedule"
+title: "获取日程"
 action: schedule.get_schedule
 domain: schedule
 response: required
-description: "Retrieves the configured time ranges of one or more schedules."
+description: "检索一个或多个日程的已配置时间段。"
 related_actions:
   - schedule.reload
 ---
 
-Use this action to read the configured time ranges of one or more schedules, for example to include today's schedule in a notification. You can read several schedules in one call.
+使用此动作读取一个或多个日程的已配置时间段，例如在通知中包含今天的日程。您可以在一次调用中读取多个日程。
 
 {% include actions/ui_header.md %}
 
-To get a schedule from an automation or a script:
+要从自动化或脚本中获取日程：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the schedules you want to read.
-6. From the actions shown for that target, under **Schedule**, select **Get schedule**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要读取的日程。
+6. 在该目标显示的动作中，在 **日程** 下，选择 **获取日程**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+此动作除了目标之外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `schedule.get_schedule`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作引用为 `schedule.get_schedule`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -40,21 +40,21 @@ action: |
   response_variable: schedules
 {% endexample %}
 
-This returns the configured time ranges for `schedule.vacuum_robot` and `schedule.air_purifier`.
+这将返回 `schedule.vacuum_robot` 和 `schedule.air_purifier` 的已配置时间段。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除了目标之外没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a field for every schedule entity you targeted. Each schedule has seven fields, one for each day of the week in lowercase, containing a list of the configured time ranges. Days without any ranges are returned as an empty list. Each time range has a `from` and a `to` time.
+响应包含您所针对的每个日程实体的一个字段。每个日程有七个字段，对应一周中的每一天（小写），包含已配置时间段的列表。没有任何时间段的日子将返回为空列表。每个时间段都有一个 `from` 和一个 `to` 时间。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 schedule.vacuum_robot:
@@ -87,7 +87,7 @@ schedule.air_purifier:
   sunday: []
 ```
 
-You can then use this response data in a later step, for example to send today's time ranges in a notification:
+然后您可以在后续步骤中使用此响应数据，例如在通知中发送今天的时间段：
 
 ```yaml
 action: notify.nina
@@ -103,30 +103,30 @@ data:
     {% endraw %}
 ```
 
-## Good to know
+## 了解更多
 
-- Each day is keyed by its lowercase English name, such as `monday`, regardless of your interface language.
-- A day with no configured time ranges is returned as an empty list.
-- The [response data](/actions/schedule.get_schedule/#response-data) uses the same format as the YAML configuration of a schedule. You can use it to create a new schedule from an existing one. For the steps, see [Copying a schedule](/integrations/schedule/#copying-a-schedule).
+- 每一天都以其小写英文名称作为键，例如 `monday`，与您的界面语言无关。
+- 没有已配置时间段的日子将返回为空列表。
+- [响应数据](/actions/schedule.get_schedule/#response-data)使用与日程的 YAML 配置相同的格式。您可以用它从现有日程创建新日程。具体步骤请参见[复制日程](/integrations/schedule/#copying-a-schedule)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: List the time blocks of a heating schedule
+### 自动化：列出供暖日程的时间块
 
-This automation uses a [button helper](/integrations/input_button/) to start the copy and creates a persistent notification with the time blocks.
+此自动化使用[按钮辅助元素](/integrations/input_button/)来启动复制，并创建一个包含时间块的持久通知。
 
-- **Trigger**: State changed
-  - **Entity**: Copy heating schedule button
-- **Action**: Schedule: Get schedule
-  - **Target**: Heating schedule
-  - **Response variable**: `schedules`
-- **Action**: Persistent Notification: Create persistent notification
-  - **Title**: Time blocks of your heating schedule
-  - **Message**: (A template that lists the time blocks of each day)
+- **触发器**：状态改变
+  - **实体**：复制供暖日程按钮
+- **动作**：日程：获取日程
+  - **目标**：供暖日程
+  - **响应变量**：`schedules`
+- **动作**：持久通知：创建持久通知
+  - **标题**：您的供暖日程的时间块
+  - **消息**：（列出每天时间块的模板）
 
-{% details "YAML example for listing the time blocks of a schedule" %}
+{% details "列出日程时间块的 YAML 示例" %}
 
 {% example %}
 automation: |

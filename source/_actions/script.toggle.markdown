@@ -1,38 +1,38 @@
 ---
-title: "Toggle script"
+title: "切换脚本"
 action: script.toggle
 domain: script
-description: "Starts a script if it isn't running, and stops it otherwise."
+description: "如果脚本未在运行则启动它，否则停止它。"
 related_actions:
   - script.turn_on
   - script.turn_off
 ---
 
-Use this action to flip a script between running and stopped. If the script isn't running, it starts. If it is running, it stops.
+使用此动作在脚本的运行和停止状态之间切换。如果脚本未在运行，则启动它。如果正在运行，则停止它。
 
-Like [Turn on script](/actions/script.turn_on/), this action does not wait for the script to finish.
+与[打开脚本](/actions/script.turn_on/)一样，此动作不会等待脚本运行完成。
 
-It fits best with scripts that keep going until something stops them, such as a script that loops through the colors of the rainbow. A script like that never ends on its own, so one toggle both starts the effect and ends it.
+它最适合那些会一直运行直到被某些东西停止的脚本，例如循环切换彩虹颜色的脚本。这样的脚本不会自行结束，因此一次切换既能启动效果，也能结束它。
 
 {% include actions/ui_header.md %}
 
-To toggle a script from an automation or a script:
+要从自动化或脚本中切换脚本：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the script you want to toggle.
-6. From the actions shown for that target, under **Script**, select **Toggle script**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。它们在被其他东西调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择您想要切换的脚本。
+6. 在该目标显示的动作中，在**脚本**下，选择**切换脚本**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `script.toggle`. A basic example looks like this:
+在 YAML 中，此动作写作 `script.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,36 +41,36 @@ action: |
     entity_id: script.rainbow_lights
 {% endexample %}
 
-This starts `script.rainbow_lights` if it isn't running, and stops it if it is. Because the script keeps cycling through colors until something stops it, the same action turns the effect on and off.
+如果 `script.rainbow_lights` 未在运行，这将启动它；如果正在运行，则停止它。由于该脚本会一直循环切换颜色直到被某些东西停止，因此同一个动作可以开启和关闭该效果。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 良好实践
 
-- This action is a good fit for scripts that repeat until you stop them, where a single control starts and ends the effect.
-- A short script finishes on its own before you can toggle it off, so toggling it behaves the same as [Turn on script](/actions/script.turn_on/).
-- If you need a specific result, use [Turn on script](/actions/script.turn_on/) or [Turn off script](/actions/script.turn_off/) instead.
-- Unlike [Turn on script](/actions/script.turn_on/), this action cannot pass variables to the script.
+- 此动作非常适合那些会重复运行直到您停止它们的脚本，一个控件即可启动和结束效果。
+- 短脚本会在您能够切换关闭之前自行完成，因此切换它的行为与[打开脚本](/actions/script.turn_on/)相同。
+- 如果您需要特定的结果，请改用[打开脚本](/actions/script.turn_on/)或[关闭脚本](/actions/script.turn_off/)。
+- 与[打开脚本](/actions/script.turn_on/)不同，此动作无法向脚本传递变量。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: use one button to start and stop the rainbow lights
+### 自动化：使用一个按钮启动和停止彩虹灯
 
-Let a single button start the rainbow effect and end it on the next press. The script keeps cycling through colors on its own, so nothing else has to switch it off.
+让一个按钮启动彩虹效果，并在下一次按下时结束它。脚本会自行持续循环切换颜色，因此无需其他东西来关闭它。
 
-- **Trigger**: Event received
-  - **Target**: Living room button
-  - **Event type**: Single press
-- **Action**: Script: Toggle script
-  - **Target**: Rainbow lights
+- **触发器**：接收到事件
+  - **目标**：客厅按钮
+  - **事件类型**：单击
+- **动作**：脚本：切换脚本
+  - **目标**：彩虹灯
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

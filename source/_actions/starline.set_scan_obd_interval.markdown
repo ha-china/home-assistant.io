@@ -1,37 +1,37 @@
 ---
-title: "Set scan OBD interval"
+title: "设置 OBD 扫描间隔"
 action: starline.set_scan_obd_interval
 domain: starline
-description: "Sets how often Home Assistant fetches StarLine OBD updates."
+description: "设置 Home Assistant 获取 StarLine OBD 更新的频率。"
 ---
 
-Use this action to set how often Home Assistant fetches <abbr title="On-board diagnostics">OBD</abbr> information from your StarLine devices.
+使用此动作设置 Home Assistant 从 StarLine 设备获取 <abbr title="On-board diagnostics">OBD</abbr>（车载诊断）信息的频率。
 
 {% include actions/ui_header.md %}
 
-To set the OBD scan interval from an automation or a script:
+要在自动化或脚本中设置 OBD 扫描间隔：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **StarLine: Set scan OBD interval**.
-6. Enter the **Scan interval** in seconds.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **StarLine: Set scan OBD interval**。
+6. 以秒为单位输入 **扫描间隔**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Scan interval:
-  description: How often to fetch OBD updates, in seconds. Must be between 180 and 86400.
+  description: 获取 OBD 更新的频率，以秒为单位。必须介于 180 和 86400 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `starline.set_scan_obd_interval`. A basic example looks like this:
+在 YAML 中，此动作写作 `starline.set_scan_obd_interval`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,14 +40,14 @@ action: |
     scan_interval: 600
 {% endexample %}
 
-This fetches OBD information every 10 minutes.
+这会每 10 分钟获取一次 OBD 信息。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 scan_interval:
   description: >
-    How often to fetch OBD updates, in seconds. Must be between 180 and 86400.
+    获取 OBD 更新的频率，以秒为单位。必须介于 180 和 86400 之间。
   required: true
   type: integer
 {% endoptions_yaml %}

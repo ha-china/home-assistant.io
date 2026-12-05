@@ -1,38 +1,38 @@
 ---
-title: "Remove shopping list item"
+title: "移除购物清单项目"
 action: shopping_list.remove_item
 domain: shopping_list
-description: "Removes the first item with matching name from the shopping list."
+description: "从购物清单中移除第一个名称匹配的项目。"
 related_actions:
   - shopping_list.add_item
   - shopping_list.complete_item
   - shopping_list.clear_completed_items
 ---
 
-Use this action to remove an item from your shopping list. It removes the first item whose name matches, so it is handy for taking something off the list once you no longer need it.
+使用此动作从您的购物清单中移除一个项目。它会移除第一个名称匹配的项目，因此当您不再需要某样东西时，可以方便地将其从清单中移除。
 
 {% include actions/ui_header.md %}
 
-To remove an item from an automation or a script:
+要从自动化（automation）或脚本（script）中移除一个项目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shopping list: Remove shopping list item**.
-6. Enter the **Name** of the item to remove.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Shopping list: Remove shopping list item**。
+6. 输入要移除项目的 **Name**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Name:
-  description: The name of the item to remove.
+  description: 要移除项目的名称。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shopping_list.remove_item`. A basic example looks like this:
+在 YAML 中，此动作引用为 `shopping_list.remove_item`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,19 +41,19 @@ action: |
     name: "Milk"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
-  description: The name of the item to remove.
+  description: 要移除项目的名称。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If more than one item has the same name, only the first match is removed.
-- To take an item off the list but keep a record of it, use [Complete shopping list item](/actions/shopping_list.complete_item/) instead.
+- 如果有多个项目具有相同的名称，则只会移除第一个匹配的项目。
+- 要将项目从清单中移除但保留其记录，请改用 [Complete shopping list item](/actions/shopping_list.complete_item/)。
 
 {% include actions/try_it.md %}
 

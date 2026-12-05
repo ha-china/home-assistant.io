@@ -1,39 +1,39 @@
 ---
-title: "Set fan direction"
+title: "设置风扇方向"
 action: fan.set_direction
 domain: fan
-description: "Set a fan's rotation direction."
+description: "设置风扇的旋转方向。"
 related_actions:
   - fan.turn_on
   - fan.toggle
 ---
 
-The **Set fan direction** action is useful for fans that can reverse their rotation. Use it when you want one direction for cooling and the opposite direction for a gentler airflow pattern.
+**设置风扇方向**动作适用于可以反转旋转方向的风扇。当你希望一个方向用于制冷、相反方向用于更柔和的气流模式时，可以使用它。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Set fan direction**.
-7. Under **Direction**, choose **Forward** or **Reverse**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在创建自动化，请在 **当** 部分添加触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要控制的风扇。你也可以选择区域、楼层、设备或标签。
+6. 从该目标显示的动作中，选择 **设置风扇方向**。
+7. 在 **方向** 下，选择 **正向** 或 **反向**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Direction:
-  description: The direction of the fan rotation.
+  description: 风扇旋转的方向。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.set_direction`. A basic example looks like this:
+在 YAML 中，此动作写作 `fan.set_direction`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     direction: forward
 {% endexample %}
 
-This sets `fan.ceiling_fan` to the `forward` direction.
+这会将 `fan.ceiling_fan` 设置为 `forward` 方向。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 direction:
-  description: The direction of the fan rotation. Accepts `forward` or `reverse`.
+  description: 风扇旋转的方向。接受 `forward` 或 `reverse`。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action is available only for fans that support changing direction.
-- The valid YAML values are `forward` and `reverse`.
-- Changing direction does not turn the fan on by itself.
+- 此动作仅适用于支持改变方向的风扇。
+- 有效的 YAML 值为 `forward` 和 `reverse`。
+- 改变方向本身不会打开风扇。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set the ceiling fan to forward in the afternoon
+### 自动化：下午将吊扇设置为正向
 
-If you prefer a stronger downward breeze during the hottest part of the day, switch the fan to forward automatically.
+如果你希望在一天中最热的时候有更强的向下气流，可以自动将风扇切换为正向。
 
-- **Trigger**: Time: 13:00
-- **Action**: Set fan direction
-  - **Target**: Ceiling fan
-  - **Direction**: Forward
+- **触发器**：时间：13:00
+- **动作**：设置风扇方向
+  - **目标**：吊扇
+  - **方向**：正向
 
-{% details "YAML example for afternoon forward airflow" %}
+{% details "下午正向气流的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,16 +94,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: set the bedroom fan to reverse at night
+### 自动化：夜间将卧室风扇设置为反向
 
-If your fan supports it, reverse rotation can give you a gentler feel while you sleep.
+如果你的风扇支持，反向旋转可以在你睡觉时带来更柔和的感觉。
 
-- **Trigger**: Time: 22:00
-- **Action**: Set fan direction
-  - **Target**: Bedroom fan
-  - **Direction**: Reverse
+- **触发器**：时间：22:00
+- **动作**：设置风扇方向
+  - **目标**：卧室风扇
+  - **方向**：反向
 
-{% details "YAML example for nighttime reverse airflow" %}
+{% details "夜间反向气流的 YAML 示例" %}
 
 {% example %}
 automation: |

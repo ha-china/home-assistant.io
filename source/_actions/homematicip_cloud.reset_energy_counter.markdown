@@ -1,42 +1,42 @@
 ---
-title: "Reset energy counter"
+title: "重置能耗计数器"
 action: homematicip_cloud.reset_energy_counter
 domain: homematicip_cloud
-description: "Resets the energy counter of a measuring entity."
+description: "重置测量实体的能耗计数器。"
 related_actions:
   - homematicip_cloud.set_active_climate_profile
   - homematicip_cloud.set_home_cooling_mode
 ---
 
-The **HomematicIP Cloud: Reset energy counter** action sets the energy counter of a Homematic IP measuring entity back to zero.
+**HomematicIP Cloud: Reset energy counter** 动作会将 Homematic IP 测量实体的能耗计数器重置为零。
 
-This action is only available to Home Assistant administrators.
+此动作仅对 Home Assistant 管理员可用。
 
 {% include actions/ui_header.md %}
 
-To reset an energy counter from an automation or a script:
+要从自动化或脚本中重置能耗计数器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomematicIP Cloud: Reset energy counter**.
-6. Enter the **Entity** to reset.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **HomematicIP Cloud: Reset energy counter**。
+6. 输入要重置的 **实体**。
+7. 选择 **保存**。
 
-This action does not support targets. Instead, you identify the measuring entity through the **Entity** field.
+此动作不支持目标。相反，你通过 **实体** 字段来指定测量实体。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: "The measuring entity to reset. Use the `all` keyword to reset all energy counters."
+  description: "要重置的测量实体。使用 `all` 关键字可重置所有能耗计数器。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematicip_cloud.reset_energy_counter`. A basic example looks like this:
+在 YAML 中，将此动作称为 `homematicip_cloud.reset_energy_counter`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -45,15 +45,14 @@ action: |
     entity_id: switch.livingroom
 {% endexample %}
 
-This resets the energy counter for the living room measuring entity.
+这将重置客厅测量实体的能耗计数器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The measuring entity to reset. Use the `all` keyword to reset all energy
-    counters.
+    要重置的测量实体。使用 `all` 关键字可重置所有能耗计数器。
   required: true
   type: string
 {% endoptions_yaml %}

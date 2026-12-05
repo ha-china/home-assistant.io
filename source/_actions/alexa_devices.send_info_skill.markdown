@@ -1,42 +1,42 @@
 ---
-title: Send info skill command
+title: 发送信息技能命令
 action: alexa_devices.send_info_skill
 domain: alexa_devices
-description: "Runs a built-in Alexa info skill, such as the date, weather, or a joke."
+description: "运行 Alexa 内置的信息技能，例如日期、天气或笑话。"
 related_actions:
   - alexa_devices.send_text_command
   - alexa_devices.send_sound
 ---
 
-With this action, you can run one of Alexa's built-in info skills on a device. These are the short, everyday responses Alexa can give, such as the date, the time, a weather forecast, a flash briefing, or a joke.
+通过此动作，您可以在设备上运行 Alexa 的内置信息技能之一。这些是 Alexa 可以给出的简短日常回复，例如日期、时间、天气预报、快讯简报或笑话。
 
-Use it in automations to have a device speak useful information at the right moment, like a weather summary as part of a morning routine.
+在自动化中使用它，让设备在合适的时刻播报有用的信息，例如在晨间例程中播报天气概况。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Alexa Devices: Send info skill command**.
-6. Select the device that should run the info skill.
-7. In the **Alexa info skill command** field, choose the info skill you want to run.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 新建一个。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Alexa Devices: Send info skill command**。
+6. 选择应运行该信息技能的设备。
+7. 在 **Alexa info skill command** 字段中，选择您要运行的信息技能。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Alexa device that should run the info skill.
+  description: 应运行该信息技能的 Alexa 设备。
 Alexa info skill command:
-  description: The info skill to run, such as the date, the time, the weather, a flash briefing, or a joke.
+  description: 要运行的信息技能，例如日期、时间、天气、快讯简报或笑话。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alexa_devices.send_info_skill`. A basic example looks like this:
+在 YAML 中，此动作引用为 `alexa_devices.send_info_skill`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,40 +46,40 @@ action: |
     info_skill: weather
 {% endexample %}
 
-This makes the selected Alexa device read out the weather forecast.
+这会让所选的 Alexa 设备播报天气预报。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the Alexa device that should run the info skill.
+  description: 应运行该信息技能的 Alexa 设备的 ID。
   required: true
   type: string
 info_skill:
   description: >
-    The info skill to run, for example `weather`, `date`, `time`, `flash_briefing`, or `tell_joke`. The UI lists the available info skills with friendly names.
+    要运行的信息技能，例如 `weather`、`date`、`time`、`flash_briefing` 或 `tell_joke`。界面会以友好的名称列出可用的信息技能。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Info skills cover Alexa's built-in everyday responses, such as `date`, `time`, `weather`, `traffic`, `national_news`, `flash_briefing`, `fun_fact`, and `tell_joke`.
-- For anything outside this set, use the [Send text command](/actions/alexa_devices.send_text_command/) action to send the request as text.
+- 信息技能涵盖 Alexa 的内置日常回复，例如 `date`、`time`、`weather`、`traffic`、`national_news`、`flash_briefing`、`fun_fact` 和 `tell_joke`。
+- 对于此集合之外的内容，请使用[发送文本命令](/actions/alexa_devices.send_text_command/)动作以文本形式发送请求。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: read the weather as part of a morning routine
+### 自动化：在晨间例程中播报天气
 
-Have an Alexa device read out the weather forecast when your morning routine starts.
+让 Alexa 设备在您的晨间例程开始时播报天气预报。
 
-- **Trigger**: Time
-  - **At time**: `07:00`
-- **Action**: Alexa Devices: Send info skill command
+- **触发器**：时间
+  - **时间**：`07:00`
+- **动作**：Alexa Devices: Send info skill command
 
-{% details "YAML example for a morning weather summary" %}
+{% details "晨间天气播报的 YAML 示例" %}
 
 {% example %}
 automation: |

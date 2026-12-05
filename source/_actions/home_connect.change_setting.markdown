@@ -1,44 +1,44 @@
 ---
-title: "Change setting"
+title: "更改设置"
 action: home_connect.change_setting
 domain: home_connect
-description: "Changes a setting on a Home Connect appliance."
+description: "更改 Home Connect 电器上的某项设置。"
 related_actions:
   - home_connect.set_program_and_options
   - home_connect.start_selected_program
 ---
 
-Use this action to change a setting on a Home Connect appliance, for example to turn on the child lock or switch the appliance into a different mode. You pick the appliance, the setting you want to change, and the value to set.
+使用此动作可更改 Home Connect 电器上的某项设置，例如开启童锁或将电器切换到其他模式。你需要选择电器、要更改的设置以及要设置的值。
 
-Settings are identified by their Home Connect key, such as `BSH.Common.Setting.ChildLock`. The value can be text, an integer, or a toggle, depending on what the setting expects.
+设置通过其 Home Connect 键来标识，例如 `BSH.Common.Setting.ChildLock`。该值可以是文本、整数或开关，具体取决于该设置所期望的类型。
 
 {% include actions/ui_header.md %}
 
-To change a setting from an automation or a script:
+要从自动化或脚本中更改设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Home Connect: Change setting**.
-6. Select the appliance you want to change.
-7. Enter the key of the setting and the value to set.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在动作列表中，搜索并选择 **Home Connect: 更改设置**。
+6. 选择你要更改的电器。
+7. 输入设置的键以及要设置的值。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Home Connect appliance you want to change.
+  description: 你要更改的 Home Connect 电器。
 Key:
-  description: "The key of the setting to change, such as `BSH.Common.Setting.ChildLock`."
+  description: "要更改的设置的键，例如 `BSH.Common.Setting.ChildLock`。"
 Value:
-  description: The value to set for the setting. The accepted value depends on the setting.
+  description: 要为该设置设置的值。可接受的值取决于该设置。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `home_connect.change_setting`. A basic example that turns on the child lock looks like this:
+在 YAML 中，将此动作称为 `home_connect.change_setting`。一个开启童锁的基本示例如下所示：
 
 {% example %}
 action: |
@@ -49,49 +49,49 @@ action: |
     value: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device ID of the Home Connect appliance you want to change.
+  description: 你要更改的 Home Connect 电器的设备 ID。
   required: true
   type: string
 key:
-  description: "The key of the setting to change, such as `BSH.Common.Setting.ChildLock`."
+  description: "要更改的设置的键，例如 `BSH.Common.Setting.ChildLock`。"
   required: true
   type: string
 value:
-  description: The value to set for the setting. The accepted value depends on the setting and can be text, a number, or a toggle (`true` or `false`).
+  description: 要为该设置设置的值。可接受的值取决于该设置，可以是文本、数字或开关（`true` 或 `false`）。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- Which settings you can change depends on your appliance. The Home Connect API does not always match the Home Connect app, so some settings available in the app may not work through Home Assistant.
-- The value must match the type the setting expects. A toggle uses `true` or `false`, while other settings expect text or an integer.
+- 你可以更改哪些设置取决于你的电器。Home Connect API 并不总是与 Home Connect 应用一致，因此应用中可用的某些设置可能无法通过 Home Assistant 生效。
+- 该值必须与设置所期望的类型匹配。开关使用 `true` 或 `false`，而其他设置则期望文本或整数。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: lock the appliance controls when you leave home
+### 自动化：离家时锁定电器控制
 
-Turn on the child lock on your oven when everyone leaves, so the controls can't be changed while you're away.
+当所有人都离开时，开启烤箱的童锁，这样在你外出期间就无法更改控制。
 
-- **Trigger**: State changed
-  - **Entity**: Home zone
-  - **To**: 0
-- **Action**: Home Connect: Change setting
-  - **Key**: `BSH.Common.Setting.ChildLock`
-  - **Value**: `True`
-  - **Device ID**: `a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6`
+- **触发器**：状态改变
+  - **实体**：家庭区域
+  - **到**：0
+- **动作**：Home Connect: 更改设置
+  - **键**：`BSH.Common.Setting.ChildLock`
+  - **值**：`True`
+  - **设备 ID**：`a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |
-  alias: "Lock the oven controls when away"
+  alias: "离家时锁定烤箱控制"
   triggers:
     - trigger: state
       entity_id: zone.home

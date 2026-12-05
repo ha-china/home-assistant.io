@@ -1,43 +1,43 @@
 ---
-title: "Export"
+title: "导出"
 action: mqtt.dump
 domain: mqtt
-description: "Writes all messages on a topic to a file for debugging."
+description: "将某个主题上的所有消息写入文件以进行调试。"
 related_actions:
   - mqtt.publish
   - mqtt.reload
 ---
 
-Use this action to capture every message published on a topic and write them to a file. A common use is to debug a device or integration, so you can see exactly what it sends over MQTT.
+使用此动作（action）可以捕获在某个主题上发布的每条消息，并将它们写入文件。一个常见的用途是调试设备或集成（integration），这样你就能确切地看到它通过 MQTT 发送了什么。
 
-The messages are written to the `mqtt_dump.txt` file in your configuration folder. Home Assistant listens for the duration you set, then writes the collected messages to the file.
+消息会被写入配置文件夹中的 `mqtt_dump.txt` 文件。Home Assistant 会监听你设置的时长，然后将收集到的消息写入文件。
 
 {% include actions/ui_header.md %}
 
-To export messages from an automation or a script:
+要从自动化（automation）或脚本（script）中导出消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **MQTT: Export**.
-6. Enter the **Topic** to listen to. You can use a wildcard, like `zigbee2mqtt/#`.
-7. Optionally, set the **Duration** to listen for, in seconds.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **MQTT: 导出**。
+6. 输入要监听的 **主题**。你可以使用通配符，例如 `zigbee2mqtt/#`。
+7. 可选：设置监听的 **时长**（以秒为单位）。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Topic:
-  description: The topic to listen to. You can use a wildcard, such as `#` or `+`, to capture messages from multiple topics.
+  description: 要监听的主题。你可以使用通配符（例如 `#` 或 `+`）来捕获来自多个主题的消息。
 Duration:
-  description: How long to listen for messages, in seconds. By default, Home Assistant listens for 5 seconds.
+  description: 监听消息的时长（以秒为单位）。默认情况下，Home Assistant 监听 5 秒。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mqtt.dump`. A basic example looks like this:
+在 YAML 中，此动作引用为 `mqtt.dump`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,24 +46,24 @@ action: |
     topic: zigbee2mqtt/#
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 topic:
-  description: The topic to listen to. You can use a wildcard, such as `#` or `+`, to capture messages from multiple topics.
+  description: 要监听的主题。你可以使用通配符（例如 `#` 或 `+`）来捕获来自多个主题的消息。
   required: true
   type: string
 duration:
-  description: How long to listen for messages, in seconds. By default, Home Assistant listens for 5 seconds.
+  description: 监听消息的时长（以秒为单位）。默认情况下，Home Assistant 监听 5 秒。
   required: false
   type: integer
   default: 5
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action is mainly a debugging tool. You usually run it from {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} when you want to inspect what a device sends.
-- The collected messages are written to the `mqtt_dump.txt` file in your configuration folder. Each run overwrites the previous file.
+- 此动作主要是一个调试工具。当你想查看设备发送了什么时，通常可以从 {% my tools_actions title="**设置** > **工具** > **动作**" %} 运行它。
+- 收集到的消息会被写入配置文件夹中的 `mqtt_dump.txt` 文件。每次运行都会覆盖之前的文件。
 
 {% include actions/stuck.md %}
 

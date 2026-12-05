@@ -1,40 +1,40 @@
 ---
-title: "Upload"
+title: "上传"
 action: androidtv.upload
 domain: androidtv
-description: "Uploads a file from your Home Assistant instance to an Android or Fire TV device."
+description: "将文件从您的 Home Assistant 实例上传到 Android 或 Fire TV 设备。"
 related_actions:
   - androidtv.download
   - androidtv.adb_command
 ---
 
-Use this action to upload a file from your Home Assistant instance to your Android or Fire TV device.
+使用此动作将文件从您的 Home Assistant 实例上传到您的 Android 或 Fire TV 设备。
 
 {% include actions/ui_header.md %}
 
-To upload a file from an automation or a script:
+要从自动化或脚本中上传文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Android or Fire TV device you want to control.
-6. From the actions shown for that target, select **Upload**.
-7. Enter the **Device path** and the **Local path**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要控制的 Android 或 Fire TV 设备。
+6. 从该目标显示的动作中，选择 **Upload**。
+7. 输入 **Device path** 和 **Local path**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device path:
-  description: The file path on the Android or Fire TV device.
+  description: Android 或 Fire TV 设备上的文件路径。
 Local path:
-  description: The file path on your Home Assistant instance.
+  description: Home Assistant 实例上的文件路径。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `androidtv.upload`. A basic example looks like this:
+在 YAML 中，此动作引用为 `androidtv.upload`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,26 +46,26 @@ action: |
     local_path: "/config/www/example.txt"
 {% endexample %}
 
-This uploads `example.txt` from your Home Assistant instance to the device.
+这会将 `example.txt` 从您的 Home Assistant 实例上传到设备。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_path:
-  description: The file path on the Android or Fire TV device.
+  description: Android 或 Fire TV 设备上的文件路径。
   required: true
   type: string
 local_path:
-  description: The file path on your Home Assistant instance.
+  description: Home Assistant 实例上的文件路径。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 请注意
 
-- The local path must be in a directory that Home Assistant is [allowed to access](/integrations/homeassistant/#allowlist_external_dirs). Otherwise, the upload is skipped and a warning is logged.
+- 本地路径必须位于 Home Assistant [被允许访问](/integrations/homeassistant/#allowlist_external_dirs) 的目录中。否则，上传将被跳过并记录一条警告。
 
 {% include actions/try_it.md %}
 

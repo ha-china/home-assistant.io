@@ -1,41 +1,41 @@
 ---
-title: "Get image URL"
+title: "获取图片 URL"
 action: skoda.get_image_url
 domain: skoda
 response: required
-description: "Retrieves the URL of the vehicle render image."
+description: "获取车辆渲染图片的 URL。"
 ---
 
-The **Škoda: Get image URL** action retrieves the URL of the render image of your vehicle.
+**Škoda: Get image URL**（获取图片 URL）动作会获取您的车辆渲染图片的 URL。
 
-This action returns [response data](#response-data) and does not change anything on your vehicle.
+此动作会返回[响应数据](#response-data)，并且不会对您的车辆进行任何更改。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
 {% include actions/ui_header.md %}
 
-To get the image URL from an automation or a script:
+要在自动化或脚本中获取图片 URL：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Škoda: Get image URL**.
-6. Select the **Vehicle** you want the image for.
-7. In the **Response variable** field, enter a name to store the result, for example, `vehicle_image`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create**（创建）来新建一个。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加一个触发器。脚本不需要触发器。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **Škoda: Get image URL**。
+6. 选择您想要获取图片的 **Vehicle**（车辆）。
+7. 在 **Response variable**（响应变量）字段中，输入一个名称来存储结果，例如 `vehicle_image`。
+8. 选择 **Save**（保存）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The vehicle to retrieve the render image URL for.
+  description: 要获取其渲染图片 URL 的车辆。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `skoda.get_image_url`:
+在 YAML 中，此动作引用为 `skoda.get_image_url`：
 
 {% example %}
 action: |
@@ -45,30 +45,30 @@ action: |
   response_variable: vehicle_image
 {% endexample %}
 
-This retrieves the render image URL of the vehicle and stores the response in the `vehicle_image` variable.
+这会获取车辆的渲染图片 URL，并将响应存储在 `vehicle_image` 变量中。
 
-Replace `YOUR_CONFIG_ENTRY_ID` with the config entry ID of your vehicle. To find it, select the vehicle in the action editor in the UI, then switch to YAML mode.
+将 `YOUR_CONFIG_ENTRY_ID` 替换为您车辆的配置条目 ID。要找到它，请在用户界面的动作编辑器中选择该车辆，然后切换到 YAML 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The ID of the config entry of the vehicle to retrieve the render image URL for.
+  description: 要获取其渲染图片 URL 的车辆的配置条目 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a response containing the `url` where the render image can be retrieved.
+此动作返回一个包含 `url` 的响应，渲染图片可以从该 URL 获取。
 
 ```yaml
 url: "https://www.example.com/vehicle/render.png"
 ```
 
-If the latest vehicle data from the Škoda API does not include a render image, the action fails with an error. The action also fails if the vehicle's integration entry is not loaded.
+如果来自 Škoda API 的最新车辆数据不包含渲染图片，该动作将失败并报错。如果车辆的集成条目未加载，该动作也会失败。
 
 {% include actions/try_it.md %}
 

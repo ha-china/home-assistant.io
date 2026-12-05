@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate EufyHome devices into Home Assistant.
+description: 关于如何将 EufyHome 设备集成到 Home Assistant 的说明。
 ha_release: 0.68
 ha_domain: eufy
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **EufyHome** {% term integration %} is the main integration to integrate [eufy](https://eufy.com/) devices sold under the EufyHome product line with Home Assistant.
+**EufyHome** {% term integration %} 是将 EufyHome 产品线下的 [eufy](https://eufy.com/) 设备集成到 Home Assistant 的主要集成。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Light
-- Switch
+- 灯
+- 开关
 
-Supported devices will be discovered after the EufyHome integration is added to your {% term "`configuration.yaml`" %} file.
+在将 EufyHome 集成添加到您的 {% term "`configuration.yaml`" %} 文件后，支持的设备将被自动发现。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -24,7 +24,7 @@ eufy:
   password: PASSWORD
 ```
 
-where username and password are the ones configured in the EufyHome app. Alternately, EufyHome devices that are not discoverable can be statically configured.
+其中用户名和密码是在 EufyHome 应用中配置的。另外，无法被发现的 EufyHome 设备也可以通过静态方式进行配置。
 
 ```yaml
 eufy:
@@ -39,7 +39,7 @@ eufy:
       name: Smart Switch
 ```
 
-`access_token` can be obtained by running:
+`access_token` 可以通过运行以下命令获取：
 
 ```bash
 $ curl -H "Content-Type: application/json" \
@@ -47,11 +47,11 @@ $ curl -H "Content-Type: application/json" \
    https://home-api.eufylife.com/v1/user/email/login
 ```
 
-replacing USERNAME and PASSWORD with the EufyHome username and password. This will give an `access_token`. Then run:
+将 USERNAME 和 PASSWORD 替换为 EufyHome 的用户名和密码。这将生成一个 `access_token`。然后运行：
 
 ```bash
 $ curl -H token:TOKEN -H category:Home \
    https://home-api.eufylife.com/v1/device/list/devices-and-groups
 ```
 
-replacing TOKEN with the `access_token` from the previous command. This will provide the local_code for each device.
+将 TOKEN 替换为上一步命令生成的 `access_token`。这将为每台设备提供 local_code。

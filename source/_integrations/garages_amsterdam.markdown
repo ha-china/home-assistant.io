@@ -1,44 +1,44 @@
 ---
-description: Instructions on how to integrate Garages Amsterdam within Home Assistant.
+description: 在 Home Assistant 中集成 Garages Amsterdam 的说明。
 ha_release: 2021.6
 ha_domain: garages_amsterdam
 ---
 
-The **Garages Amsterdam** {% term integration %} uses an API provided by the municipality of Amsterdam, to measure the occupancy of Amsterdam parking garages in the Netherlands. You can track multiple garages by adding the integration multiple times.
+**Garages Amsterdam** {% term integration %} 使用阿姆斯特丹市政府提供的 API，来测量荷兰阿姆斯特丹停车库的使用情况。您可以通过多次添加该集成（integration）来跟踪多个停车库。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Garage name:
-  description: The name of the parking garage you want to monitor.
+  description: 您要监控的停车库名称。
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration will poll the API of Amsterdam every 10 minutes to update the data in Home Assistant.
+该集成将每 10 分钟轮询一次阿姆斯特丹的 API，以更新 Home Assistant 中的数据。
 
-### Sensor
+### 传感器
 
-When you add a parking garage, 4 sensors are created in your configuration by default:
+当您添加一个停车库时，默认情况下会在您的配置中创建 4 个传感器（sensor）：
 
-- **Free space long** - Number of free parking spaces for cardholders or reserved spaces
-- **Free space short** - Number of free parking spaces for regular paid parking
-- **Long capacity** - Total of parking spaces for cardholders or reserved spaces
-- **Short capacity** - Total of parking spaces for regular paid parking
+- **Free space long** - 供持卡人或预留车位使用的空闲停车位数量
+- **Free space short** - 供常规付费停车使用的空闲停车位数量
+- **Long capacity** - 供持卡人或预留车位使用的停车位总数
+- **Short capacity** - 供常规付费停车使用的停车位总数
 
 {% note %}
-Some parking garages don't have long-term parking spaces, in which case the 2 specific **Long** sensors will not be created.
+某些停车库没有长期停车位，在这种情况下，将不会创建 2 个特定的 **Long** 传感器。
 {% endnote %}
 
-### Binary sensor
+### 二进制传感器
 
-Each parking garage also has a binary sensor, which indicates whether there are problems in the data provision from the API. When it indicates `ok` everything is fine. If the state changes to `problem`, the upstream data might not be up to date or reliable and will remain in this state until new data is coming in.
+每个停车库还有一个二进制传感器（binary sensor），用于指示 API 提供的数据是否存在问题。当其显示为 `ok` 时，一切正常。如果状态变为 `problem`，则上游数据可能不是最新的或不可靠，并且将保持此状态，直到有新数据传入。
 
-## Examples
+## 示例
 
-### Automation: Act when parking availability is low
+### 自动化：停车位不足时采取行动
 
-This example sends a notification when fewer than 25 short-term parking spaces are available.
+此示例在短期停车位少于 25 个时发送通知。
 
 ```yaml
 alias: "Parking garage availability is low"
@@ -54,9 +54,9 @@ actions:
       message: "Fewer than 25 short-term parking spaces are available."
 ```
 
-### Automation: Act when garage data has a problem
+### 自动化：车库数据出现问题时采取行动
 
-This example sends a notification when the garage data problem sensor turns on.
+此示例在车库数据问题传感器打开时发送通知。
 
 ```yaml
 alias: "Parking garage data problem"
@@ -72,8 +72,8 @@ actions:
       message: "The parking garage data may be outdated or unreliable."
 ```
 
-## Removing the integration
+## 移除集成
 
-You can remove each parking garage instance by following the default removal process.
+您可以按照默认的移除流程移除每个停车库实例。
 
 {% include integrations/remove_device_service.md %}

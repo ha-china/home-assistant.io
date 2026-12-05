@@ -1,39 +1,39 @@
 ---
-title: "Stop record"
+title: "停止录像"
 action: qvr_pro.stop_record
 domain: qvr_pro
-description: "Stops recording a camera channel on your QVR Pro server."
+description: "停止在您的 QVR Pro 服务器上录制摄像头通道。"
 related_actions:
   - qvr_pro.start_record
 ---
 
-Use this action to stop recording a camera channel on your [QVR Pro](/integrations/qvr_pro/) server. Use it to stop a recording you started with [Start record](/actions/qvr_pro.start_record/).
+使用此动作停止在您的 [QVR Pro](/integrations/qvr_pro/) 服务器上录制摄像头通道。用于停止您通过[开始录像](/actions/qvr_pro.start_record/)启动的录制。
 
 {% include actions/ui_header.md %}
 
-To stop recording from an automation or a script:
+要从自动化或脚本中停止录制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **QVR Pro: Stop record**.
-6. In **GUID**, enter the GUID of the camera channel. See the options below for where to find it.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **QVR Pro: 停止录像**。
+6. 在 **GUID** 中，输入摄像头通道的 GUID。有关在哪里找到它，请参阅下面的选项。
+7. 选择 **保存**。
 
-This action does not support targets. You choose the camera channel with the **GUID** option instead.
+此动作不支持目标。您需要改用 **GUID** 选项来选择摄像头通道。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 GUID:
-  description: The GUID of the camera channel to stop recording. Each QVR Pro camera in Home Assistant shows its GUID in the `qvr_guid` attribute. You can find it under {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+  description: 要停止录制的摄像头通道的 GUID。Home Assistant 中的每个 QVR Pro 摄像头都会在 `qvr_guid` 属性中显示其 GUID。您可以在 {% my tools_states title="**设置** > **工具** > **状态**" %} 下找到它。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `qvr_pro.stop_record`. A basic example looks like this:
+在 YAML 中，此动作引用为 `qvr_pro.stop_record`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,38 +42,38 @@ action: |
     guid: "245EBE933C0A597EBE865C0A245E0002"
 {% endexample %}
 
-This stops recording the camera channel with that GUID.
+这将停止录制具有该 GUID 的摄像头通道。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 guid:
-  description: The GUID of the camera channel to stop recording. Each QVR Pro camera in Home Assistant shows it in the `qvr_guid` attribute.
+  description: 要停止录制的摄像头通道的 GUID。Home Assistant 中的每个 QVR Pro 摄像头都会在 `qvr_guid` 属性中显示它。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The recording is stored on your QVR Pro server, not in Home Assistant.
-- To start recording again, use [Start record](/actions/qvr_pro.start_record/).
+- 录像存储在您的 QVR Pro 服务器上，而不是 Home Assistant 中。
+- 要再次开始录制，请使用[开始录像](/actions/qvr_pro.start_record/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: stop recording when the driveway is quiet again
+### 自动化：当车道恢复安静时停止录制
 
-Stop recording the driveway camera when the motion sensor has not detected motion for 2 minutes.
+当运动传感器在 2 分钟内未检测到运动时，停止录制车道摄像头。
 
-- **Trigger**: State changed
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
-  - **To**: Clear
-  - **For at least**: 2 minutes
-- **Action**: QVR Pro: Stop record
-  - **GUID**: `YOUR_CHANNEL_GUID`
+- **触发器**：状态改变
+  - **实体**：车道运动（`binary_sensor.driveway_motion`）
+  - **到**：无
+  - **持续至少**：2 分钟
+- **动作**：QVR Pro: 停止录像
+  - **GUID**：`YOUR_CHANNEL_GUID`
 
-{% details "YAML example for stopping the recording when it's quiet" %}
+{% details "当环境安静时停止录制的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -92,17 +92,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop recording when you disarm the alarm
+### 自动化：当您撤防警报时停止录制
 
-Stop recording the driveway camera when you get home and disarm the alarm.
+当您到家并撤防警报时，停止录制车道摄像头。
 
-- **Trigger**: State changed
-  - **Entity**: Home alarm (`alarm_control_panel.home`)
-  - **To**: Disarmed
-- **Action**: QVR Pro: Stop record
-  - **GUID**: The GUID of the driveway camera channel
+- **触发器**：状态改变
+  - **实体**：家庭警报（`alarm_control_panel.home`）
+  - **到**：已撤防
+- **动作**：QVR Pro: 停止录像
+  - **GUID**：车道摄像头通道的 GUID
 
-{% details "YAML example for stopping the recording when you disarm the alarm" %}
+{% details "当您撤防警报时停止录制的 YAML 示例" %}
 
 {% example %}
 automation: |

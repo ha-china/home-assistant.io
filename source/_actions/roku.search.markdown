@@ -1,35 +1,35 @@
 ---
-title: Search
+title: 搜索
 action: roku.search
 domain: roku
-description: "Open the search screen on a Roku device and enter a search keyword."
+description: "在 Roku 设备上打开搜索屏幕并输入搜索关键词。"
 ---
 
-Use this action to emulate opening the search screen on your Roku device and entering a keyword. This is handy when you want to jump straight to search results for a movie, show, or app from an automation or script, without picking up the remote.
+使用此动作（action）可以模拟在 Roku 设备上打开搜索屏幕并输入关键词。当您想通过自动化（automation）或脚本（script）直接跳转到电影、节目或应用的搜索结果，而无需拿起遥控器时，这非常方便。
 
 {% include actions/ui_header.md %}
 
-To search from an automation or a script:
+要从自动化或脚本中进行搜索：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Roku media player you want to search on.
-6. From the actions shown for that target, under **Roku**, select **Search**.
-7. Fill in the options you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要在其上进行搜索的 Roku 媒体播放器。
+6. 在该目标显示的动作中，在 **Roku** 下，选择 **Search**。
+7. 填写您想要使用的选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Keyword:
-  description: The keyword to search for.
+  description: 要搜索的关键词。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `roku.search`. A basic example looks like this:
+在 YAML 中，此动作引用为 `roku.search`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,22 +40,22 @@ action: |
     keyword: "Space Jam"
 {% endexample %}
 
-This opens the search screen on the Roku device and searches for "Space Jam".
+这将在 Roku 设备上打开搜索屏幕并搜索 "Space Jam"。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 keyword:
-  description: The keyword to search for.
+  description: 要搜索的关键词。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- The search opens on the Roku device itself. What you can do with the results depends on the apps installed on the device.
+- 搜索在 Roku 设备本身上打开。您可以对结果执行哪些操作取决于设备上安装的应用。
 
 {% include actions/try_it.md %}
 

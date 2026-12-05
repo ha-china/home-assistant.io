@@ -1,8 +1,8 @@
 ---
-title: "Open cover tilt"
+title: "打开卷帘倾斜"
 action: cover.open_cover_tilt
 domain: cover
-description: "Tilts a cover open."
+description: "将卷帘倾斜打开。"
 related_actions:
   - cover.close_cover_tilt
   - cover.stop_cover_tilt
@@ -10,27 +10,27 @@ related_actions:
   - cover.set_cover_tilt_position
 ---
 
-Use this action to tilt a cover open, for example to angle the slats of a venetian blind to let light in.
+使用此动作将卷帘（cover）倾斜打开，例如调整百叶窗帘叶片的角度以让光线进入。
 
 {% include actions/ui_header.md %}
 
-To open a cover tilt from an automation or a script:
+要在自动化或脚本中打开卷帘倾斜：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to tilt open.
-6. From the actions shown for that target, select **Open cover tilt**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要倾斜打开的卷帘。
+6. 在该目标显示的动作中，选择 **打开卷帘倾斜**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.open_cover_tilt`. A basic example looks like this:
+在 YAML 中，此动作写作 `cover.open_cover_tilt`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,32 +39,32 @@ action: |
     entity_id: cover.living_room_blind
 {% endexample %}
 
-This tilts `cover.living_room_blind` open.
+这会将 `cover.living_room_blind` 倾斜打开。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with cover entities that support tilting.
-- The slats move to the position where they are open. On some covers, this is in the middle, for example at 50, not at 100. For details, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+- 此动作仅适用于支持倾斜功能的卷帘实体（entity）。
+- 叶片会移动到打开的位置。在某些卷帘上，该位置位于中间，例如 50 而不是 100。详情请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: tilt a blind open in the morning
+### 自动化：早晨将窗帘倾斜打开
 
-Tilt a cover open at a set time, for example to let some daylight in while keeping privacy.
+在设定的时间将卷帘倾斜打开，例如在保持隐私的同时让一些日光进入。
 
-- **Trigger**: Time: 07:15
-- **Action**: Open cover tilt
-  - **Target**: Living room blind
+- **触发器**：时间：07:15
+- **动作**：打开卷帘倾斜
+  - **目标**：客厅窗帘
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

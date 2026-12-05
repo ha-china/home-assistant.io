@@ -1,47 +1,47 @@
 ---
-title: "Get requests"
+title: "获取请求"
 action: overseerr.get_requests
 domain: overseerr
 response: required
-description: "Retrieves a list of media requests from Seerr."
+description: "从 Seerr 检索媒体请求列表。"
 ---
 
-The **Seerr: Get requests** action retrieves a list of media requests from Seerr. You can filter the results by status and by the user who made the request, and choose the order in which they are returned.
+**Seerr: Get requests** 动作从 Seerr 检索媒体请求列表。您可以按状态和发起请求的用户筛选结果，并选择返回结果的排序方式。
 
-For example, you can use the result to notify yourself about pending requests.
+例如，您可以使用结果来提醒自己有待处理的请求。
 
 {% include actions/ui_header.md %}
 
-To get media requests from an automation or a script:
+要在自动化或脚本中获取媒体请求：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Seerr: Get requests**.
-6. Select the **Seerr instance** and, if needed, set the **Request status**, **Sort order**, and **Requested by** filters.
-7. In the **Response variable** field, enter a name to store the data in, such as `requests`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Seerr: Get requests**。
+6. 选择 **Seerr instance**，并根据需要设置 **Request status**、**Sort order** 和 **Requested by** 筛选条件。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `requests`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Seerr instance:
-  description: The Seerr instance to get requests from.
+  description: 要从中获取请求的 Seerr 实例。
   required: true
 Request status:
-  description: "Filter the requests by status. One of approved, pending, available, processing, unavailable, or failed."
+  description: "按状态筛选请求。可以是 approved、pending、available、processing、unavailable 或 failed 之一。"
 Sort order:
-  description: "Sort the requests by added or modified date."
+  description: "按添加或修改日期对请求排序。"
 Requested by:
-  description: Filter the requests by the user ID that requested them.
+  description: 按发起请求的用户 ID 筛选请求。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `overseerr.get_requests`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `overseerr.get_requests`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -53,34 +53,34 @@ action: |
   response_variable: requests
 {% endexample %}
 
-This fetches the pending media requests, sorted by the date they were added.
+这将获取待处理的媒体请求，并按添加日期排序。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The Seerr instance to get requests from.
+  description: 要从中获取请求的 Seerr 实例。
   required: true
   type: string
 status:
-  description: "Filter the requests by status. One of approved, pending, available, processing, unavailable, or failed."
+  description: "按状态筛选请求。可以是 approved、pending、available、processing、unavailable 或 failed 之一。"
   required: false
   type: string
 sort_order:
-  description: "Sort the requests by date. One of added or modified."
+  description: "按日期对请求排序。可以是 added 或 modified 之一。"
   required: false
   type: string
 requested_by:
-  description: Filter the requests by the user ID that requested them.
+  description: 按发起请求的用户 ID 筛选请求。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `requests` list. Each item describes a single media request, including its status, the media it refers to, and the users who requested and last modified it.
+响应包含一个 `requests` 列表。每一项描述一个媒体请求，包括其状态、所涉及的媒体，以及发起请求和最后修改该请求的用户。
 
 {% include actions/try_it.md %}
 

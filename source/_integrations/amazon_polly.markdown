@@ -1,24 +1,24 @@
 ---
-description: Instructions on how to set up Amazon Polly with Home Assistant.
+description: 有关如何在 Home Assistant 中设置 Amazon Polly 的说明。
 ha_release: 0.37
 ha_domain: amazon_polly
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Amazon Polly** {% term integration %} works with [Amazon Polly](https://aws.amazon.com/polly/) to create the spoken output.
-Polly is a paid service via Amazon Web Services. There is a [free tier](https://aws.amazon.com/polly/pricing/) for the first 12 months and then a charge per million characters afterwards.
+**Amazon Polly** {% term integration %} 集成与 [Amazon Polly](https://aws.amazon.com/polly/) 配合使用以生成语音输出。
+Polly 是 Amazon Web Services 的一项付费服务。前 12 个月有[免费套餐](https://aws.amazon.com/polly/pricing/)，之后按每百万字符收费。
 
-## Setup
+## 设置
 
-For more information, please read the [AWS General Reference regarding Security Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html) to get the needed details. Also, check the [boto3 Documentation](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html#shared-credentials-file) about the profiles and the [AWS Regions and Endpoints Reference](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) for available regions.
+更多信息，请阅读 [AWS General Reference regarding Security Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html) 以获取所需的详细信息。另外，请查看 [boto3 文档](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html#shared-credentials-file) 中关于配置文件（profile）的内容，以及 [AWS Regions and Endpoints Reference](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints) 了解可用区域。
 
-Available voices are listed in the [Amazon Documentation](https://docs.aws.amazon.com/polly/latest/dg/voicelist.html).
+可用语音列表见 [Amazon 文档](https://docs.aws.amazon.com/polly/latest/dg/voicelist.html)。
 
-## Configuration
+## 配置
 
-To get started, add the following lines to your {% term "`configuration.yaml`" %} file (example for Amazon Polly).
+开始使用时，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中（以 Amazon Polly 为例）。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,51 +31,51 @@ tts:
 
 {% configuration %}
 aws_access_key_id:
-  description: "Your AWS Access Key ID. If provided, you must also provide an `aws_secret_access_key` and must **not** provide a `profile_name`."
+  description: "您的 AWS Access Key ID。如果提供此项，则还必须提供 `aws_secret_access_key`，并且**不得**提供 `profile_name`。"
   required: true
   type: string
 aws_secret_access_key:
-  description: "Your AWS Secret Access Key. If provided, you must also provide an `aws_access_key_id` and must **not** provide a `profile_name`."
+  description: "您的 AWS Secret Access Key。如果提供此项，则还必须提供 `aws_access_key_id`，并且**不得**提供 `profile_name`。"
   required: true
   type: string
 profile_name:
-  description: A credentials profile name. If provided, you must **not** provide an `aws_access_key_id` nor an `aws_secrete_access_key`. 
+  description: 凭证配置文件（profile）名称。如果提供此项，则**不得**提供 `aws_access_key_id` 或 `aws_secrete_access_key`。 
   required: false
   type: string
 region_name:
-  description: The region identifier to connect to.
+  description: 要连接的区域标识符。
   required: false
   type: string
   default: us-east-1
 text_type:
-  description: "Whether to interpret messages as `text` or as [`ssml`](https://docs.aws.amazon.com/polly/latest/dg/ssml.html) by default."
+  description: "默认情况下是将消息解释为 `text` 还是 [`ssml`](https://docs.aws.amazon.com/polly/latest/dg/ssml.html)。"
   required: false
   type: string
   default: text
 voice:
-  description: The [Voice Name/ID](https://docs.aws.amazon.com/polly/latest/dg/voicelist.html) to be used for generated speech by default. 
+  description: 默认用于生成语音的[语音名称/ID](https://docs.aws.amazon.com/polly/latest/dg/voicelist.html)。 
   required: false
   type: string
 output_format:
-  description: "Override the default output format. Either `mp3`, `ogg_vorbis` or `pcm`."
+  description: "覆盖默认输出格式。可选 `mp3`、`ogg_vorbis` 或 `pcm`。"
   required: false
   type: string
   default: mp3
 sample_rate:
-  description: "Override the default sample rate. Possible values are: 8000, 16000, 22050, 24000."
+  description: "覆盖默认采样率。可能的值为：8000、16000、22050、24000。"
   required: false
   type: string
   default:  22050 for MP3 and Ogg Vorbis, 16000 for pcm
 engine:
-  description: "Override the default engine. Can be either of [`standard`](https://docs.aws.amazon.com/polly/latest/dg/standard-voices.html), [`neural`](https://docs.aws.amazon.com/polly/latest/dg/neural-voices.html), [`long-form`](https://docs.aws.amazon.com/polly/latest/dg/long-form-voices.html) or [`generative`](https://docs.aws.amazon.com/polly/latest/dg/generative-voices.html). See Amazon documentation for compatible regions and voices."
+  description: "覆盖默认引擎。可以是 [`standard`](https://docs.aws.amazon.com/polly/latest/dg/standard-voices.html)、[`neural`](https://docs.aws.amazon.com/polly/latest/dg/neural-voices.html)、[`long-form`](https://docs.aws.amazon.com/polly/latest/dg/long-form-voices.html) 或 [`generative`](https://docs.aws.amazon.com/polly/latest/dg/generative-voices.html)。兼容的区域和语音请参阅 Amazon 文档。"
   required: false
   type: string
   default: standard  
 {% endconfiguration %}
 
-## Usage
+## 用法
 
-Say to all `media_player` device entities:
+对所有 `media_player` 设备实体说：
 
 ```yaml
 - action: tts.amazon_polly_say
@@ -83,7 +83,7 @@ Say to all `media_player` device entities:
     message: "<speak>Hello from Amazon Polly</speak>"
 ```
 
-or
+或者
 
 ```yaml
 - action: tts.amazon_polly_say
@@ -94,7 +94,7 @@ or
       </speak>
 ```
 
-Say to the `media_player.living_room` device entity:
+对 `media_player.living_room` 设备实体说：
 
 ```yaml
 - action: tts.amazon_polly_say
@@ -106,7 +106,7 @@ Say to the `media_player.living_room` device entity:
       </speak>
 ```
 
-Say with break:
+带停顿地说：
 
 ```yaml
 - action: tts.amazon_polly_say
@@ -119,7 +119,7 @@ Say with break:
       </speak>
 ```
 
-Say with specific voice and engine as options:
+以指定的语音和引擎作为选项说：
 
 ```yaml
 - action: tts.amazon_polly_say
@@ -132,9 +132,9 @@ Say with specific voice and engine as options:
       engine: generative
 ```
 
-## Advanced usage
+## 高级用法
 
-Amazon Polly supports accented bilingual voices and you may find that you'd prefer the voice you like be slowed down, or speeded up. If the speed of the voice is a concern, Amazon Polly provides the ability to modify this using SSML tags. First enable SSML in configuration:
+Amazon Polly 支持带口音的双语语音，您可能希望将喜欢的语音放慢或加快。如果语音速度是个问题，Amazon Polly 提供了使用 SSML 标签进行修改的功能。首先在配置中启用 SSML：
 
 ```yaml
   - platform: amazon_polly
@@ -143,7 +143,7 @@ Amazon Polly supports accented bilingual voices and you may find that you'd pref
     ...
 ```
 
-Note: You now need to enclose all new and previous TTS input within the `<speak></speak>` tags. To use SSML in automation, you can follow these steps, for instance:
+注意：现在您需要将所有新的和之前的 TTS 输入都包含在 `<speak></speak>` 标签中。例如，要在自动化中使用 SSML，您可以按照以下步骤操作：
 
 ```yaml
 action: tts.amazon_polly_say

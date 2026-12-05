@@ -1,49 +1,49 @@
 ---
-title: "Get data from Google sheet"
+title: "从 Google 表格获取数据"
 action: google_sheets.get_sheet
 domain: google_sheets
 response: required
-description: "Retrieves rows of data from a Google Sheets document."
+description: "从 Google Sheets 文档中检索数据行。"
 related_actions:
   - google_sheets.append_sheet
 ---
 
-Use this action to retrieve rows of data from a Google Sheets document, for example, to read back values you stored earlier. This action returns [response data](/docs/automation/action/#action-response-data) that you can use in the rest of your automation or script.
+使用此操作从 Google Sheets 文档中检索数据行，例如读取之前存储的值。此操作会返回[响应数据](/docs/automation/action/#action-response-data)，您可以在自动化或脚本的其余部分中使用。
 
 {% include actions/ui_header.md %}
 
-To get data from an automation or a script:
+要从自动化或脚本中获取数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Google Sheets: Get data from Google sheet**.
-6. Under **Integration**, select the **Sheet** you want to read from.
-7. Optionally, set a name for the **Worksheet**. Defaults to the first one in the document.
-8. Set the number of **Rows** to return.
-9. In the **Response variable** field, enter a name to store the data in, such as `sheet_data`.
-10. Select **Save**.``
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Google Sheets: Get data from Google sheet**。
+6. 在 **Integration** 下，选择您要读取的 **Sheet**。
+7. 可选：为 **Worksheet** 设置名称。默认为文档中的第一个工作表。
+8. 设置要返回的 **Rows** 数量。
+9. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `sheet_data`。
+10. 选择 **Save**。``
 
-This action does not support targets. You select the document through the **Config entry** field instead of choosing an area, device, entity, or label.
+此操作不支持目标。您需要通过 **Config entry** 字段选择文档，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Google Sheets document to read from.
+  description: 要读取的 Google Sheets 文档。
   required: true
 Worksheet:
-  description: The name of the worksheet. Defaults to the first worksheet in the document.
+  description: 工作表的名称。默认为文档中的第一个工作表。
   required: false
 Rows:
-  description: The number of rows to return, counted from the end of the worksheet.
+  description: 要返回的行数，从工作表末尾开始计算。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `google_sheets.get_sheet`. A basic example looks like this:
+在 YAML 中，此操作写作 `google_sheets.get_sheet`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,30 +55,30 @@ action: |
   response_variable: sheet_data
 {% endexample %}
 
-This returns the last two rows from the `Car Charging` worksheet.
+这将返回 `Car Charging` 工作表中的最后两行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Google Sheets document to read from.
+  description: 要读取的 Google Sheets 文档。
   required: true
   type: string
 worksheet:
-  description: The name of the worksheet. Defaults to the first worksheet in the document.
+  description: 工作表的名称。默认为文档中的第一个工作表。
   required: false
   type: string
 rows:
-  description: The number of rows to return, counted from the end of the worksheet.
+  description: 要返回的行数，从工作表末尾开始计算。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a `range` with the requested rows. Each row is a list of cell values.
+此操作返回一个包含所请求行的 `range`。每一行都是一个单元格值列表。
 
 ```yaml
 range:

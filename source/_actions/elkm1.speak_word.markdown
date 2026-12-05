@@ -1,45 +1,45 @@
 ---
-title: "Speak word"
+title: "播报单词"
 action: elkm1.speak_word
 domain: elkm1
-description: "Speaks a predefined word on an Elk-M1 panel."
+description: "在 Elk-M1 面板上播报预定义的单词。"
 related_actions:
   - elkm1.speak_phrase
   - elkm1.alarm_display_message
 ---
 
-The **Elk-M1 Control: Speak word** action plays one of the Elk-M1 panel's built-in words through its voice output.
+**Elk-M1 Control: Speak word** 动作通过 Elk-M1 面板的语音输出播放其内置单词之一。
 
-This is useful when you want an automation to say a single word out loud, or to build up a spoken message one word at a time.
+当您希望自动化（automation）大声说出一个单词，或者逐个单词地构建一段语音消息时，此功能非常有用。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. If you have more than one Elk-M1 panel, use the **Prefix** option to choose which panel speaks.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签（label）。如果您有多个 Elk-M1 面板，请使用 **Prefix** 选项来选择由哪个面板进行播报。
 
 {% include actions/ui_header.md %}
 
-To speak a word from an automation or a script:
+要从自动化或脚本（script）中播报单词：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elk-M1 Control: Speak word**.
-6. Enter the **Word number** to speak. If you have more than one panel, also enter the **Prefix**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Elk-M1 Control: Speak word**。
+6. 输入要播报的 **Word number**。如果您有多个面板，还需输入 **Prefix**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Word number:
-  description: The number of the word to speak, from 0 to 999.
+  description: 要播报的单词编号，范围为 0 到 999。
   required: true
 Prefix:
-  description: The prefix that identifies which panel speaks when you have more than one Elk-M1 panel configured. Leave it empty if you have a single panel.
+  description: 当您配置了多个 Elk-M1 面板时，用于标识由哪个面板播报的前缀。如果只有一个面板，请留空。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `elkm1.speak_word`. A basic example looks like this:
+在 YAML 中，此动作写作 `elkm1.speak_word`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,28 +48,28 @@ action: |
     number: 142
 {% endexample %}
 
-This speaks word number `142` on the panel.
+这将在面板上播报编号为 `142` 的单词。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 number:
   description: >
-    The number of the word to speak, from 0 to 999.
+    要播报的单词编号，范围为 0 到 999。
   required: true
   type: integer
 prefix:
   description: >
-    The prefix that identifies which panel speaks when you have more than one
-    Elk-M1 panel configured. Leave it empty if you have a single panel.
+    当您配置了多个 Elk-M1 面板时，用于标识由哪个面板播报的前缀。
+    如果只有一个面板，请留空。
   required: false
   type: string
   default: ""
 {% endoptions_yaml %}
 
-## Good to know
+## 相关信息
 
-- The list of available words is defined in the ElkM1 ASCII Protocol documentation.
+- 可用单词列表定义在 ElkM1 ASCII Protocol 文档中。
 
 {% include actions/try_it.md %}
 

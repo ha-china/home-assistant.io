@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate Aruba ClearPass into Home Assistant.
+description: 将 Aruba ClearPass 集成到 Home Assistant 的说明。
 ha_release: '0.90'
 ha_domain: cppm_tracker
 ---
 
-This {% term integration %} allows you to detect presence by looking at connected devices to [Aruba Clearpass](https://www.arubanetworks.com/products/security/network-access-control/).
+此{% term integration %}允许您通过查看连接到 [Aruba Clearpass](https://www.arubanetworks.com/products/security/network-access-control/) 的设备来检测是否在场。
 
-Supported platforms (tested):
+支持的平台（已测试）：
 
 - Aruba ClearPass 6.7.5
 
 {% important %}
-You must first create an API client [here](https://www.arubanetworks.com/techdocs/ClearPass/6.6/Guest/Content/AdministrationTasks1/CreateEditAPIclient.htm).
+您必须先在[这里](https://www.arubanetworks.com/techdocs/ClearPass/6.6/Guest/Content/AdministrationTasks1/CreateEditAPIclient.htm)创建一个 API 客户端。
 {% endimportant %}
 
-To use this device tracker in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用此设备追踪器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -28,17 +28,17 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: "The IP address or hostname of the ClearPass server, for example, `clearpass.server.com`."
+  description: "ClearPass 服务器的 IP 地址或主机名，例如 `clearpass.server.com`。"
   required: true
   type: string
 client_id:
-  description: "The client ID from the API Clients page."
+  description: "来自 API Clients 页面的客户端 ID。"
   required: true
   type: string
 api_key:
-  description: "The secret from the API Clients page."
+  description: "来自 API Clients 页面的密钥。"
   required: true
   type: string
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions on how to configure the people to be tracked.
+有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。

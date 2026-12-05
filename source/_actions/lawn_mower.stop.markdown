@@ -1,37 +1,37 @@
 ---
-title: "Stop lawn mower"
+title: "停止割草机"
 action: lawn_mower.stop
 domain: lawn_mower
-description: "Stops a lawn mower's current task."
+description: "停止割草机当前的任务。"
 related_actions:
   - lawn_mower.pause
   - lawn_mower.dock
   - lawn_mower.start_mowing
 ---
 
-Use this action to stop a robotic lawn mower and cancel its current task. The mower stays where it is and becomes idle: it does not return to the dock, and the next start begins a fresh run instead of resuming the old one.
+使用此动作停止机器人割草机并取消其当前任务。割草机会停留在原地并进入空闲状态：它不会返回充电座，下次启动时将开始全新的任务，而不是恢复之前的任务。
 
-This differs from pausing, which keeps the task so it can be resumed, and from docking, which sends the mower home. Use it when you want the mower to stop right away, like when a child or a pet enters the lawn, or when you want to abandon a run and start over later.
+这与暂停不同，暂停会保留任务以便之后恢复；也与返回充电座不同，后者会让割草机回家。当你希望割草机立即停止时使用此动作，例如当小孩或宠物进入草坪时，或者当你想放弃当前任务、稍后重新开始时。
 
 {% include actions/ui_header.md %}
 
-To stop a lawn mower from an automation or a script:
+要在自动化或脚本中停止割草机：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lawn mower you want to stop.
-6. From the actions shown for that target, select **Stop lawn mower**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你要控制的设备。在 **By target** 下（参见[目标](#targets)），选择你要停止的割草机。
+6. 在该目标显示的动作中，选择 **Stop lawn mower**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此动作除了目标之外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lawn_mower.stop`. A basic example looks like this:
+在 YAML 中，此动作写作 `lawn_mower.stop`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,33 +40,33 @@ action: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This stops `lawn_mower.backyard` and cancels its current task.
+这将停止 `lawn_mower.backyard` 并取消其当前任务。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除了目标之外没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with lawn mowers that support stopping.
-- After a stop, the mower reports the idle state. Use the [Lawn mower became idle](/triggers/lawn_mower.became_idle/) trigger to react to it, for example to bring the mower home after a while.
-- To send the mower back to its charging station instead, use the [Return lawn mower to dock](/actions/lawn_mower.dock/) action.
+- 此动作仅支持支持停止功能的割草机。
+- 停止后，割草机会报告空闲状态。使用 [Lawn mower became idle](/triggers/lawn_mower.became_idle/) 触发器对其做出反应，例如在一段时间后让割草机回家。
+- 若要让割草机返回充电站，请使用 [Return lawn mower to dock](/actions/lawn_mower.dock/) 动作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: stop the mower when motion is detected on the lawn
+### 自动化：检测到草坪上有人时停止割草机
 
-Stop the mower as soon as someone or a pet is on the lawn, so it does not resume on its own once they leave.
+一旦有人或宠物在草坪上就停止割草机，这样即使他们离开后割草机也不会自行恢复任务。
 
-- **Trigger**: State changed
-  - **Entity**: Lawn motion sensor
-  - **To**: Detected
-- **Action**: Stop lawn mower
-  - **Target**: Backyard mower
+- **触发器**：状态改变
+  - **实体**：草坪运动传感器
+  - **To**：Detected
+- **动作**：Stop lawn mower
+  - **目标**：后院割草机
 
 {% details "Show example YAML" %}
 

@@ -1,78 +1,78 @@
 ---
-description: Instructions on how to integrate Blue Current charge points within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Blue Current 充电桩的说明。
 ha_release: 2024.1
 ha_domain: blue_current
 ---
 
-[Blue Current](https://www.bluecurrent.nl/) is an Dutch company that makes electric car chargers.
+[Blue Current](https://www.bluecurrent.nl/) 是一家生产电动汽车充电器的荷兰公司。
 
-The Blue Current integration allows you to connect to your blue current account to Home Assistant and monitor your charge point(s).
+Blue Current 集成允许您将 Blue Current 账户连接到 Home Assistant，并监控您的充电桩。
 
-## Prerequisites
+## 前提条件
 
-1. Log in to [my.bluecurrent.nl](https://my.bluecurrent.nl/).
-2. Click on your username and go to settings.
-3. Enable advanced options.
-4. Click on your username again and go to advanced.
-5. Generate an API token.
+1. 登录 [my.bluecurrent.nl](https://my.bluecurrent.nl/)。
+2. 点击您的用户名并进入设置。
+3. 启用高级选项。
+4. 再次点击您的用户名并进入高级选项。
+5. 生成一个 API 令牌。
 
 {% include integrations/config_flow.md %}
 
-## Sensor
+## 传感器
 
-The Blue Current integration provides the following sensors:
+Blue Current 集成提供以下传感器：
 
-### Charge point sensors
+### 充电桩传感器
 
-- Activity
-- Average current
-- Average voltage
-- Energy usage in kWh
-- Max usage in Amps
-  - The max amps the charge point can use.
-- Offline since
-- Started on
-- Stopped on
-- Total cost in EUR
-- Total power (estimate)
-- Vehicle status
+- 活动
+- 平均电流
+- 平均电压
+- 能耗（kWh）
+- 最大用电量（安培）
+  - 充电桩可使用的最大安培数。
+- 离线时间
+- 开始时间
+- 停止时间
+- 总费用（EUR）
+- 总功率（估算）
+- 车辆状态
 
-The following sensors are created as well, but [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity):
+以下传感器也会被创建，但[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)：
 
-- Current phase 1-3
-- offline max usage
-- remaining current
-- smart charging max usage
-- Voltage phase 1-3
+- 电流相位 1-3
+- 离线最大用电量
+- 剩余电流
+- 智能充电最大用电量
+- 电压相位 1-3
 
-### Grid sensors
+### 电网传感器
 
-- Grid average current
-- Grid max current
+- 电网平均电流
+- 电网最大电流
 
-The following sensors are created as well, but disabled by default:
+以下传感器也会被创建，但默认处于禁用状态：
 
-- Grid current phase 1-3
+- 电网电流相位 1-3
 
-## Button
+## 按钮
 
-The Blue Current integration provides the following buttons:
+Blue Current 集成提供以下按钮：
 
-### Charge point buttons
+### 充电桩按钮
 
-- Reset
-- Reboot
-- Stop charge session
+- 重置
+- 重启
+- 停止充电会话
 
-## Switch
+## 开关
 
-The Blue Current integration provides the following switches:
+Blue Current 集成提供以下开关：
 
-- Toggle **Plug & Charge**
-  - Allows you to start a session without having to scan a card.
-- Toggle linked charging cards only
-  - When enabled, visitors can't use the charge point. Only linked charging cards are allowed.
-- Toggle charge point block
-  - Enables or disables a charge point.
+- 切换 **即插即充（Plug & Charge）**
+  - 允许您无需刷卡即可开始充电会话。
+- 仅切换已关联的充电卡
+  - 启用后，访客将无法使用该充电桩，仅允许已关联的充电卡使用。
+- 切换充电桩封锁
+  - 启用或禁用充电桩。
  
 {% include integrations/actions.md %}

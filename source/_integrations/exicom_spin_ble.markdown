@@ -1,88 +1,88 @@
 ---
-description: Instructions on how to integrate Exicom Spin EV chargers over Bluetooth Low Energy with Home Assistant.
+description: 如何通过低功耗蓝牙（BLE）将 Exicom Spin 电动汽车充电桩与 Home Assistant 集成的说明。
 ha_release: "2026.11"
 ha_domain: exicom_spin_ble
 ---
 
-The **Spin EV Charger** {% term integration %} connects Home Assistant to [Exicom](https://www.exicom.in/) Spin EV chargers over Bluetooth Low Energy.
+**Spin EV Charger** {% term integration %} 集成通过低功耗蓝牙将 Home Assistant 连接到 [Exicom](https://www.exicom.in/) Spin 电动汽车充电桩。
 
-The charger is read directly through Home Assistant's [Bluetooth](/integrations/bluetooth) stack. There is no cloud service and no vendor account involved.
+充电桩通过 Home Assistant 的 [Bluetooth](/integrations/bluetooth) 协议栈直接读取，不涉及任何云服务或厂商账户。
 
-Use it to track the energy your vehicle uses in the [Energy dashboard](/home-energy-management), start and stop charging from automations, for example to charge during off-peak hours, and get notified when the charger reports a problem.
+您可以用它来在[能源仪表盘](/home-energy-management)中追踪车辆的能耗、通过自动化启动和停止充电（例如在低谷电价时段充电），并在充电桩报告问题时收到通知。
 
-## Use cases
+## 使用场景
 
-The Spin EV Charger integration is useful in scenarios like the following:
+Spin EV Charger 集成适用于以下场景：
 
-- Track how much energy each charging session uses and add the charger to the [Energy dashboard](/home-energy-management) to see what EV charging costs over time.
-- Start charging when your off-peak tariff begins, and stop it before the peak tariff starts.
-- Pause charging while other large loads, such as an oven or a heat pump, are running, to stay below the limit of your electrical service.
-- Get a notification when your vehicle is plugged in, when a charging session ends, or when the charger reports a problem.
+- 追踪每次充电会话的能耗，并将充电桩添加到[能源仪表盘](/home-energy-management)，以了解电动汽车充电随时间推移的成本。
+- 在低谷电价开始时启动充电，并在高峰电价开始前停止充电。
+- 在烤箱或热泵等其他大功率负载运行时暂停充电，以避免超出电力服务的容量限制。
+- 在车辆插入充电枪、充电会话结束或充电桩报告问题时收到通知。
 
-## Supported devices
+## 支持的设备
 
-The following device has been verified to work with this integration:
+以下设备已验证可与该集成配合使用：
 
-- Exicom Spin AC wall charger
+- Exicom Spin AC 壁挂式充电桩
 
-The charger advertises its serial number as its Bluetooth name, in the form `123456789012_ab12`. Some units advertise it with a leading space, which Home Assistant ignores when matching.
+充电桩会将其序列号作为蓝牙名称进行广播，格式为 `123456789012_ab12`。某些设备广播时会带一个前导空格，Home Assistant 在匹配时会忽略它。
 
-## Prerequisites
+## 前提条件
 
-- A Bluetooth adapter or an [ESPHome Bluetooth proxy](https://esphome.io/projects/?type=bluetooth) in range of the charger. The proxy must have active connections enabled, because the charger is read over a GATT connection rather than from its advertisements.
-- No other Bluetooth client connected to the charger during setup. The charger accepts **one Bluetooth client at a time**, so close the vendor phone app before adding the integration.
+- 充电桩信号范围内需有一个蓝牙适配器或 [ESPHome 蓝牙代理](https://esphome.io/projects/?type=bluetooth)。代理必须启用主动连接，因为充电桩是通过 GATT 连接读取的，而不是通过其广播。
+- 设置期间不要有其他蓝牙客户端连接到充电桩。充电桩一次只接受**一个蓝牙客户端**，因此在添加集成之前请关闭厂商的手机应用。
 
 {% include integrations/config_flow.md %}
 
-Home Assistant discovers chargers that are in range and advertising. If your charger is not offered automatically, add the integration manually and pick it from the list of discovered devices. Setup connects to the charger and reads a value from it, so a charger that is out of range or already claimed by another client cannot be added.
+Home Assistant 会发现在信号范围内并正在广播的充电桩。如果您的充电桩没有被自动提供，请手动添加集成并从发现的设备列表中选择它。设置过程会连接到充电桩并从中读取一个值，因此超出信号范围或已被其他客户端占用的充电桩无法添加。
 
-## Configuration options
+## 配置选项
 
 {% configuration_basic %}
 Bluetooth connection:
-  description: "How the integration uses the charger's single Bluetooth slot. **Reconnect each poll** (the default) gives the slot up between polls, which leaves the vendor phone app usable. **Stay connected** holds the slot for Home Assistant, which makes polling faster and less prone to failure, but locks every other client out of the charger, the phone app included."
+  description: "集成如何使用充电桩唯一的蓝牙连接槽位。**每次轮询时重新连接**（默认）会在轮询之间释放槽位，使厂商手机应用保持可用。**保持连接**则为 Home Assistant 独占该槽位，使轮询更快、更不易失败，但会将包括手机应用在内的所有其他客户端锁定在充电桩之外。"
 {% endconfiguration_basic %}
 
-Changing this option reloads the integration.
+更改此选项会重新加载集成。
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The integration creates the following sensors:
+该集成会创建以下传感器：
 
-- **State**: What the charger is doing. One of *Available*, *Starting up*, *Starting*, *Charging*, *Paused by vehicle*, *Paused by charger*, *Finishing*, *Idle*, *Fault*, or *Out of service*.
-- **Power**: Power currently being delivered, in watts (W).
-- **Current**: Current currently being delivered, in amperes (A).
-- **Session energy**: Energy delivered during the current or most recent charging session, in kilowatt-hours (kWh). This value resets when a new session starts.
-- **Lifetime energy**: Total energy the charger has delivered over its life, in kilowatt-hours (kWh). Use this sensor when adding the charger to the [Energy dashboard](/home-energy-management).
+- **State（状态）**：充电桩正在执行的操作。取值为 *Available*、*Starting up*、*Starting*、*Charging*、*Paused by vehicle*、*Paused by charger*、*Finishing*、*Idle*、*Fault* 或 *Out of service* 之一。
+- **Power（功率）**：当前正在输出的功率，单位为瓦特（W）。
+- **Current（电流）**：当前正在输出的电流，单位为安培（A）。
+- **Session energy（会话电量）**：当前或最近一次充电会话期间输送的电量，单位为千瓦时（kWh）。新会话开始时该值会重置。
+- **Lifetime energy（累计电量）**：充电桩在其使用寿命内输送的总电量，单位为千瓦时（kWh）。将充电桩添加到[能源仪表盘](/home-energy-management)时请使用此传感器。
 
-### Binary sensors
+### 二进制传感器
 
-- **Plug**: On while a vehicle is plugged in. The charger cannot tell while it is starting up or out of service, so the sensor is off then.
-- **Problem**: On while the charger reports at least one active alarm, such as a mains fault or an open earth wire.
+- **Plug（插枪）**：车辆插入充电枪时为开启。充电桩在启动中或停止服务时无法判断，因此此时该传感器为关闭。
+- **Problem（问题）**：充电桩报告至少一个活动告警（如市电故障或地线断开）时为开启。
 
-### Switches
+### 开关
 
-- **Charging**: Starts and stops a charging session. The switch is on while a session is open, including while it is paused by the vehicle or by the charger, since a paused session resumes without a command. A vehicle must be plugged in for charging to start.
+- **Charging（充电）**：启动和停止充电会话。会话处于打开状态时该开关为开启，包括被车辆或充电桩暂停的会话，因为暂停的会话无需命令即可恢复。必须插入车辆才能开始充电。
 
-## Spin EV Charger automation examples
+## Spin EV Charger 自动化示例
 
-The integration talks to the charger locally, so automations that read or control the charger keep working without an internet connection. Here are a few ideas to get you started.
+该集成通过本地方式与充电桩通信，因此读取或控制充电桩的自动化在没有互联网连接的情况下也能正常工作。以下是一些入门示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Charge during off-peak hours
+### 自动化：在低谷电价时段充电
 
-If your electricity tariff is cheaper at night, you can leave the vehicle plugged in and start charging when the off-peak period begins.
+如果您的电价在夜间更便宜，可以让车辆保持插枪状态，并在低谷时段开始时启动充电。
 
-- **Trigger**: Time: 22:00
-- **Condition**: State: The **Plug** binary sensor is on
-  - **Entity**: Plug sensor of the charger (`binary_sensor.ev_charger_plug`)
-- **Action**: Turn on switch
-  - **Target**: Charging switch of the charger (`switch.ev_charger_charging`)
+- **触发器**：时间：22:00
+- **条件**：状态：**Plug** 二进制传感器为开启
+  - **实体**：充电桩的 Plug 传感器（`binary_sensor.ev_charger_plug`）
+- **动作**：打开开关
+  - **目标**：充电桩的 Charging 开关（`switch.ev_charger_charging`）
 
-{% details "YAML example for charging during off-peak hours" %}
+{% details "低谷电价时段充电的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -102,17 +102,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Get notified when the charger reports a problem
+### 自动化：充电桩报告问题时收到通知
 
-The **Problem** binary sensor turns on when the charger reports an alarm, such as a mains fault. A notification lets you check on the charger before you need the vehicle.
+当充电桩报告告警（如市电故障）时，**Problem** 二进制传感器会开启。收到通知后，您可以在需要用车之前检查充电桩。
 
-- **Trigger**: State: The **Problem** binary sensor turns on
-  - **Entity**: Problem sensor of the charger (`binary_sensor.ev_charger_problem`)
-- **Action**: Send a notification message
-  - **Target**: Your notification entity (`notify.my_device`)
-  - **Message**: `The EV charger reports a problem.`
+- **触发器**：状态：**Problem** 二进制传感器变为开启
+  - **实体**：充电桩的 Problem 传感器（`binary_sensor.ev_charger_problem`）
+- **动作**：发送通知消息
+  - **目标**：您的通知实体（`notify.my_device`）
+  - **消息**：`The EV charger reports a problem.`
 
-{% details "YAML example for a problem notification" %}
+{% details "问题通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -131,17 +131,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Get notified when a charging session ends
+### 自动化：充电会话结束时收到通知
 
-When the charging session closes, a notification tells you how much energy the session delivered.
+充电会话关闭时，通知会告知您该会话输送了多少电量。
 
-- **Trigger**: State: The **Charging** switch turns off
-  - **Entity**: Charging switch of the charger (`switch.ev_charger_charging`)
-- **Action**: Send a notification message with the **Session energy** sensor value
-  - **Target**: Your notification entity (`notify.my_device`)
-  - **Message**: `Charging finished after {{ states('sensor.ev_charger_session_energy') }} kWh.`
+- **触发器**：状态：**Charging** 开关变为关闭
+  - **实体**：充电桩的 Charging 开关（`switch.ev_charger_charging`）
+- **动作**：发送包含 **Session energy** 传感器值的通知消息
+  - **目标**：您的通知实体（`notify.my_device`）
+  - **消息**：`Charging finished after {{ states('sensor.ev_charger_session_energy') }} kWh.`
 
-{% details "YAML example for a session summary notification" %}
+{% details "会话摘要通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -163,102 +163,102 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the charger over Bluetooth. The interval follows what the charger is doing:
+该集成通过蓝牙{% term polling 轮询 %}充电桩。轮询间隔取决于充电桩的当前状态：
 
-- Every 60 seconds while a charging session is open, which includes sessions paused by the vehicle or by the charger, since those can resume without a command.
-- Every 5 minutes otherwise, so that a slot handed back between polls leaves the phone app long uncontested stretches.
+- 充电会话处于打开状态时每 60 秒一次，包括被车辆或充电桩暂停的会话，因为这些会话无需命令即可恢复。
+- 其他情况下每 5 分钟一次，以便在轮询之间释放的槽位能让手机应用获得较长时间的不受竞争的使用。
 
-The charger is also read again about 2 seconds after a command, once it has had time to report the new state. The interval is not configurable. Entities become unavailable when the charger cannot be reached, for example when it is out of range or another Bluetooth client holds its slot.
+在发出命令约 2 秒后，充电桩也会被再次读取，以便其有时间报告新状态。该间隔不可配置。当充电桩无法访问时（例如超出信号范围或其他蓝牙客户端占用了其槽位），实体会变为不可用。
 
-## Known limitations
+## 已知限制
 
-### Bluetooth connections
+### 蓝牙连接
 
-- The charger accepts only **one Bluetooth client at a time**. While Home Assistant is talking to it, the vendor phone app cannot connect, and vice versa. Which side wins in between polls is what the **Bluetooth connection** option decides.
-- Each charger needs a free active connection slot on the Bluetooth adapter or proxy that reaches it. A charger set to **Reconnect each poll** only uses a slot while it is being read, while a charger set to **Stay connected** occupies one for as long as it is configured.
+- 充电桩一次只接受**一个蓝牙客户端**。当 Home Assistant 与其通信时，厂商手机应用无法连接，反之亦然。**Bluetooth connection** 选项决定了在轮询间隙哪一方获胜。
+- 每个充电桩都需要在其所连接的蓝牙适配器或代理上占用一个空闲的主动连接槽位。设置为**每次轮询时重新连接**的充电桩仅在被读取时占用槽位，而设置为**保持连接**的充电桩在配置期间始终占用一个槽位。
 
-### Charger control
+### 充电桩控制
 
-- Setting the charging current is not supported.
-- The charger refuses to start charging with no vehicle plugged in, and refuses to stop when no session is open. The charger does not say why it refused, so Home Assistant shows the same error for every refusal.
-- A command needs the charger's Bluetooth slot, the same as a poll. While the vendor phone app holds the slot, commands fail.
+- 不支持设置充电电流。
+- 没有插入车辆时充电桩拒绝开始充电，没有打开的会话时拒绝停止充电。充电桩不会说明拒绝的原因，因此 Home Assistant 对每次拒绝都显示相同的错误。
+- 命令需要占用充电桩的蓝牙槽位，与轮询相同。当厂商手机应用占用槽位时，命令会失败。
 
-## Troubleshooting
+## 故障排除
 
-{% details "No charger is found during setup" %}
+{% details "设置期间未找到充电桩" %}
 
-### Symptom: "No Spin EV charger was found over Bluetooth"
+### 症状：“未通过蓝牙找到 Spin EV 充电桩”
 
-Setup reports that no charger was found.
+设置过程报告未找到充电桩。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check that the charger is powered on.
-2. Close the vendor phone app, and stop any other tool that may be connected to the charger.
-3. Confirm the charger appears in **Settings** > **Connectivity** > **Bluetooth** > **Advertisement monitor**, with a name in the form `123456789012_ab12`.
-4. Move an ESPHome Bluetooth proxy closer to the charger, or place a local Bluetooth adapter near it.
-5. Make sure the proxy has active connections enabled. A passive-only adapter can see the charger advertise but cannot read from it.
-
-{% enddetails %}
-
-{% details "The charger cannot be connected to" %}
-
-### Symptom: "Failed to connect"
-
-Setup finds the charger but fails to read from it.
-
-#### Description
-
-Another Bluetooth client already holds the charger's single slot, or the charger is at the edge of range.
-
-#### Resolution
-
-To resolve this issue, try the following steps:
-
-1. Close the vendor phone app and try again.
-2. Check **Settings** > **Connectivity** > **Bluetooth** > **Connection monitor** and confirm the adapter or proxy has a free active connection slot.
-3. Move the charger, the proxy, or the adapter so they are closer together.
+1. 检查充电桩是否已通电。
+2. 关闭厂商手机应用，并停止任何其他可能连接到充电桩的工具。
+3. 确认充电桩出现在 **Settings** > **Connectivity** > **Bluetooth** > **Advertisement monitor** 中，名称格式为 `123456789012_ab12`。
+4. 将 ESPHome 蓝牙代理移近充电桩，或将本地蓝牙适配器放置在其附近。
+5. 确保代理已启用主动连接。仅支持被动模式的适配器可以看到充电桩的广播，但无法从中读取数据。
 
 {% enddetails %}
 
-{% details "The charger refuses to start or stop charging" %}
+{% details "无法连接到充电桩" %}
 
-### Symptom: "The charger refused the command"
+### 症状：“连接失败”
 
-Turning the **Charging** switch on or off reports that the charger refused the command.
+设置过程找到了充电桩，但无法从中读取数据。
 
-#### Resolution
+#### 描述
 
-To resolve this issue, try the following steps:
+另一个蓝牙客户端已经占用了充电桩唯一的槽位，或者充电桩处于信号范围边缘。
 
-1. To start charging, check that the vehicle is plugged in and that the **State** sensor does not show *Starting up*.
-2. To stop charging, check that the **State** sensor shows a session in progress. If no session is open, there is nothing to stop.
+#### 解决方法
 
-{% enddetails %}
+要解决此问题，请尝试以下步骤：
 
-{% details "The sensors become unavailable" %}
-
-### Symptom: All charger sensors show as unavailable
-
-The charger was set up successfully, but its sensors later become unavailable.
-
-#### Resolution
-
-To resolve this issue, try the following steps:
-
-1. Check whether the vendor phone app, or another client, is connected to the charger. It is holding the slot that Home Assistant needs.
-2. Verify that the adapter or proxy that reaches the charger still has free active connection slots.
-3. If the charger is reached through a proxy at the edge of its range, move the proxy closer, or prefer an Ethernet-connected proxy.
-4. Set the **Bluetooth connection** option to **Stay connected**, which keeps the slot claimed rather than competing for it at every poll.
+1. 关闭厂商手机应用并重试。
+2. 检查 **Settings** > **Connectivity** > **Bluetooth** > **Connection monitor**，确认适配器或代理有空闲的主动连接槽位。
+3. 移动充电桩、代理或适配器，使它们彼此更靠近。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "充电桩拒绝开始或停止充电" %}
 
-This integration follows standard integration removal.
+### 症状：“充电桩拒绝了命令”
+
+打开或关闭 **Charging** 开关时报告充电桩拒绝了命令。
+
+#### 解决方法
+
+要解决此问题，请尝试以下步骤：
+
+1. 要开始充电，请检查车辆是否已插枪，以及 **State** 传感器是否未显示 *Starting up*。
+2. 要停止充电，请检查 **State** 传感器是否显示会话正在进行中。如果没有打开的会话，则没有可停止的内容。
+
+{% enddetails %}
+
+{% details "传感器变为不可用" %}
+
+### 症状：所有充电桩传感器均显示为不可用
+
+充电桩已成功设置，但其传感器后来变为不可用。
+
+#### 解决方法
+
+要解决此问题，请尝试以下步骤：
+
+1. 检查厂商手机应用或其他客户端是否连接到充电桩。它占用了 Home Assistant 所需的槽位。
+2. 验证连接充电桩的适配器或代理是否仍有空闲的主动连接槽位。
+3. 如果充电桩是通过处于信号范围边缘的代理连接的，请将代理移近，或优先使用以太网连接的代理。
+4. 将 **Bluetooth connection** 选项设置为 **Stay connected**，这样可以保持占用槽位，而不是在每次轮询时进行竞争。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

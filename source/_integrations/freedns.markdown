@@ -1,25 +1,25 @@
 ---
-description: Keep your DNS record up to date with FreeDNS.
+description: 使用 FreeDNS 保持您的 DNS 记录保持最新。
 ha_release: 0.67
 ha_domain: freedns
 ---
 
-With the **FreeDNS** {% term integration %} you can keep your [FreeDNS](https://freedns.afraid.org) record up to date.
+通过 **FreeDNS** {% term integration %}（集成），您可以让您的 [FreeDNS](https://freedns.afraid.org) 记录保持最新。
 
-## Setup (Default API V1)
+## 设置（默认 API V1）
 
-You need to determine your update URL or your access token.
+您需要确定您的更新 URL 或访问令牌（access token）。
 
-1. Head over to the [FreeDNS](https://freedns.afraid.org) website and log in to your account.
-2. Select the menu "Dynamic DNS"
-3. You should now see your update candidates in a table at the bottom of the page.
-4. Copy the link target of the "Direct URL".
-5. The access token is the part at the end of the link: `https://freedns.afraid.org/dynamic/update.php?YOUR_UPDATE_TOKEN`
-6. Either put the token as `access_token` _or_ the whole URL into the `url` attribute.
+1. 前往 [FreeDNS](https://freedns.afraid.org) 网站并登录您的账户。
+2. 选择菜单 "Dynamic DNS"
+3. 现在您应该能在页面底部的表格中看到您的更新候选记录。
+4. 复制 "Direct URL" 的链接目标。
+5. 访问令牌是链接末尾的部分：`https://freedns.afraid.org/dynamic/update.php?YOUR_UPDATE_TOKEN`
+6. 将令牌作为 `access_token`，_或者_将整个 URL 填入 `url` 属性。
 
-## Configuration (API V1)
+## 配置（API V1）
 
-To use the {% term integration %} in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用该 {% term integration %}，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -28,21 +28,21 @@ freedns:
   access_token: YOUR_TOKEN
 ```
 
-## Setup (API V2)
+## 设置（API V2）
 
-You need to determine your update URL or your access token.
+您需要确定您的更新 URL 或访问令牌。
 
-1. Head over to the [FreeDNS](https://freedns.afraid.org) website and log in to your account.
-2. Select the menu "Dynamic DNS"
-3. You should now see your update candidates in a table at the bottom of the page.
-4. Head over to page [Version 2](https://freedns.afraid.org/dynamic/v2/), and enable the candidate.
-5. The access token is the part at the end of the link: `http://sync.afraid.org/u/RANDOMIZED_TOKEN/`
-6. Put the whole URL into the `url` attribute.
-7. (Instead of using the randomized token URL in the Version 2 there are other options to use for URL)
+1. 前往 [FreeDNS](https://freedns.afraid.org) 网站并登录您的账户。
+2. 选择菜单 "Dynamic DNS"
+3. 现在您应该能在页面底部的表格中看到您的更新候选记录。
+4. 前往 [Version 2](https://freedns.afraid.org/dynamic/v2/) 页面，并启用该候选记录。
+5. 访问令牌是链接末尾的部分：`http://sync.afraid.org/u/RANDOMIZED_TOKEN/`
+6. 将整个 URL 填入 `url` 属性。
+7. （除了使用 Version 2 中的随机令牌 URL 外，还有其他可用于 URL 的选项）
 
-## Configuration (API V2)
+## 配置（API V2）
 
-To use the integration in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中使用该集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -53,15 +53,15 @@ freedns:
 
 {% configuration %}
   access_token:
-    description: Your access token. This is exclusive to `url`.
+    description: 您的访问令牌。此项与 `url` 互斥。
     required: false
     type: string
   url:
-    description: The full update URL. This is exclusive to `access_token`.
+    description: 完整的更新 URL。此项与 `access_token` 互斥。
     required: false
     type: string
   scan_interval:
-    description: How often to call the update service.
+    description: 调用更新服务的频率。
     required: false
     type: time
     default: 10 minutes

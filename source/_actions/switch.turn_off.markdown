@@ -1,36 +1,36 @@
 ---
-title: "Turn off switch"
+title: "关闭开关"
 action: switch.turn_off
 domain: switch
-description: "Turns a switch off."
+description: "关闭一个开关。"
 related_actions:
   - switch.turn_on
   - switch.toggle
 ---
 
-Use this action to turn a switch off. A switch {% term entity %} represents something with a simple on and off state, such as a smart plug, a wall outlet, a relay, or a feature of a device that you can enable and disable.
+使用此动作可以关闭开关。开关{% term entity %}表示具有简单开和关状态的事物，例如智能插头、墙壁插座、继电器，或者设备上可以启用和禁用的某项功能。
 
-If the switch is already off, running this action does not change anything.
+如果开关已经处于关闭状态，运行此动作不会产生任何变化。
 
 {% include actions/ui_header.md %}
 
-To turn off a switch from an automation or a script:
+要从自动化或脚本中关闭开关：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the switch you want to turn off. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Turn off switch**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要关闭的开关。您也可以选择一个区域、楼层、设备或标签。
+6. 从该目标显示的动作中，选择 **Turn off switch**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `switch.turn_off`. A basic example looks like this:
+在 YAML 中，此动作写作 `switch.turn_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,32 +39,32 @@ action: |
     entity_id: switch.coffee_machine
 {% endexample %}
 
-This turns off the `switch.coffee_machine` entity.
+这会关闭 `switch.coffee_machine` 实体。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Turning off a smart plug cuts power to whatever is plugged into it. Keep that in mind for devices that need a clean shutdown, such as computers.
-- Some devices expose their settings as switches. Turning such a switch off disables that setting on the device.
+- 关闭智能插头会切断其上所插设备的电源。对于需要正常关机的设备（例如计算机），请牢记这一点。
+- 某些设备会将其设置以开关的形式呈现。关闭此类开关会禁用设备上的相应设置。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch off the heated towel rail when you leave
+### 自动化：离开时关闭加热毛巾架
 
-Turn the towel rail off when you leave the house, so it doesn't stay on all day.
+当您离开家时关闭毛巾架，这样它就不会整天开着。
 
-- **Trigger**: Zone left
-  - **Target**: Paulus
-  - **Zone**: Home
-- **Action**: Turn off switch
-  - **Target**: Heated towel rail
+- **触发器**：离开地理位�置区域
+  - **目标**：Paulus
+  - **地理位�置区域**：Home
+- **动作**：关闭开关
+  - **目标**：加热毛巾架
 
 {% details "Show example YAML" %}
 

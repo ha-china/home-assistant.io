@@ -1,50 +1,50 @@
 ---
-description: Instructions about how to integrate historical statistics into Home Assistant.
+description: 关于如何将历史统计集成到 Home Assistant 的说明。
 ha_release: 0.39
 ha_domain: history_stats
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **History stats** {% term integration %} provides quick statistics about another integration or platforms, using data from the [`history`](/integrations/history/) integration.
+**History stats**（历史统计）{% term integration %} 利用 [`history`](/integrations/history/) 集成的数据，为其他集成或平台提供快速统计信息。
 
-It can track how long an {% term entity %} has been in a specific state, in a custom time period.
+它可以跟踪某个 {% term entity %} 在自定义时间段内处于特定状态多长时间。
 
-Examples of what you can track:
+可以跟踪的内容示例：
 
-- How long you were at home this week
-- How long the lights were ON yesterday
-- How long you watched TV today
+- 本周你在家的时长
+- 昨天灯亮了多长时间
+- 今天你看了多长时间的电视
 
 {% include integrations/config_flow.md %}
 
-Further information and examples about these configuration options can be found under the [YAML configuration](#yaml-configuration)
+有关这些配置选项的更多信息和示例，请参阅 [YAML 配置](#yaml-configuration)
 
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have.
+  description: 传感器应使用的名称。
 Entity:
-  description: The entity that provides the input.
+  description: 提供输入的实体。
 State:
-  description: Which states of the input entity is counted in the statistics.
+  description: 输入实体的哪些状态会被计入统计。
 Type:
-  description: Any of `time`, `ratio` or `count`.
+  description: `time`、`ratio` 或 `count` 中的任意一种。
 Start:
-  description: When to start the measure (timestamp or datetime). Can be a template.
+  description: 测量开始时间（时间戳或日期时间）。可以是模板。
 End:
-  description: When to stop the measure (timestamp or datetime). Can be a template.
+  description: 测量结束时间（时间戳或日期时间）。可以是模板。
 Duration:
-  description: Duration of the measure.
+  description: 测量的持续时间。
 State class:
-  description: The [state_class](/integrations/sensor/#state-class) of the sensor.
+  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
 Minimum duration of measurement:
-  description: Minimum duration of the measurement to be considered for calculations (defaults to 0, all measurements will be included). Useful to exclude short state changes from the statistics.
+  description: 计算时纳入统计的测量最短持续时间（默认为 0，即包含所有测量）。可用于从统计中排除短暂的状态变化。
 {% endconfiguration_basic %}
 
-## YAML Configuration
+## YAML 配置
 
-To enable the history statistics sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用历史统计传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -61,46 +61,46 @@ sensor:
 
 {% configuration %}
 entity_id:
-  description: The entity you want to track.
+  description: 您要跟踪的实体。
   required: true
   type: string
 unique_id:
-  description: An ID that uniquely identifies this entity. Set this to a unique value to allow customization through the UI.
+  description: 唯一标识此实体的 ID。将其设置为一个唯一值，以便通过 UI 进行自定义。
   required: false
   type: string
 state:
-  description: The states you want to track.
+  description: 您要跟踪的状态。
   required: true
   type: [list, string]
 name:
-  description: Name displayed on the frontend. Note that it is used by Home Assistant to generate sensor's `object_id` so it is advisable to choose a unique one and change name for frontend using [customization](/integrations/homeassistant/#friendly_name) or via [Dashboards](/dashboards/entities/#name).
+  description: 在前端显示的名称。请注意，Home Assistant 会使用它来生成传感器的 `object_id`，因此建议选择一个唯一的名称，并通过[自定义](/integrations/homeassistant/#friendly_name)或[仪表盘](/dashboards/entities/#name)来更改前端显示的名称。
   required: false
   default: unnamed statistics
   type: string
 type:
-  description: "The type of sensor: `time`, `ratio`, or `count`."
+  description: "传感器的类型：`time`、`ratio` 或 `count`。"
   required: false
   default: time
   type: string
 start:
-  description: When to start the measure (timestamp or datetime).
+  description: 测量开始时间（时间戳或日期时间）。
   required: false
   type: template
 end:
-  description: When to stop the measure (timestamp or datetime).
+  description: 测量结束时间（时间戳或日期时间）。
   required: false
   type: template
 duration:
-  description: Duration of the measure.
+  description: 测量的持续时间。
   required: false
   type: time
 state_class:
-  description: "[state_class](/integrations/sensor/#state-class) of the sensor. May be `null`, `measurement`, or `total_increasing` (not allowed for `ratio` type)."
+  description: "传感器的 [state_class](/integrations/sensor/#state-class)。可以是 `null`、`measurement` 或 `total_increasing`（`ratio` 类型不允许使用）。"
   required: false
   default: measurement
   type: string
 min_state_duration:
-  description: Minimum duration of the measurement to be considered for calculations. Used as a filter to remove short state changes from statistics.
+  description: 计算时纳入统计的测量最短持续时间。用作过滤器，从统计中移除短暂的状态变化。
   required: false
   default: 0
   type: time
@@ -108,36 +108,36 @@ min_state_duration:
 
 {% note %}
 
-  You have to provide **exactly 2** of `start`, `end` and `duration`.
+  您必须在 `start`、`end` 和 `duration` 中**恰好提供 2 个**。
 <br/>
-  You can use [template extensions](/docs/templating/) such as `now()` or `as_timestamp()` to handle dynamic dates, as shown in the examples below.
+  您可以使用 [模板扩展](/docs/templating/)（如 `now()` 或 `as_timestamp()`）来处理动态日期，如下面的示例所示。
 
 {% endnote %}
 
-## Sensor type
+## 传感器类型
 
-Depending on the sensor type you choose, the `history_stats` integration can show different values:
+根据您选择的传感器类型，`history_stats` 集成可以显示不同的值：
 
-- **time**: The default value, which is the tracked time, in hours
-- **ratio**: The tracked time divided by the length of your period, as a percentage
-- **count**: How many times the tracked entity matched the configured state during the time period. This will count states (for example, how many times a light was in the `on` state during the time period), as opposed to counting state transitions (for example, how many times a light was *turned* `on`). The difference is if the entity was already in the desired state at the start of the time period, that scenario will be counted with this sensor type. If a list of states is provided to the state option, transitions between defined states are considered all part of a single event and do not increment the count.
+- **time**：默认值，即被跟踪的时间，以小时为单位
+- **ratio**：被跟踪的时间除以您的时间段长度，以百分比表示
+- **count**：在时间段内被跟踪实体匹配所配置状态的次数。它统计的是状态（例如，灯在时间段内处于 `on` 状态的次数），而不是状态转换的次数（例如，灯被*打开*的次数）。区别在于，如果实体在时间段开始时已经处于目标状态，这种情形也会被此传感器类型计入。如果为 state 选项提供了状态列表，则定义的状态之间的转换都被视为同一事件的一部分，不会增加计数。
 
 {% note %}
-For a **time** or **count** sensor that uses a time period that does not slide (such as one that resets upon each hour, as opposed to one which considers the trailing 60 minutes), set the `state_class` to `total_increasing` to generate statistics that track the `sum`. This is useful when emulating the behavior of a `utility_meter` helper that has a defined reset cycle.
+对于使用不滑动的时间段（例如每小时重置一次，而不是考虑过去 60 分钟）的 **time** 或 **count** 传感器，请将 `state_class` 设置为 `total_increasing`，以生成跟踪 `sum` 的统计信息。这在模拟具有固定重置周期的 `utility_meter` 辅助元素（helper）的行为时非常有用。
 {% endnote %}
 
-## Time periods
+## 时间段
 
-The `history_stats` integration will execute a measure within a precise time period. You should always provide 2 of the following :
-- When the period starts (`start` variable)
-- When the period ends (`end` variable)
-- How long is the period (`duration` variable)
+`history_stats` 集成将在一个精确的时间段内执行测量。您应始终提供以下 3 项中的 2 项：
+- 时间段何时开始（`start` 变量）
+- 时间段何时结束（`end` 变量）
+- 时间段有多长（`duration` 变量）
 
-As `start` and `end` variables can be either datetimes or timestamps, you can configure almost any period you want.
+由于 `start` 和 `end` 变量可以是日期时间或时间戳，因此您几乎可以配置任何想要的时间段。
 
-### Duration
+### 持续时间
 
-The duration variable is used when the time period is fixed. Different syntaxes for the duration are supported, as shown below.
+当时间段固定时，会使用 duration 变量。支持多种 duration 语法，如下所示。
 
 ```yaml
 # 6 hours
@@ -158,38 +158,38 @@ duration:
 ```
 
 {% note %}
-If the duration exceeds the number of days of history stored by the `recorder` integration (`purge_keep_days`), the history statistics sensor will not have all the information it needs to look at the entire duration. For example, if `purge_keep_days` is set to 7, a history statistics sensor with a duration of 30 days will only report a value based on the last 7 days of history.
+如果持续时间超过了 `recorder` 集成存储的历史记录天数（`purge_keep_days`），历史统计传感器将无法获得查看整个持续时间所需的全部信息。例如，如果 `purge_keep_days` 设置为 7，那么持续时间为 30 天的历史统计传感器将仅基于最近 7 天的历史记录报告数值。
 {% endnote %}
 
 {% note %}
-The history stats sensor will be updated when the source entity changes or once per minute if there is no source change. Keep this in mind when using fixed durations that aren't evenly divisible by one minute.
+历史统计传感器会在源实体发生变化时更新，如果没有源变化，则每分钟更新一次。使用不能被一分钟整除的固定持续时间时，请记住这一点。
 {% endnote %}
 
-## Minimum state duration
+## 最短状态持续时间
 
-The minimum state duration variable is used to exclude short state changes from the statistics. In this example state changes shorter than 2 minutes will be excluded from statistics. It can be useful for instance to exclude short disconnections of a device. 
+最短状态持续时间变量用于从统计中排除短暂的状态变化。在此示例中，短于 2 分钟的状态变化将被排除在统计之外。例如，这对于排除设备的短暂断开连接非常有用。
 
 ```yaml
 # 2 minutes
 min_state_duration: "00:02:00"
 ```
 
-## Video tutorial
-This video tutorial explains how you can use history stats. It also shows how you can create a daily bar chart graph to visualize things such as occupancy, or how long the lights are on in a particular room.
+## 视频教程
+本视频教程讲解了如何使用历史统计。它还展示了如何创建每日柱状图，以可视化诸如占用情况或某个房间中灯亮了多长时间等信息。
 
 <lite-youtube videoid="BMlU4SynQBY" videotitle="How To Master Graphs to Monitor Occupancy and Device Usage in Home Assistant" posterquality="maxresdefault"></lite-youtube>
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
 {% important %}
-When writing templates for `start`, `end`, or `duration`, prefer helpers like [`today_at('HH:MM')`](/docs/templating/dates-and-times/#today_at) over manual datetime math with `now() + timedelta(...)` combined with `.replace(hour=..., minute=...)`. On days when daylight saving time starts or ends, replacing the hour field of a local time may land in a skipped or repeated hour, which can silently produce the wrong timestamp. `today_at()` always returns a valid local datetime and is the safer building block for local-time boundaries. For more context, see [Dates and times in templates](/docs/templating/dates-and-times/).
+在为 `start`、`end` 或 `duration` 编写模板时，建议使用 [`today_at('HH:MM')`](/docs/templating/dates-and-times/#today_at) 等辅助方法，而不是使用 `now() + timedelta(...)` 结合 `.replace(hour=..., minute=...)` 进行手动日期时间计算。在夏令时开始或结束的日期，替换本地时间的小时字段可能会落入被跳过或重复的小时，从而悄无声息地产生错误的时间戳。`today_at()` 始终返回有效的本地日期时间，是处理本地时间边界的更安全的构建块。更多背景信息，请参阅[模板中的日期和时间](/docs/templating/dates-and-times/)。
 {% endimportant %}
 
-Here are some examples of periods you could work with, and what to write in your {% term "`configuration.yaml`" %}:
+以下是一些您可以使用的时间段示例，以及应在 {% term "`configuration.yaml`" %} 中编写的内容：
 
-**Today**: starts at 00:00 of the current day and ends right now.
+**今天**：从当天 00:00 开始，到当前时刻结束。
 
 ```yaml
     start: "{{ today_at('00:00') }}"
@@ -197,7 +197,7 @@ Here are some examples of periods you could work with, and what to write in your
     state_class: total_increasing
 ```
 
-**Yesterday**: ends today at 00:00, lasts 24 hours.
+**昨天**：在今天 00:00 结束，持续 24 小时。
 
 ```yaml
     end: "{{ today_at('00:00') }}"
@@ -205,7 +205,7 @@ Here are some examples of periods you could work with, and what to write in your
       hours: 24
 ```
 
-**This morning (6AM - 11AM)**: starts today at 6, lasts 5 hours.
+**今天早上（6 点 - 11 点）**：从今天 6 点开始，持续 5 小时。
 
 ```yaml
     start: "{{ today_at('06:00') }}"
@@ -213,30 +213,30 @@ Here are some examples of periods you could work with, and what to write in your
       hours: 5
 ```
 
-**Current week**: starts last Monday at 00:00, ends right now.
+**本周**：从上周一 00:00 开始，到当前时刻结束。
 
-Here, last Monday is today at 00:00, minus the current weekday (the weekday is 0 on Monday, 6 on Sunday).
+这里，上周一是今天 00:00 减去当前星期几（周一为 0，周日为 6）。
 
 ```yaml
     start: "{{ today_at('00:00') - timedelta(days=now().weekday()) }}"
     end: "{{ now() }}"
 ```
 
-**Current month**: starts the first day of the current month at 00:00, ends right now.
+**本月**：从本月第一天 00:00 开始，到当前时刻结束。
 
 ```yaml
     start: "{{ today_at('00:00').replace(day=1) }}"
     end: "{{ now() }}"
 ```
 
-**Previous month**: starts the first day of the previous month at 00:00, ends the first day of the current month.
+**上个月**：从上个月第一天 00:00 开始，到本月第一天结束。
 
 ```yaml
     start: "{{ (today_at('00:00').replace(day=1) - timedelta(days=1)).replace(day=1) }}"
     end: "{{ today_at('00:00').replace(day=1) }}"
 ```
 
-**Next 4 pm**: 24 hours, from the last 4 pm until the next 4 pm. If it is not yet 4 pm today, the period runs from 4 pm yesterday to 4 pm today. If it is at or after 4 pm today, the period runs from 4 pm today to 4 pm tomorrow. When changing the start time, adjust the hour in `today_at()` accordingly.
+**下一个下午 4 点**：24 小时，从上一个下午 4 点到下一个下午 4 点。如果今天还没到下午 4 点，则时间段从昨天下午 4 点到今天下午 4 点。如果今天已到或过了下午 4 点，则时间段从今天下午 4 点到明天下午 4 点。更改开始时间时，请相应地调整 `today_at()` 中的小时。
 
 ```yaml
     end: >-
@@ -249,7 +249,7 @@ Here, last Monday is today at 00:00, minus the current weekday (the weekday is 0
       hours: 24
 ```
 
-**Last 30 days**: ends today at 00:00, lasts 30 days. Easy one.
+**过去 30 天**：在今天 00:00 结束，持续 30 天。很简单。
 
 ```yaml
     end: "{{ today_at('00:00') }}"
@@ -257,7 +257,7 @@ Here, last Monday is today at 00:00, minus the current weekday (the weekday is 0
       days: 30
 ```
 
-**All your history** starts at timestamp = 0, and ends right now.
+**您的全部历史记录**：从时间戳 = 0 开始，到当前时刻结束。
 
 ```yaml
     start: "{{ 0 }}"
@@ -265,5 +265,5 @@ Here, last Monday is today at 00:00, minus the current weekday (the weekday is 0
 ```
 
 {% tip %}
-The `/developer-tools/template` page of your Home Assistant UI can help you check if the values for `start`, `end` or `duration` are correct. If you want to check if your period is right, just click on your component, the `from` and `to` attributes will show the start and end of the period, nicely formatted.
+Home Assistant UI 中的 `/developer-tools/template` 页面可以帮助您检查 `start`、`end` 或 `duration` 的值是否正确。如果您想检查时间段是否正确，只需点击您的组件，`from` 和 `to` 属性将以美观的格式显示时间段的开始和结束。
 {% endtip %}

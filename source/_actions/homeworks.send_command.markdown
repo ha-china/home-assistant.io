@@ -1,42 +1,42 @@
 ---
-title: "Send command"
+title: "发送命令"
 action: homeworks.send_command
 domain: homeworks
-description: "Sends a custom command to a Lutron Homeworks controller."
+description: "向 Lutron Homeworks 控制器发送自定义命令。"
 ---
 
-The **Lutron Homeworks: Send command** action sends a custom command to your Lutron Homeworks controller. You can send a single command or a list of commands.
+**Lutron Homeworks: 发送命令**动作会向你的 Lutron Homeworks 控制器发送自定义命令。你可以发送单条命令或命令列表。
 
-This action does not target an entity. Instead, you provide the controller to send to and the command to send.
+此动作不针对实体（entity）。相反，你需要提供要发送到的控制器以及要发送的命令。
 
-In addition to the [commands supported by the controller](https://assets.lutron.com/a/documents/hwi%20rs232%20protocol.pdf), the special command `DELAY <ms>` is supported, where `<ms>` is the number of milliseconds to wait before continuing.
+除了[控制器支持的命令](https://assets.lutron.com/a/documents/hwi%20rs232%20protocol.pdf)之外，还支持特殊命令 `DELAY <ms>`，其中 `<ms>` 是继续执行前等待的毫秒数。
 
 {% include actions/ui_header.md %}
 
-To send a command from an automation or a script:
+要从自动化（automation）或脚本（script）发送命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Lutron Homeworks: Send command**.
-6. Enter the **Controller ID** and the **Command** to send.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Lutron Homeworks: 发送命令**。
+6. 输入 **控制器 ID** 和要发送的 **命令**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Controller ID:
-  description: The controller to which the command is sent.
+  description: 命令发送到的控制器。
   required: true
 Command:
-  description: The command to send to the controller. This can be a single command or a list of commands.
+  description: 要发送给控制器的命令。可以是单条命令或命令列表。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeworks.send_command`. A basic example looks like this:
+在 YAML 中，此动作写作 `homeworks.send_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,27 +46,26 @@ action: |
     command: "KBP, [02:08:02:01], 1"
 {% endexample %}
 
-This sends a single command to the controller.
+这会向控制器发送一条命令。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 controller_id:
-  description: The controller to which the command is sent.
+  description: 命令发送到的控制器。
   required: true
   type: string
 command:
   description: >
-    The command to send to the controller. This can be a single command
-    or a list of commands. The special command `DELAY <ms>` waits the
-    given number of milliseconds before continuing.
+    要发送给控制器的命令。可以是单条命令或命令列表。特殊命令
+    `DELAY <ms>` 会在继续执行前等待给定的毫秒数。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-To send several commands in sequence, pass a list. The following example sends `KBP`, waits 0.5 seconds, then sends `KBR` to simulate a keypad button press that lasts half a second:
+要按顺序发送多条命令，请传入一个列表。以下示例发送 `KBP`，等待 0.5 秒，然后发送 `KBR`，以模拟持续半秒的键盘按键操作：
 
 {% example %}
 action: |
@@ -83,13 +82,13 @@ action: |
 
 {% include actions/more_examples.md %}
 
-### Automation: Simulate a keypad press at sunset
+### 自动化：在日落时模拟键盘按键
 
-This automation simulates a keypad button press on your Homeworks controller every day at sunset, which you can use to recall a scene programmed on the keypad.
+此自动化每天日落时在你的 Homeworks 控制器上模拟一次键盘按键，你可以用它来调用键盘上已编程的场景。
 
-- **Trigger**: Sunset
-- **Action**: Lutron Homeworks: Send command (press and release the keypad button with a short delay in between)
-  - **Controller**: `homeworks`
+- **触发器**：日落
+- **动作**：Lutron Homeworks: 发送命令（按下并释放键盘按键，中间有短暂延迟）
+  - **控制器**：`homeworks`
 
 {% details "YAML example for recalling evening scene at sunset" %}
 

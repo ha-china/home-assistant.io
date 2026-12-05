@@ -1,41 +1,41 @@
 ---
-title: "Set sound setting"
+title: "设置声音设置"
 action: songpal.set_sound_setting
 domain: songpal
-description: "Changes a sound setting on a Sony Songpal device."
+description: "更改 Sony Songpal 设备上的声音设置。"
 ---
 
-Use this action to change a sound setting on a Sony Songpal device, such as turning night mode on or off. You provide the name of the setting and the value you want to set.
+使用此动作更改 Sony Songpal 设备上的声音设置，例如开启或关闭夜间模式。您需要提供设置的名称以及要设置的值。
 
-This is handy in an automation to switch on night mode on your soundbar in the evening so late-night viewing stays quiet, for example.
+这在自动化中非常实用，例如在晚上自动打开回音壁的夜间模式，让深夜观影保持安静。
 
 {% include actions/ui_header.md %}
 
-To change a sound setting from an automation or a script:
+要从自动化或脚本中更改声音设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Songpal device you want to change.
-6. From the actions shown for that target, select **Set sound setting**.
-7. Enter the **Name** of the setting and the **Value** to set.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要更改的 Songpal 设备。
+6. 从该目标显示的动作中，选择 **Set sound setting**。
+7. 输入设置的 **Name** 以及要设置的 **Value**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Name:
-  description: The name of the setting to change.
+  description: 要更改的设置的名称。
   required: true
 Value:
-  description: The value to set.
+  description: 要设置的值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `songpal.set_sound_setting`. A basic example looks like this:
+在 YAML 中，此动作引用为 `songpal.set_sound_setting`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,45 +47,45 @@ action: |
     value: "on"
 {% endexample %}
 
-This turns on night mode on `media_player.soundbar`.
+这会开启 `media_player.soundbar` 上的夜间模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
   description: >
-    The name of the setting to change.
+    要更改的设置的名称。
   required: true
   type: string
 value:
   description: >
-    The value to set.
+    要设置的值。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- To list the available settings and their possible values, use the [`songpal sound`](https://github.com/rytilahti/python-songpal#sound-settings) command from the python-songpal library.
+- 要列出可用的设置及其可能的值，请使用 python-songpal 库中的 [`songpal sound`](https://github.com/rytilahti/python-songpal#sound-settings) 命令。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn on night mode in the evening
+### 自动化：在晚上开启夜间模式
 
-In the evening, switch on night mode on your soundbar so late-night viewing stays quiet.
+在晚上，打开回音壁上的夜间模式，让深夜观影保持安静。
 
-- **Trigger**: Time
-  - **At time**: `22:00`
-- **Action**: Sony Songpal: Sets sound setting
-  - **Target**: Soundbar
-  - **Name**: `nightMode`
-  - **Value**: `on`
+- **触发器**：时间
+  - **时间**：`22:00`
+- **动作**：Sony Songpal：设置声音设置
+  - **目标**：回音壁
+  - **Name**：`nightMode`
+  - **Value**：`on`
 
-{% details "YAML example for turning on night mode" %}
+{% details "开启夜间模式的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,41 +1,41 @@
 ---
-title: "Unlock lock"
+title: "解锁门锁"
 action: lock.unlock
 domain: lock
-description: "Unlocks one or more locks."
+description: "解锁一个或多个门锁。"
 related_actions:
   - lock.lock
   - lock.open
 ---
 
-The **Unlock lock** action lets you release a lock from an automation or script. Use it when you want Home Assistant to let someone in, prepare for an arrival, or remove one step from an emergency exit path.
+**解锁门锁（Unlock lock）** 动作可让您从自动化或脚本中释放门锁。当您希望 Home Assistant 让人进门、为到家做好准备，或从紧急逃生路径中减少一个步骤时，可以使用它。
 
-The difference between **Unlock lock** and [Open lock](/actions/lock.open/) is that **Unlock lock** only changes the lock to the unlocked state, while **Open lock** unlatches the door on locks that support that feature. If you want to unlock the door but not unlatch it, use **Unlock lock**. If you want the door ready to push open right away, use [Open lock](/actions/lock.open/).
+**解锁门锁** 与 [打开门锁](/actions/lock.open/) 的区别在于：**解锁门锁** 只会将门锁变为已解锁状态，而 **打开门锁** 会在支持该功能的门锁上打开门闩。如果您想解锁门但不打开门闩，请使用 **解锁门锁**。如果您希望门可以直接推开，请使用 [打开门锁](/actions/lock.open/)。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-6. From the actions shown for that target, select **Unlock lock**.
-7. _Optional_: Enter **Code** if your lock requires one.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择您的门锁所在的区域，例如前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+6. 从该目标显示的动作中，选择 **解锁门锁**。
+7. _可选_：如果您的门锁需要，请输入 **代码**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Code:
-  description: The code to use when unlocking the door, if your lock requires one.
+代码:
+  description: 如果您的门锁需要，解锁门时使用的代码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lock.unlock`. A basic example looks like this:
+在 YAML 中，此动作称为 `lock.unlock`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,9 +44,9 @@ action: |
     entity_id: lock.front_door
 {% endexample %}
 
-This unlocks `lock.front_door`.
+这会解锁 `lock.front_door`。
 
-If your lock requires a code, include it in the `data` section:
+如果您的门锁需要代码，请将其包含在 `data` 部分：
 
 {% example %}
 action: |
@@ -57,37 +57,37 @@ action: |
     code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The code to use when unlocking the door, if your lock requires one.
+    如果您的门锁需要，解锁门时使用的代码。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 注意事项
 
-- Some locks require a code, and others do not.
-- A lock may already have a default code configured by its integration.
-- To release a latch on a supported lock instead of only unlocking it, use [Open](/actions/lock.open/).
+- 有些门锁需要代码，有些则不需要。
+- 门锁的集成可能已经配置了默认代码。
+- 要在支持的门锁上打开门闩而不仅仅是解锁，请使用 [打开](/actions/lock.open/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: unlock the front door when you arrive home
+### 自动化：到家时解锁前门
 
-If you want a smoother arrival, Home Assistant can unlock the front door when you get home. This automation unlocks the door when your person entity changes to home.
+如果您希望到家过程更顺畅，Home Assistant 可以在您到家时解锁前门。此自动化会在您的人员实体变为在家状态时解锁门。
 
-- **Trigger**: State changed
-  - **Entity**: Alex person
-  - **To**: Home
-- **Action**: Unlock lock
-  - **Target**: Front door lock
+- **触发器**：状态变化
+  - **实体**：Alex 人员
+  - **到**：在家
+- **动作**：解锁门锁
+  - **目标**：前门门锁
 
 {% details "YAML example for unlocking the front door on arrival" %}
 
@@ -106,15 +106,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: unlock the front door during a smoke alarm
+### 自动化：烟雾报警时解锁前门
 
-If you want to remove one step during an emergency, Home Assistant can unlock the front door when smoke is detected. This automation unlocks the door as soon as a smoke sensor reports smoke.
+如果您希望在紧急情况下减少一个步骤，Home Assistant 可以在检测到烟雾时解锁前门。此自动化会在烟雾传感器报告烟雾时立即解锁门。
 
-- **Trigger**: State changed
-  - **Entity**: Hall smoke sensor
-  - **To**: Detected
-- **Action**: Unlock lock
-  - **Target**: Front door lock
+- **触发器**：状态变化
+  - **实体**：走廊烟雾传感器
+  - **到**：检测到
+- **动作**：解锁门锁
+  - **目标**：前门门锁
 
 {% details "YAML example for unlocking a door during a smoke alarm" %}
 

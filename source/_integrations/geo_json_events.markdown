@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate GeoJSON feeds into Home Assistant.
+description: 关于如何将 GeoJSON 数据源集成到 Home Assistant 的说明。
 ha_release: 0.79
 ha_domain: geo_json_events
 ---
 
-The **GeoJSON** {% term integration %} lets you ingest events from GeoJSON feeds. It retrieves events from a feed and shows information of those events filtered by distance to Home Assistant's location.
-All entries in the GeoJSON feed must define a `geometry` which typically is a point or polygon with geo coordinates. In addition, this platform will look for a `title` key in the entry's `properties` and use that as the entity's name.
+**GeoJSON** {% term integration %}（集成）允许您从 GeoJSON 数据源中摄取事件。它会从数据源中检索事件，并显示按与 Home Assistant 位置的距离过滤后的事件信息。
+GeoJSON 数据源中的所有条目都必须定义一个 `geometry`，通常是一个包含地理坐标的点或多边形。此外，该平台会在条目的 `properties` 中查找 `title` 键，并将其用作实体的名称。
 
-Entities are generated, updated and removed automatically with each update from the GeoJSON feed. Each entity defines latitude and longitude and will be shown on the map automatically. The distance in kilometers is available as the state of each entity.
+每次从 GeoJSON 数据源更新时，实体都会自动生成、更新和删除。每个实体都定义了纬度和经度，并会自动显示在地图上。以公里为单位的距离可作为每个实体的状态。
 
-The data is updated every 5 minutes.
+数据每 5 分钟更新一次。
 
 {% include integrations/config_flow.md %}
 
-## State attributes
+## 状态属性
 
-The following state attributes are available for each entity in addition to the standard ones:
+除了标准属性之外，每个实体还可以使用以下状态属性：
 
-| Attribute   | Description                                                                         |
+| 属性        | 描述                                                                                |
 |-------------|-------------------------------------------------------------------------------------|
-| latitude    | Latitude of the event.                                                              |
-| longitude   | Longitude of the event.                                                             |
-| source      | `geo_json_events` to be used in conjunction with `geo_location` automation trigger. |
-| external_id | The external ID used in the feed to identify the event in the feed.                 |
+| latitude    | 事件的纬度。                                                                        |
+| longitude   | 事件的经度。                                                                        |
+| source      | `geo_json_events`，可与 `geo_location` 自动化触发器配合使用。                       |
+| external_id | 数据源中用于标识该事件的外部 ID。                                                   |

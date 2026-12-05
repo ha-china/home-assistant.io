@@ -1,38 +1,38 @@
 ---
-title: "Un-bypass zone"
+title: "取消防区旁路"
 action: nx584.unbypass_zone
 domain: nx584
-description: "Removes the bypass from a zone on an NX584 alarm panel."
+description: "移除 NX584 报警主机上某个防区的旁路。"
 related_actions:
   - nx584.bypass_zone
 ---
 
-Use this action to remove the bypass from a zone on your NX584 alarm panel, so the zone is monitored again while the alarm is armed.
+使用此动作移除 NX584 报警主机上某个防区的旁路，使该防区在报警布防后重新受到监控。
 
 {% include actions/ui_header.md %}
 
-To unbypass a zone from an automation or a script:
+要从自动化或脚本中取消某个防区的旁路：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity that has the alarm panel you want to unbypass a zone on.
-6. From the actions shown for that target, under **NX584**, select **Un-bypass zone**.
-7. Set the **Zone** number you want to unbypass.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择包含您要取消旁路的报警主机的区域、楼层、设备、标签或实体。
+6. 在该目标显示的动作中，在 **NX584** 下，选择 **Un-bypass zone**。
+7. 设置您要取消旁路的 **Zone** 编号。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Zone:
-  description: The number of the zone to be unbypassed.
+  description: 要取消旁路的防区编号。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nx584.unbypass_zone`. A basic example looks like this:
+在 YAML 中，此动作引用为 `nx584.unbypass_zone`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,13 +43,13 @@ action: |
     zone: 12
 {% endexample %}
 
-This removes the bypass from zone `12` on the alarm panel.
+这将移除报警主机上防区 `12` 的旁路。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 zone:
-  description: The number of the zone to be unbypassed.
+  description: 要取消旁路的防区编号。
   required: true
   type: integer
 {% endoptions_yaml %}

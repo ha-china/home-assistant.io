@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate your EufyLife Bluetooth device with Home Assistant.
+description: 有关如何将您的 EufyLife 蓝牙设备与 Home Assistant 集成的说明。
 ha_release: '2023.2'
 ha_domain: eufylife_ble
 ---
 
-The **EufyLife** {% term integration %} allows you to integrate Eufy smart scales with Home Assistant.
+**EufyLife** {% term integration %} 集成允许您将 Eufy 智能体重秤与 Home Assistant 集成。
 
-## Supported devices
+## 支持的设备
 
 - [Smart Scale (T9140)](https://service.eufy.com/product-description/a085g000000Nm5FAAS)
 - [Smart Scale A1 (T9120)](https://service.eufy.com/product-description/a08J1000000XqjzIAC)
@@ -18,15 +18,15 @@ The **EufyLife** {% term integration %} allows you to integrate Eufy smart scale
 - [Smart Scale P3 (T9150)](https://service.eufy.com/product-description/a085g000004zMopAAE)
 
 {% note %}
-This integration does not support the Wi-Fi capabilities of the P2, P2 Pro and P3. It can only connect to your smart scale via Bluetooth.
+此集成不支持 P2、P2 Pro 和 P3 的 Wi-Fi 功能。它只能通过蓝牙连接到您的智能体重秤。
 {% endnote %}
 
-## Features
+## 功能
 
-All smart scale models provide a weight sensor entity and a real-time weight sensor entity. The real-time weight entity updates in real time while the scale is taking a weight measurement. The weight entity updates with the final weight value only when the scale is finished taking a weight measurement.
+所有智能体重秤型号都提供一个重量传感器实体（entity）和一个实时重量传感器实体。实时重量实体在体重秤进行重量测量时会实时更新。重量实体仅在体重秤完成重量测量后才会更新为最终重量值。
 
-The Smart Scale P2 Pro additionally provides a heart rate sensor entity that will display the most recent heart rate measurement taken by the scale.
+Smart Scale P2 Pro 还提供一个心率传感器实体，用于显示体重秤最近一次测量的心率。
 
-The EufyLife integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional. Alternatively, follow the steps below to add the integration manually.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，EufyLife 集成将自动发现设备。或者，您可以按照以下步骤手动添加集成。
 
 {% include integrations/config_flow.md %}

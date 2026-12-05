@@ -1,43 +1,43 @@
 ---
-title: "Set input datetime value"
+title: "设置输入日期时间（input datetime）的值"
 action: input_datetime.set_datetime
 domain: input_datetime
-description: "Sets the date and/or time of an input datetime."
+description: "设置输入日期时间的日期和/或时间。"
 related_actions:
   - input_datetime.reload
 ---
 
-Use this action to set the date, the time, or both for one or more input datetimes. An input datetime is a helper you can use in automations and scripts to store a date, a time, or a combination of the two.
+使用此动作可以为一个或多个输入日期时间设置日期、时间，或两者同时设置。输入日期时间是一种辅助元素（helper），你可以在自动化和脚本中使用它来存储日期、时间，或两者的组合。
 
 {% include actions/ui_header.md %}
 
-To set an input datetime from an automation or a script:
+要从自动化或脚本中设置输入日期时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input datetime you want to set.
-6. From the actions shown for that target, under **Input datetime**, select **Set input datetime value**.
-7. Enter a **Date**, a **Time**, or both, depending on what the helper stores.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在创建新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你想要设置的输入日期时间。
+6. 在该目标显示的动作中，在 **输入日期时间** 下，选择 **设置输入日期时间的值**。
+7. 根据辅助元素存储的内容，输入 **日期**、**时间**，或两者都输入。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Date:
-  description: The target date, in the format `YYYY-MM-DD`.
+  description: 目标日期，格式为 `YYYY-MM-DD`。
 Time:
-  description: The target time, in the format `HH:MM:SS`.
+  description: 目标时间，格式为 `HH:MM:SS`。
 Date & time:
-  description: The target date and time, in the format `YYYY-MM-DD HH:MM:SS`.
+  description: 目标日期和时间，格式为 `YYYY-MM-DD HH:MM:SS`。
 Timestamp:
-  description: The target date and time, expressed as a UNIX timestamp.
+  description: 目标日期和时间，以 UNIX 时间戳表示。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_datetime.set_datetime`. A basic example looks like this:
+在 YAML 中，此动作称为 `input_datetime.set_datetime`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,37 +48,37 @@ action: |
     time: "05:30:00"
 {% endexample %}
 
-This sets the time of the `input_datetime.alarm_clock` helper to `05:30:00`.
+这会将 `input_datetime.alarm_clock` 辅助元素的时间设置为 `05:30:00`。
 
-### Options in YAML
+### YAML 中的选项
 
-You must provide at least one of `date`, `time`, `datetime`, or `timestamp`.
+你必须至少提供 `date`、`time`、`datetime` 或 `timestamp` 中的一项。
 
 {% options_yaml %}
 date:
-  description: The target date, in the format `YYYY-MM-DD`.
+  description: 目标日期，格式为 `YYYY-MM-DD`。
   required: false
   type: string
 time:
-  description: The target time, in the format `HH:MM:SS`.
+  description: 目标时间，格式为 `HH:MM:SS`。
   required: false
   type: string
 datetime:
-  description: The target date and time, in the format `YYYY-MM-DD HH:MM:SS`.
+  description: 目标日期和时间，格式为 `YYYY-MM-DD HH:MM:SS`。
   required: false
   type: string
 timestamp:
-  description: The target date and time, expressed as a UNIX timestamp.
+  description: 目标日期和时间，以 UNIX 时间戳表示。
   required: false
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Use `date` and `time` together, or use `datetime` or `timestamp` on their own, to set both the date and the time in a single call.
-- The value you set must match what the helper stores. A date-only helper accepts a date, a time-only helper accepts a time, and a helper that stores both accepts either both fields or a single `datetime` or `timestamp` value.
+- 将 `date` 和 `time` 一起使用，或者单独使用 `datetime` 或 `timestamp`，可以在一次调用中同时设置日期和时间。
+- 你设置的值必须与辅助元素存储的内容匹配。仅存储日期的辅助元素接受日期，仅存储时间的辅助元素接受时间，而同时存储两者的辅助元素则接受两个字段，或单个 `datetime` 或 `timestamp` 值。
 
 {% include actions/try_it.md %}
 

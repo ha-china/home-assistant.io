@@ -1,45 +1,45 @@
 ---
-title: "Discharge"
+title: "放电"
 action: indevolt.discharge
 domain: indevolt
-description: "Starts discharging an Indevolt battery until the target state of charge is reached."
+description: "开始对 Indevolt 电池放电，直到达到目标荷电状态。"
 related_actions:
   - indevolt.charge
 ---
 
-Use this action to start discharging one or more Indevolt batteries with a set maximum power until the target state of charge is reached. Each device switches to real-time control mode if needed.
+使用此动作可以让一台或多台 Indevolt 电池以设定的最大功率开始放电，直到达到目标荷电状态。如有需要，每台设备会切换到实时控制模式。
 
 {% include actions/ui_header.md %}
 
-To start discharging from an automation or a script:
+要从自动化或脚本中开始放电：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Indevolt: Discharge**.
-6. Select the Indevolt devices in the **Device(s)** field, then set the **Target SOC** and **Max. power**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Indevolt: Discharge**。
+6. 在 **设备** 字段中选择 Indevolt 设备，然后设置 **目标 SOC** 和 **最大功率**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you select the Indevolt devices through the **Device(s)** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在 UI 中，您需要通过 **设备** 字段选择 Indevolt 设备，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device(s):
-  description: The Indevolt devices to start discharging.
+  description: 要开始放电的 Indevolt 设备。
   required: true
 Target SOC:
-  description: The target state of charge, as a percentage. Discharging stops when it is reached.
+  description: 目标荷电状态，以百分比表示。达到该值时放电停止。
   required: true
 Max. power:
-  description: The maximum discharging power, in watts.
+  description: 最大放电功率，单位为瓦特。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `indevolt.discharge`. A basic example looks like this:
+在 YAML 中，此动作写作 `indevolt.discharge`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,23 +50,22 @@ action: |
     power: 800
 {% endexample %}
 
-This discharges the battery at up to 800 watts until it reaches 10%.
+这会以最高 800 瓦特的功率对电池放电，直到达到 10%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Indevolt devices to start discharging.
+  description: 要开始放电的 Indevolt 设备。
   required: true
   type: [string, list]
 target_soc:
   description: >
-    The target state of charge, as a percentage from 0 to 100. Discharging
-    stops when it is reached.
+    目标荷电状态，以 0 到 100 的百分比表示。达到该值时放电停止。
   required: true
   type: integer
 power:
-  description: The maximum discharging power, in watts, from 0 to 2400.
+  description: 最大放电功率，单位为瓦特，取值范围为 0 到 2400。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -75,17 +74,17 @@ power:
 
 {% include actions/more_examples.md %}
 
-### Automation: discharge the battery during evening peak to avoid grid draw
+### 自动化：在晚高峰期间放电以避免从电网取电
 
-When the evening peak tariff window starts and the battery has enough charge, discharge the battery to cover home consumption and avoid drawing expensive and carbon-intensive peak-time grid electricity.
+当晚高峰电价时段开始且电池电量充足时，对电池放电以覆盖家庭用电，从而避免在电价高、碳排放高的高峰时段从电网取电。
 
-- **Trigger**: Time: 17:00
-- **Condition**: Numeric state
-  - **Entity**: Indevolt battery soc
-  - **Above**: `30`
-- **Action**: Indevolt: Discharge (at 800 watts to 20 % SOC)
+- **触发器**：时间：17:00
+- **条件**：数值状态
+  - **实体**：Indevolt 电池 soc
+  - **高于**：`30`
+- **动作**：Indevolt: Discharge（以 800 瓦特放电至 20% SOC）
 
-{% details "YAML example for discharging battery during evening peak" %}
+{% details "晚高峰期间电池放电的 YAML 示例" %}
 
 {% example %}
 automation: |

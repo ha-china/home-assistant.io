@@ -1,33 +1,32 @@
 ---
-description: Instructions on how to set up automatic alerts within Home Assistant.
+description: 有关如何在 Home Assistant 中设置自动警报的说明。
 ha_release: 0.38
 ha_domain: alert
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Alert** {% term integration %} is designed to notify you when problematic issues arise.
-For example, if the garage door is left open, the `alert` integration can be used
-to remind you of this by sending you repeating notifications at customizable
-intervals. This is also used for low battery sensors,
-water leak sensors, or any condition that may need your attention.
+**警报** {% term integration %} 旨在当出现问题时通知您。
+例如，如果车库门保持敞开，`alert` 集成可用于通过以可自定义的
+间隔向您发送重复通知来提醒您此事。这也用于低电量传感器、
+漏水传感器，或任何可能需要您关注的状况。
 
-Alerts will add an entity to the front end.
-This entity allows you to silence an alert until it is resolved and has three
-possible states:
+警报会向仪表盘添加一个实体。
+此实体允许您将警报静默，直到它被解决，并具有三种
+可能的状态：
 
-| State  | Description                                                  |
+| 状态  | 描述                                                  |
 | ------ | ------------------------------------------------------------ |
-| `idle` | The condition for the alert is false.                        |
-| `on`   | The condition for the alert is true.                         |
-| `off`  | The condition for the alert is true but it was acknowledged. |
+| `idle` | 警报的条件为假。                        |
+| `on`   | 警报的条件为真。                         |
+| `off`  | 警报的条件为真，但已被确认。 |
 
-### Basic example
+### 基本示例
 
-The `alert` integration uses any of the `notification` integrations. To
-set up the `alert` integration, first, you must set up a [notification integration](/integrations/notify).
-Then, add the following to your {% term "`configuration.yaml`" %} file.
+`alert` 集成使用任意 `notification` 集成。要
+设置 `alert` 集成，首先，您必须设置一个[通知集成](/integrations/notify)。
+然后，将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -48,79 +47,78 @@ alert:
 
 {% configuration %}
 name:
-  description: The friendly name of the alert.
+  description: 警报的友好名称。
   required: true
   type: string
 entity_id:
-  description: The ID of the entity to watch.
+  description: 要监视的实体的 ID。
   required: true
   type: string
 title:
   description: >
-    A title to be used for the notification if the notifier supports it
-    with [template](/docs/templating/) support.
+    用于通知的标题（如果通知器支持，并具有
+    [模板](/docs/templating/)支持）。
   required: false
   type: template
 state:
-  description: The problem condition for the entity.
+  description: 实体的问题条件。
   required: false
   type: string
   default: on
 repeat:
   description: >
-    Number of minutes before the notification should be repeated.
-    Can be either a number or a list of numbers.
+    在重复通知之前等待的分钟数。
+    可以是单个数字或数字列表。
   required: true
   type: [integer, list]
 can_acknowledge:
-  description: Control whether the notification can be acknowledged; set to `false` if the alert should not be acknowledgeable.
+  description: 控制通知是否可以被确认；如果警报不应可确认，则设置为 `false`。
   required: false
   type: boolean
   default: true
 skip_first:
   description: >
-    Controls whether the notification should be
-    sent immediately or after the first delay.
+    控制通知应立即发送还是在第一次延迟之后发送。
   required: false
   type: boolean
   default: false
 message:
   description: >
-    A message to be sent after an alert transitions from `idle` to `on`
-    with [template](/docs/templating/) support.
+    在警报从 `idle` 转换为 `on` 之后要发送的消息，
+    具有[模板](/docs/templating/)支持。
   required: false
   type: template
 done_message:
   description: >
-    A message sent after an alert transitions from `on` or `off` to `idle` with
-    [template](/docs/templating/) support. Is only sent if an alert notification
-    was sent for transitioning from `idle` to `on`.
+    在警报从 `on` 或 `off` 转换为 `idle` 之后发送的消息，
+    具有[模板](/docs/templating/)支持。只有在从 `idle` 转换为 `on`
+    时发送过警报通知的情况下才会发送。
   required: false
   type: template
 notifiers:
-  description: "List of `notification` integrations to use for alerts."
+  description: "用于警报的 `notification` 集成列表。"
   required: false
   type: list
 data:
-  description: "Dictionary of extra parameters to send to the notifier."
+  description: "要发送给通知器的额外参数字典。"
   required: false
   type: list  
 {% endconfiguration %}
 
-In this example, the garage door status (`input_boolean.garage_door`) is watched
-and this alert will be triggered when its status is equal to `on`.
-This indicates that the door has been opened. Because the `skip_first` option
-was set to `true`, the first notification will not be delivered immediately.
-However, every 30 minutes, a notification will be delivered until either
-`input_boolean.garage_door` no longer has a state of `on` or until the alert is
-acknowledged using the Home Assistant frontend.
+在此示例中，监视车库门状态（`input_boolean.garage_door`），
+当其状态等于 `on` 时，将触发此警报。
+这表明门已被打开。因为 `skip_first` 选项
+被设置为 `true`，第一条通知不会立即发送。
+但是，每 30 分钟会发送一条通知，直到
+`input_boolean.garage_door` 不再处于 `on` 状态，或直到警报
+通过 Home Assistant 仪表盘被确认为止。
 
-For notifiers that require other parameters (such as `twilio_sms` which requires
-you specify a `target` parameter when sending the notification), you can use the
-`group` notification to wrap them for an alert.
-Simply create a `group` notification type with a single notification member
-(such as `twilio_sms`) specifying the required parameters other than `message`
-provided by the `alert` integration:
+对于需要其他参数的通知器（例如 `twilio_sms`，它在发送通知时
+需要您指定 `target` 参数），您可以使用 `group` 通知将其包装，
+以供警报使用。
+只需创建一个 `group` 通知类型，其中包含单个通知成员
+（例如 `twilio_sms`），并指定除 `alert` 集成提供的 `message` 之外的
+必需参数：
 
 ```yaml
 - platform: group
@@ -144,15 +142,14 @@ alert:
       - john_phone_sms
 ```
 
-### Complex alert criteria
+### 复杂的警报条件
 
-By design, the `alert` integration only handles very simple criteria for firing.
-That is, it only checks if a single entity's state is equal to a value. At some
-point, it may be desirable to have an alert with a more complex criteria.
-Possibly, when a battery percentage falls below a threshold. Maybe you want to
-disable the alert on certain days. Maybe the alert firing should depend on more
-than one input. For all of these situations, it is best to use the alert in
-conjunction with a `Template Binary Sensor`. The following example does that.
+按照设计，`alert` 集成只处理非常简单的触发条件。
+也就是说，它只检查单个实体的状态是否等于某个值。在某些情况下，
+可能希望拥有具有更复杂条件的警报。
+例如，当电池百分比低于某个阈值时。也许您想在某些日期
+禁用警报。也许警报的触发应取决于多个输入。对于所有这些情况，
+最好将警报与 `Template Binary Sensor` 结合使用。以下示例就是这样做的。
 
 
 ```yaml
@@ -173,16 +170,16 @@ alert:
 ```
 
 
-This example will begin firing as soon as the entity `sensor.motion`'s `battery`
-attribute falls below 15. It will continue to fire until the battery attribute
-raises above 15 or the alert is acknowledged on the frontend.
+此示例将在实体 `sensor.motion` 的 `battery`
+属性低于 15 时立即开始触发。它将继续触发，直到电池属性
+高于 15，或警报在仪表盘上被确认。
 
-### Dynamic notification delay times
+### 动态通知延迟时间
 
-It may be desirable to have the delays between alert notifications dynamically
-change as the alert continues to fire. This can be done by setting the `repeat`
-configuration key to a list of numbers rather than a single number.
-Altering the first example would look like the following.
+可能希望随着警报持续触发，警报通知之间的延迟动态
+变化。这可以通过将 `repeat` 配置键设置为数字列表
+而不是单个数字来实现。
+修改第一个示例将如下所示。
 
 ```yaml
 # Example configuration.yaml entry
@@ -202,19 +199,16 @@ alert:
       - kristens_phone
 ```
 
-Now the first message will be sent after a 15 minute delay, the second will be
-sent 30 minutes after that, and a 60 minute delay will fall between every
-following notification.
-For example, if the garage door opens at 2:00, a notification will be
-sent at 2:15, 2:45, 3:45, 4:45, and so on, continuing every 60 minutes.
+现在第一条消息将在 15 分钟延迟后发送，第二条将在
+30 分钟后发送，之后每一条后续通知之间将间隔 60 分钟。
+例如，如果车库门在 2:00 打开，通知将
+在 2:15、2:45、3:45、4:45 等时间发送，之后每 60 分钟持续发送。
 
-### Message templates
+### 消息模板
 
-It may be desirable to have the alert notifications include information
-about the state of the entity. [Templates][template]
-can be used in the message or name of the alert to make it more relevant.
-The following will show for a plant how to include the problem `attribute`
-of the entity.
+可能希望警报通知包含有关实体状态的信息。
+[模板][template]可用于消息或警报名称中，使其更具相关性。
+以下示例展示了如何为植物包含实体的有问题 `attribute`。
 
 
 ```yaml
@@ -235,12 +229,12 @@ alert:
 ```
 
 
-The resulting message could be `Plant Officeplant needs help (moisture low)`.
+生成的消息可能是 `Plant Officeplant needs help (moisture low)`。
 
-### Additional parameters for notifiers
+### 通知器的额外参数
 
-Some notifiers support more parameters (e.g., to set text color or action
-  buttons). These can be supplied via the `data` parameter:
+某些通知器支持更多参数（例如，设置文字颜色或操作
+按钮）。这些可以通过 `data` 参数提供：
 
 ```yaml
 # Example configuration.yaml entry
@@ -264,11 +258,11 @@ alert:
       - frank_telegram
 ```
 
-This particular example relies on the `inline_keyboard` functionality of
-Telegram, where the user is presented with buttons to execute certain actions.
+这个特定的示例依赖于 Telegram 的 `inline_keyboard` 功能，
+用户会看到用于执行特定操作的按钮。
 
-Based on the example above you can make an automation to stop further messages,
-but you will still receive the done message.
+基于上面的示例，您可以创建一个自动化来停止后续消息，
+但您仍然会收到完成消息。
 
 ```yaml
 - alias: "Telegram callback to stop alerts for garage door"
@@ -283,7 +277,7 @@ but you will still receive the done message.
         entity_id: alert.garage_door
 ```
 
-Notifications sent to Home Assistant Companion apps support [replacing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) and [clearing](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing) notifications. To use these functions with alerts, set a `tag` in the message data, send `clear_notification` as the `done_message`, and use `mobile_app_*` as the notifier:
+发送到 Home Assistant Companion 应用的通知支持[替换](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing)和[清除](https://companion.home-assistant.io/docs/notifications/notifications-basic/#replacing)通知。要在警报中使用这些功能，请在消息数据中设置 `tag`，将 `clear_notification` 作为 `done_message` 发送，并使用 `mobile_app_*` 作为通知器：
 
 ```yaml
 alert:
@@ -306,23 +300,23 @@ alert:
 
 {% include integrations/actions.md %}
 
-## Alert automation examples
+## 警报自动化示例
 
-Alerts keep reminding you until a problem is solved. With the alert actions, you decide when those reminders stop and start again.
+警报会持续提醒您，直到问题得到解决。借助警报动作，您可以决定何时停止这些提醒以及何时重新开始。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: acknowledge an alert from a phone notification
+### 自动化：从手机通知确认警报
 
-Your alert sends a notification with an **Acknowledge** button to your phone. When you select the button, this automation acknowledges the alert, so you don't get more reminders.
+您的警报会向手机发送一条带有**确认**按钮的通知。当您选择该按钮时，此自动化会确认警报，这样您就不会再收到更多提醒。
 
-- **Trigger**: Manual event received
-  - **Event type**: `mobile_app_notification_action`
-  - **Event data**: `action: ACKNOWLEDGE_GARAGE`
-- **Action**: Alert: Turn off
-  - **Target**: Garage door alert
+- **触发器**：收到手动事件
+  - **事件类型**：`mobile_app_notification_action`
+  - **事件数据**：`action: ACKNOWLEDGE_GARAGE`
+- **动作**：警报：关闭
+  - **目标**：车库门警报
 
-{% details "YAML example for acknowledging an alert from a phone notification" %}
+{% details "从手机通知确认警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -340,17 +334,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn the alert back on when you leave
+### 自动化：离开时重新开启警报
 
-You acknowledged the garage door alert while you were home. When you leave, you want reminders again if the door is still open.
+当您在家时确认了车库门警报。当您离开时，如果门仍然敞开，您希望再次收到提醒。
 
-- **Trigger**: Zone left
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: Alert: Turn on
-  - **Target**: Garage door alert
+- **触发器**：离开地理位置区域
+  - **目标**：您
+  - **地理位置区域**：家
+- **动作**：警报：开启
+  - **目标**：车库门警报
 
-{% details "YAML example for turning an alert back on when you leave" %}
+{% details "离开时重新开启警报的 YAML 示例" %}
 
 {% example %}
 automation: |

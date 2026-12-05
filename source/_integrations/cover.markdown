@@ -1,168 +1,168 @@
 ---
-description: Instructions on how to integrate covers into Home Assistant.
+description: 关于如何将卷帘（cover）集成到 Home Assistant 的说明。
 ha_release: 0.27
 ha_domain: cover
 related:
   - docs: /docs/configuration/customizing-entities/
-    title: Customizing devices
+    title: 自定义设备
   - docs: /dashboards/
-    title: Dashboard
+    title: 仪表盘
 ---
 
-Home Assistant can give you an interface to control covers such as roller shutters, blinds, and garage doors.
+Home Assistant 可以为您提供一个界面，用于控制卷帘、百叶窗和车库门等遮盖物（cover）。
 
 {% include integrations/building_block_integration.md %}
 
-## Cover states
+## 卷帘状态
 
-A cover can have the following states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+卷帘可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储该状态时所用的状态值。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态值。
 
-- **Opening** (`opening`): The cover is in the process of opening to reach a set position.
-- **Open** (`open`): The cover has reached the open position.
-- **Closing** (`closing`): The cover is in the process of closing to reach a set position.
-- **Closed** (`closed`): The cover has reached the closed position.
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **正在打开**（`opening`）：卷帘正在打开以到达设定位置。
+- **已打开**（`open`）：卷帘已到达打开位置。
+- **正在关闭**（`closing`）：卷帘正在关闭以到达设定位置。
+- **已关闭**（`closed`）：卷帘已到达关闭位置。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-The device class of a cover determines the icon shown for each state. The state labels are the same for all device classes.
+卷帘的设备类型决定了每种状态所显示的图标。所有设备类型的状态标签都是相同的。
 
-## Device class
+## 设备类型
 
-The device class tells Home Assistant what kind of cover an entity is, such as a garage door or curtains. Home Assistant uses the device class to choose the icon and the arrows on the open and close buttons. In the more info dialog, it chooses the drawing of the cover. For example, a cover with the **Garage** device class shows a garage door. Doors, windows, dampers, and covers without a device class show a plain panel. When you control the tilt of a cover, the dialog shows slats for every device class. The device class also decides where you can use the cover, such as in triggers and conditions, in [Assist](/voice_control/), on the [Security dashboard](/dashboards/dashboards/#security-dashboard), or in voice assistants. If a cover doesn't show up where you expect it, check its device class.
+设备类型（device class）告诉 Home Assistant 一个实体是哪种卷帘，例如车库门或窗帘。Home Assistant 使用设备类型来选择图标以及打开和关闭按钮上的箭头。在更多信息对话框中，它会据此选择卷帘的图形。例如，具有 **Garage** 设备类型的卷帘会显示车库门。门、窗、风阀以及没有设备类型的卷帘会显示一个普通面板。当您控制卷帘的倾斜角度时，对话框会为每种设备类型显示叶片。设备类型还决定了您可以在哪里使用该卷帘，例如在触发器和条件中、在 [Assist](/voice_control/) 中、在[安全仪表盘](/dashboards/dashboards/#security-dashboard)上，或在语音助手中。如果卷帘没有出现在您期望的位置，请检查它的设备类型。
 
-The integration that provides the cover sets the device class. When you create a cover yourself with a [template helper](/integrations/template/), you choose the device class.
+提供该卷帘的集成会设置设备类型。当您使用[模板辅助元素](/integrations/template/)自行创建卷帘时，由您选择设备类型。
 
-### Device classes in automations and templates
+### 自动化和模板中的设备类型
 
-- Automations: Most device classes have their own triggers and conditions, such as [Garage door opened](/triggers/garage_door.opened/). Of your covers, these triggers and conditions only list the ones with that device class. The list below shows the triggers and conditions of each device class. Dampers and covers without a device class have none.
-- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `garage`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+- 自动化：大多数设备类型都有自己的触发器和条件，例如[车库门已打开](/triggers/garage_door.opened/)。在您的卷帘中，这些触发器和条件只会列出具有该设备类型的卷帘。下面的列表显示了每种设备类型的触发器和条件。风阀和没有设备类型的卷帘则没有。
+- 模板：设备类型是实体的 `device_class` 属性。请使用存储的值，例如 `garage`。例如，您可以[按设备类型查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
 
-### List of available device classes
+### 可用设备类型列表
 
-A cover without a device class is a generic cover and shows {% icon "mdi:dock-top" %}.
+没有设备类型的卷帘是通用卷帘，显示 {% icon "mdi:dock-top" %}。
 
-Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it. The icons show an open cover. If the device class has its own triggers and conditions, they're listed below the item.
+每一项都显示了您在 Home Assistant 界面中看到的名称，其后是 Home Assistant 存储该设备类型时所用的值。图标显示的是打开状态的卷帘。如果该设备类型有自己的触发器和条件，它们会列在该项下方。
 
-- {% icon "mdi:awning" %} **Awning** (`awning`): An awning, such as an exterior retractable window, door, or patio cover.
-  - Triggers: [Awning closed](/triggers/cover.awning_closed/), [Awning opened](/triggers/cover.awning_opened/)
-  - Conditions: [Awning is closed](/conditions/cover.awning_is_closed/), [Awning is open](/conditions/cover.awning_is_open/)
-- {% icon "mdi:blinds-horizontal" %} **Blind** (`blind`): Blinds, which are linked slats that expand or collapse to cover an opening or may be tilted to partially cover an opening, such as window blinds.
-  - Triggers: [Blind closed](/triggers/cover.blind_closed/), [Blind opened](/triggers/cover.blind_opened/)
-  - Conditions: [Blind is closed](/conditions/cover.blind_is_closed/), [Blind is open](/conditions/cover.blind_is_open/)
-- {% icon "mdi:curtains" %} **Curtain** (`curtain`): Curtains or drapes, which are often fabric hung above a window or door that can be drawn open.
-  - Triggers: [Curtain closed](/triggers/cover.curtain_closed/), [Curtain opened](/triggers/cover.curtain_opened/)
-  - Conditions: [Curtain is closed](/conditions/cover.curtain_is_closed/), [Curtain is open](/conditions/cover.curtain_is_open/)
-- {% icon "mdi:circle" %} **Damper** (`damper`): A mechanical damper that reduces airflow, sound, or light.
-- {% icon "mdi:door-open" %} **Door** (`door`): A door that provides access to an area.
-  - Triggers: [Door closed](/triggers/door.closed/), [Door opened](/triggers/door.opened/)
-  - Conditions: [Door is closed](/conditions/door.is_closed/), [Door is open](/conditions/door.is_open/)
-- {% icon "mdi:garage-open" %} **Garage** (`garage`): A garage door that provides access to a garage. Under **Show as**, this type is called **Garage door**.
-  - Triggers: [Garage door closed](/triggers/garage_door.closed/), [Garage door opened](/triggers/garage_door.opened/)
-  - Conditions: [Garage door is closed](/conditions/garage_door.is_closed/), [Garage door is open](/conditions/garage_door.is_open/)
-- {% icon "mdi:gate-open" %} **Gate** (`gate`): A gate. Gates are found outside of a structure and are typically part of a fence.
-  - Triggers: [Gate closed](/triggers/gate.closed/), [Gate opened](/triggers/gate.opened/)
-  - Conditions: [Gate is closed](/conditions/gate.is_closed/), [Gate is open](/conditions/gate.is_open/)
-- {% icon "mdi:roller-shade" %} **Shade** (`shade`): Shades, which are a continuous plane of material or connected cells that expand or collapse over an opening, such as window shades.
-  - Triggers: [Shade closed](/triggers/cover.shade_closed/), [Shade opened](/triggers/cover.shade_opened/)
-  - Conditions: [Shade is closed](/conditions/cover.shade_is_closed/), [Shade is open](/conditions/cover.shade_is_open/)
-- {% icon "mdi:window-shutter-open" %} **Shutter** (`shutter`): Shutters, which are linked slats that can be raised or lowered to cover an opening, such as window or door roller shutters. Some shutters, for example, some indoor or exterior window shutters, swing out or in to cover an opening or may be tilted to provide partial cover.
-  - Triggers: [Shutter closed](/triggers/cover.shutter_closed/), [Shutter opened](/triggers/cover.shutter_opened/)
-  - Conditions: [Shutter is closed](/conditions/cover.shutter_is_closed/), [Shutter is open](/conditions/cover.shutter_is_open/)
-- {% icon "mdi:window-open-variant" %} **Window** (`window`): A physical window that opens and closes or may tilt.
-  - Triggers: [Window closed](/triggers/window.closed/), [Window opened](/triggers/window.opened/)
-  - Conditions: [Window is closed](/conditions/window.is_closed/), [Window is open](/conditions/window.is_open/)
+- {% icon "mdi:awning" %} **Awning**（`awning`）：遮阳篷，例如窗户、门或露台的外部可伸缩遮篷。
+  - 触发器：[遮阳篷已关闭](/triggers/cover.awning_closed/)、[遮阳篷已打开](/triggers/cover.awning_opened/)
+  - 条件：[遮阳篷处于关闭状态](/conditions/cover.awning_is_closed/)、[遮阳篷处于打开状态](/conditions/cover.awning_is_open/)
+- {% icon "mdi:blinds-horizontal" %} **Blind**（`blind`）：百叶窗，由相互连接的叶片组成，可以展开或收起以遮盖开口，也可以倾斜以部分遮盖开口，例如窗户百叶窗。
+  - 触发器：[百叶窗已关闭](/triggers/cover.blind_closed/)、[百叶窗已打开](/triggers/cover.blind_opened/)
+  - 条件：[百叶窗处于关闭状态](/conditions/cover.blind_is_closed/)、[百叶窗处于打开状态](/conditions/cover.blind_is_open/)
+- {% icon "mdi:curtains" %} **Curtain**（`curtain`）：窗帘或帷幔，通常是悬挂在窗户或门上方、可以拉开的织物。
+  - 触发器：[窗帘已关闭](/triggers/cover.curtain_closed/)、[窗帘已打开](/triggers/cover.curtain_opened/)
+  - 条件：[窗帘处于关闭状态](/conditions/cover.curtain_is_closed/)、[窗帘处于打开状态](/conditions/cover.curtain_is_open/)
+- {% icon "mdi:circle" %} **Damper**（`damper`）：用于减少气流、声音或光线的机械风阀。
+- {% icon "mdi:door-open" %} **Door**（`door`）：提供进入某个区域通道的门。
+  - 触发器：[门已关闭](/triggers/door.closed/)、[门已打开](/triggers/door.opened/)
+  - 条件：[门处于关闭状态](/conditions/door.is_closed/)、[门处于打开状态](/conditions/door.is_open/)
+- {% icon "mdi:garage-open" %} **Garage**（`garage`）：提供进入车库通道的车库门。在 **Show as** 下，此类型称为 **Garage door**。
+  - 触发器：[车库门已关闭](/triggers/garage_door.closed/)、[车库门已打开](/triggers/garage_door.opened/)
+  - 条件：[车库门处于关闭状态](/conditions/garage_door.is_closed/)、[车库门处于打开状态](/conditions/garage_door.is_open/)
+- {% icon "mdi:gate-open" %} **Gate**（`gate`）：大门。大门位于建筑物外部，通常是围栏的一部分。
+  - 触发器：[大门已关闭](/triggers/gate.closed/)、[大门已打开](/triggers/gate.opened/)
+  - 条件：[大门处于关闭状态](/conditions/gate.is_closed/)、[大门处于打开状态](/conditions/gate.is_open/)
+- {% icon "mdi:roller-shade" %} **Shade**（`shade`）：卷帘，由连续的材料平面或相互连接的蜂窝组成，可以在开口上方展开或收起，例如窗户卷帘。
+  - 触发器：[卷帘已关闭](/triggers/cover.shade_closed/)、[卷帘已打开](/triggers/cover.shade_opened/)
+  - 条件：[卷帘处于关闭状态](/conditions/cover.shade_is_closed/)、[卷帘处于打开状态](/conditions/cover.shade_is_open/)
+- {% icon "mdi:window-shutter-open" %} **Shutter**（`shutter`）：百叶门，由相互连接的叶片组成，可以升起或降下以遮盖开口，例如窗户或门的卷帘门。有些百叶门，例如某些室内或室外窗户百叶门，会向外或向内摆动以遮盖开口，或者可以倾斜以提供部分遮盖。
+  - 触发器：[百叶门已关闭](/triggers/cover.shutter_closed/)、[百叶门已打开](/triggers/cover.shutter_opened/)
+  - 条件：[百叶门处于关闭状态](/conditions/cover.shutter_is_closed/)、[百叶门处于打开状态](/conditions/cover.shutter_is_open/)
+- {% icon "mdi:window-open-variant" %} **Window**（`window`）：可以打开、关闭或倾斜的物理窗户。
+  - 触发器：[窗户已关闭](/triggers/window.closed/)、[窗户已打开](/triggers/window.opened/)
+  - 条件：[窗户处于关闭状态](/conditions/window.is_closed/)、[窗户处于打开状态](/conditions/window.is_open/)
 
-### Changing the device class of a cover
+### 更改卷帘的设备类型
 
-If a cover shows up as the wrong type, for example as a window instead of a garage door, you can change its device class.
+如果卷帘显示的类型不正确，例如显示为窗户而不是车库门，您可以更改它的设备类型。
 
-You can only change the device class in the UI if the cover has a unique ID. A cover without a unique ID shows a message in its entity settings instead. For such a cover, you can change the device class in YAML with [customization](/docs/configuration/customizing-entities/#customizing-an-entity-in-yaml).
+只有当卷帘具有唯一 ID 时，您才能在 UI 中更改设备类型。没有唯一 ID 的卷帘会在其实体设置中显示一条消息来代替。对于这类卷帘，您可以通过[自定义](/docs/configuration/customizing-entities/#customizing-an-entity-in-yaml)在 YAML 中更改设备类型。
 
-1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the cover.
-2. In the top-right corner, select **Settings** {% icon "mdi:cog-outline" %}.
-3. Under **Show as**, select the type that matches your device.
-4. Select **Update**.
-   - Result: The cover shows up as the new type in triggers and dashboards.
+1. 前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 并选择该卷帘。
+2. 在右上角，选择 **Settings** {% icon "mdi:cog-outline" %}。
+3. 在 **Show as** 下，选择与您的设备匹配的类型。
+4. 选择 **Update**。
+   - 结果：该卷帘在触发器和仪表盘中将显示为新类型。
 
-## Controlling a cover in the more info dialog
+## 在更多信息对话框中控制卷帘
 
-The more info dialog shows a drawing of the cover, which is also the control.
-The drawing depends on the [device class](#device-class) of the cover.
+更多信息对话框会显示卷帘的图形，该图形同时也是控制器。
+图形取决于卷帘的[设备类型](#device-class)。
 
-To control a cover in the more info dialog:
+要在更多信息对话框中控制卷帘：
 
-1. On a dashboard, select the cover.
-   - Result: The more info dialog opens.
-2. If the cover has both a position and a tilt position, choose what you want to control.
-   - To move the cover, select **Position** {% icon "mdi:arrow-up-down" %}.
-   - To tilt the slats, select **Tilt position** {% icon "mdi:angle-acute" %}.
-   - The drawing, the buttons, and the favorite positions then control what you selected.
-3. Move the cover with the drawing or the buttons.
-   - To go to a position, select that spot on the drawing.
-   - To move the cover from where it is now, drag on the drawing. While you drag, the dialog shows the new position and the current one.
-   - If the cover can only open and close, drag the handle past halfway and release it. Or select the other half of the drawing. Past halfway, the dialog shows **Opens on release** or **Closes on release**.
-   - You can also select **Open**, **Stop**, or **Close**. The dialog only shows the buttons that the cover supports.
-   - Result: The dialog shows the state, such as **Opening**. Below it, until the cover reaches the position or stops, it shows **Requested** and the position you selected. For example, **Requested 40%**.
-   - If the cover can only open and close, it shows **Requested open** or **Requested closed** instead.
-4. To use a favorite position or tilt position, select the favorite below the buttons.
-   - Favorites are only available for covers that have a unique ID and can be set to a position or tilt position. By default, the favorites are 0%, 25%, 75%, and 100%.
-   - The [cover favorite positions](/dashboards/features/#cover-favorite-positions) and [cover favorite tilt positions](/dashboards/features/#cover-favorite-tilt-positions) card features use the same favorites.
-   - To change the favorites, see [Changing the favorite positions of a cover](#changing-the-favorite-positions-of-a-cover).
+1. 在仪表盘上，选择该卷帘。
+   - 结果：更多信息对话框打开。
+2. 如果卷帘同时具有位置和倾斜位置，请选择您想要控制的内容。
+   - 要移动卷帘，请选择 **Position** {% icon "mdi:arrow-up-down" %}。
+   - 要倾斜叶片，请选择 **Tilt position** {% icon "mdi:angle-acute" %}。
+   - 图形、按钮和常用位置随后将控制您所选的内容。
+3. 使用图形或按钮移动卷帘。
+   - 要到达某个位置，请在图形上选择该位置。
+   - 要从当前位置移动卷帘，请在图形上拖动。拖动时，对话框会显示新位置和当前位置。
+   - 如果卷帘只能打开和关闭，请将手柄拖过一半然后松开。或者选择图形的另一半。超过一半时，对话框会显示 **Opens on release** 或 **Closes on release**。
+   - 您也可以选择 **Open**、**Stop** 或 **Close**。对话框只显示该卷帘支持的按钮。
+   - 结果：对话框显示状态，例如 **Opening**。在其下方，在卷帘到达位置或停止之前，会显示 **Requested** 以及您选择的位置。例如，**Requested 40%**。
+   - 如果卷帘只能打开和关闭，则会显示 **Requested open** 或 **Requested closed**。
+4. 要使用常用位置或常用倾斜位置，请选择按钮下方的常用项。
+   - 常用位置仅适用于具有唯一 ID 且可以设置位置或倾斜位置的卷帘。默认情况下，常用位置为 0%、25%、75% 和 100%。
+   - [卷帘常用位置](/dashboards/features/#cover-favorite-positions)和[卷帘常用倾斜位置](/dashboards/features/#cover-favorite-tilt-positions)卡片功能使用相同的常用位置。
+   - 要更改常用位置，请参阅[更改卷帘的常用位置](#changing-the-favorite-positions-of-a-cover)。
 
-## Changing the favorite positions of a cover
+## 更改卷帘的常用位置
 
-The favorites in the more info dialog let you move a cover to a position or tilt position in one step.
-The [cover favorite positions](/dashboards/features/#cover-favorite-positions) and [cover favorite tilt positions](/dashboards/features/#cover-favorite-tilt-positions) card features use the same favorites.
+更多信息对话框中的常用位置可让您一步将卷帘移动到某个位置或倾斜位置。
+[卷帘常用位置](/dashboards/features/#cover-favorite-positions)和[卷帘常用倾斜位置](/dashboards/features/#cover-favorite-tilt-positions)卡片功能使用相同的常用位置。
 
-Prerequisites:
+前提条件：
 
-- You're an administrator.
-- The cover has a unique ID and can be set to a position or tilt position.
+- 您是管理员。
+- 该卷帘具有唯一 ID，并且可以设置位置或倾斜位置。
 
-To change the favorite positions of a cover:
+要更改卷帘的常用位置：
 
-1. On a dashboard, select the cover.
-   - Result: The more info dialog opens.
-2. If the cover has both a position and a tilt position, select **Position** {% icon "mdi:arrow-up-down" %} or **Tilt position** {% icon "mdi:angle-acute" %}.
-3. Press and hold a favorite, or select the three dots {% icon "mdi:dots-vertical" %} menu > **Edit favorites**.
-4. Add, change, reorder, or delete favorites.
-5. When you're done, select **Exit edit mode** {% icon "mdi:check" %}.
+1. 在仪表盘上，选择该卷帘。
+   - 结果：更多信息对话框打开。
+2. 如果卷帘同时具有位置和倾斜位置，请选择 **Position** {% icon "mdi:arrow-up-down" %} 或 **Tilt position** {% icon "mdi:angle-acute" %}。
+3. 长按一个常用位置，或选择三个点 {% icon "mdi:dots-vertical" %} 菜单 > **Edit favorites**。
+4. 添加、更改、重新排序或删除常用位置。
+5. 完成后，选择 **Exit edit mode** {% icon "mdi:check" %}。
 
-In the three dots {% icon "mdi:dots-vertical" %} menu, you can also do the following:
+在三个点 {% icon "mdi:dots-vertical" %} 菜单中，您还可以执行以下操作：
 
-- To go back to the default favorites, select **Reset favorites**.
-- To use the same favorites for other covers, select **Copy favorites to...**. The other covers must support the same position controls.
+- 要恢复为默认常用位置，请选择 **Reset favorites**。
+- 要将相同的常用位置用于其他卷帘，请选择 **Copy favorites to...**。其他卷帘必须支持相同的位置控制。
 
-## Cover colors on dashboards
+## 仪表盘上的卷帘颜色
 
-On tiles and card features, covers that aren't closed show in blue.
-If your theme sets `state-cover-active-color`, your theme's color is used instead.
+在磁贴和卡片功能上，未关闭的卷帘显示为蓝色。
+如果您的主题设置了 `state-cover-active-color`，则会改用您主题的颜色。
 
-## Tilt positions
+## 倾斜位置
 
-The tilt position of a cover goes from 0 to 100. On most covers, the slats are closed at 0 and open at 100. Some covers work differently. For example, the slats of many venetian blinds are open in the middle, at 50. They are closed at both ends, at 0 and at 100.
+卷帘的倾斜位置范围从 0 到 100。在大多数卷帘上，叶片在 0 时关闭，在 100 时打开。有些卷帘的工作方式不同。例如，许多百叶窗的叶片在中间位置（50）时打开，在两端（0 和 100）时关闭。
 
-The integration that provides the cover tells Home Assistant where the slats are open and where they are closed. Some integrations tell Home Assistant the angles of the slats instead. Home Assistant then works out the positions from the angles. Home Assistant uses the positions in the following places:
+提供该卷帘的集成会告诉 Home Assistant 叶片在何处打开、在何处关闭。有些集成则告诉 Home Assistant 叶片的角度，Home Assistant 随后根据角度计算出位置。Home Assistant 在以下地方使用这些位置：
 
-- [Toggle cover tilt](/actions/cover.toggle_cover_tilt/) opens the slats when they are at a closed position. Otherwise, it closes them.
-- [Open cover tilt](/actions/cover.open_cover_tilt/) moves the slats to the position where they are open.
-- The more info dialog draws the slats at their angle. If the integration doesn't tell Home Assistant the angles, the dialog estimates them from the open position. When the slats are open, you can't select the open tilt button. When they are closed, you can't select the close tilt button.
-  - If a cover can open and close its slats, but can't set a tilt position, the dialog shows a handle on the drawing. To open or close the slats, drag the handle past halfway and release it. Or select the other half of the drawing.
-  - While the cover moves the slats, the dialog shows **Requested open** or **Requested closed**.
-- The [cover tilt position](/dashboards/features/#cover-tilt-position) card feature shows where the slats are open.
+- [切换卷帘倾斜](/actions/cover.toggle_cover_tilt/)在叶片处于关闭位置时将其打开。否则，将其关闭。
+- [打开卷帘倾斜](/actions/cover.open_cover_tilt/)将叶片移动到打开的位置。
+- 更多信息对话框按其角度绘制叶片。如果集成没有告诉 Home Assistant 角度，对话框会根据打开位置估算角度。当叶片打开时，您无法选择打开倾斜按钮。当叶片关闭时，您无法选择关闭倾斜按钮。
+  - 如果卷帘可以打开和关闭叶片，但无法设置倾斜位置，对话框会在图形上显示一个手柄。要打开或关闭叶片，请将手柄拖过一半然后松开。或者选择图形的另一半。
+  - 当卷帘正在移动叶片时，对话框会显示 **Requested open** 或 **Requested closed**。
+- [卷帘倾斜位置](/dashboards/features/#cover-tilt-position)卡片功能显示叶片打开的位置。
 
-If the integration tells Home Assistant neither the positions nor the angles, the slats are open at 100 and closed at 0.
+如果集成既没有告诉 Home Assistant 位置也没有告诉角度，则叶片在 100 时打开，在 0 时关闭。
 
-### Tilt positions in templates
+### 模板中的倾斜位置
 
-Covers that can be set to a tilt position have the following attributes:
+可以设置倾斜位置的卷帘具有以下属性：
 
-- `open_tilt_position`: The tilt position where the slats are open.
-- `closed_tilt_positions`: The tilt positions where the slats are closed. This is `[0]`, `[100]`, or `[0, 100]`.
-- `tilt_start_angle`: The angle of the slats at tilt position 0, from -90 to 90 degrees. At 0 degrees, the slats let the most light through. At -90 and 90 degrees, they lie flat.
-- `tilt_end_angle`: The angle of the slats at tilt position 100, from -90 to 90 degrees.
+- `open_tilt_position`：叶片打开时的倾斜位置。
+- `closed_tilt_positions`：叶片关闭时的倾斜位置。其值为 `[0]`、`[100]` 或 `[0, 100]`。
+- `tilt_start_angle`：倾斜位置为 0 时叶片的角度，范围为 -90 到 90 度。在 0 度时，叶片透过的光线最多。在 -90 和 90 度时，叶片平放。
+- `tilt_end_angle`：倾斜位置为 100 时叶片的角度，范围为 -90 到 90 度。
 
-Only covers whose integration knows the angles of the slats have `tilt_start_angle` and `tilt_end_angle`.
+只有其集成知道叶片角度的卷帘才具有 `tilt_start_angle` 和 `tilt_end_angle`。
 
 {% include integrations/triggers.md %}
 
@@ -170,20 +170,20 @@ Only covers whose integration knows the angles of the slats have `tilt_start_ang
 
 {% include integrations/actions.md %}
 
-## Cover automation examples
+## 卷帘自动化示例
 
-You can use cover triggers and conditions to adjust lighting, remind yourself when something is still open, and run routines that depend on whether a cover is open or closed.
+您可以使用卷帘触发器和条件来调节照明、在某个东西仍然打开时提醒自己，以及运行取决于卷帘是打开还是关闭的例程。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn off the office lamp when the blind opens after sunrise
+### 自动化：日出后百叶窗打开时关闭办公室台灯
 
-If daylight is enough for the room, this automation turns off the office lamp when the blind opens in the morning.
+如果日光足以照亮房间，此自动化会在早晨百叶窗打开时关闭办公室台灯。
 
-- **Trigger**: Blind opened
-  - **Target**: Office blind
-- **Action**: Turn off light
-  - **Target**: Office lamp
+- **触发器**：百叶窗已打开
+  - **目标**：办公室百叶窗
+- **动作**：关闭灯
+  - **目标**：办公室台灯
 
 {% details "YAML example for turning off the office lamp" %}
 
@@ -204,14 +204,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: close the bedroom shutter at sunset if it is still open
+### 自动化：日落时关闭仍然打开的卧室百叶门
 
-At sunset, this automation checks whether the bedroom shutter is still open. If it is, Home Assistant closes it for the night.
+在日落时，此自动化会检查卧室百叶门是否仍然打开。如果是，Home Assistant 会在夜间将其关闭。
 
-- **Trigger**: Sunset
-- **Condition**: Shutter is open
-  - **Target**: Bedroom shutter
-- **Action**: Close cover
+- **触发器**：日落
+- **条件**：百叶门处于打开状态
+  - **目标**：卧室百叶门
+- **动作**：关闭卷帘
 
 {% details "YAML example for closing the bedroom shutter at sunset" %}
 
@@ -232,6 +232,6 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-The triggers and conditions in [List of triggers](#list-of-triggers) and [List of conditions](#list-of-conditions) work only with `cover` entities that use the `awning`, `blind`, `curtain`, `shade`, or `shutter` device class.
+[触发器列表](#list-of-triggers)和[条件列表](#list-of-conditions)中的触发器和条件仅适用于使用 `awning`、`blind`、`curtain`、`shade` 或 `shutter` 设备类型的 `cover` 实体。

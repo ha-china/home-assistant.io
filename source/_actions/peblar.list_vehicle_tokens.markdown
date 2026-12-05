@@ -1,9 +1,9 @@
 ---
-title: "List autocharge vehicles"
+title: "列出自动充电车辆"
 action: peblar.list_vehicle_tokens
 domain: peblar
 response: required
-description: "Returns the vehicles configured in the Peblar charger's autocharge list."
+description: "返回在 Peblar 充电桩自动充电列表中配置的车辆。"
 related:
   - docs: /integrations/peblar/
     title: Peblar
@@ -11,38 +11,38 @@ related:
   - action: peblar.delete_vehicle_token
 ---
 
-The **Peblar: List autocharge vehicles** action retrieves the vehicles stored in the Peblar charger's autocharge list. The action returns the list as response data, which you can use in an automation or script to inspect which cars are allowed to charge.
+**Peblar: List autocharge vehicles** 动作会检索存储在 Peblar 充电桩自动充电列表中的车辆。该动作以响应数据的形式返回列表，您可以在自动化或脚本中使用它来查看哪些车辆被允许充电。
 
-Autocharge lets a car authorize itself. The charger recognizes the identifier the car's own controller presents when it is plugged in, so no card or app is needed.
+自动充电（Autocharge）允许车辆自行授权。当车辆插入充电枪时，充电桩会识别车辆自身控制器提供的标识符，因此无需刷卡或使用应用程序。
 
 {% note %}
-Autocharge is only available on Peblar chargers that are equipped with power line communication hardware.
+自动充电仅在配备了电力线通信（power line communication）硬件的 Peblar 充电桩上可用。
 {% endnote %}
 
 {% include actions/try_it.md %}
 
 {% include actions/ui_header.md %}
 
-To retrieve the autocharge list from an automation or a script:
+要在自动化或脚本中检索自动充电列表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. In the **Then do** section, select **Add action**.
-4. From the search box, search for and select **Peblar: List autocharge vehicles**.
-5. Under **Peblar EV charger**, select the Peblar charger to retrieve the vehicles from.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 来新建一个。
+3. 在 **Then do** 部分，选择 **Add action**。
+4. 在搜索框中搜索并选择 **Peblar: List autocharge vehicles**。
+5. 在 **Peblar EV charger** 下，选择要从中检索车辆的 Peblar 充电桩。
+6. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Peblar EV charger:
-  description: The Peblar EV charger to list autocharge vehicles for.
+  description: 要为其列出自动充电车辆的 Peblar EV 充电桩。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `peblar.list_vehicle_tokens`. A basic example looks like this:
+在 YAML 中，此动作引用为 `peblar.list_vehicle_tokens`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,22 +51,21 @@ action: |
     config_entry_id: "01234567890abcdef01234567890abcd"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Peblar charger config entry to list autocharge vehicles for.
+    要为其列出自动充电车辆的 Peblar 充电桩配置条目的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-### Response data
+### 响应数据
 
 {% include actions/response.md %}
 
-The action returns an object with a single `vehicles` member. Each vehicle has
-an `evcc_id` and an `alias`:
+该动作返回一个包含单个 `vehicles` 成员的对象。每辆车都有一个 `evcc_id` 和一个 `alias`：
 
 ```yaml
 vehicles:
@@ -76,16 +75,16 @@ vehicles:
     alias: "The other one"
 ```
 
-## Good to know
+## 背景知识
 
-- Only administrators can run this action.
-- An identifier belongs to a specific car, so treat it the way you would any other credential.
+- 只有管理员才能运行此动作。
+- 标识符属于特定车辆，因此请像对待其他任何凭据一样对待它。
 
 {% include actions/more_examples.md %}
 
-### Automation: send a notification with the current autocharge list
+### 自动化：发送包含当前自动充电列表的通知
 
-Retrieve the configured vehicles and send yourself a summary as a notification.
+检索已配置的车辆，并以通知的形式向您自己发送摘要。
 
 {% details "YAML example for notifying with the autocharge list" %}
 

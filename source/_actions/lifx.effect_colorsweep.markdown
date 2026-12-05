@@ -1,8 +1,8 @@
 ---
-title: "Color sweep effect"
+title: "色彩扫掠效果"
 action: lifx.effect_colorsweep
 domain: lifx
-description: "Start the firmware-based Color Sweep effect, which the LIFX app offers as the Makeup Check button action, on a LIFX Mirror."
+description: "在 LIFX Mirror 上启动基于固件的色彩扫掠（Color Sweep）效果，LIFX 应用将其作为“化妆检查”按钮动作提供。"
 related_actions:
   - lifx.effect_morph
   - lifx.effect_sky
@@ -10,43 +10,43 @@ related_actions:
   - lifx.effect_stop
 ---
 
-Use this action to start the firmware-based Color Sweep effect on a LIFX Mirror. While the LIFX app does not list it as an effect, it is the factory default action for the **FX** button, which the app calls **Makeup Check**. With this action, you can start it without pressing a button and change how it runs. The default options match the FX button. The Mirror sweeps once across the color temperature range, from 1500 to 6500 Kelvin, over 30 seconds. This lets you see how your makeup looks under different kinds of light. You can also give it your own palette of colors to sweep through.
+使用此动作在 LIFX Mirror 上启动基于固件的色彩扫掠效果。虽然 LIFX 应用没有将其列为一种效果，但它是 **FX** 按钮的出厂默认动作，应用中称之为**化妆检查**。通过此动作，你无需按下按钮即可启动它，并可以更改其运行方式。默认选项与 FX 按钮一致。Mirror 会在 30 秒内从 1500 到 6500 开尔文扫掠一次色温范围。这让你可以查看妆容在不同光线下的效果。你也可以提供自己的调色板供其扫掠。
 
-The Color Sweep effect runs on the Mirror itself, so it keeps going even if Home Assistant restarts. To stop it early, use [Stop effect](/actions/lifx.effect_stop/).
+色彩扫掠效果在 Mirror 本身上运行，因此即使 Home Assistant 重启它也会继续运行。要提前停止它，请使用[停止效果](/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
-To start the Color Sweep effect from an automation or a script:
+要从自动化或脚本中启动色彩扫掠效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Color sweep effect**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick your LIFX Mirror, or the area it is in (like your bathroom or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. _Optional_: set **Speed** to control how long each sweep takes, **Duration** to control how long the effect runs, and **Palette** to choose the colors it sweeps through.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择**色彩扫掠效果**。
+6. 选择你要控制的对象。在**按目标**下（参见[目标](#targets)），选择你的 LIFX Mirror 或其所在区域（如浴室或卧室）。你也可以选择楼层、设备、特定实体或标签。
+7. _可选_：设置**速度**以控制每次扫掠所需的时间，设置**持续时间**以控制效果运行的时间，设置**调色板**以选择其扫掠的颜色。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Speed:
-  description: How long, in seconds, one sweep through the palette takes. Choose a whole number between 0 and 25. At 0, which is the default, the Mirror sweeps once across the whole duration, which then has to be above 0.
+  description: 扫掠一遍调色板所需的时间（秒）。选择 0 到 25 之间的整数。为 0（默认值）时，Mirror 会在整个持续时间内扫掠一次，此时持续时间必须大于 0。
   required: false
 Duration:
-  description: How long, in seconds, the effect runs. Choose a whole number between 0 and 3600. Defaults to 30 seconds. At 0, the effect runs until you stop it, which needs a **Speed** above 0.
+  description: 效果运行的时间（秒）。选择 0 到 3600 之间的整数。默认为 30 秒。为 0 时，效果会一直运行直到你停止它，这需要**速度**大于 0。
   required: false
 Palette:
-  description: A list of 2 to 16 colors to sweep through, each as hue (0-360), saturation (0-100), brightness (0-100), and Kelvin (1500-9000). Defaults to full-brightness white at 1500 Kelvin and at 6500 Kelvin, which sweeps across the color temperature range.
+  description: 要扫掠的 2 到 16 种颜色的列表，每种颜色以色相（0-360）、饱和度（0-100）、亮度（0-100）和开尔文（1500-9000）表示。默认为 1500 开尔文和 6500 开尔文下的全亮度白色，即扫掠整个色温范围。
   required: false
 Power on:
-  description: Turn this off to leave a Mirror that is currently off untouched. On by default.
+  description: 关闭此项可保持当前处于关闭状态的 Mirror 不被打开。默认开启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.effect_colorsweep`. A basic example looks like this:
+在 YAML 中，此动作称为 `lifx.effect_colorsweep`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -57,28 +57,28 @@ action: |
     duration: 60
 {% endexample %}
 
-This sweeps the bathroom Mirror once across the color temperature range, taking one minute.
+这会让浴室 Mirror 在一分钟内扫掠一次色温范围。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
-  description: How long, in seconds, one sweep through the palette takes. Accepts a whole number between 0 and 25. At 0, the Mirror sweeps once across the whole duration, which then has to be above 0.
+  description: 扫掠一遍调色板所需的时间（秒）。接受 0 到 25 之间的整数。为 0 时，Mirror 会在整个持续时间内扫掠一次，此时持续时间必须大于 0。
   required: false
   type: integer
   default: 0
 duration:
-  description: How long, in seconds, the effect runs. Accepts a whole number between 0 and 3600. At 0, the effect runs until you stop it, which needs a `speed` above 0.
+  description: 效果运行的时间（秒）。接受 0 到 3600 之间的整数。为 0 时，效果会一直运行直到你停止它，这需要 `speed` 大于 0。
   required: false
   type: integer
   default: 30
 palette:
-  description: A list of 2 to 16 colors to sweep through, each as `[hue, saturation, brightness, kelvin]`, with hue from 0 to 360, saturation and brightness from 0 to 100, and Kelvin from 1500 to 9000.
+  description: 要扫掠的 2 到 16 种颜色的列表，每种颜色为 `[hue, saturation, brightness, kelvin]`，其中色相为 0 到 360，饱和度和亮度为 0 到 100，开尔文为 1500 到 9000。
   required: false
   type: list
   default: "[[0, 0, 100, 1500], [0, 0, 100, 6500]]"
 power_on:
-  description: Set to false to leave a Mirror that is currently off untouched.
+  description: 设置为 false 可保持当前处于关闭状态的 Mirror 不被打开。
   required: false
   type: boolean
   default: true
@@ -86,25 +86,25 @@ power_on:
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 了解更多
 
-- Only the LIFX Mirror runs the Color Sweep effect. If your target also covers other LIFX lights, those lights are skipped and the rest of the action still runs.
-- When you target lights by entity and none of them is a LIFX light, the action fails with the message "The targets of action lifx.effect_colorsweep include no LIFX light". If they include LIFX lights but no Mirror, it fails with "The targets of action lifx.effect_colorsweep include no LIFX Mirror". When you target an area, floor, device, or label instead, lights the effect cannot run on are left alone and no error is returned.
-- With the default **Speed** of 0, the Mirror sweeps through the palette once, spread across the whole **Duration**. Set **Speed** above 0 to repeat the sweep instead, with each sweep taking that many seconds, until the duration is up. Speed 0 with a duration of 0 fails with an error, because the effect would otherwise run at a default speed instead.
-- **Power on** is on by default, so a Mirror that is off is turned on before the effect starts.
-- To stop the effect before the duration is up, use [Stop effect](/actions/lifx.effect_stop/).
-- You can also start this effect with default options by calling [Turn on a light](/actions/light.turn_on/) with the effect set to `effect_colorsweep`.
+- 只有 LIFX Mirror 会运行色彩扫掠效果。如果你的目标还包含其他 LIFX 灯，这些灯将被跳过，动作的其余部分仍会运行。
+- 当你按实体指定灯为目标且其中没有 LIFX 灯时，动作会失败并显示消息“动作 lifx.effect_colorsweep 的目标不包含 LIFX 灯”。如果其中包含 LIFX 灯但没有 Mirror，则会失败并显示“动作 lifx.effect_colorsweep 的目标不包含 LIFX Mirror”。当你改为指定区域、楼层、设备或标签为目标时，效果无法运行的灯将被忽略，且不会返回错误。
+- 在默认**速度**为 0 的情况下，Mirror 会在整个**持续时间**内扫掠一遍调色板。将**速度**设置为大于 0 则会改为重复扫掠，每次扫掠耗时相应的秒数，直到持续时间结束。速度为 0 且持续时间为 0 会因错误而失败，否则效果将以默认速度运行。
+- **打开电源**默认开启，因此处于关闭状态的 Mirror 会在效果开始前被打开。
+- 要在持续时间结束前停止效果，请使用[停止效果](/actions/lifx.effect_stop/)。
+- 你也可以通过调用[打开灯](/actions/light.turn_on/)并将效果设置为 `effect_colorsweep`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Script: check your makeup under different light
+### 脚本：在不同光线下检查妆容
 
-Sweep the bathroom Mirror slowly across the color temperature range, so you can see how your makeup looks in both warm light and cool daylight.
+让浴室 Mirror 缓慢扫掠色温范围，以便查看妆容在暖光和冷色日光下的效果。
 
-- **Action**: Color sweep effect
-  - **Target**: Bathroom Mirror (`light.bathroom_mirror`)
+- **动作**：色彩扫掠效果
+  - **目标**：浴室 Mirror（`light.bathroom_mirror`）
 
 {% example %}
 script: |
@@ -117,13 +117,13 @@ script: |
         duration: 90
 {% endexample %}
 
-### Automation: sweep through party colors
+### 自动化：扫掠派对色彩
 
-When the party scene is turned on, sweep the Mirror through a palette of bright colors. Each sweep takes five seconds, and the sweeps repeat until the effect is stopped.
+当派对场景被打开时，让 Mirror 扫掠一组明亮的颜色。每次扫掠耗时五秒，扫掠会重复进行直到效果被停止。
 
-- **Trigger**: The party scene is activated
-- **Action**: Color sweep effect
-  - **Target**: Hallway Mirror (`light.hallway_mirror`)
+- **触发器**：派对场景被激活
+- **动作**：色彩扫掠效果
+  - **目标**：走廊 Mirror（`light.hallway_mirror`）
 
 {% example %}
 automation: |

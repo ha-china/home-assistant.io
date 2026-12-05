@@ -1,42 +1,42 @@
 ---
-title: "Reload config entry"
+title: "重新加载配置条目"
 action: homeassistant.reload_config_entry
 domain: homeassistant
-description: "Reloads an integration's config entry without restarting Home Assistant."
+description: "在不重启 Home Assistant 的情况下重新加载集成的配置条目。"
 related_actions:
   - homeassistant.reload_all
   - homeassistant.update_entity
 ---
 
-Use this action to reload a single integration's configuration entry. Reloading unloads and sets the entry up again, which is a quick way to recover an integration that has stopped responding without restarting all of Home Assistant. A common use is to reconnect an integration after its device or service was briefly unavailable.
+使用此操作可以重新加载单个集成的配置条目。重新加载会卸载并重新设置该条目，这是在无需重启整个 Home Assistant 的情况下恢复无响应集成的一种快速方法。一个常见的用途是在集成的设备或服务短暂不可用后重新连接该集成。
 
-Select the configuration entry you want to reload, and Home Assistant reloads just that entry.
+选择要重新加载的配置条目，Home Assistant 将只重新加载该条目。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此操作。
 
 {% include actions/ui_header.md %}
 
-To reload a configuration entry from an automation or a script:
+要从自动化或脚本中重新加载配置条目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Reload config entry**.
-6. For **Config entry ID**, select the configuration entry you want to reload.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Core Integration: Reload config entry**。
+6. 对于 **Config entry ID**，选择要重新加载的配置条目。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Config entry ID:
-  description: The configuration entry to reload.
+  description: 要重新加载的配置条目。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.reload_config_entry`. To reload a configuration entry by its ID:
+在 YAML 中，此操作写作 `homeassistant.reload_config_entry`。要通过 ID 重新加载配置条目：
 
 {% example %}
 action: |
@@ -45,18 +45,18 @@ action: |
     entry_id: "8d1f3a2b9c4e5f60718293a4b5c6d7e8"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry_id:
-  description: The configuration entry to reload.
+  description: 要重新加载的配置条目。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Reloading briefly unloads the integration, so its entities are unavailable for a moment while it sets up again.
+- 重新加载会短暂卸载该集成，因此在重新设置期间其实体（entity）会暂时不可用。
 
 {% include actions/stuck.md %}
 

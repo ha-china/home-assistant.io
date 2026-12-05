@@ -1,46 +1,46 @@
 ---
-title: "Add meter reading"
+title: "添加抄表读数"
 action: tado.add_meter_reading
 domain: tado
-description: "Adds a meter reading to Tado Energy IQ."
+description: "向 Tado Energy IQ 添加抄表读数。"
 related_actions:
   - tado.set_climate_timer
   - tado.set_water_heater_timer
   - tado.set_climate_temperature_offset
 ---
 
-The **Tado: Add meter reading** action sends a meter reading to Tado Energy IQ. With Energy IQ, you can track your energy consumption and keep an eye on your heating costs.
+**Tado: 添加抄表读数**动作会将抄表读数发送到 Tado Energy IQ。借助 Energy IQ，您可以跟踪能耗并随时关注供暖费用。
 
-A common use is an automation that reads a gas or electricity meter sensor and submits the value to Tado on a daily schedule.
+一个常见用法是创建一个自动化，读取燃气或电表传感器，并按每日计划将数值提交给 Tado。
 
 {% include actions/ui_header.md %}
 
-To add a meter reading from an automation or a script:
+要从自动化或脚本中添加抄表读数：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tado: Add meter reading**.
-6. Select the **Config entry** and enter the **Reading**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Tado: 添加抄表读数**。
+6. 选择**配置条目**并输入**读数**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Tado config entry to add the meter reading to.
+  description: 要添加抄表读数的 Tado 配置条目。
   required: true
 Reading:
-  description: The meter reading in m³ or kWh, without decimals.
+  description: 以 m³ 或 kWh 为单位的抄表读数，不带小数。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tado.add_meter_reading`. A basic example looks like this:
+在 YAML 中，此动作引用为 `tado.add_meter_reading`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,19 +50,19 @@ action: |
     reading: 1234
 {% endexample %}
 
-To find your config entry ID, set this action up in the UI first, then switch to YAML mode to read the generated value.
+要找到您的配置条目 ID，请先在用户界面中设置此动作，然后切换到 YAML 模式查看生成的值。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The Tado config entry to add the meter reading to.
+    要添加抄表读数的 Tado 配置条目。
   required: true
   type: string
 reading:
   description: >
-    The meter reading in m³ or kWh, without decimals.
+    以 m³ 或 kWh 为单位的抄表读数，不带小数。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -71,11 +71,11 @@ reading:
 
 {% include actions/more_examples.md %}
 
-### Automation: submit a daily meter reading
+### 自动化：每日提交抄表读数
 
-Send a gas meter reading to Tado Energy IQ every night.
+每晚向 Tado Energy IQ 发送燃气表读数。
 
-{% details "YAML example for a daily meter reading" %}
+{% details "每日抄表读数的 YAML 示例" %}
 
 {% example %}
 automation: |

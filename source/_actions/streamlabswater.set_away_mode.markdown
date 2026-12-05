@@ -1,42 +1,42 @@
 ---
-title: "Set away mode"
+title: "设置离家模式"
 action: streamlabswater.set_away_mode
 domain: streamlabswater
-description: "Sets the home or away mode for a StreamLabs Water Monitor."
+description: "为 StreamLabs Water Monitor 设置在家或离家模式。"
 ---
 
-Use this action to set home or away mode for a StreamLabs Water Monitor location.
+使用此动作（action）为 StreamLabs Water Monitor 的位置设置在家或离家模式。
 
-This is useful when you want an automation to switch the monitor to away mode while you are out, for example to change how it watches for water usage.
+当您希望自动化（automation）在您外出时将监测器切换到离家模式时，此功能非常有用，例如改变它监测用水情况的方式。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. If you have more than one location, use the **Location ID** option to choose which one to change. If you leave it empty, the first available location is used.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签。如果您有多个位置，请使用 **Location ID** 选项选择要更改的位置。如果留空，则使用第一个可用的位置。
 
 {% include actions/ui_header.md %}
 
-To set the away mode from an automation or a script:
+要在自动化或脚本（script）中设置离家模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **StreamLabs: Set away mode**.
-6. Choose the **Away mode**. If you have more than one location, also enter the **Location ID**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **StreamLabs: Set away mode**。
+6. 选择 **Away mode**。如果您有多个位置，还需输入 **Location ID**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Away mode:
-  description: The mode to set, either `home` or `away`.
+  description: 要设置的模式，`home` 或 `away`。
   required: true
 Location ID:
-  description: The location ID of the StreamLabs Water Monitor to change. Leave it empty to use the first available location.
+  description: 要更改的 StreamLabs Water Monitor 的位置 ID。留空则使用第一个可用的位置。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `streamlabswater.set_away_mode`. A basic example looks like this:
+在 YAML 中，此动作引用为 `streamlabswater.set_away_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,20 +45,20 @@ action: |
     away_mode: away
 {% endexample %}
 
-This sets the monitor at the first available location to away mode.
+这会将第一个可用位置的监测器设置为离家模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 away_mode:
   description: >
-    The mode to set, either `home` or `away`.
+    要设置的模式，`home` 或 `away`。
   required: true
   type: string
 location_id:
   description: >
-    The location ID of the StreamLabs Water Monitor to change. Leave it empty
-    to use the first available location.
+    要更改的 StreamLabs Water Monitor 的位置 ID。留空
+    则使用第一个可用的位置。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -67,15 +67,15 @@ location_id:
 
 {% include actions/more_examples.md %}
 
-### Automation: Switch to away mode when everyone leaves
+### 自动化：所有人离开时切换到离家模式
 
-This automation sets your StreamLabs Water Monitor to away mode whenever everyone leaves home, so it watches water usage differently while the house is empty.
+此自动化会在所有人离开家时将您的 StreamLabs Water Monitor 设置为离家模式，以便在房屋无人时以不同方式监测用水情况。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Home
-  - **Below**: `1`
-- **Action**: StreamLabs: Set away mode
-  - **Away mode**: `away`
+- **触发器**：数值状态越过阈值
+  - **实体**：Home
+  - **低于**：`1`
+- **动作**：StreamLabs: Set away mode
+  - **Away mode**：`away`
 
 {% details "Show example YAML" %}
 

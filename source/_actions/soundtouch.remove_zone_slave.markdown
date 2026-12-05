@@ -1,45 +1,45 @@
 ---
-title: "Remove zone follower"
+title: "移除区域跟随者"
 action: soundtouch.remove_zone_slave
 domain: soundtouch
-description: "Removes media players from an existing Bose SoundTouch zone."
+description: "从现有的 Bose SoundTouch 区域中移除媒体播放器。"
 related_actions:
   - soundtouch.create_zone
   - soundtouch.add_zone_slave
   - soundtouch.play_everywhere
 ---
 
-Use this action to remove one or more follower devices from an existing multi-room zone. Removing the last follower destroys the zone, and you need to create a new one to group devices again.
+使用此动作从一个现有多房间区域中移除一个或多个跟随者设备。移除最后一个跟随者会销毁该区域，你需要重新创建一个区域才能再次将设备分组。
 
 {% include actions/ui_header.md %}
 
-To remove a follower from an automation or a script:
+要在自动化或脚本中移除跟随者：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Bose SoundTouch: Remove zone follower**.
-6. Select the **Leader**: the media player that coordinates the existing zone.
-7. Select one or more **Follower** media players to remove from the zone.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Bose SoundTouch: Remove zone follower**。
+6. 选择 **Leader**：即协调现有区域的媒体播放器。
+7. 选择一个或多个要从区域中移除的 **Follower** 媒体播放器。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you choose the devices in the **Leader** and **Follower** fields.
+此动作不支持目标。在用户界面中，你在 **Leader** 和 **Follower** 字段中选择设备。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Leader:
-  description: The media player that coordinates the existing zone.
+  description: 协调现有区域的媒体播放器。
   required: true
 Follower:
-  description: The media players to remove from the existing zone.
+  description: 要从现有区域中移除的媒体播放器。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `soundtouch.remove_zone_slave`. A basic example looks like this:
+在 YAML 中，此动作写作 `soundtouch.remove_zone_slave`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,19 +50,19 @@ action: |
       - media_player.office
 {% endexample %}
 
-This removes the office device from the zone led by the living room device.
+这会将办公室设备从由客厅设备主导的区域中移除。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 master:
   description: >
-    The media player that coordinates the existing zone.
+    协调现有区域的媒体播放器。
   required: true
   type: string
 slaves:
   description: >
-    The media players to remove from the existing zone.
+    要从现有区域中移除的媒体播放器。
   required: true
   type: list
 {% endoptions_yaml %}

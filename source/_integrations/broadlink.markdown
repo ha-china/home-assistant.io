@@ -1,106 +1,106 @@
 ---
-description: Instructions on setting up Broadlink within Home Assistant.
+description: 在 Home Assistant 中设置 Broadlink 的说明。
 ha_release: 0.35
 ha_domain: broadlink
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Broadlink** {% term integration %} allows you to control and monitor Broadlink universal remotes, smart plugs, power strips, switches and sensors.
+**Broadlink** {% term integration %} 集成允许您控制和监测 Broadlink 万能遥控器、智能插座、插线板、开关和传感器。
 
-The manufacturer's app is required to connect new devices to the network.
+需要使用制造商的应用程序将新设备连接到网络。
 
-The following devices are supported:
+支持以下设备：
 
-- Thermostats: `Hysen HY02B05H` and `Floureon HY03WE`
-- Power Strips: `MP1-1K3S2U` and `MP1-1K4S`
-- Sensors: `e-Sensor`
-- Smart Plugs: `SP mini`, `SP mini+`, `SP mini 3`, `SP1`, `SP2`, `SP2-CL`, `SP2-UK/BR/IN`, `SP3`, `SP3-EU`, `SP3S-EU`, `SP3S-US`, `SP4L-EU`, `SP4M-US`, `WS2-W10` and `WS2-W16`
-- Universal Remotes: `RM mini`, `RM mini 3`, `RM pro`, `RM pro+`, `RM plus`, `RM4 mini`, `RM4 pro`, `RM4C mini`, `RM4C pro`, `RM4 TV mate` and `RM5 plus`
-- Wi-Fi Controlled Switches: `BG1`, `SC1`
-- Smart Light Bulbs: `LB1`,`LB2`
+- 温控器：`Hysen HY02B05H` 和 `Floureon HY03WE`
+- 插线板：`MP1-1K3S2U` 和 `MP1-1K4S`
+- 传感器：`e-Sensor`
+- 智能插座：`SP mini`、`SP mini+`、`SP mini 3`、`SP1`、`SP2`、`SP2-CL`、`SP2-UK/BR/IN`、`SP3`、`SP3-EU`、`SP3S-EU`、`SP3S-US`、`SP4L-EU`、`SP4M-US`、`WS2-W10` 和 `WS2-W16`
+- 万能遥控器：`RM mini`、`RM mini 3`、`RM pro`、`RM pro+`、`RM plus`、`RM4 mini`、`RM4 pro`、`RM4C mini`、`RM4C pro`、`RM4 TV mate` 和 `RM5 plus`
+- Wi-Fi 控制开关：`BG1`、`SC1`
+- 智能灯泡：`LB1`、`LB2`
 
 {% include integrations/config_flow.md %}
 
-## Entities and subdomains
+## 实体和子域
 
-There is no more need to set up platforms, except for custom IR/RF switches. Once the device is configured, all entities will be created automatically.
+除了自定义红外/射频开关外，无需再设置平台。设备配置完成后，所有实体都会自动创建。
 
-The {% term entities %} have the same name as the device by default. To change the name, icon or entity id, select the entity on the frontend and select the settings icon in the upper right. You can also disable the entity there if you don't think it is useful. Don't forget to select **Update** to save your changes when you're done.
+{% term entities %} 默认与设备同名。要更改名称、图标或实体 ID，请在前端选择该实体，然后选择右上角的设置图标。如果您认为该实体没有用处，也可以在那里将其禁用。完成后，别忘了选择 **更新** 以保存更改。
 
-The {% term entities %} are divided into the following subdomains:
+{% term entities %} 分为以下子域：
 
-- [Binary sensor](#binary-sensor)
-- [Climate](#climate)
-- [Infrared](#infrared)
-- [Number](#number)
-- [Radio frequency](#radio-frequency)
-- [Remote](#remote)
-- [Select](#select)
-- [Sensor](#sensor)
-- [Switch](#switch)
-- [Light](#light)
-- [Time](#time)
+- [二进制传感器](#binary-sensor)
+- [气候](#climate)
+- [红外](#infrared)
+- [数字](#number)
+- [射频](#radio-frequency)
+- [遥控器](#remote)
+- [选择](#select)
+- [传感器](#sensor)
+- [开关](#switch)
+- [灯](#light)
+- [时间](#time)
 
-## Binary sensor
+## 二进制传感器
 
-The `binary_sensor` {% term entity %} shows the status of the heating output of a Broadlink thermostat. When the heating output is on, the entity is on. Home Assistant creates this entity automatically when you configure a thermostat.
+`binary_sensor` {% term entity %} 显示 Broadlink 温控器加热输出的状态。当加热输出开启时，该实体为开启状态。当您配置温控器时，Home Assistant 会自动创建此实体。
 
-## Climate
+## 气候
 
-The `climate` entities allow you to monitor and control Broadlink thermostats. The minimum and maximum setpoints of the thermostat set the range of the target temperature. Refer to [Number](#number).
+`climate` 实体允许您监测和控制 Broadlink 温控器。温控器的最小和最大设定点决定了目标温度的范围。请参阅[数字](#number)。
 
-## Infrared
+## 红外
 
-The `infrared` {% term entities %} allow other integrations to transmit IR commands through your Broadlink universal remote. They are created automatically when you configure devices with IR capabilities (`RM mini`, `RM mini 3`, `RM pro`, `RM pro+`, `RM plus`, `RM4 mini`, `RM4 pro`, `RM4C mini`, `RM4C pro`, `RM4 TV mate`, and `RM5 plus`).
+`infrared` {% term entities %} 允许其他集成通过您的 Broadlink 万能遥控器发送红外命令。当您配置具有红外功能的设备（`RM mini`、`RM mini 3`、`RM pro`、`RM pro+`、`RM plus`、`RM4 mini`、`RM4 pro`、`RM4C mini`、`RM4C pro`、`RM4 TV mate` 和 `RM5 plus`）时，它们会自动创建。
 
-The `infrared` entity is complementary to the `remote` entity. Both are created for IR-capable devices. Refer to the [Infrared integration](/integrations/infrared/) for more information.
-The existing `remote.learn_command` and `remote.send_command` actions described below are unaffected and remain available for working with learned IR codes.
+`infrared` 实体是 `remote` 实体的补充。两者都会为具备红外功能的设备创建。更多信息请参阅[红外集成](/integrations/infrared/)。
+下文描述的现有 `remote.learn_command` 和 `remote.send_command` 动作不受影响，仍可用于处理已学习的红外码。
 
-## Number
+## 数字
 
-The `number` {% term entities %} set the setpoint limits of a Broadlink thermostat:
+`number` {% term entities %} 用于设置 Broadlink 温控器的设定点限制：
 
-- **Minimum setpoint**: The lowest target temperature that you can set on the thermostat.
-- **Maximum setpoint**: The highest target temperature that you can set on the thermostat.
+- **最小设定点**：您可以在温控器上设置的最高目标温度中的最低值。
+- **最大设定点**：您可以在温控器上设置的最高目标温度。
 
-You can set each limit from 5 °C to 99 °C, in steps of 1 °C. The minimum setpoint must not be higher than the maximum setpoint. Home Assistant creates these entities automatically when you configure a thermostat.
+您可以将每个限制设置为 5 °C 到 99 °C，步长为 1 °C。最小设定点不得高于最大设定点。当您配置温控器时，Home Assistant 会自动创建这些实体。
 
-## Radio frequency
+## 射频
 
-The `radio_frequency` {% term entity %} allows other integrations to send RF commands through your Broadlink device. It is created automatically for devices that include an RF transmitter: `RM pro`, `RM pro+`, `RM plus`, `RM4 pro` and `RM4C pro`.
+`radio_frequency` {% term entity %} 允许其他集成通过您的 Broadlink 设备发送射频命令。对于包含射频发射器的设备，它会自动创建：`RM pro`、`RM pro+`、`RM plus`、`RM4 pro` 和 `RM4C pro`。
 
-The frequencies you can send on depend on the model:
+可用的发送频率取决于型号：
 
-- `RM4 pro` and `RM4C pro`: 305 to 335 MHz and 431 to 438 MHz. The device sends on the exact frequency the command asks for.
-- `RM pro`, `RM pro+` and `RM plus`: 314.95 to 315.25 MHz and 433.05 to 434.79 MHz. The command selects the band, and the device sends on its own frequency within that band.
+- `RM4 pro` 和 `RM4C pro`：305 至 335 MHz 和 431 至 438 MHz。设备会以命令所要求的确切频率发送。
+- `RM pro`、`RM pro+` 和 `RM plus`：314.95 至 315.25 MHz 和 433.05 至 434.79 MHz。命令选择频段，设备在该频段内以其自身的频率发送。
 
-The `RM4 pro` ranges were measured on one `RM4 pro`. They are the frequencies the device can tune to, not the ones that are allowed everywhere. Which frequencies you may transmit on depends on the rules where you live, and following them is up to you.
+`RM4 pro` 的频率范围是在一台 `RM4 pro` 上测得的。它们是设备可以调谐到的频率，而不是在任何地方都允许使用的频率。您可以在哪些频率上发射取决于您所在地区的规定，遵守这些规定由您自行负责。
 
-This entity is intended for use by device-specific integrations that control RF appliances, such as range hoods, garage doors, or smart blinds. When you set up such an integration, you can select your Broadlink RF entity as the transmitter. Refer to the [Radio Frequency](/integrations/radio_frequency/) integration for more information.
+此实体旨在供控制射频设备的设备专用集成使用，例如抽油烟机、车库门或智能窗帘。当您设置此类集成时，可以选择您的 Broadlink 射频实体作为发射器。更多信息请参阅[射频](/integrations/radio_frequency/)集成。
 
-The existing `remote.learn_command` and `remote.send_command` actions described below are unaffected and remain available for working with learned RF codes.
+下文描述的现有 `remote.learn_command` 和 `remote.send_command` 动作不受影响，仍可用于处理已学习的射频码。
 
-## Remote
+## 遥控器
 
-The `remote` {% term entities %} allow you to learn and send codes with universal remotes. They are created automatically when you configure devices with IR/RF capabilities.
+`remote` {% term entities %} 允许您使用万能遥控器学习和发送码。当您配置具有红外/射频功能的设备时，它们会自动创建。
 
-### Learning commands
+### 学习命令
 
-Use `remote.learn_command` to learn IR and RF codes. These codes are grouped by device and stored as commands in the [storage folder](#learned-codes-storage-location). They can be sent with the `remote.send_command` action later. You can learn, send, and delete command codes at {% my tools_actions title="**Tools** > **Actions**" %}.
+使用 `remote.learn_command` 学习红外和射频码。这些码按设备分组，并作为命令存储在[存储文件夹](#learned-codes-storage-location)中。之后可以使用 `remote.send_command` 动作发送它们。您可以在 {% my tools_actions title="**工具** > **动作**" %} 中学习、发送和删除命令码。
 
-| Data attribute | Optional | Description                           |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ------------------------------------- |
-| `entity_id`            | no       | ID of the remote.                     |
-| `device`               | no       | Name of the device to be controlled.  |
-| `command`              | no       | Names of the commands to be learned.  |
-| `command_type`         | yes      | Command type. `ir` (default) or `rf`. |
-| `alternative`          | yes      | Toggle command indicator.             |
+| `entity_id`            | 否       | 遥控器的 ID。                     |
+| `device`               | 否       | 要控制的设备的名称。  |
+| `command`              | 否       | 要学习的命令的名称。  |
+| `command_type`         | 是      | 命令类型。`ir`（默认）或 `rf`。 |
+| `alternative`          | 是      | 切换命令指示器。             |
 
-#### Learning IR codes
+#### 学习红外码
 
-To learn IR codes, call `remote.learn_command` with the device name and command to be learned:
+要学习红外码，请使用设备名称和要学习的命令调用 `remote.learn_command`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -115,13 +115,13 @@ script:
           command: power
 ```
 
-When the LED blinks, point the remote at the Broadlink device and press the button you want to learn.
+当 LED 闪烁时，将遥控器对准 Broadlink 设备并按下您要学习的按钮。
 
-After this, you can call `remote.send_command` with the same data to send the code. You can also access the code in the storage folder to build a custom IR/RF switch or send it with the prefix `b64:`.
+之后，您可以使用相同的数据调用 `remote.send_command` 来发送该码。您也可以在存储文件夹中访问该码，以构建自定义红外/射频开关，或使用 `b64:` 前缀发送它。
 
-#### Learning RF codes
+#### 学习射频码
 
-Learning RF codes takes place in two steps. First call `remote.learn_command` with the `command_type: rf` option:
+学习射频码分两步进行。首先使用 `command_type: rf` 选项调用 `remote.learn_command`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -137,15 +137,15 @@ script:
           command_type: rf
 ```
 
-When the LED blinks for the first time, press and hold the button to sweep the frequency. Then wait for the LED to blink again and press the button a second time to capture the code.
+当 LED 第一次闪烁时，按住按钮以扫频。然后等待 LED 再次闪烁，并第二次按下按钮以捕获码。
 
-The codes will be stored in the same way as the IR codes. You don't need to specify `command_type` to send them because this information is stored in the first byte of the code.
+这些码的存储方式与红外码相同。发送它们时无需指定 `command_type`，因为此信息存储在码的第一个字节中。
 
-_Tip:_ Click Notifications in the sidebar after using the action and follow the instructions to make sure you are pressing the button at the right time.
+_提示：_ 使用该动作后，点击侧边栏中的通知，并按照说明操作，以确保您在正确的时机按下按钮。
 
-#### Learning a sequence of commands
+#### 学习命令序列
 
-To streamline the learning process, you may want to provide a list of commands to be learned sequentially:
+为了简化学习过程，您可以提供一组要按顺序学习的命令列表：
 
 ```yaml
 # Example configuration.yaml entry
@@ -164,15 +164,15 @@ script:
             - volume down
 ```
 
-After using this action, you will be prompted to press the buttons in the same order as provided. Check the notifications to stay on track and make sure you are pressing the right button at the right time.
+使用此动作后，系统会提示您按照提供的顺序按下按钮。查看通知以掌握进度，并确保您在正确的时机按下正确的按钮。
 
-#### Learning an alternative code
+#### 学习替代码
 
-Some protocols require a toggle bit to distinguish one button press from another. In such cases, learning an alternative code will significantly increase the response rate of the device.
+某些协议需要一个切换位来区分一次按钮按下与另一次。在这种情况下，学习替代码将显著提高设备的响应率。
 
-The toggle bit is common when a button is used for multiple purposes, such as the power button, which can turn the television on and off, and the volume button, which can be used with a short press or a long press.
+当一个按钮用于多种用途时，切换位很常见，例如电源按钮可以打开和关闭电视，音量按钮可以通过短按或长按使用。
 
-If the code works sometimes, and sometimes it doesn't, you can try to relearn it with the `alternative: true` option:
+如果该码有时有效，有时无效，您可以尝试使用 `alternative: true` 选项重新学习它：
 
 ```yaml
 # Example configuration.yaml entry
@@ -188,42 +188,42 @@ script:
           alternative: true
 ```
 
-When the LED blinks for the first time, press the button you want to learn. Then wait for the LED to blink again and press the same button. By doing so, two different codes will be learned for the same command, and they will be sent alternately at each call.
+当 LED 第一次闪烁时，按下您要学习的按钮。然后等待 LED 再次闪烁，并按下同一个按钮。这样，将为同一个命令学习两个不同的码，它们将在每次调用时交替发送。
 
-#### Learned codes storage location
+#### 已学习码的存储位置
 
-The learned codes are stored in `/config/.storage/` in a JSON file called `broadlink_remote_MACADDRESS_codes`. You can open this file with a text editor and copy the codes to set up [custom IR/RF switches](#setting-up-custom-irrf-switches) or to send them as [base64 codes](#sending-a-base64-code).
+已学习的码存储在 `/config/.storage/` 中一个名为 `broadlink_remote_MACADDRESS_codes` 的 JSON 文件中。您可以使用文本编辑器打开此文件并复制这些码，以设置[自定义红外/射频开关](#setting-up-custom-irrf-switches)或将其作为 [base64 码](#sending-a-base64-code)发送。
 
-To view the learned codes using the File Editor {% term app %}:
+要使用 File Editor {% term app %} 查看已学习的码：
 
 {% caution %}
-The files in the `.storage` folder _should never be edited manually_.
+`.storage` 文件夹中的文件_绝不应手动编辑_。
 {% endcaution %}
 
-1. Go to {% my supervisor_addon title="**Settings** > **Apps** > **File editor**" addon="core_configurator" %}.
-2. Select **Configuration**.
-3. From ignore patterns, remove `.storage`.
-4. Select **Save**.
-5. Restart Home Assistant.
-6. Open the File Editor app.
-7. In the upper-left corner, select **Browse Filesystem**.
-8. Open `.storage/broadlink_remote_MACADDRESS_codes`, where `MACADDRESS` is your remote's MAC ADDRESS, for example `112233ab44cd`.
+1. 前往 {% my supervisor_addon title="**设置** > **附加组件** > **File editor**" addon="core_configurator" %}。
+2. 选择 **配置**。
+3. 从忽略模式中移除 `.storage`。
+4. 选择 **保存**。
+5. 重启 Home Assistant。
+6. 打开 File Editor 附加组件。
+7. 在左上角，选择 **浏览文件系统**。
+8. 打开 `.storage/broadlink_remote_MACADDRESS_codes`，其中 `MACADDRESS` 是您遥控器的 MAC 地址，例如 `112233ab44cd`。
 
-### Sending commands
+### 发送命令
 
-After learning IR and RF codes with the `remote.learn_command` action, you can use `remote.send_command` to send them. You can also use this action to send base64 codes taken from elsewhere.
+使用 `remote.learn_command` 动作学习红外和射频码后，您可以使用 `remote.send_command` 发送它们。您也可以使用此动作发送从其他地方获取的 base64 码。
 
-| Data attribute | Optional | Description                                                            |
+| 数据属性 | 可选 | 描述                                                            |
 | ---------------------- | -------- | ---------------------------------------------------------------------- |
-| `entity_id`            | no       | ID of the remote.                                                      |
-| `command`              | no       | Names of the commands to be sent or base64 codes prefixed with `b64:`. |
-| `device`               | yes      | Name of the device to be controlled (optional for base64 codes).       |
-| `num_repeats`          | yes      | Number of times to repeat the commands.                                |
-| `delay_secs`           | yes      | Interval in seconds between one send and another.                      |
+| `entity_id`            | 否       | 遥控器的 ID。                                                      |
+| `command`              | 否       | 要发送的命令的名称，或带有 `b64:` 前缀的 base64 码。 |
+| `device`               | 是      | 要控制的设备的名称（base64 码可选）。       |
+| `num_repeats`          | 是      | 重复命令的次数。                                |
+| `delay_secs`           | 是      | 两次发送之间的间隔（秒）。                      |
 
-#### Sending a command
+#### 发送命令
 
-To send a command that you've learned, call `remote.send_command` with the device name and the command to be sent:
+要发送您已学习的命令，请使用设备名称和要发送的命令调用 `remote.send_command`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -238,9 +238,9 @@ script:
           command: power
 ```
 
-#### Sending a command repeatedly
+#### 重复发送命令
 
-Use `num_repeats:` to send the same command multiple times:
+使用 `num_repeats:` 多次发送同一个命令：
 
 ```yaml
 # Example configuration.yaml entry
@@ -256,9 +256,9 @@ script:
           num_repeats: 20
 ```
 
-#### Sending a sequence of commands
+#### 发送命令序列
 
-You can provide a list of commands to be sent sequentially:
+您可以提供一组要按顺序发送的命令列表：
 
 ```yaml
 # Example configuration.yaml entry
@@ -275,9 +275,9 @@ script:
             - turn off display
 ```
 
-#### Sending a base64 code
+#### 发送 base64 码
 
-Sometimes you may want to send a base64 code obtained elsewhere. Use the `b64:` prefix for this:
+有时您可能想发送从其他地方获取的 base64 码。为此请使用 `b64:` 前缀：
 
 ```yaml
 # Example configuration.yaml entry
@@ -291,9 +291,9 @@ script:
           command: b64:JgAcAB0dHB44HhweGx4cHR06HB0cHhwdHB8bHhwADQUAAAAAAAAAAAAAAAA=
 ```
 
-#### Sending a sequence of base64 codes
+#### 发送 base64 码序列
 
-You can send a sequence of base64 codes just like normal commands:
+您可以像发送普通命令一样发送 base64 码序列：
 
 ```yaml
 # Example configuration.yaml entry
@@ -309,9 +309,9 @@ script:
             - b64:JgAaABweOR4bHhwdHB4dHRw6HhsdHR0dOTocAA0FAAAAAAAAAAAAAAAAAAA=
 ```
 
-#### Mixing commands and base64 codes
+#### 混合命令和 base64 码
 
-You can mix commands and base64 codes:
+您可以混合使用命令和 base64 码：
 
 ```yaml
 # Example configuration.yaml entry
@@ -328,19 +328,19 @@ script:
             - b64:JgAaABweOR4bHhwdHB4dHRw6HhsdHR0dOTocAA0FAAAAAAAAAAAAAAAAAAA=
 ```
 
-### Deleting commands
+### 删除命令
 
-You can use `remote.delete_command` to remove commands that you've learned with the `remote.learn_command` action.
+您可以使用 `remote.delete_command` 删除使用 `remote.learn_command` 动作学习的命令。
 
-| Data attribute | Optional | Description                          |
+| 数据属性 | 可选 | 描述                          |
 | ---------------------- | -------- | ------------------------------------ |
-| `entity_id`            | no       | ID of the remote.                    |
-| `device`               | no       | Name of the device.                  |
-| `command`              | no       | Names of the commands to be deleted. |
+| `entity_id`            | 否       | 遥控器的 ID。                    |
+| `device`               | 否       | 设备的名称。                  |
+| `command`              | 否       | 要删除的命令的名称。 |
 
-#### Deleting a command
+#### 删除命令
 
-To delete a command, call `remote.delete_command` with the device name and the command to be deleted:
+要删除命令，请使用设备名称和要删除的命令调用 `remote.delete_command`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -355,9 +355,9 @@ script:
           command: power
 ```
 
-#### Deleting multiple commands
+#### 删除多个命令
 
-You can provide a list of commands to be deleted:
+您可以提供一组要删除的命令列表：
 
 ```yaml
 # Example configuration.yaml entry
@@ -375,31 +375,31 @@ script:
             - menu
 ```
 
-## Select
+## 选择
 
-The `select` {% term entities %} allow you to control the weekday of your Broadlink devices. These entities are created automatically when you configure supported devices.
+`select` {% term entities %} 允许您控制 Broadlink 设备的星期。当您配置受支持的设备时，这些实体会自动创建。
 
-## Sensor
+## 传感器
 
-The `sensor` {% term entities %} allow you to monitor Broadlink sensors. These entities are created automatically when you configure a device that has sensors.
+`sensor` {% term entities %} 允许您监测 Broadlink 传感器。当您配置带有传感器的设备时，这些实体会自动创建。
 
-## Light
+## 灯
 
-The `light` {% term entities %} allow you to control Broadlink lights. You can turn them on and off, change brightness, adjust the color or set a color temperature. These entities are created automatically when you configure a device that has lights.
+`light` {% term entities %} 允许您控制 Broadlink 灯。您可以打开和关闭它们、更改亮度、调整颜色或设置色温。当您配置带有灯的设备时，这些实体会自动创建。
 
-## Time
+## 时间
 
-The `time` {% term entities %} allow you to control the time of Broadlink devices. These entities are created automatically when you configure supported devices.
+`time` {% term entities %} 允许您控制 Broadlink 设备的时间。当您配置受支持的设备时，这些实体会自动创建。
 
-## Switch
+## 开关
 
-The `switch` {% term entities %} allow you to control and monitor Broadlink smart plugs, power strips and switches. You can turn them on and off, and you can monitor their state and power consumption, when available. These entities are created automatically when you configure a device that has switches.
+`switch` {% term entities %} 允许您控制和监测 Broadlink 智能插座、插线板和开关。您可以打开和关闭它们，并且在可用时可以监测它们的状态和功耗。当您配置带有开关的设备时，这些实体会自动创建。
 
-You can also define custom IR/RF switches to be controlled with universal remote devices.
+您还可以定义自定义红外/射频开关，通过万能遥控器设备进行控制。
 
-### Setting up custom IR/RF switches
+### 设置自定义红外/射频开关
 
-The first step is to configure the device normally via the configuration flow. Then add these lines to your {% term "`configuration.yaml`" %} file:
+第一步是通过配置流程正常配置设备。然后将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -412,33 +412,33 @@ switch:
         command_off: JgAaABweOR4bHhwdHB4dHRw6HhsdHR0dOTocAA0FAAAAAAAAAAAAAAAAAAA=
 ```
 
-The above example creates `switch.philips_tv`, which sends IR/RF codes using the universal remote with the MAC address provided.
+上面的示例创建了 `switch.philips_tv`，它使用所提供 MAC 地址的万能遥控器发送红外/射频码。
 
 {% configuration %}
 mac:
-  description: The MAC address of the universal remote.
+  description: 万能遥控器的 MAC 地址。
   required: true
   type: string
 switches:
-  description: The list that contains all custom switches.
+  description: 包含所有自定义开关的列表。
   required: true
   type: list
   keys:
     name:
-      description: The name of the switch.
+      description: 开关的名称。
       required: true
       type: string
     command_on:
-      description: A base64 code to be sent as "turn on" command.
+      description: 作为“打开”命令发送的 base64 码。
       required: false
       type: string
     command_off:
-      description: A base64 code to be sent as "turn off" command.
+      description: 作为“关闭”命令发送的 base64 码。
       required: false
       type: string
 {% endconfiguration %}
 
-You can configure multiple switches for the same remote:
+您可以为同一个遥控器配置多个开关：
 
 ```yaml
 # Example configuration.yaml entry
@@ -454,55 +454,54 @@ switch:
         command_off: JgBYAAABIJISExETETcSEhISEhQQFBETETcROBESEjcRNhM1EjcTNRMTERISNxEUERMSExE2EjYSNhM2EhIROBE3ETcREhITEgAFGwABH0oSAAwzAAEfShEADQU=
 ```
 
-The above example creates `switch.philips_tv` and `switch.lg_tv`, which are related to the same universal remote.
+上面的示例创建了 `switch.philips_tv` 和 `switch.lg_tv`，它们关联到同一个万能遥控器。
 
-__IMPORTANT__: Always use unique names for your switches. A good choice is to prefix the name with the area in which the device is located, for example, Bedroom TV.
+__重要提示__：请始终为您的开关使用唯一的名称。一个好的做法是在名称前加上设备所在的区域，例如，卧室电视。
 
-## Troubleshooting
+## 故障排除
+### 设备已锁定
 
-### Device is locked
+如果您在日志中看到错误 `<device name> is locked`，说明该设备已启用锁定设置。当设备被锁定时，集成无法与其通信，将无法加载，因此错误中提到的**配置**按钮不可用。
 
-If you see the error `<device name> is locked` in the logs, the device has its lock setting enabled. When a device is locked, the integration cannot communicate with it and will fail to load, so the **Configure** button mentioned in the error is not available.
+要解决此问题，请在移动设备上使用 Broadlink 应用解锁设备：
 
-To resolve this, unlock the device using the Broadlink app on your mobile device:
+1. 打开 Broadlink 应用并选择该设备。
+2. 进入设备设置。
+3. 禁用锁定。
+4. 在 Home Assistant 中，前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Broadlink**，然后选择**重新加载**。
 
-1. Open the Broadlink app and select the device.
-2. Go to the device settings.
-3. Disable the lock.
-4. In Home Assistant, go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Broadlink**, and select **Reload**.
+## 管理遥控器代码
+### 使用 e-Control 遥控器
 
-## Managing codes for remotes
-### Using e-Control remotes
+如果您已经在 e-Control 应用中学习过遥控器，可以使用此方法将它们“复制”到 Home Assistant。
 
-If you already have your remotes learned on e-Control app you can use this method to "copy" them to Home Assistant.
+首先在 e-Control 中获取或学习您想添加到 Home Assistant 的所有遥控器。
 
-First get or learn all the remotes you want to add to Home Assistant in e-Control
+1. 下载
 
-1. Download
+    从[这里](https://github.com/clach04/Broadlink-e-control-db-dump)获取脚本。
 
-    Get the script from [here](https://github.com/clach04/Broadlink-e-control-db-dump).
+2. 从应用中导出数据
 
-2. Dump the data from the app
+    在移动设备上打开 e-Control 应用。在左侧菜单中选择“Share”，然后选择“Share to other phones in WLAN”。它将生成脚本所需的文件。
 
-    Open the e-Control app on your mobile device. On the left side menu choose "Share" and then "Share to other phones in WLAN". It will generate the files you will need for the script.
+3. 从 Android 设备获取数据
 
-3. Get data from your Android device
-
-    Connect your Android device to your computer and browse the SD card/External Storage folder "/broadlink/newremote/SharedData/". You need to get the following files and put them in the same folder as this script:
+    将您的 Android 设备连接到电脑，浏览 SD 卡/外部存储文件夹 "/broadlink/newremote/SharedData/"。您需要获取以下文件并将它们放在与此脚本相同的文件夹中：
 
     jsonSubIr
     jsonButton
     jsonIrCode
 
-4. Install Requirements
+4. 安装依赖
 
-    Run `pip install simplejson`. You must install `simplejson` in the same Python version you will use to run the scripts. You can ensure that the current version is installed by attempting to install again and confirming that you see "Requirement already satisfied".
+    运行 `pip install simplejson`。您必须在运行脚本所用的同一 Python 版本中安装 `simplejson`。您可以通过再次尝试安装并确认看到 "Requirement already satisfied" 来确保当前版本已安装。
 
-5. Get the data from the device
+5. 从设备获取数据
 
-    Navigate to the folder you downloaded and run `python getBroadlinkSharedData.py`. Follow the steps on screen. NOTE: These scripts were only tested with Python 2.7.
+    进入您下载的文件夹并运行 `python getBroadlinkSharedData.py`。按照屏幕上的步骤操作。注意：这些脚本仅在 Python 2.7 上测试过。
 
-6. Install python-broadlink library:
+6. 安装 python-broadlink 库：
 
     ```bash
     git clone https://github.com/mjg59/python-broadlink.git
@@ -510,32 +509,32 @@ First get or learn all the remotes you want to add to Home Assistant in e-Contro
     sudo python setup.py install
     ```
 
-7. Test the codes
-    Use the `sendcode` script you have already downloaded to test the codes you got from the device.
-    You need to edit the script with your RM Pro IP Address and MAC Address and with the code in HEX format.
-    When run the script, you know the code works when get message.
+7. 测试代码
+    使用您已下载的 `sendcode` 脚本来测试从设备获取的代码。
+    您需要用您的 RM Pro IP 地址和 MAC 地址以及 HEX 格式的代码编辑该脚本。
+    运行脚本时，收到消息即表示代码有效。
     Code sent...
-    Not every code works.
+    并非每个代码都有效。
 
-8. Convert the HEX codes to base64.
-    Use [this](https://tomeko.net/online_tools/hex_to_base64.php?lang=en1) tool to convert the hex codes to base64 for use with Home Assistant.
+8. 将 HEX 代码转换为 base64。
+    使用[这个](https://tomeko.net/online_tools/hex_to_base64.php?lang=en1)工具将十六进制代码转换为 base64，以便在 Home Assistant 中使用。
 
-### Using iOS and Windows to obtain codes
+### 使用 iOS 和 Windows 获取代码
 
-1. Use the e-Control app to learn the codes from all of your suitable remotes. Depending on the remote, try to add useful names for the buttons and/or the remotes. This will mean that you should only have to run this process once and will help with getting them quickly into Home Assistant. Dump the files in the app by navigating to the hamburger icon, select `share and select`, then choose `Share to other phones on WLAN`.
+1. 使用 e-Control 应用从您所有合适的遥控器中学习代码。根据遥控器的情况，尽量为按钮和/或遥控器添加有用的名称。这样您只需运行一次此过程，并有助于快速将它们导入 Home Assistant。通过点击汉堡菜单图标导出应用中的文件，选择 `share and select`，然后选择 `Share to other phones on WLAN`。
 
-2. Install Requirements
+2. 安装依赖
 
-   - Download and install Python 2.7 on your windows PC.
-   - Run `pip install simplejson`. You must install `simplejson` in the same Python version you will use to run the scripts. You can ensure that the current version is installed by attempting to install again and confirming that you see "Requirement already satisfied".
-   - Download and install [iBackup Viewer](https://www.imactools.com/iphonebackupviewer/).
-   - Download [these](https://github.com/NightRang3r/Broadlink-e-control-db-dump) GitHub files. Make sure you place them in the \Python27 path in Windows. Be sure that the getBroadlinkSharedData.py from the download is in this directory.
+   - 在您的 Windows 电脑上下载并安装 Python 2.7。
+   - 运行 `pip install simplejson`。您必须在运行脚本所用的同一 Python 版本中安装 `simplejson`。您可以通过再次尝试安装并确认看到 "Requirement already satisfied" 来确保当前版本已安装。
+   - 下载并安装 [iBackup Viewer](https://www.imactools.com/iphonebackupviewer/)。
+   - 从 GitHub 下载[这些](https://github.com/NightRang3r/Broadlink-e-control-db-dump)文件。确保将它们放在 Windows 的 \Python27 路径下。确保下载的 getBroadlinkSharedData.py 位于此目录中。
 
-3. Plug your iPhone into your Windows PC, open iTunes and create a non-encrypted backup of your device.
+3. 将您的 iPhone 连接到 Windows 电脑，打开 iTunes 并为您的设备创建一个非加密备份。
 
-4. Open iBackup viewer then select the iOS backup that you created. Navigate to the App icon and then scroll until you find e-control.app, select this. Select and extract the files jsonButton, jsonIrCode and jsonSublr; they will be located in the Documents/SharedData section. Put these in the same location as the getBroadlinkSharedData.py.
+4. 打开 iBackup Viewer，然后选择您创建的 iOS 备份。导航到 App 图标，然后滚动直到找到 e-control.app，选择它。选择并提取 jsonButton、jsonIrCode 和 jsonSublr 文件；它们位于 Documents/SharedData 部分。将这些文件放在与 getBroadlinkSharedData.py 相同的位置。
 
-5. Now open a Command Prompt and navigate to the directory where the aforementioned files are located, for example `C:\Python27`. Now run the command `python getBroadlinkSharedData.py`, you should see something like this:
+5. 现在打开命令提示符并导航到上述文件所在的目录，例如 `C:\Python27`。然后运行命令 `python getBroadlinkSharedData.py`，您应该会看到类似以下内容：
 
     ```bash
     C:\Python27>python getBroadlinkSharedData.py
@@ -558,7 +557,7 @@ First get or learn all the remotes you want to add to Home Assistant in e-Contro
     ID: 17 | Name: New RF Remote
     ```
 
-   Select the remote ID you would like to extract:
+   选择您想要提取的遥控器 ID：
 
     ```bash
     Select accessory ID: 5
@@ -566,20 +565,20 @@ First get or learn all the remotes you want to add to Home Assistant in e-Contro
     [+] Dumping codes to TV.txt
     ```
 
-6. Now there should be a file with the name of the remote you chose in the same directory ending in `.txt`. Open that up and it will contain the Base64 code required for Home Assistant. To ensure these codes work correctly you may need to add `==` to the end of the code in your {% term "`configuration.yaml`" %} file (or wherever you have your switches).
+6. 现在在同一目录中应该有一个以您选择的遥控器命名的文件，扩展名为 `.txt`。打开它，其中包含 Home Assistant 所需的 Base64 代码。为确保这些代码正常工作，您可能需要在 {% term "`configuration.yaml`" %} 文件（或您放置开关的任何位置）中的代码末尾添加 `==`。
 
-### Using Windows to obtain codes with Broadlink Manager
+### 使用 Broadlink Manager 在 Windows 上获取代码
 
-1. Install Broadlink Manager from this SourceForge link [here](https://sourceforge.net/projects/broadlink-manager/).
-2. Open the application and hit "scan" to activate your broadlink device.
-3. Hit "Learn New Command" and follow instructions on screen.
-4. The "OnRawData Base64" is the value to be used with Home Assistant.
+1. 从此 SourceForge 链接[这里](https://sourceforge.net/projects/broadlink-manager/)安装 Broadlink Manager。
+2. 打开应用程序并点击“scan”以激活您的 Broadlink 设备。
+3. 点击“Learn New Command”并按照屏幕上的说明操作。
+4. “OnRawData Base64”就是要在 Home Assistant 中使用的值。
 
-### Using Node-RED to obtain codes
+### 使用 Node-RED 获取代码
 
-1. Install the Broadlink Control palette in Node-RED (click the Hamburger menu at top right corner> Settings> Palette> Install and type Broadlink. Click install on the node-red-contrib-broadlink-control.
-2. Once installed, verify that the new palette titled broadlink is available in the nodes menu.
-3. Drag the RM node to an empty flow and double click to configure the node.
+1. 在 Node-RED 中安装 Broadlink Control 调色板（点击右上角的汉堡菜单 > Settings > Palette > Install，然后输入 Broadlink。点击 node-red-contrib-broadlink-control 上的 install）。
+2. 安装完成后，验证节点菜单中是否出现了名为 broadlink 的新调色板。
+3. 将 RM 节点拖到一个空白流程中，双击以配置该节点。
 
    ```bash
    a. give your RM device a name for easy identification
@@ -589,11 +588,11 @@ First get or learn all the remotes you want to add to Home Assistant in e-Contro
    e. leave the Catalog field empty.
    ```
 
-4. Click Update, and the device field should show the MAC address of the newly added device. If not, just select it.
-5. In the Action field, select Learn, then click Done.
-6. Drag an Inject node to the left of the RM node and link them. The type of inject doesn't matter. Leave it to the defaults.
-7. Drag a Template node on the Flow to the right of the RM node and link it to the RM node.
-8. Double click the Template node to edit it, select:
+4. 点击 Update，设备字段应显示新添加设备的 MAC 地址。如果没有，请手动选择它。
+5. 在 Action 字段中，选择 Learn，然后点击 Done。
+6. 将一个 Inject 节点拖到 RM 节点的左侧并将它们连接起来。Inject 的类型无关紧要，保持默认设置即可。
+7. 将一个 Template 节点拖到流程中 RM 节点的右侧，并将其连接到 RM 节点。
+8. 双击 Template 节点进行编辑，选择：
 
 
    ```bash
@@ -604,9 +603,9 @@ First get or learn all the remotes you want to add to Home Assistant in e-Contro
    ```
 
 
-9. Drag a Debug node to the right of the Template node and link them.
-10. Show the debug messages, deploy the flow and click on the inject button.
-11. A message will show in the debug window:
+9. 将一个 Debug 节点拖到 Template 节点的右侧并将它们连接起来。
+10. 显示调试消息，部署流程并点击 inject 按钮。
+11. 调试窗口中将显示一条消息：
 
     ```bash
     3/23/2019, 9:56:53 AMnode: RM_Mini1
@@ -614,20 +613,20 @@ First get or learn all the remotes you want to add to Home Assistant in e-Contro
     "Please tap the remote button within 30 seconds."
     ```
 
-12. Point the IR remote control at the RM device and click the desired button for about 2 seconds. An array of numbers will show in the debug window. For example:
+12. 将红外遥控器对准 RM 设备，按住所需按钮约 2 秒钟。调试窗口中将显示一个数字数组。例如：
 
     ```bash
     '38,0,132,3,19,18,19,18,19,18,19,17,20,54,20,54,20,54,19,18,19,18,19,18,19,17,20,17,20,17,20,54,20,17,19,18,19,18,19,18,19,17,20,17,20,54,20,17,20,54,19,55,19,54,20,54,20,54,19,55,19,0,6,6,150,146,20,54,20,54,20,54,19,18,19,18,19,18,19,17,20,17,20,54,20,54,19,55,19,18,19,17,20,17,20,17,20,17,20,17,20,54,19,18,19,18,19,18,19,17,20,17,20,17,20,54,19,18,19,55,19,54,20,54,20,54,20,54,19,55,19,0,6,6,150,146,20,54,20,54,19,55,19,18,19,17,20,17,20,17,20,17,20,54,19,55,19,54,20,17,20,17,20,17,20,17,20,17,19,18,19,55,19,17,20,17,20,17,20,17,20,17,19,18,19,55,19,18,19,54,20,54,20,54,19,55,19,54,20,54,20,0,6,5,150,146,20,54,20,54,20,54,19,18,19,18,19,18,19,17,20,17,20,54,20,54,19,55,19,18,19,17,20,17,20,17,20,17,20,17,20,54,19,18,19,18,19,18,19,17,20,17,20,17,20,54,19,18,19,55,19,54,20,54,20,54,19,55,19,54,20,0,6,6,149,147,20,54,19,55,19,54,20,17,20,17,20,17,20,17,20,17,19,55,19,54,20,54,20,17,20,17,20,17,19,18,19,18,19,18,19,54,20,17,20,17,20,17,20,17,19,18,19,18,19,54,20,17,20,54,20,54,20,54,19,...'
     ```
 
-This is the code we need to transmit again to replicate the same remote function.
+这就是我们需要再次发送以复现相同遥控器功能的代码。
 
-### Using Node-RED to transmit codes
+### 使用 Node-RED 发送代码
 
-1. Drag another RM node on the same flow we created earlier. The RM node should be configured to the RM device created earlier by default.
-2. In the Action field, select - Set from msg.payload -.
-3. Drag an Inject node and give it a meaningful name relevant to the remote control button function, like "TV On" or "TV Source".
-4. Drag a template node and double click it to configure:
+1. 在我们之前创建的同一流程中拖入另一个 RM 节点。RM 节点默认应配置为之前创建的 RM 设备。
+2. 在 Action 字段中，选择 - Set from msg.payload -。
+3. 拖入一个 Inject 节点，并为其起一个与遥控器按钮功能相关的有意义的名称，例如 "TV On" 或 "TV Source"。
+4. 拖入一个 template 节点并双击进行配置：
 
    ```bash
    Property: msg.payload
@@ -640,24 +639,24 @@ This is the code we need to transmit again to replicate the same remote function
    In the Output as field, "select Parsed JSON".
    ```
 
-5. Click Done.
-6. Drag a debug node and connect it to the output of the RM node.
-7. Connect the Inject node to the Template node, and the template node to the RM node.
-8. Click Deploy to activate the flow, and then click the inject button. The debug window should show a debug message. For example:
+5. 点击 Done。
+6. 拖入一个 debug 节点并将其连接到 RM 节点的输出。
+7. 将 Inject 节点连接到 Template 节点，再将 template 节点连接到 RM 节点。
+8. 点击 Deploy 以激活流程，然后点击 inject 按钮。调试窗口应显示一条调试消息。例如：
 
    ```bash
    {"action":"send","data":   [38,0,152,0,0,1,39,148,19,18,18,19,18,55,19,18,18,19,18,19,18,19,18,55,18,56,18,19,18,55,18,19,18,56,18,18,19,55,18,19,18,19,18,18,18,56,18,19,18,18,19,55,18,56,18,18,19,18,18,19,18,19,18,55,19,18,18,19,18,19,18,19,18,18,18,19,18,19,18,55,19,55,18,19,18,19,18,18,19,18,18,56,18,19,18,18,19,55,18,56,18,18,19,18,18,19,18,19,18,19,18,18,19,18,18,56,18,55,18,19,18,19,18,19,18,18,19,55,18,19,18,55,19,18,18,56,18,19,18,18,19,18,18,19,18,19,18,19,18,18,18,56,18,0,13,5],"status":"OK"}
    ```
 
-The "status" : "OK" at the end is a feedback that the Broadlink RM device is connected and has transmitted the payload.
+末尾的 "status" : "OK" 表示 Broadlink RM 设备已连接并已发送有效载荷。
 
-Now you can add as many template nodes, each having a specific code, and add any type of input nodes to activate the template and transmit the code.
+现在您可以添加任意数量的 template 节点，每个节点包含一个特定的代码，并添加任何类型的输入节点来激活 template 并发送代码。
 
-### Using broadlink_cli to obtain codes
+### 使用 broadlink_cli 获取代码
 
-It is also possible to obtain codes using `broadlink_cli` from [python-broadlink](https://github.com/mjg59/python-broadlink) project.
+也可以使用 [python-broadlink](https://github.com/mjg59/python-broadlink) 项目中的 `broadlink_cli` 来获取代码。
 
-First use discovery to find your Broadlink device:
+首先使用发现功能找到您的 Broadlink 设备：
 
 ```bash
 $ ./broadlink_discovery
@@ -670,77 +669,77 @@ Device file data (to be used with --device @filename in broadlink_cli) :
 temperature = 27.1
 ```
 
-Then use this info in a cli-command. IR and RF learning are supported.
+然后在 cli 命令中使用此信息。支持红外和射频学习。
 
-#### Learning IR codes
+#### 学习红外代码
 
-Use `--learn` to obtain IR codes:
+使用 `--learn` 获取红外代码：
 
 ```bash
 ./broadlink_cli --learn --device "0x2787 192.168.1.137 34ea34b45d2c"
 Learning...
 ```
 
-Press a button on the remote and you get the code:
+按下遥控器上的按钮，您将获得代码：
 
 ```txt
 260058000001219512131114113910141114111411141114103911391114103911391139103911391039113911141039111411391015103911141114113910141139111410391114110005250001274b11000c520001274b11000d05
 Base64: b'JgBYAAABIZUSExEUETkQFBEUERQRFBEUEDkROREUEDkRORE5EDkRORA5ETkRFBA5ERQRORAVEDkRFBEUETkQFBE5ERQQOREUEQAFJQABJ0sRAAxSAAEnSxEADQU='
 ```
 
-#### Learning RF codes
+#### 学习射频代码
 
-Use `--rfscanlearn` to obtain RF codes:
+使用 `--rfscanlearn` 获取射频代码：
 
 ```bash
 $ ./broadlink_cli --rfscanlearn --device "0x2787 192.168.1.137 34ea34b45d2c"
 Learning RF Frequency, press and hold the button to learn...
 ```
 
-Press and hold a button on the remote.
+按住遥控器上的一个按钮。
 
-You will know it succeeded when you see the following text:
+当您看到以下文本时，说明操作成功：
 ```txt
 Found RF Frequency - 1 of 2!
 You can now let go of the button
 Press enter to continue...
 ```
 
-If the attempt fails, you will see the error:
+如果尝试失败，您将看到错误：
 ```txt
 RF Frequency not found
 ```
-If a failure occurs, you may need to simply keep pressing the button during the `Learning RF Frequency` step, as some remotes appear to not continuously transmit when buttons are held.
+如果失败，您可能需要在 `Learning RF Frequency` 步骤期间持续按住按钮，因为某些遥控器在按住按钮时似乎不会持续发送信号。
 
-After a success, do one of the following two options:
+成功后，请执行以下两个选项之一：
 
-1. To learn a single button press RF code, press enter and follow the prompt:
+1. 要学习单次按键的射频代码，按回车键并按照提示操作：
     ```txt
     To complete learning, single press the button you want to learn
     ```
-    Short press the button and you get the code:
+    短按该按钮，您将获得代码：
     ```txt
     Found RF Frequency - 2 of 2!
     b2002c0111211011211121112111212110112122101121112111202210211121112110221011211121112121102210112121111021112221101121211100017b10211111211121102111212210112121111121102111212210211121102210211111211121102122102111112121101121112122101121211000017c10211111211022102111212210112121111022102112202210211121102210221011211022102122102210112121101122102122101121211100017b10211111211121102210212210112122101121102210212210221021112110221011211121112121102210112121111121102122101121221000017b1121101121112111211121211110212210112111211121211121102210211121101121112111212111211011222110112111212111112121100005dc000000000000000000000000
     Base64: b'sgAsAREhEBEhESERIREhIRARISIQESERIREgIhAhESERIRAiEBEhESERISEQIhARISERECERIiEQESEhEQABexAhEREhESEQIREhIhARISERESEQIREhIhAhESEQIhAhEREhESEQISIQIRERISEQESERISIQESEhEAABfBAhEREhECIQIREhIhARISERECIQIRIgIhAhESEQIhAiEBEhECIQISIQIhARISEQESIQISIQESEhEQABexAhEREhESEQIhAhIhARISIQESEQIhAhIhAiECERIRAiEBEhESERISEQIhARISERESEQISIQESEiEAABexEhEBEhESERIREhIREQISIQESERIREhIREhECIQIREhEBEhESERISERIRARIiEQESERISERESEhEAAF3AAAAAAAAAAAAAAAAA=='
     ```
 
-2. To learn a button hold RF code, hold the button you wish to learn for 1-2 seconds then immediately press enter.
-    - You will see the same prompts for a short press as shown above. You should see it return a different base64 code.
-    - Test the base64 code to ensure it performs the button 'hold' command as expected, rather than the button 'press' command.
-    - This might take some trial and error to get the hold timing right before hitting enter to scan for the code.
+2. 要学习长按按钮的射频代码，按住您想学习的按钮 1-2 秒，然后立即按回车键。
+    - 您将看到与上面短按相同的提示。您应该会看到它返回一个不同的 base64 代码。
+    - 测试该 base64 代码，确保它执行的是按钮“长按”命令，而不是按钮“短按”命令。
+    - 在按回车键扫描代码之前，可能需要反复尝试才能掌握正确的长按时机。
 
-### Conversion of codes from other projects
+### 从其他项目转换代码
 
-For old/awkward devices another possibility is to try to get codes by using data gathered by the LIRC project.
+对于老旧或特殊的设备，另一种可能的方法是使用 LIRC 项目收集的数据来获取代码。
 
-Assuming that your (or similar) device is in one of these databases:
+假设您的（或类似的）设备在以下数据库之一中：
 
 - <https://sourceforge.net/p/lirc-remotes/code/ci/master/tree/>
 - <https://github.com/probonopd/irdb/tree/master/>
 
-You can grab `irdb2broadlinkha.sh` from [irdb2broadlinkha](https://github.com/molexx/irdb2broadlinkha) project and try to convert codes to format suitable for Home Assistant.
+您可以从 [irdb2broadlinkha](https://github.com/molexx/irdb2broadlinkha) 项目获取 `irdb2broadlinkha.sh`，并尝试将代码转换为适合 Home Assistant 的格式。
 
-### Managing codes with Broadlink Manager
+### 使用 Broadlink Manager 管理代码
 
-A Docker based GUI to learn, send, and generate IR and RF codes is available through the [Broadlink Manager project](https://github.com/t0mer/broadlinkmanager-docker)
+一个基于 Docker 的图形界面，可用于学习、发送和生成红外及射频代码，可通过 [Broadlink Manager 项目](https://github.com/t0mer/broadlinkmanager-docker)获取

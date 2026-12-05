@@ -1,46 +1,46 @@
 ---
-title: Delete message
+title: 删除邮件
 action: imap.delete
 domain: imap
-description: "Deletes an IMAP email message."
+description: "删除一封 IMAP 电子邮件。"
 related_actions:
   - imap.move
   - imap.seen
   - imap.fetch
 ---
 
-The **IMAP: Delete message** action deletes an email message from your IMAP server. It is meant to run in an automation after an `imap_content` event, using the entry and the message `uid` from the event data.
+**IMAP: 删除邮件**动作会从您的 IMAP 服务器中删除一封电子邮件。它用于在自动化中、在 `imap_content` 事件之后运行，并使用事件数据中的条目（entry）和邮件 `uid`。
 
 {% note %}
-Deleted messages cannot be recovered. Make sure your triggers and filtering are set up correctly, and filter by `entry` when you have more than one IMAP config entry, so only the intended messages are deleted.
+已删除的邮件无法恢复。请确保您的触发器和过滤设置正确，并且当您有多个 IMAP 配置条目时，请按 `entry` 进行过滤，以便只删除预期的邮件。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IMAP: Delete message**.
-6. Select the **Config entry** and provide the message **UID**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **IMAP: 删除邮件**。
+6. 选择**配置条目**并提供邮件的 **UID**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select the IMAP config entry.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签，而是让您选择 IMAP 配置条目。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Config entry:
-  description: The IMAP config entry that holds the message.
+  description: 包含该邮件的 IMAP 配置条目。
 UID:
-  description: The UID of the message to delete. You can find it in the message's event data.
+  description: 要删除的邮件的 UID。您可以在该邮件的事件数据中找到它。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `imap.delete`. A basic example looks like this:
+在 YAML 中，此动作写作 `imap.delete`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,17 +50,17 @@ action: |
     uid: "{{ trigger.event.data['uid'] }}"
 {% endexample %}
 
-This deletes the message from the triggering event.
+这会删除触发事件中的那封邮件。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry:
-  description: The ID of the IMAP config entry that holds the message. In UI mode, you can select the entry from a list. In YAML mode, you find the entry ID.
+  description: 包含该邮件的 IMAP 配置条目的 ID。在 UI 模式下，您可以从列表中选择该条目。在 YAML 模式下，您需要找到条目 ID。
   required: true
   type: string
 uid:
-  description: The UID of the message to delete. You can find it in the message's event data.
+  description: 要删除的邮件的 UID。您可以在该邮件的事件数据中找到它。
   required: true
   type: string
 {% endoptions_yaml %}

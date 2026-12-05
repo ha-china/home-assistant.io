@@ -1,21 +1,18 @@
 ---
-description: The image upload integration handle image assets in Home Assistant.
+description: 图像上传集成用于在 Home Assistant 中处理图像资源。
 ha_release: 0.115
 ha_domain: image_upload
 ---
 
-The **Image upload** {% term integration %} allows Home Assistant to handle image assets in
-Home Assistant, for example, the profile photos of your systems account.
+**图像上传** {% term integration %} 允许 Home Assistant 处理 Home Assistant 中的图像资源，例如系统账户的个人头像。
 
-Uploaded images are also viewable in the media browser.
+上传的图像也可以在媒体浏览器中查看。
 
-## Configuration
+## 配置
 
-This integration is by default enabled, unless you've disabled or removed the
-[`default_config:`](/integrations/default_config/) line from your configuration.
+除非你已禁用或从配置中移除 [`default_config:`](/integrations/default_config/) 行，否则此集成默认启用。
 
-If that is the case, the following example shows you how to enable this
-integration manually:
+如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry

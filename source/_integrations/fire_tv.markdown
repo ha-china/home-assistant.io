@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Amazon Fire TV devices using the Android Debug Bridge integration
+description: 使用 Android Debug Bridge 集成连接并控制您的 Amazon Fire TV 设备
 ha_domain: fire_tv
 ha_release: 0.7.6
 ---

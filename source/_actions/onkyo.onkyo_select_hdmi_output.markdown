@@ -1,40 +1,40 @@
 ---
-title: Select HDMI output
+title: 选择 HDMI 输出
 action: media_player.onkyo_select_hdmi_output
 domain: onkyo
-description: "Switches the active HDMI output on your Onkyo, Integra, or Pioneer receiver."
+description: "切换 Onkyo、Integra 或 Pioneer 功放上正在使用的 HDMI 输出。"
 ---
 
-The **Select HDMI output** action switches the active HDMI output (or output combination) on your Onkyo, Integra, or Pioneer receiver. Use it to send the picture to your main TV, a projector on a sub output, or both at once.
+**选择 HDMI 输出**（Select HDMI output）动作会切换 Onkyo、Integra 或 Pioneer 功放上正在使用的 HDMI 输出（或输出组合）。您可以用它将画面发送到主电视、副输出上的投影仪，或同时发送到两者。
 
-The output codes that work depend on your specific model, so you may need to try a few to find the right one.
+可用的输出代码取决于您的具体型号，因此您可能需要尝试几个才能找到正确的代码。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Onkyo: Select HDMI output**.
-6. Set the receiver entity and the HDMI output code you want.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**（When）部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**（Then do）部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Onkyo: 选择 HDMI 输出**。
+6. 设置功放实体以及您想要的 HDMI 输出代码。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you choose the receiver in the **Entity** field.
+此动作不支持目标（target）。在用户界面中，您可以在**实体**字段中选择功放。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The media player entity of the receiver you want to control. You can provide more than one.
+  description: 您要控制的功放的媒体播放器实体。您可以提供多个。
 HDMI output:
-  description: "The output code to switch to. One of: no, analog, yes, out, out-sub, sub, hdbaset, or both."
+  description: "要切换到的输出代码。可选值：no、analog、yes、out、out-sub、sub、hdbaset 或 both。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.onkyo_select_hdmi_output`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.onkyo_select_hdmi_output`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,24 +44,24 @@ action: |
     hdmi_output: out-sub
 {% endexample %}
 
-This sends the picture to the sub HDMI output.
+这会将画面发送到副 HDMI 输出。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The media player entity (or entities) of the receiver you want to control.
+  description: 您要控制的功放的媒体播放器实体（一个或多个）。
   required: true
   type: string
 hdmi_output:
-  description: "The output code to switch to. One of: no, analog, yes, out, out-sub, sub, hdbaset, or both."
+  description: "要切换到的输出代码。可选值：no、analog、yes、out、out-sub、sub、hdbaset 或 both。"
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The available output codes vary by model. For example, on the TX-NR676E, `out` selects the main output, `out-sub` selects the sub output, and `sub` selects both.
+- 可用的输出代码因型号而异。例如，在 TX-NR676E 上，`out` 选择主输出，`out-sub` 选择副输出，`sub` 选择两者。
 
 {% include actions/try_it.md %}
 

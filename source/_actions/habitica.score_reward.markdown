@@ -1,41 +1,41 @@
 ---
-title: "Buy a reward"
+title: "购买奖励"
 action: habitica.score_reward
 domain: habitica
 response: optional
-description: "Buys a custom Habitica reward with gold."
+description: "使用金币购买自定义的 Habitica 奖励。"
 ---
 
-Use this action to buy a custom reward for the selected Habitica character, spending the character's gold.
+使用此操作可为所选 Habitica 角色购买自定义奖励，并花费该角色的金币。
 
 {% include actions/ui_header.md %}
 
-To buy a reward from an automation or a script:
+要从自动化或脚本中购买奖励：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Habitica: Buy a reward**.
-6. Select the **Config entry** of the character and the **Reward name** of the reward to buy.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **Habitica: Buy a reward**。
+6. 选择角色的 **Config entry** 以及要购买奖励的 **Reward name**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在 UI 中，不会提示您选择区域、设备、实体或标签。
 
-## Options in the UI
+## UI 中的选项
 
 {% options_ui %}
 Select character:
-  description: The Habitica character that buys the reward.
+  description: 购买奖励的 Habitica 角色。
   required: true
 Reward name:
-  description: The custom reward to buy by name, task ID, or alias.
+  description: 要购买的自定义奖励，可通过名称、任务 ID 或别名指定。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `habitica.score_reward`:
+在 YAML 中，将此操作称为 `habitica.score_reward`：
 
 {% example %}
 action: |
@@ -45,21 +45,21 @@ action: |
     task: "Watch a movie"
 {% endexample %}
 
-## Options in YAML
+## YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Habitica character that buys the reward.
+  description: 购买奖励的 Habitica 角色。
   required: true
   type: string
 task:
   description: >
-    The custom reward to buy by name, task ID, or alias.
+    要购买的自定义奖励，可通过名称、任务 ID 或别名指定。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

@@ -1,89 +1,89 @@
 ---
-title: "Update a to-do"
+title: "更新待办事项"
 action: habitica.update_todo
 domain: habitica
 response: optional
-description: "Updates an existing to-do for your Habitica character."
+description: "为你的 Habitica 角色更新现有的待办事项。"
 ---
 
-Use this action to update a specific to-do for the selected Habitica character.
+使用此动作为所选的 Habitica 角色更新特定的待办事项。
 
 {% include actions/ui_header.md %}
 
-To update a to-do from an automation or a script:
+要从自动化或脚本中更新待办事项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Habitica: Update a to-do**.
-6. Select the **Config entry** of the character and the **Task name** of the to-do to update. Then set the values you want to change.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么就** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Habitica: 更新待办事项**。
+6. 选择角色的 **配置条目** 以及要更新的待办事项的 **任务名称**。然后设置你想要更改的值。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-## Options in the UI
+## 用户界面中的选项
 
 {% options_ui %}
 Select character:
-  description: The Habitica character that owns the to-do.
+  description: 拥有该待办事项的 Habitica 角色。
   required: true
 Task name:
-  description: The to-do to update by name, task ID, or alias.
+  description: 要按名称、任务 ID 或别名更新的待办事项。
   required: true
 Rename:
-  description: The new title for the to-do.
+  description: 待办事项的新标题。
   required: false
 Notes:
-  description: The new notes for the to-do.
+  description: 待办事项的新备注。
   required: false
 Add checklist items:
-  description: The items to add to the to-do's checklist.
+  description: 要添加到待办事项清单中的项目。
   required: false
 Delete items:
-  description: Remove items from the to-do's checklist.
+  description: 从待办事项清单中移除项目。
   required: false
 Complete items:
-  description: Mark items on the to-do's checklist as completed.
+  description: 将待办事项清单中的项目标记为已完成。
   required: false
 Uncomplete items:
-  description: Undo completion of items on the to-do's checklist.
+  description: 撤销待办事项清单中项目的完成状态。
   required: false
 Collapse/expand checklist:
-  description: "Whether the checklist is displayed as collapsed or expanded."
+  description: "清单是折叠显示还是展开显示。"
   required: false
 Difficulty:
-  description: "Update the difficulty of the to-do. One of trivial, easy, medium, or hard."
+  description: "更新待办事项的难度。可选值为 trivial、easy、medium 或 hard。"
   required: false
 Due date:
-  description: The to-do's due date.
+  description: 待办事项的截止日期。
   required: false
 Clear due date:
-  description: Remove the due date from the to-do.
+  description: 从待办事项中移除截止日期。
   required: false
 Add reminders:
-  description: Add reminders to the to-do.
+  description: 为待办事项添加提醒。
   required: false
 Remove reminders:
-  description: Remove specific reminders from the to-do.
+  description: 从待办事项中移除特定的提醒。
   required: false
 Clear all reminders:
-  description: Remove all reminders from the to-do.
+  description: 移除待办事项中的所有提醒。
   required: false
 Add tags:
-  description: Add tags to the to-do. If a tag does not exist yet, it is created.
+  description: 为待办事项添加标签。如果标签尚不存在，则会创建它。
   required: false
 Remove tags:
-  description: Remove tags from the to-do.
+  description: 从待办事项中移除标签。
   required: false
 Task alias:
-  description: "An alias to use instead of the name or task ID. Only dashes, underscores, and alphanumeric characters are supported. The alias must be unique among all your tasks."
+  description: "用于替代名称或任务 ID 的别名。仅支持连字符、下划线和字母数字字符。该别名在你的所有任务中必须是唯一的。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `habitica.update_todo`:
+在 YAML 中，将此动作引用为 `habitica.update_todo`：
 
 {% example %}
 action: |
@@ -94,93 +94,92 @@ action: |
     priority: medium
 {% endexample %}
 
-## Options in YAML
+## YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Habitica character that owns the to-do.
+  description: 拥有该待办事项的 Habitica 角色。
   required: true
   type: string
 task:
   description: >
-    The to-do to update by name, task ID, or alias.
+    要按名称、任务 ID 或别名更新的待办事项。
   required: true
   type: string
 rename:
-  description: The new title for the to-do.
+  description: 待办事项的新标题。
   required: false
   type: string
 notes:
-  description: The new notes for the to-do.
+  description: 待办事项的新备注。
   required: false
   type: string
 add_checklist_item:
-  description: The items to add to the to-do's checklist.
+  description: 要添加到待办事项清单中的项目。
   required: false
   type: [string, list]
 remove_checklist_item:
-  description: Remove items from the to-do's checklist.
+  description: 从待办事项清单中移除项目。
   required: false
   type: [string, list]
 score_checklist_item:
-  description: Mark items on the to-do's checklist as completed.
+  description: 将待办事项清单中的项目标记为已完成。
   required: false
   type: [string, list]
 unscore_checklist_item:
-  description: Undo completion of items on the to-do's checklist.
+  description: 撤销待办事项清单中项目的完成状态。
   required: false
   type: [string, list]
 collapse_checklist:
   description: >
-    Whether the checklist is displayed as collapsed or expanded.
+    清单是折叠显示还是展开显示。
   required: false
   type: string
 priority:
   description: >
-    Update the difficulty of the to-do. One of trivial, easy, medium, or hard.
+    更新待办事项的难度。可选值为 trivial、easy、medium 或 hard。
   required: false
   type: string
 date:
-  description: The to-do's due date.
+  description: 待办事项的截止日期。
   required: false
   type: string
 clear_date:
-  description: Remove the due date from the to-do.
+  description: 从待办事项中移除截止日期。
   required: false
   type: boolean
   default: false
 reminder:
-  description: Add reminders to the to-do.
+  description: 为待办事项添加提醒。
   required: false
   type: [string, list]
 remove_reminder:
-  description: Remove specific reminders from the to-do.
+  description: 从待办事项中移除特定的提醒。
   required: false
   type: [string, list]
 clear_reminder:
-  description: Remove all reminders from the to-do.
+  description: 移除待办事项中的所有提醒。
   required: false
   type: boolean
   default: false
 tag:
   description: >
-    Add tags to the to-do. If a tag does not exist yet, it is created.
+    为待办事项添加标签。如果标签尚不存在，则会创建它。
   required: false
   type: [string, list]
 remove_tag:
-  description: Remove tags from the to-do.
+  description: 从待办事项中移除标签。
   required: false
   type: [string, list]
 alias:
   description: >
-    An alias to use instead of the name or task ID. Only dashes, underscores,
-    and alphanumeric characters are supported. The alias must be unique among
-    all your tasks.
+    用于替代名称或任务 ID 的别名。仅支持连字符、下划线和字母数字字符。
+    该别名在你的所有任务中必须是唯一的。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

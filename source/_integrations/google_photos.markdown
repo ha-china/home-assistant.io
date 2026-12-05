@@ -1,46 +1,43 @@
 ---
-description: Instructions on how to use Google Photos in Home Assistant.
+description: 关于如何在 Home Assistant 中使用 Google Photos 的说明。
 ha_release: '2024.10'
 ha_domain: google_photos
 api: Google Photos Library API
 api_link: https://console.cloud.google.com/apis/library/photoslibrary.googleapis.com
 related:
   - docs: /integrations/media_source
-    title: Media source integration documentation
+    title: 媒体来源集成文档
   - url: https://photos.google.com/
     title: Google Photos
   - url: https://console.cloud.google.com/apis/library/photoslibrary.googleapis.com
-    title: Google Cloud console
+    title: Google Cloud 控制台
 ---
 
-The **Google Photos** {% term integration %} allows you to upload photos to your [Google Photos](https://photos.google.com/) using Home Assistant. The integration adds an action for uploading photos and a
-[media source](/integrations/media_source) to view or cast the content uploaded by
-Home Assistant. This integration does not give Home Assistant access to your
-entire Google Photos library.
+**Google Photos** {% term integration %}（集成）允许您使用 Home Assistant 将照片上传到 [Google Photos](https://photos.google.com/)。该集成添加了一个用于上传照片的动作（action），以及一个[媒体来源](/integrations/media_source)，用于查看或投屏 Home Assistant 上传的内容。此集成不会让 Home Assistant 访问您的整个 Google Photos 媒体库。
 
-## Prerequisites
+## 前提条件
 
-You need to configure developer credentials to allow Home Assistant to access your Google Account.
-These credentials are the same as the ones for [Nest](/integrations/nest), [Google Tasks](/integrations/google_tasks), and [Google Mail](/integrations/google_mail).
-These are not the same as *Device Auth* credentials previously recommended for [Google Calendar](/integrations/google).
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
+这些凭据与 [Nest](/integrations/nest)、[Google Tasks](/integrations/google_tasks) 和 [Google Mail](/integrations/google_mail) 所使用的凭据相同。
+它们与之前为 [Google 日历](/integrations/google) 推荐的*设备授权（Device Auth）*凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
 {% include integrations/config_flow.md %}
 
-The integration setup will next give you instructions to enter the [Application Credentials](/integrations/application_credentials/) (OAuth Client ID and Client Secret) and authorize Home Assistant to access your Google Photos.
+接下来，集成设置会指导您输入[应用凭据](/integrations/application_credentials/)（OAuth 客户端 ID 和客户端密钥），并授权 Home Assistant 访问您的 Google Photos。
 
-{% details "OAuth and Device Authorization steps" %}
+{% details "OAuth 和设备授权步骤" %}
 
-1. Continue through the steps of selecting the account you want to authorize.
+1. 继续执行选择您要授权的账户的步骤。
 
-2. **NOTE**: You may get a message telling you that the app has not been verified and you will need to acknowledge that to proceed.
+2. **注意**：您可能会收到一条消息，告知您该应用尚未通过验证，您需要确认后才能继续。
 
-3. You can now see the details of what you are authorizing Home Assistant to access with two options at the bottom. Select **Continue**. Keep in mind this is giving sensitive access to your private Photo Library.
+3. 现在，您可以看到您授权 Home Assistant 访问的内容的详细信息，底部有两个选项。选择**继续**。请记住，这将授予对您的私人照片库的敏感访问权限。
 
-4. The page will now display **Link account to Home Assistant?**, note **Your instance URL**. If this is not correct, refer to [My Home Assistant](/integrations/my). If everything looks good, select **Link Account**.
+4. 页面现在将显示**是否将账户链接到 Home Assistant？**，请记下**您的实例 URL**。如果不正确，请参阅 [My Home Assistant](/integrations/my)。如果一切正常，请选择**链接账户**。
 
-5. You may close the window, and return back to Home Assistant where you should see a **Success!** message from Home Assistant.
+5. 您可以关闭窗口，返回 Home Assistant，在那里您应该会看到来自 Home Assistant 的**成功！**消息。
 
 {% enddetails %}
 
@@ -48,6 +45,6 @@ The integration setup will next give you instructions to enter the [Application 
 {% include integrations/actions.md %}
 
 
-## Troubleshooting
+## 故障排除
 
-If you have an error with your credentials, you can delete them in the [Application Credentials](/integrations/application_credentials/) user interface.
+如果您的凭据出现错误，您可以在[应用凭据](/integrations/application_credentials/)用户界面中删除它们。

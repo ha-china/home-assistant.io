@@ -1,6 +1,6 @@
 ---
 title: Flic
-description: Connect Flic smart buttons to Home Assistant over Bluetooth.
+description: 通过蓝牙将 Flic 智能按钮连接到 Home Assistant。
 ha_categories:
   - buttons_remotes
 ha_release: 2026.11
@@ -17,106 +17,106 @@ ha_codeowners:
 ha_bluetooth: true
 ---
 
-The **Flic** {% term integration %} allows you to connect [Flic](https://flic.io/) smart buttons to Home Assistant over Bluetooth Low Energy (BLE). Flic buttons are wireless buttons that trigger automations with pushes, double-pushes, holds, swipe gestures, and rotation.
+**Flic** {% term integration %} 允许你通过低功耗蓝牙（BLE）将 [Flic](https://flic.io/) 智能按钮连接到 Home Assistant。Flic 按钮是无线按钮，可通过按下、双击、长按、滑动手势和旋转来触发自动化。
 
-For example, you can keep a Flic button on your nightstand to turn off every light with a single push, stick one by the front door to start your "leaving home" routine, or use a Flic Twist to dim the living room lights by turning the dial.
+例如，你可以将 Flic 按钮放在床头柜上，按一下即可关闭所有灯光；在前门旁贴一个按钮来启动你的“离家”例程；或者使用 Flic Twist 通过转动旋钮来调暗客厅灯光。
 
-## Supported devices
+## 支持的设备
 
-The following Flic devices are supported:
+支持以下 Flic 设备：
 
-- Flic 2: A single-button device powered by a CR2032 coin cell battery. It supports push, double-push, and hold actions.
-- Flic Duo: A two-button device (a big button and a small button) powered by a CR2032 coin cell battery. It supports push, double-push, hold, swipe gestures (left, right, up, and down), and rotation while a button is held.
-- Flic Twist: A rotary dial powered by two AAA batteries, with 12 physical detent positions. It supports push, double-push, hold, and rotation. The rotation behavior is configurable through the push twist mode option.
+- Flic 2：由 CR2032 纽扣电池供电的单按钮设备。它支持按下、双击和长按动作。
+- Flic Duo：由 CR2032 纽扣电池供电的双按钮设备（一个大按钮和一个小按钮）。它支持按下、双击、长按、滑动手势（向左、向右、向上和向下），以及按住按钮时旋转。
+- Flic Twist：由两节 AAA 电池供电的旋转旋钮，具有 12 个物理档位位置。它支持按下、双击、长按和旋转。旋转行为可通过按下旋转模式选项进行配置。
 
-## Prerequisites
+## 先决条件
 
-- A working [Bluetooth](/integrations/bluetooth) adapter on the device running Home Assistant.
-- The Flic button must be in pairing mode. To enter pairing mode, make sure the button is not currently connected to anything, then push and hold it for 6 seconds, or 1.5 seconds if it is new or was factory reset. The button stays in pairing mode for up to 30 seconds.
+- 运行 Home Assistant 的设备上有一个可用的[蓝牙](/integrations/bluetooth)适配器。
+- Flic 按钮必须处于配对模式。要进入配对模式，请确保按钮当前未连接到任何设备，然后按住按钮 6 秒；如果按钮是全新的或已恢复出厂设置，则按住 1.5 秒。按钮最多可在配对模式中保持 30 秒。
 
 {% include integrations/config_flow.md %}
 
-## Configuration options
+## 配置选项
 
-Configuration options are available for Flic Twist devices only. To access them, go to {% my integrations title="**Settings** > **Devices & services**" %}, select the Flic entry for your Twist device, and select **Configure**.
+配置选项仅适用于 Flic Twist 设备。要访问这些选项，请前往 {% my integrations title="**设置** > **设备与服务**" %}，选择你的 Twist 设备对应的 Flic 条目，然后选择 **配置**。
 
 {% configuration_basic %}
 Push twist mode:
-  description: "Controls what happens when you hold the button and twist the dial. **Default** fires twist and push-twist increment and decrement events, which stop at the boundaries. **Continuous** behaves like **Default**, but values wrap around instead of stopping. **Selector mode** fires rotation and selector changed events, so the dial behaves like a selector with distinct positions. Changing this option reloads the integration, which changes the entities and event types the Twist provides."
+  description: "控制按住按钮并旋转旋钮时会发生什么。**Default** 会触发 twist 和 push-twist 增加及减少事件，这些事件会在边界处停止。**Continuous** 的行为与 **Default** 类似，但数值会循环环绕而不是停止。**Selector mode** 会触发旋转和选择器变化事件，因此旋钮的行为类似于具有不同位置的选择器。更改此选项会重新加载集成，这会改变 Twist 提供的实体和事件类型。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Flic** integration provides the following entities.
+**Flic** 集成提供以下实体。
 
-### Events
+### 事件
 
 - **Button**
-  - **Description**: Fires an event for each action on the button.
-  - **Available for**: Flic 2 and Flic Twist.
-  - **Event types**: **Single push**, **Double push**, **Hold**, **Down**, and **Up**.
-  - **Remarks**: A Flic Twist adds event types that depend on the push twist mode. **Default** and **Continuous** add **Twist incremented**, **Twist decremented**, **Push-twist incremented**, and **Push-twist decremented**. **Selector mode** adds **Rotated clockwise**, **Rotated counter-clockwise**, and **Selector changed**.
+  - **描述**：为按钮上的每个动作触发一个事件。
+  - **适用于**：Flic 2 和 Flic Twist。
+  - **事件类型**：**Single push**、**Double push**、**Hold**、**Down** 和 **Up**。
+  - **备注**：Flic Twist 会根据按下旋转模式添加事件类型。**Default** 和 **Continuous** 会添加 **Twist incremented**、**Twist decremented**、**Push-twist incremented** 和 **Push-twist decremented**。**Selector mode** 会添加 **Rotated clockwise**、**Rotated counter-clockwise** 和 **Selector changed**。
 
 - **Big button**
-  - **Description**: Fires an event for each action on the big button.
-  - **Available for**: Flic Duo.
-  - **Event types**: **Single push**, **Double push**, **Hold**, **Down**, **Up**, **Swipe left**, **Swipe right**, **Swipe up**, **Swipe down**, **Rotated clockwise**, and **Rotated counter-clockwise**.
+  - **描述**：为大按钮上的每个动作触发一个事件。
+  - **适用于**：Flic Duo。
+  - **事件类型**：**Single push**、**Double push**、**Hold**、**Down**、**Up**、**Swipe left**、**Swipe right**、**Swipe up**、**Swipe down**、**Rotated clockwise** 和 **Rotated counter-clockwise**。
 
 - **Small button**
-  - **Description**: Fires an event for each action on the small button.
-  - **Available for**: Flic Duo.
-  - **Event types**: The same event types as **Big button**.
+  - **描述**：为小按钮上的每个动作触发一个事件。
+  - **适用于**：Flic Duo。
+  - **事件类型**：与 **Big button** 相同的事件类型。
 
-### Numbers
+### 数值
 
 - **Twist position**
-  - **Description**: The rotation position of the dial, from 0 to 100%. Setting it changes the position the Twist tracks, which its LED ring shows the next time you turn the dial.
-  - **Available for**: Flic Twist in **Default** mode.
+  - **描述**：旋钮的旋转位置，范围为 0 到 100%。设置该值会更改 Twist 跟踪的位置，其 LED 环会在你下次转动旋钮时显示该位置。
+  - **适用于**：处于 **Default** 模式的 Flic Twist。
 
 - **Push-twist position**
-  - **Description**: The rotation position accumulated while the button is held, from 0 to 100%.
-  - **Available for**: Flic Twist in **Default** mode.
-  - **Remarks**: Tracked separately from **Twist position**, so the two do not affect each other.
+  - **描述**：按住按钮期间累计的旋转位置，范围为 0 到 100%。
+  - **适用于**：处于 **Default** 模式的 Flic Twist。
+  - **备注**：与 **Twist position** 分开跟踪，因此两者不会相互影响。
 
-- **Slot 1** to **Slot 12**
-  - **Description**: The rotation position of each of the twelve detent positions, from 0 to 100%.
-  - **Available for**: Flic Twist in **Selector mode**.
-  - **Remarks**: Each slot keeps its own value, so turning the dial only changes the slot that is currently selected.
+- **Slot 1** 到 **Slot 12**
+  - **描述**：十二个档位位置各自的旋转位置，范围为 0 到 100%。
+  - **适用于**：处于 **Selector mode** 的 Flic Twist。
+  - **备注**：每个槽位保留自己的值，因此转动旋钮只会更改当前选中的槽位。
 
-In **Continuous** mode, the Twist has no number entities. Its LED ring shows the raw rotation of the dial in that mode, so a position set from Home Assistant would not show on the device.
+在 **Continuous** 模式下，Twist 没有数值实体。在此模式下，其 LED 环显示旋钮的原始旋转，因此从 Home Assistant 设置的位置不会在设备上显示。
 
-## Data updates
+## 数据更新
 
-Flic buttons push their events to Home Assistant over Bluetooth the moment they happen, so pushes, holds, and rotations are reported immediately. There is no {% term polling %} interval to configure.
+Flic 按钮在事件发生时通过蓝牙立即将其推送到 Home Assistant，因此按下、长按和旋转都会立即报告。没有可配置的 {% term polling %} 间隔。
 
-## Known limitations
+## 已知限制
 
-The Flic Twist does not store its rotation position itself. Home Assistant holds the position and sends it back to the button every time they connect. If you turn the dial while the button is disconnected, that movement is not reported, and the position is restored to the last value Home Assistant saw once the button reconnects.
+Flic Twist 本身不存储其旋转位置。Home Assistant 保存该位置，并在每次连接时将其发送回按钮。如果你在按钮断开连接时转动旋钮，该移动不会被报告，并且按钮重新连接后，位置会恢复为 Home Assistant 最后一次看到的值。
 
-Battery level and firmware updates are not exposed yet. Additional functionality may be added in future releases.
+电池电量和固件更新尚未公开。未来版本可能会添加更多功能。
 
-## Troubleshooting
+## 故障排除
 
-### Button not discovered
+### 未发现按钮
 
-Make sure the button is in pairing mode before you start discovery. If it is connected to something else, disconnect it first, then push and hold the button for 6 seconds, or 1.5 seconds if it is new or was factory reset. Keep the button close to your Bluetooth adapter and try again.
+在开始发现之前，请确保按钮处于配对模式。如果它已连接到其他设备，请先断开连接，然后按住按钮 6 秒；如果按钮是全新的或已恢复出厂设置，则按住 1.5 秒。将按钮靠近你的蓝牙适配器，然后重试。
 
-### Pairing failed
+### 配对失败
 
-If pairing fails, try the following:
+如果配对失败，请尝试以下操作：
 
-1. Make sure the button is not connected to anything.
-2. Make sure the button is still in pairing mode. It leaves pairing mode after 30 seconds, so put it back in pairing mode right before you try again.
-3. Move the button closer to the Bluetooth adapter.
-4. If you see an "invalid signature" error, the button might not be a genuine Flic device.
-5. If you are still having issues, try a factory reset. Remove and reinsert the battery, then within 5 seconds push and hold the button for 10 seconds (the small button on Flic Duo). A factory reset removes all pairings.
+1. 确保按钮未连接到任何设备。
+2. 确保按钮仍处于配对模式。它会在 30 秒后退出配对模式，因此在重试之前请立即将其重新置于配对模式。
+3. 将按钮移近蓝牙适配器。
+4. 如果你看到“invalid signature”错误，该按钮可能不是正品 Flic 设备。
+5. 如果仍然遇到问题，请尝试恢复出厂设置。取出并重新插入电池，然后在 5 秒内按住按钮 10 秒（Flic Duo 上的小按钮）。恢复出厂设置会移除所有配对。
 
-### Button disconnects frequently
+### 按钮频繁断开连接
 
-Flic buttons use BLE and might disconnect when idle to save battery. The integration automatically reconnects when the button advertises over Bluetooth. If disconnections are frequent, check that the button is within range and that there is no Bluetooth interference.
+Flic 按钮使用 BLE，可能会在空闲时断开连接以节省电量。当按钮通过蓝牙进行广播时，集成会自动重新连接。如果断开连接频繁发生，请检查按钮是否在范围内，以及是否存在蓝牙干扰。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准集成移除流程。
 
 {% include integrations/remove_device_service.md %}

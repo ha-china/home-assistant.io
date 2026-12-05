@@ -1,37 +1,37 @@
 ---
-title: "Send"
+title: "发送"
 action: rfxtrx.send
 domain: rfxtrx
-description: "Sends a raw event over the radio with the RFXtrx device."
+description: "通过 RFXtrx 设备以无线电方式发送原始事件。"
 ---
 
-Use this action to send a raw event over the radio, for example to simulate a button press or control a device that is not automatically added in Home Assistant.
+使用此动作通过无线电发送原始事件，例如模拟按钮按下，或控制一个未自动添加到 Home Assistant 的设备。
 
 {% include actions/ui_header.md %}
 
-To send a raw event from an automation or a script:
+要从自动化或脚本中发送原始事件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **RFXCOM RFXtrx: Send**.
-6. Enter the **Event** as a hexadecimal string.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **RFXCOM RFXtrx: 发送**。
+6. 以十六进制字符串的形式输入 **事件**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Event:
-  description: A hexadecimal string to send, for example 0b1111e003af16aa10000060.
+  description: 要发送的十六进制字符串，例如 0b1111e003af16aa10000060。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rfxtrx.send`:
+在 YAML 中，此动作引用为 `rfxtrx.send`：
 
 {% example %}
 action: |
@@ -40,32 +40,32 @@ action: |
     event: "0b1111e003af16aa10000060"
 {% endexample %}
 
-This simulates a button being pressed by sending the raw event over the radio.
+这会通过无线电发送原始事件，从而模拟按钮被按下。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 event:
-  description: A hexadecimal string to send, for example 0b1111e003af16aa10000060.
+  description: 要发送的十六进制字符串，例如 0b1111e003af16aa10000060。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- To generate event codes for switches and lights, see [Generate codes](/integrations/rfxtrx/#generate-codes) on the RFXCOM RFXtrx integration page.
+- 要生成开关和灯具的事件代码，请参阅 RFXCOM RFXtrx 集成页面上的[生成代码](/integrations/rfxtrx/#generate-codes)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: control a device that is not added to Home Assistant
+### 自动化：控制未添加到 Home Assistant 的设备
 
-Send a raw event to switch on a device that Home Assistant does not control directly, for example an older remote-controlled outlet, when the sun goes down.
+当太阳落山时，发送一个原始事件来打开一个 Home Assistant 不直接控制的设备，例如一个较旧的遥控插座。
 
-- **Trigger**: Sunset
-- **Action**: RFXCOM RFXtrx: Send
-  - **Event**: `0b1111e003af16aa10000060`
+- **触发器**：日落
+- **动作**：RFXCOM RFXtrx: 发送
+  - **事件**：`0b1111e003af16aa10000060`
 
 {% details "Show example YAML" %}
 

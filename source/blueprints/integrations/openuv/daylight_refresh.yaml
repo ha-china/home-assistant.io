@@ -1,13 +1,13 @@
 blueprint:
-  name: Refresh OpenUV data during daylight
+  name: 白天期间刷新 OpenUV 数据
   description: >-
-    Refresh selected OpenUV entities at a regular interval during daylight,
-    including one final refresh shortly after sunset.
+    在白天期间以固定间隔刷新选定的 OpenUV 实体，
+    并在日落后不久进行最后一次刷新。
   domain: automation
   input:
     entities:
-      name: OpenUV entities
-      description: Select one or more OpenUV entities to refresh.
+      name: OpenUV 实体
+      description: 选择一个或多个要刷新的 OpenUV 实体。
       selector:
         entity:
           multiple: true
@@ -17,19 +17,19 @@ blueprint:
                 - sensor
                 - binary_sensor
     refresh_interval:
-      name: Refresh interval
-      description: How often to refresh the selected entities.
+      name: 刷新间隔
+      description: 刷新所选实体的频率。
       default: "45"
       selector:
         select:
           options:
-            - label: 15 minutes
+            - label: 15 分钟
               value: "15"
-            - label: 30 minutes
+            - label: 30 分钟
               value: "30"
-            - label: 45 minutes
+            - label: 45 分钟
               value: "45"
-            - label: 60 minutes
+            - label: 60 分钟
               value: "60"
 
 trigger_variables:

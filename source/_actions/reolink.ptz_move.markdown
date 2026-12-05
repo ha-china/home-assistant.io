@@ -1,37 +1,37 @@
 ---
-title: "PTZ move"
+title: "PTZ 移动"
 action: reolink.ptz_move
 domain: reolink
-description: "Moves a Reolink camera at a specific speed."
+description: "以指定速度移动 Reolink 摄像头。"
 related_actions:
   - reolink.play_chime
 ---
 
-Use this action to move a Reolink <abbr title="pan, tilt, and zoom">PTZ</abbr> camera at a speed you choose. Some Reolink PTZ cameras can move at different speeds. For those cameras, this action works together with the **PTZ left**, **right**, **up**, **down**, **zoom in**, and **zoom out** button entities.
+使用此动作以您选择的速度移动 Reolink <abbr title="pan, tilt, and zoom">PTZ</abbr>（云台）摄像头。部分 Reolink PTZ 摄像头可以以不同速度移动。对于这些摄像头，此动作可与 **PTZ 左移**、**右移**、**上移**、**下移**、**变焦放大**和**变焦缩小**按钮实体配合使用。
 
 {% include actions/ui_header.md %}
 
-To move a camera from an automation or a script:
+要从自动化或脚本中移动摄像头：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Reolink PTZ button entity you want to move, for example **PTZ left**.
-6. From the actions shown for that target, under **Reolink**, select **PTZ move**.
-7. Enter the **Speed** you want to move at.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要移动的 Reolink PTZ 按钮实体，例如 **PTZ left**。
+6. 在该目标显示的动作中，在 **Reolink** 下，选择 **PTZ move**。
+7. 输入您想要的移动 **Speed**（速度）。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Speed:
-  description: The speed to move at, from 1 to 64.
+  description: 移动速度，范围为 1 到 64。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `reolink.ptz_move`. A basic example looks like this:
+在 YAML 中，此动作引用为 `reolink.ptz_move`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,22 +42,22 @@ action: |
     speed: 10
 {% endexample %}
 
-This moves the camera left at speed `10` using the `button.trackmix_ptz_left` entity.
+这将使用 `button.trackmix_ptz_left` 实体以速度 `10` 向左移动摄像头。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
-  description: The speed to move at, from 1 to 64.
+  description: 移动速度，范围为 1 到 64。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="button" %}
 
-## Good to know
+## 了解更多
 
-- If the PTZ button entities for a camera do not appear when you choose a target, that camera does not support custom PTZ speeds.
+- 如果选择目标时未显示某个摄像头的 PTZ 按钮实体，则该摄像头不支持自定义 PTZ 速度。
 
 {% include actions/try_it.md %}
 

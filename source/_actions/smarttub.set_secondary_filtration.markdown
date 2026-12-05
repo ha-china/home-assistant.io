@@ -1,36 +1,36 @@
 ---
-title: "Update secondary filtration settings"
+title: "更新二次过滤设置"
 action: smarttub.set_secondary_filtration
 domain: smarttub
-description: "Updates the secondary filtration mode on a hot tub."
+description: "更新按摩浴缸的二次过滤模式。"
 ---
 
-Use this action to update the secondary filtration mode on your hot tub.
+使用此动作更新按摩浴缸的二次过滤模式。
 
 {% include actions/ui_header.md %}
 
-To update the secondary filtration settings from an automation or a script:
+要从自动化或脚本中更新二次过滤设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SmartTub: Update secondary filtration settings**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your hot tub's secondary filtration cycle sensor.
-7. Select a **Mode**.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **SmartTub: Update secondary filtration settings**。
+6. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您按摩浴缸的二次过滤循环传感器。
+7. 选择一个 **Mode**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mode:
-  description: "The secondary filtration mode: frequent, infrequent, or away."
+  description: "二次过滤模式：frequent、infrequent 或 away。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `smarttub.set_secondary_filtration`. A basic example looks like this:
+在 YAML 中，此动作写作 `smarttub.set_secondary_filtration`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,14 +41,14 @@ action: |
     mode: away
 {% endexample %}
 
-This sets the secondary filtration cycle to away mode.
+这会将二次过滤循环设置为 away 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
   description: >
-    The secondary filtration mode. One of `frequent`, `infrequent`, or `away`.
+    二次过滤模式。可选 `frequent`、`infrequent` 或 `away`。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -59,14 +59,14 @@ mode:
 
 {% include actions/more_examples.md %}
 
-### Automation: reduce filtration when you leave home
+### 自动化：离开家时减少过滤
 
-Switch the secondary filtration to away mode when you leave home, so the hot tub filters less while no one is around to use it.
+当您离开家时，将二次过滤切换为 away 模式，这样在无人使用按摩浴缸时可以减少过滤。
 
-- **Trigger**: State changed
-  - **Entity**: Sam person
-  - **To**: Away
-- **Action**: SmartTub: Update secondary filtration settings
+- **触发器**：状态改变
+  - **实体**：Sam person
+  - **到**：Away
+- **动作**：SmartTub: Update secondary filtration settings
 
 {% details "YAML example for switching to away mode when leaving home" %}
 

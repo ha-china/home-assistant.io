@@ -1,8 +1,8 @@
 ---
-title: "Send command"
+title: "发送命令"
 action: hdmi_cec.send_command
 domain: hdmi_cec
-description: "Sends a raw CEC command to the HDMI-CEC bus."
+description: "向 HDMI-CEC 总线发送一条原始 CEC 命令。"
 related_actions:
   - hdmi_cec.power_on
   - hdmi_cec.standby
@@ -11,47 +11,47 @@ related_actions:
   - hdmi_cec.volume
 ---
 
-The **HDMI-CEC: Send command** action sends a raw CEC command onto the HDMI-CEC bus. It gives you direct control for cases the other actions don't cover, letting you craft a command from its source, destination, and command bytes, or pass a complete raw command string.
+**HDMI-CEC: 发送命令**动作会向 HDMI-CEC 总线发送一条原始 CEC 命令。它为其他动作无法覆盖的情况提供了直接控制能力，让你可以通过源地址、目标地址和命令字节来构造命令，或者直接传入完整的原始命令字符串。
 
-This is meant for situations where you know exactly which CEC command you need. If you just want to power devices on or off, switch inputs, or change volume, the other HDMI-CEC actions are easier to use.
+这适用于你确切知道自己需要哪条 CEC 命令的情况。如果你只是想打开或关闭设备、切换输入源或调节音量，使用其他 HDMI-CEC 动作会更简单。
 
 {% include actions/ui_header.md %}
 
-To send a raw CEC command from an automation or a script:
+要从自动化或脚本中发送一条原始 CEC 命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HDMI-CEC: Send command**.
-6. Fill in the command fields you need, or provide a complete **Raw** command.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HDMI-CEC: 发送命令**。
+6. 填写所需的命令字段，或者提供完整的 **Raw** 命令。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Source:
-  description: The source of the command. A decimal number or a string in hexadecimal notation, such as `0x10`.
+  description: 命令的源地址。十进制数字或十六进制表示的字符串，例如 `0x10`。
   required: false
 Destination:
-  description: The destination for the command. A decimal number or a string in hexadecimal notation, such as `0x10`.
+  description: 命令的目标地址。十进制数字或十六进制表示的字符串，例如 `0x10`。
   required: false
 Command:
-  description: The command itself. A decimal number or a string in hexadecimal notation, such as `0x10`.
+  description: 命令本身。十进制数字或十六进制表示的字符串，例如 `0x10`。
   required: false
 Raw:
-  description: A complete raw CEC command in the format `00:00:00:00`. When set, the other fields are ignored.
+  description: 格式为 `00:00:00:00` 的完整原始 CEC 命令。设置后，其他字段将被忽略。
   required: false
 Att:
-  description: Optional extra parameters for the command.
+  description: 命令的可选附加参数。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hdmi_cec.send_command`. A basic example looks like this:
+在 YAML 中，此动作写作 `hdmi_cec.send_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,48 +60,43 @@ action: |
     raw: "1f:82:10:00"
 {% endexample %}
 
-This sends the raw CEC command onto the bus.
+这会将该原始 CEC 命令发送到总线上。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 src:
   description: >
-    The source of the command. A decimal number or a string in
-    hexadecimal notation, such as `0x10`.
+    命令的源地址。十进制数字或十六进制表示的字符串，例如 `0x10`。
   required: false
   type: string
 dst:
   description: >
-    The destination for the command. A decimal number or a string in
-    hexadecimal notation, such as `0x10`.
+    命令的目标地址。十进制数字或十六进制表示的字符串，例如 `0x10`。
   required: false
   type: string
 cmd:
   description: >
-    The command itself. A decimal number or a string in hexadecimal
-    notation, such as `0x10`.
+    命令本身。十进制数字或十六进制表示的字符串，例如 `0x10`。
   required: false
   type: string
 raw:
   description: >
-    A complete raw CEC command in the format `00:00:00:00`, where the
-    first two digits are source and destination, the second byte is the
-    command, and any further bytes are command parameters. When set, the
-    other fields are ignored.
+    格式为 `00:00:00:00` 的完整原始 CEC 命令，其中前两位数字是源地址和目标地址，
+    第二个字节是命令，其余字节为命令参数。设置后，其他字段将被忽略。
   required: false
   type: string
 att:
   description: >
-    Optional extra parameters for the command.
+    命令的可选附加参数。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A raw command in the format `00:00:00:00` packs the source and destination into the first byte, the command into the second byte, and any parameters into the bytes that follow. When you provide a **Raw** command, the separate source, destination, and command fields are ignored.
-- To work out the right command bytes, the [CEC-o-matic](https://www.cec-o-matic.com/) tool is a helpful reference.
+- 格式为 `00:00:00:00` 的原始命令将源地址和目标地址打包在第一个字节中，命令在第二个字节中，参数则位于其后的字节中。当你提供 **Raw** 命令时，单独的源地址、目标地址和命令字段将被忽略。
+- 要确定正确的命令字节，[CEC-o-matic](https://www.cec-o-matic.com/) 工具是一个有用的参考。
 
 {% include actions/try_it.md %}
 

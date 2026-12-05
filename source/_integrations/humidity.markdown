@@ -1,17 +1,17 @@
 ---
-description: This integration provides humidity automation triggers and conditions.
+description: 此集成为您提供湿度自动化触发器和条件。
 ha_release: 2026.4
 ha_domain: humidity
 related:
   - docs: /integrations/humidifier/
-    title: Humidifier
+    title: 加湿器
   - docs: /integrations/climate/
-    title: Climate
+    title: 温控
   - docs: /integrations/weather/
-    title: Weather
+    title: 天气
 ---
 
-This {% term integration %} provides automation triggers and conditions for climate, humidifier, and weather entities, as well as sensors with device class humidity. There are no configuration options for this integration.
+此{% term integration %}为温控、加湿器和天气实体，以及设备类别为湿度的传感器提供自动化触发器和条件。此集成没有配置选项。
 
 {% include integrations/triggers.md %}
 

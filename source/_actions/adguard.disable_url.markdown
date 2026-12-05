@@ -1,8 +1,8 @@
 ---
-title: "Disable URL"
+title: "禁用 URL"
 action: adguard.disable_url
 domain: adguard
-description: "Disables a filter subscription in AdGuard Home."
+description: "禁用 AdGuard Home 中的过滤器订阅。"
 related_actions:
   - adguard.enable_url
   - adguard.add_url
@@ -11,35 +11,35 @@ related_actions:
   - adguard.pause_protection
 ---
 
-The **AdGuard Home: Disable URL** action switches off a filter subscription without removing it. AdGuard Home keeps the list, but stops blocking the domains on it until you switch it back on.
+**AdGuard Home: Disable URL** 动作会关闭一个过滤器订阅，但不会将其移除。AdGuard Home 会保留该列表，但会停止拦截其中的域名，直到你重新将其开启。
 
-Use this when you want to relax filtering for a while, then return to it later. Because the subscription stays in place, you can turn it back on at any time with [Enable URL](/actions/adguard.enable_url/), which makes the two a natural pair for scheduled blocking.
+当你想暂时放宽过滤、稍后再恢复时，可以使用此动作。由于订阅仍然保留在原处，你可以随时通过 [Enable URL](/actions/adguard.enable_url/) 重新开启它，因此这两者非常适合搭配用于定时拦截。
 
 {% include actions/ui_header.md %}
 
-To disable a filter subscription from an automation or a script:
+要在自动化或脚本中禁用过滤器订阅：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AdGuard Home: Disable URL**.
-6. Enter the **URL** of the filter list you want to disable.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **AdGuard Home: Disable URL**。
+6. 输入要禁用的过滤列表的 **URL**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 URL:
-  description: The filter subscription URL to disable.
+  description: 要禁用的过滤器订阅 URL。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `adguard.disable_url`. A basic example looks like this:
+在 YAML 中，此动作写作 `adguard.disable_url`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,33 +48,33 @@ action: |
     url: "https://www.example.com/filter/1.txt"
 {% endexample %}
 
-This switches the matching filter subscription off while keeping it in AdGuard Home.
+这会关闭匹配的过滤器订阅，同时将其保留在 AdGuard Home 中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 url:
   description: >
-    The filter subscription URL to disable.
+    要禁用的过滤器订阅 URL。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The subscription stays in AdGuard Home, so you can switch it back on later with [Enable URL](/actions/adguard.enable_url/).
-- To remove a list completely instead of just switching it off, use [Remove URL](/actions/adguard.remove_url/).
+- 订阅会保留在 AdGuard Home 中，因此你之后可以通过 [Enable URL](/actions/adguard.enable_url/) 重新开启它。
+- 如果要彻底移除一个列表而不仅仅是关闭它，请使用 [Remove URL](/actions/adguard.remove_url/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: relax filtering after bedtime hours
+### 自动化：就寝时间后放宽过滤
 
-Switch the stricter bedtime blocklist back off in the morning so normal browsing resumes.
+在早上关闭较严格的就寝拦截列表，以恢复正常浏览。
 
-- **Trigger**: Time, 07:00
-- **Action**: AdGuard Home: Disable URL
+- **触发器**：时间，07:00
+- **动作**：AdGuard Home: Disable URL
 
 {% details "YAML example for disabling a blocklist in the morning" %}
 

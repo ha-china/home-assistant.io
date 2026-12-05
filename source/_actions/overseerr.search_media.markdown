@@ -1,44 +1,44 @@
 ---
-title: "Search media"
+title: "搜索媒体"
 action: overseerr.search_media
 domain: overseerr
 response: required
-description: "Searches for media in Seerr."
+description: "在 Seerr 中搜索媒体。"
 ---
 
-The **Seerr: Search media** action searches for movies and series in Seerr. The results include the media ID that you need to create a media request with the [Request media](/actions/overseerr.request_media/) action.
+**Seerr: 搜索媒体**动作会在 Seerr 中搜索电影和剧集。结果中包含媒体 ID，你可以使用它通过[请求媒体](/actions/overseerr.request_media/)动作创建媒体请求。
 
-For example, you can use the result to request the first match.
+例如，你可以使用结果来请求第一个匹配项。
 
 {% include actions/ui_header.md %}
 
-To search for media from an automation or a script:
+要从自动化或脚本中搜索媒体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Seerr: Search media**.
-6. Select the **Seerr instance** and enter the **Query** to search for.
-7. In the **Response variable** field, enter a name to store the data in, such as `search_results`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Seerr: 搜索媒体**。
+6. 选择 **Seerr 实例**，并输入要搜索的**查询**。
+7. 在**响应变量**字段中，输入一个用于存储数据的名称，例如 `search_results`。
+8. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Seerr instance:
-  description: The Seerr instance to search.
+  description: 要搜索的 Seerr 实例。
   required: true
 Query:
-  description: "The search query, for example a movie or series name."
+  description: "搜索查询，例如电影或剧集名称。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `overseerr.search_media`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `overseerr.search_media`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -49,26 +49,26 @@ action: |
   response_variable: search_results
 {% endexample %}
 
-This searches Seerr for media matching "The Matrix".
+这会在 Seerr 中搜索与"The Matrix"匹配的媒体。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The Seerr instance to search.
+  description: 要搜索的 Seerr 实例。
   required: true
   type: string
 query:
-  description: "The search query, for example a movie or series name."
+  description: "搜索查询，例如电影或剧集名称。"
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `results` list. Each item describes a matching movie or series, including its media type and the media ID that you can use with the [Request media](/actions/overseerr.request_media/) action.
+响应包含一个 `results` 列表。每一项描述一个匹配的电影或剧集，包括其媒体类型以及可配合[请求媒体](/actions/overseerr.request_media/)动作使用的媒体 ID。
 
 {% include actions/try_it.md %}
 

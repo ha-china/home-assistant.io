@@ -1,8 +1,8 @@
 ---
-title: "Set temperature with end date & time"
+title: "设置带结束日期和时间的温度"
 action: netatmo.set_temperature_with_end_datetime
 domain: netatmo
-description: "Sets a target temperature for a Netatmo climate device until a chosen date and time."
+description: "为 Netatmo 气候设备设置目标温度，持续到所选的日期和时间。"
 related_actions:
   - netatmo.set_temperature_with_time_period
   - netatmo.set_preset_mode_with_end_datetime
@@ -10,33 +10,33 @@ related_actions:
   - netatmo.clear_temperature_setting
 ---
 
-Use this action to set a target temperature for a Netatmo climate device that stays active until a date and time you choose. When that moment is reached, the device returns to its regular schedule.
+使用此动作（action）为 Netatmo 气候设备设置目标温度，该温度会一直生效，直到您选择的日期和时间。到达该时刻后，设备将恢复其常规计划。
 
 {% include actions/ui_header.md %}
 
-To set a temperature with an end date and time from an automation or a script:
+要从自动化（automation）或脚本（script）中设置带结束日期和时间的温度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Netatmo climate device you want to control.
-6. From the actions shown for that target, under **Netatmo**, select **Set temperature with end date & time**.
-7. Set the **Target temperature** and the **End date & time**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要控制的 Netatmo 气候设备。
+6. 在该目标显示的动作中，在 **Netatmo** 下，选择 **设置带结束日期和时间的温度**。
+7. 设置 **目标温度** 和 **结束日期和时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Target temperature:
-  description: The target temperature for the device, between 7 and 30 degrees.
+  description: 设备的目标温度，介于 7 到 30 度之间。
 End date & time:
-  description: The date and time until which the target temperature stays active.
+  description: 目标温度保持生效的截止日期和时间。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netatmo.set_temperature_with_end_datetime`. A basic example looks like this:
+在 YAML 中，此动作引用为 `netatmo.set_temperature_with_end_datetime`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,26 +48,26 @@ action: |
     end_datetime: "2025-04-20 05:04:20"
 {% endexample %}
 
-This sets `climate.living_room` to 19.5 degrees until the given date and time.
+这会将 `climate.living_room` 设置为 19.5 度，直到给定的日期和时间。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target_temperature:
-  description: The target temperature for the device, between 7 and 30 degrees.
+  description: 设备的目标温度，介于 7 到 30 度之间。
   required: true
   type: float
 end_datetime:
-  description: The date and time until which the target temperature stays active.
+  description: 目标温度保持生效的截止日期和时间。
   required: true
   type: datetime
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Netatmo thermostat" example="climate.living_room" %}
 
-## Good to know
+## 了解更多
 
-- When the end date and time is reached, the climate device returns to its active schedule.
+- 当到达结束日期和时间时，气候设备将恢复其当前生效的计划。
 
 {% include actions/try_it.md %}
 

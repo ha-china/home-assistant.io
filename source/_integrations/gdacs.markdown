@@ -1,73 +1,69 @@
 ---
-description: Instructions on how to integrate the Global Disaster Alert and Coordination System (GDACS) feed into Home Assistant.
+description: 将全球灾害预警与协调系统（GDACS）信息源集成到 Home Assistant 的说明。
 ha_release: 0.106
 ha_domain: gdacs
 ---
 
-The **GDACS** {% term integration %} lets you use a GeoRSS feed provided by [GDACS](https://www.gdacs.org/) with information about major droughts, earthquakes, floods, tropical cyclones, tsunamis and volcanic activities worldwide.
-It retrieves alerts from a feed and shows information of those alerts filtered by distance to Home Assistant's location.
-The filter is set in the configuration as categories, radius (kilometers or miles based on unit system set in Home Assistant), latitude and longitude.
+**GDACS** {% term integration %} 集成让您可以使用由 [GDACS](https://www.gdacs.org/) 提供的 GeoRSS 信息源，其中包含全球重大干旱、地震、洪水、热带气旋、海啸和火山活动的信息。
+它会从信息源获取警报，并根据与 Home Assistant 位置的距离进行筛选后显示这些警报的信息。
+筛选条件在配置中设置，包括类别、半径（公里或英里，取决于 Home Assistant 中设置的单位系统）、纬度和经度。
 
-Entities are generated, updated and removed automatically with each update from the feed. Each entity defines latitude and longitude and will be shown on the default map automatically, or on a map card by defining the source `gdacs`. The distance is available as the state of each entity converted to the configured unit system (kilometers or miles).
+实体会随着信息源的每次更新自动生成、更新和删除。每个实体都定义了纬度和经度，会自动显示在默认地图上，或者通过定义来源 `gdacs` 显示在地图卡片上。距离作为每个实体的状态提供，并转换为所配置的单位系统（公里或英里）。
 
 <p class='img'>
   <img src='/images/screenshots/gdacs-alerts-feed-map.png' />
 </p>
 
-The data is updated every 5 minutes.
+数据每 5 分钟更新一次。
 
 {% note %}
 
-The material used by this integration is provided by the [Global Disaster Alert and Coordination System (GDACS)](https://www.gdacs.org/) - a cooperation framework between the United Nations and the European Commission - under the [Creative Commons Attribution 4.0 International (CC BY 4.0) license](https://creativecommons.org/licenses/by/4.0/).
-It has only been modified for the purpose of presenting the material in Home Assistant.
-Please refer to the [creator's disclaimer and terms of use notice](https://www.gdacs.org/About/termofuse.aspx) for more information.
+本集成使用的资料由[全球灾害预警与协调系统（GDACS）](https://www.gdacs.org/)——联合国与欧盟委员会之间的合作框架——根据 [Creative Commons Attribution 4.0 International (CC BY 4.0) 许可协议](https://creativecommons.org/licenses/by/4.0/)提供。
+这些资料仅为了在 Home Assistant 中展示而进行了修改。
+更多信息请参阅[创建者的免责声明和使用条款](https://www.gdacs.org/About/termofuse.aspx)。
 
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-## State attributes
+## 状态属性
 
-The following state attributes are available for each entity in addition to the standard ones:
+除了标准属性之外，每个实体还可以使用以下状态属性：
 
-| Attribute        | Description |
+| 属性        | 描述 |
 |------------------|-------------|
-| latitude         | Latitude of the alert's location. |
-| longitude        | Longitude of the alert's location. |
-| source           | `gdacs` to be used in conjunction with `geo_location` automation trigger. |
-| external_id      | The external ID used in the feed to identify the alert. |
-| title            | Title of this entry. |
-| description      | Description of this entry. |
-| event type       | Type of event this alert is for (Drought, Earthquake, Flood, Tropical Cyclone, Tsunami, Volcano). |
-| alert level      | Alert level (Red, Orange, Green). |
-| country          | Country that the alert is applicable to. |
-| duration in week | Duration of the alert in full weeks (only shown if more than one week). |
-| from date        | Date and time this alert started. |
-| to date          | Date and time this alert ended (or now if ongoing). |
-| population       | Exposed population. |
-| severity         | Severity of the alert. |
-| vulnerability    | Vulnerability score (textual or numerical). |
+| latitude         | 警报位置的纬度。 |
+| longitude        | 警报位置的经度。 |
+| source           | `gdacs`，可与 `geo_location` 自动化触发器配合使用。 |
+| external_id      | 信息源中用于标识警报的外部 ID。 |
+| title            | 此条目的标题。 |
+| description      | 此条目的描述。 |
+| event type       | 此警报对应的事件类型（干旱、地震、洪水、热带气旋、海啸、火山）。 |
+| alert level      | 警报级别（红色、橙色、绿色）。 |
+| country          | 警报适用的国家。 |
+| duration in week | 警报持续的整周数（仅在超过一周时显示）。 |
+| from date        | 此警报开始的日期和时间。 |
+| to date          | 此警报结束的日期和时间（如果仍在进行中则为当前时间）。 |
+| population       | 受影响人口。 |
+| severity         | 警报的严重程度。 |
+| vulnerability    | 脆弱性评分（文本或数字）。 |
 
-Some of the attribute values depend on the context and may not
-be comparable between different event types.
+某些属性值取决于具体情境，不同事件类型之间的值可能无法直接比较。
 
-## Sensor
+## 传感器
 
-This integration automatically creates a sensor that shows how many entities
-are currently managed by this integration. In addition to that the sensor has
-some useful attributes that indicate the currentness of the data retrieved
-from the feed.
+本集成会自动创建一个传感器，显示当前由本集成管理的实体数量。此外，该传感器还具有一些实用的属性，用于指示从信息源获取的数据的时效性。
 
 <p class='img'>
   <img src='/images/screenshots/gdacs-alerts-sensor.png' />
 </p>
 
-| Attribute              | Description |
+| 属性              | 描述 |
 |------------------------|-------------|
-| status                 | Status of last update from the feed ("OK" or "ERROR").  |
-| last update            | Timestamp of the last update from the feed.  |
-| last update successful | Timestamp of the last successful update from the feed.  |
-| last timestamp         | Timestamp of the latest entry from the feed.  |
-| created                | Number of entities that were created during last update (optional).  |
-| updated                | Number of entities that were updated during last update (optional).  |
-| removed                | Number of entities that were removed during last update (optional).  |
+| status                 | 上次从信息源更新的状态（"OK" 或 "ERROR"）。  |
+| last update            | 上次从信息源更新的时间戳。  |
+| last update successful | 上次从信息源成功更新的时间戳。  |
+| last timestamp         | 信息源中最新条目的时间戳。  |
+| created                | 上次更新期间创建的实体数量（可选）。  |
+| updated                | 上次更新期间更新的实体数量（可选）。  |
+| removed                | 上次更新期间移除的实体数量（可选）。  |

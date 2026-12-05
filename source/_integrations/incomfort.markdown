@@ -1,94 +1,94 @@
 ---
-description: Instructions on how to integrate an Intergas gateway with Home Assistant.
+description: 将 Intergas 网关与 Home Assistant 集成的说明。
 ha_release: 0.93
 ha_domain: incomfort
 ---
 
-This {% term integration %} links Home Assistant with your Intergas gateway, including the boiler and any room thermostats attached to it.
-The integration uses the [incomfort-client](https://pypi.org/project/incomfort-client/) library.
+此{% term integration %}将 Home Assistant 与您的 Intergas 网关连接，包括锅炉以及连接到它的任何房间温控器。
+该集成使用 [incomfort-client](https://pypi.org/project/incomfort-client/) 库。
 
-### Supported devices
+### 支持的设备
 
-The Intergas Gateway connects thermostats based on the OpenTherm standard. An example of such a thermostat is the [Comfort Touch Thermostat](https://www.intergas-verwarming.nl/en/consumer/products/comfort-touch-thermostat/). The thermostats and LAN2RF gateway are often sold as a set. The gateway is suitable for use with Intergas Kombi Kompakt HRE and HReco appliances from year of manufacture 2014. If the Comfort Touch thermostat is used together with the gateway, then this will work in combination with Intergas Kombi Kompakt HRE, HReco, or Xtreme devices from year of manufacture 2017.
+Intergas 网关连接基于 OpenTherm 标准的温控器。此类温控器的一个例子是 [Comfort Touch Thermostat](https://www.intergas-verwarming.nl/en/consumer/products/comfort-touch-thermostat/)。这些温控器和 LAN2RF 网关通常作为套装出售。该网关适用于 2014 年及以后制造的 Intergas Kombi Kompakt HRE 和 HReco 设备。如果 Comfort Touch 温控器与网关一起使用，则它可与 2017 年及以后制造的 Intergas Kombi Kompakt HRE、HReco 或 Xtreme 设备配合使用。
 
 {% important %}
 
-The V3 version (EAN: 8718556040273) of the Intergas LAN2RF Gateway is not supported by this integration.
+此集成不支持 V3 版本（EAN: 8718556040273）的 Intergas LAN2RF 网关。
 
 {% endimportant %}
 
-### Boiler
+### 锅炉
 
-The boiler is represented as a **Water heater** device. It will report the boiler's `state` and `current_temperature`. The gateway does not expose any means to directly control the boiler or change its configuration.
+锅炉表示为一个**热水器**设备。它将报告锅炉的 `state` 和 `current_temperature`。网关不提供任何直接控制锅炉或更改其配置的方式。
 
-Note that the `current_temperature` will switch between the CV (circulating volume) and Tap temperatures according to the current operating mode of the boiler. If the boiler is neither pumping nor tapping, it will be reported as the higher of the two.
+请注意，`current_temperature` 会根据锅炉当前的运行模式在 CV（循环容积）温度和自来水温度之间切换。如果锅炉既不在供暖也不在放水，则将报告两者中较高的一个。
 
-### Rooms
+### 房间
 
-Any room thermostats (there can be 0, 1 or 2) are represented as **Climate** devices. They will report the thermostat's target `temperature` and `current_temperature` and the target temperature can be changed. This is similar to changing the target temperature override using the Comfort Touch App that comes with the thermostat/gateway. Note that any override will be reset when a new set point is reached on the thermostat's schedule.
+任何房间温控器（可以有 0、1 或 2 个）都表示为**气候**设备。它们将报告温控器的目标 `temperature` 和 `current_temperature`，并且可以更改目标温度。这类似于使用随温控器/网关附带的 Comfort Touch App 更改目标温度覆盖值。请注意，当温控器的日程表达到新的设定点时，任何覆盖值都将被重置。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 host:
-    description: "Hostname or IP-address of the Intergas gateway."
+    description: "Intergas 网关的主机名或 IP 地址。"
     required: true
     type: string
 username:
-    description: "The username to log into the gateway. This is `admin` in most cases."
+    description: "登录网关的用户名。大多数情况下为 `admin`。"
     required: false
     type: string
 password:
-    description: "The password to log into the gateway, is printed at the bottom of the gateway or is `intergas` for some older devices."
+    description: "登录网关的密码，印在网关底部，某些较旧的设备为 `intergas`。"
     required: false
     type: string
 {% endconfiguration_basic %}
 
-The hub does not have to be in the same network as HA, but must be reachable via port 80/HTTP.
+该集线器不必与 HA 在同一网络中，但必须可以通过 80/HTTP 端口访问。
 
-The above configuration can also be adjusted later via
-{% my integrations title="**Settings** > **Devices & services**" %},
-select "Intergas gateway" and click {% icon "mdi:dots-vertical" %} and select **Reconfigure**.
+上述配置也可以稍后通过
+{% my integrations title="**设置** > **设备与服务**" %}进行调整，
+选择"Intergas gateway"，点击 {% icon "mdi:dots-vertical" %} 并选择**重新配置**。
 
 {% important %}
 
-Some older room thermostats might report the wrong setpoint when the setpoint is manually changed on the room thermostat. If you encounter this behavior, you can enable the `Legacy setpoint handling` option.
+某些较旧的房间温控器在手动更改设定点时可能会报告错误的设定点。如果遇到此情况，可以启用 `Legacy setpoint handling` 选项。
 
 {% endimportant %}
 
 {% include integrations/option_flow.md %}
 
-### Sensors for diagnostics
+### 用于诊断的传感器
 
-Note that **all** sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+请注意，**所有**传感器[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-- **Sensors**
-  - Boiler Pressure: Indicates the boilers pressure.
-  - Boiler Temperature: Indicates the central heating temperature.
-  - Boiler Tap temperature: Indicates the tap water temperature.
-- **Binary sensors**
-  - Boiler Burner: Indicates if the burner is on.
-  - Boiler Fault: Indicates if there is a problem. The fault code is set as an attribute.
-  - Boiler Hot water tap: Indicates if the hot water tap is running.
-  - Boiler Pump: Indicate the pump is running for cental heating.
+- **传感器**
+  - 锅炉压力：指示锅炉的压力。
+  - 锅炉温度：指示中央供暖温度。
+  - 锅炉自来水温度：指示自来水温度。
+- **二进制传感器**
+  - 锅炉燃烧器：指示燃烧器是否开启。
+  - 锅炉故障：指示是否存在问题。故障代码将作为属性设置。
+  - 锅炉热水龙头：指示热水龙头是否在放水。
+  - 锅炉水泵：指示水泵是否正在为中央供暖运行。
 
-## Troubleshooting
+## 故障排除
 
-In case setting up an older gateway type fails, then try to leave `username` and `password` fields empty.
+如果设置较旧类型的网关失败，请尝试将 `username` 和 `password` 字段留空。
 
-## Data updates
+## 数据更新
 
-The Intergas gateway will fetch state data from the gateway every 30 seconds. When the target temperature on the thermostat is changed, it might take some time for the set point to be updated on the Home Assistant climate {% term entity %}.
+Intergas 网关将每 30 秒从网关获取一次状态数据。当温控器上的目标温度被更改时，Home Assistant 气候{% term entity %}上的设定点可能需要一些时间才能更新。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Automation
+## 自动化
 
-To send an alert if the CV pressure is too low or too high, consider the following example:
+要在 CV 压力过低或过高时发送警报，请参考以下示例：
 
 ```yaml
 - alias: "Low CV Pressure Alert"
@@ -105,4 +105,4 @@ To send an alert if the CV pressure is too low or too high, consider the followi
           is low, {{ trigger.to_state.state }} bar.
 ```
 
-Other properties are available via each device's attributes.
+其他属性可通过每个设备的属性获取。

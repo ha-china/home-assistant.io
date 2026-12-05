@@ -1,40 +1,40 @@
 ---
-title: "Capture image"
+title: "拍摄图像"
 action: abode.capture_image
 domain: abode
-description: "Requests a new still image from an Abode camera."
+description: "请求 Abode 摄像头拍摄一张新的静态图像。"
 related_actions:
   - abode.change_setting
   - abode.trigger_automation
 ---
 
-The **Abode: Capture image** action requests a new still image from an Abode camera.
+**Abode: 拍摄图像**动作会请求 Abode 摄像头拍摄一张新的静态图像。
 
-This is handy when you want an up-to-date image from an automation or a script, for example when a door opens.
+当您希望通过自动化或脚本获取最新图像时，这个功能非常实用，例如在门打开时。
 
 {% include actions/ui_header.md %}
 
-To capture an image from an automation or a script:
+要通过自动化或脚本拍摄图像：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Abode: Capture image**.
-6. Select the **Entity** to request an image from.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Abode: 拍摄图像**。
+6. 选择要请求图像的**实体**。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The Abode camera, or cameras, to request an image from.
+  description: 要请求图像的一个或多个 Abode 摄像头。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `abode.capture_image`. A basic example looks like this:
+在 YAML 中，此动作写作 `abode.capture_image`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,22 +43,21 @@ action: |
     entity_id: camera.front_door
 {% endexample %}
 
-This requests a new still image from `camera.front_door`.
+这会请求 `camera.front_door` 拍摄一张新的静态图像。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The entity ID, or list of entity IDs, of the Abode cameras to request an
-    image from.
+    要请求图像的 Abode 摄像头的实体 ID 或实体 ID 列表。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- When the image is captured, an `abode_capture` event is fired, which you can use as a trigger in other automations.
+- 当图像拍摄完成时，会触发一个 `abode_capture` 事件，您可以将其用作其他自动化的触发器。
 
 {% include actions/try_it.md %}
 

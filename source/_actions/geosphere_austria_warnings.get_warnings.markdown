@@ -1,41 +1,41 @@
 ---
-title: "Get warnings"
+title: "获取预警"
 action: geosphere_austria_warnings.get_warnings
 domain: geosphere_austria_warnings
 response: required
-description: "Retrieves the active and advance weather warnings for a GeoSphere Austria Warnings location."
+description: "获取 GeoSphere Austria Warnings 位置的当前生效和提前发布的天气预警。"
 ---
 
-Use this action to retrieve the full details of all weather warnings for one of your GeoSphere Austria Warnings locations. It returns both the warnings that are currently active and the advance warnings that start later.
+使用此动作获取您的某个 GeoSphere Austria Warnings 位置的所有天气预警的完整详情。它既返回当前生效的预警，也返回稍后开始的提前预警。
 
-The warning sensors show the warning level and a few details of one selected warning. This action gives you every warning, including the warning text, the expected impacts, and the recommendations from GeoSphere Austria. For example, you can use the result to send a notification that explains what to expect and what to do.
+预警传感器显示预警级别以及某一条所选预警的少量详情。此动作则为您提供每一条预警，包括预警文本、预期影响以及 GeoSphere Austria 的建议。例如，您可以使用结果发送一条通知，说明会发生什么以及该怎么做。
 
 {% include actions/ui_header.md %}
 
-To get warnings from an automation or a script:
+要从自动化或脚本中获取预警：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **GeoSphere Austria Warnings: Get warnings**.
-6. Under **Location**, select the location to get the warnings for.
-7. In the **Response variable** field, enter a name to store the data in, such as `warnings`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **GeoSphere Austria Warnings: Get warnings**。
+6. 在 **Location** 下，选择要获取预警的位置。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `warnings`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Location:
-  description: The GeoSphere Austria Warnings location to get the warnings for.
+  description: 要获取预警的 GeoSphere Austria Warnings 位置。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `geosphere_austria_warnings.get_warnings`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `geosphere_austria_warnings.get_warnings`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -45,47 +45,47 @@ action: |
   response_variable: warnings
 {% endexample %}
 
-This stores the warnings for the selected location in `warnings`.
+这会将所选位置的预警存储在 `warnings` 中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the GeoSphere Austria Warnings location to get the warnings for.
+    要获取预警的 GeoSphere Austria Warnings 位置的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains two lists:
+响应包含两个列表：
 
-- `active_warnings`: Warnings that have already started.
-- `advance_warnings`: Warnings that GeoSphere Austria has issued, but that start later.
+- `active_warnings`：已经开始的预警。
+- `advance_warnings`：GeoSphere Austria 已发布但稍后开始的预警。
 
-A list with no warnings is empty. Each item covers one time period of a warning. GeoSphere Austria can split a warning into several periods, for example when it lasts several days or its level changes over time. Such a warning appears once for each period, with the same `warning_id` and a different `course_id`.
+没有预警的列表为空。每一项涵盖预警的一个时间段。GeoSphere Austria 可能会将一条预警拆分为多个时间段，例如当它持续数天或其级别随时间变化时。这样的预警会为每个时间段出现一次，具有相同的 `warning_id` 和不同的 `course_id`。
 
-Both lists use the same order as the warning sensors: warnings you can act on right now come first. Heat and cold warnings rank one severity tier below storm, rain, snow, black ice, and thunderstorm warnings. Among equally ranked warnings, the one that ends first comes first. So the first item of each list is the same warning that the matching sensor describes in its attributes.
+两个列表的排序方式与预警传感器相同：您可以立即采取行动的预警排在前面。高温和低温预警的严重程度比风暴、降雨、降雪、道路结冰和雷暴预警低一个级别。在级别相同的预警中，先结束的排在前面。因此，每个列表的第一项与对应传感器在其属性中描述的预警相同。
 
-Each item has the following fields:
+每一项包含以下字段：
 
-- `warning_id`: The identifier GeoSphere Austria assigns to the warning.
-- `change_id`: The change identifier GeoSphere Austria assigns to the warning.
-- `course_id`: The identifier of this time period of the warning.
-- `type`: The kind of weather event. One of `storm`, `rain`, `snow`, `black_ice`, `thunderstorm`, `heat`, or `cold`.
-- `level`: The severity of the warning in this time period. One of `yellow`, `orange`, or `red`.
-- `start`: When this time period starts, in ISO 8601 format.
-- `end`: When this time period ends, in ISO 8601 format.
-- `text`: A short summary of the warning.
-- `impacts`: The expected impacts of the weather event.
-- `recommendations`: What GeoSphere Austria recommends you do.
-- `meteo_text`: A description of the weather situation.
-- `update_reason`: The reason GeoSphere Austria gives for an update of the warning, if any.
+- `warning_id`：GeoSphere Austria 分配给该预警的标识符。
+- `change_id`：GeoSphere Austria 分配给该预警的变更标识符。
+- `course_id`：该预警此时间段的标识符。
+- `type`：天气事件的类型。为 `storm`、`rain`、`snow`、`black_ice`、`thunderstorm`、`heat` 或 `cold` 之一。
+- `level`：此时间段内预警的严重程度。为 `yellow`、`orange` 或 `red` 之一。
+- `start`：此时间段的开始时间，采用 ISO 8601 格式。
+- `end`：此时间段的结束时间，采用 ISO 8601 格式。
+- `text`：预警的简短摘要。
+- `impacts`：天气事件的预期影响。
+- `recommendations`：GeoSphere Austria 建议您采取的措施。
+- `meteo_text`：对天气形势的描述。
+- `update_reason`：GeoSphere Austria 给出的预警更新原因（如有）。
 
-Text fields that GeoSphere Austria did not provide are empty.
+GeoSphere Austria 未提供的文本字段为空。
 
 ```yaml
 active_warnings:
@@ -106,34 +106,34 @@ active_warnings:
 advance_warnings: []
 ```
 
-## Good to know
+## 良好实践
 
-- The action returns the warnings from the most recent update. It does not request new data from GeoSphere Austria. The integration updates the warnings every 5 minutes.
-- If the most recent update failed, the action fails with the message **Weather warnings are unavailable because the last update failed.** At the same time, the warning sensors are unavailable. The action works again after the next successful update.
-- The location must be loaded. If you disabled the location, or it failed to set up, the action fails.
+- 此动作返回最近一次更新的预警。它不会向 GeoSphere Austria 请求新数据。该集成每 5 分钟更新一次预警。
+- 如果最近一次更新失败，此动作会失败并显示消息 **Weather warnings are unavailable because the last update failed.**。同时，预警传感器将不可用。在下一次成功更新后，此动作将恢复工作。
+- 位置必须已加载。如果您禁用了该位置，或其设置失败，此动作将失败。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Explain what to do when a severe warning starts
+### 自动化：在严重预警开始时说明该怎么做
 
-The active warning level sensor tells you that a severe warning is active. Send a notification with what GeoSphere Austria expects and recommends.
+当前生效的预警级别传感器告诉您有严重预警正在生效。发送一条通知，说明 GeoSphere Austria 的预期和建议。
 
-The first item in the list is not always the most severe warning, because heat and cold warnings rank lower. So this example picks the first orange or red warning.
+列表中的第一项并不总是最严重的预警，因为高温和低温预警的级别较低。因此，此示例选取第一条橙色或红色预警。
 
-- **Trigger**: State changed
-  - **Entity**: Innsbruck active warning level (`sensor.innsbruck_active_warning_level`)
-  - **To**: Orange, Red
-- **Action**: GeoSphere Austria Warnings: Get warnings
-  - **Location**: Innsbruck
-  - **Response variable**: `warnings`
-- **Action**: Define variables
-  - `warning`: the first active warning with the level orange or red
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Title**: `{{ warning.text }}`
-  - **Message**: `{{ warning.impacts }} {{ warning.recommendations }}`
+- **触发器**：状态改变
+  - **实体**：Innsbruck 当前生效预警级别（`sensor.innsbruck_active_warning_level`）
+  - **到**：Orange、Red
+- **动作**：GeoSphere Austria Warnings: Get warnings
+  - **Location**：Innsbruck
+  - **Response variable**：`warnings`
+- **动作**：定义变量
+  - `warning`：第一条级别为橙色或红色的生效预警
+- **动作**：发送通知消息
+  - **Target**：My Device（`notify.my_device`）
+  - **Title**：`{{ warning.text }}`
+  - **Message**：`{{ warning.impacts }} {{ warning.recommendations }}`
 
 {% details "YAML example for explaining a severe warning" %}
 
@@ -168,21 +168,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Morning summary of upcoming warnings
+### 自动化：即将到来的预警的每日早晨摘要
 
-Every morning, get a list of all warnings that start later, so you can plan your day.
+每天早晨，获取所有稍后开始的预警列表，以便您规划一天。
 
-- **Trigger**: Time
-  - **At**: 07:00
-- **Action**: GeoSphere Austria Warnings: Get warnings
-  - **Location**: Innsbruck
-  - **Response variable**: `warnings`
-- **Condition**: Template
-  - **Value template**: `{{ warnings.advance_warnings | count > 0 }}`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Title**: `Upcoming weather warnings`
-  - **Message**: The level, type, and start time of each warning, as shown in the YAML example.
+- **触发器**：时间
+  - **At**：07:00
+- **动作**：GeoSphere Austria Warnings: Get warnings
+  - **Location**：Innsbruck
+  - **Response variable**：`warnings`
+- **条件**：模板
+  - **Value template**：`{{ warnings.advance_warnings | count > 0 }}`
+- **动作**：发送通知消息
+  - **Target**：My Device（`notify.my_device`）
+  - **Title**：`Upcoming weather warnings`
+  - **Message**：每条预警的级别、类型和开始时间，如 YAML 示例中所示。
 
 {% details "YAML example for a morning summary of upcoming warnings" %}
 

@@ -1,36 +1,36 @@
 ---
-title: "Get queue"
+title: "获取队列"
 action: sonos.get_queue
 domain: sonos
 response: required
-description: "Returns the contents of a Sonos speaker's queue."
+description: "返回 Sonos 扬声器队列的内容。"
 related_actions:
   - sonos.play_queue
   - sonos.remove_from_queue
 ---
 
-Use this action to get the contents of a Sonos speaker's queue, for example to find a specific track and remove it, or to show what is coming up next.
+使用此动作获取 Sonos 扬声器队列的内容，例如查找特定曲目并将其移除，或显示接下来要播放的内容。
 
 {% include actions/ui_header.md %}
 
-To get the Sonos queue from an automation or a script:
+要从自动化或脚本中获取 Sonos 队列：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the Sonos speaker you want to control. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Sonos**, select **Get queue**.
-7. In the **Response variable** field, enter a name to store the queue data in, such as `queue`. You'll use this name to read the queue in later steps.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要控制的 Sonos 扬声器。您也可以选择一个区域、设备或标签。
+6. 在该目标显示的动作中，在 **Sonos** 下，选择 **Get queue**。
+7. 在 **Response variable** 字段中，输入一个用于存储队列数据的名称，例如 `queue`。您将在后续步骤中使用此名称来读取队列。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options.
+此动作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sonos.get_queue`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `sonos.get_queue`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -42,18 +42,18 @@ action: |
 
 {% include actions/targets.md domain="media_player" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the queue for each speaker you targeted, keyed by the speaker's entity ID. Each item in the list includes the following fields:
+此动作会返回您所定位的每个扬声器的队列，以扬声器的实体 ID 作为键。列表中的每一项都包含以下字段：
 
-- `media_title`: The title of the track.
-- `media_album_name`: The album the track belongs to.
-- `media_artist`: The artist of the track.
-- `media_content_id`: The content identifier of the track.
+- `media_title`：曲目标题。
+- `media_album_name`：曲目所属的专辑。
+- `media_artist`：曲目的艺术家。
+- `media_content_id`：曲目的内容标识符。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 media_player.living_room:
@@ -67,9 +67,9 @@ media_player.living_room:
     media_content_id: x-sonos-http:track%3a5678.mp3
 ```
 
-## Good to know
+## 其他须知
 
-- Use the [Remove from queue](/actions/sonos.remove_from_queue/) action together with this one to clear specific tracks. The example below gets the queue, loops through it in reverse order, and removes any track whose title or album contains the word "holiday":
+- 将[从队列中移除](/actions/sonos.remove_from_queue/)动作与此动作结合使用，可以清除特定曲目。下面的示例会获取队列，按相反顺序遍历它，并移除标题或专辑中包含“holiday”一词的任何曲目：
 
 ```yaml
 - action: sonos.get_queue

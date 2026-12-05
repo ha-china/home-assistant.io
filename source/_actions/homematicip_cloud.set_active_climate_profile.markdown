@@ -1,44 +1,44 @@
 ---
-title: "Set active climate profile"
+title: "设置当前使用的气候配置文件"
 action: homematicip_cloud.set_active_climate_profile
 domain: homematicip_cloud
-description: "Sets the active climate profile index."
+description: "设置当前使用的气候配置文件索引。"
 related_actions:
   - homematicip_cloud.activate_eco_mode_with_duration
   - homematicip_cloud.activate_vacation
   - homematicip_cloud.set_home_cooling_mode
 ---
 
-The **HomematicIP Cloud: Set active climate profile** action switches the active climate profile of a Homematic IP climate entity. The index is 1-based and matches the order of the profiles shown in the Homematic IP app.
+**HomematicIP Cloud: Set active climate profile** 动作用于切换 Homematic IP 气候实体当前使用的气候配置文件。索引从 1 开始，与 Homematic IP 应用中显示的配置文件顺序一致。
 
 {% include actions/ui_header.md %}
 
-To set the active climate profile from an automation or a script:
+要在自动化或脚本中设置当前使用的气候配置文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomematicIP Cloud: Set active climate profile**.
-6. Enter the **Entity** and the **Climate profile index**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **HomematicIP Cloud: Set active climate profile**。
+6. 输入 **Entity** 和 **Climate profile index**。
+7. 选择 **Save**。
 
-This action does not support targets. Instead, you identify the climate entity through the **Entity** field.
+此动作不支持目标。您需要通过 **Entity** 字段来指定气候实体。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: "The climate entity to change. Use the `all` keyword to switch the profile for all climate entities."
+  description: "要更改的气候实体。使用 `all` 关键字可为所有气候实体切换配置文件。"
   required: true
 Climate profile index:
-  description: The 1-based index of the climate profile, matching the order shown in the Homematic IP app.
+  description: 气候配置文件的索引（从 1 开始），与 Homematic IP 应用中显示的顺序一致。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematicip_cloud.set_active_climate_profile`. A basic example looks like this:
+在 YAML 中，此动作写作 `homematicip_cloud.set_active_climate_profile`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,21 +48,19 @@ action: |
     climate_profile_index: 1
 {% endexample %}
 
-This activates the first climate profile for the living room climate entity.
+这将为客厅气候实体启用第一个气候配置文件。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The climate entity to change. Use the `all` keyword to switch the profile
-    for all climate entities.
+    要更改的气候实体。使用 `all` 关键字可为所有气候实体切换配置文件。
   required: true
   type: string
 climate_profile_index:
   description: >
-    The 1-based index of the climate profile, matching the order shown in the
-    Homematic IP app.
+    气候配置文件的索引（从 1 开始），与 Homematic IP 应用中显示的顺序一致。
   required: true
   type: integer
 {% endoptions_yaml %}

@@ -1,39 +1,39 @@
 ---
-title: "Fire manual event"
+title: "触发手动事件"
 action: event
 domain: built_in
-description: "Fires a custom event that other automations can react to."
+description: "触发一个自定义事件，其他自动化可以对其作出响应。"
 related_actions:
   - logbook.log
 ---
 
-Use this action to fire an [event](/docs/configuration/events/). Other automations can react to it with a [**Manual event received** trigger](/triggers/event/). This lets one automation or script tell another that something happened, and pass data along.
+使用此动作触发一个[事件](/docs/configuration/events/)。其他自动化可以通过[**收到手动事件**触发器](/triggers/event/)对其作出响应。这样，一个自动化或脚本就可以告诉另一个自动化或脚本发生了某件事，并传递数据。
 
 {% include actions/ui_header.md %}
 
-To fire an event from an automation or a script:
+要从自动化或脚本中触发事件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Search for and select **Fire manual event**.
-4. In **Event type**, enter the name of the event, for example, `event_light_state_changed`.
-5. Optional: In **Event data**, enter the data to send with the event, in YAML.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %} 并选择一个自动化。要编辑脚本，请转到 **脚本** 标签页并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 搜索并选择 **触发手动事件**。
+4. 在 **事件类型** 中，输入事件名称，例如 `event_light_state_changed`。
+5. 可选：在 **事件数据** 中，以 YAML 输入要随事件发送的数据。
+6. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Event type:
-  description: The name of the event to fire.
+事件类型:
+  description: 要触发的事件名称。
   required: true
-Event data:
-  description: The data to send with the event, as keys and values in YAML. The values can be templates.
+事件数据:
+  description: 要随事件发送的数据，以 YAML 中的键和值表示。值可以是模板。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, use `event` with the event type, and optionally `event_data`:
+在 YAML 中，使用 `event` 指定事件类型，并可选择使用 `event_data`：
 
 {% example %}
 action: |
@@ -42,31 +42,31 @@ action: |
     room: kitchen
 {% endexample %}
 
-The values in `event_data` can be templates.
+`event_data` 中的值可以是模板。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 event:
-  description: The name of the event to fire.
+  description: 要触发的事件名称。
   required: true
   type: string
 event_data:
-  description: The data to send with the event. The values can be templates.
+  description: 要随事件发送的数据。值可以是模板。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- To fire an event by hand, for example, to test an automation that reacts to it, go to {% my tools_events title="**Settings** > **Tools** > **Events**" %}. For details, refer to [Firing an event](/docs/tools/dev-tools/#firing-an-event).
-- To add an entry to the **Activity** panel, use the [**Log activity**](/actions/logbook.log/) action.
+- 要手动触发事件（例如测试会对该事件作出响应的自动化），请转到 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。有关详细信息，请参阅[触发事件](/docs/tools/dev-tools/#firing-an-event)。
+- 要向 **活动** 面板添加条目，请使用[**记录活动**](/actions/logbook.log/)动作。
 
 {% include actions/more_examples.md %}
 
-### Automation: Fire a custom event when a switch turns on
+### 自动化：当开关打开时触发自定义事件
 
-When the kitchen switch turns on, this automation fires the custom event `event_light_state_changed`, with the new state as event data. The actions could also be part of a script.
+当厨房开关打开时，此自动化会触发自定义事件 `event_light_state_changed`，并将新状态作为事件数据。这些动作也可以属于某个脚本。
 
 {% details "YAML example" %}
 
@@ -85,9 +85,9 @@ automation: |
 
 {% enddetails %}
 
-### Automation: React to the custom event
+### 自动化：对自定义事件作出响应
 
-This automation reacts to `event_light_state_changed` with a [**Manual event received** trigger](/triggers/event/), and uses the `state` from the event data in a notification. For the data you can use, refer to [available trigger data](/docs/automation/trigger-data/#trigger-properties).
+此自动化通过[**收到手动事件**触发器](/triggers/event/)对 `event_light_state_changed` 作出响应，并在通知中使用事件数据中的 `state`。有关可使用的数据，请参阅[可用的触发器数据](/docs/automation/trigger-data/#trigger-properties)。
 
 {% details "YAML example" %}
 

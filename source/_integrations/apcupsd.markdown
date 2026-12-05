@@ -1,314 +1,314 @@
 ---
-description: Instructions on how to integrate apcupsd status with Home Assistant.
+description: 如何将 apcupsd 状态集成到 Home Assistant 的说明。
 ha_release: 0.13
 ha_domain: apcupsd
 ---
 
-The **APC UPS Daemon** {% term integration %} is used to integrate with UPS devices from [APC](www.apc.com) when the Network Information Server ([apcupsd](http://www.apcupsd.org/)) is configured on the APC devices. Use case: When the Notify integration is set up in Home Assistant, you can send notifications. For example, when the UPS switches to battery power, or when the battery level drops low. You can also use it to track the UPS load.
+**APC UPS Daemon** {% term integration %} 用于在 APC 设备上配置了网络信息服务器（Network Information Server，[apcupsd](http://www.apcupsd.org/)）时，与来自 [APC](www.apc.com) 的 UPS 设备集成。使用场景：在 Home Assistant 中设置通知集成后，你可以发送通知。例如，当 UPS 切换到电池供电时，或电池电量过低时。你也可以用它来跟踪 UPS 负载。
 
-## Supported devices
+## 支持的设备
 
-Generally any device supported by [apcupsd](http://www.apcupsd.org/) is also supported by this integration. This includes most APC UPS models, such as Smart-UPS models and simple signaling models like Back-UPS models.
+一般来说，[apcupsd](http://www.apcupsd.org/) 支持的任何设备也受此集成支持。这包括大多数 APC UPS 型号，例如 Smart-UPS 型号以及 Back-UPS 型号等简单信号型号。
 
-## Prerequisites
+## 先决条件
 
-1. Install apcupsd.
+1. 安装 apcupsd。
 
-    First, install [apcupsd](http://www.apcupsd.org/) on the machine connected to your UPS. It works on Linux, macOS, Windows, BSD, Solaris, and more.  
-    You can usually install it through your operating system’s package manager.
+    首先，在与 UPS 连接的机器上安装 [apcupsd](http://www.apcupsd.org/)。它可在 Linux、macOS、Windows、BSD、Solaris 等系统上运行。  
+    通常可以通过操作系统的包管理器安装。
 
 
-2. Configure apcupsd for network access.
+2. 配置 apcupsd 以允许网络访问。
 
-    - Open the `apcupsd.conf` file (usually found in `/etc/apcupsd/`) and make sure it’s set to listen for network connections.  
-    - Look for the lines: `NISIP 0.0.0.0` and `NISPORT 3551`.
-    - This setting allows it to accept connections on all network interfaces on port 3551.  
-    - If you prefer, you can set this to a specific IP address and port that Home Assistant can reach.
+    - 打开 `apcupsd.conf` 文件（通常位于 `/etc/apcupsd/`），并确保其设置为监听网络连接。  
+    - 查找以下行：`NISIP 0.0.0.0` 和 `NISPORT 3551`。
+    - 此设置允许其在端口 3551 上接受所有网络接口的连接。  
+    - 如果愿意，也可以将其设置为 Home Assistant 可访问的特定 IP 地址和端口。
 
-3. Start the apcupsd service.
+3. 启动 apcupsd 服务。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Host:
-    description: "The IP address of the APC UPS Daemon configured above."
-Port:
-    description: "The port of the APC UPS Daemon configured above."
+主机:
+    description: "上述配置的 APC UPS Daemon 的 IP 地址。"
+端口:
+    description: "上述配置的 APC UPS Daemon 的端口。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The APC UPS Daemon integration provides the following entities.
+APC UPS Daemon 集成提供以下实体。
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Online Status**
-  - **Description**: Indicates whether the UPS is online, supplying power to connected devices from utility line, not the battery.
-  - **Available for machines**: all
+- **在线状态**
+  - **描述**：指示 UPS 是否在线，即是否由市电线路而非电池为连接的设备供电。
+  - **适用机型**：所有
 
-#### Sensors
+#### 传感器
 
 {% note %}
 
-Some sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), since they are primarily useful for diagnostics or troubleshooting. You can manually enable them in **{% my entities title="**Settings** > **Devices & services** > **Entities**" %}** > the sensor entity you want to enable > {% icon "mdi:cog" %} > **Enabled**.
+某些传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们主要用于诊断或故障排除。你可以在 **{% my entities title="**Settings** > **Devices & services** > **Entities**" %}** > 要启用的传感器实体 > {% icon "mdi:cog" %} > **启用** 中手动启用它们。
 
 {% endnote %}
 
-- **Alarm Delay**
-  - **Description**: The delay period for the UPS alarm.
-  - **Available for machines**: all
+- **警报延迟**
+  - **描述**：UPS 警报的延迟时间。
+  - **适用机型**：所有
 
-- **Battery Replaced**
-  - **Description**: The date that batteries were last replaced.
-  - **Available for machines**: all
+- **电池更换日期**
+  - **描述**：上次更换电池的日期。
+  - **适用机型**：所有
 
-- **Battery Voltage**
-  - **Description**: Battery voltage as supplied by the UPS.
-  - **Available for machines**: all
+- **电池电压**
+  - **描述**：UPS 提供的电池电压。
+  - **适用机型**：所有
 
-- **Battery**
-  - **Description**: The percentage charge on the batteries.
-  - **Available for machines**: all
+- **电池**
+  - **描述**：电池的充电百分比。
+  - **适用机型**：所有
 
-- **Total Time on Battery**
-  - **Description**: Total (cumulative) time on batteries in seconds since apcupsd startup.
-  - **Available for machines**: all
+- **电池供电总时间**
+  - **描述**：自 apcupsd 启动以来使用电池供电的总（累计）时间，以秒为单位。
+  - **适用机型**：所有
 
-- **Transfer High**
-  - **Description**: The line voltage above which the UPS will switch to batteries.
-  - **Available for machines**: all
+- **切换电压上限**
+  - **描述**：UPS 切换到电池供电的线路电压上限。
+  - **适用机型**：所有
 
-- **Input Voltage**
-  - **Description**: The current line voltage as returned by the UPS.
-  - **Available for machines**: all
+- **输入电压**
+  - **描述**：UPS 返回的当前线路电压。
+  - **适用机型**：所有
 
-- **Load**
-  - **Description**: The percentage of load capacity as estimated by the UPS.
-  - **Available for machines**: all
+- **负载**
+  - **描述**：UPS 估算的负载容量百分比。
+  - **适用机型**：所有
 
-- **Transfer Low**
-  - **Description**: The line voltage below which the UPS will switch to batteries.
-  - **Available for machines**: all
+- **切换电压下限**
+  - **描述**：UPS 切换到电池供电的线路电压下限。
+  - **适用机型**：所有
 
-- **Battery Timeout**
-  - **Description**: apcupsd will shut down your system if the time on batteries exceeds this value. A value of zero disables the feature. Value is set in the configuration file (TIMEOUT).
-  - **Available for machines**: all
+- **电池超时**
+  - **描述**：如果电池供电时间超过此值，apcupsd 将关闭你的系统。值为零表示禁用此功能。该值在配置文件中设置（TIMEOUT）。
+  - **适用机型**：所有
 
-- **Battery Shutdown**
-  - **Description**: If the battery charge percentage (BCHARGE) drops below this value, apcupsd will shut down your system. Value is set in the configuration file (BATTERYLEVEL).
-  - **Available for machines**: all
+- **电池关机**
+  - **描述**：如果电池充电百分比（BCHARGE）低于此值，apcupsd 将关闭你的系统。该值在配置文件中设置（BATTERYLEVEL）。
+  - **适用机型**：所有
 
-- **Shutdown Time**
-  - **Description**: apcupsd will shut down your system if the remaining runtime equals or is below this point. Value is set in the configuration file (MINUTES).
-  - **Available for machines**: all
+- **关机时间**
+  - **描述**：如果剩余运行时间等于或低于此值，apcupsd 将关闭你的系统。该值在配置文件中设置（MINUTES）。
+  - **适用机型**：所有
 
-- **Battery Nominal Voltage**
-  - **Description**: The nominal battery voltage.
-  - **Available for machines**: all
+- **电池标称电压**
+  - **描述**：标称电池电压。
+  - **适用机型**：所有
 
-- **Nominal Input Voltage**
-  - **Description**: The input voltage that the UPS is configured to expect.
-  - **Available for machines**: all
+- **标称输入电压**
+  - **描述**：UPS 配置为期望的输入电压。
+  - **适用机型**：所有
 
-- **Nominal Output Power**
-  - **Description**: The maximum power in Watts that the UPS is designed to supply.
-  - **Available for machines**: all
+- **标称输出功率**
+  - **描述**：UPS 设计提供的最大功率，以瓦特为单位。
+  - **适用机型**：所有
 
-- **Transfer Count**
-  - **Description**: The number of transfers to batteries since apcupsd startup.
-  - **Available for machines**: all
+- **切换次数**
+  - **描述**：自 apcupsd 启动以来切换到电池供电的次数。
+  - **适用机型**：所有
 
-- **Last Self-test**
-  - **Description**: The date and time of the last self-test performed by the UPS.
-  - **Available for machines**: all
-  - **Remarks**: This only becomes available when a self-test (either automatic or manual) is performed.
+- **上次自检**
+  - **描述**：UPS 上次执行自检的日期和时间。
+  - **适用机型**：所有
+  - **备注**：仅在执行自检（自动或手动）后才可用。
 
-- **Self Test Result**
-  - **Description**: The results of the last self test, and may have the following values:
-    - OK: self test indicates good battery
-    - BT: self test failed due to insufficient battery capacity
-    - NG: self test failed due to overload
-    - NO: No results
-  - **Available for machines**: all
+- **自检结果**
+  - **描述**：上次自检的结果，可能为以下值：
+    - OK：自检表明电池良好
+    - BT：自检因电池容量不足而失败
+    - NG：自检因过载而失败
+    - NO：无结果
+  - **适用机型**：所有
 
-- **Startup Time**
-  - **Description**: The time/date that apcupsd was started.
-  - **Available for machines**: all
+- **启动时间**
+  - **描述**：apcupsd 启动的时间/日期。
+  - **适用机型**：所有
 
-- **Status**
-  - **Description**: The current status of the UPS (such as ONLINE, CHARGING, or ONBATT)
-  - **Available for machines**: all
+- **状态**
+  - **描述**：UPS 的当前状态（例如 ONLINE、CHARGING 或 ONBATT）
+  - **适用机型**：所有
 
-- **Time Left**
-  - **Description**: The remaining runtime left on batteries as estimated by the UPS.
-  - **Available for machines**: all
+- **剩余时间**
+  - **描述**：UPS 估算的电池剩余运行时间。
+  - **适用机型**：所有
 
-- **Time on Battery**
-  - **Description**: Time in seconds currently on batteries, or 0.
-  - **Available for machines**: all
+- **电池供电时间**
+  - **描述**：当前使用电池供电的时间（秒），或 0。
+  - **适用机型**：所有
 
-- **Mode**
-  - **Description**: The mode in which apcupsd is operating as specified in the configuration file (UPSMODE)
-  - **Available for machines**: all
+- **模式**
+  - **描述**：apcupsd 按配置文件（UPSMODE）中指定的模式运行
+  - **适用机型**：所有
 
-- **Transfer from Battery**
-  - **Description**: Time and date of last transfer from batteries.
-  - **Available for machines**: all
+- **从电池切换**
+  - **描述**：上次从电池切换的时间/日期。
+  - **适用机型**：所有
 
-- **Transfer to Battery**
-  - **Description**: Time and date of last transfer to batteries.
-  - **Available for machines**: all
-  - **Remarks**: This entity only becomes available after a transfer to battery event happens.
+- **切换到电池**
+  - **描述**：上次切换到电池供电的时间/日期。
+  - **适用机型**：所有
+  - **备注**：此实体仅在发生切换到电池供电事件后才可用。
 
-- **Battery Status**
-  - **Description**: The status of the batteries.
-  - **Available for machines**: Back-UPS Pro and Smart-UPS
+- **电池状态**
+  - **描述**：电池的状态。
+  - **适用机型**：Back-UPS Pro 和 Smart-UPS
 
-- **Line Frequency**
-  - **Description**: Line frequency in hertz as given by the UPS.
-  - **Available for machines**: Back-UPS Pro and Smart-UPS
+- **线路频率**
+  - **描述**：UPS 给出的线路频率，以赫兹为单位。
+  - **适用机型**：Back-UPS Pro 和 Smart-UPS
 
-- **Load Apparent Power**
-  - **Description**: An "apparent load" condition, indicating the calculated load on the UPS based on the voltage and current. This is a measure of how much power the UPS is supplying to connected devices, often reported as a percentage of its capacity.
-  - **Available for machines**: Back-UPS Pro and Smart-UPS
+- **负载视在功率**
+  - **描述**：“视在负载”状况，表示根据电压和电流计算出的 UPS 负载。这是衡量 UPS 向连接设备提供多少功率的指标，通常以其容量的百分比表示。
+  - **适用机型**：Back-UPS Pro 和 Smart-UPS
 
-- **Output Voltage**
-  - **Description**: The voltage the UPS is supplying to your equipment
-  - **Available for machines**: Back-UPS Pro and Smart-UPS
+- **输出电压**
+  - **描述**：UPS 向你的设备提供的电压
+  - **适用机型**：Back-UPS Pro 和 Smart-UPS
 
-- **Bad Batteries**
-  - **Description**: The number of bad battery packs.
-  - **Available for machines**: Smart-UPS
+- **故障电池组**
+  - **描述**：故障电池组的数量。
+  - **适用机型**：Smart-UPS
 
-- **Dip Switch Settings**
-  - **Description**: The current dip switch settings on UPSes that have them.
-  - **Available for machines**: Smart-UPS
+- **DIP 开关设置**
+  - **描述**：带有 DIP 开关的 UPS 上的当前 DIP 开关设置。
+  - **适用机型**：Smart-UPS
 
-- **Low Battery Signal**
-  - **Description**: The remaining runtime below which the UPS sends the low battery signal. At this point apcupsd will force an immediate emergency shutdown.
-  - **Available for machines**: Smart-UPS
+- **低电量信号**
+  - **描述**：UPS 发出低电量信号时的剩余运行时间下限。此时 apcupsd 将强制立即紧急关机。
+  - **适用机型**：Smart-UPS
 
-- **Shutdown Delay**
-  - **Description**: The grace delay that the UPS gives after receiving a power down command from apcupsd before it powers off your equipment.
-  - **Available for machines**: Smart-UPS
+- **关机延迟**
+  - **描述**：UPS 在收到来自 apcupsd 的断电命令后，在关闭你的设备电源之前提供的宽限延迟。
+  - **适用机型**：Smart-UPS
 
-- **Wake Delay**
-  - **Description**: The amount of time the UPS will wait before restoring power to your equipment after a power off condition when the power is restored.
-  - **Available for machines**: Smart-UPS
+- **唤醒延迟**
+  - **描述**：在断电状况后恢复供电时，UPS 在恢复你的设备电源之前等待的时间。
+  - **适用机型**：Smart-UPS
 
-- **External Batteries**
-  - **Description**: The number of external batteries as defined by the user. A correct number here helps the UPS compute the remaining runtime more accurately.
-  - **Available for machines**: Smart-UPS
+- **外部电池**
+  - **描述**：用户定义的外部电池数量。此处填写正确的数量有助于 UPS 更准确地计算剩余运行时间。
+  - **适用机型**：Smart-UPS
 
-- **Internal Temperature**
-  - **Description**: Internal UPS temperature as supplied by the UPS.
-  - **Available for machines**: Smart-UPS
+- **内部温度**
+  - **描述**：UPS 提供的内部温度。
+  - **适用机型**：Smart-UPS
 
-- **Input Voltage Status**
-  - **Description**: The input line voltage status. "OK" indicates normal operation.
-  - **Available for machines**: Smart-UPS
+- **输入电压状态**
+  - **描述**：输入线路电压状态。“OK”表示正常运行。
+  - **适用机型**：Smart-UPS
 
-- **Master Update**
-  - **Description**: The last time the master sent an update to the device.
-  - **Available for machines**: Smart-UPS
+- **主站更新**
+  - **描述**：主设备上次向该设备发送更新的时间。
+  - **适用机型**：Smart-UPS
 
-- **Input Voltage High**
-  - **Description**: The maximum line voltage since the UPS was started, as reported by the UPS.
-  - **Available for machines**: Smart-UPS
+- **输入电压最高值**
+  - **描述**：自 UPS 启动以来 UPS 报告的最高线路电压。
+  - **适用机型**：Smart-UPS
 
-- **Input Voltage Low**
-  - **Description**: The minimum line voltage since the UPS was started, as returned by the UPS.
-  - **Available for machines**: Smart-UPS
+- **输入电压最低值**
+  - **描述**：自 UPS 启动以来 UPS 返回的最低线路电压。
+  - **适用机型**：Smart-UPS
 
-- **Nominal Output Voltage**
-  - **Description**: The output voltage that the UPS will attempt to supply when on battery power.
-  - **Available for machines**: Smart-UPS
+- **标称输出电压**
+  - **描述**：UPS 在使用电池供电时尝试提供的输出电压。
+  - **适用机型**：Smart-UPS
 
-- **Nominal Apparent Power**
-  - **Description**: The rated apparent power capacity.
-  - **Available for machines**: Smart-UPS
+- **标称视在功率**
+  - **描述**：额定视在功率容量。
+  - **适用机型**：Smart-UPS
 
-- **Output Current**
-  - **Description**: The output current being supplied by the UPS to the connected devices
-  - **Available for machines**: Smart-UPS
+- **输出电流**
+  - **描述**：UPS 向连接设备提供的输出电流
+  - **适用机型**：Smart-UPS
 
-- **Restore Requirement**
-  - **Description**: The percentage charge that the batteries must have after a power off condition before the UPS will restore power to your equipment.
-  - **Available for machines**: Smart-UPS
+- **恢复供电要求**
+  - **描述**：断电状况后，UPS 在恢复你的设备电源之前电池必须达到的充电百分比。
+  - **适用机型**：Smart-UPS
 
-- **Self Test Interval**
-  - **Description**: The interval in hours between automatic self tests.
-  - **Available for machines**: Smart-UPS
+- **自检间隔**
+  - **描述**：自动自检之间的间隔，以小时为单位。
+  - **适用机型**：Smart-UPS
 
-- **Transfer from Battery**
-  - **Description**: The date and time of last transfer off battery since apcupsd startup.
-  - **Available for machines**: Smart-UPS
+- **从电池切换**
+  - **描述**：自 apcupsd 启动以来上次离开电池供电的日期和时间。
+  - **适用机型**：Smart-UPS
 
-- **Ambient Humidity**
-  - **Description**: The humidity as measured by the UPS.
-  - **Available for machines**: Smart-UPS with optional accessories (e.g., temperature/humidity sensors or SNMP network cards).
+- **环境湿度**
+  - **描述**：UPS 测得的环境湿度。
+  - **适用机型**：带可选配件（例如温度/湿度传感器或 SNMP 网络卡）的 Smart-UPS。
 
-- **Ambient Temperature**
-  - **Description**: The ambient temperature as measured by the UPS.
-  - **Available for machines**: Smart-UPS with optional accessories (e.g., temperature/humidity sensors or SNMP network cards).
+- **环境温度**
+  - **描述**：UPS 测得的环境温度。
+  - **适用机型**：带可选配件（例如温度/湿度传感器或 SNMP 网络卡）的 Smart-UPS。
 
-- **Cable Type**
-  - **Description**: The cable as specified in the configuration file (UPSCABLE).
-  - **Available for machines**: all
-  - **Remarks**: Disabled by default.
+- **电缆类型**
+  - **描述**：配置文件中指定的电缆（UPSCABLE）。
+  - **适用机型**：所有
+  - **备注**：默认禁用。
 
-- **Driver**
-  - **Description**: The driver used to communicate with the UPS.
-  - **Available for machines**: all
-  - **Remarks**: Disabled by default.
+- **驱动程序**
+  - **描述**：用于与 UPS 通信的驱动程序。
+  - **适用机型**：所有
+  - **备注**：默认禁用。
 
-- **Hostname**
-  - **Description**: The name of the machine that collected the UPS data.
-  - **Available for machines**: all
-  - **Remarks**: Disabled by default.
+- **主机名**
+  - **描述**：收集 UPS 数据的机器名称。
+  - **适用机型**：所有
+  - **备注**：默认禁用。
 
-- **Last Transfer**
-  - **Description**: The reason for the last transfer to batteries.
-  - **Available for machines**: all
-  - **Remarks**: Disabled by default.
+- **上次切换**
+  - **描述**：上次切换到电池供电的原因。
+  - **适用机型**：所有
+  - **备注**：默认禁用。
 
-- **Manufacture Date**
-  - **Description**: The date the UPS was manufactured.
-  - **Available for machines**: Smart-UPS
-  - **Remarks**: Disabled by default.
+- **制造日期**
+  - **描述**：UPS 的制造日期。
+  - **适用机型**：Smart-UPS
+  - **备注**：默认禁用。
 
-- **Register 1 Fault**
-  - **Description**: The value from the UPS fault register 1.
-  - **Available for machines**: Smart-UPS
-  - **Remarks**: Disabled by default.
+- **寄存器 1 故障**
+  - **描述**：UPS 故障寄存器 1 的值。
+  - **适用机型**：Smart-UPS
+  - **备注**：默认禁用。
 
-- **Register 2 Fault**
-  - **Description**: The value from the UPS fault register 2.
-  - **Available for machines**: Smart-UPS
-  - **Remarks**: Disabled by default.
+- **寄存器 2 故障**
+  - **描述**：UPS 故障寄存器 2 的值。
+  - **适用机型**：Smart-UPS
+  - **备注**：默认禁用。
 
-- **Register 3 Fault**
-  - **Description**: The value from the UPS fault register 3.
-  - **Available for machines**: Smart-UPS
-  - **Remarks**: Disabled by default.
+- **寄存器 3 故障**
+  - **描述**：UPS 故障寄存器 3 的值。
+  - **适用机型**：Smart-UPS
+  - **备注**：默认禁用。
 
-- **Sensitivity**
-  - **Description**: The sensitivity level of the UPS to line voltage fluctuations.
-  - **Available for machines**: all
-  - **Remarks**: Disabled by default.
+- **灵敏度**
+  - **描述**：UPS 对线路电压波动的灵敏度级别。
+  - **适用机型**：所有
+  - **备注**：默认禁用。
 
-- **Status Flag**
-  - **Description**: Status flag. English version is given by STATUS.
-  - **Available for machines**: all
-  - **Remarks**: Disabled by default.
+- **状态标志**
+  - **描述**：状态标志。英文版本由 STATUS 给出。
+  - **适用机型**：所有
+  - **备注**：默认禁用。
 
-## Examples
+## 示例
 
-### Automation: Notify when UPS load is high
+### 自动化：UPS 负载过高时通知
 
-This example sends a notification when the UPS load rises above 80%.
+此示例在 UPS 负载升至 80% 以上时发送通知。
 
 ```yaml
 alias: "APC UPS load high notification"
@@ -324,26 +324,26 @@ actions:
       message: "APC UPS load is above 80%."
 ```
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} data from your APC UPS Daemon every 60 seconds by default.
+该集成默认每 60 秒从你的 APC UPS Daemon {% term polling polls %} 数据。
 
-## Known limitations
+## 已知限制
 
-This integration does not allow you to control the UPS. For example, you cannot run a self-test. To run a self-test, use the `apctest` command provided by [apcupsd](http://www.apcupsd.org/).
+此集成不允许你控制 UPS。例如，你不能运行自检。要运行自检，请使用 [apcupsd](http://www.apcupsd.org/) 提供的 `apctest` 命令。
 
-## Troubleshooting
+## 故障排除
 
-### Failed to connect
+### 无法连接
 
-If you get a **Failed to connect** error when setting up the integration (and/or `ConnectionRefusedError: Connection refused` errors in the Home Assistant logs), it means that Home Assistant is not able to connect to the APC UPS daemon. Please check if the `NISIP`/`NISPORT` in the apcupsd configuration file is properly configured. Additionally, try running `apcaccess` on the host machine to see if the daemon is working properly.
+如果在设置集成时遇到 **Failed to connect** 错误（和/或在 Home Assistant 日志中遇到 `ConnectionRefusedError: Connection refused` 错误），这意味着 Home Assistant 无法连接到 APC UPS 守护进程。请检查 apcupsd 配置文件中的 `NISIP`/`NISPORT` 是否已正确配置。此外，尝试在主机上运行 `apcaccess`，以查看守护进程是否正常工作。
 
-### Some entities are no longer provided
+### 某些实体不再提供
 
-If certain entities are missing after a Home Assistant restart, it's likely because they represent event-based data that only appears after specific UPS events (for example, transfer to battery). These entities are cleared when the APC UPS Daemon restarts and won’t reappear until the corresponding event occurs again.
+如果 Home Assistant 重启后某些实体缺失，很可能是因为它们表示基于事件的数据，仅在特定 UPS 事件（例如切换到电池供电）后才出现。APC UPS Daemon 重启时这些实体会被清除，并且在相应事件再次发生之前不会重新出现。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

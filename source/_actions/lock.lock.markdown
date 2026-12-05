@@ -1,38 +1,38 @@
 ---
-title: "Lock lock"
+title: "锁定锁"
 action: lock.lock
 domain: lock
-description: "Locks one or more locks."
+description: "锁定一个或多个锁。"
 related_actions:
   - lock.unlock
 ---
 
-The **Lock lock** action lets you secure a door from an automation or script. Use it when you want Home Assistant to lock a door after a routine, like when everyone leaves, or after a door has been left unlocked for too long.
+**锁定锁** 动作让你可以从自动化或脚本中锁好门。当你希望 Home Assistant 在某个日常流程之后锁门时使用它，例如所有人都离开时，或者门长时间未锁时。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-6. From the actions shown for that target, select **Lock lock**.
-7. _Optional_: Enter **Code** if your lock requires one.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化或脚本，或选择 **创建** 以开始一个新的。
+3. 如果你正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在其他内容调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的内容。在 **按目标**（见[目标](#targets)）下，选择你的锁所在的区域，例如你的前门或车库入口。你也可以选择楼层、设备、特定实体或标签。
+6. 从为该目标显示的动作中，选择 **锁定锁**。
+7. _可选_：如果你的锁需要，请输入 **代码**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Code:
-  description: The code to use when locking the door, if your lock requires one.
+  description: 如果你的锁需要，则在锁门时使用的代码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lock.lock`. A basic example looks like this:
+在 YAML 中，将此动作称为 `lock.lock`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,9 +41,9 @@ action: |
     entity_id: lock.front_door
 {% endexample %}
 
-This locks `lock.front_door`.
+这会锁定 `lock.front_door`。
 
-If your lock requires a code, include it in the `data` section:
+如果你的锁需要代码，请将其包含在 `data` 部分：
 
 {% example %}
 action: |
@@ -54,37 +54,37 @@ action: |
     code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The code to use when locking the door, if your lock requires one.
+    如果你的锁需要，则在锁门时使用的代码。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- Some locks require a code, and others do not.
-- A lock may already have a default code configured by its integration.
-- To do the opposite action, use [Unlock](/actions/lock.unlock/).
+- 有些锁需要代码，有些则不需要。
+- 锁可能已经由其集成配置了默认代码。
+- 要执行相反动作，请使用[解锁](/actions/lock.unlock/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: lock the front door every night
+### 自动化：每晚锁定前门
 
-If you want a simple nightly routine, lock the front door at the same time each evening. This automation locks the door at 11 PM.
+如果你想要一个简单的每晚例行流程，在每天傍晚的同一时间锁定前门。此自动化会在晚上 11 点锁门。
 
-- **Trigger**: Time: 23:00
-- **Action**: Lock lock
-  - **Target**: Front door lock
+- **触发器**：时间：23:00
+- **动作**：锁定锁
+  - **目标**：前门锁
 
-{% details "YAML example for locking the front door every night" %}
+{% details "每晚锁定前门的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -100,17 +100,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: lock the back door after it stays unlocked for 10 minutes
+### 自动化：后门保持未锁 10 分钟后将其锁定
 
-If a back door is often left unlocked, you can have Home Assistant secure it for you. This automation locks the back door after it has stayed unlocked for 10 minutes.
+如果后门经常被忘记上锁，你可以让 Home Assistant 为你锁好它。此自动化会在后门保持未锁 10 分钟后将其锁定。
 
-- **Trigger**: Lock unlocked
-  - **Target**: Back door lock
-  - **Trigger when**: Each
-  - **For at least**: `00:10:00`
-- **Action**: Lock lock
+- **触发器**：锁已解锁
+  - **目标**：后门锁
+  - **触发时机**：每个
+  - **持续至少**：`00:10:00`
+- **动作**：锁定锁
 
-{% details "YAML example for locking a door after it stays unlocked" %}
+{% details "门保持未锁后将其锁定的 YAML 示例" %}
 
 {% example %}
 automation: |

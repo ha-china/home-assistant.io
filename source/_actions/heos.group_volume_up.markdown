@@ -1,34 +1,34 @@
 ---
-title: "Turn up group volume"
+title: "调高分组音量"
 action: heos.group_volume_up
 domain: heos
-description: "Turns up the volume of a HEOS group a step."
+description: "将 HEOS 分组的音量调高一档。"
 related_actions:
   - heos.group_volume_down
   - heos.group_volume_set
 ---
 
-Use this action to turn up the volume of a HEOS group by a step, while keeping the relative balance between the group members. You can call it on any player that is joined to the group.
+使用此动作（action）将 HEOS 分组的音量调高一档，同时保持分组内各成员之间的相对平衡。您可以对加入该分组的任意播放器调用此动作。
 
 {% include actions/ui_header.md %}
 
-To turn up the group volume from an automation or a script:
+要在自动化（automation）或脚本（script）中调高分组音量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select a HEOS media player that is joined to the group.
-6. From the actions shown for that target, under **Denon HEOS**, select **Turn up group volume**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择一个已加入该分组的 HEOS 媒体播放器。
+6. 在该目标显示的动作中，在 **Denon HEOS** 下，选择 **Turn up group volume**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `heos.group_volume_up`. A basic example looks like this:
+在 YAML 中，此动作写作 `heos.group_volume_up`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,14 +37,14 @@ action: |
     entity_id: media_player.kitchen
 {% endexample %}
 
-This turns up the volume of the group that `media_player.kitchen` belongs to.
+这会调高 `media_player.kitchen` 所属分组的音量。
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- The step keeps the relative volume of each member, so the group stays in balance.
-- To set an exact level instead of stepping, use [Set group volume](/actions/heos.group_volume_set/).
+- 每次调整都会保持各成员的相对音量，因此分组始终保持平衡。
+- 若要设置精确的音量等级而不是逐级调整，请使用 [Set group volume](/actions/heos.group_volume_set/)。
 
 {% include actions/try_it.md %}
 

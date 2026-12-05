@@ -1,291 +1,291 @@
 ---
-description: Instructions on how to integrate the command line utility within Home Assistant.
+description: 关于如何在 Home Assistant 中集成命令行工具的说明。
 ha_release: 0.12
 ha_domain: command_line
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Command line** {% term integration %} offers functionality that issues specific commands to get data or to control a device.
+**Command line** {% term integration %} 集成提供通过执行特定命令来获取数据或控制设备的功能。
 
-This is a YAML-only integration, so you set it up in your {% term "`configuration.yaml`" %} file. After you add or change its configuration, restart Home Assistant to apply the changes. Once the integration is loaded, you can use the [`command_line.reload`](/actions/command_line.reload/) action to pick up later changes to your entities without restarting.
+这是一个仅支持 YAML 的集成，因此您需要在 {% term "`configuration.yaml`" %} 文件中进行设置。添加或修改其配置后，请重启 Home Assistant 以应用更改。集成加载后，您可以使用 [`command_line.reload`](/actions/command_line.reload/) 动作来加载之后对实体的更改，而无需重启。
 
 {% tip %}
-It's highly recommended to enclose the command in single quotes `'` as it ensures all characters can be used in the command and reduces the risk of unintentional escaping. To include a single quote in a command enclosed in single quotes, double it: `''`.
+强烈建议将命令用单引号 `'` 括起来，因为这可以确保所有字符都能在命令中使用，并降低意外转义的风险。要在单引号括起的命令中包含单引号，请将其写成两个：`''`。
 {% endtip %}
 
 {% configuration %}
 command_line:
-  description: The platforms to use for you command_line integration.
+  description: command_line 集成所使用的平台。
   required: true
   type: list
   keys:
     binary_sensor:
-      description: Binary sensor platform.
+      description: 二进制传感器平台。
       required: false
       type: map
       keys:
         command:
-          description: The action to take to get the value.
+          description: 获取值时要执行的动作。
           required: true
           type: template
         command_timeout:
-          description: Defines number of seconds for command timeout.
+          description: 定义命令超时的秒数。
           required: false
           type: integer
           default: 15
         device_class:
-          description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+          description: 设置[设备类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
           required: false
           type: string
         json_attributes:
-          description: Defines a list of keys to extract values from a JSON dictionary result and then set as binary sensor attributes.
+          description: 定义一个键列表，用于从 JSON 字典结果中提取值，并将其设置为二进制传感器的属性。
           required: false
           type: [string, list]
         json_attributes_path:
-          description: A [JSONPath](https://goessner.net/articles/JsonPath/) that references the location of the `json_attributes` in the JSON content.
+          description: 一个 [JSONPath](https://goessner.net/articles/JsonPath/)，指向 JSON 内容中 `json_attributes` 的位置。
           required: false
           type: string
         name:
-          description: Let you overwrite the name of the device.
+          description: 允许您覆盖设备的名称。
           required: false
           type: string
           default: "Binary Command Sensor"
         icon:
-          description: Defines a template for the icon of the entity.
+          description: 为实体的图标定义一个模板。
           required: false
           type: template
         payload_on:
-          description: The payload that represents enabled state.
+          description: 表示启用状态的负载。
           required: false
           type: string
           default: 'ON'
         unique_id:
-          description: An ID that uniquely identifies this binary sensor. Set this to a unique value to allow customization through the UI.
+          description: 唯一标识此二进制传感器的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
           required: false
           type: string
         payload_off:
-          description: The payload that represents disabled state.
+          description: 表示禁用状态的负载。
           required: false
           type: string
           default: 'OFF'
         value_template:
-          description: Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to extract a value from the payload.
+          description: 定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于从负载中提取值。
           required: false
           type: string
         availability:
-          description: Defines a template to get the `available` state of the entity. If the template either fails to render or returns `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"`, or a non-zero number, the entity will be `available`. If the template returns any other value, the entity will be `unavailable`. If not configured, the entity will always be `available`. Note that string comparisons are not case sensitive; `"TrUe"` and `"yEs"` are allowed.
+          description: 定义一个模板，用于获取实体的 `available` 状态。如果模板渲染失败或返回 `True`、`"1"`、`"true"`、`"yes"`、`"on"`、`"enable"` 或非零数字，则实体为 `available`。如果模板返回任何其他值，则实体为 `unavailable`。如果未配置，实体将始终为 `available`。请注意，字符串比较不区分大小写；`"TrUe"` 和 `"yEs"` 都是允许的。
           required: false
           type: template
           default: true
         scan_interval:
-          description: Define time in seconds between each update.
+          description: 定义每次更新之间的时间（秒）。
           required: false
           type: integer
           default: 30
     cover:
-      description: Cover platform.
+      description: 卷帘（cover）平台。
       required: false
       type: map
       keys:
         command_close:
-          description: The action to close the cover.
+          description: 关闭卷帘的动作。
           required: false
           default: true
           type: string
         command_open:
-          description: The command to open the cover.
+          description: 打开卷帘的命令。
           required: false
           default: true
           type: string
         command_state:
-          description: If given, this will act as a sensor that runs in the background and updates the state of the cover. If the command returns a `0` the indicates the cover is fully closed, whereas a 100 indicates the cover is fully open.
+          description: 如果提供，它将作为一个在后台运行的传感器，更新卷帘的状态。如果命令返回 `0`，表示卷帘完全关闭，而 100 表示卷帘完全打开。
           required: false
           type: string
         command_stop:
-          description: The action to stop the cover.
+          description: 停止卷帘的动作。
           required: false
           default: true
           type: string
         command_timeout:
-          description: Defines number of seconds for command timeout.
+          description: 定义命令超时的秒数。
           required: false
           type: integer
           default: 15
         device_class:
-          description: Sets the [class of the device](/integrations/cover/#device-class), changing the device state and icon that is displayed on the frontend.
+          description: 设置[设备类别](/integrations/cover/#device-class)，改变前端显示的设备状态和图标。
           required: false
           type: string
         name:
-          description: The name used to display the cover in the frontend.
+          description: 用于在前端显示卷帘的名称。
           required: true
           type: string
         icon:
-          description: Defines a template for the icon of the entity.
+          description: 为实体的图标定义一个模板。
           required: false
           type: template          
         unique_id:
-          description: An ID that uniquely identifies this cover. Set this to a unique value to allow customization through the UI.
+          description: 唯一标识此卷帘的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
           required: false
           type: string
         value_template:
-          description: if specified, `command_state` will ignore the result code of the command but the template evaluating will indicate the position of the cover. For example, if your `command_state` returns a string "open", using `value_template` as in the example configuration above will allow you to translate that into the valid state `100`.
+          description: 如果指定，`command_state` 将忽略命令的结果代码，而模板的求值结果将指示卷帘的位置。例如，如果您的 `command_state` 返回字符串 "open"，使用上面示例配置中的 `value_template` 可以将其转换为有效状态 `100`。
           required: false
           type: template
         availability:
-          description: Defines a template to get the `available` state of the entity. If the template either fails to render or returns `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"`, or a non-zero number, the entity will be `available`. If the template returns any other value, the entity will be `unavailable`. If not configured, the entity will always be `available`. Note that string comparisons are not case sensitive; `"TrUe"` and `"yEs"` are allowed.
+          description: 定义一个模板，用于获取实体的 `available` 状态。如果模板渲染失败或返回 `True`、`"1"`、`"true"`、`"yes"`、`"on"`、`"enable"` 或非零数字，则实体为 `available`。如果模板返回任何其他值，则实体为 `unavailable`。如果未配置，实体将始终为 `available`。请注意，字符串比较不区分大小写；`"TrUe"` 和 `"yEs"` 都是允许的。
           required: false
           type: template
           default: true
         scan_interval:
-          description: Define time in seconds between each update.
+          description: 定义每次更新之间的时间（秒）。
           required: false
           type: integer
           default: 15
     notify:
-      description: Notify platform.
+      description: 通知（notify）平台。
       required: false
       type: map
       keys:
         name:
-          description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+          description: 设置可选参数 `name` 可以创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
           required: false
           default: notify
           type: string
         command:
-          description: The action to take.
+          description: 要执行的动作。
           required: true
           type: template
         command_timeout:
-          description: Defines number of seconds for command timeout.
+          description: 定义命令超时的秒数。
           required: false
           type: integer
           default: 15
     sensor:
-      description: Sensor platform.
+      description: 传感器平台。
       required: false
       type: map
       keys:
         command:
-          description: The action to take to get the value.
+          description: 获取值时要执行的动作。
           required: true
           type: template
         command_timeout:
-          description: Defines number of seconds for command timeout
+          description: 定义命令超时的秒数
           required: false
           type: integer
           default: 15
         json_attributes:
-          description: Defines a list of keys to extract values from a JSON dictionary result and then set as sensor attributes.
+          description: 定义一个键列表，用于从 JSON 字典结果中提取值，并将其设置为传感器属性。
           required: false
           type: [string, list]
         json_attributes_path:
-          description: A [JSONPath](https://goessner.net/articles/JsonPath/) that references the location of the `json_attributes` in the JSON content.
+          description: 一个 [JSONPath](https://goessner.net/articles/JsonPath/)，指向 JSON 内容中 `json_attributes` 的位置。
           required: false
           type: string
         name:
-          description: Name of the command sensor.
+          description: 命令传感器的名称。
           required: false
           type: string
           default: "Command Sensor"
         icon:
-          description: Defines a template for the icon of the entity.
+          description: 为实体的图标定义一个模板。
           required: false
           type: template
         unique_id:
-          description: An ID that uniquely identifies this sensor. Set this to a unique value to allow customization through the UI.
+          description: 唯一标识此传感器的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
           required: false
           type: string
         unit_of_measurement:
-          description: Defines the unit of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
+          description: 定义传感器的测量单位（如有）。设置 `device_class` 时，单位必须是[该设备类别所列单位](/integrations/sensor/#list-of-available-device-classes)之一。
           required: false
           type: string
         value_template:
-          description: "Defines a [template](/docs/templating/where-to-use/#processing-incoming-data) to extract a value from the payload."
+          description: "定义一个[模板](/docs/templating/where-to-use/#processing-incoming-data)，用于从负载中提取值。"
           required: false
           type: string
         availability:
-          description: Defines a template to get the `available` state of the entity. If the template either fails to render or returns `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"`, or a non-zero number, the entity will be `available`. If the template returns any other value, the entity will be `unavailable`. If not configured, the entity will always be `available`. Note that string comparisons are not case sensitive; `"TrUe"` and `"yEs"` are allowed.
+          description: 定义一个模板，用于获取实体的 `available` 状态。如果模板渲染失败或返回 `True`、`"1"`、`"true"`、`"yes"`、`"on"`、`"enable"` 或非零数字，则实体为 `available`。如果模板返回任何其他值，则实体为 `unavailable`。如果未配置，实体将始终为 `available`。请注意，字符串比较不区分大小写；`"TrUe"` 和 `"yEs"` 都是允许的。
           required: false
           type: template
           default: true
         device_class:
-          description: Sets the [class of the device](/integrations/sensor/#device-class), changing the device state and icon that is displayed on the UI. It does not set the `unit_of_measurement`.
+          description: 设置[设备类别](/integrations/sensor/#device-class)，改变 UI 上显示的设备状态和图标。它不会设置 `unit_of_measurement`。
           required: false
           type: device_class
           default: None
         state_class:
-          description: "The [state_class](/integrations/sensor/#state-class) of the sensor."
+          description: "传感器的 [state_class](/integrations/sensor/#state-class)。"
           required: false
           type: string
           default: None
         scan_interval:
-          description: Define time in seconds between each update.
+          description: 定义每次更新之间的时间（秒）。
           required: false
           type: integer
           default: 30
     switch:
-      description: Switch platform.
+      description: 开关平台。
       required: false
       type: map
       keys:
         command_on:
-          description: The shell command to run when you turn the switch on. If you leave it out, turning the switch on does nothing.
+          description: 打开开关时要运行的 shell 命令。如果省略，打开开关不会执行任何操作。
           required: false
           default: true
           type: string
         command_off:
-          description: The shell command to run when you turn the switch off. If you leave it out, turning the switch off does nothing.
+          description: 关闭开关时要运行的 shell 命令。如果省略，关闭开关不会执行任何操作。
           required: false
           default: true
           type: string
         command_state:
-          description: "If given, this command will be run. Returning a result code `0` will indicate that the switch is on."
+          description: "如果提供，将运行此命令。返回结果代码 `0` 表示开关处于打开状态。"
           required: false
           type: string
         command_timeout:
-          description: Defines number of seconds for command timeout.
+          description: 定义命令超时的秒数。
           required: false
           type: integer
           default: 15
         name:
-          description: The name used to display the switch in the frontend.
+          description: 用于在前端显示开关的名称。
           required: true
           type: string
         icon:
-          description: Defines a template for the icon of the entity.
+          description: 为实体的图标定义一个模板。
           required: false
           type: template
         unique_id:
-          description: An ID that uniquely identifies this switch. Set this to a unique value to allow customization through the UI.
+          description: 唯一标识此开关的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
           required: false
           type: string
         value_template:
-          description: "If specified, `command_state` will ignore the result code of the command but the template evaluating to `true` will indicate the switch is on."
+          description: "如果指定，`command_state` 将忽略命令的结果代码，而模板求值为 `true` 将表示开关处于打开状态。"
           required: false
           type: string
         availability:
-          description: Defines a template to get the `available` state of the entity. If the template either fails to render or returns `True`, `"1"`, `"true"`, `"yes"`, `"on"`, `"enable"`, or a non-zero number, the entity will be `available`. If the template returns any other value, the entity will be `unavailable`. If not configured, the entity will always be `available`. Note that string comparisons are not case sensitive; `"TrUe"` and `"yEs"` are allowed.
+          description: 定义一个模板，用于获取实体的 `available` 状态。如果模板渲染失败或返回 `True`、`"1"`、`"true"`、`"yes"`、`"on"`、`"enable"` 或非零数字，则实体为 `available`。如果模板返回任何其他值，则实体为 `unavailable`。如果未配置，实体将始终为 `available`。请注意，字符串比较不区分大小写；`"TrUe"` 和 `"yEs"` 都是允许的。
           required: false
           type: template
           default: true
         scan_interval:
-          description: Define time in seconds between each update.
+          description: 定义每次更新之间的时间（秒）。
           required: false
           type: integer
           default: 30
 {% endconfiguration %}
 
 {% note %}
-For sensors, while `value_template` is optional, if you set `json_attributes` because the output is a JSON, it is suggested to provide a template in the `value_template` field to provide a state to the sensor or the state will always be `unknown`. See [example](#usage-of-json-attributes-in-command-output) below.
+对于传感器，虽然 `value_template` 是可选的，但如果因为输出是 JSON 而设置了 `json_attributes`，建议在 `value_template` 字段中提供一个模板来为传感器提供状态，否则状态将始终为 `unknown`。请参见下面的[示例](#usage-of-json-attributes-in-command-output)。
 {% endnote %}
 
-## Troubleshooting
+## 故障排除
 
-As **Command line** {% term integration %} is a yaml only integration, turning on extended logging needs to be done by setting the logging information in your {% term "`configuration.yaml`" %} file.
+由于 **Command line** {% term integration %} 是一个仅支持 YAML 的集成，开启扩展日志记录需要在 {% term "`configuration.yaml`" %} 文件中设置日志信息。
 
-Entering this example in your configuration sets the default logging to info, and for `command_line` to debug. Once done, restart Home Assistant to enable.
+在配置中输入此示例会将默认日志级别设置为 info，并将 `command_line` 设置为 debug。完成后，重启 Home Assistant 以启用。
 
 ```yaml
 # Set logging
@@ -297,15 +297,15 @@ logger:
 
 {% note %}
 
-While `command` accepts a template, only the arguments can be generated by a template. When using templates, the command runs in a more secure environment that doesn't allow any shell helpers, such as automatically expanding the home directory character (`~`), using pipe symbols (`|`) to run multiple commands, or operators redirecting output (such as `>` and `>>`). Only content after the first space can be generated by a template. This means the command name itself cannot be generated by a template, but it must be literally provided.
+虽然 `command` 接受模板，但只有参数可以由模板生成。使用模板时，命令将在更安全的环境中运行，该环境不允许任何 shell 辅助功能，例如自动展开主目录字符（`~`）、使用管道符号（`|`）运行多个命令，或重定向输出的操作符（如 `>` 和 `>>`）。只有第一个空格之后的内容可以由模板生成。这意味着命令名称本身不能由模板生成，而必须直接提供。
 
 {% endnote %}
 
 {% include integrations/using_templates.md %}
 
-## Binary sensor
+## 二进制传感器
 
-To use your Command binary sensor in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中使用 Command 二进制传感器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -320,11 +320,11 @@ command_line:
       payload_off: "0"
 ```
 
-## Cover
+## 卷帘（Cover）
 
-A `command_line`cover platform that issues specific commands when it is moved up, down and stopped. It allows anyone to integrate any type of cover into Home Assistant that can be controlled from the command line.
+`command_line` 卷帘平台在卷帘上移、下移和停止时执行特定命令。它允许任何人将任何可以通过命令行控制的卷帘集成到 Home Assistant 中。
 
-To enable a command line cover in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用命令行卷帘，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -336,11 +336,11 @@ command_line:
       name: Garage
 ```
 
-## Notify
+## 通知（Notify）
 
-The `command_line` platform allows you to use external tools for notifications from Home Assistant. The message will be passed in as STDIN.
+`command_line` 平台允许您使用外部工具从 Home Assistant 发送通知。消息将作为 STDIN 传入。
 
-To enable those notifications in your installation, add the following to your {% term "`configuration.yaml`" %} file:
+要在您的安装中启用这些通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -349,11 +349,11 @@ command_line:
       command: "espeak -vmb/mb-us1"
 ```
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。
 
-## Sensor
+## 传感器
 
-To enable it, add the following lines to your {% term "`configuration.yaml`" %}:
+要启用它，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -364,14 +364,11 @@ command_line:
       command: SENSOR_COMMAND_2
 ```
 
-## Switch
+## 开关
 
-The `command_line` switch platform issues specific commands when it is turned on
-and off. This might very well become our most powerful platform as it allows
-anyone to integrate any type of switch into Home Assistant that can be
-controlled from the command line, including calling other scripts!
+`command_line` 开关平台在打开和关闭时执行特定命令。这很可能会成为我们最强大的平台之一，因为它允许任何人将任何可以通过命令行控制的开关集成到 Home Assistant 中，包括调用其他脚本！
 
-To enable it, add the following lines to your {% term "`configuration.yaml`" %}:
+要启用它，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -384,33 +381,33 @@ command_line:
 
 {% note %}
 
-A note on `name` for `cover` and `switch`:
+关于 `cover` 和 `switch` 的 `name` 说明：
   
-The use of `friendly_name` and `object_id` has been deprecated and the slugified `name` will also be used as identifier.
+`friendly_name` 和 `object_id` 已被弃用，slug 化的 `name` 也将用作标识符。
 
-Use `unique_id` to enable changing the name from the UI and if required, use the slugified `name` as identifier.
+请使用 `unique_id` 以便从 UI 更改名称，如有需要，可使用 slug 化的 `name` 作为标识符。
 
 {% endnote %}
 
-## Execution
+## 执行
 
-The `command` is executed within the [configuration directory](/docs/configuration/).
+`command` 在[配置目录](/docs/configuration/)中执行。
 
 {% note %}
 
-If you are using [Home Assistant Operating System](https://github.com/home-assistant/operating-system), the commands are executed in the `homeassistant` container context. So if you test or debug your script, it might make sense to do this in the context of this container to get the same runtime environment.
+如果您使用的是 [Home Assistant Operating System](https://github.com/home-assistant/operating-system)，命令将在 `homeassistant` 容器上下文中执行。因此，如果您测试或调试脚本，最好在此容器的上下文中进行，以获得相同的运行时环境。
 
 {% endnote %}
 
-With a `0` exit code, the output (stdout) of the command is used as `value`. In case a command results in a non `0` exit code or is terminated by the `command_timeout`, the result is only logged to Home Assistant log and the sensors value is not updated.
+当退出代码为 `0` 时，命令的输出（stdout）将用作 `value`。如果命令返回非 `0` 退出代码或被 `command_timeout` 终止，结果只会记录到 Home Assistant 日志中，传感器的值不会更新。
 
-## Examples binary sensor platform
+## 二进制传感器平台示例
 
-In this section you find some real-life examples of how to use the command_line sensor.
+在本节中，您可以找到一些如何使用 command_line 传感器的实际示例。
 
 ### SickRage
 
-Check the state of an [SickRage](https://github.com/sickragetv/sickrage) instance.
+检查 [SickRage](https://github.com/sickragetv/sickrage) 实例的状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -423,9 +420,9 @@ command_line:
       payload_off: "Not running"
 ```
 
-### Check RasPlex
+### 检查 RasPlex
 
-Check if [RasPlex](https://github.com/RasPlex/RasPlex) is `online`.
+检查 [RasPlex](https://github.com/RasPlex/RasPlex) 是否 `online`。
 
 ```yaml
 command_line:
@@ -437,7 +434,7 @@ command_line:
       payload_off: 0
 ```
 
-An alternative solution could look like this:
+另一种解决方案可能如下所示：
 
 ```yaml
 command_line:
@@ -449,11 +446,11 @@ command_line:
       payload_off: "fail"
 ```
 
-Consider to use the [ping sensor](/integrations/ping#binary-sensor) as an alternative to the samples above.
+考虑使用 [ping 传感器](/integrations/ping#binary-sensor)作为上述示例的替代方案。
 
-### Check if a system service is running
+### 检查系统服务是否正在运行
 
-The services running is listed in `/etc/systemd/system` and can be checked with the `systemctl` command:
+正在运行的服务列在 `/etc/systemd/system` 中，可以使用 `systemctl` 命令进行检查：
 
 ```bash
 $ systemctl is-active home-assistant@rock64.service
@@ -463,8 +460,7 @@ $ systemctl is-active home-assistant@rock64.service
 inactive
 ```
 
-
-A binary command line sensor can check this:
+二进制命令行传感器可以检查这一点：
 
 ```yaml
 command_line:
@@ -474,9 +470,9 @@ command_line:
       payload_off: "inactive"
 ```
 
-### Usage of JSON attributes in a binary sensor
+### 在二进制传感器中使用 JSON 属性
 
-If the command returns JSON, a binary sensor can take its state from one key and keep other keys as attributes. Here `open` sets the state, and `battery` and `rssi` become attributes:
+如果命令返回 JSON，二进制传感器可以从其中一个键获取状态，并将其他键保留为属性。这里 `open` 设置状态，`battery` 和 `rssi` 成为属性：
 
 ```yaml
 command_line:
@@ -491,7 +487,7 @@ command_line:
         - rssi
 ```
 
-## Example cover platform
+## 卷帘平台示例
 
 ```yaml
 # Example configuration.yaml entry
@@ -510,14 +506,13 @@ command_line:
         {% endif %}
 ```
 
+## 传感器平台示例
 
-## Examples sensor platform
+在本节中，您可以找到一些如何使用此传感器的实际示例。
 
-In this section you find some real-life examples of how to use this sensor.
+### CPU 温度
 
-### CPU temperature
-
-Thanks to the [`proc`](https://en.wikipedia.org/wiki/Procfs) file system, various details about a system can be retrieved. Here the CPU temperature is of interest. Add something similar to your {% term "`configuration.yaml`" %} file:
+借助 [`proc`](https://en.wikipedia.org/wiki/Procfs) 文件系统，可以获取系统的各种详细信息。这里我们关注 CPU 温度。将类似以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -530,10 +525,9 @@ command_line:
       value_template: "{{ value | multiply(0.001) | round(1) }}"
 ```
 
+### 上游 Home Assistant 版本的详细信息
 
-### Details about the upstream Home Assistant release
-
-You can see directly in the frontend (**Tools** -> **About**) what release of Home Assistant you are running. The Home Assistant releases are available on the [Python Package Index](https://pypi.python.org/pypi). This makes it possible to get the current release.
+您可以在前端（**工具** -> **关于**）中直接查看您正在运行的 Home Assistant 版本。Home Assistant 版本可在 [Python Package Index](https://pypi.python.org/pypi) 上获取，因此可以获取当前版本。
 
 ```yaml
 command_line:
@@ -542,10 +536,9 @@ command_line:
       name: HA release
 ```
 
+### 从远程文本文件读取值
 
-### Read value out of a remote text file
-
-If you own devices which are storing values in text files which are accessible over HTTP then you can use the same approach as shown in the previous section. Instead of looking at the JSON response we directly grab the sensor's value.
+如果您拥有的设备将值存储在可通过 HTTP 访问的文本文件中，那么您可以使用与上一节相同的方法。我们直接获取传感器的值，而不是查看 JSON 响应。
 
 ```yaml
 command_line:
@@ -554,19 +547,17 @@ command_line:
       name: File value
 ```
 
+### 使用外部脚本
 
-### Use an external script
+此示例与 [aREST 传感器](/integrations/arest#sensor)执行相同的操作，但使用外部 Python 脚本。它应该能让您了解如何与公开 RESTful API 的设备进行交互。
 
-The example is doing the same as the [aREST sensor](/integrations/arest#sensor) but with an external Python script. It should give you an idea about interfacing with devices which are exposing a RESTful API.
-
-The one-line script to retrieve a value is shown below. Of course it would be possible to use this directly in the {% term "`configuration.yaml`" %} file but need extra care about the quotation marks.
+用于获取值的单行脚本如下所示。当然，可以直接在 {% term "`configuration.yaml`" %} 文件中使用它，但需要特别注意引号。
 
 ```bash
 python3 -c "import requests; print(requests.get('http://10.0.0.48/analog/2').json()['return_value'])"
 ```
 
-
-The script (saved as `arest-value.py`) that is used looks like the example below.
+所使用的脚本（保存为 `arest-value.py`）如下例所示。
 
 ```python
 #!/usr/bin/python3
@@ -576,8 +567,7 @@ response = get("http://10.0.0.48/analog/2")
 print(response.json()["return_value"])
 ```
 
-
-To use the script you need to add something like the following to your {% term "`configuration.yaml`" %} file.
+要使用该脚本，您需要在 {% term "`configuration.yaml`" %} 文件中添加类似以下的内容。
 
 ```yaml
 # Example configuration.yaml entry
@@ -587,10 +577,9 @@ command_line:
       command: "python3 /path/to/script/arest-value.py"
 ```
 
+### 在 `command:` 中使用模板
 
-### Usage of templating in `command:`
-
-[Templates](/docs/templating/) are supported in the `command` configuration variable. This could be used if you want to include the state of a specific sensor as an argument to your external script.
+`command` 配置变量支持[模板](/docs/templating/)。如果您想将特定传感器的状态作为参数包含到外部脚本中，可以使用此功能。
 
 ```yaml
 # Example configuration.yaml entry
@@ -601,10 +590,9 @@ command_line:
       unit_of_measurement: "Direction"
 ```
 
+### 在命令输出中使用 JSON 属性
 
-### Usage of JSON attributes in command output
-
-The example shows how you can retrieve multiple values with one sensor (where the additional values are attributes) by using `value_json` and `json_attributes`.
+此示例展示了如何使用 `value_json` 和 `json_attributes` 通过一个传感器获取多个值（其中额外的值作为属性）。
 
 ```yaml
 # Example configuration.yaml entry
@@ -618,8 +606,7 @@ command_line:
       value_template: "{{ value_json.time }}"
 ```
 
-
-[JSONPlaceholder](https://jsonplaceholder.typicode.com/) provides sample JSON data for testing. In the below example, JSONPath locates the attributes in the JSON document. [JSONPath Online Evaluator](https://jsonpath.com/) provides a tool to test your JSONPath.
+[JSONPlaceholder](https://jsonplaceholder.typicode.com/) 提供用于测试的示例 JSON 数据。在下面的示例中，JSONPath 定位 JSON 文档中的属性。[JSONPath Online Evaluator](https://jsonpath.com/) 提供了一个测试 JSONPath 的工具。
 
 
 ```yaml
@@ -636,12 +623,11 @@ command_line:
       value_template: "{{ value_json[0].name }}"
 ```
 
+## 开关平台示例
 
-## Example switch platform
+### 当状态改变时更改图标
 
-### Change the icon when a state changes
-
-This example demonstrates how to use template to change the icon as its state changes. This icon is referencing its own state.
+此示例演示了如何使用模板在状态改变时更改图标。此图标引用其自身的状态。
 
 ```yaml
 command_line:
@@ -660,13 +646,11 @@ command_line:
         {% endif %}
 ```
 
+### aREST 设备
 
-### aREST device
-
-The example below is doing the same as the
-[aREST switch](/integrations/arest#switch).
-The command line tool [`curl`](https://curl.haxx.se/) is used to toggle a pin
-which is controllable through REST.
+下面的示例与
+[aREST 开关](/integrations/arest#switch)执行相同的操作。
+使用命令行工具 [`curl`](https://curl.haxx.se/) 来切换可通过 REST 控制的引脚。
 
 ```yaml
 # Example configuration.yaml entry
@@ -679,18 +663,17 @@ command_line:
       name: Kitchen Lightswitch
 ```
 
+在此示例中，UI 中会看到 `friendly_name` 为
+"Kitchen Light"。但是，`identifier` 是 `arest_pin_four`，使得
+`entity_id` 为 `switch.arest_pin_four`，这就是您在
+[`automation`](/docs/automation/) 或 [API 调用](/developers/)中使用的名称。
 
-Given this example, in the UI one would see the `friendly_name` of
-"Kitchen Light". However, the `identifier` is `arest_pin_four`, making the
-`entity_id` `switch.arest_pin_four`, which is what one would use in
-[`automation`](/docs/automation/) or in [API calls](/developers/).
+### 关闭您的本地主机
 
-### Shutdown your local host
-
-This switch will shutdown your system that is hosting Home Assistant.
+此开关将关闭托管 Home Assistant 的系统。
 
 {% warning %}
-This switch will shutdown your host immediately, there will be no confirmation.
+此开关将立即关闭您的主机，不会有任何确认。
 {% endwarning %}
 
 ```yaml
@@ -701,11 +684,10 @@ command_line:
       command_off: "/usr/sbin/poweroff"
 ```
 
+### 控制您的 VLC 播放器
 
-### Control your VLC player
-
-This switch will control a local VLC media player
-([Source](https://community.home-assistant.io/t/106)).
+此开关将控制本地 VLC 媒体播放器
+（[来源](https://community.home-assistant.io/t/106)）。
 
 ```yaml
 # Example configuration.yaml entry
@@ -716,13 +698,12 @@ command_line:
       command_off: "pkill vlc"
 ```
 
+### 控制 Foscam 运动传感器
 
-### Control Foscam motion sensor
-
-This switch will control the motion sensor of Foscam Webcams which Support CGI
-Commands ([Source](https://www.iltucci.com/blog/wp-content/uploads/2018/12/Foscam-IPCamera-CGI-User-Guide-V1.0.4.pdf)).
-This switch supports statecmd,
-which checks the current state of motion detection.
+此开关将控制支持 CGI 命令的 Foscam 网络摄像头的运动传感器
+（[来源](https://www.iltucci.com/blog/wp-content/uploads/2018/12/Foscam-IPCamera-CGI-User-Guide-V1.0.4.pdf)）。
+此开关支持 statecmd，
+用于检查运动检测的当前状态。
 
 ```yaml
 # Example configuration.yaml entry
@@ -735,8 +716,7 @@ command_line:
       value_template: '{{ value == "1" }}'
 ```
 
-
-- Replace admin and password with an "Admin" privileged Foscam user
-- Replace ipaddress with the local IP address of your Foscam
+- 将 admin 和 password 替换为具有 "Admin" 权限的 Foscam 用户
+- 将 ipaddress 替换为您的 Foscam 的本地 IP 地址
 
 {% include integrations/actions.md %}

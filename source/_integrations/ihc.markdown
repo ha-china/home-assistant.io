@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to integrate the IHC integrations with Home Assistant
+description: 将 IHC 集成与 Home Assistant 集成的说明
 ha_release: 0.62
 ha_domain: ihc
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **IHC Controller** {% term integration %} for Home Assistant allows you to connect the LK IHC controller to Home Assistant. The controller is sold under other names in different countries - "ELKO Living system" in Sweden and Norway.
+适用于 Home Assistant 的 **IHC Controller** {% term integration %}（集成）允许您将 LK IHC 控制器连接到 Home Assistant。该控制器在不同国家以其他名称销售——在瑞典和挪威称为 "ELKO Living system"。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Sensor](#sensor)
-- [Light](#light)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
+- [灯](#light)
+- [开关](#switch)
 
-An `ihc` section must be present in the {% term "`configuration.yaml`" %} file and contain the following options:
+{% term "`configuration.yaml`" %} 文件中必须包含 `ihc` 部分，并包含以下选项：
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,64 +32,64 @@ ihc:
 
 {% configuration %}
 url:
-  description: The URL of the IHC Controller.
+  description: IHC Controller 的 URL。
   required: true
   type: string
 username:
-  description: The username for the IHC Controller.
+  description: IHC Controller 的用户名。
   required: true
   type: string
 password:
-  description: The password for the IHC Controller.
+  description: IHC Controller 的密码。
   required: true
   type: string
 auto_setup:
-  description: Automatic setup of IHC products.
+  description: 自动设置 IHC 产品。
   required: false
   type: boolean
   default: true
 info:
-  description: Shows the IHC "name", "note" and "position" attributes of each integration. This will make it easier to identify the IHC products within Home Assistant.
+  description: 显示每个集成的 IHC "name"、"note" 和 "position" 属性。这将使在 Home Assistant 中识别 IHC 产品更加容易。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
-## Auto setup of IHC products
+## IHC 产品的自动设置
 
-If the auto setup is enabled, the `ihc` integration will automatically find IHC products and insert these as devices in Home Assistant. To disable this set auto_setup to false. See the individual device types for a list of IHC products to be recognized automatically.
+如果启用了自动设置，`ihc` 集成将自动查找 IHC 产品并将其作为设备插入 Home Assistant。要禁用此功能，请将 auto_setup 设置为 false。有关可自动识别的 IHC 产品列表，请参阅各个设备类型的说明。
 
-Components will get a default name that is a combination of the IHC group and IHC resource id. If you want to change the display names use the [Customizing entities](/docs/configuration/customizing-entities/).
+组件将获得一个默认名称，该名称由 IHC 组和 IHC 资源 id 组合而成。如果您想更改显示名称，请使用[自定义实体（entity）](/docs/configuration/customizing-entities/)。
 
-## Manual setup
+## 手动设置
 
-Each device is associated with an IHC resource id. To manually set up integrations you specify resource ids from the IHC project. The IHC project is the file you edit/upload to the IHC Controller using LK IHC Visual - or similar program if your controller is not the LK brand.
+每个设备都与一个 IHC 资源 id 相关联。要手动设置集成，您需要从 IHC 项目中指定资源 id。IHC 项目是您使用 LK IHC Visual 或类似程序（如果您的控制器不是 LK 品牌）编辑/上传到 IHC Controller 的文件。
 
-The project file is an XML file and you can view it with any text/XML editor. You can rename it to have the XML extension and use a browser like Chrome or Internet Explorer. The resources are the \<airlink_xxx> or \<dataline_xxx> elements. Shown as inputs or outputs of products in the IHC application. You can also use inputs and outputs from function blocks. These are the \<resource_input> and \<resource_output> elements from the project file.
+项目文件是一个 XML 文件，您可以使用任何文本/XML 编辑器查看它。您可以将其重命名为 XML 扩展名，并使用 Chrome 或 Internet Explorer 等浏览器打开。资源是 \<airlink_xxx> 或 \<dataline_xxx> 元素，在 IHC 应用程序中显示为产品的输入或输出。您也可以使用功能块的输入和输出，即项目文件中的 \<resource_input> 和 \<resource_output> 元素。
 
-The IHC resource id should be specified as an integer value. In the project file the id will be specified as a hex number.
+IHC 资源 id 应指定为整数值。在项目文件中，id 将以十六进制数的形式指定。
 
-If you want an easier way to get the IHC resource ids, you can download the [Alternative Service View application](https://www.dingus.dk/updated-ihc-alternative-service-view/). The application will show the product tree. You can expand it, select inputs and outputs and when selected you can see the resource id.
+如果您想要一种更简单的方法来获取 IHC 资源 id，可以下载[Alternative Service View 应用程序](https://www.dingus.dk/updated-ihc-alternative-service-view/)。该应用程序将显示产品树。您可以展开它，选择输入和输出，选中后即可看到资源 id。
 
-See the manual of each device type for configuration options.
+有关配置选项，请参阅每种设备类型的手册。
 
-## Binary sensor
+## 二进制传感器
 
-Before you can use the IHC Binary Sensor platform, you must set up the IHC integration.
+在使用 IHC 二进制传感器平台之前，您必须先设置 IHC 集成。
 
-When auto setup is enabled the following products will be found in the IHC project and setup as binary sensors:
+启用自动设置后，以下产品将在 IHC 项目中被找到并设置为二进制传感器：
 
-- Dataline magnet contacts
-- Dataline Pir sensors
-- Dataline Pir sensors with twilight detection
-- Dataline Pir alarm sensor
-- Dataline smoke detector
-- Dataline gas detector
-- Dataline light sensor
+- Dataline 磁性触点
+- Dataline Pir 传感器
+- 带暮光检测的 Dataline Pir 传感器
+- Dataline Pir 报警传感器
+- Dataline 烟雾探测器
+- Dataline 燃气探测器
+- Dataline 光照传感器
 
-## Manual configuration
+## 手动配置
 
-To manually configure IHC Binary Sensors insert the "binary_sensor" section in your IHC configuration:
+要手动配置 IHC 二进制传感器，请在您的 IHC 配置中插入 "binary_sensor" 部分：
 
 ```yaml
 # Example configuration.yaml entry
@@ -109,50 +109,50 @@ ihc:
 
 {% configuration %}
 binary_sensor:
-  description: List of binary sensors to set up manually.
+  description: 要手动设置的二进制传感器列表。
   required: false
   type: map
   keys:
     id:
-      description: The IHC resource id.
+      description: IHC 资源 id。
       required: true
       type: integer
     inverting:
-      description: If True the sensor will be inverted.
+      description: 如果为 True，传感器将被反转。
       required: false
       type: boolean
       default: false
     name:
-      description: The name of the sensor.
+      description: 传感器的名称。
       required: false
       type: string
     type:
-      description: The binary sensor type. See [Home Assistant binary sensor](/integrations/binary_sensor/) for available types.
+      description: 二进制传感器类型。可用类型请参阅 [Home Assistant 二进制传感器](/integrations/binary_sensor/)。
       required: false
       type: string
     note:
-      description: Descriptive note
+      description: 描述性备注
       required: false
       type: string
     position:
-      description: Where is it placed
+      description: 安装位置
       required: false
       type: string
 {% endconfiguration %}
 
-The resource id should be an id of a boolean IHC resource. For more information about IHC resource ids see [Manual Setup](#manual-setup).
+资源 id 应该是布尔型 IHC 资源的 id。有关 IHC 资源 id 的更多信息，请参阅[手动设置](#manual-setup)。
 
-## Sensor
+## 传感器
 
-Before you can use the IHC Sensor platform, you must set up the IHC integration.
+在使用 IHC 传感器平台之前，您必须先设置 IHC 集成。
 
-When auto setup is enabled the following products will be found in the IHC project and setup as sensors:
+启用自动设置后，以下产品将在 IHC 项目中被找到并设置为传感器：
 
-- Dataline temperature sensor - Will insert 2 temperature sensors
-- Dataline Humidity - Will insert 1 humidity and 2 temperature sensors (calculated dewpoint)
-- Dataline Lux - will insert 1 light and 1 temperature sensor
+- Dataline 温度传感器 - 将插入 2 个温度传感器
+- Dataline 湿度 - 将插入 1 个湿度传感器和 2 个温度传感器（计算露点）
+- Dataline Lux - 将插入 1 个光照传感器和 1 个温度传感器
 
-To manually configure IHC sensors insert the "sensor" section in your IHC configuration:
+要手动配置 IHC 传感器，请在您的 IHC 配置中插入 "sensor" 部分：
 
 ```yaml
 ihc:
@@ -172,52 +172,52 @@ ihc:
 
 {% configuration %}
 sensor:
-  description: List of sensors to set up manually.
+  description: 要手动设置的传感器列表。
   required: false
   type: map
   keys:
     id:
-      description: The IHC resource id.
+      description: IHC 资源 id。
       required: true
       type: integer
     name:
-      description: The name of the sensor.
+      description: 传感器的名称。
       required: false
       type: string
     unit_of_measurement:
-      description: Defines the unit of measurement of the sensor, if any.
+      description: 定义传感器的测量单位（如有）。
       required: false
       type: string
     note:
-      description: Descriptive note.
+      description: 描述性备注。
       required: false
       type: string
     position:
-      description: Where it is placed.
+      description: 安装位置。
       required: false
       type: string
 {% endconfiguration %}
 
-The resource id should be a IHC float resource. For more information about IHC resource ids see [Manual Setup](#manual-setup).
+资源 id 应该是 IHC 浮点型资源。有关 IHC 资源 id 的更多信息，请参阅[手动设置](#manual-setup)。
 
-## Light
+## 灯
 
-Before you can use the IHC Light platform, you must set up the IHC integration.
+在使用 IHC 灯平台之前，您必须先设置 IHC 集成。
 
-When auto setup is enabled the following products will be found in the IHC project and setup as light devices:
+启用自动设置后，以下产品将在 IHC 项目中被找到并设置为灯设备：
 
-- Wireless lamp outlet dimmer
-- Wireless dimmer
-- Wireless combi dimmer 4 buttons
-- Wireless combi dimmer 4 buttons touch
-- Wireless combi dimmer 2 buttons touch
-- Wireless lamp outlet relay
-- Wireless combi relay 4 buttons
-- Wireless combi relay 2 buttons
-- Wireless mobile dimmer
-- Dataline lamp outlet
+- 无线灯具插座调光器
+- 无线调光器
+- 无线 4 键组合调光器
+- 无线 4 键触摸组合调光器
+- 无线 2 键触摸组合调光器
+- 无线灯具插座继电器
+- 无线 4 键组合继电器
+- 无线 2 键组合继电器
+- 无线移动调光器
+- Dataline 灯具插座
 
-To manually configure IHC lights insert the "light" section in your IHC configuration:
+要手动配置 IHC 灯，请在您的 IHC 配置中插入 "light" 部分：
 
 ```yaml
 ihc:
@@ -233,55 +233,55 @@ ihc:
 
 {% configuration %}
 light:
-  description: List of lights to set up manually
+  description: 要手动设置的灯列表
   required: false
   type: map
   keys:
     dimmable:
-      description: Set to True if the IHC resource is a light level.
+      description: 如果 IHC 资源是亮度级别，则设置为 True。
       required: false
       type: boolean
       default: false
     id:
-      description: The IHC resource id.
+      description: IHC 资源 id。
       required: true
       type: integer
     on_id:
-      description: Optional IHC resource id that will be pulsed to turn ON this light.
+      description: 可选的 IHC 资源 id，将脉冲该资源以打开此灯。
       required: false
       type: integer
     off_id:
-      description: Optional IHC resource id that will be pulsed to turn OFF this light.
+      description: 可选的 IHC 资源 id，将脉冲该资源以关闭此灯。
       required: false
       type: integer
     name:
-      description: The name of the integration
+      description: 集成的名称
       required: false
       type: string
     note:
-      description: Descriptive note.
+      description: 描述性备注。
       required: false
       type: string
     position:
-      description: Where it is placed.
+      description: 安装位置。
       required: false
       type: string
 {% endconfiguration %}
 
-In the example above 12345 is ihc resource id and "tablelight" is the name. The IHC resource id can be a light level for dimmers or a boolean output of a relay. For more information about IHC resource ids see [Manual Setup](#manual-setup).
+在上面的示例中，12345 是 IHC 资源 id，"tablelight" 是名称。IHC 资源 id 可以是调光器的亮度级别，也可以是继电器的布尔型输出。有关 IHC 资源 id 的更多信息，请参阅[手动设置](#manual-setup)。
 
-## Switch
+## 开关
 
-Before you can use the IHC Switch platform, you must set up the IHC integration.
+在使用 IHC 开关平台之前，您必须先设置 IHC 集成。
 
-When auto setup is enabled the following products will be found in the ihc project and setup as switch devices:
+启用自动设置后，以下产品将在 IHC 项目中被找到并设置为开关设备：
 
-- Wireless plug outlet
-- Wireless relay
-- Mobile wireless relay
-- Dataline plug outlet
+- 无线插头插座
+- 无线继电器
+- 移动无线继电器
+- Dataline 插头插座
 
-To manually configure IHC switches insert the "switch" section in yourIHC configuration:
+要手动配置 IHC 开关，请在您的 IHC 配置中插入 "switch" 部分：
 
 ```yaml
 ihc:
@@ -296,36 +296,36 @@ ihc:
 
 {% configuration %}
 switch:
-  description: List of switches to set up manually
+  description: 要手动设置的开关列表
   required: false
   type: map
   keys:
     id:
-      description: The IHC resource id.
+      description: IHC 资源 id。
       required: true
       type: integer
     on_id:
-      description: Optional IHC resource id that will be pulsed to turn ON this switch.
+      description: 可选的 IHC 资源 id，将脉冲该资源以打开此开关。
       required: false
       type: integer
     off_id:
-      description: Optional IHC resource id that will be pulsed to turn OFF this switch.
+      description: 可选的 IHC 资源 id，将脉冲该资源以关闭此开关。
       required: false
       type: integer
     name:
-      description: The name of the integration
+      description: 集成的名称
       required: false
       type: string
     note:
-      description: Descriptive note.
+      description: 描述性备注。
       required: false
       type: string
     position:
-      description: Where it is placed.
+      description: 安装位置。
       required: false
       type: string
 {% endconfiguration %}
 
-The resource id should be a boolean resource (On/Off). For more information about IHC resource ids see [Manual Setup](#manual-setup).
+资源 id 应该是布尔型资源（开/关）。有关 IHC 资源 id 的更多信息，请参阅[手动设置](#manual-setup)。
 
 {% include integrations/actions.md %}

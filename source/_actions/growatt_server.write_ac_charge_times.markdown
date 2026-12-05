@@ -1,80 +1,80 @@
 ---
-title: "Write AC charge times"
+title: "写入交流充电时段"
 action: growatt_server.write_ac_charge_times
 domain: growatt_server
-description: "Writes AC charge settings and periods to a supported SPH inverter."
+description: "将交流充电设置和时段写入受支持的 SPH 逆变器。"
 related_actions:
   - growatt_server.read_ac_charge_times
   - growatt_server.write_ac_discharge_times
 ---
 
-The **Growatt Server: Write AC charge times** action writes the AC charge settings and up to three charge periods to a supported SPH inverter. You only need to provide the fields you want to change. Anything you leave out keeps its current value.
+**Growatt Server: 写入交流充电时段** 动作会将交流充电设置以及最多三个充电时段写入受支持的 SPH 逆变器。你只需提供想要更改的字段。任何未提供的字段都会保留其当前值。
 
 {% important %}
-This action changes your inverter's charging behavior. Incorrect settings can affect battery lifespan and charging costs. Make changes only if you understand your battery and tariff setup.
+此动作会更改逆变器的充电行为。错误的设置可能会影响电池寿命和充电成本。只有在你了解自己的电池和电价方案的情况下才进行更改。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To write the AC charge times from an automation or a script:
+要从自动化或脚本写入交流充电时段：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Growatt Server: Write AC charge times**.
-6. Choose the **Device**, then set the values you want to change.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Growatt Server: 写入交流充电时段**。
+6. 选择 **设备**，然后设置你想要更改的值。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The Growatt SPH inverter to write to.
+  description: 要写入的 Growatt SPH 逆变器。
   required: true
 Charge power:
-  description: The charge power limit, as a percentage (0 to 100).
+  description: 充电功率限制，以百分比表示（0 到 100）。
   required: false
 Charge stop SOC:
-  description: The state of charge, as a percentage, at which to stop charging (0 to 100).
+  description: 停止充电时的电量状态（state of charge），以百分比表示（0 到 100）。
   required: false
 Mains charging enabled:
-  description: Whether AC (mains) charging is enabled.
+  description: 是否启用交流（市电）充电。
   required: false
 Period 1 start:
-  description: The start time for period 1, in `HH:MM` or `HH:MM:SS` format.
+  description: 时段 1 的开始时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
 Period 1 end:
-  description: The end time for period 1, in `HH:MM` or `HH:MM:SS` format.
+  description: 时段 1 的结束时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
 Period 1 enabled:
-  description: Whether period 1 is active.
+  description: 时段 1 是否启用。
   required: false
 Period 2 start:
-  description: The start time for period 2, in `HH:MM` or `HH:MM:SS` format.
+  description: 时段 2 的开始时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
 Period 2 end:
-  description: The end time for period 2, in `HH:MM` or `HH:MM:SS` format.
+  description: 时段 2 的结束时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
 Period 2 enabled:
-  description: Whether period 2 is active.
+  description: 时段 2 是否启用。
   required: false
 Period 3 start:
-  description: The start time for period 3, in `HH:MM` or `HH:MM:SS` format.
+  description: 时段 3 的开始时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
 Period 3 end:
-  description: The end time for period 3, in `HH:MM` or `HH:MM:SS` format.
+  description: 时段 3 的结束时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
 Period 3 enabled:
-  description: Whether period 3 is active.
+  description: 时段 3 是否启用。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `growatt_server.write_ac_charge_times`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `growatt_server.write_ac_charge_times`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -89,78 +89,78 @@ action: |
     period_1_enabled: true
 {% endexample %}
 
-This charges the battery from the grid between midnight and 6 AM, up to 95% state of charge.
+此示例会在午夜至早上 6 点之间从电网为电池充电，直至电量状态达到 95%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The Growatt SPH inverter to write to.
+    要写入的 Growatt SPH 逆变器。
   required: true
   type: string
 charge_power:
   description: >
-    The charge power limit, as a percentage (0 to 100).
+    充电功率限制，以百分比表示（0 到 100）。
   required: false
   type: integer
 charge_stop_soc:
   description: >
-    The state of charge, as a percentage, at which to stop charging
-    (0 to 100).
+    停止充电时的电量状态，以百分比表示
+    （0 到 100）。
   required: false
   type: integer
 mains_enabled:
   description: >
-    Whether AC (mains) charging is enabled.
+    是否启用交流（市电）充电。
   required: false
   type: boolean
   default: false
 period_1_start:
   description: >
-    The start time for period 1, in `HH:MM` or `HH:MM:SS` format.
+    时段 1 的开始时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
   type: time
 period_1_end:
   description: >
-    The end time for period 1, in `HH:MM` or `HH:MM:SS` format.
+    时段 1 的结束时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
   type: time
 period_1_enabled:
   description: >
-    Whether period 1 is active.
+    时段 1 是否启用。
   required: false
   type: boolean
   default: false
 period_2_start:
   description: >
-    The start time for period 2, in `HH:MM` or `HH:MM:SS` format.
+    时段 2 的开始时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
   type: time
 period_2_end:
   description: >
-    The end time for period 2, in `HH:MM` or `HH:MM:SS` format.
+    时段 2 的结束时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
   type: time
 period_2_enabled:
   description: >
-    Whether period 2 is active.
+    时段 2 是否启用。
   required: false
   type: boolean
   default: false
 period_3_start:
   description: >
-    The start time for period 3, in `HH:MM` or `HH:MM:SS` format.
+    时段 3 的开始时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
   type: time
 period_3_end:
   description: >
-    The end time for period 3, in `HH:MM` or `HH:MM:SS` format.
+    时段 3 的结束时间，格式为 `HH:MM` 或 `HH:MM:SS`。
   required: false
   type: time
 period_3_enabled:
   description: >
-    Whether period 3 is active.
+    时段 3 是否启用。
   required: false
   type: boolean
   default: false

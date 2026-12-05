@@ -1,55 +1,55 @@
 ---
-title: "Deactivate vacation"
+title: "停用度假模式"
 action: homematicip_cloud.deactivate_vacation
 domain: homematicip_cloud
-description: "Deactivates the vacation mode immediately."
+description: "立即停用度假模式。"
 related_actions:
   - homematicip_cloud.activate_vacation
   - homematicip_cloud.deactivate_eco_mode
   - homematicip_cloud.activate_eco_mode_with_duration
 ---
 
-The **HomematicIP Cloud: Deactivate vacation** action turns off vacation mode on your Homematic IP access point right away, regardless of the end time that was set.
+**HomematicIP Cloud：停用度假模式** 动作会立即关闭 Homematic IP 接入点上的度假模式，而不管之前设置的结束时间。
 
 {% include actions/ui_header.md %}
 
-To deactivate vacation mode from an automation or a script:
+要从自动化或脚本中停用度假模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomematicIP Cloud: Deactivate vacation**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HomematicIP Cloud：停用度假模式**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Access point ID:
-  description: The ID (Serialized Global Trade Item Number, or SGTIN) of the Homematic IP access point. If you have only one access point, you can leave this out.
+  description: Homematic IP 接入点的 ID（Serialized Global Trade Item Number，即 SGTIN）。如果你只有一个接入点，可以省略此项。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematicip_cloud.deactivate_vacation`. A basic example looks like this:
+在 YAML 中，将此动作称为 `homematicip_cloud.deactivate_vacation`。一个基本示例如下所示：
 
 {% example %}
 action: |
   action: homematicip_cloud.deactivate_vacation
 {% endexample %}
 
-This deactivates vacation mode immediately.
+这会立即停用度假模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 accesspoint_id:
   description: >
-    The ID (Serialized Global Trade Item Number, or SGTIN) of the Homematic IP access point. If you have only one
-    access point, you can leave this out.
+    Homematic IP 接入点的 ID（Serialized Global Trade Item Number，即 SGTIN）。如果你只有一个
+    接入点，可以省略此项。
   required: false
   type: string
 {% endoptions_yaml %}

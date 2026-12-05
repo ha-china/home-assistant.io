@@ -1,38 +1,38 @@
 ---
-title: "Unpause all watering"
+title: "恢复所有浇水"
 action: rainmachine.unpause_watering
 domain: rainmachine
-description: "Resumes all paused watering activities."
+description: "恢复所有已暂停的浇水活动。"
 related_actions:
   - rainmachine.pause_watering
   - rainmachine.stop_all
 ---
 
-The **RainMachine: Unpause all watering** action resumes every watering activity on a RainMachine controller that was paused with [Pause all watering](/actions/rainmachine.pause_watering/). Use it when you want watering to continue before the pause would have ended on its own.
+**RainMachine: 恢复所有浇水**动作会恢复 RainMachine 控制器上所有通过[暂停所有浇水](/actions/rainmachine.pause_watering/)暂停的浇水活动。当你希望浇水在暂停期限自然结束之前继续进行时，可以使用此动作。
 
 {% include actions/ui_header.md %}
 
-To resume watering from an automation or a script:
+要从自动化或脚本中恢复浇水：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **RainMachine: Unpause all watering**.
-6. Select the **Controller**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **RainMachine: Unpause all watering**。
+6. 选择 **Controller**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Controller:
-  description: The controller whose watering activities should be resumed.
+  description: 需要恢复其浇水活动的控制器。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rainmachine.unpause_watering`. A basic example looks like this:
+在 YAML 中，此动作写作 `rainmachine.unpause_watering`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,12 +41,12 @@ action: |
     device_id: 4de41b1e3d8f0b6e3c0e2a3b1f5a7c9d
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The controller whose watering activities should be resumed.
+    需要恢复其浇水活动的控制器。
   required: true
   type: string
 {% endoptions_yaml %}

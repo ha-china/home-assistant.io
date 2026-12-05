@@ -1,41 +1,41 @@
 ---
-title: "Stop logging object sources"
+title: "停止记录对象来源"
 action: profiler.stop_log_object_sources
 domain: profiler
-description: "Stops logging the growth of objects with sources in memory."
+description: "停止记录内存中带有来源的对象的增长。"
 related_actions:
   - profiler.start_log_object_sources
   - profiler.start_log_objects
   - profiler.dump_log_objects
 ---
 
-Use this action to stop logging the growth of objects with sources in memory that you started with [Start logging object sources](/actions/profiler.start_log_object_sources/).
+使用此动作可以停止记录内存中带有来源的对象的增长，该记录是通过[开始记录对象来源](/actions/profiler.start_log_object_sources/)启动的。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To stop logging object sources from an automation or a script:
+要从自动化或脚本中停止记录对象来源：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Stop logging object sources**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Stop logging object sources**。
+6. 选择 **Save**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.stop_log_object_sources`. A basic example looks like this:
+在 YAML 中，此动作写作 `profiler.stop_log_object_sources`。一个基本示例如下：
 
 {% example %}
 action: |
   action: profiler.stop_log_object_sources
 {% endexample %}
 
-This stops logging the growth of objects with sources in memory.
+这将停止记录内存中带有来源的对象的增长。
 
-This action does not support targets.
+此动作不支持目标。
 
 {% include actions/try_it.md %}
 

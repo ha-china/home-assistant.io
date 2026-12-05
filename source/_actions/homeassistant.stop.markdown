@@ -1,54 +1,54 @@
 ---
-title: "Stop Home Assistant"
+title: "停止 Home Assistant"
 action: homeassistant.stop
 domain: homeassistant
-description: "Stops the Home Assistant instance."
+description: "停止 Home Assistant 实例。"
 related_actions:
   - homeassistant.restart
 related:
   - docs: /common-tasks/general/restarting/#shutting-down-the-system
-    title: Shutting down the system
+    title: 关闭系统
 ---
 
-Use this action to stop Home Assistant. Once stopped, Home Assistant must be started again from the host device. A common use is to shut Home Assistant down cleanly as part of powering off the host.
+使用此动作可停止 Home Assistant。停止后，必须从主机设备重新启动 Home Assistant。常见用途是在关闭主机时作为其中一步干净地关闭 Home Assistant。
 
-Only users with administrator rights can run this action.
+只有具有管理员权限的用户才能运行此动作。
 
 {% caution %}
-After this action runs, Home Assistant is no longer running and cannot start itself again. You need access to the host device to start it back up.
+此动作运行后，Home Assistant 将不再运行，且无法自行重新启动。你需要访问主机设备才能将其重新启动。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To stop Home Assistant from an automation or a script:
+要从自动化或脚本中停止 Home Assistant：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Stop Home Assistant**.
-6. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Core 集成：停止 Home Assistant**。
+6. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.stop`. A basic example looks like this:
+在 YAML 中，将此动作称为 `homeassistant.stop`。一个基本示例如下所示：
 
 {% example %}
 action: |
   action: homeassistant.stop
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有选项。
 
-## Good to know
+## 须知
 
-- To restart instead of stopping, use the [Restart Home Assistant](/actions/homeassistant.restart/) action.
+- 如果要重启而不是停止，请使用 [重启 Home Assistant](/actions/homeassistant.restart/) 动作。
 
 {% include actions/stuck.md %}
 

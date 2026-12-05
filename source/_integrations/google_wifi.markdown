@@ -1,22 +1,22 @@
 ---
-description: Monitor the network status and firmware of a Google Wifi or OnHub router.
+description: 监控 Google Wifi 或 OnHub 路由器的网络状态和固件。
 ha_release: '0.50'
 ha_domain: google_wifi
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Google Wifi** {% term integration %} lets you monitor the status of a [Google Wifi or OnHub router](https://support.google.com/googlenest/). It creates sensors for the router's connection status, IP address, firmware versions, and restart information.
+**Google Wifi** {% term integration %} 集成可让您监控 [Google Wifi 或 OnHub 路由器](https://support.google.com/googlenest/)的状态。它会为路由器的连接状态、IP 地址、固件版本和重启信息创建传感器。
 
-## Supported devices
+## 支持的设备
 
-- Google Wifi routers.
-- Google OnHub routers.
+- Google Wifi 路由器。
+- Google OnHub 路由器。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %}, add the following lines to your {% term "configuration.yaml" %} file:
+要启用此 {% term integration %} 集成，请在您的 {% term "configuration.yaml" %} 文件中添加以下行：
 
 ```yaml
 # Example configuration.yaml entry
@@ -28,48 +28,48 @@ sensor:
 
 {% configuration %}
 host:
-  description: The IP address of the Google Wifi or OnHub router.
+  description: Google Wifi 或 OnHub 路由器的 IP 地址。
   required: false
   default: 192.168.86.1
   type: string
 name:
-  description: Prefix used for the names of the Google Wifi sensors.
+  description: 用于 Google Wifi 传感器名称的前缀。
   required: false
   default: google_wifi
   type: string
 monitored_conditions:
-  description: Sensors to create. By default, all available sensors are created.
+  description: 要创建的传感器。默认情况下，会创建所有可用的传感器。
   required: false
   type: list
   keys:
     current_version:
-      description: The firmware version currently installed on the router.
+      description: 路由器当前安装的固件版本。
     new_version:
-      description: The latest available firmware version. Reports `Latest` when the router is up to date.
+      description: 可用的最新固件版本。当路由器已是最新版本时，报告 `Latest`。
     last_restart:
-      description: The date and time when the router last restarted.
+      description: 路由器上次重启的日期和时间。
     local_ip:
-      description: The IP address reported for the router's WAN connection.
+      description: 路由器 WAN 连接所报告的 IP 地址。
     status:
-      description: Whether the router is online or offline.
+      description: 路由器是在线还是离线。
 {% endconfiguration %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The sensor names start with the value of `name` (default `google_wifi`), followed by the condition:
+传感器名称以 `name` 的值（默认为 `google_wifi`）开头，后跟监测条件：
 
-- **google_wifi_current_version**: The firmware version installed on the router.
-- **google_wifi_new_version**: The latest firmware version available. Reports **Latest** when the router is up to date.
-- **google_wifi_last_restart**: The date and time when the router last restarted.
-- **google_wifi_local_ip**: The IP address of the router's WAN connection.
-- **google_wifi_status**: Whether the router is **Online** or **Offline**.
+- **google_wifi_current_version**：路由器上安装的固件版本。
+- **google_wifi_new_version**：可用的最新固件版本。当路由器已是最新版本时，报告 **Latest**。
+- **google_wifi_last_restart**：路由器上次重启的日期和时间。
+- **google_wifi_local_ip**：路由器 WAN 连接的 IP 地址。
+- **google_wifi_status**：路由器是**在线**还是**离线**。
 
-## Data updates
+## 数据更新
 
-The integration polls the router every 30 seconds.
+该集成每 30 秒轮询一次路由器。
 
-## Known limitations
+## 已知限制
 
-The integration provides status sensors only. It does not provide controls for changing router settings.
+该集成仅提供状态传感器。它不提供更改路由器设置的控制功能。

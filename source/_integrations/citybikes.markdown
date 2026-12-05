@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate data from the CityBikes API into Home Assistant.
+description: 将 CityBikes API 的数据集成到 Home Assistant 的说明。
 ha_release: 0.49
 ha_domain: citybikes
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **CityBikes** {% term integration %} monitors bike availability at bike sharing stations in a chosen area. The data is provided by [CityBikes](https://citybik.es/#about), which supports bike sharing systems all around the world.
+**CityBikes** {% term integration %} 集成会监控所选区域内共享单车站点的自行车可用情况。数据由 [CityBikes](https://citybik.es/#about) 提供，该服务支持世界各地的共享单车系统。
 
-## Configuration
+## 配置
 
-To enable it, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用该集成，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,37 +23,37 @@ sensor:
 
 {% configuration %}
 name:
-  description: The base name of this group of monitored stations. The entity ID of every monitored station in this group will be prefixed with this base name, in addition to the network ID.
+  description: 该组被监控站点的基础名称。该组中每个被监控站点的实体 ID 都会以此基础名称作为前缀，同时还会加上网络 ID。
   required: false
   type: string
 network:
-  description: The name of the bike sharing system to poll.
+  description: 要轮询的共享单车系统名称。
   required: false
-  default: Defaults to the system that operates in the monitored location.
+  default: 默认为在被监控位置运营的系统。
   type: string
 latitude:
-  description: Latitude of the location, around which bike stations are monitored.
+  description: 被监控位置周围的纬度，自行车站点将围绕该位置进行监控。
   required: false
-  default: Defaults to the latitude in your `configuration.yaml` file.
+  default: 默认为您的 `configuration.yaml` 文件中的纬度。
   type: string
 longitude:
-  description: Longitude of the location, around which bike stations are monitored.
+  description: 被监控位置周围的经度，自行车站点将围绕该位置进行监控。
   required: false
-  default: Defaults to the longitude in your `configuration.yaml` file.
+  default: 默认为您的 `configuration.yaml` 文件中的经度。
   type: string
 radius:
-  description: The radius (in meters or feet, depending on the Home Assistant configuration) around the monitored location. Only stations closer than this distance will be monitored. Either `radius` or `stations` are required.
+  description: 围绕被监控位置的半径（单位为米或英尺，取决于 Home Assistant 的配置）。只有距离小于该值的站点才会被监控。`radius` 和 `stations` 必须提供其中之一。
   required: false
   type: integer
 stations:
-  description: A list of specific stations to monitor. The list should contain station `ID`s or `UID`s, which can be obtained from the CityBikes API. Either `radius` or `stations` are required.
+  description: 要监控的特定站点列表。该列表应包含站点的 `ID` 或 `UID`，可从 CityBikes API 获取。`radius` 和 `stations` 必须提供其中之一。
   required: false
   type: list
 {% endconfiguration %}
 
-## Example
+## 示例
 
-Additional configuration samples:
+更多配置示例：
 
 ```yaml
 # Example configuration.yaml entry (using a list of stations)

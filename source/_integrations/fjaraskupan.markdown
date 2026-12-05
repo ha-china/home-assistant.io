@@ -1,29 +1,29 @@
 ---
-description: Instructions on how to configure fjäråskupan integration.
+description: 配置 fjäråskupan 集成的说明。
 ha_release: 2021.9
 ha_domain: fjaraskupan
 ---
 
-[Fjäråskupan](https://fjaraskupan.se/) allows you to control your Bluetooth equipped kitchen fan.
+[Fjäråskupan](https://fjaraskupan.se/) 允许您控制配备蓝牙的厨房抽油烟机。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor
-- Button
-- Fan
-- Light
+- 二进制传感器
+- 按钮
+- 风扇
+- 灯光
 
-The integration allow control of fan speeds, lights and after cooking timer for kitchen fans.
+该集成支持控制厨房抽油烟机的风扇转速、灯光以及烹饪后定时器。
 
 {% include integrations/config_flow.md %}
 
-## Button
+## 按钮
 
-The integration provides a **Reset grease filter** button. Press it after cleaning the grease filter to clear the filter indicator on the hood.
+该集成提供了一个**重置油脂过滤器**按钮。清洁油脂过滤器后，按下该按钮以清除抽油烟机上的过滤器指示灯。
 
-## Debugging integration
+## 调试集成
 
-If you have problems with the integration you can add debug prints to the log.
+如果您在使用该集成时遇到问题，可以在日志中添加调试输出。
 
 ```yaml
 logger:

@@ -1,43 +1,43 @@
 ---
-title: "Connect LTE"
+title: "连接 LTE"
 action: netgear_lte.connect_lte
 domain: netgear_lte
-description: "Asks the NETGEAR LTE modem to establish its LTE connection."
+description: "请求 NETGEAR LTE 调制解调器建立其 LTE 连接。"
 related_actions:
   - netgear_lte.disconnect_lte
   - netgear_lte.set_option
   - netgear_lte.delete_sms
 ---
 
-The **NETGEAR LTE: Connect LTE** action asks your NETGEAR LTE modem to establish its LTE connection. This is useful when the modem does not connect on its own.
+**NETGEAR LTE: Connect LTE** 动作会请求您的 NETGEAR LTE 调制解调器建立其 LTE 连接。当调制解调器无法自行连接时，这会很有用。
 
-This is handy when you want to bring the mobile connection online from an automation, for example as a failover when your wired internet connection goes down.
+当您希望通过自动化让移动连接上线时，这个动作非常方便，例如作为有线互联网连接中断时的故障切换（failover）。
 
 {% include actions/ui_header.md %}
 
-To connect the modem from an automation or a script:
+要从自动化或脚本中连接调制解调器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NETGEAR LTE: Connect LTE**.
-6. If you have more than one modem, enter the **Host** of the modem that should connect.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **NETGEAR LTE: Connect LTE**。
+6. 如果您有多个调制解调器，请输入应连接的调制解调器的 **主机（Host）**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you select the modem through the **Host** field instead of choosing an area, device, entity, or label. When you have only one modem configured, you can leave it empty.
+此动作不支持目标。在用户界面中，您通过 **主机（Host）** 字段来选择调制解调器，而不是选择区域、设备、实体或标签。当您只配置了一个调制解调器时，可以将其留空。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Host:
-  description: The modem that should connect. Optional when only one modem is configured.
+  description: 应连接的调制解调器。当只配置了一个调制解调器时为可选。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netgear_lte.connect_lte`. A basic example looks like this:
+在 YAML 中，此动作引用为 `netgear_lte.connect_lte`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,14 +46,14 @@ action: |
     host: 192.168.5.1
 {% endexample %}
 
-This asks the modem at the given host to establish its LTE connection.
+这会请求给定主机上的调制解调器建立其 LTE 连接。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 host:
   description: >
-    The modem that should connect. Optional when only one modem is configured.
+    应连接的调制解调器。当只配置了一个调制解调器时为可选。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -62,14 +62,14 @@ host:
 
 {% include actions/more_examples.md %}
 
-### Automation: bring LTE online when wired internet drops
+### 自动化：有线互联网中断时让 LTE 上线
 
-When a connectivity sensor reports that your wired internet is down, ask the modem to connect over LTE.
+当连接性传感器报告您的有线互联网已断开时，请求调制解调器通过 LTE 连接。
 
-- **Trigger**: State changed
-  - **Entity**: Internet connection sensor
-  - **To**: Off
-- **Action**: NETGEAR LTE: Connect LTE
+- **触发器**：状态改变
+  - **实体**：互联网连接传感器
+  - **到**：Off
+- **动作**：NETGEAR LTE: Connect LTE
 
 {% details "YAML example for connecting LTE on internet loss" %}
 

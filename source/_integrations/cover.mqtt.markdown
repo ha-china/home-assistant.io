@@ -1,29 +1,29 @@
 ---
-title: "MQTT Cover"
-description: "Instructions on how to integrate MQTT covers into Home Assistant."
+title: "MQTT 窗帘"
+description: "如何将 MQTT 窗帘集成到 Home Assistant 的说明。"
 ha_iot_class: Configurable
 ha_release: 0.18
 ha_domain: mqtt
 ---
 
-The **MQTT cover** {% term integration %} allows you to control an MQTT cover (such as blinds, a roller shutter or a garage door).
+**MQTT 窗帘**（cover）{% term integration %} 允许您控制 MQTT 窗帘（例如百叶窗、卷帘或车库门）。
 
-## Configuration
+## 配置
 
-A cover entity can be in states (`open`, `opening`, `closed` or `closing`).
+窗帘实体可以处于以下状态（`open`、`opening`、`closed` 或 `closing`）。
 
-If a `state_topic` is configured, the entity's state will be updated only after an MQTT message is received on `state_topic` matching `state_open`, `state_opening`, `state_closed` or `state_closing`. For covers that only report 3 states (`opening`, `closing`, `stopped`), a `state_stopped` state can be configured to indicate that the device is not moving. When this payload is received on the `state_topic`, and a `position_topic` is not configured, the cover will be set to state `closed` if its state was `closing` and to state `open` otherwise. If a `position_topic` is set, the cover's position will be used to set the state to either `open` or `closed` state.
+如果配置了 `state_topic`，则只有在 `state_topic` 上收到与 `state_open`、`state_opening`、`state_closed` 或 `state_closing` 匹配的 MQTT 消息后，实体的状态才会更新。对于只报告 3 种状态（`opening`、`closing`、`stopped`）的窗帘，可以配置 `state_stopped` 状态来指示设备未在移动。当在 `state_topic` 上收到此载荷（payload）且未配置 `position_topic` 时，如果窗帘状态为 `closing`，则窗帘将被设置为 `closed` 状态，否则设置为 `open` 状态。如果设置了 `position_topic`，则将根据窗帘的位置将其状态设置为 `open` 或 `closed`。
 
-If the cover reports its position, a `position_topic` can be configured for receiving the position. If no `state_topic` is configured, the cover's state will be set to either `open` or `closed` when a position is received.
+如果窗帘报告其位置，可以配置 `position_topic` 来接收位置信息。如果未配置 `state_topic`，则在收到位置信息时，窗帘的状态将被设置为 `open` 或 `closed`。
 
-If the cover reports its tilt position, a `tilt_status_topic` can be configured for receiving the tilt position. To describe where the slats are open and closed, see [tilt positions](#tilt-positions).
-If position topic and state topic are both defined, the device state (`open`, `opening`, `closed` or `closing`) will be set by the state topic and the cover position will be set by the position topic.
+如果窗帘报告其倾斜位置，可以配置 `tilt_status_topic` 来接收倾斜位置。要描述百叶叶片在何处打开和关闭，请参阅[倾斜位置](#tilt-positions)。
+如果同时定义了位置主题和状态主题，则设备状态（`open`、`opening`、`closed` 或 `closing`）将由状态主题设置，而窗帘位置将由位置主题设置。
 
-If neither a state topic nor a position topic are defined, the cover will work in optimistic mode. In this mode, the cover will immediately change state (`open` or `closed`) after every command sent by Home Assistant. If a state topic/position topic is defined, the cover will wait for a message on `state_topic` or `position_topic`.
+如果既未定义状态主题也未定义位置主题，窗帘将以乐观（optimistic）模式工作。在此模式下，窗帘会在 Home Assistant 发送每条命令后立即改变状态（`open` 或 `closed`）。如果定义了状态主题/位置主题，窗帘将等待 `state_topic` 或 `position_topic` 上的消息。
 
-Optimistic mode can be forced, even if a `state_topic` / `position_topic` is defined. Try to enable it if you experience incorrect cover operation (Google Home gauge may need optimistic mode, as it often sends requests to your Home Assistant immediately after sending `set_cover_position`, in which case MQTT could be too slow).
+即使定义了 `state_topic` / `position_topic`，也可以强制启用乐观模式。如果您发现窗帘操作不正确，可以尝试启用它（Google Home 仪表可能需要乐观模式，因为它通常在发送 `set_cover_position` 后立即向您的 Home Assistant 发送请求，这种情况下 MQTT 可能太慢）。
 
-The `mqtt` cover platform optionally supports a list of `availability` topics to receive online and offline messages (birth and LWT messages) from the MQTT cover device. During normal operation, if the MQTT cover device goes offline (that is, publishes a matching `payload_not_available` to any `availability` topic), Home Assistant will display the cover as "unavailable". If these messages are published with the `retain` flag set, the cover will receive an instant update after subscription and Home Assistant will display correct availability state of the cover when Home Assistant starts up. If the `retain` flag is not set, Home Assistant will display the cover as "unavailable" when Home Assistant starts up.
+`mqtt` 窗帘平台可选地支持一组 `availability` 主题，用于从 MQTT 窗帘设备接收在线和离线消息（birth 和 LWT 消息）。在正常运行期间，如果 MQTT 窗帘设备离线（即向任何 `availability` 主题发布匹配的 `payload_not_available`），Home Assistant 将把该窗帘显示为“不可用”。如果这些消息以 `retain` 标志发布，窗帘将在订阅后立即收到更新，Home Assistant 启动时会显示窗帘的正确可用性状态。如果未设置 `retain` 标志，Home Assistant 启动时将把该窗帘显示为“不可用”。
 
 {% include integrations/mqtt_config_methods.md item="cover" platform="cover" subentry=true %}
 
@@ -36,277 +36,277 @@ mqtt:
 
 {% configuration %}
 availability:
-  description: "A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`."
+  description: "用于接收可用性（在线/离线）更新的 MQTT 主题订阅列表。不得与 `availability_topic` 一起使用。"
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的载荷。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的载荷。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于接收可用性（在线/离线）更新的 MQTT 订阅主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: "The subscribed-to MQTT topic to receive birth and LWT messages from the MQTT cover device. If an `availability` topic is not defined, the cover availability state will always be `available`. If an `availability` topic is defined, the cover availability state will be `unavailable` by default. Must not be used together with `availability`."
+  description: "用于从 MQTT 窗帘设备接收 birth 和 LWT 消息的 MQTT 订阅主题。如果未定义 `availability` 主题，窗帘的可用性状态将始终为 `available`。如果定义了 `availability` 主题，窗帘的可用性状态默认为 `unavailable`。不得与 `availability` 一起使用。"
   required: false
   type: string
 closed_tilt_positions:
-  description: "The tilt positions where the slats are closed: `0`, `100`, or both. Overrides the closed tilt positions derived from `tilt_start_angle` and `tilt_end_angle`. See [tilt positions](#tilt-positions)."
+  description: "百叶叶片关闭的倾斜位置：`0`、`100` 或两者。覆盖从 `tilt_start_angle` 和 `tilt_end_angle` 推导出的关闭倾斜位置。请参阅[倾斜位置](#tilt-positions)。"
   required: false
   type: list
-  default: "The ends where the slats lie the flattest if the angles are set. Else `100` if `open_tilt_position` is `0`, and `0` otherwise."
+  default: "如果设置了角度，则为百叶叶片处于最平坦状态的端点。否则，如果 `open_tilt_position` 为 `0`，则为 `100`，否则为 `0`。"
 command_topic:
-  description: The MQTT topic to publish commands to control the cover.
+  description: 用于发布控制窗帘命令的 MQTT 主题。
   required: false
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `cover.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 代替名称自动生成实体 ID。例如 `cover.foobar`。在不带 `unique_id` 使用时，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果实体 ID 已存在，则会在末尾加上数字创建实体 ID。与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，此项将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 device_class:
-  description: Sets the [device class](/integrations/cover/#device-class), which controls the icon and the arrows on the open and close buttons displayed in the UI. The `device_class` can be `null`.
+  description: 设置[设备类别](/integrations/cover/#device-class)，它控制 UI 中显示的图标以及打开和关闭按钮上的箭头。`device_class` 可以为 `null`。
   required: false
   type: string
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为已禁用。已禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用它。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的载荷的编码。设置为 `""` 可禁用对传入载荷的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 group:
-  description: A list of unique IDs of the member cover entities. Set this if the cover entity represents a cover group.
+  description: 成员窗帘实体的唯一 ID 列表。当窗帘实体代表一个窗帘组时设置此项。
   required: false
   type: list
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: "实体的[图标](/integrations/homeassistant/#icon)。"
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `json_attributes_topic` 上收到的消息中提取 JSON 字典。用法示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 订阅用于接收 JSON 字典载荷并将其设置为传感器属性的 MQTT 主题。用法示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制从 Home Assistant 发送的排队或保留消息在代理（broker）中为离线订阅者保留多长时间。此选项可防止代理保留过期的消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 name:
-  description: The name of the cover. Can be set to `null` if only the device name is relevant.
+  description: 窗帘的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT Cover
 open_tilt_position:
-  description: The tilt position where the slats are open, from 0 to 100. Overrides the open tilt position derived from `tilt_start_angle` and `tilt_end_angle`. See [tilt positions](#tilt-positions).
+  description: 百叶叶片打开的倾斜位置，范围为 0 到 100。覆盖从 `tilt_start_angle` 和 `tilt_end_angle` 推导出的打开倾斜位置。请参阅[倾斜位置](#tilt-positions)。
   required: false
   type: integer
-  default: "The position where the angle is 0 degrees if the angles are set, else `100`."
+  default: "如果设置了角度，则为角度为 0 度的位置，否则为 `100`。"
 optimistic:
-  description: Flag that defines if switch works in optimistic mode.
+  description: 定义窗帘是否以乐观模式工作的标志。
   required: false
   type: boolean
-  default: "`false` if state or position topic defined, else `true`."
+  default: "如果定义了状态或位置主题，则为 `false`，否则为 `true`。"
 payload_available:
-  description: The payload that represents the online state.
+  description: 表示在线状态的载荷。
   required: false
   type: string
   default: online
 payload_close:
-  description: The command payload that closes the cover.
+  description: 关闭窗帘的命令载荷。
   required: false
   type: string
   default: CLOSE
 payload_not_available:
-  description: The payload that represents the offline state.
+  description: 表示离线状态的载荷。
   required: false
   type: string
   default: offline
 payload_open:
-  description: The command payload that opens the cover.
+  description: 打开窗帘的命令载荷。
   required: false
   type: string
   default: OPEN
 payload_stop:
-  description: The command payload that stops the cover.
+  description: 停止窗帘的命令载荷。
   required: false
   type: string
   default: STOP
 payload_stop_tilt:
-  description: The command payload that stops the tilt.
+  description: 停止倾斜的命令载荷。
   required: false
   type: string
   default: stop
 platform:
-  description: Must be `cover`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `cover`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 position_closed:
-  description: Number which represents closed position.
+  description: 表示关闭位置的数字。
   required: false
   type: integer
   default: 0
 position_open:
-  description: Number which represents open position.
+  description: 表示打开位置的数字。
   required: false
   type: integer
   default: 100
 position_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) that can be used to extract the payload for the `position_topic` topic. Within the template the following variables are available: `entity_id`, `position_open`; `position_closed`; `tilt_min`; `tilt_max`. The `entity_id` can be used to reference the entity's attributes with help of the [states](/docs/templating/states/) template function;"
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，可用于从 `position_topic` 主题中提取载荷。在模板中可以使用以下变量：`entity_id`、`position_open`；`position_closed`；`tilt_min`；`tilt_max`。`entity_id` 可用于借助 [states](/docs/templating/states/) 模板函数引用实体的属性；"
   required: false
   type: template
 position_topic:
-  description: The MQTT topic subscribed to receive cover position messages.
+  description: 订阅用于接收窗帘位置消息的 MQTT 主题。
   required: false
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: Defines if published messages should have the retain flag set.
+  description: 定义发布的消息是否应设置 retain 标志。
   required: false
   type: boolean
   default: false
 set_position_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to define the position to be sent to the `set_position_topic` topic. Incoming position value is available for use in the template `{{ position }}`. Within the template the following variables are available: `entity_id`, `position`, the target position in percent; `position_open`; `position_closed`; `tilt_min`; `tilt_max`. The `entity_id` can be used to reference the entity's attributes with help of the [states](/docs/templating/states/) template function;"
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于定义要发送到 `set_position_topic` 主题的位置。传入的位置值可在模板 `{{ position }}` 中使用。在模板中可以使用以下变量：`entity_id`、`position`（以百分比表示的目标位置）；`position_open`；`position_closed`；`tilt_min`；`tilt_max`。`entity_id` 可用于借助 [states](/docs/templating/states/) 模板函数引用实体的属性；"
   required: false
   type: template
 set_position_topic:
-  description: "The MQTT topic to publish position commands to. You need to set position_topic as well if you want to use position topic. Use template if position topic wants different values than within range `position_closed` - `position_open`. If template is not defined and `position_closed != 100` and `position_open != 0` then proper position value is calculated from percentage position."
+  description: "用于发布位置命令的 MQTT 主题。如果要使用位置主题，还需要设置 position_topic。如果位置主题需要的值不在 `position_closed` - `position_open` 范围内，请使用模板。如果未定义模板且 `position_closed != 100` 且 `position_open != 0`，则会从百分比位置计算出正确的位置值。"
   required: false
   type: string
 state_closed:
-  description: The payload that represents the closed state.
+  description: 表示关闭状态的载荷。
   required: false
   type: string
   default: closed
 state_closing:
-  description: The payload that represents the closing state.
+  description: 表示正在关闭状态的载荷。
   required: false
   type: string
   default: closing
 state_open:
-  description: The payload that represents the open state.
+  description: 表示打开状态的载荷。
   required: false
   type: string
   default: open
 state_opening:
-  description: The payload that represents the opening state.
+  description: 表示正在打开状态的载荷。
   required: false
   type: string
   default: opening
 state_stopped:
-  description: The payload that represents the stopped state (for covers that do not report `open`/`closed` state).
+  description: 表示停止状态的载荷（适用于不报告 `open`/`closed` 状态的窗帘）。
   required: false
   type: string
   default: stopped
 state_topic:
-  description: The MQTT topic subscribed to receive cover state messages. State topic can only read a (`open`, `opening`, `closed`, `closing` or `stopped`) state. A "None" payload resets to an `unknown` state. An empty payload is ignored.
+  description: 订阅用于接收窗帘状态消息的 MQTT 主题。状态主题只能读取（`open`、`opening`、`closed`、`closing` 或 `stopped`）状态。"None" 载荷会重置为 `unknown` 状态。空载荷会被忽略。
   required: false
   type: string
 tilt_command_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) that can be used to extract the payload for the `tilt_command_topic` topic. Within the template the following variables are available: `entity_id`, `tilt_position`, the target tilt position in percent; `position_open`; `position_closed`; `tilt_min`; `tilt_max`. The `entity_id` can be used to reference the entity's attributes with help of the [states](/docs/templating/states/) template function;"
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，可用于从 `tilt_command_topic` 主题中提取载荷。在模板中可以使用以下变量：`entity_id`、`tilt_position`（以百分比表示的目标倾斜位置）；`position_open`；`position_closed`；`tilt_min`；`tilt_max`。`entity_id` 可用于借助 [states](/docs/templating/states/) 模板函数引用实体的属性；"
   required: false
   type: template
 tilt_command_topic:
-  description: The MQTT topic to publish commands to control the cover tilt.
+  description: 用于发布控制窗帘倾斜命令的 MQTT 主题。
   required: false
   type: string
 tilt_end_angle:
-  description: The angle of the slats at `tilt_max`, from -90 to 90 degrees. Must be set together with `tilt_start_angle`. See [tilt positions](#tilt-positions).
+  description: 百叶叶片在 `tilt_max` 处的角度，范围为 -90 到 90 度。必须与 `tilt_start_angle` 一起设置。请参阅[倾斜位置](#tilt-positions)。
   required: false
   type: integer
 tilt_max:
-  description: The maximum tilt value.
+  description: 最大倾斜值。
   required: false
   type: integer
   default: 100
 tilt_min:
-  description: The minimum tilt value.
+  description: 最小倾斜值。
   required: false
   type: integer
   default: 0
 tilt_optimistic:
-  description: Flag that determines if tilt works in optimistic mode.
+  description: 确定倾斜是否以乐观模式工作的标志。
   required: false
   type: boolean
-  default: "`true` if `tilt_status_topic` is not defined, else `false`"
+  default: "如果未定义 `tilt_status_topic`，则为 `true`，否则为 `false`"
 tilt_start_angle:
-  description: The angle of the slats at `tilt_min`, from -90 to 90 degrees. Must be set together with `tilt_end_angle`. See [tilt positions](#tilt-positions).
+  description: 百叶叶片在 `tilt_min` 处的角度，范围为 -90 到 90 度。必须与 `tilt_end_angle` 一起设置。请参阅[倾斜位置](#tilt-positions)。
   required: false
   type: integer
 tilt_status_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) that can be used to extract the payload for the `tilt_status_topic` topic. Within the template the following variables are available: `entity_id`, `position_open`; `position_closed`; `tilt_min`; `tilt_max`. The `entity_id` can be used to reference the entity's attributes with help of the [states](/docs/templating/states/) template function;"
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，可用于从 `tilt_status_topic` 主题中提取载荷。在模板中可以使用以下变量：`entity_id`、`position_open`；`position_closed`；`tilt_min`；`tilt_max`。`entity_id` 可用于借助 [states](/docs/templating/states/) 模板函数引用实体的属性；"
   required: false
   type: template
 tilt_status_topic:
-  description: The MQTT topic subscribed to receive tilt status update values.
+  description: 订阅用于接收倾斜状态更新值的 MQTT 主题。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies this cover. If two covers have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+  description: 唯一标识此窗帘的 ID。如果两个窗帘具有相同的唯一 ID，Home Assistant 将引发异常。在基于设备的发现中使用时为必需项。
   required: false
   type: string
 value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) that can be used to extract the payload for the `state_topic` topic."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，可用于从 `state_topic` 主题中提取载荷。"
   required: false
   type: template
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。设置为 false 时，该实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
@@ -314,37 +314,37 @@ visible_by_default:
 
 
 {% note %}
-MQTT cover expects position and tilt values to be in range of 0 to 100. For the position, 0 indicates closed position and 100 indicates fully open position. For the tilt, see [tilt positions](#tilt-positions).
-If position `min` or `max` are set to a different range, for example, 40 to 140, when sending command to the device the range will be adjusted to the device range (position 0 will send a value of 40 to device) and when position payload is received from the device it will be adjusted back to the 0 to 100 range (device value of 40 will report cover position 0).
-If `min` is set to 100 and `max` is set to `0`, `min` and `max` can also be used to reverse the direction of the device, and device operation will be inverted. For example, when setting position to 40, a value of 60 will be sent to the device.
+MQTT 窗帘期望位置和倾斜值在 0 到 100 的范围内。对于位置，0 表示关闭位置，100 表示完全打开位置。对于倾斜，请参阅[倾斜位置](#tilt-positions)。
+如果位置 `min` 或 `max` 设置为不同的范围，例如 40 到 140，则在向设备发送命令时，范围将调整为设备范围（位置 0 将向设备发送值 40），而当从设备接收到位置载荷时，它将被调整回 0 到 100 的范围（设备值 40 将报告窗帘位置 0）。
+如果 `min` 设置为 100 且 `max` 设置为 `0`，则 `min` 和 `max` 还可用于反转设备的方向，设备操作将被反转。例如，将位置设置为 40 时，将向设备发送值 60。
 {% endnote %}
 
-## Tilt positions
+## 倾斜位置
 
-The tilt position is a percentage from 0 to 100, where 0 is `tilt_min` and 100 is `tilt_max`. To tell Home Assistant where the slats are open and where they are closed, set the angles of the slats at `tilt_min` and `tilt_max` with `tilt_start_angle` and `tilt_end_angle`. The angle of a slat is between -90 and 90 degrees:
+倾斜位置是从 0 到 100 的百分比，其中 0 是 `tilt_min`，100 是 `tilt_max`。要告诉 Home Assistant 百叶叶片在何处打开、在何处关闭，请使用 `tilt_start_angle` 和 `tilt_end_angle` 设置百叶叶片在 `tilt_min` 和 `tilt_max` 处的角度。百叶叶片的角度介于 -90 到 90 度之间：
 
-- At 0 degrees, the slat is perpendicular to the cover, so light passes through.
-- At -90 or 90 degrees, the slat lies flat in the plane of the cover, so the slats are closed.
+- 在 0 度时，叶片垂直于窗帘，光线可以通过。
+- 在 -90 或 90 度时，叶片平躺在窗帘平面内，因此叶片是关闭的。
 
-Home Assistant uses the angles to work out the open tilt position, where the angle is closest to 0 degrees, and the closed tilt positions, the ends where the slats lie the flattest. For example, slats that turn from -90 degrees at `tilt_min` to 90 degrees at `tilt_max` are open at 50 and closed at both 0 and 100.
+Home Assistant 使用这些角度计算出打开倾斜位置（角度最接近 0 度的位置）和关闭倾斜位置（叶片最平坦的端点）。例如，从 `tilt_min` 处的 -90 度转到 `tilt_max` 处的 90 度的叶片，在 50 处为打开，在 0 和 100 两处均为关闭。
 
-If you don't know the angles of the slats, set `open_tilt_position` and `closed_tilt_positions` instead. You can also set them together with the angles, to override the positions derived from the angles.
+如果您不知道叶片的角度，可以改为设置 `open_tilt_position` 和 `closed_tilt_positions`。您也可以将它们与角度一起设置，以覆盖从角度推导出的位置。
 
-When the angles or tilt positions are set:
+当设置了角度或倾斜位置时：
 
-- Opening the tilt moves the slats to the open tilt position.
-- Closing the tilt moves the slats to the closed tilt position. If the slats are closed at both ends, they move to the end where they lie the flattest. If both ends are equally flat, they move to the end nearest to the current tilt position, or to 0 if the tilt position is unknown.
-- Toggling the tilt opens the slats when they are at a closed tilt position, and closes them otherwise.
+- 打开倾斜会将叶片移动到打开倾斜位置。
+- 关闭倾斜会将叶片移动到关闭倾斜位置。如果叶片在两端都是关闭的，它们将移动到最平坦的端点。如果两端同样平坦，它们将移动到距当前倾斜位置最近的端点，如果倾斜位置未知，则移动到 0。
+- 切换倾斜时，如果叶片处于关闭倾斜位置，则打开叶片，否则关闭叶片。
 
-When none of these options are set, opening the tilt sends `100` and closing the tilt sends `0` to the `tilt_command_topic`.
+当这些选项都未设置时，打开倾斜将向 `tilt_command_topic` 发送 `100`，关闭倾斜将发送 `0`。
 
-## Examples
+## 示例
 
-In this section you will find some real-life examples of how to use this platform.
+在本节中，您将找到一些如何使用此平台的实际示例。
 
-### Full configuration state topic without tilt
+### 不带倾斜的完整状态主题配置
 
-The example below shows a full configuration for a cover without tilt with state topic only.
+下面的示例展示了仅使用状态主题、不带倾斜的窗帘的完整配置。
 
 
 ```yaml
@@ -372,9 +372,9 @@ mqtt:
 ```
 
 
-### Full configuration position topic without tilt
+### 不带倾斜的完整位置主题配置
 
-The example below shows a full configuration for a cover without tilt with position topic.
+下面的示例展示了使用位置主题、不带倾斜的窗帘的完整配置。
 
 
 ```yaml
@@ -401,9 +401,9 @@ mqtt:
 ```
 
 
-### Full configuration for position, state and tilt
+### 位置、状态和倾斜的完整配置
 
-The example below shows a full configuration for a cover with position, state & tilt.
+下面的示例展示了带有位置、状态和倾斜的窗帘的完整配置。
 
 
 ```yaml
@@ -440,9 +440,9 @@ mqtt:
 ```
 
 
-### Full configuration using stopped state
+### 使用停止状态的完整配置
 
-The example below shows a full configuration for a cover using stopped state.
+下面的示例展示了使用停止状态的窗帘的完整配置。
 
 
 ```yaml
@@ -471,10 +471,10 @@ mqtt:
 ```
 
 
-### Configuration for disabling cover commands
+### 禁用窗帘命令的配置
 
-The example below shows a configuration for a cover that does not have a close command.
-Setting `payload_close` empty or to `null` disables the close command and will not show the close button.
+下面的示例展示了没有关闭命令的窗帘的配置。
+将 `payload_close` 设置为空或 `null` 会禁用关闭命令，并且不会显示关闭按钮。
 
 
 ```yaml
@@ -486,9 +486,9 @@ mqtt:
       payload_stop: "on"
 ```
 
-The following commands can be disabled: `open`, `close`, `stop` by overriding their payloads: `payload_open`, `payload_close`, `payload_stop`
+以下命令可以通过覆盖其载荷来禁用：`open`、`close`、`stop`，对应的载荷为：`payload_open`、`payload_close`、`payload_stop`
 
-For auto discovery message the payload needs to be set to `null`, example for cover without close command:
+对于自动发现消息，载荷需要设置为 `null`，以下是没有关闭命令的窗帘的示例：
 
 ```json
 {
@@ -503,9 +503,9 @@ For auto discovery message the payload needs to be set to `null`, example for co
 ```
 
 
-### Full configuration using `entity_id`- variable in the template
+### 在模板中使用 `entity_id` 变量的完整配置
 
-The example below shows an example of how to correct the state of the blind depending if it moved up, or down.
+下面的示例展示了如何根据百叶窗是向上还是向下移动来纠正其状态的示例。
 
 
 ```yaml
@@ -537,15 +537,15 @@ mqtt:
 ```
 
 
-### Full configuration using advanced templating
+### 使用高级模板的完整配置
 
-The `position_template` can accept JSON, where `position` and `tilt_position` is provided at the same time.
+`position_template` 可以接受 JSON，其中同时提供 `position` 和 `tilt_position`。
 
-The example below shows a full example of how to set up a venetian blind which has a combined position and tilt topic. The blind in the example has moveable slats which tilt with a position change. In the example, it takes the blind 6% of the movement for a full rotation of the slats.
+下面的示例展示了如何设置一个具有组合位置和倾斜主题的百叶窗的完整示例。示例中的百叶窗具有可移动的叶片，叶片会随位置变化而倾斜。在此示例中，叶片完整旋转一圈需要百叶窗移动 6%。
 
-Following variable might be used in `position_template`, `set_position_template`, `tilt_command_template` and `tilt_status_template`, `json_attributes_template` (only `entity_id`).
+以下变量可用于 `position_template`、`set_position_template`、`tilt_command_template` 和 `tilt_status_template`、`json_attributes_template`（仅 `entity_id`）。
 
-- `entity_id` - The ID of the entity itself. It can be used to reference its attributes with the help of the [states](/docs/templating/states/) template function.
+- `entity_id` - 实体自身的 ID。可用于借助 [states](/docs/templating/states/) 模板函数引用其属性。
 - `position_open`
 - `position_closed`
 - `tilt_min`
@@ -606,9 +606,9 @@ mqtt:
 ```
 
 
-### Testing your configuration
+### 测试您的配置
 
-To test, you can use the command line tool `mosquitto_pub` shipped with `mosquitto` or the `mosquitto-clients` package to send MQTT messages. This allows you to operate your cover manually:
+要进行测试，您可以使用 `mosquitto` 或 `mosquitto-clients` 软件包附带的命令行工具 `mosquitto_pub` 来发送 MQTT 消息。这使您可以手动操作窗帘：
 
 ```bash
 mosquitto_pub -h 127.0.0.1 -t living-room-cover/set -m "CLOSE"

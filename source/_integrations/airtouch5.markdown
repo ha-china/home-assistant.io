@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate the AirTouch 5 A/C controller into Home Assistant.
+description: 有关如何将 AirTouch 5 空调控制器集成到 Home Assistant 的说明。
 ha_release: 2024.2
 ha_domain: airtouch5
 ---
 
-The **AirTouch 5** {% term integration %} allows you to control ducted air conditioning systems that are using the [AirTouch 5](https://www.airtouch.net.au/smart-air-conditioning/airtouch-5/) controller.
+**AirTouch 5** {% term integration %} 允许您控制使用 [AirTouch 5](https://www.airtouch.net.au/smart-air-conditioning/airtouch-5/) 控制器的管道式空调系统。
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
-### Climate
+### 空调（Climate）
 
-The integration will create a climate entity for each AC unit and each zone.
+该集成将为每台空调机组和每个区域创建一个空调（climate）实体。
 
-### Cover
+### 窗帘（Cover）
 
-Each zone has a cover entity to represent the state of the damper.
+每个区域都有一个窗帘（cover）实体来表示风门的状态。
 
 {% note %}
 
-Manual damper adjustments are not recommended in a zone with a temperature sensor, as the AirTouch 5 will automatically control the damper.
+不建议在装有温度传感器的区域手动调节风门，因为 AirTouch 5 会自动控制风门。
 
 {% endnote %}

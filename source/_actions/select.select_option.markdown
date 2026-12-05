@@ -1,8 +1,8 @@
 ---
-title: "Select option"
+title: "选择选项"
 action: select.select_option
 domain: select
-description: "Selects a specific option of a select entity."
+description: "选择选择（select）实体的特定选项。"
 related_actions:
   - select.select_first
   - select.select_last
@@ -10,31 +10,31 @@ related_actions:
   - select.select_previous
 ---
 
-Use this action to set a select entity to a specific option, for example to choose a preset, mode, or profile a device offers.
+使用此操作将选择（select）实体设置为特定选项，例如选择设备提供的预设、模式或配置文件。
 
 {% include actions/ui_header.md %}
 
-To select an option from an automation or a script:
+要在自动化或脚本中选择一个选项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the select entity you want to set.
-6. From the actions shown for that target, select **Select option**.
-7. Set the **Option** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要设置的选择实体。
+6. 在该目标显示的动作中，选择 **Select option**。
+7. 设置您想要应用的 **Option**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Option:
-  description: The option to select. It must be one of the options the entity offers.
+  description: 要选择的选项。必须是实体提供的选项之一。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `select.select_option`. A basic example looks like this:
+在 YAML 中，此操作称为 `select.select_option`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,36 +45,36 @@ action: |
     option: "Eco"
 {% endexample %}
 
-This sets `select.washing_machine_program` to the `Eco` option.
+这会将 `select.washing_machine_program` 设置为 `Eco` 选项。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 option:
-  description: The option to select. It must be one of the options the entity offers.
+  description: 要选择的选项。必须是实体提供的选项之一。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with select entities.
-- The action fails if the option you provide is not in the entity's list of available options.
+- 此操作仅适用于选择实体。
+- 如果您提供的选项不在实体的可用选项列表中，该操作将失败。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: choose a quiet mode in the evening
+### 自动化：在晚上选择安静模式
 
-Set a select entity to a specific option at a set time, for example to switch a device to a quiet mode.
+在设定的时间将选择实体设置为特定选项，例如将设备切换到安静模式。
 
-- **Trigger**: Time: 22:00
-- **Action**: Select option
-  - **Target**: Air purifier mode
-  - **Option**: Night
+- **触发器**：时间：22:00
+- **动作**：Select option
+  - **目标**：空气净化器模式
+  - **选项**：Night
 
 {% details "Show example YAML" %}
 

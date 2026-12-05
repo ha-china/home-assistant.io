@@ -1,38 +1,38 @@
 ---
-description: Instructions on how to integrate Home Assistant Analytics Insights within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Home Assistant Analytics Insights 的说明。
 ha_release: '2024.2'
 ha_domain: analytics_insights
 ---
 
-The **Analytics Insights** {% term integration %} allows you to get integration usage statistics into Home Assistant.
-The data comes from [Home Assistant Analytics](https://analytics.home-assistant.io/).
-For more information about the component that collects analytics, checkout [Analytics](/integrations/analytics).
+**Analytics Insights** {% term integration %} 集成（integration）可让您将集成使用统计信息获取到 Home Assistant 中。
+数据来自 [Home Assistant Analytics](https://analytics.home-assistant.io/)。
+有关收集分析数据的组件的更多信息，请查看 [Analytics](/integrations/analytics)。
 
-For a custom integration to show up, it must be listed in the [Marketplace](/integrations/marketplace/). After it is listed, it can take a few days for its statistics to become available.
+自定义集成（custom integration）要显示出来，必须列在 [Marketplace](/integrations/marketplace/) 中。列入之后，其统计数据可能需要几天时间才能可用。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Apps:
-  description: "The apps you want to track."
+  description: "您想要跟踪的应用。"
 Integrations:
-  description: "The integrations you want to track."
+  description: "您想要跟踪的集成。"
 Custom integrations:
-  description: "The custom integrations you want to track."
+  description: "您想要跟踪的自定义集成。"
 {% endconfiguration_basic %}
 
-You need to select at least one app, integration, or custom integration.
+您需要至少选择一个应用、集成或自定义集成。
 
 {% include integrations/option_flow.md %}
 
-The options are the same three lists, so you can change what you track at any time.
+选项就是同样的三个列表，因此您可以随时更改要跟踪的内容。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Home Assistant analytics service every 12 hours. If a request to the analytics service fails, the integration retries the update after 15 minutes.
+该集成每 12 小时{% term polling polls %}（轮询）一次 Home Assistant 分析服务。如果对分析服务的请求失败，集成将在 15 分钟后重试更新。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

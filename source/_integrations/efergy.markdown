@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to integrate Efergy devices within Home Assistant.
+description: 如何在 Home Assistant 中集成 Efergy 设备的说明。
 ha_release: pre 0.7
 ha_domain: efergy
 ---
 
-Integrate your [Efergy](https://efergy.com) meter information into Home Assistant.
+将您的 [Efergy](https://efergy.com) 电表信息集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-## Setup
+## 设置
 
-To get an app token:
+要获取应用令牌：
 
-1. Log in to your Efergy account
-2. Go to the Settings page
-3. Click on App tokens
-4. Click "Add token"
+1. 登录您的 Efergy 账户
+2. 前往设置页面
+3. 点击应用令牌
+4. 点击“添加令牌”
 
-## Integration entities
+## 集成实体
 
-The following sensors will be created:
+将创建以下传感器：
 
-- **Power Usage**: Shows the aggregate instant value of power consumption. An entity will also be created for each sensor attached to the household. If only one sensor is detected, it will be [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Daily Consumption**: Shows the current day's energy consumption. (disabled by default)
-- **Weekly Consumption**: Shows the current week's energy consumption. (disabled by default)
-- **Monthly Consumption**: Shows the current month's energy consumption.
-- **Yearly Consumption**: Shows the current year's energy consumption. (disabled by default)
-- **Energy Budget**: Shows the current status of the budget set for the month.
-- **Daily Cost**: Shows the current day's cost of consumption. (disabled by default)
-- **Weekly Cost**: Shows the current week's cost of consumption. (disabled by default)
-- **Monthly Cost**: Shows the current month's cost of consumption.
-- **Yearly Cost**: Shows the current year's cost of consumption. (disabled by default)
+- **用电功率**：显示电力消耗的即时汇总值。对于家庭中连接的每个传感器，也会创建一个实体。如果仅检测到一个传感器，该实体将[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **每日消耗**：显示当天的能源消耗。（默认禁用）
+- **每周消耗**：显示本周的能源消耗。（默认禁用）
+- **每月消耗**：显示本月的能源消耗。
+- **每年消耗**：显示今年的能源消耗。（默认禁用）
+- **能源预算**：显示本月预算的当前状态。
+- **每日费用**：显示当天的消耗费用。（默认禁用）
+- **每周费用**：显示本周的消耗费用。（默认禁用）
+- **每月费用**：显示本月的消耗费用。
+- **每年费用**：显示今年的消耗费用。（默认禁用）

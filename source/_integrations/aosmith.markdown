@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate your A. O. Smith water heater with Home Assistant.
+description: 将您的 A. O. Smith 热水器与 Home Assistant 集成的说明。
 ha_release: 2024.1
 ha_domain: aosmith
 ---
 
-The **A. O. Smith** {% term integration %} allows you to control a compatible A. O. Smith iCOMM-enabled water heater from Home Assistant.
+**A. O. Smith** {% term integration %} 集成允许您从 Home Assistant 控制兼容的、支持 A. O. Smith iCOMM 的热水器。
 
-Before using this integration, your water heater must be connected to a Wi-Fi network and linked to your account using the A. O. Smith mobile app ([iOS](https://apps.apple.com/app/id456489822)/[Android](https://play.google.com/store/apps/details?id=com.aosmith.warrantycheck)).
+在使用此集成之前，您的热水器必须已连接到 Wi-Fi 网络，并使用 A. O. Smith 移动应用（[iOS](https://apps.apple.com/app/id456489822)/[Android](https://play.google.com/store/apps/details?id=com.aosmith.warrantycheck)）绑定到您的账户。
 
-## Known compatible models
+## 已知兼容型号
 
 - EE9-40R55DV
 - EE9-40H55DV
@@ -42,40 +42,40 @@ Before using this integration, your water heater must be connected to a Wi-Fi ne
 - HPV10-66H01DV
 - HPV10-80H01DV
 
-Water heaters that can be controlled using the A. O. Smith mobile app should be compatible with this integration. If your water heater is not detected by the integration, but it can be controlled using the mobile app, please [open an issue on GitHub](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=A.%20O.%20Smith&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Faosmith) so that support can be added. Similarly, if your water heater is working with this integration, but its model number is not listed here, please [open a documentation issue](https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Faosmith) so it can be added to the list.
+可以使用 A. O. Smith 移动应用控制的热水器应与此集成兼容。如果您的热水器未被此集成检测到，但可以通过移动应用进行控制，请[在 GitHub 上提交 issue](https://github.com/home-assistant/core/issues/new?template=bug_report.yml&integration_name=A.%20O.%20Smith&integration_link=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Faosmith)，以便添加支持。同样，如果您的热水器可以与此集成配合使用，但其型号未在此处列出，请[提交文档 issue](https://github.com/home-assistant/home-assistant.io/issues/new?template=feedback.yml&url=https%3A%2F%2Fwww.home-assistant.io%2Fintegrations%2Faosmith)，以便将其添加到列表中。
 
 {% include integrations/config_flow.md %}
 
-## Platforms
+## 平台
 
-### Water heater
+### 热水器
 
-The water heater entity offers the following capabilities:
-- Adjust target temperature
-- Change operation mode
-- Enable/disable away mode (will set the water heater to "vacation" mode)
+热水器实体（entity）提供以下功能：
+- 调节目标温度
+- 更改运行模式
+- 启用/禁用离家模式（会将热水器设置为“度假”模式）
 
-#### Operation modes
+#### 运行模式
 
-This table shows the supported operation modes. The available modes will depend on your specific water heater model.
+此表格显示了支持的运行模式。可用模式取决于您的具体热水器型号。
 
-| Mode displayed in A. O. Smith app  | Mode displayed in Home Assistant | Mode name for `water_heater.set_operation_mode` action |
+| A. O. Smith 应用中显示的模式 | Home Assistant 中显示的模式 | `water_heater.set_operation_mode` 动作的模式名称 |
 | ---------------------------------- | -------------------------------- | ------------------------------------------------------ |
 | Electric/Standard                  | Electric                         | `electric`                                             |
 | Hybrid                             | Eco                              | `eco`                                                  |
 | Heat Pump                          | Heat Pump                        | `heat_pump`                                            |
-| Vacation                           | N/A - use away mode              | N/A - use `water_heater.set_away_mode`                 |
+| Vacation                           | N/A - 使用离家模式               | N/A - 使用 `water_heater.set_away_mode`                 |
 
-### Sensor
+### 传感器
 
-The following sensor entities are available:
-- Hot water availability (percentage)
-- Energy usage
+以下传感器实体可用：
+- 热水可用量（百分比）
+- 能耗
 
-### Select
+### 选择（Select）
 
-If your water heater supports the "Hot Water+" feature, a select entity will be added to control the Hot Water+ level.
+如果您的热水器支持“Hot Water+”功能，将添加一个选择实体来控制 Hot Water+ 等级。
 
-## Disclaimer
+## 免责声明
 
-This integration is not affiliated with or endorsed by A. O. Smith.
+此集成与 A. O. Smith 无关联，也未获得其认可。

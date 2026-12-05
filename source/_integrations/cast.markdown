@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Google Cast into Home Assistant.
+description: 有关如何将 Google Cast 集成到 Home Assistant 的说明。
 featured: true
 ha_release: pre 0.7
 ha_domain: cast
@@ -7,48 +7,48 @@ ha_domain: cast
 
 {% include integrations/config_flow.md %}
 
-Support for mDNS discovery in your local network is mandatory for automatic discovery. Make sure that your router has this feature enabled. If mDNS does not work in your network, the IP addresses of the Cast devices can be manually entered in the configuration as mentioned below.
+要在本地网络中实现自动发现，必须支持 mDNS 发现。请确保您的路由器已启用此功能。如果 mDNS 在您的网络中无法工作，可以按照下文所述，在配置中手动输入 Cast 设备的 IP 地址。
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Known hosts:
-  description: "A comma-separated list of hostnames or IP-addresses of cast devices, use if mDNS discovery is not working"
+  description: "以逗号分隔的 Cast 设备主机名或 IP 地址列表，在 mDNS 发现无法工作时使用"
 Allowed UUIDs:
-  description: A comma-separated list of UUIDs of Cast devices to add to Home Assistant. **Use only if you don't want to add all available devices.** The device won't be added until discovered through either mDNS or if it's included in the list of known hosts. To find the UUID for your device use a mDNS browser. Alternatively, if you're comfortable using Python, you can use the following Python command (adjust friendly names as required) - `python3 -c "import pychromecast; print(pychromecast.get_listed_chromecasts(friendly_names=['Living Room TV', 'Bedroom TV', 'Office Chromecast']))"`.
+  description: 以逗号分隔的 Cast 设备 UUID 列表，用于添加到 Home Assistant。**仅当您不想添加所有可用设备时使用。** 设备在被 mDNS 发现或包含在已知主机列表中之前不会被添加。要查找设备的 UUID，请使用 mDNS 浏览器。或者，如果您熟悉 Python，可以使用以下 Python 命令（根据需要调整友好名称）- `python3 -c "import pychromecast; print(pychromecast.get_listed_chromecasts(friendly_names=['Living Room TV', 'Bedroom TV', 'Office Chromecast']))"`。
 Ignore CEC:
-  description: A comma-separated list of Chromecasts that should ignore CEC data for determining the active input. [See the upstream documentation for more information](https://github.com/home-assistant-libs/pychromecast#ignoring-cec-data).
+  description: 以逗号分隔的 Chromecast 列表，这些设备在确定活动输入时应忽略 CEC 数据。[更多信息请参阅上游文档](https://github.com/home-assistant-libs/pychromecast#ignoring-cec-data)。
 {% endconfiguration_basic %}
 
 ## Home Assistant Cast
 
-Home Assistant has its own Cast application to show the Home Assistant UI on any Chromecast device. You can use it by adding the [Cast entity row](/dashboards/entities/#cast) to your dashboards, or by calling the `cast.show_lovelace_view` action to show a specific dashboard view on a Cast device from an automation or script.
+Home Assistant 拥有自己的 Cast 应用，可以在任何 Chromecast 设备上显示 Home Assistant 界面。您可以通过在仪表盘中添加 [Cast 实体行](/dashboards/entities/#cast) 来使用它，或者通过调用 `cast.show_lovelace_view` 动作，在自动化或脚本中让 Cast 设备显示特定的仪表盘视图。
 
 {% important %}
-Home Assistant Cast requires your Home Assistant installation to be accessible via `https://`. If you're using Home Assistant Link, you don't need to do anything. Otherwise you must make sure that you have configured the `external_url` in your [configuration](/integrations/homeassistant/#homeassistant-configuration-variables).
+Home Assistant Cast 要求您的 Home Assistant 安装可以通过 `https://` 访问。如果您使用的是 Home Assistant Link，则无需进行任何操作。否则，您必须确保已在[配置](/integrations/homeassistant/#homeassistant-configuration-variables)中设置了 `external_url`。
 {% endimportant %}
 
 {% include integrations/actions.md %}
 
-## Playing media
+## 播放媒体
 
 {% note %}
 
-Chromecasts generally don't resolve hosts through mDNS and also ignore DNS servers from DHCP, they instead use Google's public DNS servers, 8.8.8.8 and 8.8.4.4.
+Chromecast 通常不通过 mDNS 解析主机，也会忽略来自 DHCP 的 DNS 服务器，而是使用 Google 的公共 DNS 服务器 8.8.8.8 和 8.8.4.4。
 
-This means media URLs must either specify the IP address of the server directly, for example, `http://192.168.1.1:8123/movie.mp4`, or be publicly resolvable, for example, `http://homeassistant.internal.mydomain.com:8123/movie.mp4` where `homeassistant.internal.mydomain.com` resolves to `192.168.1.1` using Google's DNS servers. A hostname that can't be publicly resolved, for example, `http://homeassistant.local:8123/movie.mp4`, will fail to play.
+这意味着媒体 URL 必须直接指定服务器的 IP 地址，例如 `http://192.168.1.1:8123/movie.mp4`，或者可以被公开解析，例如 `http://homeassistant.internal.mydomain.com:8123/movie.mp4`，其中 `homeassistant.internal.mydomain.com` 可以通过 Google 的 DNS 服务器解析到 `192.168.1.1`。无法被公开解析的主机名，例如 `http://homeassistant.local:8123/movie.mp4`，将无法播放。
 
-This is important when casting TTS or local media sources; the cast integration will cast such media from the local Home Assistant URL, which can be configured by navigating to **{% my network title="Settings > System > Network" %}** or by configuring an [`internal_url`](/integrations/homeassistant/#editing-the-general-settings-in-yaml).
+在投射 TTS 或本地媒体源时这一点尤为重要；cast 集成会从本地 Home Assistant URL 投射此类媒体，该 URL 可以通过导航到 **{% my network title="Settings > System > Network" %}** 或配置 [`internal_url`](/integrations/homeassistant/#editing-the-general-settings-in-yaml) 来设置。
 
 {% endnote %}
 
-### Using the built in media player app (Default Media Receiver)
+### 使用内置媒体播放器应用（Default Media Receiver）
 
-Chromecasts can play many kinds of modern [media (image/audio/video) formats](https://developers.google.com/cast/docs/media) using the built in app Default Media Receiver. As a rule of thumb, if a Chrome browser can play a media file a Chromecast will be able to handle that too.
+Chromecast 可以使用内置应用 Default Media Receiver 播放多种现代[媒体（图像/音频/视频）格式](https://developers.google.com/cast/docs/media)。根据经验，如果 Chrome 浏览器可以播放某个媒体文件，Chromecast 通常也能处理它。
 
-The media needs to be accessible via HTTP(S). Chromecast devices do not support other protocols like DLNA or playback from an SMB file share.
+媒体必须可以通过 HTTP(S) 访问。Chromecast 设备不支持 DLNA 等其他协议，也不支持从 SMB 文件共享播放。
 
-You can play MP3 streams like net radios, FLAC files or videos from your local network with the `media_player.play_media` action, as long as the media is accessible via HTTP(S). You need to set the `media_content_id` to the media URL and `media_content_type` to a matching content type.
+您可以使用 `media_player.play_media` 动作播放来自本地网络的 MP3 流（如网络电台）、FLAC 文件或视频，只要媒体可以通过 HTTP(S) 访问即可。您需要将 `media_content_id` 设置为媒体 URL，并将 `media_content_type` 设置为匹配的内容类型。
 
 ```yaml
 # Play a video file from the local network:
@@ -70,8 +70,8 @@ data:
   media_content_id: "https://placehold.co/1024x600/0B6B94/FFFFFF/jpeg/?text=Hello,%20Home%20Assistant!"
 ```
 
-Extra media metadata (for example title, subtitle, artist or album name) can be passed into the action and that will be shown on the Chromecast display.
-For the possible metadata types and values, check the [Google Cast documentation > MediaInformation > metadata field](https://developers.google.com/cast/docs/media/messages#MediaInformation).
+额外的媒体元数据（例如标题、副标题、艺术家或专辑名称）可以传递给该动作，并会显示在 Chromecast 屏幕上。
+有关可能的元数据类型和取值，请查看 [Google Cast 文档 > MediaInformation > metadata 字段](https://developers.google.com/cast/docs/media/messages#MediaInformation)。
 
 ```yaml
 # Play a movie from the internet, with extra metadata provided:
@@ -107,38 +107,38 @@ data:
         - url: "https://tilos.hu/images/kockalogo.png"
 ```
 
-### Casting with other apps
+### 使用其他应用投射
 
-It's possible to play with other apps than the default media receiver.
-To do so, `media_content_type` should be set to `cast`, and `media_content_id` should be a JSON dict with parameters for the app, including the app name.
+可以使用默认媒体接收器以外的其他应用进行播放。
+为此，`media_content_type` 应设置为 `cast`，`media_content_id` 应为包含应用参数（包括应用名称）的 JSON 字典。
 
 ### [BBC iPlayer](https://www.bbc.co.uk/iplayer)
 
-This app doesn't retrieve its own metadata, so if you want the cast interface or media player card to show titles and/or images you will have to provide the data yourself. See the examples below.
+此应用不会自行获取元数据，因此如果您希望 cast 界面或媒体播放器卡片显示标题和/或图片，则需要自行提供这些数据。请参见下面的示例。
 
-Note: Media ID is NOT the 8 digit alphanumeric in the URL, it can be found by right-clicking the playing video. E.g., [this episode](https://www.bbc.co.uk/iplayer/episode/b09w7fd9/bitz-bob-series-1-1-castle-makeover) shows:
+注意：Media ID 不是 URL 中的 8 位字母数字组合，可以通过右键点击正在播放的视频找到。例如，[这一集](https://www.bbc.co.uk/iplayer/episode/b09w7fd9/bitz-bob-series-1-1-castle-makeover) 显示：
 
 |          |                                 |
 | -------- | ------------------------------- |
 | 2908kbps | dash (mf_cloudfront_dash_https) |
 | b09w70r2 | 960x540                         |
 
-With b09w70r2 being the `media_id`
+其中 b09w70r2 即为 `media_id`
 
-#### Media parameters
+#### 媒体参数
 
-Mandatory:
+必填：
 
-- `app_name`: `bbciplayer`
-- `media_id`: Item ID
+- `app_name`：`bbciplayer`
+- `media_id`：条目 ID
 
-Optional:
+可选：
 
-- `is_live`: Item is a live stream
+- `is_live`：条目为直播流
 
-#### Example
+#### 示例
 
-Example values to cast [this episode](https://www.bbc.co.uk/iplayer/episode/b09w7fd9/bitz-bob-series-1-1-castle-makeover)
+投射[这一集](https://www.bbc.co.uk/iplayer/episode/b09w7fd9/bitz-bob-series-1-1-castle-makeover)的示例值
 
 ```yaml
   alias: "Cast BBC iPlayer to My Chromecast"
@@ -164,22 +164,22 @@ Example values to cast [this episode](https://www.bbc.co.uk/iplayer/episode/b09w
 
 ### [BBC Sounds](https://www.bbc.co.uk/sounds)
 
-This app doesn't retrieve its own metadata, so if you want the cast interface or media player card to show titles and/or images you will have to provide the data yourself. See the examples below.
+此应用不会自行获取元数据，因此如果您希望 cast 界面或媒体播放器卡片显示标题和/或图片，则需要自行提供这些数据。请参见下面的示例。
 
-#### Media parameters
+#### 媒体参数
 
-Mandatory:
+必填：
 
-- `app_name`: `bbcsounds`
-- `media_id`: Item ID
+- `app_name`：`bbcsounds`
+- `media_id`：条目 ID
 
-Optional:
+可选：
 
-- `is_live`: Item is a live stream
+- `is_live`：条目为直播流
 
-#### Example
+#### 示例
 
-Example values to cast [BBC Radio 1](https://www.bbc.co.uk/sounds/play/live:bbc_radio_one)
+投射 [BBC Radio 1](https://www.bbc.co.uk/sounds/play/live:bbc_radio_one) 的示例值
 
 ```yaml
   alias: "Cast BBC Sounds to My Chromecast"
@@ -205,20 +205,20 @@ Example values to cast [BBC Radio 1](https://www.bbc.co.uk/sounds/play/live:bbc_
 
 ### BubbleUPNP
 
-The BubbleUPNP app has similar functionality to the built in Default Media Receiver app, and can be used as a backup if the default app fails to play the media.
+BubbleUPNP 应用的功能与内置的 Default Media Receiver 应用类似，可以在默认应用无法播放媒体时作为备用方案。
 
-#### Media parameters
+#### 媒体参数
 
-Mandatory:
+必填：
 
-- `app_name`: `bubbleupnp`
-- `media_id`: The URL to play
+- `app_name`：`bubbleupnp`
+- `media_id`：要播放的 URL
 
-Optional:
+可选：
 
-- `media_type`: Media type, for example, `video/mp4`, `audio/mp3`, or `image/jpeg`. Defaults to `video/mp4`.
+- `media_type`：媒体类型，例如 `video/mp4`、`audio/mp3` 或 `image/jpeg`。默认为 `video/mp4`。
 
-#### Example
+#### 示例
 
 ```yaml
 'cast_bubbleupnp_to_my_chromecast':
@@ -239,21 +239,21 @@ Optional:
 
 ### [NRK Radio](https://radio.nrk.no)
 
-#### Finding Media IDs
+#### 查找媒体 ID
 
-You can find the media ID in the URL. For example:
-- Live channel: <https://radio.nrk.no/direkte/p1>, media ID is `p1`
-- Podcast: <https://radio.nrk.no/podkast/tazte_priv/l_8457deb0-4f2c-4ef3-97de-b04f2c6ef314>, media ID is `l_8457deb0-4f2c-4ef3-97de-b04f2c6ef314`
-- On-demand program: <https://radio.nrk.no/serie/radiodokumentaren/sesong/201011/MDUP01004510>, media ID is `MDUP01004510`
+您可以在 URL 中找到媒体 ID。例如：
+- 直播频道：<https://radio.nrk.no/direkte/p1>，媒体 ID 为 `p1`
+- 播客：<https://radio.nrk.no/podkast/tazte_priv/l_8457deb0-4f2c-4ef3-97de-b04f2c6ef314>，媒体 ID 为 `l_8457deb0-4f2c-4ef3-97de-b04f2c6ef314`
+- 点播节目：<https://radio.nrk.no/serie/radiodokumentaren/sesong/201011/MDUP01004510>，媒体 ID 为 `MDUP01004510`
 
-#### Media parameters
+#### 媒体参数
 
-- `app_name`: `nrkradio`
-- `media_id`: NRK Radio media ID
+- `app_name`：`nrkradio`
+- `media_id`：NRK Radio 媒体 ID
 
-#### Example
+#### 示例
 
-Example values to cast the item at <https://radio.nrk.no/podkast/tazte_priv/l_8457deb0-4f2c-4ef3-97de-b04f2c6ef314>
+投射 <https://radio.nrk.no/podkast/tazte_priv/l_8457deb0-4f2c-4ef3-97de-b04f2c6ef314> 上的条目的示例值
 
 ```yaml
 'cast_nrkradio_to_chromecast':
@@ -273,19 +273,19 @@ Example values to cast the item at <https://radio.nrk.no/podkast/tazte_priv/l_84
 
 ### [NRK TV](https://tv.nrk.no)
 
-#### Finding Media IDs
+#### 查找媒体 ID
 
- - Live programs: the media ID is in the URL. For example, for <https://tv.nrk.no/direkte/nrk1>, the media ID is `nrk1`
- - On-demand programs: find the media ID by selecting the share button. For example, for <https://tv.nrk.no/serie/uti-vaar-hage/sesong/2/episode/2> the share link is `https://tv.nrk.no/se?v=OUHA43000207` and the media ID is `OUHA43000207`
+ - 直播节目：媒体 ID 位于 URL 中。例如，<https://tv.nrk.no/direkte/nrk1> 的媒体 ID 为 `nrk1`
+ - 点播节目：通过选择分享按钮查找媒体 ID。例如，<https://tv.nrk.no/serie/uti-vaar-hage/sesong/2/episode/2> 的分享链接为 `https://tv.nrk.no/se?v=OUHA43000207`，媒体 ID 为 `OUHA43000207`
 
-#### Media parameters
+#### 媒体参数
 
-- `app_name`: `nrktv`
-- `media_id`: NRK TV media ID
+- `app_name`：`nrktv`
+- `media_id`：NRK TV 媒体 ID
 
-#### Example
+#### 示例
 
-Example values to cast the item at <https://tv.nrk.no/serie/uti-vaar-hage/sesong/2/episode/2>
+投射 <https://tv.nrk.no/serie/uti-vaar-hage/sesong/2/episode/2> 上的条目的示例值
 
 ```yaml
 'cast_nrktv_to_chromecast':
@@ -305,7 +305,7 @@ Example values to cast the item at <https://tv.nrk.no/serie/uti-vaar-hage/sesong
 
 ### Plex
 
-To cast media directly from a configured Plex server, set the fields [as documented in the Plex integration](/integrations/plex/#action-play-media) and prepend the `media_content_id` with `plex://`:
+要从已配置的 Plex 服务器直接投射媒体，请按照 [Plex 集成文档](/integrations/plex/#action-play-media)设置相应字段，并在 `media_content_id` 前加上 `plex://`：
 
 ```yaml
 'cast_plex_to_chromecast':
@@ -321,22 +321,22 @@ To cast media directly from a configured Plex server, set the fields [as documen
 
 ### [Supla](https://www.supla.fi/)
 
-[Supla](https://www.supla.fi/) is a Finnish audio streaming service. The `media_id` is the numeric ID from the Supla URL. For example, the ID for `https://www.supla.fi/audio/3601824` is `3601824`.
+[Supla](https://www.supla.fi/) 是一家芬兰音频流媒体服务。`media_id` 是 Supla URL 中的数字 ID。例如，`https://www.supla.fi/audio/3601824` 的 ID 为 `3601824`。
 
-#### Media parameters
+#### 媒体参数
 
-Mandatory:
+必填：
 
-- `app_name`: `supla`
-- `media_id`: The numeric ID from the Supla audio URL
+- `app_name`：`supla`
+- `media_id`：Supla 音频 URL 中的数字 ID
 
-Optional:
+可选：
 
-- `is_live`: Set to `true` if the item is a livestream
+- `is_live`：如果条目为直播流，则设置为 `true`
 
-#### Example
+#### 示例
 
-Example values to cast the item at `https://www.supla.fi/audio/3601824`:
+投射 `https://www.supla.fi/audio/3601824` 上的条目的示例值：
 
 ```yaml
 'cast_supla_to_my_chromecast':
@@ -356,19 +356,19 @@ Example values to cast the item at `https://www.supla.fi/audio/3601824`:
 
 ### YouTube
 
-#### Media parameters
+#### 媒体参数
 
-Mandatory:
+必填：
 
-- `app_name`: `youtube`
-- `media_id`: YouTube video ID
+- `app_name`：`youtube`
+- `media_id`：YouTube 视频 ID
 
-Optional:
+可选：
 
-- `enqueue`: Enqueue only
-- `playlist_id`: Play video with `media_id` from this playlist. Note that only providing `playlist_id` but no `media_id` does not work.
+- `enqueue`：仅加入队列
+- `playlist_id`：从此播放列表中播放带有 `media_id` 的视频。请注意，仅提供 `playlist_id` 而不提供 `media_id` 是无效的。
 
-#### Example
+#### 示例
 
 ```yaml
 'cast_youtube_to_my_chromecast':
@@ -386,20 +386,20 @@ Optional:
           }'
 ```
 
-## Troubleshooting automatic discovery
+## 自动发现故障排除
 
-mDNS relies on UDP multicast, which may fail for various reasons. If none of the tips in this section helps, the recommended solution is to ensure all cast devices have static IPs assigned to them and configure a list of known hosts.
+mDNS 依赖 UDP 组播，可能因多种原因而失败。如果本节中的提示都无法解决问题，建议的解决方案是为所有 cast 设备分配静态 IP，并配置已知主机列表。
 
-### Zeroconf configuration
+### Zeroconf 配置
 
-The Google Cast integration relies on the [Zeroconf integration](/integrations/zeroconf) for mDNS discovery. The Zeroconf integration has some configuration options which impact mDNS routing.
+Google Cast 集成依赖 [Zeroconf 集成](/integrations/zeroconf)进行 mDNS 发现。Zeroconf 集成有一些会影响 mDNS 路由的配置选项。
 
-### Cast devices and Home Assistant on different subnets
+### Cast 设备与 Home Assistant 位于不同子网
 
-Cast devices can only be automatically discovered if they are on the same subnet as Home Assistant because mDNS packets are not routed across subnets.
-Automatic discovery in setups with cast devices on a different subnet than Home Assistant is not recommended and not supported.
-If it is not possible, it's necessary to either enable mDNS forwarding between the subnets or to configure a list of known hosts.
+只有当 Cast 设备与 Home Assistant 位于同一子网时才能被自动发现，因为 mDNS 数据包不会跨子网路由。
+不推荐也不支持在 Cast 设备与 Home Assistant 位于不同子网的设置中进行自动发现。
+如果无法避免，则需要在子网之间启用 mDNS 转发，或配置已知主机列表。
 
 ### Home Assistant Container
 
-When running the [Home Assistant Container](/installation/linux#install-home-assistant-container) in Docker, make sure it is running with host network mode. Running without it is not supported by the Home Assistant project, and will cause this integration to be unable to discover to your Cast devices.
+在 Docker 中运行 [Home Assistant Container](/installation/linux#install-home-assistant-container) 时，请确保其以主机网络模式运行。Home Assistant 项目不支持在没有主机网络模式的情况下运行，这会导致此集成无法发现您的 Cast 设备。

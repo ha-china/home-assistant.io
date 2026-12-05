@@ -1,125 +1,125 @@
 ---
-description: Instructions on how to integrate Android and Fire TV devices into Home Assistant.
+description: 有关如何将 Android 和 Fire TV 设备集成到 Home Assistant 的说明。
 ha_release: 0.7.6
 ha_domain: androidtv
 ---
 
-The **Android Debug Bridge** {% term integration %} allows you to control an Android device or [Amazon Fire TV](https://www.amazon.com/b/?node=8521791011) device.
+**Android Debug Bridge** {% term integration %} 允许您控制 Android 设备或 [Amazon Fire TV](https://www.amazon.com/b/?node=8521791011) 设备。
 
 {% important %}
-When setting up this {% term integration %}, it is recommended that you do NOT use an ADB server and instead use the built-in Python ADB implementation. This simplifies the setup and makes it easier to troubleshoot issues. If there are stability issues with this approach, then you may wish to try using an ADB server. See the [ADB Setup](#adb-setup) section for more information.
+设置此 {% term integration %} 时，建议您不要使用 ADB 服务器，而应使用内置的 Python ADB 实现。这可以简化设置，并使问题排查更容易。如果此方法存在稳定性问题，则您可能希望尝试使用 ADB 服务器。有关更多信息，请参阅 [ADB 设置](#adb-setup) 部分。
 {% endimportant %}
 
-## Device preparation
+## 设备准备
 
-To set up your device, you will need to find its IP address and enable ADB debugging. For Android devices, please consult the documentation for your device.
+要设置您的设备，您需要找到其 IP 地址并启用 ADB 调试。对于 Android 设备，请查阅您设备的文档。
 
-For Fire TV devices, the instructions are as follows:
+对于 Fire TV 设备，说明如下：
 
-- Turn on ADB Debugging on your Amazon Fire TV:
-  - From the main (Launcher) screen, select Settings.
-  - Select My Fire TV > Developer Options.
-  - Select ADB Debugging.
-- Find Amazon Fire TV device IP address:
-  - From the main (Launcher) screen, select Settings.
-  - Select My Fire TV > About > Network.
+- 在您的 Amazon Fire TV 上开启 ADB 调试：
+  - 在主界面（启动器）上，选择“设置”。
+  - 选择“我的 Fire TV”>“开发者选项”。
+  - 选择“ADB 调试”。
+- 查找 Amazon Fire TV 设备的 IP 地址：
+  - 在主界面（启动器）上，选择“设置”。
+  - 选择“我的 Fire TV”>“关于”>“网络”。
 
-If Developer Options is missing from Settings, then select My Fire TV and press the button seven times on About. Note that on some Fire TV devices, such as the Insignia F30 series, it is not possible to enable Developer Options until you have signed in to an Amazon account on the device.
+如果“设置”中没有“开发者选项”，请选择“我的 Fire TV”，并在“关于”上按按钮七次。请注意，在某些 Fire TV 设备上（例如 Insignia F30 系列），在您登录设备上的 Amazon 账户之前，无法启用“开发者选项”。
 
 {% include integrations/config_flow.md %}
 
 {% include integrations/option_flow.md %}
 {% configuration_basic %}
-Configure Applications List:
-  description: Here you can define applications that are not automatically detected by the backend library, where the keys are app IDs and the values are app names that will be displayed in the UI. If a name is not provided and the option `Exclude apps with unknown name` is enabled, the app will never be shown in the sources list.
-Retrieve the running apps as the list of sources:
-  description: "Whether or not to retrieve the running apps as the list of sources. If this option is checked, the running apps will be retrieved and used as the sources. If not, there will be only one source: the current app."
-Exclude apps with unknown name:
-  description: "Exclude app with unknown name from the source list. If this option is checked, then only apps configured in `Configured Application List` option will be listed among the sources."
-Interval in minutes between screen capture for album art:
-  description: "How often, in minutes, to take a screen capture of the device and show it as album art. A new screen capture is also taken when the app in the foreground changes. Screen captures can slow down some devices. Set to 0 to turn them off. Defaults to 5, and the maximum is 15."
-ADB shell turn off command:
-  description: "ADB shell command to override default turn off command. Leave empty to use default."
-ADB shell turn on command:
-  description: "ADB shell command to override default turn on command. Leave empty to use default."
-Configure State Detection Rules:
-  description: Here you can configure a list of rules where the rule key is the app IDs and whose values are lists of state detection rules. As example a valid value for a detection rule is `["standby", {"playing":{"media_session_state":4}}, {"paused":{"media_session_state":3, "wake_lock_size":4}}]`. Note that rule values must be always inside square bracket (`[...]`). See the section [Custom State Detection](#custom-state-detection) for more info.
+配置应用程序列表:
+  description: 在此处可以定义后端库不会自动检测到的应用程序，其中键是应用 ID，值是将显示在 UI 中的应用名称。如果未提供名称，并且启用了 `Exclude apps with unknown name` 选项，则该应用将永远不会显示在源列表中。
+将正在运行的应用检索为源列表:
+  description: "是否将正在运行的应用检索为源列表。如果选中此选项，将检索正在运行的应用并将其用作源。如果未选中，则只有一个源：当前应用。"
+排除名称未知的应用:
+  description: "从源列表中排除名称未知的应用。如果选中此选项，则源中只会列出在 `Configured Application List` 选项中配置的应用。"
+用于专辑封面截屏的间隔（分钟）:
+  description: "每隔多少分钟对设备截屏一次并将其显示为专辑封面。当前台应用发生变化时，也会进行新的截屏。截屏可能会使某些设备变慢。设置为 0 可将其关闭。默认值为 5，最大值为 15。"
+ADB shell 关闭命令:
+  description: "用于覆盖默认关闭命令的 ADB shell 命令。留空以使用默认值。"
+ADB shell 开启命令:
+  description: "用于覆盖默认开启命令的 ADB shell 命令。留空以使用默认值。"
+配置状态检测规则:
+  description: 在此处可以配置规则列表，其中规则键是应用 ID，值是状态检测规则列表。例如，检测规则的有效值为 `["standby", {"playing":{"media_session_state":4}}, {"paused":{"media_session_state":3, "wake_lock_size":4}}]`。请注意，规则值必须始终放在方括号（`[...]`）内。有关更多信息，请参阅[自定义状态检测](#custom-state-detection)部分。
 {% endconfiguration_basic %}
 
-## ADB setup
+## ADB 设置
 
-This integration works by sending ADB commands to your Android / Fire TV device. There are two ways to accomplish this.
+此集成通过向您的 Android / Fire TV 设备发送 ADB 命令来工作。有两种方法可以实现这一点。
 
 {% important %}
-When connecting to your device for the first time, a dialog will appear on your Android / Fire TV asking you to approve the connection. Check the box that says "always allow connections from this device" and hit OK.
+首次连接到您的设备时，您的 Android / Fire TV 上会出现一个对话框，要求您批准连接。勾选“始终允许从此设备连接”复选框，然后点击“确定”。
 {% endimportant %}
 
-### 1. Python ADB Implementation
+### 1. Python ADB 实现
 
-The default approach is to connect to your device using the `adb-shell` Python package. As of Home Assistant 0.101, if a key is needed for authentication and it is not provided by the `ADB Key` setup option, then Home Assistant will generate a key for you.
+默认方法是使用 `adb-shell` Python 包连接到您的设备。从 Home Assistant 0.101 起，如果身份验证需要密钥，而 `ADB Key` 设置选项未提供该密钥，则 Home Assistant 会为您生成一个密钥。
 
-Before Home Assistant 0.101, this approach did not work well for newer devices. Efforts have been made to resolve these issues, but if you experience problems then you should use the ADB server option.
+在 Home Assistant 0.101 之前，此方法对较新的设备效果不佳。已经努力解决这些问题，但如果您遇到问题，则应使用 ADB 服务器选项。
 
-### 2. ADB Server
+### 2. ADB 服务器
 
-The second option is to use an ADB server to connect to your Android and Fire TV devices.
+第二种选择是使用 ADB 服务器连接到您的 Android 和 Fire TV 设备。
 
-Using this approach, Home Assistant will send the ADB commands to the server, which will then send them to the Android / Fire TV device and report back to Home Assistant. To use this option, add the `adb_server_ip` option to your configuration. If you are running the server on the same machine as Home Assistant, you can use `127.0.0.1` for this value.
+使用此方法，Home Assistant 会将 ADB 命令发送到服务器，服务器随后将这些命令发送到 Android / Fire TV 设备，并向 Home Assistant 报告。要使用此选项，请将 `adb_server_ip` 选项添加到您的配置中。如果您在与 Home Assistant 相同的机器上运行服务器，则可以将此值设置为 `127.0.0.1`。
 
-## ADB troubleshooting
+## ADB 故障排查
 
-If the setup for your Android or Fire TV device fails, then there is probably an issue with your ADB connection. Here are some possible causes.
+如果您的 Android 或 Fire TV 设备设置失败，则可能是您的 ADB 连接存在问题。以下是一些可能的原因。
 
-1. You have the wrong IP address for the device.
+1. 设备的 IP 地址不正确。
 
-2. ADB is not enabled on your device.
+2. 您的设备上未启用 ADB。
 
-3. You are already connected to the Android / Fire TV via ADB from another device. Only one device can be connected, so disconnect the other device, restart the Android / Fire TV (for good measure), and then restart Home Assistant.
+3. 您已从另一台设备通过 ADB 连接到该 Android / Fire TV。只能连接一台设备，因此请断开另一台设备，重启 Android / Fire TV（以确保万无一失），然后重启 Home Assistant。
 
-4. You need to approve the ADB connection; see the note in the [ADB Setup](#adb-setup) section above.
+4. 您需要批准 ADB 连接；请参阅上文 [ADB 设置](#adb-setup) 部分中的说明。
 
-5. Some Android devices (for example, Philips TVs running Android TV) only accept the initial ADB connection request over their Wi-Fi interface. If you have the TV wired, you need to connect it to Wi-Fi and try the initial connection again. Once the authentication has been granted via Wi-Fi, you can connect to the TV over the wired interface as well.
+5. 某些 Android 设备（例如运行 Android TV 的 Philips 电视）仅通过其 Wi-Fi 接口接受初始 ADB 连接请求。如果您的电视使用有线连接，则需要将其连接到 Wi-Fi 并再次尝试初始连接。一旦通过 Wi-Fi 授予身份验证，您也可以通过有线接口连接到电视。
 
-6. If your device drops off WiFi, breaking the ADB connection and causing the {% term entity %} to become unavailable in Home Assistant, you could install a wake lock utility (such as [Wakelock](https://github.com/d4rken/wakelock-revamp)) to prevent this from happening. Some users have reported this problem with Xiaomi Mi Box devices.
+6. 如果您的设备断开 Wi-Fi，导致 ADB 连接中断并使 {% term entity %} 在 Home Assistant 中变为不可用，您可以安装唤醒锁定实用程序（例如 [Wakelock](https://github.com/d4rken/wakelock-revamp)）来防止这种情况发生。一些用户报告了 Xiaomi Mi Box 设备的此问题。
 
-7. If you are using the [Python ADB implementation](#1-python-adb-implementation) approach, as mentioned above, there may be some issues with newer devices. In this case, you should use the [ADB server](#2-adb-server) approach instead.
+7. 如果您使用上文提到的 [Python ADB 实现](#1-python-adb-implementation) 方法，则较新的设备可能存在一些问题。在这种情况下，您应改用 [ADB 服务器](#2-adb-server) 方法。
 
 {% details "The device only offers wireless debugging" %}
 
-Some devices with newer Android versions only offer **Wireless debugging** instead of ADB on port 5555. The connection port shown on that screen is not 5555, and it can change. To switch such a device to port 5555, use a computer with [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) installed:
+某些搭载较新 Android 版本的设备仅提供**无线调试**，而不是端口 5555 上的 ADB。该屏幕上显示的连接端口不是 5555，并且可能会变化。要将此类设备切换到端口 5555，请使用安装了 [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) 的计算机：
 
-1. On the device, turn on **Wireless debugging**.
-2. Select **Pair device with pairing code**. Run the following command with the address shown there, and enter the pairing code when prompted:
+1. 在设备上，开启**无线调试**。
+2. 选择**使用配对码配对设备**。使用该处显示的地址运行以下命令，并在提示时输入配对码：
 
    ```bash
    adb pair <ip>:<pairing_port>
    ```
 
-3. Go back to the main **Wireless debugging** screen. It shows an address with a different port. Connect to that address:
+3. 返回主**无线调试**屏幕。它会显示一个使用不同端口的地址。连接到该地址：
 
    ```bash
    adb connect <ip>:<port>
    ```
 
-4. Switch ADB to port 5555. Unlike **Wireless debugging**, the connection on port 5555 isn't encrypted, so only use it on a network you trust:
+4. 将 ADB 切换到端口 5555。与**无线调试**不同，端口 5555 上的连接未加密，因此仅在您信任的网络上使用：
 
    ```bash
    adb -s <ip>:<port> tcpip 5555
    ```
 
-5. In Home Assistant, set up the integration with the device's IP address and port 5555.
+5. 在 Home Assistant 中，使用设备的 IP 地址和端口 5555 设置该集成。
 
-Behavior varies between devices and software versions, and you may need to repeat these steps after the device restarts. For more information, see the [Android Debug Bridge documentation](https://developer.android.com/tools/adb).
+不同设备和软件版本的行为有所不同，并且您可能需要在设备重启后重复这些步骤。有关更多信息，请参阅 [Android Debug Bridge 文档](https://developer.android.com/tools/adb)。
 
 {% enddetails %}
 
-## Device Unavailable
+## 设备不可用
 
-Some devices, such as the Insignia F30 series, disappear from the network when they are turned off. This can be seen as the device becoming unavailable in Home Assistant (logs show TCP timeout errors), disappearing from the network, and not responding to ping. Often, this is for approximately 50 minutes out of each hour when turned off. This can be fixed by opening the Settings app on the device and using "Display & Sounds" -> "Power Controls" -> "Voice Commands When TV Screen is Off". Change this value to "On" and accept the warning about increased power consumption. This will cause the device to always remain listening on the network so that it can be turned on via Home Assistant. Note that after being unplugged or losing power, the device will need to be manually turned on once before this setting takes effect again.
+某些设备（例如 Insignia F30 系列）在关机后会从网络中消失。这表现为设备在 Home Assistant 中变为不可用（日志显示 TCP 超时错误）、从网络中消失，并且不响应 ping。通常，在关机状态下，每小时中约有 50 分钟会出现这种情况。可以通过在设备上打开“设置”应用，并使用“显示和声音”->“电源控制”->“电视屏幕关闭时的语音命令”来修复此问题。将此值更改为“开启”，并接受有关功耗增加的警告。这将使设备始终保持监听网络，以便可以通过 Home Assistant 将其开启。请注意，在拔下电源或断电后，需要先手动开启设备一次，此设置才会再次生效。
 
-## Launching and stopping apps
+## 启动和停止应用
 
-The `media_player.select_source` action allows you to launch an app on your device. Provide the app ID as the `source`. You can also stop an app by prefixing the app ID with a `!`. For example, you could define [scripts](/docs/script/) to start and stop Netflix as follows:
+`media_player.select_source` 动作允许您在设备上启动应用。将应用 ID 作为 `source` 提供。您还可以通过在应用 ID 前加上 `!` 来停止应用。例如，您可以定义 [脚本](/docs/script/) 来按如下方式启动和停止 Netflix：
 
 ```yaml
 start_netflix:
@@ -141,104 +141,104 @@ stop_netflix:
 
 {% include integrations/actions.md %}
 
-## Custom state detection
+## 自定义状态检测
 
-The Android Debug Bridge {% term integration %} works by polling the Android / Fire TV device at a regular interval and collecting a handful of properties. Unfortunately, there is no standard API for determining the state of the device to which all apps adhere. Instead, the backend `androidtv` package uses three of the properties that it collects to determine the state: `audio_state`, `media_session_state`, and `wake_lock_size`. The correct logic for determining the state differs depending on the current app, and the backend `androidtv` package implements app-specific state detection logic for a handful of apps. Of course, it is not feasible to implement custom logic for each and every app in the `androidtv` package. Moreover, the correct state detection logic may differ across devices and device configurations.
+Android Debug Bridge {% term integration %} 通过定期轮询 Android / Fire TV 设备并收集少量属性来工作。不幸的是，没有一种所有应用都遵循的标准 API 来确定设备状态。相反，后端 `androidtv` 包使用其收集的三个属性来确定状态：`audio_state`、`media_session_state` 和 `wake_lock_size`。确定状态的正确逻辑因当前应用而异，后端 `androidtv` 包为少数应用实现了特定于应用的状态检测逻辑。当然，为 `androidtv` 包中的每个应用实现自定义逻辑并不可行。此外，正确的状态检测逻辑可能因设备和设备配置而异。
 
-The solution to this problem is the `state_detection_rules` configuration parameter, which allows you to provide your own rules for state detection. The keys are app IDs, and the values are lists of rules that are evaluated in order. Valid rules are:
+此问题的解决方案是 `state_detection_rules` 配置参数，它允许您提供自己的状态检测规则。键是应用 ID，值是按顺序评估的规则列表。有效规则包括：
 
-- `'standby'`, `'playing'`, `'paused'`, `'idle'`, or `'off'`
-  - If this is not a map, then this state will always be reported when this app is the current app
-  - If this is a map, then its entries are conditions that will be checked. If all of the conditions are true, then this state will be reported. Valid conditions pertain to 3 properties (see the example configuration above):
+- `'standby'`、`'playing'`、`'paused'`、`'idle'` 或 `'off'`
+  - 如果这不是映射，则当此应用是当前应用时，将始终报告此状态
+  - 如果这是一个映射，则其条目是将要检查的条件。如果所有条件都为真，则将报告此状态。有效条件涉及 3 个属性（参见上面的示例配置）：
     1. ``'media_session_state'``
     2. ``'audio_state'``
     3. ``'wake_lock_size'``
-- `'media_session_state'` = try to use the `media_session_state` property to determine the state
-- `'audio_state'` = try to use the `audio_state` property to determine the state
+- `'media_session_state'` = 尝试使用 `media_session_state` 属性来确定状态
+- `'audio_state'` = 尝试使用 `audio_state` 属性来确定状态
 
-To determine what these rules should be, you can use the [ADB command](/actions/androidtv.adb_command/) action with the command `GET_PROPERTIES`.
+要确定这些规则应该是什么，您可以使用 [ADB 命令](/actions/androidtv.adb_command/) 动作并搭配命令 `GET_PROPERTIES`。
 
-## Remote
+## 遥控器
 
-The integration supports the `remote` platform. The remote allows you to send commands to your device with the `remote.send_command` action. You can send either keys or ADB shell commands to your Android / Fire TV device. The supported keys vary between Android models and version.
+此集成支持 `remote` 平台。遥控器允许您使用 `remote.send_command` 动作向设备发送命令。您可以向 Android / Fire TV 设备发送按键或 ADB shell 命令。支持的按键因 Android 型号和版本而异。
 
 {% details "Full keycodes list" %}
 
-**Power Keys**
-Key|Description
+**电源键**
+按键|描述
 ---|-----------
-"POWER"|Power toggle
-"SLEEP"|Sleep mode
-"RESUME"|Resume
-"SUSPEND"|Suspend mode
-"WAKEUP"|Wake up
+"POWER"|电源切换
+"SLEEP"|睡眠模式
+"RESUME"|恢复
+"SUSPEND"|挂起模式
+"WAKEUP"|唤醒
 ____________
 
-**Input Keys**
-Key|Description
+**输入键**
+按键|描述
 ---|-----------
-"COMPONENT1"|Component 1
-"COMPONENT2"|Component 2
-"COMPOSITE1"|Composite 1
-"COMPOSITE2"|Composite 2
-"HDMI1"|HDMI output port 1
-"HDMI2"|HDMI output port 2
-"HDMI3"|HDMI output port 3
-"HDMI4"|HDMI output port 4
-"INPUT"|Change input
-"SAT"|Satellite
+"COMPONENT1"|分量 1
+"COMPONENT2"|分量 2
+"COMPOSITE1"|复合 1
+"COMPOSITE2"|复合 2
+"HDMI1"|HDMI 输出端口 1
+"HDMI2"|HDMI 输出端口 2
+"HDMI3"|HDMI 输出端口 3
+"HDMI4"|HDMI 输出端口 4
+"INPUT"|切换输入
+"SAT"|卫星
 "VGA"|VGA
 _____________
 
-**Volume Keys**
-Key|Description
+**音量键**
+按键|描述
 ---|-----------
-"VOLUME_DOWN"|Volume down
-"VOLUME_UP"|Volume up
-"MUTE"|Volume mute
+"VOLUME_DOWN"|音量减小
+"VOLUME_UP"|音量增大
+"MUTE"|静音
 ________________
 
-**Color Keys**
-Key|Description
+**颜色键**
+按键|描述
 ---|-----------
-"BLUE"|Blue
-"GREEN"|Green
-"YELLOW"|Yellow
-"RED"|Red
+"BLUE"|蓝色
+"GREEN"|绿色
+"YELLOW"|黄色
+"RED"|红色
 _____________
 
-**Other Keys**
-Key|Description
+**其他键**
+按键|描述
 ---|-----------
-"BACK"|Back
-"CENTER"|Center
-"DOWN"|Down
-"END"|End
-"ENTER"|Enter
-"ESCAPE"|Escape
-"FAST_FORWARD"|Fast forward
-"HOME"|Home
-"LEFT"|Left
-"MENU"|Menu
-"MOVE_HOME"|Move home
-"PAIRING"|Pairing
-"REWIND"|Rewind
-"RIGHT"|Right
-"SEARCH"|Search
-"SETTINGS"|Settings
-"SYSDOWN"|Sysdown
-"SYSLEFT"|Sysleft
-"SYSRIGHT"|Sysright
-"SYSUP"|Sysup
-"TEXT"|Text
-"TOP"|Top
-"UP"|Up
+"BACK"|返回
+"CENTER"|中央
+"DOWN"|向下
+"END"|结束
+"ENTER"|回车
+"ESCAPE"|退出
+"FAST_FORWARD"|快进
+"HOME"|主页
+"LEFT"|向左
+"MENU"|菜单
+"MOVE_HOME"|移动主页
+"PAIRING"|配对
+"REWIND"|快退
+"RIGHT"|向右
+"SEARCH"|搜索
+"SETTINGS"|设置
+"SYSDOWN"|系统向下
+"SYSLEFT"|系统向左
+"SYSRIGHT"|系统向右
+"SYSUP"|系统向上
+"TEXT"|文本
+"TOP"|顶部
+"UP"|向上
 
 {% enddetails %}
 
-You can also send other Android keys using the syntax `input keyevent {key}`, replacing `{key}` with the Android numeric key event. Refer to [Android TV KeyEvent](https://developer.android.com/reference/android/view/KeyEvent) for details.
+您还可以使用语法 `input keyevent {key}` 发送其他 Android 按键，将 `{key}` 替换为 Android 数字按键事件。有关详细信息，请参阅 [Android TV KeyEvent](https://developer.android.com/reference/android/view/KeyEvent)。
 
-**Example to send sequence of commands:**
+**发送命令序列的示例：**
 
 ```yaml
 action: remote.send_command

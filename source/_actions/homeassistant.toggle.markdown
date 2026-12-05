@@ -1,36 +1,36 @@
 ---
-title: "Generic toggle"
+title: "通用切换"
 action: homeassistant.toggle
 domain: homeassistant
-description: "Toggles one or more entities across any domain on or off in a single action."
+description: "在单个动作中切换任意域下的一个或多个实体的开或关。"
 related_actions:
   - homeassistant.turn_on
   - homeassistant.turn_off
 ---
 
-Use this action to toggle one or more entities on or off, no matter which domain they belong to. It works like `light.toggle` or `switch.toggle`, but it is not tied to a single domain. That means you can toggle a light and a switch in the same action. A common use is a single button that flips a mix of devices to the opposite of their current state.
+使用此动作可以切换一个或多个实体的开或关，无论它们属于哪个域（domain）。它的作用类似于 `light.toggle` 或 `switch.toggle`，但不局限于单一域。这意味着您可以在同一个动作中同时切换一个灯和一个开关。一个常见的用法是用单个按钮将一组设备切换到与其当前状态相反的状态。
 
-Home Assistant passes the request on to the matching toggle action for each entity's domain. If an entity's domain does not support toggling, that entity is skipped.
+Home Assistant 会将请求转发给每个实体所属域的对应切换动作。如果某个实体的域不支持切换，则该实体将被跳过。
 
 {% include actions/ui_header.md %}
 
-To toggle entities from an automation or a script:
+要在自动化或脚本中切换实体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Generic toggle**.
-6. Under **Targets** (see [Targets](#targets)), select the entities, devices, or areas you want to toggle.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Core Integration: Generic toggle**。
+6. 在 **Targets** 下（参见[目标](#targets)），选择您想要切换的实体、设备或区域。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options other than its targets.
+此动作除了目标之外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.toggle`. A basic example looks like this:
+在 YAML 中，此动作写作 `homeassistant.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,28 +41,28 @@ action: |
       - switch.tv
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options other than its target.
+此动作除了目标之外没有其他选项。
 
 <a id="targets"></a>
 
-## Targets of the action
+## 动作的目标
 
-This action requires a target. The target is the object of the action. Unlike most actions, the generic toggle action is not limited to one domain. You can point it at any mix of entities that can be toggled, such as lights, switches, and fans.
+此动作需要一个目标。目标是动作的作用对象。与大多数动作不同，通用切换动作不限于单一域。您可以将它指向任何可切换的实体组合，例如灯、开关和风扇。
 
-- **Entity**: one specific entity, such as `light.living_room`.
-- **Device**: every entity that belongs to a device.
-- **Area**: every entity in a room or area.
-- **Floor**: every entity on a floor.
-- **Label**: every entity that shares a label.
+- **实体（entity）**：某个特定实体，例如 `light.living_room`。
+- **设备（device）**：属于某个设备的所有实体。
+- **区域（area）**：某个房间或区域中的所有实体。
+- **楼层（floor）**：某个楼层上的所有实体。
+- **标签（label）**：共享某个标签的所有实体。
 
-You can combine target types in one action. For example, you can add a single light and a whole area at once.
+您可以在一个动作中组合多种目标类型。例如，您可以同时添加单个灯和整个区域。
 
-## Good to know
+## 注意事项
 
-- Each entity flips to the opposite of its current state. Entities that are on turn off, and entities that are off turn on.
-- Entities whose domain does not support toggling are skipped.
+- 每个实体都会切换到与其当前状态相反的状态。处于开启状态的实体会被关闭，处于关闭状态的实体会被开启。
+- 其域不支持切换的实体会被跳过。
 
 {% include actions/stuck.md %}
 

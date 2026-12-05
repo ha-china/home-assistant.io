@@ -1,49 +1,49 @@
 ---
-title: "Request area preset"
+title: "请求区域预设"
 action: dynalite.request_area_preset
 domain: dynalite
-description: "Asks a Dynalite area to report its currently selected preset."
+description: "让 Dynalite 区域报告其当前选定的预设。"
 related_actions:
   - dynalite.request_channel_level
 ---
 
-Use this action to send a command on the Dynalite network asking an area to report its currently selected preset. Normally, channel 1 is used, but some installations need a different channel for specific areas.
+使用此动作在 Dynalite 网络上发送命令，要求某个区域报告其当前选定的预设。通常使用通道 1，但某些安装中特定区域需要使用不同的通道。
 
 {% note %}
-This action does not return the preset. It sends a network command asking the area to report its preset. When the area reports back, the system catches and handles that report.
+此动作不会返回预设。它发送一条网络命令，要求区域报告其预设。当区域报告回来时，系统会捕获并处理该报告。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To request an area preset from an automation or a script:
+要在自动化或脚本中请求区域预设：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Philips Dynalite: Request area preset**.
-6. Enter the **Area**, and optionally the **Host** and **Channel**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Philips Dynalite: Request area preset**。
+6. 输入 **Area**，以及可选的 **Host** 和 **Channel**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you enter the Dynalite area number (and optionally a channel) instead of selecting an entity.
+此动作不支持目标。在用户界面中，您需要输入 Dynalite 区域编号（以及可选的通道），而不是选择实体。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Host:
-  description: The IP address of the gateway to send the command to. When left empty, the command is sent to all configured gateways.
+  description: 要向其发送命令的网关的 IP 地址。留空时，命令将发送到所有已配置的网关。
   required: false
 Area:
-  description: The Dynalite area to request the preset for.
+  description: 要请求预设的 Dynalite 区域。
   required: true
 Channel:
-  description: The channel to request the preset from. When left empty, channel 1 is used.
+  description: 要从中请求预设的通道。留空时，使用通道 1。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `dynalite.request_area_preset`. A basic example looks like this:
+在 YAML 中，此动作写作 `dynalite.request_area_preset`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,22 +52,21 @@ action: |
     area: 2
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 host:
   description: >
-    The IP address of the gateway to send the command to. When left empty, the
-    command is sent to all configured gateways.
+    要向其发送命令的网关的 IP 地址。留空时，命令将发送到所有已配置的网关。
   required: false
   type: string
 area:
-  description: The Dynalite area to request the preset for.
+  description: 要请求预设的 Dynalite 区域。
   required: true
   type: integer
 channel:
   description: >
-    The channel to request the preset from. When left empty, channel 1 is used.
+    要从中请求预设的通道。留空时，使用通道 1。
   required: false
   type: integer
 {% endoptions_yaml %}

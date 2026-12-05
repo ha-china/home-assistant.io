@@ -1,207 +1,207 @@
 ---
-description: Instructions on how to integrate your Qube heat pump with Home Assistant.
+description: 将您的 Qube 热泵与 Home Assistant 集成的说明。
 ha_release: 2026.4
 ha_domain: hr_energy_qube
 ---
 
-The **Qube heat pump** {% term integration %} allows you to monitor and control [Qube](https://www.hr-energy.com/nl/pvt-systemen/onderdelen/qube-warmtepomp/) heat pumps via the Modbus TCP protocol.
+**Qube 热泵** {% term integration %}（集成）允许您通过 Modbus TCP 协议监控和控制 [Qube](https://www.hr-energy.com/nl/pvt-systemen/onderdelen/qube-warmtepomp/) 热泵。
 
-## Use cases
+## 使用场景
 
-- Monitor the heat pump's temperatures, power, energy use, and coefficient of performance (COP), and add the electric consumption to the [energy dashboard](/docs/energy/).
-- Use surplus solar power: switch the smart grid ready mode to **Plus** or **Max** when your solar panels export to the grid, so the heat pump stores the energy as heat.
-- Heat domestic hot water when electricity is cheap, by boosting the water heater during low dynamic tariff hours.
-- Switch between summer and winter mode, or block the heat pump during peak hours, from automations instead of the heat pump's panel.
+- 监控热泵的温度、功率、能耗和性能系数（COP），并将电力消耗添加到[能源仪表盘](/docs/energy/)。
+- 利用多余太阳能：当您的太阳能板向电网输出电力时，将智能电网就绪模式切换为 **Plus** 或 **Max**，让热泵将能量以热量形式储存起来。
+- 在电价便宜时加热生活热水，在低动态电价时段提升热水器功率。
+- 通过自动化在夏季和冬季模式之间切换，或在高峰时段封锁热泵，而无需使用热泵面板。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知受该集成支持：
 
-- Qube heat pump
+- Qube 热泵
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不受该集成支持：
 
-- Qbooster heat pump (the predecessor of the Qube heat pump)
+- Qbooster 热泵（Qube 热泵的前身）
 
 {% include integrations/config_flow.md %}
 
-Home Assistant discovers the Qube heat pump automatically when it is on the same network, using the controller's mDNS (Bonjour) advertisement. If the heat pump is on a separate network or VLAN, add it manually with its IP address or hostname, or allow mDNS between the networks on your router.
+当 Qube 热泵与 Home Assistant 在同一网络中时，Home Assistant 会通过控制器的 mDNS（Bonjour）广播自动发现它。如果热泵位于单独的网络或 VLAN 中，请使用其 IP 地址或主机名手动添加，或在路由器上允许网络之间的 mDNS。
 
 {% configuration_basic %}
 Host:
-  description: The IP address or hostname of your Qube heat pump.
+  description: 您的 Qube 热泵的 IP 地址或主机名。
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-If the IP address or hostname of your heat pump changes, you can update it without removing and re-adding the integration:
+如果热泵的 IP 地址或主机名发生更改，您无需删除并重新添加集成即可更新它：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the **Qube heat pump** integration, select the three-dot menu and choose **Reconfigure**.
-3. Enter the new IP address or hostname.
-4. Select **Submit** to save the new settings.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在 **Qube 热泵** 集成上，选择三点菜单并选择 **Reconfigure**。
+3. 输入新的 IP 地址或主机名。
+4. 选择 **Submit** 以保存新设置。
 
-Home Assistant checks that the new address belongs to a Qube heat pump and, when it can read the heat pump's mDNS announcement, that it is the same heat pump as before.
+Home Assistant 会检查新地址是否属于 Qube 热泵，并且当它能够读取热泵的 mDNS 广播时，还会检查它是否与之前是同一台热泵。
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensors
+### 二进制传感器
 
 - **Source pump**
-  - **Description**: Indicates whether the source pump is running.
+  - **Description**: 指示源泵是否正在运行。
 - **User pump**
-  - **Description**: Indicates whether the user pump is running.
+  - **Description**: 指示用户泵是否正在运行。
 - **Buffer pump**
-  - **Description**: Indicates whether the buffer pump is running.
+  - **Description**: 指示缓冲泵是否正在运行。
 - **Four-way valve**
-  - **Description**: Indicates the state of the four-way valve.
+  - **Description**: 指示四通阀的状态。
 - **Three-way valve**
-  - **Description**: Indicates the state of the three-way valve.
+  - **Description**: 指示三通阀的状态。
 - **Cooling output**
-  - **Description**: Indicates whether the cooling output is active.
+  - **Description**: 指示制冷输出是否处于活动状态。
 - **Heater step 1 / 2 / 3**
-  - **Description**: Indicates whether the electric heater step is active.
+  - **Description**: 指示电加热档位是否处于活动状态。
 - **Keypad**
-  - **Description**: Indicates whether the keypad is enabled.
+  - **Description**: 指示键盘是否已启用。
 - **Day mode**
-  - **Description**: Indicates whether day mode is active.
+  - **Description**: 指示日间模式是否处于活动状态。
 - **Summer mode**
-  - **Description**: Indicates whether summer mode (cooling) is active.
+  - **Description**: 指示夏季模式（制冷）是否处于活动状态。
 - **Anti-legionella**
-  - **Description**: Indicates whether an anti-legionella cycle is running.
+  - **Description**: 指示防军团菌循环是否正在运行。
 - **Dewpoint**
-  - **Description**: Indicates whether the dewpoint input is active.
+  - **Description**: 指示露点输入是否处于活动状态。
 - **Booster security**
-  - **Description**: Indicates whether the booster security input is active.
+  - **Description**: 指示增压安全输入是否处于活动状态。
 - **Source flow**
-  - **Description**: Indicates whether source flow is detected.
+  - **Description**: 指示是否检测到源侧流量。
 - **PV surplus**
-  - **Description**: Indicates whether photovoltaic surplus energy is available.
+  - **Description**: 指示是否有光伏多余能量可用。
 - **Thermostat demand**
-  - **Description**: Indicates whether the thermostat is requesting heating or cooling.
+  - **Description**: 指示温控器是否正在请求供暖或制冷。
 - **Plant demand**
-  - **Description**: Indicates whether the plant controller is requesting heating or cooling.
+  - **Description**: 指示机组控制器是否正在请求供暖或制冷。
 - **External demand**
-  - **Description**: Indicates whether an external demand signal is active.
+  - **Description**: 指示外部需求信号是否处于活动状态。
 - **Anti-legionella timeout alarm**
-  - **Description**: Indicates whether the anti-legionella cycle exceeded its maximum time.
+  - **Description**: 指示防军团菌循环是否超过了其最大时间。
 - **DHW timeout alarm**
-  - **Description**: Indicates whether the domestic hot water cycle exceeded its maximum time.
+  - **Description**: 指示生活热水循环是否超过了其最大时间。
 - **Dewpoint alarm**
-  - **Description**: Indicates a dewpoint-related alarm condition.
+  - **Description**: 指示与露点相关的报警状态。
 - **Supply too hot alarm**
-  - **Description**: Indicates the supply temperature exceeded the safety limit.
+  - **Description**: 指示供水温度超过了安全限制。
 - **Flow alarm**
-  - **Description**: Indicates a flow-related alarm condition.
+  - **Description**: 指示与流量相关的报警状态。
 - **Central heating alarm**
-  - **Description**: Indicates a central heating alarm condition.
+  - **Description**: 指示中央供暖的报警状态。
 - **Cooling alarm**
-  - **Description**: Indicates a cooling-related alarm condition.
+  - **Description**: 指示与制冷相关的报警状态。
 - **Heating alarm**
-  - **Description**: Indicates a heating-related alarm condition.
+  - **Description**: 指示与供暖相关的报警状态。
 - **Working hours alarm**
-  - **Description**: Indicates a working hours alarm condition.
+  - **Description**: 指示工作小时数报警状态。
 - **Source alarm**
-  - **Description**: Indicates a source-related alarm condition.
+  - **Description**: 指示与源侧相关的报警状态。
 - **Global alarm**
-  - **Description**: Indicates any active alarm on the heat pump.
+  - **Description**: 指示热泵上任何处于活动状态的报警。
 - **Compressor alarm**
-  - **Description**: Indicates a compressor-related alarm condition.
+  - **Description**: 指示与压缩机相关的报警状态。
 - **Room sensor enabled**
-  - **Description**: Indicates whether the room temperature sensor is enabled. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  - **Description**: 指示室温传感器是否已启用。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 - **Plant sensor enabled**
-  - **Description**: Indicates whether the plant temperature sensor is enabled. Disabled by default.
+  - **Description**: 指示机组温度传感器是否已启用。默认禁用。
 - **Buffer sensor enabled**
-  - **Description**: Indicates whether the buffer temperature sensor is enabled. Disabled by default.
+  - **Description**: 指示缓冲温度传感器是否已启用。默认禁用。
 - **DHW controller enabled**
-  - **Description**: Indicates whether the domestic hot water controller is enabled. Disabled by default.
+  - **Description**: 指示生活热水控制器是否已启用。默认禁用。
 
-### Selects
+### 选择器
 
 - **SG Ready mode**
-  - **Description**: Controls the Smart Grid Ready (SG Ready) mode for load shifting based on grid conditions or solar surplus.
+  - **Description**: 控制智能电网就绪（SG Ready）模式，以便根据电网状况或太阳能余量进行负荷转移。
   - **Options**:
-    - **Off**: Normal operation.
-    - **Block**: Block heat pump operation (grid requests reduced consumption).
-    - **Plus**: Regular heating curve with room setpoint +1K and DHW day mode (grid has surplus energy).
-    - **Max**: Run anti-legionella cycle once, use surplus curve with room setpoint +1K (maximum energy absorption).
+    - **Off**: 正常运行。
+    - **Block**: 阻止热泵运行（电网要求减少用电）。
+    - **Plus**: 常规供暖曲线，室温设定点 +1K，并启用生活热水日间模式（电网有富余能量）。
+    - **Max**: 运行一次防军团菌循环，使用室温设定点 +1K 的富余曲线（最大能量吸收）。
 
-### Sensors
+### 传感器
 
 - **Supply temperature CH**
-  - **Description**: Current supply temperature for central heating.
+  - **Description**: 中央供暖的当前供水温度。
 - **Return temperature**
-  - **Description**: Current return temperature.
+  - **Description**: 当前回水温度。
 - **Source temperature in**
-  - **Description**: Temperature of the source fluid entering the heat pump.
+  - **Description**: 进入热泵的源侧流体温度。
 - **Source temperature out**
-  - **Description**: Temperature of the source fluid leaving the heat pump.
+  - **Description**: 离开热泵的源侧流体温度。
 - **Room temperature**
-  - **Description**: Current room temperature measured by a room sensor connected to the heat pump. Only created when the heat pump reports a room sensor.
+  - **Description**: 由连接到热泵的室温传感器测量的当前室温。仅当热泵报告有室温传感器时才会创建。
 - **DHW temperature**
-  - **Description**: Current domestic hot water temperature.
+  - **Description**: 当前生活热水温度。
 - **Outside temperature**
-  - **Description**: Current outside temperature.
+  - **Description**: 当前室外温度。
 - **Thermal power**
-  - **Description**: Current thermal power output.
+  - **Description**: 当前热功率输出。
 - **Electric power**
-  - **Description**: Current electric power consumption.
+  - **Description**: 当前电力消耗功率。
 - **Total electric consumption**
-  - **Description**: Cumulative electric energy consumed.
+  - **Description**: 累计消耗的电能。
 - **Total thermal yield**
-  - **Description**: Cumulative thermal energy produced.
+  - **Description**: 累计产生的热能。
 - **COP**
-  - **Description**: Current coefficient of performance.
+  - **Description**: 当前性能系数。
 - **Compressor speed**
-  - **Description**: Current compressor speed in revolutions per minute.
+  - **Description**: 当前压缩机转速（每分钟转数）。
 - **Measured PVT flow**
-  - **Description**: Current photovoltaic-thermal flow rate.
+  - **Description**: 当前光伏-热（PVT）流量。
 - **Room setpoint heating (day)**
-  - **Description**: Target room temperature for heating during daytime.
+  - **Description**: 白天供暖的目标室温。
 - **Room setpoint heating (night)**
-  - **Description**: Target room temperature for heating during nighttime.
+  - **Description**: 夜间供暖的目标室温。
 - **Room setpoint cooling (day)**
-  - **Description**: Target room temperature for cooling during daytime.
+  - **Description**: 白天制冷的目标室温。
 - **Room setpoint cooling (night)**
-  - **Description**: Target room temperature for cooling during nighttime.
+  - **Description**: 夜间制冷的目标室温。
 - **Heat pump status**
-  - **Description**: Current operational status of the heat pump.
+  - **Description**: 热泵当前的运行状态。
 - **Working hours DHW**, **Working hours heating**, **Working hours cooling**
-  - **Description**: Total hours the heat pump has run for domestic hot water, heating, and cooling. These are diagnostic sensors.
+  - **Description**: 热泵用于生活热水、供暖和制冷的总运行小时数。这些是诊断传感器。
 - **Working hours heater 1**, **Working hours heater 2**, **Working hours heater 3**
-  - **Description**: Total hours each electric backup heater has run. These diagnostic sensors are disabled by default; enable the ones for the heaters that are installed.
+  - **Description**: 每个电辅助加热器的总运行小时数。这些诊断传感器默认禁用；请启用已安装加热器对应的传感器。
 
-### Switches
+### 开关
 
 - **Summer mode**
-  - **Description**: Toggle between heating and cooling mode.
+  - **Description**: 在供暖和制冷模式之间切换。
 - **Anti-legionella cycle**
-  - **Description**: Manually start an anti-legionella prevention cycle.
+  - **Description**: 手动启动防军团菌预防循环。
 - **Heating curve**
-  - **Description**: Enable or disable dynamic heating curve compensation.
+  - **Description**: 启用或禁用动态供暖曲线补偿。
 - **Heating demand**
-  - **Description**: Activate or deactivate heating demand via Modbus.
+  - **Description**: 通过 Modbus 激活或停用供暖需求。
 
-### Water heater
+### 热水器
 
 - **Domestic hot water**
-  - **Description**: Controls domestic hot water temperature and operation mode.
-  - **Current temperature**: The measured DHW temperature.
-  - **Target temperature**: The user-defined DHW setpoint (adjustable).
-  - **Operation modes**: Heat pump (normal operation) and performance (DHW boost, forces an immediate heating cycle).
+  - **Description**: 控制生活热水温度和运行模式。
+  - **Current temperature**: 测得的生活热水温度。
+  - **Target temperature**: 用户定义的生活热水设定点（可调节）。
+  - **Operation modes**: 热泵（正常运行）和性能（生活热水提升，强制立即进行加热循环）。
 
-## Qube heat pump automation examples
+## Qube 热泵自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Store surplus solar power as heat
+### 自动化：将多余太阳能以热量形式储存
 
-When your solar panels export more power than the heat pump needs, raise the smart grid ready mode to **Plus** so the heat pump uses the surplus. Switch back to **Off** when the export drops.
+当您的太阳能板输出功率超过热泵所需时，将智能电网就绪模式提升为 **Plus**，让热泵利用这些余量。当输出功率下降时切换回 **Off**。
 
-- **Trigger**: The grid export sensor is above 1500 W for 5 minutes, or below 500 W for 5 minutes.
-- **Action**: Select **Plus** or **Off** in the smart grid ready mode select.
+- **触发器**: 电网输出功率传感器高于 1500 W 持续 5 分钟，或低于 500 W 持续 5 分钟。
+- **动作**: 在智能电网就绪模式选择器中选择 **Plus** 或 **Off**。
 
 {% details "YAML example for storing surplus solar power" %}
 
@@ -231,12 +231,12 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Heat hot water when electricity is cheap
+### 自动化：在电价便宜时加热热水
 
-Boost the domestic hot water when the electricity price is low, and return to normal operation afterwards.
+在电价较低时提升生活热水加热功率，之后恢复正常运行。
 
-- **Trigger**: The electricity price changes.
-- **Action**: Set the water heater operation mode to **Performance** when the price is below 0.10 per kWh, otherwise to **Heat pump**.
+- **触发器**: 电价发生变化。
+- **动作**: 当价格低于每千瓦时 0.10 时，将热水器运行模式设置为 **Performance**，否则设置为 **Heat pump**。
 
 {% details "YAML example for heating hot water at low prices" %}
 
@@ -258,88 +258,88 @@ automation: |
 
 {% enddetails %}
 
-Replace `sensor.grid_export_power` and `sensor.electricity_price` with the sensors of your energy meter and energy provider, and adjust the thresholds to their units. The examples assume an export power in watts that is positive while exporting, and a price per kWh.
+请将 `sensor.grid_export_power` 和 `sensor.electricity_price` 替换为您电表和能源供应商的传感器，并根据其单位调整阈值。这些示例假设输出功率以瓦特为单位且在输出时为正值，价格以每千瓦时为单位。
 
-## Data updates
+## 数据更新
 
-The integration polls the heat pump every 15 seconds via Modbus TCP.
+该集成每 15 秒通过 Modbus TCP 轮询一次热泵。
 
-## Diagnostics
+## 诊断信息
 
-The diagnostics download contains:
+诊断信息下载包含：
 
-- The values the integration last read from the heat pump.
-- The state of the switches.
-- The smart grid ready mode.
-- The software version of the heat pump.
+- 集成上次从热泵读取的值。
+- 开关的状态。
+- 智能电网就绪模式。
+- 热泵的软件版本。
 
-The host address is redacted. Attach the downloaded file when reporting an issue. For more information, see [Download diagnostics](/docs/configuration/troubleshooting/#download-diagnostics).
+主机地址会被脱敏处理。报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with the heat pump over Modbus TCP on your local network only. Settings that are not listed under [Supported functionality](#supported-functionality), such as the heating curve parameters, are configured on the heat pump's panel.
-- Changes made on the heat pump's panel appear in Home Assistant after the next poll, within 15 seconds.
-- Automatic discovery uses mDNS, which does not cross network or VLAN boundaries unless your router forwards it. Without it, add the heat pump manually.
-- The device page shows the software version from the heat pump's mDNS announcement, as on its panel. It appears after Home Assistant has discovered the heat pump. Without mDNS, the version comes from Modbus, which some firmware versions do not report.
-- When the heat pump's energy counters briefly report a lower value, the energy sensors keep the previous value until the counter passes it again, so the energy dashboard does not count the difference twice. A drop of more than 1 kWh that persists for three polls is treated as a counter reset.
-- The heat pump cannot be restarted from Home Assistant. To restart it, power cycle the heat pump.
+- 该集成仅通过本地网络上的 Modbus TCP 与热泵通信。未在[支持的功能](#supported-functionality)下列出的设置（例如供暖曲线参数）需要在热泵面板上配置。
+- 在热泵面板上所做的更改会在下一次轮询后（15 秒内）显示在 Home Assistant 中。
+- 自动发现使用 mDNS，除非您的路由器转发它，否则 mDNS 不会跨越网络或 VLAN 边界。如果没有 mDNS，请手动添加热泵。
+- 设备页面显示来自热泵 mDNS 广播的软件版本，与其面板上显示的一致。它会在 Home Assistant 发现热泵后显示。如果没有 mDNS，版本信息来自 Modbus，而某些固件版本不会通过 Modbus 报告该信息。
+- 当热泵的能量计数器短暂报告较低值时，能量传感器会保持之前的值，直到计数器再次超过该值，这样能源仪表盘就不会重复计算差值。持续三次轮询且超过 1 kWh 的下降将被视为计数器重置。
+- 无法从 Home Assistant 重启热泵。要重启热泵，请对其断电再通电。
 
-## Troubleshooting
+## 故障排除
 
 {% details "Can't set up the heat pump" %}
 
-### Symptom: "Failed to connect" or "Could not verify this is a Qube heat pump"
+### 症状："Failed to connect" 或 "Could not verify this is a Qube heat pump"
 
-When trying to set up the integration, the form shows "Failed to connect" or "Could not verify this is a Qube heat pump".
+尝试设置集成时，表单显示 "Failed to connect" 或 "Could not verify this is a Qube heat pump"。
 
-#### Description
+#### 描述
 
-Home Assistant connects to the heat pump over Modbus TCP on port 502 and reads a register to verify that it is a Qube heat pump. The connection fails when the address is wrong or the port can't be reached; the verification fails when another device answers on that address.
+Home Assistant 通过端口 502 上的 Modbus TCP 连接到热泵，并读取一个寄存器以验证它是 Qube 热泵。当地址错误或端口无法访问时，连接会失败；当该地址上的应答来自其他设备时，验证会失败。
 
-#### Resolution
+#### 解决方法
 
-1. Check the IP address or hostname of the heat pump, for example in your router's list of connected devices.
-2. Make sure Home Assistant can reach port 502 on the heat pump. If the heat pump is on a separate network or VLAN, allow this traffic in your router or firewall.
+1. 检查热泵的 IP 地址或主机名，例如在路由器的已连接设备列表中查看。
+2. 确保 Home Assistant 可以访问热泵上的端口 502。如果热泵位于单独的网络或 VLAN 中，请在路由器或防火墙中允许此流量。
 
 {% enddetails %}
 
 {% details "The heat pump is not discovered" %}
 
-### Symptom: The heat pump does not appear as a discovered device
+### 症状：热泵未显示为已发现的设备
 
-Home Assistant does not show the Qube heat pump as a discovered device.
+Home Assistant 未将 Qube 热泵显示为已发现的设备。
 
-#### Description
+#### 描述
 
-The heat pump announces itself with mDNS. These announcements only reach Home Assistant when both are on the same network, or when your router forwards mDNS between networks.
+热泵通过 mDNS 广播自身。只有当两者位于同一网络，或者您的路由器在网络之间转发 mDNS 时，这些广播才能到达 Home Assistant。
 
-#### Resolution
+#### 解决方法
 
-1. Add the heat pump manually with its IP address or hostname.
-2. Optionally, enable mDNS forwarding between the networks in your router (sometimes called mDNS reflector or multicast DNS).
+1. 使用热泵的 IP 地址或主机名手动添加它。
+2. 或者，在路由器中启用网络之间的 mDNS 转发（有时称为 mDNS 反射器或多播 DNS）。
 
 {% enddetails %}
 
 {% details "Entities are unavailable" %}
 
-### Symptom: All entities show as unavailable
+### 症状：所有实体都显示为不可用
 
-All entities of the heat pump show as unavailable.
+热泵的所有实体都显示为不可用。
 
-#### Description
+#### 描述
 
-The heat pump stopped answering Modbus requests. The integration retries on every poll and the entities recover automatically when the heat pump answers again.
+热泵停止响应 Modbus 请求。该集成会在每次轮询时重试，当热泵再次响应时，实体会自动恢复。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the heat pump is powered on and connected to your network.
-2. If the IP address of the heat pump changed, Home Assistant updates it automatically when the heat pump is discovered again. Otherwise, [reconfigure](#reconfiguration) the integration with the new address, and consider giving the heat pump a fixed IP address in your router.
-3. If the problem persists, [download the diagnostics](#diagnostics) and include them when reporting an issue.
+1. 检查热泵是否已通电并连接到您的网络。
+2. 如果热泵的 IP 地址发生了更改，当热泵再次被发现时，Home Assistant 会自动更新它。否则，请使用新地址[重新配置](#reconfiguration)集成，并考虑在路由器中为热泵分配固定的 IP 地址。
+3. 如果问题仍然存在，请[下载诊断信息](#diagnostics)，并在报告问题时附上它们。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

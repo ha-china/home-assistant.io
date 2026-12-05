@@ -1,44 +1,44 @@
 ---
-description: Instructions on how to integrate Chess.com with Home Assistant.
+description: 如何将 Chess.com 集成到 Home Assistant 的说明。
 ha_release: 2026.4
 ha_domain: chess_com
 ---
 
-The **Chess.com** {% term integration %} allows you to monitor your [Chess.com](https://chess.com/) statistics in Home Assistant.
+**Chess.com** {% term integration %} 允许你在 Home Assistant 中监控你的 [Chess.com](https://chess.com/) 统计数据。
 
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-    description: "The username of your Chess.com account"
+    description: "你的 Chess.com 账号的用户名"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Chess.com** integration provides the following entities.
+**Chess.com** 集成提供以下实体。
 
-#### Sensors
+#### 传感器
 
-- **Followers**: The number of followers of your Chess.com account.
+- **关注者**：你的 Chess.com 账号的关注者数量。
 
-For each game mode you have played (daily, rapid, bullet, blitz, and daily Chess960), the following sensors are provided:
+对于你玩过的每种游戏模式（每日、快棋、子弹棋、闪电棋和每日 Chess960），提供以下传感器：
 
-- **Rating**: The current rating for that game mode.
-- **Games won**: The total number of games won in that game mode.
-- **Games lost**: The total number of games lost in that game mode.
-- **Games drawn**: The total number of games drawn in that game mode.
+- **等级分**：该游戏模式的当前等级分。
+- **获胜局数**：该游戏模式中获胜的总局数。
+- **失败局数**：该游戏模式中失败的总局数。
+- **和棋局数**：该游戏模式中和棋的总局数。
 
-Sensors for game modes that you have not played yet are not created.
+尚未玩过的游戏模式不会创建传感器。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Chess.com API every hour to update sensor data.
+该集成每隔一小时 {% term polling polls %} Chess.com API 以更新传感器数据。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+该集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

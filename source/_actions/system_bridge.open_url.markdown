@@ -1,43 +1,43 @@
 ---
-title: "Open URL"
+title: "打开 URL"
 action: system_bridge.open_url
 domain: system_bridge
 response: optional
-description: "Opens a URL on a System Bridge server with the default application."
+description: "使用默认应用程序在 System Bridge 服务器上打开 URL。"
 related_actions:
   - system_bridge.open_path
 ---
 
-The **System Bridge: Open URL** action opens a URL on a System Bridge server using the default application, such as the default web browser.
+**System Bridge: Open URL** 操作使用默认应用程序（例如默认 Web 浏览器）在 System Bridge 服务器上打开 URL。
 
 {% include actions/ui_header.md %}
 
-To open a URL from an automation or a script:
+要从自动化或脚本中打开 URL：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **System Bridge: Open URL**.
-6. Select the **Bridge** server and enter the **URL** to open.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create** 以开始创建新的自动化或脚本。
+3. 如果您要设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **System Bridge: Open URL**。
+6. 选择 **Bridge** 服务器，并输入要打开的 **URL**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you select the System Bridge server through the **Bridge** field instead of choosing an area, device, entity, or label.
+此操作不支持目标。在 UI 中，您需要通过 **Bridge** 字段选择 System Bridge 服务器，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Bridge:
-  description: The System Bridge server to talk to.
+  description: 要连接的 System Bridge 服务器。
   required: true
 URL:
-  description: The URL to open.
+  description: 要打开的 URL。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_bridge.open_url`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此操作为 `system_bridge.open_url`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -48,31 +48,31 @@ action: |
   response_variable: result
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 bridge:
-  description: The device ID of the System Bridge server to talk to.
+  description: 要连接的 System Bridge 服务器的设备 ID。
   required: true
   type: string
 url:
-  description: The URL to open.
+  description: 要打开的 URL。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response confirms the URL that was opened and includes the following fields:
+响应会确认已打开的 URL，并包含以下字段：
 
-- `id`: The ID of the request.
-- `type`: The result type, such as `OPENED`.
-- `data`: The data that was sent, such as the `url` that was opened.
-- `message`: A human-readable result message.
+- `id`：请求的 ID。
+- `type`：结果类型，例如 `OPENED`。
+- `data`：已发送的数据，例如已打开的 `url`。
+- `message`：人类可读的结果消息。
 
-An example of the response looks like this:
+响应的示例如下：
 
 ```yaml
 id: abc123

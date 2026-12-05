@@ -1,54 +1,54 @@
 ---
-title: "Reload filters"
+title: "重新加载筛选器"
 action: filter.reload
 domain: filter
-description: "Reloads filter sensors from the YAML configuration."
+description: "从 YAML 配置中重新加载筛选器传感器。"
 related_actions:
   - homeassistant.reload_all
 ---
 
-Use this action to load your [filter sensors](/integrations/filter/) from YAML again, without restarting Home Assistant. Run it after you change them in your YAML configuration so the changes take effect right away.
+使用此操作可以从 YAML 重新加载您的[筛选器传感器](/integrations/filter/)，而无需重启 Home Assistant。在 YAML 配置中修改它们之后运行此操作，更改即可立即生效。
 
-Filter sensors you create or edit in the UI are updated for you when you save them, so you don't need this action for those.
+在 UI 中创建或编辑的筛选器传感器会在保存时自动更新，因此这些不需要使用此操作。
 
 {% include actions/ui_header.md %}
 
-To reload the filter sensors from an automation or a script:
+要从自动化或脚本中重新加载筛选器传感器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Filter: Reload filters**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Filter: Reload filters**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此操作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `filter.reload`. A basic example looks like this:
+在 YAML 中，此操作写作 `filter.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: filter.reload
 {% endexample %}
 
-This reloads all filter sensors from your YAML configuration.
+这会从您的 YAML 配置中重新加载所有筛选器传感器。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此操作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Reloading removes filter sensors you deleted from your configuration and adds the ones you added.
-- Only administrators can run this action.
-- When the reload is done, Home Assistant fires the `event_filter_reloaded` event.
-- To reload everything in one step, use [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/).
+- 重新加载会移除您从配置中删除的筛选器传感器，并添加您新添加的筛选器传感器。
+- 只有管理员才能运行此操作。
+- 重新加载完成后，Home Assistant 会触发 `event_filter_reloaded` 事件。
+- 要一步重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

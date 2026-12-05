@@ -1,6 +1,6 @@
 ---
-title: "Get the Home Assistant app"
-description: "Get the Home Assistant app for your phone or tablet."
+title: "获取 Home Assistant 应用"
+description: "为您的手机或平板电脑获取 Home Assistant 应用。"
 sidebar: false
 ---
 
@@ -24,14 +24,14 @@ sidebar: false
   }
 </style>
 
-Use Home Assistant on your phone or tablet with the Home Assistant app.
+在您的手机或平板电脑上通过 Home Assistant 应用使用 Home Assistant。
 
 <p class="get-mobile-app-badges">
   <a href="https://apps.apple.com/app/home-assistant/id1099568401"><img src="/images/get-mobile-app/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
   <a href="https://play.google.com/store/apps/details?id=io.homeassistant.companion.android"><img src="/images/get-mobile-app/google-play-badge.png" width="161" height="48" alt="Get it on Google Play"></a>
 </p>
 
-No Google Play on your Android device? See the [other ways to get the Android app](https://companion.home-assistant.io/download/).
+您的 Android 设备上没有 Google Play？请参阅[获取 Android 应用的其他方式](https://companion.home-assistant.io/download/)。
 
 <script>
   // Send phones and tablets on to their app store. The address is in a QR

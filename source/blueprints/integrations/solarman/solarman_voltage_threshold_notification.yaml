@@ -1,15 +1,14 @@
 blueprint:
-  name: "Solarman voltage threshold notification"
+  name: "Solarman 电压阈值通知"
   description: >
-    Create a Home Assistant persistent notification when a Solarman voltage
-    sensor stays above your threshold for 5 minutes.
+    当 Solarman 电压传感器持续高于您的阈值 5 分钟时，创建一个 Home Assistant
+    持久通知。
   domain: automation
   input:
     voltage_sensor:
-      name: "Solarman voltage sensor (V)"
+      name: "Solarman 电压传感器（V）"
       description: >
-        Select a voltage sensor whose unit is V. Sensors with other units will
-        not send a notification.
+        选择一个单位为 V 的电压传感器。其他单位的传感器将不会发送通知。
       selector:
         entity:
           filter:
@@ -17,7 +16,7 @@ blueprint:
               domain: sensor
               device_class: voltage
     threshold:
-      name: "Your threshold (V)"
+      name: "您的阈值（V）"
       selector:
         number:
           min: 0
@@ -42,8 +41,8 @@ conditions:
 actions:
   - action: persistent_notification.create
     data:
-      title: "Solarman voltage reminder"
+      title: "Solarman 电压提醒"
       message: >
-        {{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }}:
-        {{ states(trigger.entity_id) }} V in Home Assistant, above your
-        {{ trigger.above }} V threshold for 5 minutes.
+        {{ state_attr(trigger.entity_id, 'friendly_name') or trigger.entity_id }}：
+        Home Assistant 中为 {{ states(trigger.entity_id) }} V，已持续高于您的
+        {{ trigger.above }} V 阈值 5 分钟。

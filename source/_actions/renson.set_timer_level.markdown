@@ -1,46 +1,46 @@
 ---
-title: "Set timer"
+title: "设置定时器"
 action: renson.set_timer_level
 domain: renson
-description: "Runs the Renson ventilation unit at a chosen level for a set time."
+description: "让 Renson 新风设备在选定档位上运行一段设定的时间。"
 related_actions:
   - renson.set_breeze
   - renson.set_pollution_settings
 ---
 
-The **Renson: Set timer** action runs your Renson ventilation unit at a chosen ventilation level for a set number of minutes. When the timer ends, the unit returns to its normal program.
+**Renson: 设置定时器** 动作会让您的 Renson 新风设备在选定的通风档位上运行设定的分钟数。定时器结束后，设备将恢复其正常程序。
 
-This is useful when you want an automation to boost ventilation for a while, for example after a shower or while cooking.
+当您希望某个自动化在一段时间内加强通风时，例如淋浴后或做饭时，此功能非常有用。
 
 {% include actions/targets.md domain="fan" %}
 
 {% include actions/ui_header.md %}
 
-To set a timer from an automation or a script:
+要从自动化或脚本中设置定时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Renson ventilation unit.
-6. From the actions shown for that target, under **Renson**, select **Set timer**.
-7. Select the **Level** and enter the **Time** in minutes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择 Renson 新风设备。
+6. 在该目标显示的动作中，在 **Renson** 下，选择 **设置定时器**。
+7. 选择 **档位** 并输入以分钟为单位的 **时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Level:
-  description: "The ventilation level to run while the timer is active. One of: Level 1, Level 2, Level 3, Level 4, Holiday, or Breeze."
+  description: "定时器激活期间运行的通风档位。可选：Level 1、Level 2、Level 3、Level 4、Holiday 或 Breeze。"
   required: true
 Time:
-  description: The number of minutes to run at the chosen level, between 0 and 1440. Set to 0 to disable the timer.
+  description: 以选定档位运行的分钟数，介于 0 到 1440 之间。设置为 0 可禁用定时器。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `renson.set_timer_level`. A basic example looks like this:
+在 YAML 中，此动作引用为 `renson.set_timer_level`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,21 +52,21 @@ action: |
     minutes: 30
 {% endexample %}
 
-This runs the ventilation unit at level 3 for 30 minutes.
+这会让新风设备以 3 档运行 30 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_level:
   description: >
-    The ventilation level to run while the timer is active. One of `level1`,
-    `level2`, `level3`, `level4`, `holiday`, or `breeze`.
+    定时器激活期间运行的通风档位。可选 `level1`、
+    `level2`、`level3`、`level4`、`holiday` 或 `breeze`。
   required: true
   type: string
 minutes:
   description: >
-    The number of minutes to run at the chosen level, between 0 and 1440.
-    Set to 0 to disable the timer.
+    以选定档位运行的分钟数，介于 0 到 1440 之间。
+    设置为 0 可禁用定时器。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -75,19 +75,19 @@ minutes:
 
 {% include actions/more_examples.md %}
 
-### Automation: Boost ventilation after a shower
+### 自动化：淋浴后加强通风
 
-This automation runs your ventilation unit at its highest level for 30 minutes whenever the bathroom humidity rises above 70%.
+此自动化会在浴室湿度超过 70% 时，让新风设备以最高档位运行 30 分钟。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Bathroom humidity
-  - **Above**: `70`
-- **Action**: Renson: Set timer
-  - **Target**: the ventilation unit
-  - **Level**: `level4`
-  - **Time**: `30`
+- **触发器**：数值状态超过阈值
+  - **实体**：浴室湿度
+  - **高于**：`70`
+- **动作**：Renson: 设置定时器
+  - **目标**：新风设备
+  - **档位**：`level4`
+  - **时间**：`30`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

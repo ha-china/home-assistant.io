@@ -1,13 +1,13 @@
 ---
-description: Instructions on how to integrate iAlarms alarms into Home Assistant.
+description: 将 iAlarm 报警系统集成到 Home Assistant 的说明。
 ha_release: '2021.5'
 ha_domain: ialarm
 ---
 
-The **iAlarm** {% term integration %} provides connectivity with the [Antifurto365](https://www.antifurtocasa365.it/) iAlarm alarm systems and has also been confirmed to work with the alarm system brands Meian and Emooluxr.
-The latest iAlarm-XR alarm system is not supported.
+**iAlarm** {% term integration %} 提供与 [Antifurto365](https://www.antifurtocasa365.it/) iAlarm 报警系统的连接，并且已确认也可与 Meian 和 Emooluxr 品牌的报警系统配合使用。
+最新的 iAlarm-XR 报警系统不受支持。
 
-This platform supports the following actions:
+该平台支持以下操作：
 
 - `alarm_control_panel.alarm_arm_away`
 - `alarm_control_panel.alarm_arm_home`

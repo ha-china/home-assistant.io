@@ -1,9 +1,9 @@
 ---
-title: "List RFID tokens"
+title: "列出 RFID 令牌"
 action: peblar.list_rfid_tokens
 domain: peblar
 response: required
-description: "Returns all RFID tokens currently configured in the Peblar charger's standalone authorization list."
+description: "返回当前在 Peblar 充电桩独立授权列表中配置的所有 RFID 令牌。"
 related:
   - docs: /integrations/peblar/
     title: Peblar
@@ -11,37 +11,36 @@ related:
   - action: peblar.delete_rfid_token
 ---
 
-The **Peblar: List RFID tokens** action retrieves all RFID tokens stored in the Peblar charger's standalone authorization list. The action returns the full list as response data, which you can use in an automation or script to inspect or react to the tokens configured on your charger.
+**Peblar: List RFID tokens** 动作会检索存储在 Peblar 充电桩独立授权列表中的所有 RFID 令牌。该动作以响应数据的形式返回完整列表，您可以在自动化或脚本中使用它来检查或响应充电桩上配置的令牌。
 
 {% note %}
-This action is only available on Peblar chargers that are equipped with an
-RFID reader. The standalone authorization list lives on that reader.
+此动作仅适用于配备 RFID 读卡器的 Peblar 充电桩。独立授权列表存储在该读卡器上。
 {% endnote %}
 
 {% include actions/try_it.md %}
 
 {% include actions/ui_header.md %}
 
-To retrieve the RFID token list from an automation or a script:
+要从自动化或脚本中检索 RFID 令牌列表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. In the **Then do** section, select **Add action**.
-4. From the search box, search for and select **Peblar: List RFID tokens**.
-5. Under **Peblar EV charger**, select the Peblar charger to retrieve the tokens from.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始创建新的。
+3. 在 **Then do** 部分，选择 **Add action**。
+4. 在搜索框中搜索并选择 **Peblar: List RFID tokens**。
+5. 在 **Peblar EV charger** 下，选择要从中检索令牌的 Peblar 充电桩。
+6. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Peblar EV charger:
-  description: The Peblar EV charger to list RFID tokens for.
+  description: 要列出其 RFID 令牌的 Peblar EV 充电桩。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `peblar.list_rfid_tokens`. A basic example looks like this:
+在 YAML 中，此动作引用为 `peblar.list_rfid_tokens`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,22 +49,22 @@ action: |
     config_entry_id: "01234567890abcdef01234567890abcd"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Peblar charger config entry to retrieve the RFID token list from.
+    要从中检索 RFID 令牌列表的 Peblar 充电桩配置条目的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-### Response data
+### 响应数据
 
 {% include actions/response.md %}
 
-The action returns an object with a single `tokens` member. Each token has a
-`uid` and a `description`:
+该动作返回一个包含单个 `tokens` 成员的对象。每个令牌都有一个
+`uid` 和一个 `description`：
 
 ```yaml
 tokens:
@@ -75,16 +74,16 @@ tokens:
     description: "Work Badge"
 ```
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- Token UIDs identify a physical card or key fob, so treat them the way you would any other credential.
+- 只有管理员才能运行此动作。
+- 令牌 UID 用于标识实体卡片或钥匙扣，因此请像对待其他任何凭据一样对待它们。
 
 {% include actions/more_examples.md %}
 
-### Automation: send a notification with the current RFID token list
+### 自动化：发送包含当前 RFID 令牌列表的通知
 
-Retrieve all configured tokens and send yourself a summary as a notification.
+检索所有已配置的令牌，并以通知的形式向您自己发送摘要。
 
 {% details "YAML example for notifying with the RFID token list" %}
 

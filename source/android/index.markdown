@@ -1,6 +1,6 @@
 ---
 title: "Home Assistant Android"
-description: "Landing page for Home Assistant Android app."
+description: "Home Assistant Android 应用的落地页。"
 ---
 
 <link rel='redirect_uri' href='homeassistant://auth-callback'>

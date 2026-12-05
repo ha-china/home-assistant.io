@@ -1,33 +1,33 @@
 ---
-description: Instructions on how to integrate RSS feeds into Home Assistant.
+description: 将 RSS 订阅源集成到 Home Assistant 的说明。
 ha_release: 0.18
 ha_domain: feedreader
 related:
   - docs: /common-tasks/general/#defining-a-custom-polling-interval
-    title: Defining a custom polling interval
+    title: 定义自定义轮询间隔
 ---
 
-Add an RSS/Atom feed reader that polls feeds every hour and sends new entries into the event bus.
+添加一个 RSS/Atom 订阅源阅读器，每小时轮询订阅源，并将新条目发送到事件总线。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-    description: The URL of the RSS/Atom feed you want to integrate.
+    description: 你想要集成的 RSS/Atom 订阅源的 URL。
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Maximum feed entries:
-  description: The maximum number of entries to extract from each feed.
+  description: 从每个订阅源中提取的最大条目数。
 {% endconfiguration_basic %}
 
-## Usage
+## 用法
 
-### Automation
+### 自动化
 
-Feedreader events can be used out of the box to {% term trigger %} automation actions, e.g.:
+Feedreader 事件可以开箱即用地用于{% term trigger %}自动化动作，例如：
 
 ```yaml
 automation:
@@ -57,40 +57,40 @@ automation:
           notification_id: "{{ trigger.event.data.title }}"
 ```
 
-The `trigger.event.data` variable contains at least the following keys, there might be more depending on the data the configured feed is providing.
+`trigger.event.data` 变量至少包含以下键，根据所配置订阅源提供的数据，可能还会有更多键。
 
-| Key | Description |
+| 键 | 描述 |
 | --- | --- |
-| `trigger.event.data.link` | The URL to this feed entry. |
-| `trigger.event.data.title` | The title of this feed entry. |
-| `trigger.event.data.description` | The description of this feed entry. |
-| `trigger.event.data.content` | The content of this feed entry. |
+| `trigger.event.data.link` | 此订阅源条目的 URL。 |
+| `trigger.event.data.title` | 此订阅源条目的标题。 |
+| `trigger.event.data.description` | 此订阅源条目的描述。 |
+| `trigger.event.data.content` | 此订阅源条目的内容。 |
 
-### Event entity
+### 事件实体
 
-An {% term "Event entity" %} entity will be created for each configured feed which always represents the latest entry of the feed.
+每个已配置的订阅源都会创建一个{% term "Event entity" %}实体，它始终代表该订阅源的最新条目。
 
-### Video tutorial
+### 视频教程
 
-This video tutorial explains how to set up the feedreader and show a list of news feed items on your dashboard in Home Assistant.
+此视频教程讲解了如何设置订阅源阅读器，并在 Home Assistant 的仪表盘上显示新闻订阅源条目列表。
 
 <lite-youtube videoid="wqmLnjWQ4eY" videotitle="Show RSS News feeds on your Dashboard in Home Assistant!" posterquality="maxresdefault"></lite-youtube>
 
-### Event listener
+### 事件监听器
 
-For more advanced use cases, a custom integration registering to the `feedreader` {% term Event %} type could be used instead:
+对于更高级的用例，可以改用一个注册到 `feedreader` {% term Event %} 类型的自定义集成：
 
 ```python
 EVENT_FEEDREADER = "feedreader"
 hass.bus.listen(EVENT_FEEDREADER, event_listener)
 ```
 
-To get started developing custom integrations, please refer to the [developers](/developers) documentation
+要开始开发自定义集成，请参阅[开发者](/developers)文档。
 
-### Other examples
+### 其他示例
 
-For a drop in packaged complete example of Feedreader, you can use the [PodCast notifier](https://github.com/CCOSTAN/Home-AssistantConfig/blob/22c19375ac5dcb49e0648aa16c431537407aa5e4/config/packages/hasspodcast.yaml).
+如需一个开箱即用的 Feedreader 完整打包示例，你可以使用 [PodCast notifier](https://github.com/CCOSTAN/Home-AssistantConfig/blob/22c19375ac5dcb49e0648aa16c431537407aa5e4/config/packages/hasspodcast.yaml)。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

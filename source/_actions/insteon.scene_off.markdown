@@ -1,41 +1,41 @@
 ---
-title: "Scene off"
+title: "场景关闭"
 action: insteon.scene_off
 domain: insteon
-description: "Triggers an Insteon scene to turn off."
+description: "触发 Insteon 场景将其关闭。"
 related_actions:
   - insteon.scene_on
 ---
 
-The **Insteon: Scene off** action triggers an Insteon scene to turn off. An Insteon scene is a grouping of devices that respond together, identified by a group or scene number.
+**Insteon: Scene off**（场景关闭）动作会触发一个 Insteon 场景将其关闭。Insteon 场景是一组会一起响应的设备，由组号或场景号标识。
 
-This is useful when you want an automation to deactivate a scene that is stored on your Insteon devices, so all the linked devices switch off at once without Home Assistant controlling each one individually.
+当您希望某个自动化去停用存储在 Insteon 设备上的场景时，这会非常有用，这样所有关联的设备会同时关闭，而无需 Home Assistant 逐个控制。
 
 {% include actions/ui_header.md %}
 
-To turn off an Insteon scene from an automation or a script:
+要从自动化或脚本中关闭一个 Insteon 场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Insteon: Scene off**.
-6. Enter the **Group** number of the scene to turn off.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Insteon: Scene off**。
+6. 输入要关闭的场景的 **组** 号。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Group:
-  description: The Insteon group or scene number to turn off.
+  description: 要关闭的 Insteon 组号或场景号。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `insteon.scene_off`. A basic example looks like this:
+在 YAML 中，此动作写作 `insteon.scene_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,14 +44,14 @@ action: |
     group: 25
 {% endexample %}
 
-This turns off Insteon scene 25.
+这会关闭 Insteon 场景 25。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 group:
   description: >
-    The Insteon group or scene number to turn off.
+    要关闭的 Insteon 组号或场景号。
   required: true
   type: integer
 {% endoptions_yaml %}

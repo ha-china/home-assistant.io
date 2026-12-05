@@ -1,40 +1,40 @@
 ---
-title: Reset accessory
+title: 重置配件
 action: homekit.reset_accessory
 domain: homekit
-description: "Resets a HomeKit accessory."
+description: "重置某个 HomeKit 配件。"
 related_actions:
   - homekit.reload
   - homekit.unpair
 ---
 
-The **HomeKit Bridge: Reset accessory** action resets one or more HomeKit accessories whose configuration may have changed. The accessory behaves as if it's being set up for the first time, so you need to restore its name, group, room, scene, and automation settings afterward.
+**HomeKit Bridge: Reset accessory** 动作会重置一个或多个配置可能已发生变化的 HomeKit 配件。该配件的行为就像首次被设置一样，因此之后你需要恢复其名称、分组、房间、场景和自动化设置。
 
-This is useful after changing a media player's device class to `tv`, linking a battery sensor, or whenever Home Assistant adds support for new HomeKit features to existing entities.
+这在将媒体播放器的设备类别更改为 `tv`、关联电池传感器，或 Home Assistant 为现有实体新增了对 HomeKit 新功能的支持时非常有用。
 
 {% include actions/ui_header.md %}
 
-To reset an accessory from an automation or a script:
+要从自动化或脚本中重置配件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomeKit Bridge: Reset accessory**.
-6. Select the **Entity** to reset.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建** 来开始新建一个。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **HomeKit Bridge: Reset accessory**。
+6. 选择要重置的 **实体**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The entity, or entities, to reset.
+  description: 要重置的一个或多个实体。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homekit.reset_accessory`:
+在 YAML 中，将此动作引用为 `homekit.reset_accessory`：
 
 {% example %}
 action: |
@@ -43,22 +43,22 @@ action: |
     entity_id: media_player.living_room_tv
 {% endexample %}
 
-This resets the HomeKit accessory for the given entity.
+这会重置给定实体的 HomeKit 配件。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The entity ID, or list of entity IDs, of the accessories to reset.
+    要重置的配件的一个实体 ID，或实体 ID 列表。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- After a reset, the accessory behaves as if it's set up for the first time. You need to restore its name, group, room, scene, and automation settings.
-- On earlier versions of Home Assistant, you can reset accessories by removing the entity from HomeKit through the filter and then adding it back.
+- 重置后，配件的行为就像首次被设置一样。你需要恢复其名称、分组、房间、场景和自动化设置。
+- 在较旧版本的 Home Assistant 中，你可以通过筛选器从 HomeKit 中移除实体，然后再将其添加回来，从而重置配件。
 
 {% include actions/try_it.md %}
 

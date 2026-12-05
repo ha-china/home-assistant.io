@@ -1,40 +1,40 @@
 ---
-title: "Dismiss message"
+title: "关闭消息"
 action: html5.dismiss_message
 domain: html5
-description: "Dismiss a message."
+description: "关闭一条消息。"
 since: "2026.5"
 related_actions:
   - html5.send_message
   - notify.send_message
 ---
 
-The **HTML5 Push Notifications: Dismiss message** action removes messages previously delivered via HTML5 Push Notifications.
+**HTML5 Push Notifications: Dismiss message** 动作会移除之前通过 HTML5 推送通知发送的消息。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HTML5 Push Notifications: Dismiss message**.
-6. Under **Targets**, select the device to dismiss the message from (see [Targets](#targets)).
-7. _Optional_: under **Tag**, enter the tag of the message you want to dismiss.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **HTML5 Push Notifications: Dismiss message**。
+6. 在 **Targets** 下，选择要从中关闭消息的设备（参见 [Targets](#targets)）。
+7. _可选_：在 **Tag** 下，输入您要关闭的消息的标签。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Tag:
-  description: The tag of the notifications to dismiss. If not specified, all notifications to the selected devices will be dismissed.
+  description: 要关闭的通知的标签。如果未指定，将关闭发送到所选设备的所有通知。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `html5.dismiss_message`. A basic example looks like this:
+在 YAML 中，此动作引用为 `html5.dismiss_message`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,12 +45,12 @@ action: |
     tag: "message-group-1"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 tag:
   description: >
-    The tag of the notifications to dismiss. If not specified, all notifications to the selected devices will be dismissed.
+    要关闭的通知的标签。如果未指定，将关闭发送到所选设备的所有通知。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -61,14 +61,14 @@ tag:
 
 {% include actions/more_examples.md %}
 
-### Automation: dismiss notification when motion is cleared
+### 自动化：当移动检测解除时关闭通知
 
-When motion in the backyard is cleared, a previously sent motion-detected notification is automatically dismissed.
+当后院的移动检测解除时，之前发送的检测到移动的通知会被自动关闭。
 
-- **Trigger**: Motion cleared
-  - **Target**: Backyard area
-- **Action**: HTML5 Push Notifications: Dismiss message
-  - **Target**: My Desktop `notify.my_desktop`
+- **触发器**：移动检测解除
+  - **目标**：后院区域
+- **动作**：HTML5 Push Notifications: Dismiss message
+  - **目标**：My Desktop `notify.my_desktop`
 
 {% example %}
 automation: |

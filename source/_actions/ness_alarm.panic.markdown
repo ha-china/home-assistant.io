@@ -1,41 +1,41 @@
 ---
-title: "Panic"
+title: "紧急报警"
 action: ness_alarm.panic
 domain: ness_alarm
-description: "Triggers a panic alarm on the Ness alarm panel."
+description: "在 Ness 报警面板上触发紧急报警。"
 related_actions:
   - ness_alarm.aux
 ---
 
-The **Ness Alarm: Panic** action triggers a panic alarm on your Ness alarm panel, using a user code.
+**Ness Alarm: Panic** 动作会使用用户码在您的 Ness 报警面板上触发紧急报警。
 
-This is handy when you want a fast way to raise the alarm, for example from a dashboard button or a wall-mounted tablet during an emergency.
+当您需要一种快速触发报警的方式时，这非常实用，例如在紧急情况下通过仪表盘按钮或壁挂式平板电脑触发。
 
 {% include actions/ui_header.md %}
 
-To trigger a panic alarm from an automation or a script:
+要从自动化或脚本中触发紧急报警：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Ness Alarm: Panic**.
-6. Enter the user **Code** to trigger the panic alarm.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Ness Alarm: Panic**。
+6. 输入用于触发紧急报警的用户 **码**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Code:
-  description: The user code to trigger the panic alarm.
+  description: 用于触发紧急报警的用户码。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ness_alarm.panic`. A basic example looks like this:
+在 YAML 中，此动作写作 `ness_alarm.panic`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,14 +44,14 @@ action: |
     code: "1234"
 {% endexample %}
 
-This triggers a panic alarm on the panel.
+这会在报警面板上触发紧急报警。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The user code to trigger the panic alarm.
+    用于触发紧急报警的用户码。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -60,15 +60,15 @@ code:
 
 {% include actions/more_examples.md %}
 
-### Automation: trigger panic from a button
+### 自动化：通过按钮触发紧急报警
 
-When a dashboard button is pressed, trigger a panic alarm on the panel.
+当仪表盘按钮被按下时，在报警面板上触发紧急报警。
 
-- **Trigger**: State changed
-  - **Entity**: Panic helper
-- **Action**: Ness Alarm: Panic
+- **触发器**：状态改变
+  - **实体**：Panic 辅助元素
+- **动作**：Ness Alarm: Panic
 
-{% details "YAML example for triggering panic from a button" %}
+{% details "通过按钮触发紧急报警的 YAML 示例" %}
 
 {% example %}
 automation: |

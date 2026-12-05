@@ -1,48 +1,48 @@
 ---
-title: "Enable Climate React"
+title: "启用 Climate React"
 action: sensibo.enable_climate_react
 domain: sensibo
-description: "Enables and configures Climate React on a Sensibo climate device."
+description: "在 Sensibo 空调设备上启用并配置 Climate React。"
 related_actions:
   - sensibo.get_device_capabilities
   - sensibo.full_state
 ---
 
-Use this action to enable and configure Climate React on a Sensibo climate device. Climate React automatically switches the device to a state you define when the temperature, feels-like temperature, or humidity crosses a threshold you set.
+使用此动作在 Sensibo 空调设备上启用并配置 Climate React。当温度、体感温度或湿度超过您设定的阈值时，Climate React 会自动将设备切换到您定义的状态。
 
-Enabling this action also turns Climate React on. The high and low states must match what the Sensibo API expects exactly, so the first time, it is easiest to configure Climate React in the Sensibo app. Use the [Get device mode capabilities](/actions/sensibo.get_device_capabilities/) action to find the valid values for your device.
+启用此动作的同时也会开启 Climate React。高状态和低状态必须与 Sensibo API 期望的格式完全一致，因此第一次配置时，最简单的方法是在 Sensibo 应用中配置 Climate React。使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 
 {% include actions/ui_header.md %}
 
-To enable Climate React from an automation or a script:
+要从自动化或脚本中启用 Climate React：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sensibo climate device.
-6. From the actions shown for that target, under **Sensibo**, select **Enable Climate React**.
-7. Set the thresholds, the states, and the trigger type.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择您要控制的内容。在 **按目标** 下（参见[目标](#targets)），选择 Sensibo 空调设备。
+6. 在该目标显示的动作中，在 **Sensibo** 下，选择 **启用 Climate React**。
+7. 设置阈值、状态和触发类型。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Threshold high:
-  description: The value above which the high state is applied.
+  description: 超过该值时应用高状态。
 State high threshold:
-  description: The full state to apply when the value goes above the high threshold.
+  description: 当值超过高阈值时应用的完整状态。
 Threshold low:
-  description: The value below which the low state is applied.
+  description: 低于该值时应用低状态。
 State low threshold:
-  description: The full state to apply when the value goes below the low threshold.
+  description: 当值低于低阈值时应用的完整状态。
 Trigger type:
-  description: What to react to, either temperature, feels-like temperature, or humidity.
+  description: 要响应的内容，可以是温度、体感温度或湿度。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sensibo.enable_climate_react`. A basic example looks like this:
+在 YAML 中，此动作引用为 `sensibo.enable_climate_react`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -73,36 +73,36 @@ action: |
     smart_type: temperature
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 high_temperature_threshold:
-  description: The value above which the high state is applied.
+  description: 超过该值时应用高状态。
   required: true
   type: float
 high_temperature_state:
-  description: The full state to apply when the value goes above the high threshold.
+  description: 当值超过高阈值时应用的完整状态。
   required: true
   type: map
 low_temperature_threshold:
-  description: The value below which the low state is applied.
+  description: 低于该值时应用低状态。
   required: true
   type: float
 low_temperature_state:
-  description: The full state to apply when the value goes below the low threshold.
+  description: 当值低于低阈值时应用的完整状态。
   required: true
   type: map
 smart_type:
-  description: What to react to. Choose from temperature, feelslike, or humidity.
+  description: 要响应的内容。可选择 temperature、feelslike 或 humidity。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Good to know
+## 须知
 
-- The high and low states are full states. A full state looks like this:
+- 高状态和低状态是完整状态。完整状态如下所示：
 
   ```yaml
   on: true
@@ -115,7 +115,7 @@ smart_type:
   light: "on"
   ```
 
-- All values are case-sensitive and must match what the Sensibo API expects. Use the [Get device mode capabilities](/actions/sensibo.get_device_capabilities/) action to find the valid values for your device.
+- 所有值均区分大小写，必须与 Sensibo API 期望的值一致。使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 
 {% include actions/try_it.md %}
 

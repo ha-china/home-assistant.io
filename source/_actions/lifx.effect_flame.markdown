@@ -1,8 +1,8 @@
 ---
-title: "Flame effect"
+title: "火焰效果"
 action: lifx.effect_flame
 domain: lifx
-description: "Start the firmware-based Flame effect on a matrix LIFX light, such as the LIFX Tile or Candle."
+description: "在矩阵型 LIFX 灯（如 LIFX Tile 或 Candle）上启动基于固件的火焰效果。"
 related_actions:
   - lifx.effect_morph
   - lifx.effect_sky
@@ -10,37 +10,37 @@ related_actions:
   - lifx.effect_stop
 ---
 
-Use this action to start the firmware-based Flame effect on a matrix LIFX light, such as the LIFX Tile or Candle. The effect animates a warm, flickering flame across the light, which makes it a nice fit for a mantelpiece, a dinner table, or a cozy corner of a room.
+使用此动作在矩阵型 LIFX 灯（如 LIFX Tile 或 Candle）上启动基于固件的火焰效果。该效果会让温暖、摇曳的火焰在灯上流动，非常适合壁炉架、餐桌或房间里的温馨角落。
 
-The Flame effect runs on the light itself, so it keeps going even if Home Assistant restarts. To stop it, use [Stop effect](/actions/lifx.effect_stop/).
+火焰效果在灯本身上运行，因此即使 Home Assistant 重启，效果也会继续。要停止效果，请使用[停止效果](/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
-To start the Flame effect from an automation or a script:
+要从自动化或脚本中启动火焰效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Flame effect**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Set **Speed** to control how quickly the flames move. Lower values make a livelier flame, higher values a slower one.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LIFX: Flame effect**。
+6. 选择您要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您的 LIFX 灯所在的区域（如客厅或卧室）。您也可以选择楼层、设备、特定实体或标签。
+7. 设置 **Speed** 以控制火焰移动的速度。数值越小，火焰越活跃；数值越大，火焰越缓慢。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Speed:
-  description: How long, in seconds, one complete animation cycle takes. Choose a whole number between 1 and 25. Defaults to 3 seconds.
+  description: 一次完整动画循环所需的时长（以秒为单位）。请选择 1 到 25 之间的整数。默认为 3 秒。
   required: false
 Power on:
-  description: Turn this off to leave lights that are currently off untouched. On by default.
+  description: 关闭此项可保持当前处于关闭状态的灯不被改动。默认开启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.effect_flame`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lifx.effect_flame`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,18 +51,18 @@ action: |
     speed: 5
 {% endexample %}
 
-This starts a slow, gentle flame on the mantel candle, taking five seconds for one complete cycle.
+这会在壁炉架蜡烛上启动缓慢、柔和的火焰，一次完整循环需要五秒钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
-  description: How long, in seconds, one complete animation cycle takes. Accepts a whole number between 1 and 25.
+  description: 一次完整动画循环所需的时长（以秒为单位）。接受 1 到 25 之间的整数。
   required: false
   type: integer
   default: 3
 power_on:
-  description: Set to false to leave lights that are currently off untouched.
+  description: 设置为 false 可保持当前处于关闭状态的灯不被改动。
   required: false
   type: boolean
   default: true
@@ -70,27 +70,27 @@ power_on:
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 注意事项
 
-- Only matrix lights run the Flame effect. That means the LIFX Tile, Candle, Path, Spot, Tube, Luna, Mirror, and Ceiling. If your target also covers other LIFX lights, those lights are skipped and the rest of the action still runs.
-- When you target lights by entity and none of them is a LIFX light, the action fails with the message "The targets of action lifx.effect_flame include no LIFX light". If they include LIFX lights but no matrix light, it fails with "The targets of action lifx.effect_flame include no LIFX matrix light". When you target an area, floor, device, or label instead, lights the effect cannot run on are left alone and no error is returned.
-- The Flame effect uses its own built-in colors, so it has no theme or palette option. If you want to choose the colors yourself, use [Morph effect](/actions/lifx.effect_morph/) instead.
-- **Power on** is on by default, so a light that is off is turned on before the effect starts.
-- To stop the animation, use [Stop effect](/actions/lifx.effect_stop/).
-- You can also start this effect with default options by calling [Turn on light](/actions/light.turn_on/) with the effect set to `effect_flame`.
+- 只有矩阵型灯支持火焰效果，即 LIFX Tile、Candle、Path、Spot、Tube、Luna、Mirror 和 Ceiling。如果您的目标还包含其他 LIFX 灯，这些灯将被跳过，动作的其余部分仍会运行。
+- 当您按实体指定灯的目标，而其中没有 LIFX 灯时，动作会失败并显示消息 "The targets of action lifx.effect_flame include no LIFX light"。如果其中包含 LIFX 灯但没有矩阵型灯，则会失败并显示 "The targets of action lifx.effect_flame include no LIFX matrix light"。当您改为指定区域、楼层、设备或标签时，无法运行该效果的灯将保持原样，不会返回错误。
+- 火焰效果使用其自带的内置颜色，因此没有主题或调色板选项。如果您想自行选择颜色，请改用 [Morph 效果](/actions/lifx.effect_morph/)。
+- **Power on** 默认开启，因此处于关闭状态的灯会在效果开始前被打开。
+- 要停止动画，请使用[停止效果](/actions/lifx.effect_stop/)。
+- 您也可以通过调用[打开灯](/actions/light.turn_on/)并将效果设置为 `effect_flame`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: light a virtual candle at sunset
+### 自动化：日落时点亮虚拟蜡烛
 
-Start a gentle flame on the mantel candle every evening as the sun goes down.
+每天傍晚太阳落山时，在壁炉架蜡烛上启动柔和的火焰。
 
-- **Trigger**: Sunset
-- **Action**: LIFX: Flame effect
-  - **Target**: Mantel candle (`light.mantel_candle`)
-  - **Speed**: `6` seconds
+- **触发器**：日落
+- **动作**：LIFX: Flame effect
+  - **目标**：壁炉架蜡烛（`light.mantel_candle`）
+  - **速度**：`6` 秒
 
 {% example %}
 automation: |
@@ -105,18 +105,18 @@ automation: |
         speed: 6
 {% endexample %}
 
-### Automation: greet visitors after dark
+### 自动化：天黑后迎接访客
 
-When the front door opens after sunset, run a lively flame on the entryway tiles for one minute, then stop it.
+日落后当前门打开时，在玄关灯砖上运行活跃的火焰一分钟，然后停止。
 
-- **Trigger**: State changed
-  - **Entity**: Front door sensor
-  - **To**: Open
-- **Condition**: Sun is set
-- **Action**: LIFX: Flame effect
-  - **Target**: Entryway tiles (`light.entryway_tiles`)
-- **Action**: LIFX: Stop effect
-  - **Target**: Entryway tiles (`light.entryway_tiles`)
+- **触发器**：状态改变
+  - **实体**：前门传感器
+  - **到**：打开
+- **条件**：太阳已落山
+- **动作**：LIFX: Flame effect
+  - **目标**：玄关灯砖（`light.entryway_tiles`）
+- **动作**：LIFX: Stop effect
+  - **目标**：玄关灯砖（`light.entryway_tiles`）
 
 {% example %}
 automation: |

@@ -1,51 +1,51 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: rest_command.reload
 domain: rest_command
-description: "Reloads RESTful commands from the YAML configuration."
+description: "从 YAML 配置中重新加载 RESTful 命令。"
 related_actions:
   - homeassistant.reload_all
 ---
 
-Use this action to load your [RESTful commands](/integrations/rest_command/) again, without restarting Home Assistant. Run it after you change the `rest_command` section of your YAML configuration so the changes take effect right away.
+使用此动作重新加载您的 [RESTful 命令](/integrations/rest_command/)，无需重启 Home Assistant。在修改 YAML 配置中的 `rest_command` 部分后运行它，以便更改立即生效。
 
 {% include actions/ui_header.md %}
 
-To reload your RESTful commands from an automation or a script:
+要从自动化或脚本中重新加载您的 RESTful 命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **RESTful Command: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **RESTful Command: Reload**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rest_command.reload`. A basic example looks like this:
+在 YAML 中，此动作引用为 `rest_command.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: rest_command.reload
 {% endexample %}
 
-This reloads your RESTful commands from your YAML configuration.
+这会从您的 YAML 配置中重新加载 RESTful 命令。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Each RESTful command is its own action, like `rest_command.my_request`. Reloading removes the actions of commands you deleted from your configuration and adds the ones you added.
-- If your YAML configuration can't be loaded, nothing is reloaded and your current RESTful commands keep working. Check the logs to see what went wrong.
-- To reload everything in one step, use [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/).
+- 每个 RESTful 命令都是一个独立的动作，例如 `rest_command.my_request`。重新加载会移除您从配置中删除的命令的动作，并添加您新增的命令的动作。
+- 如果您的 YAML 配置无法加载，则不会重新加载任何内容，您当前的 RESTful 命令将继续正常工作。请查看日志以了解出了什么问题。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

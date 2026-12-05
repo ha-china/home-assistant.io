@@ -1,13 +1,13 @@
 ---
-description: Home Assistant Yellow provides hardware information for the hardware configuration page.
+description: Home Assistant Yellow 为硬件配置页面提供硬件信息。
 ha_release: 2022.7
 ha_domain: homeassistant_yellow
 ---
 
-The **Home Assistant Yellow** {% term integration %} provides hardware information for the hardware configuration page.
+**Home Assistant Yellow** {% term integration %}（集成）为硬件配置页面提供硬件信息。
 
-For documentation on the Home Assistant Yellow, please visit the [documentation](https://support.nabucasa.com/hc/categories/24734575925149).
+有关 Home Assistant Yellow 的文档，请访问[文档](https://support.nabucasa.com/hc/categories/24734575925149)。
 
-## Configuration
+## 配置
 
-This integration is not user configurable.
+此集成不支持用户配置。

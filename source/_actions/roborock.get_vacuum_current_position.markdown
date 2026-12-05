@@ -1,36 +1,36 @@
 ---
-title: "Get current position"
+title: "获取当前位置"
 action: roborock.get_vacuum_current_position
 domain: roborock
 response: required
-description: "Retrieves the current position of a Roborock vacuum."
+description: "获取 Roborock 扫地机器人的当前位置。"
 related_actions:
   - roborock.set_vacuum_goto_position
   - roborock.set_vacuum_zoned_cleaning
   - roborock.get_maps
 ---
 
-Use this action to retrieve the current position of a Roborock vacuum as X and Y coordinates.
+使用此动作获取 Roborock 扫地机器人的当前位置（以 X 和 Y 坐标表示）。
 
-This action does not move the vacuum.
+此动作不会移动扫地机器人。
 
 {% include actions/ui_header.md %}
 
-To get a vacuum's current position from an automation or a script:
+要从自动化或脚本中获取扫地机器人的当前位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Roborock vacuum whose position you want to retrieve.
-6. From the actions shown for that target, under **Roborock**, select **Get current position**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下（参见[目标](#targets)），选择您要获取其位置的 Roborock 扫地机器人。
+6. 在该目标显示的动作中，在 **Roborock** 下，选择 **Get current position**。
+7. 选择 **Save**。
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `roborock.get_vacuum_current_position`. A basic example looks like this:
+在 YAML 中，此动作写作 `roborock.get_vacuum_current_position`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,15 +40,15 @@ action: |
   response_variable: vacuum_position
 {% endexample %}
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/targets.md domain="vacuum" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the X and Y coordinates of the vacuum, keyed by entity ID:
+此动作返回扫地机器人的 X 和 Y 坐标，以实体 ID 为键：
 
 ```yaml
 vacuum.roborock_s7:
@@ -56,9 +56,9 @@ vacuum.roborock_s7:
   y: 25168
 ```
 
-## Good to know
+## 温馨提示
 
-- This is a cloud call meant for diagnostics, not for automations. Frequent requests can lead to rate limiting.
+- 这是一个用于诊断的云端调用，不适合用于自动化。频繁请求可能导致速率限制。
 
 {% include actions/stuck.md %}
 

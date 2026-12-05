@@ -1,38 +1,38 @@
 ---
-title: "Clean room"
+title: "清扫房间"
 action: sharkiq.clean_room
 domain: sharkiq
-description: "Cleans a specific user-defined room or set of rooms."
+description: "清扫用户指定的一个或多个特定房间。"
 ---
 
-The **Shark IQ: Clean room** action sends a Shark IQ robot vacuum to clean one or more specific rooms, instead of cleaning the whole home. The available rooms are the ones you have set up in the Shark Clean app.
+**Shark IQ: 清扫房间** 动作会让 Shark IQ 扫地机器人清扫一个或多个特定房间，而不是清扫整个家。可用房间是您在 Shark Clean 应用中设置的房间。
 
-Use this action if you want targeted cleanups. For example, create an automation to clean only the kitchen after dinner without running a full cleaning cycle.
+如果您想要定点清扫，可以使用此动作。例如，创建一个自动化，在晚餐后只清扫厨房，而无需运行完整的清扫流程。
 
 {% include actions/ui_header.md %}
 
-To clean specific rooms from an automation or a script:
+要在自动化或脚本中清扫特定房间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Shark IQ: Clean room**.
-6. Under **Targets**, choose the vacuum entities to control.
-7. Enter the **Rooms** to clean.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Shark IQ: 清扫房间**。
+6. 在 **目标** 下，选择要控制的扫地机器人实体。
+7. 输入要清扫的 **房间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Rooms:
-  description: The list of rooms to clean.
+  description: 要清扫的房间列表。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sharkiq.clean_room`. A basic example looks like this:
+在 YAML 中，此动作写作 `sharkiq.clean_room`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,38 +45,38 @@ action: |
       - "Living Room"
 {% endexample %}
 
-This sends the Shark IQ vacuum `vacuum.my_vacuum` to clean the entry and the living room.
+这会让 Shark IQ 扫地机器人 `vacuum.my_vacuum` 清扫玄关和客厅。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 rooms:
   description: >
-    The list of rooms to clean.
+    要清扫的房间列表。
   required: true
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="vacuum" %}
 
-## Good to know
+## 了解更多
 
-- Write each room name exactly as it appears in the Shark Clean app. To find the names Home Assistant understands, check the `Rooms` attribute of your Shark robot vacuum entity, for example in [Tools](/docs/tools/dev-tools/).
-- If you use the area selector in the UI, format the area names to match the names in the vacuum's `Rooms` attribute.
+- 每个房间名称的书写方式必须与 Shark Clean 应用中显示的完全一致。要查找 Home Assistant 能识别的名称，请查看您的 Shark 扫地机器人实体的 `Rooms` 属性，例如在[工具](/docs/tools/dev-tools/)中查看。
+- 如果您在 UI 中使用区域选择器，请将区域名称的格式设置为与扫地机器人 `Rooms` 属性中的名称一致。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clean the kitchen and dining room after dinner
+### 自动化：晚餐后清扫厨房和餐厅
 
-Create an automation that, after dinner, sends the vacuum only to the kitchen and dining room, skipping a full-home cycle.
+创建一个自动化，在晚餐后让扫地机器人只清扫厨房和餐厅，跳过全屋清扫流程。
 
-- **Trigger**: Time: 20:30
-- **Action**: Shark IQ: Clean room
-  - **Targets**: Kitchen and dining room
+- **触发器**：时间：20:30
+- **动作**：Shark IQ: 清扫房间
+  - **目标**：厨房和餐厅
 
-{% details "YAML example for cleaning specific rooms after dinner" %}
+{% details "晚餐后清扫特定房间的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,5 +1,5 @@
 ---
-description: Instructions on Imeon Inverter Integration for Imeon inverters with Home Assistant.
+description: 关于在 Home Assistant 中使用 Imeon Inverter 集成连接 Imeon 逆变器的说明。
 ha_release: 2025.5
 ha_domain: imeon_inverter
 related:
@@ -7,171 +7,171 @@ related:
   - title: Imeon Energy website
 ---
 
-The **Imeon Inverter** {% term integration %} will poll an [Imeon](https://imeon-energy.com/) solar inverter in Home Assistant.
+**Imeon Inverter** {% term integration %} 将在 Home Assistant 中轮询 [Imeon](https://imeon-energy.com/) 太阳能逆变器。
 
-## Prerequisites
+## 先决条件
 
-- The Imeon inverter must be connected to the local network.
-- [OS One](https://imeon-energy.com/os-one/) version must be **1.8.1.4** or higher.
-- *ModuleAPI* application must be activated on the OS One panel of your Imeon inverter.
-   - To do so, connect to **OS One** > **Applications** and by hovering over *ModuleAPI*, select **Activate**.
+- Imeon 逆变器必须连接到本地网络。
+- [OS One](https://imeon-energy.com/os-one/) 版本必须为 **1.8.1.4** 或更高。
+- 必须在 Imeon 逆变器的 OS One 面板上激活 *ModuleAPI* 应用程序。
+   - 为此，请连接到 **OS One** > **Applications**，将鼠标悬停在 *ModuleAPI* 上，然后选择 **Activate**。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Host:
-  description: "The hostname or IP address of your inverter. This field is not shown when Home Assistant discovered the inverter on your network."
-Username:
-  description: "The username of your OS One account."
-Password:
-  description: "The password of your OS One account."
+主机:
+  description: "逆变器的主机名或 IP 地址。当 Home Assistant 在网络中发现该逆变器时，不会显示此字段。"
+用户名:
+  description: "你的 OS One 账户的用户名。"
+密码:
+  description: "你的 OS One 账户的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-This document provides an overview of the sensors available in the Imeon Inverter integration and details their functionality, units, and purpose.
+本文档概述了 Imeon Inverter 集成中可用的传感器，并详细说明其功能、单位和用途。
 
-### Battery sensors
+### 电池传感器
 
-| Sensor key         | Description                                      | Unit |
+| 传感器键         | 描述                                      | 单位 |
 | ------------------ | ------------------------------------------------ | ---- |
-| `battery_power`    | Power currently used or supplied by the battery. | W    |
-| `battery_soc`      | State of charge of the battery.                  | %    |
-| `battery_status`   | Current status of the battery.                   | —    |
-| `battery_stored`   | Power stored in the battery.                     | W    |
-| `battery_consumed` | Power consumed from the battery.                 | W    |
+| `battery_power`    | 电池当前使用或提供的功率。 | W    |
+| `battery_soc`      | 电池的荷电状态。                  | %    |
+| `battery_status`   | 电池的当前状态。                   | —    |
+| `battery_stored`   | 电池中存储的功率。                     | W    |
+| `battery_consumed` | 从电池消耗的功率。                 | W    |
 
-### Grid sensors
+### 电网传感器
 
-| Sensor key        | Description                   | Unit |
+| 传感器键        | 描述                   | 单位 |
 | ----------------- | ----------------------------- | ---- |
-| `grid_current_l1` | Current on grid line 1.       | A    |
-| `grid_current_l2` | Current on grid line 2.       | A    |
-| `grid_current_l3` | Current on grid line 3.       | A    |
-| `grid_frequency`  | Frequency of the grid supply. | Hz   |
-| `grid_voltage_l1` | Voltage on grid line 1.       | V    |
-| `grid_voltage_l2` | Voltage on grid line 2.       | V    |
-| `grid_voltage_l3` | Voltage on grid line 3.       | V    |
+| `grid_current_l1` | 电网线路 1 上的电流。       | A    |
+| `grid_current_l2` | 电网线路 2 上的电流。       | A    |
+| `grid_current_l3` | 电网线路 3 上的电流。       | A    |
+| `grid_frequency`  | 电网供电频率。 | Hz   |
+| `grid_voltage_l1` | 电网线路 1 上的电压。       | V    |
+| `grid_voltage_l2` | 电网线路 2 上的电压。       | V    |
+| `grid_voltage_l3` | 电网线路 3 上的电压。       | V    |
 
-### AC input sensors
+### 交流输入传感器
 
-| Sensor key          | Description            | Unit |
+| 传感器键          | 描述            | 单位 |
 | ------------------- | ---------------------- | ---- |
-| `input_power_l1`    | Power input on line 1. | W    |
-| `input_power_l2`    | Power input on line 2. | W    |
-| `input_power_l3`    | Power input on line 3. | W    |
-| `input_power_total` | Total power input.     | W    |
+| `input_power_l1`    | 线路 1 的输入功率。 | W    |
+| `input_power_l2`    | 线路 2 的输入功率。 | W    |
+| `input_power_l3`    | 线路 3 的输入功率。 | W    |
+| `input_power_total` | 总输入功率。     | W    |
 
-### Inverter settings sensors
+### 逆变器设置传感器
 
-| Sensor key                        | Description                           | Unit |
+| 传感器键                        | 描述                           | 单位 |
 | --------------------------------- | ------------------------------------- | ---- |
-| `inverter_charging_current_limit` | Charging current limit of inverter.   | A    |
-| `inverter_injection_power_limit`  | Power injection limit of inverter.    | W    |
-| `manager_inverter_state`          | Current state of the inverter (enum). | —    |
+| `inverter_charging_current_limit` | 逆变器的充电电流限制。   | A    |
+| `inverter_injection_power_limit`  | 逆变器的注入功率限制。    | W    |
+| `manager_inverter_state`          | 逆变器的当前状态（枚举）。 | —    |
 
-### Inverter setting select
+### 逆变器设置选择
 
-| Select key              | Description                                   | Unit |
+| 选择键              | 描述                                   | 单位 |
 | ----------------------- | --------------------------------------------- | ---- |
-| `manager_inverter_mode` | View or change the inverter operating mode.   | —    |
+| `manager_inverter_mode` | 查看或更改逆变器运行模式。   | —    |
 
-### Meter sensors
+### 电表传感器
 
-| Sensor key    | Description                      | Unit |
+| 传感器键    | 描述                      | 单位 |
 | ------------- | -------------------------------- | ---- |
-| `meter_power` | Current measured power by meter. | W    |
+| `meter_power` | 电表当前测得的功率。 | W    |
 
-### AC output sensors
+### 交流输出传感器
 
-| Sensor key           | Description               | Unit |
+| 传感器键           | 描述               | 单位 |
 | -------------------- | ------------------------- | ---- |
-| `output_current_l1`  | Output current on line 1. | A    |
-| `output_current_l2`  | Output current on line 2. | A    |
-| `output_current_l3`  | Output current on line 3. | A    |
-| `output_frequency`   | Frequency of the output.  | Hz   |
-| `output_power_l1`    | Output power on line 1.   | W    |
-| `output_power_l2`    | Output power on line 2.   | W    |
-| `output_power_l3`    | Output power on line 3.   | W    |
-| `output_power_total` | Total output power.       | W    |
-| `output_voltage_l1`  | Output voltage on line 1. | V    |
-| `output_voltage_l2`  | Output voltage on line 2. | V    |
-| `output_voltage_l3`  | Output voltage on line 3. | V    |
+| `output_current_l1`  | 线路 1 的输出电流。 | A    |
+| `output_current_l2`  | 线路 2 的输出电流。 | A    |
+| `output_current_l3`  | 线路 3 的输出电流。 | A    |
+| `output_frequency`   | 输出频率。  | Hz   |
+| `output_power_l1`    | 线路 1 的输出功率。   | W    |
+| `output_power_l2`    | 线路 2 的输出功率。   | W    |
+| `output_power_l3`    | 线路 3 的输出功率。   | W    |
+| `output_power_total` | 总输出功率。       | W    |
+| `output_voltage_l1`  | 线路 1 的输出电压。 | V    |
+| `output_voltage_l2`  | 线路 2 的输出电压。 | V    |
+| `output_voltage_l3`  | 线路 3 的输出电压。 | V    |
 
-### Solar panel sensors
+### 太阳能板传感器
 
-| Sensor key       | Description                     | Unit |
+| 传感器键       | 描述                     | 单位 |
 | ---------------- | ------------------------------- | ---- |
-| `pv_consumed`    | Power from PV consumed locally. | W    |
-| `pv_injected`    | Power from PV injected to grid. | W    |
-| `pv_power_1`     | Power from PV string 1.         | W    |
-| `pv_power_2`     | Power from PV string 2.         | W    |
-| `pv_power_total` | Total PV power production.      | W    |
+| `pv_consumed`    | 本地消耗的光伏功率。 | W    |
+| `pv_injected`    | 注入电网的光伏功率。 | W    |
+| `pv_power_1`     | 光伏组串 1 的功率。         | W    |
+| `pv_power_2`     | 光伏组串 2 的功率。         | W    |
+| `pv_power_total` | 光伏总发电功率。      | W    |
 
-### Temperature sensors
+### 温度传感器
 
-| Sensor key                   | Description                        | Unit |
+| 传感器键                   | 描述                        | 单位 |
 | ---------------------------- | ---------------------------------- | ---- |
-| `temp_air_temperature`       | Ambient air temperature.           | °C   |
-| `temp_component_temperature` | Temperature of inverter component. | °C   |
+| `temp_air_temperature`       | 环境空气温度。           | °C   |
+| `temp_component_temperature` | 逆变器组件温度。 | °C   |
 
-### Monitoring sensors (last 24 hours)
+### 监控传感器（过去 24 小时）
 
-| Sensor key                    | Description                  | Unit |
+| 传感器键                    | 描述                  | 单位 |
 | ----------------------------- | ---------------------------- | ---- |
-| `monitoring_self_produced`    | Power self-produced.         | W    |
-| `monitoring_self_consumption` | Self-consumption percentage. | %    |
-| `monitoring_self_sufficiency` | Self-sufficiency percentage. | %    |
+| `monitoring_self_produced`    | 自发自用功率。         | W    |
+| `monitoring_self_consumption` | 自用率百分比。 | %    |
+| `monitoring_self_sufficiency` | 自给自足率百分比。 | %    |
 
-### Monitoring sensors (instant minute data)
+### 监控传感器（即时分钟数据）
 
-| Sensor key                               | Description                  | Unit |
+| 传感器键                               | 描述                  | 单位 |
 | ---------------------------------------- | ---------------------------- | ---- |
-| `monitoring_minute_building_consumption` | Building power consumption.  | W    |
-| `monitoring_minute_grid_consumption`     | Grid power consumption.      | W    |
-| `monitoring_minute_grid_injection`       | Power injected to grid.      | W    |
-| `monitoring_minute_grid_power_flow`      | Net power flow to/from grid. | W    |
-| `monitoring_minute_solar_production`     | Solar production power.      | W    |
+| `monitoring_minute_building_consumption` | 建筑用电功率。  | W    |
+| `monitoring_minute_grid_consumption`     | 电网用电功率。      | W    |
+| `monitoring_minute_grid_injection`       | 注入电网的功率。      | W    |
+| `monitoring_minute_grid_power_flow`      | 与电网之间的净功率流。 | W    |
+| `monitoring_minute_solar_production`     | 太阳能发电功率。      | W    |
 
-### Timeline sensor
+### 时间线传感器
 
-| Sensor key          | Description              | Unit |
+| 传感器键          | 描述              | 单位 |
 | ------------------- | ------------------------ | ---- |
-| `timeline_type_msg` | Current timeline status. | —    |
+| `timeline_type_msg` | 当前时间线状态。 | —    |
 
-### Daily energy counters (made for the Home Assistant energy panel)
+### 每日电能计数器（为 Home Assistant 能源面板而设）
 
-| Sensor key                    | Description                         | Unit |
+| 传感器键                    | 描述                         | 单位 |
 | ----------------------------- | ----------------------------------- | ---- |
-| `energy_pv`                   | Energy produced by PV today.        | Wh   |
-| `energy_grid_injected`        | Energy injected to grid today.      | Wh   |
-| `energy_grid_consumed`        | Energy consumed from grid today.    | Wh   |
-| `energy_building_consumption` | Energy building consumption today.  | Wh   |
-| `energy_battery_stored`       | Energy stored in battery today.     | Wh   |
-| `energy_battery_consumed`     | Energy consumed from battery today. | Wh   |
+| `energy_pv`                   | 今日光伏发电量。        | Wh   |
+| `energy_grid_injected`        | 今日注入电网的电量。      | Wh   |
+| `energy_grid_consumed`        | 今日从电网消耗的电量。    | Wh   |
+| `energy_building_consumption` | 今日建筑用电量。  | Wh   |
+| `energy_battery_stored`       | 今日电池存储的电量。     | Wh   |
+| `energy_battery_consumed`     | 今日从电池消耗的电量。 | Wh   |
 
-### Forecast
+### 预测
 
-| Sensor key                      | Description                                             | Unit |
+| 传感器键                      | 描述                                             | 单位 |
 | ------------------------------- | ------------------------------------------------------- | ---- |
-| `forecast_cons_remaining_today` | Forecast of the remaining energy consumption for today. | Wh   |
-| `forecast_prod_remaining_today` | Forecast of the remaining energy production for today.  | Wh   |
+| `forecast_cons_remaining_today` | 今日剩余用电量预测。 | Wh   |
+| `forecast_prod_remaining_today` | 今日剩余发电量预测。  | Wh   |
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the inverter every 60 seconds.
+该集成每 60 秒{% term polling polls %}逆变器一次。
 
-## Troubleshooting
+## 故障排除
 
-### What is my domain name?
+### 我的域名是什么？
 
-The domain name is the internal name given to your inverter by Home Assistant. It's based on the initial name you gave to your device, albeit formatted to avoid internal issues.
+域名是 Home Assistant 为你的逆变器指定的内部名称。它基于你最初为设备指定的名称，但经过格式化以避免内部问题。
 
-- A name such as `Imeon Inverter number 57` would give you a domain name of `imeon_inverter_number_57`.
-- If you're still struggling to find the domain name, check the internal name of the entities under the device. The name of each variable is `DOMAIN_variable-name`, for example `neo_110_inverter_software_version` tells us the domain name is `neo_110`.
+- 例如，名称 `Imeon Inverter number 57` 会生成域名 `imeon_inverter_number_57`。
+- 如果仍然找不到域名，请检查设备下实体的内部名称。每个变量的名称为 `DOMAIN_variable-name`，例如 `neo_110_inverter_software_version` 表明域名为 `neo_110`。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

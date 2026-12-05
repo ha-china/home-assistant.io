@@ -1,615 +1,612 @@
 ---
-description: Instructions on how to integrate Compit devices within Home Assistant.
+description: 在 Home Assistant 中集成 Compit 设备的说明。
 ha_release: '2025.10'
 ha_domain: compit
 ---
 
-The **Compit** {% term integration %} allows you to integrate air conditioning, ventilation, and heating controllers with Home Assistant. You need a Compit iNext account, which you can set up at [inext.compit.pl](https://inext.compit.pl).
+**Compit** {% term integration %} 集成可将空调、通风和供暖控制器集成到 Home Assistant 中。你需要一个 Compit iNext 账户，可在 [inext.compit.pl](https://inext.compit.pl) 注册。
 
-## Prerequisites
+## 前提条件
 
-1. Create an account on [inext.compit.pl](https://inext.compit.pl).
-2. Configure your Compit devices in your account.
+1. 在 [inext.compit.pl](https://inext.compit.pl) 上创建账户。
+2. 在账户中配置你的 Compit 设备。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-    description: "The username of your Compit iNext account."
+    description: "你的 Compit iNext 账户的用户名。"
 Password:
-    description: "The password of your Compit iNext account."
+    description: "你的 Compit iNext 账户的密码。"
 {% endconfiguration_basic %}
 
-## Supported devices
+## 支持的设备
 
-This integration supports most of Compit device models across thermostats, controllers, and sensors.
+此集成支持大多数 Compit 设备型号，涵盖温控器、控制器和传感器。
 
-### Thermostats
+### 温控器
 
-- [Nano Color](https://compit.pl/produkty/termostaty-pokojowe/8-termostat-pokojowy-nano-color.html?ic=1) – Room thermostat
-- [Nano Color 2](https://compit.pl/produkty/termostaty-pokojowe/88-termostat-pokojowy-nano-color-2.html?ic=1) – Room thermostat
-- [Nano One](https://compit.pl/produkty/termostaty-pokojowe/24-termostat-pokojowy-nano-one.html?ic=1) – Room thermostat
+- [Nano Color](https://compit.pl/produkty/termostaty-pokojowe/8-termostat-pokojowy-nano-color.html?ic=1) – 室内温控器
+- [Nano Color 2](https://compit.pl/produkty/termostaty-pokojowe/88-termostat-pokojowy-nano-color-2.html?ic=1) – 室内温控器
+- [Nano One](https://compit.pl/produkty/termostaty-pokojowe/24-termostat-pokojowy-nano-one.html?ic=1) – 室内温控器
 
-### Controllers
+### 控制器
 
-- [AF-1](https://compit.pl/produkty/osprzet/91-af-1.html?ic=1) – Anti-freeze system
-- [BioMax742](https://compit.pl/dokumenty-do-pobrania/sterowniki-do-kot%C5%82%C3%B2w-dokumenty-do-pobrania/category/50-sterownik-kot%C5%82a-pelletowego-biomax-742.html?download=90:sterownik-kot%C5%82a-pelletowego-biomax-742-wersja-u7) – Pellet boiler controller
-- [BioMax775](https://compit.pl/dokumenty-do-pobrania/sterowniki-do-kot%C5%82%C3%B3w-dokumenty-do-pobrania/category/126-sterownik-kotla-pelletowego-biomax-775.html?download=313:sterownik-kotla-pelletowego-biomax-775-wersja-7), BioMax772 – Pellet boiler controllers
-- [BWC310](https://compit.pl/produkty/sterowniki-ogrzewania-podlogowego/40-sterownik-ogrzewania-podlogowego-l2.html?ic=1) – Mixing valve controller
-- [COMBO](https://compit.pl/produkty/osprzet/92-combo.html?ic=1) – Combo module
-- [EL750](https://compit.pl/produkty/sterowniki-do-kotlow/73-sterownik-kotla-elektrycznego-el750-1.html?ic=1) – Electric boiler controller
-- [L2](https://compit.pl/produkty/sterowniki-ogrzewania-podlogowego/40-sterownik-ogrzewania-podlogowego-l2.html?ic=1) – Floor heating controller
-- [R350.CWU](https://compit.pl/produkty/sterowniki-uniwerslane/78-sterownik-do-podgrzewania-wody-r350-cwu.html?ic=1) – Universal controller
-- [R350 T3](https://compit.pl/produkty/sterowniki-instalacji/42-dwustopniowy-sterownik-temperatury-regulator-pi-regulator-krokowy-sterowanie-3-punktowe-r350-07.html?ic=1) – Universal controller
-- [R350.M](https://compit.pl/produkty/sterowniki-uniwerslane/85-pogodowy-regulator-temperatury-obiegu-grzewczego-z-mieszaczem-r350m.html?ic=1) – Universal controller
-- [R377B](https://compit.pl/produkty/sterowniki-pomp-ciepla/86-sterownik-kaskady-pomp-ciepla-r377-wersja-2.html) – Heat pump cascade controller 
-- [R470](https://compit.pl/produkty/sterowniki-pomp-ciepla/10-sterownik-pompy-ciepla-r470-one.html?ic=1), R480 – Heat pump controllers
-- [R490](https://compit.pl/produkty/sterowniki-pomp-ciepla/12-sterownik-pompy-ciepla-R490-one.html?ic=1) – Heat pump controller
-- [R770RS](https://compit.pl/produkty/sterowniki-do-kotlow/83-pogodowy-regulator-kotla-retortowego-i-instalacji-grzewczej-r771-2.html?ic=1), [R771RS](https://compit.pl/produkty/sterowniki-do-kotlow/83-pogodowy-regulator-kotla-retortowego-i-instalacji-grzewczej-r771-2.html?ic=1) – Boiler controllers
-- [R810](https://compit.pl/produkty/sterowniki-instalacji/43-pogodowy-regulator-temperatury-obiegu-grzewczego-r810.html?ic=1) – Heating circuit controller
-- [R900](https://compit.pl/produkty/sterowniki-pomp-ciepla/89-r900.html?ic=1) – Heat pump controller
-- [SolarComp951](https://compit.pl/produkty/regulatory-solarne/22-sterownik-ukladu-solarnego-solarcomp-951.html) – Solar system controller
-- [SolarComp971](https://compit.pl/produkty/regulatory-solarne/23-sterownik-ukladu-solarnego-z-pwm-solarcomp-971.html) – Solar system controller
-- [SolarComp971C](https://compit.pl/produkty/regulatory-solarne/70-sterownik-ukladu-solarnego-z-pwm-solarcomp-971c.html) – Solar system controller
+- [AF-1](https://compit.pl/produkty/osprzet/91-af-1.html?ic=1) – 防冻系统
+- [BioMax742](https://compit.pl/dokumenty-do-pobrania/sterowniki-do-kot%C5%82%C3%B2w-dokumenty-do-pobrania/category/50-sterownik-kot%C5%82a-pelletowego-biomax-742.html?download=90:sterownik-kot%C5%82a-pelletowego-biomax-742-wersja-u7) – 颗粒燃料锅炉控制器
+- [BioMax775](https://compit.pl/dokumenty-do-pobrania/sterowniki-do-kot%C5%82%C3%B3w-dokumenty-do-pobrania/category/126-sterownik-kotla-pelletowego-biomax-775.html?download=313:sterownik-kotla-pelletowego-biomax-775-wersja-7)、BioMax772 – 颗粒燃料锅炉控制器
+- [BWC310](https://compit.pl/produkty/sterowniki-ogrzewania-podlogowego/40-sterownik-ogrzewania-podlogowego-l2.html?ic=1) – 混水阀控制器
+- [COMBO](https://compit.pl/produkty/osprzet/92-combo.html?ic=1) – 组合模块
+- [EL750](https://compit.pl/produkty/sterowniki-do-kotlow/73-sterownik-kotla-elektrycznego-el750-1.html?ic=1) – 电锅炉控制器
+- [L2](https://compit.pl/produkty/sterowniki-ogrzewania-podlogowego/40-sterownik-ogrzewania-podlogowego-l2.html?ic=1) – 地暖控制器
+- [R350.CWU](https://compit.pl/produkty/sterowniki-uniwerslane/78-sterownik-do-podgrzewania-wody-r350-cwu.html?ic=1) – 通用控制器
+- [R350 T3](https://compit.pl/produkty/sterowniki-instalacji/42-dwustopniowy-sterownik-temperatury-regulator-pi-regulator-krokowy-sterowanie-3-punktowe-r350-07.html?ic=1) – 通用控制器
+- [R350.M](https://compit.pl/produkty/sterowniki-uniwerslane/85-pogodowy-regulator-temperatury-obiegu-grzewczego-z-mieszaczem-r350m.html?ic=1) – 通用控制器
+- [R377B](https://compit.pl/produkty/sterowniki-pomp-ciepla/86-sterownik-kaskady-pomp-ciepla-r377-wersja-2.html) – 热泵级联控制器
+- [R470](https://compit.pl/produkty/sterowniki-pomp-ciepla/10-sterownik-pompy-ciepla-r470-one.html?ic=1)、R480 – 热泵控制器
+- [R490](https://compit.pl/produkty/sterowniki-pomp-ciepla/12-sterownik-pompy-ciepla-R490-one.html?ic=1) – 热泵控制器
+- [R770RS](https://compit.pl/produkty/sterowniki-do-kotlow/83-pogodowy-regulator-kotla-retortowego-i-instalacji-grzewczej-r771-2.html?ic=1)、[R771RS](https://compit.pl/produkty/sterowniki-do-kotlow/83-pogodowy-regulator-kotla-retortowego-i-instalacji-grzewczej-r771-2.html?ic=1) – 锅炉控制器
+- [R810](https://compit.pl/produkty/sterowniki-instalacji/43-pogodowy-regulator-temperatury-obiegu-grzewczego-r810.html?ic=1) – 供暖回路控制器
+- [R900](https://compit.pl/produkty/sterowniki-pomp-ciepla/89-r900.html?ic=1) – 热泵控制器
+- [SolarComp951](https://compit.pl/produkty/regulatory-solarne/22-sterownik-ukladu-solarnego-solarcomp-951.html) – 太阳能系统控制器
+- [SolarComp971](https://compit.pl/produkty/regulatory-solarne/23-sterownik-ukladu-solarnego-z-pwm-solarcomp-971.html) – 太阳能系统控制器
+- [SolarComp971C](https://compit.pl/produkty/regulatory-solarne/70-sterownik-ukladu-solarnego-z-pwm-solarcomp-971c.html) – 太阳能系统控制器
 
-### Sensors
+### 传感器
 
-- [SHC](https://compit.pl/produkty/osprzet/67-czujnik-stezenia-dwutlenku-wegla-wilgotnosci-i-temperatury-w-pomieszczeniach-shc.html?ic=1) – CO₂, humidity, and temperature sensor
-- [SPM](https://compit.pl/produkty/osprzet/87-czujnik-jakosci-powietrza-spm.html?ic=1) – Air quality sensor
-
-{% note %}
-When the SPM sensor is connected to a Nano Color thermostat, it is displayed as `SPM - Nano Color` in Home Assistant. When connected to a Nano Color 2 thermostat, it is displayed as `SPM - Nano Color 2`.
-{% endnote %}
-
-## Supported functionality
-
-The **Compit** integration provides the following entities.
-
-### Sensors
-
-The integration provides various sensors depending on your device model. Below is a complete list of available sensors and the devices that support them.
+- [SHC](https://compit.pl/produkty/osprzet/67-czujnik-stezenia-dwutlenku-wegla-wilgotnosci-i-temperatury-w-pomieszczeniach-shc.html?ic=1) – CO₂、湿度和温度传感器
+- [SPM](https://compit.pl/produkty/osprzet/87-czujnik-jakosci-powietrza-spm.html?ic=1) – 空气质量传感器
 
 {% note %}
-When the SPM sensor is connected to a Nano Color thermostat, it is displayed as `SPM - Nano Color` in Home Assistant. When connected to a Nano Color 2 thermostat, it is displayed as `SPM - Nano Color 2`.
+当 SPM 传感器连接到 Nano Color 温控器时，在 Home Assistant 中显示为 `SPM - Nano Color`。当连接到 Nano Color 2 温控器时，显示为 `SPM - Nano Color 2`。
 {% endnote %}
 
-#### Temperature sensors
+## 支持的功能
 
-- **Outdoor temperature**
-  - **Description**: Current outdoor temperature.
-  - **Available for devices**:
-    - R810 (Heating circuit controller)
-    - R350 T3 (Universal controller)
-    - Nano Color (Room thermostat)
-    - CO2 SHC (CO₂, humidity, and temperature sensor)
-    - R470 (Heat pump controller)
-    - BioMax742 (Pellet boiler controller)
-    - R350.CWU (Universal controller)
-    - BioMax772 (Pellet boiler controller)
-    - R770RS / R771RS (Boiler controllers)
-    - BioMax775 (Pellet boiler controller)
-    - R350.M (Universal controller)
-    - Nano Color 2 (Room thermostat)
-    - R900 (Heat pump controller)
-    - SPM (Air quality sensor)
-    - AF-1 (Anti-freeze system)
+**Compit** 集成提供以下实体。
 
-- **Boiler temperature**
-  - **Description**: Current temperature of the boiler.
-  - **Available for devices**:
-    - BioMax742 (Pellet boiler controller)
-    - BioMax772 (Pellet boiler controller)
-    - R770RS / R771RS (Boiler controllers)
-    - BioMax775 (Pellet boiler controller)
-    - EL750 (Electric boiler controller)
+### 传感器
 
-- **Calculated heating temperature**
-  - **Description**: Calculated target heating temperature.
-  - **Available for devices**: R810 (Heating circuit controller), BWC310 (Mixing valve controller)
-
-- **Target heating temperature**
-  - **Description**: Target heating temperature setting.
-  - **Available for devices**: R810 (Heating circuit controller), BWC310 (Mixing valve controller)
-
-- **Return circuit temperature**
-  - **Description**: Temperature of the return circuit.
-  - **Available for devices**: R810 (Heating circuit controller), AF-1 (Anti-freeze system)
-
-- **Calculated target temperature**
-  - **Description**: Calculated target temperature for the system.
-  - **Available for devices**: R350 T3 (Universal controller), R350.CWU (Universal controller)
-
-- **Circuit target temperature**
-  - **Description**: Target temperature for the heating circuit.
-  - **Available for devices**: R350 T3 (Universal controller)
-
-- **Mixer temperature**
-  - **Description**: Temperature at the mixer valve.
-  - **Available for devices**: R350 T3 (Universal controller), R350.M (Universal controller)
-
-- **Mixer temperature zone 1**
-  - **Description**: Mixer temperature for zone 1.
-  - **Available for devices**: R770RS / R771RS (Boiler controllers)
-
-- **Mixer temperature zone 2**
-  - **Description**: Mixer temperature for zone 2.
-  - **Available for devices**: R770RS / R771RS (Boiler controllers)
-
-- **Collector temperature**
-  - **Description**: Temperature of the solar collector.
-  - **Available for devices**:
-    - SolarComp 951 (Solar system controller)
-    - SolarComp971 (Solar system controller)
-    - SolarComp971C (Solar system controller)
-
-- **Tank temperature T2 (bottom)**
-  - **Description**: Temperature at the bottom of the tank (sensor T2).
-  - **Available for devices**:
-    - SolarComp 951 (Solar system controller)
-    - SolarComp971 (Solar system controller)
-    - SolarComp971C (Solar system controller)
-
-- **Tank temperature T3 (top)**
-  - **Description**: Temperature at the top of the tank (sensor T3).
-  - **Available for devices**:
-    - SolarComp 951 (Solar system controller)
-    - SolarComp971 (Solar system controller)
-    - SolarComp971C (Solar system controller)
-
-- **Tank temperature T4**
-  - **Description**: Temperature at sensor T4 location.
-  - **Available for devices**: SolarComp 951 (Solar system controller)
-
-- **DHW temperature**
-  - **Description**: Domestic hot water temperature.
-  - **Available for devices**: EL750 (Electric boiler controller)
-
-- **DHW measured temperature**
-  - **Description**: Measured domestic hot water temperature.
-  - **Available for devices**: R350.CWU (Universal controller), R480 (Heat pump controller)
-
-- **Buffer return temperature**
-  - **Description**: Temperature of the buffer return.
-  - **Available for devices**: EL750 (Electric boiler controller)
-
-- **Lower source temperature**
-  - **Description**: Temperature of the lower heat source.
-  - **Available for devices**: R490 (Heat pump controller)
-
-- **Upper source temperature**
-  - **Description**: Temperature of the upper heat source.
-  - **Available for devices**: R490 (Heat pump controller)
-
-- **Actual buffer temperature**
-  - **Description**: Current buffer temperature.
-  - **Available for devices**: R480 (Heat pump controller), R900 (Heat pump controller)
-
-- **Actual DHW temperature**
-  - **Description**: Current domestic hot water temperature.
-  - **Available for devices**: R480 (Heat pump controller), R900 (Heat pump controller)
-
-- **Protection temperature**
-  - **Description**: Protection temperature sensor reading.
-  - **Available for devices**: R350.M (Universal controller)
-
-- **Buffer set temperature**
-  - **Description**: Buffer temperature setpoint.
-  - **Available for devices**: R377B (Controller)
-
-- **Actual heating circuit temperature zone 1**
-  - **Description**: Current temperature in heating circuit zone 1.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Actual heating circuit temperature zone 2**
-  - **Description**: Current temperature in heating circuit zone 2.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Actual heating circuit temperature zone 3**
-  - **Description**: Current temperature in heating circuit zone 3.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Actual heating circuit temperature zone 4**
-  - **Description**: Current temperature in heating circuit zone 4.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Actual upper source temperature**
-  - **Description**: Current upper source temperature.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Calculated buffer temperature**
-  - **Description**: Calculated buffer temperature.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Calculated DHW temperature**
-  - **Description**: Calculated domestic hot water temperature.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Calculated upper source temperature**
-  - **Description**: Calculated upper source temperature.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Heating target temperature zone 1**
-  - **Description**: Target heating temperature for zone 1.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Heating target temperature zone 2**
-  - **Description**: Target heating temperature for zone 2.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Heating target temperature zone 3**
-  - **Description**: Target heating temperature for zone 3.
-  - **Available for devices**: R900 (Heat pump controller)
-
-- **Heating target temperature zone 4**
-  - **Description**: Target heating temperature for zone 4.
-  - **Available for devices**: R900 (Heat pump controller)
-
-#### Air quality sensors
-
-- **PM2.5 level**
-  - **Description**: PM2.5 particulate matter status level (normal, warning, exceeded).
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
-
-- **PM10 level**
-  - **Description**: PM10 particulate matter status level (normal, warning, exceeded).
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
-
-- **PM2.5 measured**
-  - **Description**: PM2.5 particulate matter concentration in µg/m³.
-  - **Available for devices**: SPM (Air quality sensor)
-
-- **PM10 measured**
-  - **Description**: PM10 particulate matter concentration in µg/m³.
-  - **Available for devices**: SPM (Air quality sensor)
-
-- **PM1 level measured**
-  - **Description**: PM1 particulate matter concentration in µg/m³.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
-
-- **PM4 level measured**
-  - **Description**: PM4 particulate matter concentration in µg/m³.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
-
-- **CO₂ level**
-  - **Description**: Carbon dioxide concentration in ppm.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
-
-- **CO₂ percent**
-  - **Description**: Carbon dioxide level as percentage.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
-
-#### Humidity sensors
-
-- **Humidity**
-  - **Description**: Relative humidity in percent.
-  - **Available for devices**: SHC (CO₂, humidity, and temperature sensor), SPM (Air quality sensor)
-
-#### Power and energy sensors
-
-- **Collector power**
-  - **Description**: Current power output from solar collector in kW.
-  - **Available for devices**:
-    - SolarComp 951 (Solar system controller)
-    - SolarComp971 (Solar system controller)
-    - SolarComp971C (Solar system controller)
-
-- **Energy today**
-  - **Description**: Energy collected today in kWh.
-  - **Available for devices**: SolarComp971 (Solar system controller), SolarComp971C (Solar system controller)
-
-- **Energy consumption**
-  - **Description**: Current energy consumption in MW.
-  - **Available for devices**: SolarComp 971SD1 (Solar system controller)
-
-- **Energy total**
-  - **Description**: Total energy consumed in kWh.
-  - **Available for devices**: R350.CWU (Universal controller)
-
-- **Energy yesterday**
-  - **Description**: Energy consumed yesterday in kWh.
-  - **Available for devices**: R350.CWU (Universal controller)
-
-- **Energy smart grid yesterday**
-  - **Description**: Energy consumed via smart grid yesterday in kWh.
-  - **Available for devices**: R350.CWU (Universal controller)
-
-#### Fuel and battery sensors
-
-- **Fuel level**
-  - **Description**: Current fuel level in percent.
-  - **Available for devices**:
-    - BioMax742 (Pellet boiler controller)
-    - BioMax772 (Pellet boiler controller)
-    - BioMax775 (Pellet boiler controller)
-    - R770RS (Boiler controller)
-    - R771RS (Boiler controller)
-
-- **Battery level**
-  - **Description**: Battery charge level in percent.
-  - **Available for devices**: AF-1 (Anti-freeze system)
-
-- **Charging power**
-  - **Description**: Battery charging current in mA.
-  - **Available for devices**: AF-1 (Anti-freeze system)
-
-#### Diagnostic sensors
-
-- **Ventilation alarm**
-  - **Description**: Ventilation system alarm status.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
-
-- **Ventilation gear**
-  - **Description**: Current ventilation gear setting.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
-
-- **Alarm code**
-  - **Description**: System alarm code.
-  - **Available for devices**: AF-1 (Anti-freeze system)
-
-- **PK1 function**
-  - **Description**: PK1 function mode status.
-  - **Available for devices**: Combo (Combo module)
+该集成根据设备型号提供多种传感器。以下是可用传感器的完整列表以及支持它们的设备。
 
 {% note %}
-The available sensors depend on your specific Compit device configuration. Not all sensors will be available for every device.
+当 SPM 传感器连接到 Nano Color 温控器时，在 Home Assistant 中显示为 `SPM - Nano Color`。当连接到 Nano Color 2 温控器时，显示为 `SPM - Nano Color 2`。
 {% endnote %}
 
-### Binary sensors
+#### 温度传感器
 
-- **Airing**
-  - **Description**: Indicates whether a window is open for airing.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **室外温度**
+  - **描述**：当前室外温度。
+  - **适用设备**：
+    - R810（供暖回路控制器）
+    - R350 T3（通用控制器）
+    - Nano Color（室内温控器）
+    - CO2 SHC（CO₂、湿度和温度传感器）
+    - R470（热泵控制器）
+    - BioMax742（颗粒燃料锅炉控制器）
+    - R350.CWU（通用控制器）
+    - BioMax772（颗粒燃料锅炉控制器）
+    - R770RS / R771RS（锅炉控制器）
+    - BioMax775（颗粒燃料锅炉控制器）
+    - R350.M（通用控制器）
+    - Nano Color 2（室内温控器）
+    - R900（热泵控制器）
+    - SPM（空气质量传感器）
+    - AF-1（防冻系统）
 
-- **Battery charging**
-  - **Description**: Indicates whether the battery is currently charging.
-  - **Available for devices**: AF-1 (Anti-freeze system)
+- **锅炉温度**
+  - **描述**：锅炉当前温度。
+  - **适用设备**：
+    - BioMax742（颗粒燃料锅炉控制器）
+    - BioMax772（颗粒燃料锅炉控制器）
+    - R770RS / R771RS（锅炉控制器）
+    - BioMax775（颗粒燃料锅炉控制器）
+    - EL750（电锅炉控制器）
 
-- **CO₂ alert**
-  - **Description**: Indicates whether the CO₂ level has exceeded the threshold.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
+- **计算所得供暖温度**
+  - **描述**：计算得出的目标供暖温度。
+  - **适用设备**：R810（供暖回路控制器）、BWC310（混水阀控制器）
 
-- **CO₂ level**
-  - **Description**: Indicates whether the CO₂ level is problematic.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat), SPM (Air quality sensor), SHC (CO₂, humidity, and temperature sensor)
+- **目标供暖温度**
+  - **描述**：目标供暖温度设定值。
+  - **适用设备**：R810（供暖回路控制器）、BWC310（混水阀控制器）
 
-- **Dust alert**
-  - **Description**: Indicates whether the dust level has exceeded the threshold.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
+- **回水温度**
+  - **描述**：回水回路的温度。
+  - **适用设备**：R810（供暖回路控制器）、AF-1（防冻系统）
 
-- **Ground Heat Exchanger attached**
-  - **Description**: Indicates whether a ground heat exchanger is connected.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **计算所得目标温度**
+  - **描述**：为系统计算得出的目标温度。
+  - **适用设备**：R350 T3（通用控制器）、R350.CWU（通用控制器）
 
-- **Has battery**
-  - **Description**: Indicates whether the device has a battery installed.
-  - **Available for devices**: AF-1 (Anti-freeze system)
+- **回路目标温度**
+  - **描述**：供暖回路的目标温度。
+  - **适用设备**：R350 T3（通用控制器）
 
-- **Has external power**
-  - **Description**: Indicates whether the device is connected to external power.
-  - **Available for devices**: AF-1 (Anti-freeze system)
+- **混水温度**
+  - **描述**：混水阀处的温度。
+  - **适用设备**：R350 T3（通用控制器）、R350.M（通用控制器）
 
-- **Mixer pump**
-  - **Description**: Indicates whether the mixer pump is currently running.
-  - **Available for devices**: R810 (Heating circuit controller)
+- **混水温度区域 1**
+  - **描述**：区域 1 的混水温度。
+  - **适用设备**：R770RS / R771RS（锅炉控制器）
 
-- **Pump status**
-  - **Description**: Indicates whether the pump is currently running.
-  - **Available for devices**: AF-1 (Anti-freeze system)
+- **混水温度区域 2**
+  - **描述**：区域 2 的混水温度。
+  - **适用设备**：R770RS / R771RS（锅炉控制器）
 
-- **Temperature alert**
-  - **Description**: Indicates whether the temperature has exceeded the threshold.
-  - **Available for devices**: SPM - Nano Color 2 (Air quality sensor connected to Nano Color 2)
+- **集热器温度**
+  - **描述**：太阳能集热器的温度。
+  - **适用设备**：
+    - SolarComp 951（太阳能系统控制器）
+    - SolarComp971（太阳能系统控制器）
+    - SolarComp971C（太阳能系统控制器）
 
-- **Ventilation filter dirty**
-  - **Description**: Indicates whether the ventilation filter is dirty and needs to be cleaned or replaced. When it does, the sensor shows **Problem**. Otherwise, it shows **OK**. The controller reports a dirty filter when the filter cleaning period set on the thermostat has elapsed. With AERO 3 and AERO 5 modules, it reports when the pressure switch reports a dirty filter.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **水箱温度 T2（底部）**
+  - **描述**：水箱底部的温度（传感器 T2）。
+  - **适用设备**：
+    - SolarComp 951（太阳能系统控制器）
+    - SolarComp971（太阳能系统控制器）
+    - SolarComp971C（太阳能系统控制器）
 
-Binary sensors provide status information about your Compit devices.
+- **水箱温度 T3（顶部）**
+  - **描述**：水箱顶部的温度（传感器 T3）。
+  - **适用设备**：
+    - SolarComp 951（太阳能系统控制器）
+    - SolarComp971（太阳能系统控制器）
+    - SolarComp971C（太阳能系统控制器）
 
-### Switches
+- **水箱温度 T4**
+  - **描述**：传感器 T4 所在位置的温度。
+  - **适用设备**：SolarComp 951（太阳能系统控制器）
 
-Switch entities let you turn device modes and features on or off.
+- **生活热水温度**
+  - **描述**：生活热水温度。
+  - **适用设备**：EL750（电锅炉控制器）
 
-- **Device on/off**
-  - **Description**: Turns the device on or off.
-  - **Available for devices**: EL750 (Electric boiler controller)
+- **生活热水实测温度**
+  - **描述**：实测的生活热水温度。
+  - **适用设备**：R350.CWU（通用控制器）、R480（热泵控制器）
 
-- **Force domestic hot water**
-  - **Description**: Forces domestic hot water production.
-  - **Available for devices**: R900 (Heat pump controller)
+- **缓冲罐回水温度**
+  - **描述**：缓冲罐回水的温度。
+  - **适用设备**：EL750（电锅炉控制器）
 
-### Climate
+- **低位热源温度**
+  - **描述**：低位热源的温度。
+  - **适用设备**：R490（热泵控制器）
 
-The climate entity reflects the current heating or cooling state and the **active** target temperature. Use the climate entity when you want to change the target temperature temporarily or for the current session (for example, turning up the heat for the evening). The climate entity is where you set what temperature the device is aiming for right now.
+- **高位热源温度**
+  - **描述**：高位热源的温度。
+  - **适用设备**：R490（热泵控制器）
 
-The following devices provide a climate entity:
+- **缓冲罐实际温度**
+  - **描述**：缓冲罐当前温度。
+  - **适用设备**：R480（热泵控制器）、R900（热泵控制器）
 
-- **Nano Color** (Room thermostat)
-- **Nano Color 2** (Room thermostat)
-- **Nano One** (Room thermostat)
-- **R900** (Heat pump controller)
+- **生活热水实际温度**
+  - **描述**：生活热水当前温度。
+  - **适用设备**：R480（热泵控制器）、R900（热泵控制器）
 
-The available features depend on the device:
+- **保护温度**
+  - **描述**：保护温度传感器的读数。
+  - **适用设备**：R350.M（通用控制器）
 
-- **Nano Color**, **Nano Color 2**, and **Nano One** support target temperature, preset mode, fan mode, and HVAC mode.
-  - Presets: Home, Eco, None, Away
-  - Fan modes: Off, Auto, Low, Medium, High
-  - HVAC modes: Cool, Heat, Off
-- **R900** supports preset mode and HVAC mode.
-  - Presets: Home, Away
-  - HVAC modes: Heat, Off
+- **缓冲罐设定温度**
+  - **描述**：缓冲罐温度设定值。
+  - **适用设备**：R377B（控制器）
 
-### Fans
+- **供暖回路实际温度区域 1**
+  - **描述**：供暖回路区域 1 的当前温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Ventilation**
-  - **Description**: Controls the ventilation fan. You can turn the fan on or off and set the speed.
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat).
-  - **Remarks**: The fan has 5 speed levels, shown as a percentage in Home Assistant.
+- **供暖回路实际温度区域 2**
+  - **描述**：供暖回路区域 2 的当前温度。
+  - **适用设备**：R900（热泵控制器）
 
-### Numbers
+- **供暖回路实际温度区域 3**
+  - **描述**：供暖回路区域 3 的当前温度。
+  - **适用设备**：R900（热泵控制器）
 
-Number entities let you set **default** temperature setpoints and other configuration values. These are the preset target temperatures used for each operating mode (such as Comfort, Eco, or Holiday). They are not used for temporary or one-off changes; for those, use the climate entity instead.
+- **供暖回路实际温度区域 4**
+  - **描述**：供暖回路区域 4 的当前温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Comfort target temperature**
-  - **Description**: Target room temperature for comfort mode.
-  - **Range**: 0–40 °C
-  - **Available for devices**: Nano One (Room thermostat), Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **高位热源实际温度**
+  - **描述**：高位热源当前温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Eco target temperature**
-  - **Description**: Target room temperature for eco mode.
-  - **Range**: 0–40 °C
-  - **Available for devices**: Nano One (Room thermostat)
+- **缓冲罐计算温度**
+  - **描述**：计算得出的缓冲罐温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Holiday target temperature**
-  - **Description**: Target room temperature while you are on holiday.
-  - **Range**: 0–40 °C
-  - **Available for devices**: Nano One (Room thermostat)
+- **生活热水计算温度**
+  - **描述**：计算得出的生活热水温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Eco winter target temperature**
-  - **Description**: Target room temperature for eco mode during the winter
-    season.
-  - **Range**: 0–40 °C
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **高位热源计算温度**
+  - **描述**：计算得出的高位热源温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Eco cooling target temperature**
-  - **Description**: Target room temperature for eco mode during cooling.
-  - **Range**: 0–40 °C
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **供暖目标温度区域 1**
+  - **描述**：区域 1 的目标供暖温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Out-of-home target temperature**
-  - **Description**: Target room temperature when nobody is at home.
-  - **Range**: 0–40 °C
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **供暖目标温度区域 2**
+  - **描述**：区域 2 的目标供暖温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Constant target temperature**
-  - **Description**: Constant target temperature for the heating circuit.
-  - **Range**: 0–95 °C
-  - **Available for devices**: R810 (Heating circuit controller)
+- **供暖目标温度区域 3**
+  - **描述**：区域 3 的目标供暖温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Heating constant target temperature**
-  - **Description**: Constant target temperature for the heat pump heating
-    circuit.
-  - **Range**: 0–95 °C
-  - **Available for devices**: R470 (Heat pump controller)
+- **供暖目标温度区域 4**
+  - **描述**：区域 4 的目标供暖温度。
+  - **适用设备**：R900（热泵控制器）
 
-- **Mixer target temperature**
-  - **Description**: Target temperature for the mixing valve circuit.
-  - **Range**: 0–90 °C
-  - **Available for devices**: R350.M (Universal controller)
+#### 空气质量传感器
 
-- **Mixer target temperature zone 1**
-  - **Description**: Target temperature for mixing valve circuit in zone 1.
-  - **Range**: 0–95 °C
-  - **Available for devices**: R770RS (Boiler controller), R771RS (Boiler controller)
+- **PM2.5 等级**
+  - **描述**：PM2.5 颗粒物状态等级（正常、警告、超标）。
+  - **适用设备**：Nano Color（室内温控器）、Nano Color 2（室内温控器）
 
-- **Mixer target temperature zone 2**
-  - **Description**: Target temperature for mixing valve circuit in zone 2.
-  - **Range**: 0–95 °C
-  - **Available for devices**: R770RS (Boiler controller), R771RS (Boiler controller)
+- **PM10 等级**
+  - **描述**：PM10 颗粒物状态等级（正常、警告、超标）。
+  - **适用设备**：Nano Color（室内温控器）、Nano Color 2（室内温控器）
 
-- **Boiler target temperature**
-  - **Description**: Target temperature for the boiler.
-  - **Range**: 0–95 °C
-  - **Available for devices**: BioMax742 (Pellet boiler controller), EL750 (Electric boiler controller)
+- **PM2.5 测量值**
+  - **描述**：PM2.5 颗粒物浓度，单位 µg/m³。
+  - **适用设备**：SPM（空气质量传感器）
 
-- **Boiler constant target temperature**
-  - **Description**: Constant target temperature for the boiler.
-  - **Range**: 0–90 °C
-  - **Available for devices**: BioMax742 (Pellet boiler controller), BioMax772 (Pellet boiler controller), BioMax775 (Pellet boiler controller)
+- **PM10 测量值**
+  - **描述**：PM10 颗粒物浓度，单位 µg/m³。
+  - **适用设备**：SPM（空气质量传感器）
 
-### Selects
+- **PM1 等级测量值**
+  - **描述**：PM1 颗粒物浓度，单位 µg/m³。
+  - **适用设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
 
-- **Language**
-  - **Description**: Language of the device interface.
-  - **Options**: Polish, English
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat), Nano One (Room thermostat)
+- **PM4 等级测量值**
+  - **描述**：PM4 颗粒物浓度，单位 µg/m³。
+  - **适用设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
 
-- **Aero by pass**
-  - **Description**: Bypass mode for ventilation systems.
-  - **Options**: Off, Auto, On
-  - **Available for devices**: Nano Color (Room thermostat), Nano Color 2 (Room thermostat)
+- **CO₂ 等级**
+  - **描述**：二氧化碳浓度，单位 ppm。
+  - **适用设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
 
-- **Nano work mode**
-  - **Description**: Operating mode for the thermostat.
-  - **Options**: Manual 3, Manual 2, Manual 1, Manual 0, Schedule, Christmas, Out of home
-  - **Available for devices**: Nano One (Room thermostat)
+- **CO₂ 百分比**
+  - **描述**：二氧化碳水平所占百分比。
+  - **适用设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
 
-- **Operating mode**
-  - **Description**: Primary operating mode of the device.
-  - **Options**: Disabled, Eco, Hybrid (for R900, R490, R480); Disabled, Auto, Eco (for R470)
-  - **Available for devices**: R900 (Heat pump controller), R490 (Heat pump controller), R470 (Heat pump controller), R480 (Heat pump controller)
+#### 湿度传感器
 
-- **Work mode**
-  - **Description**: Seasonal operating mode.
-  - **Options**: Winter, Summer, Cooling
-  - **Available for devices**: R490 (Heat pump controller)
+- **湿度**
+  - **描述**：相对湿度，以百分比表示。
+  - **适用设备**：SHC（CO₂、湿度和温度传感器）、SPM（空气质量传感器）
 
-- **Heating source of correction**
-  - **Description**: Source for heating temperature corrections.
-  - **Options**: No corrections, Schedule, Thermostat, Nano nr 1, Nano nr 2, Nano nr 3, Nano nr 4, Nano nr 5
-  - **Available for devices**: R470 (Heat pump controller), BioMax742 (Pellet boiler controller)
+#### 功率和电能传感器
 
-- **SolarComp operating mode**
-  - **Description**: Operating mode for solar controllers.
-  - **Options**: Auto, De-icing, Holiday, Disabled
-  - **Available for devices**: SolarComp951 (Solar system controller), SolarComp971 (Solar system controller) and SolarComp971C (Solar system controller)
+- **集热器功率**
+  - **描述**：太阳能集热器当前输出功率，单位 kW。
+  - **适用设备**：
+    - SolarComp 951（太阳能系统控制器）
+    - SolarComp971（太阳能系统控制器）
+    - SolarComp971C（太阳能系统控制器）
 
-- **Mixer mode zone 1**
-  - **Description**: Zone 1 mixing valve operating mode.
-  - **Options**: Disabled, Without thermostat, Schedule, Thermostat, Nano nr 1, Nano nr 2, Nano nr 3, Nano nr 4, Nano nr 5
-  - **Available for devices**: BioMax775 (Pellet boiler controller), BioMax772 (Pellet boiler controller)
+- **今日电能**
+  - **描述**：今日收集的电能，单位 kWh。
+  - **适用设备**：SolarComp971（太阳能系统控制器）、SolarComp971C（太阳能系统控制器）
 
-- **Mixer mode zone 2**
-  - **Description**: Zone 2 mixing valve operating mode.
-  - **Options**: Disabled, Without thermostat, Schedule, Thermostat, Nano nr 1, Nano nr 2, Nano nr 3, Nano nr 4, Nano nr 5
-  - **Available for devices**: BioMax775 (Pellet boiler controller), BioMax772 (Pellet boiler controller)
+- **电能消耗**
+  - **描述**：当前电能消耗，单位 MW。
+  - **适用设备**：SolarComp 971SD1（太阳能系统控制器）
 
-- **Mixer mode**
-  - **Description**: Mixing valve operating mode.
-  - **Options**: No corrections, Schedule, Thermostat, Nano nr 1, Nano nr 2, Nano nr 3, Nano nr 4, Nano nr 5
-  - **Available for devices**: R350 T3 (Universal controller), BioMax742 (Pellet boiler controller)
+- **电能总计**
+  - **描述**：累计消耗的电能，单位 kWh。
+  - **适用设备**：R350.CWU（通用控制器）
 
-- **DHW circulation**
-  - **Description**: Domestic hot water circulation mode.
-  - **Options**: Disabled, Constant, Schedule
-  - **Available for devices**: BioMax775 (Pellet boiler controller), BioMax742 (Pellet boiler controller), BioMax772 (Pellet boiler controller)
+- **昨日电能**
+  - **描述**：昨日消耗的电能，单位 kWh。
+  - **适用设备**：R350.CWU（通用控制器）
 
-- **Buffer mode**
-  - **Description**: Buffer tank operating mode.
-  - **Options**: Schedule, Manual, Disabled
-  - **Available for devices**: R480 (Heat pump controller)
+- **昨日智能电网电能**
+  - **描述**：昨日通过智能电网消耗的电能，单位 kWh。
+  - **适用设备**：R350.CWU（通用控制器）
 
-### Switches
+#### 燃料和电池传感器
 
-Switch entities let you turn device modes and features on or off.
+- **燃料液位**
+  - **描述**：当前燃料液位，以百分比表示。
+  - **适用设备**：
+    - BioMax742（颗粒燃料锅炉控制器）
+    - BioMax772（颗粒燃料锅炉控制器）
+    - BioMax775（颗粒燃料锅炉控制器）
+    - R770RS（锅炉控制器）
+    - R771RS（锅炉控制器）
 
-- **Device on/off**
-  - **Description**: Turns the device on or off.
-  - **Available for devices**: EL750 (Electric boiler controller)
+- **电池电量**
+  - **描述**：电池电量，以百分比表示。
+  - **适用设备**：AF-1（防冻系统）
 
-- **Force domestic hot water**
-  - **Description**: Forces domestic hot water production.
-  - **Available for devices**: R900 (Heat pump controller)
+- **充电功率**
+  - **描述**：电池充电电流，单位 mA。
+  - **适用设备**：AF-1（防冻系统）
 
-### Water heaters
+#### 诊断传感器
 
-- **Water heater**
-  - **Description**: Controls the domestic hot water parameters.
-  - **Available for devices**: BioMax742, BioMax772, BioMax775, EL750, R350.CWU, R377B, R470, R480, R490, R770RS, R771RS, R900, SolarComp951, SolarComp971, SolarComp971C
-  - **Remarks**:
-    - Solar controllers and R350.CWU only support setting the target temperature.
-    - Other devices also support On/Off and operation modes.
-      - State `off` maps to `off` in Compit
-      - State `performance` maps to `on` in Compit
-      - State `eco` maps to `schedule` in Compit
-    - Solar controllers don't support current temperature attribute.
+- **通风报警**
+  - **描述**：通风系统报警状态。
+  - **适用设备**：Nano Color（室内温控器）、Nano Color 2（室内温控器）
 
-## Data updates
+- **通风档位**
+  - **描述**：当前通风档位设置。
+  - **适用设备**：Nano Color（室内温控器）、Nano Color 2（室内温控器）
 
-The integration {% term polling polls %} your Compit iNext account every 30 seconds.
+- **报警代码**
+  - **描述**：系统报警代码。
+  - **适用设备**：AF-1（防冻系统）
 
-## Removing the integration
+- **PK1 功能**
+  - **描述**：PK1 功能模式状态。
+  - **适用设备**：Combo（组合模块）
 
-This integration follows standard integration removal. No extra steps are required.
+{% note %}
+可用传感器取决于你具体的 Compit 设备配置。并非每台设备都支持所有传感器。
+{% endnote %}
+
+### 二元传感器
+- **通风**
+  - **描述**：指示是否有窗户打开以进行通风。
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **电池充电**
+  - **描述**：指示电池当前是否正在充电。
+  - **适用于设备**：AF-1（防冻系统）
+
+- **CO₂ 警报**
+  - **描述**：指示 CO₂ 水平是否已超过阈值。
+  - **适用于设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
+
+- **CO₂ 水平**
+  - **描述**：指示 CO₂ 水平是否有问题。
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）、SPM（空气质量传感器）、SHC（CO₂、湿度和温度传感器）
+
+- **灰尘警报**
+  - **描述**：指示灰尘水平是否已超过阈值。
+  - **适用于设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
+
+- **地热交换器已连接**
+  - **描述**：指示是否已连接地热交换器。
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **配有电池**
+  - **描述**：指示设备是否安装了电池。
+  - **适用于设备**：AF-1（防冻系统）
+
+- **有外部电源**
+  - **描述**：指示设备是否连接到外部电源。
+  - **适用于设备**：AF-1（防冻系统）
+
+- **混水泵**
+  - **描述**：指示混水泵当前是否正在运行。
+  - **适用于设备**：R810（采暖回路控制器）
+
+- **泵状态**
+  - **描述**：指示泵当前是否正在运行。
+  - **适用于设备**：AF-1（防冻系统）
+
+- **温度警报**
+  - **描述**：指示温度是否已超过阈值。
+  - **适用于设备**：SPM - Nano Color 2（连接到 Nano Color 2 的空气质量传感器）
+
+- **通风过滤器脏污**
+  - **描述**：指示通风过滤器是否脏污并需要清洁或更换。当过滤器脏污时，传感器显示**问题**。否则显示**正常**。当温控器上设置的过滤器清洁周期已过时，控制器会报告过滤器脏污。使用 AERO 3 和 AERO 5 模块时，当压力开关报告过滤器脏污时，它会报告。
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+二元传感器（binary sensor）提供有关您的 Compit 设备的状态信息。
+
+### 开关
+
+开关实体可让您开启或关闭设备模式和功能。
+
+- **设备开/关**
+  - **描述**：开启或关闭设备。
+  - **适用于设备**：EL750（电锅炉控制器）
+
+- **强制生活热水**
+  - **描述**：强制生产生活热水。
+  - **适用于设备**：R900（热泵控制器）
+
+### 温控
+
+温控实体反映当前制热或制冷状态以及**当前生效的**目标温度。当您想要临时或为当前时段更改目标温度时（例如，晚上调高供暖温度），请使用温控实体。温控实体用于设置设备当前要达到的温度。
+
+以下设备提供温控实体：
+
+- **Nano Color**（室温温控器）
+- **Nano Color 2**（室温温控器）
+- **Nano One**（室温温控器）
+- **R900**（热泵控制器）
+
+可用功能取决于设备：
+
+- **Nano Color**、**Nano Color 2** 和 **Nano One** 支持目标温度、预设模式、风扇模式和 HVAC 模式。
+  - 预设：在家、节能、无、离家
+  - 风扇模式：关闭、自动、低、中、高
+  - HVAC 模式：制冷、制热、关闭
+- **R900** 支持预设模式和 HVAC 模式。
+  - 预设：在家、离家
+  - HVAC 模式：制热、关闭
+
+### 风扇
+
+- **通风**
+  - **描述**：控制通风风扇。您可以开启或关闭风扇并设置速度。
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）。
+  - **备注**：风扇有 5 个速度档位，在 Home Assistant 中以百分比显示。
+
+### 数值
+
+数值实体可用于设置**默认**温度设定值和其他配置值。这些是每种运行模式（例如舒适、节能或度假）使用的预设目标温度。它们不用于临时或一次性更改；如需此类更改，请改用温控实体。
+
+- **舒适目标温度**
+  - **描述**：舒适模式的目标室温。
+  - **范围**：0–40 °C
+  - **适用于设备**：Nano One（室温温控器）、Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **节能目标温度**
+  - **描述**：节能模式的目标室温。
+  - **范围**：0–40 °C
+  - **适用于设备**：Nano One（室温温控器）
+
+- **度假目标温度**
+  - **描述**：您度假期间的目标室温。
+  - **范围**：0–40 °C
+  - **适用于设备**：Nano One（室温温控器）
+
+- **节能冬季目标温度**
+  - **描述**：冬季节能模式的目标室温。
+  - **范围**：0–40 °C
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **节能制冷目标温度**
+  - **描述**：制冷期间节能模式的目标室温。
+  - **范围**：0–40 °C
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **离家目标温度**
+  - **描述**：无人在家时的目标室温。
+  - **范围**：0–40 °C
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **恒定目标温度**
+  - **描述**：采暖回路的恒定目标温度。
+  - **范围**：0–95 °C
+  - **适用于设备**：R810（采暖回路控制器）
+
+- **制热恒定目标温度**
+  - **描述**：热泵制热回路的恒定目标温度。
+  - **范围**：0–95 °C
+  - **适用于设备**：R470（热泵控制器）
+
+- **混水目标温度**
+  - **描述**：混水阀回路的目标温度。
+  - **范围**：0–90 °C
+  - **适用于设备**：R350.M（通用控制器）
+
+- **1 区混水目标温度**
+  - **描述**：1 区混水阀回路的目标温度。
+  - **范围**：0–95 °C
+  - **适用于设备**：R770RS（锅炉控制器）、R771RS（锅炉控制器）
+
+- **2 区混水目标温度**
+  - **描述**：2 区混水阀回路的目标温度。
+  - **范围**：0–95 °C
+  - **适用于设备**：R770RS（锅炉控制器）、R771RS（锅炉控制器）
+
+- **锅炉目标温度**
+  - **描述**：锅炉的目标温度。
+  - **范围**：0–95 °C
+  - **适用于设备**：BioMax742（颗粒锅炉控制器）、EL750（电锅炉控制器）
+
+- **锅炉恒定目标温度**
+  - **描述**：锅炉的恒定目标温度。
+  - **范围**：0–90 °C
+  - **适用于设备**：BioMax742（颗粒锅炉控制器）、BioMax772（颗粒锅炉控制器）、BioMax775（颗粒锅炉控制器）
+
+### 选择实体
+
+- **语言**
+  - **描述**：设备界面的语言。
+  - **选项**：波兰语、英语
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）、Nano One（室温温控器）
+
+- **Aero 旁通**
+  - **描述**：通风系统的旁通模式。
+  - **选项**：关闭、自动、开启
+  - **适用于设备**：Nano Color（室温温控器）、Nano Color 2（室温温控器）
+
+- **Nano 工作模式**
+  - **描述**：温控器的工作模式。
+  - **选项**：手动 3、手动 2、手动 1、手动 0、日程、圣诞、离家
+  - **适用于设备**：Nano One（室温温控器）
+
+- **运行模式**
+  - **描述**：设备的主要运行模式。
+  - **选项**：禁用、节能、混合（适用于 R900、R490、R480）；禁用、自动、节能（适用于 R470）
+  - **适用于设备**：R900（热泵控制器）、R490（热泵控制器）、R470（热泵控制器）、R480（热泵控制器）
+
+- **工作模式**
+  - **描述**：季节性运行模式。
+  - **选项**：冬季、夏季、制冷
+  - **适用于设备**：R490（热泵控制器）
+
+- **制热校正来源**
+  - **描述**：制热温度校正的来源。
+  - **选项**：无校正、日程、温控器、Nano 编号 1、Nano 编号 2、Nano 编号 3、Nano 编号 4、Nano 编号 5
+  - **适用于设备**：R470（热泵控制器）、BioMax742（颗粒锅炉控制器）
+
+- **SolarComp 运行模式**
+  - **描述**：太阳能控制器的运行模式。
+  - **选项**：自动、除冰、度假、禁用
+  - **适用于设备**：SolarComp951（太阳能系统控制器）、SolarComp971（太阳能系统控制器）和 SolarComp971C（太阳能系统控制器）
+
+- **1 区混水模式**
+  - **描述**：1 区混水阀的运行模式。
+  - **选项**：禁用、无温控器、日程、温控器、Nano 编号 1、Nano 编号 2、Nano 编号 3、Nano 编号 4、Nano 编号 5
+  - **适用于设备**：BioMax775（颗粒锅炉控制器）、BioMax772（颗粒锅炉控制器）
+
+- **2 区混水模式**
+  - **描述**：2 区混水阀的运行模式。
+  - **选项**：禁用、无温控器、日程、温控器、Nano 编号 1、Nano 编号 2、Nano 编号 3、Nano 编号 4、Nano 编号 5
+  - **适用于设备**：BioMax775（颗粒锅炉控制器）、BioMax772（颗粒锅炉控制器）
+
+- **混水模式**
+  - **描述**：混水阀的运行模式。
+  - **选项**：无校正、日程、温控器、Nano 编号 1、Nano 编号 2、Nano 编号 3、Nano 编号 4、Nano 编号 5
+  - **适用于设备**：R350 T3（通用控制器）、BioMax742（颗粒锅炉控制器）
+
+- **生活热水循环**
+  - **描述**：生活热水循环模式。
+  - **选项**：禁用、持续、日程
+  - **适用于设备**：BioMax775（颗粒锅炉控制器）、BioMax742（颗粒锅炉控制器）、BioMax772（颗粒锅炉控制器）
+
+- **缓冲模式**
+  - **描述**：缓冲水箱的运行模式。
+  - **选项**：日程、手动、禁用
+  - **适用于设备**：R480（热泵控制器）
+
+### 开关
+
+开关实体可让您开启或关闭设备模式和功能。
+
+- **设备开/关**
+  - **描述**：开启或关闭设备。
+  - **适用于设备**：EL750（电锅炉控制器）
+
+- **强制生活热水**
+  - **描述**：强制生产生活热水。
+  - **适用于设备**：R900（热泵控制器）
+
+### 热水器
+
+- **热水器**
+  - **描述**：控制生活热水参数。
+  - **适用于设备**：BioMax742、BioMax772、BioMax775、EL750、R350.CWU、R377B、R470、R480、R490、R770RS、R771RS、R900、SolarComp951、SolarComp971、SolarComp971C
+  - **备注**：
+    - 太阳能控制器和 R350.CWU 仅支持设置目标温度。
+    - 其他设备还支持开/关和运行模式。
+      - 状态 `off` 在 Compit 中映射为 `off`
+      - 状态 `performance` 在 Compit 中映射为 `on`
+      - 状态 `eco` 在 Compit 中映射为 `schedule`
+    - 太阳能控制器不支持当前温度属性。
+
+## 数据更新
+
+该集成每 30 秒对您的 Compit iNext 账户进行一次 {% term polling polls %}。
+
+## 移除集成
+
+此集成遵循标准集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

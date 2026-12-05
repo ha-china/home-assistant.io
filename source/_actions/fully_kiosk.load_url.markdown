@@ -1,42 +1,42 @@
 ---
-title: "Load URL"
+title: "加载 URL"
 action: fully_kiosk.load_url
 domain: fully_kiosk
-description: "Loads a URL on Fully Kiosk Browser."
+description: "在 Fully Kiosk Browser 上加载 URL。"
 related_actions:
   - fully_kiosk.set_config
   - fully_kiosk.start_application
 ---
 
-This action tells Fully Kiosk Browser to open a specific web address on your device.
+此操作指示 Fully Kiosk Browser 在您的设备上打开特定的网址。
 
 {% include actions/ui_header.md %}
 
-To load a URL from an automation or a script:
+要从自动化或脚本中加载 URL：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Fully Kiosk Browser: Load URL**.
-6. Select the **Device ID** to load the URL on.
-7. Enter the **URL** to load.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 以开始新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Fully Kiosk Browser: Load URL**。
+6. 选择要加载 URL 的 **设备 ID**。
+7. 输入要加载的 **URL**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device ID:
-  description: The device running Fully Kiosk Browser to load the URL on.
+  description: 运行 Fully Kiosk Browser 并要在其上加载 URL 的设备。
   required: true
 URL:
-  description: The URL to load.
+  description: 要加载的 URL。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fully_kiosk.load_url`:
+在 YAML 中，将此操作引用为 `fully_kiosk.load_url`：
 
 {% example %}
 action: |
@@ -46,17 +46,17 @@ action: |
     url: "https://www.home-assistant.io"
 {% endexample %}
 
-This opens the Home Assistant website on the selected device.
+这会在所选设备上打开 Home Assistant 网站。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device running Fully Kiosk Browser to load the URL on.
+  description: 运行 Fully Kiosk Browser 并要在其上加载 URL 的设备。
   required: true
   type: string
 url:
-  description: The URL to load.
+  description: 要加载的 URL。
   required: true
   type: string
 {% endoptions_yaml %}

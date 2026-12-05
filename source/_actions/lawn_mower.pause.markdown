@@ -1,35 +1,35 @@
 ---
-title: "Pause lawn mower"
+title: "暂停割草机"
 action: lawn_mower.pause
 domain: lawn_mower
-description: "Pauses a lawn mower's current task."
+description: "暂停割草机当前的任务。"
 related_actions:
   - lawn_mower.start_mowing
   - lawn_mower.dock
   - lawn_mower.stop
 ---
 
-Use this action to pause a robotic lawn mower's current task, for example to stop it briefly while you cross the lawn and resume it afterwards.
+使用此动作暂停机器人割草机当前的任务，例如在您穿过草坪时短暂停止它，之后再恢复运行。
 
 {% include actions/ui_header.md %}
 
-To pause a lawn mower from an automation or a script:
+要从自动化或脚本中暂停割草机：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lawn mower you want to pause.
-6. From the actions shown for that target, select **Pause lawn mower**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要暂停的割草机。
+6. 从该目标显示的动作中，选择 **暂停割草机**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lawn_mower.pause`. A basic example looks like this:
+在 YAML 中，此动作写作 `lawn_mower.pause`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,32 +38,32 @@ action: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This pauses `lawn_mower.backyard`.
+这会暂停 `lawn_mower.backyard`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with lawn mowers that support pausing.
-- To resume mowing later, use the [Start lawn mower](/actions/lawn_mower.start_mowing/) action.
+- 此动作仅支持支持暂停功能的割草机。
+- 要稍后恢复割草，请使用[启动割草机](/actions/lawn_mower.start_mowing/)动作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: pause the mower when a door opens
+### 自动化：门打开时暂停割草机
 
-Pause the mower when someone steps into the garden, for example when a gate or back door opens.
+当有人走进花园时暂停割草机，例如当大门或后门打开时。
 
-- **Trigger**: State changed: Back door opens
-- **Action**: Pause lawn mower
-  - **Target**: Backyard mower
+- **触发器**：状态改变：后门打开
+- **动作**：暂停割草机
+  - **目标**：后院割草机
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

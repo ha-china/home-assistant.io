@@ -1,40 +1,40 @@
 ---
-title: "Read AC discharge times"
+title: "读取交流放电时间"
 action: growatt_server.read_ac_discharge_times
 domain: growatt_server
 response: required
-description: "Reads AC discharge periods from a supported SPH inverter."
+description: "从受支持的 SPH 逆变器读取交流放电时段。"
 related_actions:
   - growatt_server.write_ac_discharge_times
 ---
 
-The **Growatt Server: Read AC discharge times** action reads the current AC discharge periods from a supported SPH inverter and returns them as response data. This is useful when you want to check the current discharge schedule before changing it.
+**Growatt Server: 读取交流放电时间**动作会从受支持的 SPH 逆变器读取当前的交流放电时段，并将其作为响应数据返回。当您想在更改放电计划之前先查看当前设置时，此功能非常有用。
 
 {% include actions/ui_header.md %}
 
-To read the AC discharge times from an automation or a script:
+要在自动化或脚本中读取交流放电时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Growatt Server: Read AC discharge times**.
-6. Choose the **Device**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Growatt Server: 读取交流放电时间**。
+6. 选择 **Device**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Growatt SPH inverter to read from.
+  description: 要读取数据的 Growatt SPH 逆变器。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `growatt_server.read_ac_discharge_times`. A basic example looks like this:
+在 YAML 中，此动作写作 `growatt_server.read_ac_discharge_times`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,19 +44,19 @@ action: |
   response_variable: ac_discharge_times
 {% endexample %}
 
-This action returns the current AC discharge periods as response data.
+此动作会将当前的交流放电时段作为响应数据返回。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The Growatt SPH inverter to read from.
+    要读取数据的 Growatt SPH 逆变器。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

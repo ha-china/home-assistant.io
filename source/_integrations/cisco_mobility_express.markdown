@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Cisco Mobility Express wireless controllers into Home Assistant.
+description: 将 Cisco Mobility Express 无线控制器集成到 Home Assistant 的说明。
 ha_release: '0.90'
 ha_domain: cisco_mobility_express
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-This is a presence detection scanner for [Cisco](https://www.cisco.com) Mobility Express wireless controllers.
+这是一个用于 [Cisco](https://www.cisco.com) Mobility Express 无线控制器的在线检测（presence detection）扫描器。
 
-To use this device tracker in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用此设备追踪器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -23,27 +23,27 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The IP address of your controller, for example, `192.168.10.150`.
+  description: 控制器的 IP 地址，例如 `192.168.10.150`。
   required: true
   type: string
 username:
-  description: The username of a user with administrative privileges.
+  description: 具有管理员权限的用户名。
   required: true
   type: string
 password:
-  description: The password for your given admin account.
+  description: 您所提供管理员账户的密码。
   required: true
   type: string
 ssl:
-  description: Use HTTPS instead of HTTP to connect.
+  description: 使用 HTTPS 而不是 HTTP 进行连接。
   required: false
   type: boolean
   default: false
 verify_ssl:
-  description: Enable or disable SSL certificate verification. Set to false if you have a self-signed SSL certificate and haven't installed the CA certificate to enable verification.
+  description: 启用或禁用 SSL 证书验证。如果您使用自签名 SSL 证书且尚未安装用于验证的 CA 证书，请设置为 false。
   required: false
   default: true
   type: boolean
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+有关如何配置要追踪的人员的说明，请参阅[设备追踪器集成页面](/integrations/device_tracker/)。

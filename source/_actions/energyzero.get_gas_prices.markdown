@@ -1,51 +1,51 @@
 ---
-title: "Get gas prices"
+title: "获取燃气价格"
 action: energyzero.get_gas_prices
 domain: energyzero
 response: required
-description: "Requests gas prices from EnergyZero."
+description: "从 EnergyZero 请求燃气价格。"
 related_actions:
   - energyzero.get_energy_prices
 ---
 
-The **EnergyZero: Get gas prices** action fetches the dynamic gas prices from EnergyZero for a period you choose.
+**EnergyZero: 获取燃气价格**动作会从 EnergyZero 获取您所选时段的动态燃气价格。
 
-For example, you can use the result to show the prices in a template sensor.
+例如，您可以使用结果在模板传感器中显示价格。
 
 {% include actions/ui_header.md %}
 
-To get gas prices from an automation or a script:
+要在自动化或脚本中获取燃气价格：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **EnergyZero: Get gas prices**.
-6. Select the **Config entry** to use, and choose whether to include VAT. Optionally, set a **Start** and **End**.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **EnergyZero: 获取燃气价格**。
+6. 选择要使用的 **配置条目**，并选择是否包含增值税（VAT）。可选地，设置 **开始** 和 **结束** 时间。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Config entry:
-  description: The EnergyZero config entry to use for this action.
+  description: 此动作要使用的 EnergyZero 配置条目。
   required: true
 Including VAT:
-  description: Turn on to include VAT in the prices.
+  description: 开启后价格中包含增值税（VAT）。
   required: true
 Start:
-  description: The date and time from which to retrieve prices. Defaults to today if omitted.
+  description: 获取价格的起始日期和时间。如果省略，默认为今天。
   required: false
 End:
-  description: The date and time until which to retrieve prices. Defaults to today if omitted.
+  description: 获取价格的截止日期和时间。如果省略，默认为今天。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `energyzero.get_gas_prices`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `energyzero.get_gas_prices`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -56,46 +56,44 @@ action: |
   response_variable: gas_prices
 {% endexample %}
 
-This fetches today's gas prices, including VAT.
+这将获取今天的燃气价格，包含增值税（VAT）。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The EnergyZero config entry to use for this action.
+    此动作要使用的 EnergyZero 配置条目。
   required: true
   type: string
 incl_vat:
   description: >
-    Turn on to include VAT in the prices.
+    开启后价格中包含增值税（VAT）。
   required: true
   default: true
   type: boolean
 start:
   description: >
-    The date and time from which to retrieve prices. Defaults to today if
-    omitted.
+    获取价格的起始日期和时间。如果省略，默认为今天。
   required: false
   type: datetime
 end:
   description: >
-    The date and time until which to retrieve prices. Defaults to today if
-    omitted.
+    获取价格的截止日期和时间。如果省略，默认为今天。
   required: false
   type: datetime
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `prices` list. Each entry includes the following fields:
+响应包含一个 `prices` 列表。每个条目包含以下字段：
 
-- `timestamp`: The date and time the price applies to.
-- `price`: The gas price for that timestamp.
+- `timestamp`: 价格适用的日期和时间。
+- `price`: 该时间戳对应的燃气价格。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 prices:

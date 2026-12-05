@@ -1,37 +1,37 @@
 ---
-title: "Set scan interval"
+title: "设置扫描间隔"
 action: starline.set_scan_interval
 domain: starline
-description: "Sets how often Home Assistant fetches StarLine entity updates."
+description: "设置 Home Assistant 获取 StarLine 实体（entity）更新的频率。"
 ---
 
-Use this action to set how often Home Assistant fetches updates for your StarLine entities.
+使用此动作设置 Home Assistant 获取 StarLine 实体更新的频率。
 
 {% include actions/ui_header.md %}
 
-To set the scan interval from an automation or a script:
+要从自动化（automation）或脚本（script）中设置扫描间隔：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **StarLine: Set scan interval**.
-6. Enter the **Scan interval** in seconds.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **StarLine: Set scan interval**。
+6. 以秒为单位输入 **Scan interval**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标（target）。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体或标签（label）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Scan interval:
-  description: How often to fetch updates, in seconds. Supported range is 10 to 86400. Values below 90 are not recommended because of StarLine API rate limits.
+  description: 获取更新的频率，以秒为单位。支持的范围是 10 到 86400。由于 StarLine API 的速率限制，不建议使用低于 90 的值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `starline.set_scan_interval`. A basic example looks like this:
+在 YAML 中，此动作写作 `starline.set_scan_interval`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,14 +40,14 @@ action: |
     scan_interval: 180
 {% endexample %}
 
-This fetches StarLine entity updates every three minutes.
+这会每三分钟获取一次 StarLine 实体更新。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 scan_interval:
   description: >
-    How often to fetch updates, in seconds. Supported range is 10 to 86400. Values below 90 are not recommended because of StarLine API rate limits.
+    获取更新的频率，以秒为单位。支持的范围是 10 到 86400。由于 StarLine API 的速率限制，不建议使用低于 90 的值。
   required: true
   type: integer
 {% endoptions_yaml %}

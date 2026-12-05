@@ -1,34 +1,34 @@
 ---
-title: "Select last input select option"
+title: "选择输入选择（input select）的最后一个选项"
 action: input_select.select_last
 domain: input_select
-description: "Selects the last option of an input select."
+description: "选择输入选择（input select）的最后一个选项。"
 related_actions:
   - input_select.select_first
   - input_select.select_option
 ---
 
-Use this action to select the last option of one or more input selects. An input select is a helper you can use in automations and scripts to pick from a list of predefined options.
+使用此动作可以选择一个或多个输入选择（input select）的最后一个选项。输入选择是一种辅助元素（helper），可用于自动化和脚本中，从预定义的选项列表中进行选择。
 
 {% include actions/ui_header.md %}
 
-To select the last option from an automation or a script:
+要从自动化或脚本中选择最后一个选项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input select you want to change.
-6. From the actions shown for that target, under **Input select**, select **Select last input select option**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要更改的输入选择。
+6. 在该目标显示的动作中，在 **Input select** 下，选择 **Select last input select option**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_select.select_last`. A basic example looks like this:
+在 YAML 中，此动作写作 `input_select.select_last`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,13 +37,13 @@ action: |
     entity_id: input_select.who_cooks
 {% endexample %}
 
-This selects the last option on the `input_select.who_cooks` helper.
+这会选择 `input_select.who_cooks` 辅助元素上的最后一个选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解的信息
 
-- The last option is the one at the bottom of the list configured for the input select.
+- 最后一个选项是指为输入选择配置的选项列表中位于底部的选项。
 
 {% include actions/try_it.md %}
 

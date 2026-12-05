@@ -1,36 +1,36 @@
 ---
-title: "Snooze a reminder"
+title: "暂停提醒"
 action: smarttub.snooze_reminder
 domain: smarttub
-description: "Temporarily suppresses a maintenance reminder on a hot tub."
+description: "临时抑制按摩浴缸上的维护提醒。"
 ---
 
-Use this action to temporarily suppress a maintenance reminder on your hot tub for a number of days.
+使用此操作可临时抑制按摩浴缸上的维护提醒，持续若干天。
 
 {% include actions/ui_header.md %}
 
-To snooze a reminder from an automation or a script:
+要从自动化或脚本中暂停提醒：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SmartTub: Snooze a reminder**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your hot tub's reminder binary sensor.
-7. Enter the number of **Days** to snooze the reminder.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **SmartTub: Snooze a reminder**。
+6. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您按摩浴缸的提醒二进制传感器。
+7. 输入暂停提醒的 **天数**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Days:
-  description: The number of days to snooze the reminder. Must be between 10 and 120.
+  description: 暂停提醒的天数。必须在 10 到 120 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `smarttub.snooze_reminder`. A basic example looks like this:
+在 YAML 中，此操作写作 `smarttub.snooze_reminder`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,14 +41,14 @@ action: |
     days: 10
 {% endexample %}
 
-This snoozes the reminder for 10 days.
+这会将提醒暂停 10 天。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 days:
   description: >
-    The number of days to snooze the reminder. Must be between 10 and 120.
+    暂停提醒的天数。必须在 10 到 120 之间。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -59,16 +59,16 @@ days:
 
 {% include actions/more_examples.md %}
 
-### Automation: snooze the reminder while you are away
+### 自动化：外出期间暂停提醒
 
-When you go on holiday, snooze the maintenance reminder so it does not keep notifying you while you are away.
+当您外出度假时，暂停维护提醒，以免在您不在时持续收到通知。
 
-- **Trigger**: State changed
-  - **Entity**: Holiday mode helper
-  - **To**: On
-- **Action**: SmartTub: Snooze a reminder
+- **触发器**：状态改变
+  - **实体**：度假模式辅助元素
+  - **到**：开
+- **动作**：SmartTub: Snooze a reminder
 
-{% details "YAML example for snoozing a reminder during a holiday" %}
+{% details "度假期间暂停提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,38 +1,38 @@
 ---
-title: "Update entity"
+title: "更新实体"
 action: homeassistant.update_entity
 domain: homeassistant
-description: "Forces one or more entities to refresh their data right away."
+description: "强制一个或多个实体立即刷新其数据。"
 related_actions:
   - homeassistant.reload_config_entry
 ---
 
-Use this action to force one or more entities to refresh their data immediately, instead of waiting for their next scheduled update. A common use is to get a fresh reading from a sensor that only polls every few minutes, for example right before an automation reads its value.
+使用此动作可强制一个或多个实体立即刷新其数据，而无需等待下一次计划更新。常见用法是从仅每隔几分钟轮询一次的传感器获取最新读数，例如在自动化读取其值之前。
 
-This action only asks the entity to update now. It does not change how often the entity updates on its own.
+此动作只是请求实体现在更新。它不会改变实体自行更新的频率。
 
 {% include actions/ui_header.md %}
 
-To update an entity from an automation or a script:
+要从自动化或脚本更新实体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Update entity**.
-6. Under **Entities to update**, select one or more entities to refresh.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Core Integration: Update entity**。
+6. 在 **要更新的实体** 下，选择一个或多个要刷新的实体。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entities to update:
-  description: One or more entities to refresh right away.
+  description: 一个或多个要立即刷新的实体。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.update_entity`. A basic example looks like this:
+在 YAML 中，请将此动作称为 `homeassistant.update_entity`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -43,36 +43,36 @@ action: |
       - sensor.living_room_humidity
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: One or more entities to refresh right away.
+  description: 一个或多个要立即刷新的实体。
   required: true
   type: list
 {% endoptions_yaml %}
 
-## How this action works for polled and pushed entities
+## 此动作对轮询实体和推送实体的工作方式
 
-Every entity is provided by an integration, and the integration decides how the entity gets its data.
-Polled entities get their data because the integration regularly asks a device or service for it. Pushed entities get their data when the device or service sends it.
-This action asks the entity's integration to update it immediately, so it works when that entity supports on-demand updates, which is common for polled entities. Some integrations support both pushed updates and on-demand polling.
-Whether an entity can be refreshed depends on the integration's implementation, not only on whether it receives pushed data.
+每个实体都由某个集成提供，而由该集成决定实体如何获取其数据。
+轮询实体获取数据，是因为集成定期向设备或服务请求数据。推送实体则在设备或服务发送数据时获取其数据。
+此动作请求实体所属的集成立即更新它，因此当该实体支持按需更新时它就有效，这在轮询实体中很常见。某些集成同时支持推送更新和按需轮询。
+实体能否刷新取决于集成的实现，而不仅仅取决于它是否接收推送数据。
 
-To know if your entity polls or pushes data, [check how an entity gets its data](/common-tasks/general/#checking-how-an-entity-gets-its-data).
+要了解你的实体是轮询还是推送数据，请[查看实体如何获取其数据](/common-tasks/general/#checking-how-an-entity-gets-its-data)。
 
-If you use the action on an entity that doesn't poll, depending on how its integration is built, one of these happens:
+如果你对不进行轮询的实体使用此动作，具体会发生什么取决于其集成的构建方式，可能是以下情况之一：
 
-- Nothing. The entity ignores the request.
-- Home Assistant writes an error to the logs, and the entity isn't refreshed.
+- 什么也不发生。该实体会忽略该请求。
+- Home Assistant 会向日志写入错误，且该实体不会被刷新。
 
-In both cases, the action itself doesn't fail, and the other entities you selected still update.
+在这两种情况下，动作本身不会失败，你选择的其他实体仍会更新。
 
-## Good to know
+## 须知
 
-- This action requests an immediate update. The entity's normal update schedule continues unchanged.
-- Use this action only for entities that Home Assistant {% term polling polls %}. For details, refer to [How this action works for polled and pushed entities](#how-this-action-works-for-polled-and-pushed-entities).
-- To refresh polled entities on your own schedule, refer to [Defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval).
+- 此动作请求立即更新。实体的正常更新计划保持不变。
+- 仅对 Home Assistant {% term polling polls %} 的实体使用此动作。有关详细信息，请参阅[此动作对轮询实体和推送实体的工作方式](#how-this-action-works-for-polled-and-pushed-entities)。
+- 要按你自己的计划刷新轮询实体，请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。
 
 {% include actions/stuck.md %}
 

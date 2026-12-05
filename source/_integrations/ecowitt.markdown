@@ -1,140 +1,140 @@
 ---
-description: Instructions on how to integrate Ecowitt Weather Station within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Ecowitt 气象站的说明。
 ha_release: 2022.9
 ha_domain: ecowitt
 ---
 
-The **Ecowitt** {% term integration %} allows you to integrate [Ecowitt](https://www.ecowitt.com/) devices into Home Assistant.
+**Ecowitt** {% term integration %} 允许您将 [Ecowitt](https://www.ecowitt.com/) 设备集成到 Home Assistant 中。
 
-## Supported devices
+## 支持的设备
 
-The following devices have been reported to work with the **Ecowitt** {% term integration %}:
+以下设备已被报告可与 **Ecowitt** {% term integration %} 配合使用：
 
-### Gateway/Hub
+### 网关/集线器
 
-- GW1200 Wi-Fi Gateway
-- GW2000 Ethernet and Wi-Fi Gateway
-- GW3000 Ethernet and Wi-Fi Gateway with Data Storage
+- GW1200 Wi-Fi 网关
+- GW2000 以太网和 Wi-Fi 网关
+- GW3000 带数据存储功能的以太网和 Wi-Fi 网关
 
-### Sensors
+### 传感器
 
-- WH51 Wireless Soil Moisture Sensor
-- WH40 Wireless Self-emptying Rain Gauge Sensor
-- WH57 Outdoor Wireless Lightning Detection Sensor
-- WS90 Wireless 7-in-1 Weather Sensor
+- WH51 无线土壤湿度传感器
+- WH40 无线自排水雨量计传感器
+- WH57 室外无线雷电检测传感器
+- WS90 无线七合一气象传感器
 
-## Prerequisites
+## 前提条件
 
-- Your weather station is set up with sensors connected and functioning.
+- 您的气象站已设置完毕，传感器已连接并正常工作。
 
-- Your gateway is connected to your local network via Wi-Fi or Ethernet. You can configure the network connection using one of the following methods:
+- 您的网关已通过 Wi-Fi 或以太网连接到本地网络。您可以使用以下方法之一配置网络连接：
 
-  - **Ecowitt mobile app** (requires creating an Ecowitt account)
+  - **Ecowitt 移动应用**（需要创建 Ecowitt 账户）
 
-  - **Embedded web interface** by connecting to the device's Wi-Fi hotspot and opening `192.168.4.1` in a browser (no account required)
-- Your Home Assistant instance is accessible via HTTP. Ecowitt devices do not support HTTPS connections. If your instance only accepts HTTPS, refer to [TLS/SSL limitations](#tlsssl-limitations).
+  - **内嵌 Web 界面**，连接到设备的 Wi-Fi 热点并在浏览器中打开 `192.168.4.1`（无需账户）
+- 您的 Home Assistant 实例可通过 HTTP 访问。Ecowitt 设备不支持 HTTPS 连接。如果您的实例仅接受 HTTPS，请参阅 [TLS/SSL 限制](#tlsssl-limitations)。
 
 {% include integrations/config_flow.md %}
 
-## Ecowitt Weather Station configuration
+## Ecowitt 气象站配置
 
-The **Ecowitt** {% term integration %} works by first creating a callback endpoint on your Home Assistant instance and then adding this configuration to the Ecowitt console so that it starts sending data.
+**Ecowitt** {% term integration %} 的工作方式是：首先在您的 Home Assistant 实例上创建一个回调端点，然后将此配置添加到 Ecowitt 控制台，使其开始发送数据。
 
-The integration will display a Server IP / Host Name, Path, and Port. You can input it into the Ecowitt configuration in one of two ways:
+该集成将显示服务器 IP / 主机名、路径和端口。您可以通过以下两种方式之一将其输入到 Ecowitt 配置中：
 
-**Option 1**: Use the Ecowitt app (on your phone):
+**选项 1**：使用 Ecowitt 应用（在手机上）：
 
-1. In the top-left corner, select the menu icon ({% icon "mdi:menu" %}) and select **Devices**.
-   - Under **My Devices**, select your Ecowitt station.
-2. In the top-right corner, select the ellipsis icon ({% icon "mdi:dots-horizontal" %}).
-   - From the list, select **Device Setting**.
-   - At the bottom of the screen select **Others**.
-   - Select the **DIY Upload Servers** button, and from the **Supported Servers List**, select **Customized**.
-   - From the **Protocol Type Same As** list, select **Ecowitt**.
-   - Enter the Server IP / Host Name, Path, and Port from the integration.
-     - The path has to match! Remove the first forward slash from the path, as the app will prepend one.
-3. Save your settings.
+1. 在左上角，选择菜单图标（{% icon "mdi:menu" %}）并选择 **Devices**。
+   - 在 **My Devices** 下，选择您的 Ecowitt 气象站。
+2. 在右上角，选择省略号图标（{% icon "mdi:dots-horizontal" %}）。
+   - 从列表中选择 **Device Setting**。
+   - 在屏幕底部选择 **Others**。
+   - 选择 **DIY Upload Servers** 按钮，然后从 **Supported Servers List** 中选择 **Customized**。
+   - 从 **Protocol Type Same As** 列表中，选择 **Ecowitt**。
+   - 输入集成中显示的服务器 IP / 主机名、路径和端口。
+     - 路径必须匹配！请移除路径开头的斜杠，因为应用会自动添加一个。
+3. 保存您的设置。
 
-**Option 2**: Navigate to the Ecowitt web UI in a browser at the station IP address:
+**选项 2**：在浏览器中通过气象站的 IP 地址访问 Ecowitt Web 界面：
 
-1. Select **Weather Services** then scroll down to the **Customized** section.
-2. Under **Customized**, select 🔘 Enable and **Protocol Type Same As** 🔘 Ecowitt.
-3. Enter the Server IP / Host Name, Path, and Port from the integration.
-4. Save your settings.
+1. 选择 **Weather Services**，然后向下滚动到 **Customized** 部分。
+2. 在 **Customized** 下，选择 🔘 Enable 和 **Protocol Type Same As** 🔘 Ecowitt。
+3. 输入集成中显示的服务器 IP / 主机名、路径和端口。
+4. 保存您的设置。
 
-## Supported functionality
+## 支持的功能
 
-The **Ecowitt** {% term integration %} provides the following {% term entities %}. Available entities depend on which sensors are connected to your weather station.
+**Ecowitt** {% term integration %} 提供以下 {% term entities %}。可用的实体取决于连接到您气象站的传感器。
 
-### Binary sensors
+### 二进制传感器（binary sensor）
 
-- **Battery status**: Indicates low battery conditions for wireless sensors.
-- **Leak sensor**: Detects water leaks when using compatible water leak detection sensors.
-- **Rain state**: Indicates whether it is currently raining.
+- **电池状态**：指示无线传感器的低电量状态。
+- **漏水传感器**：使用兼容的漏水检测传感器时检测漏水情况。
+- **降雨状态**：指示当前是否正在下雨。
 
-### Sensors
+### 传感器（sensor）
 
-#### Air quality
+#### 空气质量
 
-- **CO2**: Carbon dioxide concentration (ppm).
-- **PM1**: Ultra-fine particulate matter 1.0 concentration (µg/m³).
-- **PM2.5**: Fine particulate matter 2.5 concentration (µg/m³).
-- **PM4**: Particulate matter 4.0 concentration (µg/m³).
-- **PM10**: Coarse particulate matter 10 concentration (µg/m³).
+- **CO2**：二氧化碳浓度（ppm）。
+- **PM1**：超细颗粒物 1.0 浓度（µg/m³）。
+- **PM2.5**：细颗粒物 2.5 浓度（µg/m³）。
+- **PM4**：颗粒物 4.0 浓度（µg/m³）。
+- **PM10**：粗颗粒物 10 浓度（µg/m³）。
 
-#### Lightning detection
+#### 雷电检测
 
-- **Lightning count**: Total number of lightning strikes detected.
-- **Lightning distance**: Distance to the last detected lightning strike (km or mi).
+- **雷电计数**：检测到的雷电击打总次数。
+- **雷电距离**：与最近一次检测到的雷电击打的距离（km 或 mi）。
 
-#### Power and diagnostics
+#### 电源与诊断
 
-- **Battery level**: Battery percentage for wireless sensors.
-- **Battery voltage**: Battery voltage for connected sensors in volts (V).
-- **Signal strength**: Signal quality indicator for wireless sensors in percentage.
+- **电池电量**：无线传感器的电池百分比。
+- **电池电压**：已连接传感器的电池电压，单位为伏特（V）。
+- **信号强度**：无线传感器的信号质量指标，以百分比表示。
 
-#### Precipitation
+#### 降水
 
-- **Rain rate**: Current rainfall intensity (mm/h or in/h).
-- **Rainfall**: Total rainfall accumulation (mm or in).
-- **Daily rainfall**: Rainfall amount for the current day (mm or in).
-- **Weekly rainfall**: Rainfall amount for the current week (mm or in).
-- **Monthly rainfall**: Rainfall amount for the current month (mm or in).
-- **Yearly rainfall**: Rainfall amount for the current year (mm or in).
+- **降雨速率**：当前降雨强度（mm/h 或 in/h）。
+- **降雨量**：累计总降雨量（mm 或 in）。
+- **日降雨量**：当天的降雨量（mm 或 in）。
+- **周降雨量**：本周的降雨量（mm 或 in）。
+- **月降雨量**：当月的降雨量（mm 或 in）。
+- **年降雨量**：当年的降雨量（mm 或 in）。
 
-#### Soil
+#### 土壤
 
-- **Soil moisture**: Soil moisture percentage for connected soil moisture sensors.
-- **Soil temperature**: Temperature readings from soil temperature sensors (°C or °F).
+- **土壤湿度**：已连接土壤湿度传感器的土壤湿度百分比。
+- **土壤温度**：来自土壤温度传感器的温度读数（°C 或 °F）。
 
-#### Solar and UV
+#### 太阳能与紫外线
 
-- **Light intensity**: Illuminance measurement (lx). Lux measures the amount of light falling on a surface.
-- **Solar radiation**: Solar irradiance (W/m²).
-- **UV index**: Current UV index value. The UV index is a standardized measurement of ultraviolet radiation strength from the sun.
-  - Values range from 0-2 (low risk), 3-5 (moderate), 6-7 (high), 8-10 (very high), to 11+ (extreme).
+- **光照强度**：照度测量值（lx）。勒克斯（Lux）衡量照射在表面上的光量。
+- **太阳辐射**：太阳辐照度（W/m²）。
+- **紫外线指数**：当前紫外线指数值。紫外线指数是对太阳紫外线辐射强度的标准化测量。
+  - 数值范围为 0-2（低风险）、3-5（中等）、6-7（高）、8-10（非常高）到 11+（极高）。
 
-#### Weather
+#### 天气
 
-- **Barometric pressure**: Atmospheric pressure (hPa or inHg).
-- **Dew point**: Calculated dew point temperature (°C or °F).
-- **Humidity**: Indoor and outdoor humidity percentage.
-- **Temperature**: Indoor and outdoor temperature measurements (°C or °F).
+- **气压**：大气压力（hPa 或 inHg）。
+- **露点**：计算得出的露点温度（°C 或 °F）。
+- **湿度**：室内和室外湿度百分比。
+- **温度**：室内和室外温度测量值（°C 或 °F）。
 
-#### Wind
+#### 风
 
-- **Wind direction**: Wind direction (degrees).
-- **Wind gust**: Maximum wind gust speed (km/h or mph).
-- **Wind speed**: Current wind speed (km/h or mph).
+- **风向**：风向（度）。
+- **阵风**：最大阵风速度（km/h 或 mph）。
+- **风速**：当前风速（km/h 或 mph）。
 
-## TLS/SSL limitations
+## TLS/SSL 限制
 
-Ecowitt devices do not support TLS/SSL connections (HTTPS). If your Home Assistant instance is configured to use HTTPS only, the Ecowitt integration will not work properly. You must ensure your Home Assistant instance is accessible via HTTP (non-secure) for the Ecowitt devices to successfully send data.
+Ecowitt 设备不支持 TLS/SSL 连接（HTTPS）。如果您的 Home Assistant 实例配置为仅使用 HTTPS，Ecowitt 集成将无法正常工作。您必须确保 Home Assistant 实例可通过 HTTP（非安全）访问，以便 Ecowitt 设备成功发送数据。
 
-If you're using SSL/TLS for your Home Assistant instance, you'll need to configure your setup to accept both secure (HTTPS) and non-secure (HTTP) connections. This can typically be done by adjusting your reverse proxy configuration or by using the NGINX app for Home Assistant which can handle both HTTP and HTTPS traffic simultaneously.
+如果您的 Home Assistant 实例使用了 SSL/TLS，您需要配置您的设置以同时接受安全（HTTPS）和非安全（HTTP）连接。这通常可以通过调整反向代理配置，或使用能够同时处理 HTTP 和 HTTPS 流量的 Home Assistant NGINX 应用来实现。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

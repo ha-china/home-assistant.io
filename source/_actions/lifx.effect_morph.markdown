@@ -1,8 +1,8 @@
 ---
-title: "Morph effect"
+title: "Morph 效果"
 action: lifx.effect_morph
 domain: lifx
-description: "Start the firmware-based Morph effect on a matrix LIFX light, such as the LIFX Tile or Candle."
+description: "在矩阵式 LIFX 灯（如 LIFX Tile 或 Candle）上启动基于固件的 Morph 效果。"
 related_actions:
   - lifx.effect_flame
   - lifx.effect_sky
@@ -10,43 +10,43 @@ related_actions:
   - lifx.effect_stop
 ---
 
-Use this action to start the firmware-based Morph effect on a matrix LIFX light, such as the LIFX Tile or Candle. The effect drifts soft blobs of color across the light, so it works well as ambient lighting for a living room, a home office, or a party.
+使用此动作在矩阵式 LIFX 灯（如 LIFX Tile 或 Candle）上启动基于固件的 Morph 效果。该效果会让柔和的色块在灯上缓缓漂移，因此非常适合作为客厅、家庭办公室或派对的氛围照明。
 
-You choose the colors in one of two ways: pick one of the [predefined themes](/integrations/lifx/#themes), or supply your own palette of 2 to 16 colors. You can't use both at once. The Morph effect runs on the light itself, so it keeps going even if Home Assistant restarts. To stop it, use [Stop effect](/actions/lifx.effect_stop/).
+您可以通过以下两种方式之一选择颜色：从[预定义主题](/integrations/lifx/#themes)中选择一个，或者提供您自己的 2 到 16 种颜色的调色板。两者不能同时使用。Morph 效果在灯本身上运行，因此即使 Home Assistant 重启，效果也会继续。要停止效果，请使用[停止效果](/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
-To start the Morph effect from an automation or a script:
+要从自动化或脚本中启动 Morph 效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Morph effect**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Pick a value in **Theme**, or fill in **Palette** with your own colors. Use **Speed** to control how quickly the colors drift.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **LIFX: Morph effect**。
+6. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择您的 LIFX 灯所在的区域（例如客厅或卧室）。您也可以选择楼层、设备、特定实体或标签。
+7. 在**主题**中选择一个值，或者在**调色板**中填入您自己的颜色。使用**速度**控制颜色漂移的快慢。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Speed:
-  description: How long, in seconds, one complete animation cycle takes. Choose a whole number between 1 and 25. Defaults to 3 seconds.
+  description: 一次完整动画循环所需的时长（以秒为单位）。请选择 1 到 25 之间的整数。默认为 3 秒。
   required: false
 Palette:
-  description: Your own list of 2 to 16 colors, each defined as hue (0 to 360), saturation (0 to 100), brightness (0 to 100), and Kelvin (1500 to 9000). Use this instead of a theme, not alongside one.
+  description: 您自己的 2 到 16 种颜色的列表，每种颜色由色相（0 到 360）、饱和度（0 到 100）、亮度（0 到 100）和 Kelvin（1500 到 9000）定义。请使用此项代替主题，而不是与主题同时使用。
   required: false
 Theme:
-  description: A predefined color theme to use for the effect. Use this instead of a palette, not alongside one. If you leave both empty, the `exciting` theme is used.
+  description: 用于该效果的预定义颜色主题。请使用此项代替调色板，而不是与调色板同时使用。如果两者都留空，则使用 `exciting` 主题。
   required: false
 Power on:
-  description: Turn this off to leave lights that are currently off untouched. On by default.
+  description: 关闭此项可保持当前处于关闭状态的灯不被打开。默认开启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.effect_morph`. A basic example looks like this:
+在 YAML 中，此动作称为 `lifx.effect_morph`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,62 +58,62 @@ action: |
     speed: 5
 {% endexample %}
 
-This drifts the colors of the `tropical` theme across the living room tiles, taking five seconds for one complete cycle.
+这会让 `tropical` 主题的颜色在客厅灯砖上漂移，一次完整循环需要五秒钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
-  description: How long, in seconds, one complete animation cycle takes. Accepts a whole number between 1 and 25.
+  description: 一次完整动画循环所需的时长（以秒为单位）。接受 1 到 25 之间的整数。
   required: false
   type: integer
   default: 3
 palette:
-  description: Your own list of 2 to 16 colors, each defined as hue (0 to 360), saturation (0 to 100), brightness (0 to 100), and Kelvin (1500 to 9000). Can't be combined with a theme.
+  description: 您自己的 2 到 16 种颜色的列表，每种颜色由色相（0 到 360）、饱和度（0 到 100）、亮度（0 到 100）和 Kelvin（1500 到 9000）定义。不能与主题同时使用。
   required: false
   type: list
 theme:
-  description: A predefined color theme to use for the effect. Can't be combined with a palette. If you provide neither, the `exciting` theme is used.
+  description: 用于该效果的预定义颜色主题。不能与调色板同时使用。如果两者都未提供，则使用 `exciting` 主题。
   required: false
   type: string
   default: exciting
 power_on:
-  description: Set to false to leave lights that are currently off untouched.
+  description: 设置为 false 可保持当前处于关闭状态的灯不被打开。
   required: false
   type: boolean
   default: true
 {% endoptions_yaml %}
 
-## Available themes
+## 可用主题
 
-The [Themes](/integrations/lifx/#themes) section of the LIFX integration page lists every theme by category, along with the renamed and retired themes and their replacements.
+LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代主题。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 注意事项
 
-- Only matrix lights run the Morph effect. That means the LIFX Tile, Candle, Path, Spot, Tube, Luna, Mirror, and Ceiling. If your target also covers other LIFX lights, those lights are skipped and the rest of the action still runs.
-- When you target lights by entity and none of them is a LIFX light, the action fails with the message "The targets of action lifx.effect_morph include no LIFX light". If they include LIFX lights but no matrix light, it fails with "The targets of action lifx.effect_morph include no LIFX matrix light". When you target an area, floor, device, or label instead, lights the effect cannot run on are left alone and no error is returned.
-- **Palette** and **Theme** are mutually exclusive. Setting both is rejected. If you set neither, the `exciting` theme is used.
-- Each palette color is a list of four numbers in the order hue, saturation, brightness, Kelvin. A palette needs at least 2 and at most 16 colors. A saturation or brightness of 1 or less is read as a fraction, so `0.5` and `50` both mean 50%, and `1` means 100%, not 1%.
-- **Power on** is on by default, so a light that is off is turned on before the effect starts.
-- To stop the animation, use [Stop effect](/actions/lifx.effect_stop/).
-- While Morph runs with a theme, the light's **Theme** select shows that theme. It goes unknown when Morph stops.
-- You can also start this effect with default options by calling [Turn on light](/actions/light.turn_on/) with the effect set to `effect_morph`.
+- 只有矩阵式灯才能运行 Morph 效果，即 LIFX Tile、Candle、Path、Spot、Tube、Luna、Mirror 和 Ceiling。如果您的目标还包含其他 LIFX 灯，这些灯将被跳过，动作的其余部分仍会运行。
+- 当您按实体指定灯的目标，而其中没有 LIFX 灯时，动作会失败并显示消息 "The targets of action lifx.effect_morph include no LIFX light"。如果其中包含 LIFX 灯但没有矩阵式灯，则会失败并显示 "The targets of action lifx.effect_morph include no LIFX matrix light"。当您改为指定区域、楼层、设备或标签作为目标时，无法运行该效果的灯将被忽略，且不会返回错误。
+- **调色板**和**主题**互斥。同时设置两者会被拒绝。如果两者都未设置，则使用 `exciting` 主题。
+- 调色板中的每种颜色是按色相、饱和度、亮度、Kelvin 顺序排列的四个数字组成的列表。调色板至少需要 2 种颜色，最多 16 种颜色。饱和度或亮度小于等于 1 的值会被视为分数，因此 `0.5` 和 `50` 都表示 50%，而 `1` 表示 100%，而不是 1%。
+- **打开电源**默认开启，因此处于关闭状态的灯会在效果开始前被打开。
+- 要停止动画，请使用[停止效果](/actions/lifx.effect_stop/)。
+- 当 Morph 使用某个主题运行时，灯的**主题**选择器会显示该主题。当 Morph 停止时，它会变为未知。
+- 您也可以通过调用[打开灯](/actions/light.turn_on/)并将效果设置为 `effect_morph`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: ease into the day at sunrise
+### 自动化：日出时轻松开启一天
 
-Start a slow, warm Morph effect on the bedroom tiles at sunrise using your own palette of amber and gold.
+在日出时，使用您自己的琥珀色和金色调色板，在卧室灯砖上启动缓慢、温暖的 Morph 效果。
 
-- **Trigger**: Sunrise
-- **Action**: LIFX: Morph effect
-  - **Target**: Bedroom tiles (`light.bedroom_tiles`)
-  - **Speed**: `20` seconds
-  - **Palette**: `[[40, 80, 60, 3500], [25, 90, 45, 2700], [55, 60, 70, 4000]]`
+- **触发器**：日出
+- **动作**：LIFX: Morph effect
+  - **目标**：卧室灯砖（`light.bedroom_tiles`）
+  - **速度**：`20` 秒
+  - **调色板**：`[[40, 80, 60, 3500], [25, 90, 45, 2700], [55, 60, 70, 4000]]`
 
 {% example %}
 automation: |
@@ -132,17 +132,17 @@ automation: |
           - [55, 60, 70, 4000]
 {% endexample %}
 
-### Automation: show a color burst when the doorbell rings
+### 自动化：门铃响起时显示色彩爆发
 
-When someone rings the doorbell, run a fast, colorful Morph effect on the hallway tiles for 30 seconds, then stop it.
+当有人按门铃时，在走廊灯砖上运行快速、多彩的 Morph 效果 30 秒，然后停止它。
 
-- **Trigger**: State changed
-  - **Entity**: Doorbell sensor
-  - **To**: On
-- **Action**: LIFX: Morph effect
-  - **Target**: Hallway tiles (`light.hallway_tiles`)
-- **Action**: LIFX: Stop effect
-  - **Target**: Hallway tiles (`light.hallway_tiles`)
+- **触发器**：状态改变
+  - **实体**：门铃传感器
+  - **到**：开启
+- **动作**：LIFX: Morph effect
+  - **目标**：走廊灯砖（`light.hallway_tiles`）
+- **动作**：LIFX: Stop effect
+  - **目标**：走廊灯砖（`light.hallway_tiles`）
 
 {% example %}
 automation: |

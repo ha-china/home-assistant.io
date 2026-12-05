@@ -1,39 +1,39 @@
 ---
-title: "Set fan speed"
+title: "设置风扇转速"
 action: fan.set_percentage
 domain: fan
-description: "Set the speed of a fan."
+description: "设置风扇的转速。"
 related_actions:
   - fan.increase_speed
   - fan.decrease_speed
 ---
 
-The **Set fan speed** action is useful when you know the exact speed you want. Use it to move a fan to a specific level, like 25% for quiet airflow or 100% for fast cooling.
+当你明确知道想要的转速时，**设置风扇转速**动作非常有用。使用它可以将风扇调整到特定档位，例如 25% 的安静送风或 100% 的快速制冷。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Set fan speed**.
-7. Under **Percentage**, set the speed you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你在创建自动化，请在 **当** 部分添加触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要控制的风扇。你也可以选择一个区域、楼层、设备或标签。
+6. 在该目标显示的动作中，选择 **设置风扇转速**。
+7. 在 **百分比** 下，设置你想要的转速。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Percentage:
-  description: The speed to set, from 0 to 100 percent.
+  description: 要设置的转速，范围为 0 到 100 百分比。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.set_percentage`. A basic example looks like this:
+在 YAML 中，此动作写作 `fan.set_percentage`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     percentage: 40
 {% endexample %}
 
-This sets `fan.office` to 40% speed.
+这会将 `fan.office` 设置为 40% 的转速。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 percentage:
-  description: The speed to set, from 0 to 100 percent.
+  description: 要设置的转速，范围为 0 到 100 百分比。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action is available only for fans that support speed control.
-- `0` is allowed by the selector, but some devices may treat that as off or ignore it.
-- To move the speed up or down by a step instead, use [Increase fan speed](/actions/fan.increase_speed/) or [Decrease fan speed](/actions/fan.decrease_speed/).
+- 此动作仅适用于支持转速控制的风扇。
+- 选择器允许 `0`，但某些设备可能会将其视为关闭或忽略它。
+- 若要按步进调高或调低转速，请使用[提高风扇转速](/actions/fan.increase_speed/)或[降低风扇转速](/actions/fan.decrease_speed/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set the office fan to a quiet speed in the morning
+### 自动化：早晨将办公室风扇设置为安静转速
 
-Start the day with a light airflow that is less distracting during calls.
+以轻柔的送风开始新的一天，在通话时减少干扰。
 
-- **Trigger**: Time: 08:00
-- **Action**: Set fan speed
-  - **Target**: Office fan
-  - **Percentage**: `35`%
+- **触发器**：时间：08:00
+- **动作**：设置风扇转速
+  - **目标**：办公室风扇
+  - **百分比**：`35`%
 
-{% details "YAML example for a quiet office fan" %}
+{% details "安静办公室风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,16 +94,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: raise the living room fan to full speed when the sun comes in
+### 自动化：阳光照入时将客厅风扇调至全速
 
-When the afternoon sun starts heating the room, you can push the fan to full speed for faster cooling.
+当午后的阳光开始加热房间时，你可以将风扇调至全速以加快制冷。
 
-- **Trigger**: Time: 15:00
-- **Action**: Set fan speed
-  - **Target**: Living room fan
-  - **Percentage**: `100`%
+- **触发器**：时间：15:00
+- **动作**：设置风扇转速
+  - **目标**：客厅风扇
+  - **百分比**：`100`%
 
-{% details "YAML example for strong afternoon airflow" %}
+{% details "午后强劲送风的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,8 +1,8 @@
 ---
-title: "Set humidifier mode"
+title: "设置加湿器模式"
 action: humidifier.set_mode
 domain: humidifier
-description: "Sets the mode of a humidifier."
+description: "设置加湿器的模式。"
 related_actions:
   - humidifier.set_humidity
   - humidifier.turn_on
@@ -10,31 +10,31 @@ related_actions:
   - humidifier.toggle
 ---
 
-Use this action to set the operating mode of a humidifier, for example to switch it to an eco or away mode. This action only works if your humidifier supports several modes. The available modes and what each one does depend on the device.
+使用此动作设置加湿器的运行模式，例如切换到节能（eco）或离家（away）模式。此动作仅在你的加湿器支持多种模式时有效。可用模式及各模式的功能取决于设备。
 
 {% include actions/ui_header.md %}
 
-To set the mode from an automation or a script:
+要在自动化或脚本中设置模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to set.
-6. From the actions shown for that target, select **Set humidifier mode**.
-7. Set the **Mode** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要设置的加湿器。
+6. 在该目标显示的动作中，选择 **设置加湿器模式**。
+7. 设置你要应用的 **模式**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Mode:
-  description: The operation mode to set. It must be one of the modes your humidifier supports, for example "normal", "eco", or "away".
+  description: 要设置的操作模式。必须是你的加湿器支持的模式之一，例如 "normal"、"eco" 或 "away"。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `humidifier.set_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `humidifier.set_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,36 +45,36 @@ action: |
     mode: "eco"
 {% endexample %}
 
-This sets `humidifier.bedroom` to the `eco` mode.
+这会将 `humidifier.bedroom` 设置为 `eco` 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
-  description: The operation mode to set. It must be one of the modes your humidifier supports, for example "normal", "eco", or "away".
+  description: 要设置的操作模式。必须是你的加湿器支持的模式之一，例如 "normal"、"eco" 或 "away"。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with humidifier entities that support modes.
-- The action fails if the mode you provide is not one your humidifier supports. Check the documentation of the integration that provides the humidifier for its available modes.
+- 此动作仅适用于支持模式的加湿器实体（entity）。
+- 如果你提供的模式不是加湿器支持的模式，动作将失败。请查阅提供该加湿器的集成的文档，了解其可用模式。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch a humidifier to eco mode in the morning
+### 自动化：早上将加湿器切换到节能模式
 
-Set a humidifier to a specific mode at a set time, for example to run it more quietly during the day.
+在设定的时间将加湿器设置为特定模式，例如让它在白天更安静地运行。
 
-- **Trigger**: Time: 07:15
-- **Action**: Set humidifier mode
-  - **Target**: Bedroom humidifier
-  - **Mode**: eco
+- **触发器**：时间：07:15
+- **动作**：设置加湿器模式
+  - **目标**：卧室加湿器
+  - **模式**：eco
 
 {% details "Show example YAML" %}
 

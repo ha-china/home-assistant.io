@@ -1,6 +1,6 @@
 ---
 title: FireAvert
-description: Connect and control your FireAvert Z-Wave series devices using the Z-Wave integration
+description: 使用 Z-Wave 集成连接并控制您的 FireAvert Z-Wave 系列设备
 ha_release: '2026.8'
 ha_iot_class: Local Push
 ha_categories:
@@ -18,12 +18,12 @@ ha_iot_standard: zwave
 ha_brand: true
 ---
 
-[FireAvert](https://fireavert.com/) Z-Wave devices work locally and integrate seamlessly with the Z-Wave integration in Home Assistant (Z-Wave stick required). As all connectivity is happening locally, status updates and controlling your devices happen instantly in Home Assistant.
+[FireAvert](https://fireavert.com/) Z-Wave 设备可在本地运行，并与 Home Assistant 中的 Z-Wave 集成无缝协作（需要 Z-Wave 适配器）。由于所有连接均在本地进行，状态更新和设备控制都能在 Home Assistant 中即时完成。
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 
-[Learn more about Z-Wave in Home Assistant.](/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/integrations/zwave_js/)
 
-## Works with Home Assistant certified devices
+## 与 Home Assistant 认证设备兼容
 
 {% include integrations/device_list.html brand="fireavert" %}

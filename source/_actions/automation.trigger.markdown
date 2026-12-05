@@ -1,42 +1,42 @@
 ---
-title: "Trigger automation"
+title: "触发自动化"
 action: automation.trigger
 domain: automation
-description: "Runs the actions of an automation."
+description: "运行自动化的动作。"
 related_actions:
   - automation.turn_on
   - automation.turn_off
   - automation.reload
 ---
 
-Use this action to run the actions of an automation right away, without waiting for its {% term triggers %}. This is useful for testing an automation, or for reusing one automation from another.
+使用此动作可以立即运行自动化的动作，而无需等待其 {% term triggers %}。这对于测试自动化，或从另一个自动化中复用某个自动化非常有用。
 
-By default the conditions of the automation are skipped, so its actions always run. Turn off **Skip conditions** if you want the conditions to be checked first.
+默认情况下会跳过自动化的条件，因此其动作总是会运行。如果您希望先检查条件，请关闭**跳过条件**。
 
 {% include actions/ui_header.md %}
 
-To run an automation from an automation or a script:
+要从自动化或脚本中运行自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the automation you want to run.
-6. From the actions shown for that target, select **Trigger automation**.
-7. _Optional_: turn off **Skip conditions** if you want the conditions of the automation to be checked.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的内容。在**按目标**下（参见[目标](#targets)），选择您想要运行的自动化。
+6. 从该目标显示的动作中，选择**触发自动化**。
+7. _可选_：如果您希望检查自动化的条件，请关闭**跳过条件**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Skip conditions:
-  description: Whether the conditions of the automation are skipped. On by default, so the actions run even when the conditions are not met.
+  description: 是否跳过自动化的条件。默认开启，因此即使条件不满足，动作也会运行。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `automation.trigger`. A basic example looks like this:
+在 YAML 中，此动作称为 `automation.trigger`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,9 +45,9 @@ action: |
     entity_id: automation.evening_routine
 {% endexample %}
 
-This runs the actions of `automation.evening_routine`, whatever its conditions say.
+这将运行 `automation.evening_routine` 的动作，无论其条件如何。
 
-To check the conditions first, set `skip_condition` to `false`:
+要先检查条件，请将 `skip_condition` 设置为 `false`：
 
 {% example %}
 action: |
@@ -58,11 +58,11 @@ action: |
     skip_condition: false
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 skip_condition:
-  description: Whether the conditions of the automation are skipped.
+  description: 是否跳过自动化的条件。
   required: false
   type: boolean
   default: true
@@ -70,27 +70,27 @@ skip_condition:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The automation runs even when it's turned off.
-- The `trigger` variable is set, but it doesn't contain an `id` or any other trigger data. Templates that read values like `trigger.id` or `trigger.to_state.state` get no value, or fail with an error. Keep that in mind if the actions rely on the trigger variable.
-- To run the same steps from several places, a script is often a better fit than triggering an automation. See [Turn on script](/actions/script.turn_on/).
+- 即使自动化已关闭，它也会运行。
+- `trigger` 变量会被设置，但它不包含 `id` 或任何其他触发器数据。读取诸如 `trigger.id` 或 `trigger.to_state.state` 之类值的模板将不会获得值，或者会报错。如果动作依赖于触发器变量，请记住这一点。
+- 要从多个地方运行相同的步骤，脚本通常比触发自动化更合适。参见[打开脚本](/actions/script.turn_on/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: run the evening routine from a button
+### 自动化：通过按钮运行晚间例程
 
-Reuse an existing evening routine automation when someone presses a button.
+当有人按下按钮时，复用现有的晚间例程自动化。
 
-- **Trigger**: Event received
-  - **Target**: Hallway button
-  - **Event type**: Single press
-- **Action**: Automation: Trigger automation
-  - **Target**: Evening routine
+- **触发器**：接收到事件
+  - **目标**：走廊按钮
+  - **事件类型**：单击
+- **动作**：自动化：触发自动化
+  - **目标**：晚间例程
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

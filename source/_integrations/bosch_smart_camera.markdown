@@ -1,6 +1,6 @@
 ---
-title: Bosch Smart Camera
-description: Instructions on how to integrate Bosch cameras into Home Assistant.
+title: Bosch 智能摄像头
+description: 关于如何将 Bosch 摄像头集成到 Home Assistant 的说明。
 ha_categories:
   - security_safety.cameras
 ha_release: 2026.11
@@ -19,86 +19,86 @@ ha_integration_type: hub
 ha_quality_scale: bronze
 ---
 
-The **Bosch Smart Camera** {% term integration %} connects your Bosch SingleKey ID account to Home Assistant. Each camera of the account is added as a camera entity that shows the latest available event image.
+**Bosch 智能摄像头**{% term integration %}（集成）将您的 Bosch SingleKey ID 账户连接到 Home Assistant。账户中的每个摄像头都会被添加为一个摄像头实体，显示最新可用的事件图像。
 
-## Supported devices
+## 支持的设备
 
-The following cameras are supported with this account:
+以下摄像头支持通过此账户使用：
 
-- Eyes Outdoor camera
-- 360° Indoor camera
-- Eyes Outdoor camera II
-- Eyes Indoor camera II
+- Eyes Outdoor 摄像头
+- 360° Indoor 摄像头
+- Eyes Outdoor 摄像头 II
+- Eyes Indoor 摄像头 II
 
-## Prerequisites
+## 前提条件
 
-You need a Bosch SingleKey ID account that has at least one camera registered in the Bosch Smart Camera app.
+您需要一个 Bosch SingleKey ID 账户，并且该账户至少在 Bosch Smart Camera 应用中注册了一台摄像头。
 
 {% include integrations/config_flow.md %}
 
-You are redirected to the Bosch login page to sign in with your SingleKey ID.
+您将被重定向到 Bosch 登录页面，使用您的 SingleKey ID 登录。
 
-## Supported functionality
+## 支持的功能
 
-The integration adds one camera entity per camera of the account. The entity shows the latest available event image, for example a motion or person event. It is not a live image. The image is cached for 60 seconds, so dashboards and automations can request it often without extra load on the Bosch cloud.
+该集成会为账户中的每台摄像头添加一个摄像头实体。该实体显示最新可用的事件图像，例如移动侦测或人员检测事件。它不是实时图像。图像会缓存 60 秒，因此仪表盘和自动化可以频繁请求它，而不会给 Bosch 云端带来额外负担。
 
-Each camera is also added as a device, together with its model and firmware version. Cameras that are added to or removed from the account are added or removed in Home Assistant automatically.
+每台摄像头还会作为一个设备被添加，并附带其型号和固件版本。添加到账户或从账户中移除的摄像头会自动在 Home Assistant 中添加或移除。
 
-### Privacy mode
+### 隐私模式
 
-The **Privacy mode** switch turns the privacy mode of a camera on or off. While privacy mode is on, the camera does not record or stream. The switch is shown with the configuration entities of the device.
+**隐私模式**（Privacy mode）开关用于开启或关闭摄像头的隐私模式。当隐私模式开启时，摄像头不会录制或传输视频。该开关与设备的配置实体一起显示。
 
-### Wi-Fi signal strength
+### Wi-Fi 信号强度
 
-The **Wi-Fi signal strength** sensor shows how well a camera is connected to your Wi-Fi network, in percent. It is a diagnostic sensor and is disabled by default. To use it, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) from the device page of the camera.
+**Wi-Fi 信号强度**传感器以百分比显示摄像头连接到 Wi-Fi 网络的信号质量。它是一个诊断传感器，默认处于禁用状态。要使用它，请从摄像头的设备页面[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Firmware
+### 固件
 
-The **Firmware** entity shows the installed firmware version of a camera and whether a newer version is available. Bosch installs firmware updates on its own, so you cannot start an update from Home Assistant. While an update is installed, the entity shows its progress.
+**固件**（Firmware）实体显示摄像头已安装的固件版本，以及是否有更新的版本可用。Bosch 会自行安装固件更新，因此您无法从 Home Assistant 启动更新。当更新正在安装时，该实体会显示其进度。
 
-### Camera light
+### 摄像头灯光
 
-The **Camera light** entity switches the light of an Eyes Outdoor camera on and off. The light cannot be dimmed. The entity is only added for the Eyes Outdoor camera.
+**摄像头灯光**（Camera light）实体用于开启和关闭 Eyes Outdoor 摄像头的灯光。灯光无法调节亮度。该实体仅针对 Eyes Outdoor 摄像头添加。
 
-## Data updates
+## 数据更新
 
-The integration polls the Bosch cloud for the list of cameras every 5 minutes. The image of a camera is only retrieved when it is requested.
+该集成每 5 分钟轮询一次 Bosch 云端以获取摄像头列表。摄像头的图像仅在被请求时才会获取。
 
-## Known limitations
+## 已知限制
 
-### Event images
+### 事件图像
 
-Live streaming is not available yet. The camera entity only shows the latest available event image. A camera without any event image has no image to show.
+目前尚不支持实时视频流。摄像头实体仅显示最新可用的事件图像。没有任何事件图像的摄像头将没有图像可显示。
 
-### Cloud connection
+### 云端连接
 
-A cloud connection is required.
+需要云端连接。
 
-## Troubleshooting
+## 故障排除
 
-### The login page does not return to Home Assistant
+### 登录页面未返回到 Home Assistant
 
-#### Symptom
+#### 症状
 
-After signing in, you are not sent back to Home Assistant.
+登录后，您没有被送回 Home Assistant。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure [My Home Assistant](https://my.home-assistant.io/) is configured with your instance URL in the same browser you use to sign in.
-2. Start the setup again from {% my integrations title="**Settings** > **Devices & services**" %}.
+1. 确保在您用于登录的同一浏览器中，[My Home Assistant](https://my.home-assistant.io/) 已配置为您实例的 URL。
+2. 从{% my integrations title="**Settings** > **Devices & services**" %}重新开始设置。
 
-### Signing in again
+### 重新登录
 
-#### Symptom
+#### 症状
 
-Home Assistant shows that the integration needs you to sign in again.
+Home Assistant 显示该集成需要您重新登录。
 
-#### Resolution
+#### 解决方法
 
-Follow the prompt to sign in again with your SingleKey ID. The cameras and their entities stay as they are.
+按照提示使用您的 SingleKey ID 重新登录。摄像头及其实体将保持原样。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

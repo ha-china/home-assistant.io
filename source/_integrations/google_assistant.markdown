@@ -1,5 +1,5 @@
 ---
-description: Setup for Google Home integration
+description: Google Home 集成的设置
 ha_categories:
   - other_ecosystems
 featured: true
@@ -7,146 +7,146 @@ ha_release: 0.56
 ha_domain: google_assistant
 ---
 
-The **Google Home** {% term integration %} allows you to control your Home Assistant devices via Google Home on your mobile, tablet, or Google Nest device.
+**Google Home** {% term integration %} 集成允许您通过手机、平板电脑或 Google Nest 设备上的 Google Home 控制 Home Assistant 设备。
 
-If you want to send commands to Google Assistant to control devices supported by Google Assistant but not by Home Assistant, or broadcast messages to Google Assistant speakers and displays without interrupting music/video playback, take a look at the [Google Assistant SDK](/integrations/google_assistant_sdk) integration.
+如果您想向 Google Assistant 发送命令以控制 Google Assistant 支持但 Home Assistant 不支持的设备，或者在不中断音乐/视频播放的情况下向 Google Assistant 扬声器和显示屏广播消息，请查看 [Google Assistant SDK](/integrations/google_assistant_sdk) 集成。
 
-## Automatic setup via Home Assistant Link
+## 通过 Home Assistant Link 自动设置
 
-With [Home Assistant Link](/link/), you can connect your Home Assistant instance in a few simple clicks to Google Home. With Home Assistant Link you don't have to deal with dynamic DNS, SSL certificates, or opening ports on your router. Just log in via the user interface and a secure connection with the cloud will be established. Home Assistant Link requires a paid subscription after a 30-day free trial.
+借助 [Home Assistant Link](/link/)，您只需简单几步点击即可将 Home Assistant 实例连接到 Google Home。使用 Home Assistant Link，您无需处理动态 DNS、SSL 证书或在路由器上开放端口。只需通过用户界面登录，即可建立与云的安全连接。Home Assistant Link 在 30 天免费试用后需要付费订阅。
 
-For Home Assistant Link users, documentation can be found [here](https://www.nabucasa.com/config/google_assistant/).
+Home Assistant Link 用户的文档可在[这里](https://www.nabucasa.com/config/google_assistant/)找到。
 
-## Manual setup (if you don't have Home Assistant Link)
+## 手动设置（如果您没有 Home Assistant Link）
 
-The Google Home integration (without Home Assistant Link) requires a bit more setup than most due to the way Google requires Assistant Apps to be set up.
+由于 Google 要求 Assistant 应用（Assistant Apps）的设置方式，Google Home 集成（不使用 Home Assistant Link）比大多数集成需要更多的设置步骤。
 
-### Prerequisites
+### 前提条件
 
-To use Google Home, your Home Assistant configuration has to be [externally accessible with a hostname and SSL certificate](/docs/configuration/remote/).
+要使用 Google Home，您的 Home Assistant 配置必须[可通过主机名和 SSL 证书从外部访问](/docs/configuration/remote/)。
 
-- If you haven't already configured that, you should do so before continuing.
-- If you make DNS changes to accomplish this, ensure you have allowed up to the full 48 hours for DNS changes to propagate, otherwise, Google may not be able to reach your server.
-- Once you have confirmed you can reach your Home Assistant from outside your home network, you can set up the Google integration:
+- 如果您尚未进行此配置，请在继续之前完成。
+- 如果您为此进行了 DNS 更改，请确保预留完整的 48 小时让 DNS 更改传播，否则 Google 可能无法访问您的服务器。
+- 一旦确认可以从家庭网络之外访问您的 Home Assistant，即可设置 Google 集成：
 
-### Google Cloud Platform configuration
+### Google Cloud Platform 配置
 
-1. Create a new project in the [Google Home Developer Console](https://console.home.google.com/projects).
-    1. Select **Create a Project**
-    2. On the **Get started** page, select **Create project**.
-       - Give your project a name and select **Create project**.
-    3. Save your Project ID (it's under the main project name) for use below.
-    4. Select **Add a Cloud-to-Cloud integration**.
-    5. In the bottom right corner, select **Next: Develop**, then select **Next: Setup**.
-    6. Select all applicable device types (you can select them all).
-    7. Create an app icon 144 x 144 pixels and upload it.
-    8. Under **Account Linking**, in the **OAuth Client ID** field, enter `https://oauth-redirect.googleusercontent.com/r/[YOUR_PROJECT_ID]`.
-    9. Replace `[YOUR_PROJECT_ID]` with your project ID from above.
-    10. Fill in the details:
-        - In the **Client Secret** field, add any string (without special characters).Home Assistant doesn't need this field.
-        - In the **Authorization URL** field, enter `https://[yourdomain:port]/auth/authorize`.
-        - In the **Token URL** field, enter `https://[yourdomain:port]/auth/token`.
-        - In the **Cloud fulfillment URL** field, enter `https://[yourdomain:port]/api/google_assistant`.
-        - For now, skip **Local fulfillment** and **App Flip**.
-        - Under **Scope(s)**, enter `email`. Select **Add scope** and enter `name`.
-        - Leave the checkbox **Have Google transmit Client ID and secret via HTTP basic auth header** unchecked/cleared.
-        - Select **Save**.
-          - **Result**: You will see your project saved with the status **Draft**.
-          - You do not need to test.
+1. 在 [Google Home Developer Console](https://console.home.google.com/projects) 中创建一个新项目。
+    1. 选择 **Create a Project**
+    2. 在 **Get started** 页面上，选择 **Create project**。
+       - 为您的项目命名并选择 **Create project**。
+    3. 保存您的 Project ID（位于主项目名称下方），供下文使用。
+    4. 选择 **Add a Cloud-to-Cloud integration**。
+    5. 在右下角，选择 **Next: Develop**，然后选择 **Next: Setup**。
+    6. 选择所有适用的设备类型（您可以全选）。
+    7. 创建一个 144 x 144 像素的应用图标并上传。
+    8. 在 **Account Linking** 下，在 **OAuth Client ID** 字段中输入 `https://oauth-redirect.googleusercontent.com/r/[YOUR_PROJECT_ID]`。
+    9. 将 `[YOUR_PROJECT_ID]` 替换为上文的您的项目 ID。
+    10. 填写详细信息：
+        - 在 **Client Secret** 字段中，添加任意字符串（不含特殊字符）。Home Assistant 不需要此字段。
+        - 在 **Authorization URL** 字段中，输入 `https://[yourdomain:port]/auth/authorize`。
+        - 在 **Token URL** 字段中，输入 `https://[yourdomain:port]/auth/token`。
+        - 在 **Cloud fulfillment URL** 字段中，输入 `https://[yourdomain:port]/api/google_assistant`。
+        - 目前，跳过 **Local fulfillment** 和 **App Flip**。
+        - 在 **Scope(s)** 下，输入 `email`。选择 **Add scope** 并输入 `name`。
+        - 保持复选框 **Have Google transmit Client ID and secret via HTTP basic auth header** 未勾选/清除。
+        - 选择 **Save**。
+          - **结果**：您将看到您的项目已保存，状态为 **Draft**。
+          - 您无需进行测试。
 
-2. In the left hand menu of your project, select the **Analytics** link.
-   - Select the hamburger {% icon "mdi:hamburger-menu" %} menu on the top left and select **APIs and Services**.
-3. Enable device sync ([see below for more information](#utilize-device-sync)).
-    1. In the left hand menu, select **Credentials**.
-    2. In the **Credentials** view, select **Create credentials** and next **Service account**.
-        1. **Service account name**: Give your account a self-selected name.
-        2. Select **Create and Continue**.
-        3. Under **Select a role**, select **Service Accounts** > **Service Account Token Creator**.
-        4. Select **Continue** and then **Done**.
-    3. Under **Service Accounts**, there should now be an account called [name from 3.2.1]@[projectname].iam.gserviceaccount.com.
-    4. Select the pencil button of that service account.
-    5. Go to **Keys** and **Add key**.
-    6. Create a private key in JSON format.
-    7. This will start a download of a JSON file.
-        1. Rename the file to `SERVICE_ACCOUNT.json`.
-        2. In Home Assistant, add this file to your config-folder. This will be the same folder as your {% term "`configuration.yaml`" %}.
-    8. In the navigation bar in Google Cloud, select the **magnifier** icon, search for **Homegraph API**, and select it.
-    9. Enable the HomeGraph API.
+2. 在项目的左侧菜单中，选择 **Analytics** 链接。
+   - 选择左上角的汉堡 {% icon "mdi:hamburger-menu" %} 菜单，然后选择 **APIs and Services**。
+3. 启用设备同步（[更多信息见下文](#utilize-device-sync)）。
+    1. 在左侧菜单中，选择 **Credentials**。
+    2. 在 **Credentials** 视图中，选择 **Create credentials**，然后选择 **Service account**。
+        1. **Service account name**：为您的账户自行命名。
+        2. 选择 **Create and Continue**。
+        3. 在 **Select a role** 下，选择 **Service Accounts** > **Service Account Token Creator**。
+        4. 选择 **Continue**，然后选择 **Done**。
+    3. 在 **Service Accounts** 下，现在应该有一个名为 [3.2.1 中的名称]@[projectname].iam.gserviceaccount.com 的账户。
+    4. 选择该服务账户的铅笔按钮。
+    5. 前往 **Keys** 并选择 **Add key**。
+    6. 创建一个 JSON 格式的私钥。
+    7. 这将开始下载一个 JSON 文件。
+        1. 将文件重命名为 `SERVICE_ACCOUNT.json`。
+        2. 在 Home Assistant 中，将此文件添加到您的配置文件夹中。这将是与您的 {% term "`configuration.yaml`" %} 相同的文件夹。
+    8. 在 Google Cloud 的导航栏中，选择**放大镜**图标，搜索 **Homegraph API**，然后选择它。
+    9. 启用 HomeGraph API。
 
-4. Add the `google_assistant` integration configuration to your {% term "`configuration.yaml`" %} file and restart Home Assistant following the [configuration guide](#yaml-configuration) below.
-5. Add services in the Google Home App (note that app versions may be slightly different).
-    1. Open the Google Home app.
-    2. Select the Devices tab at the bottom and select the `+ Add` button on the bottom right corner.
-    3. In the **Choose a device** screen, select **Works with Google Home**. You should have `[test] <Action Name>` listed under **Add new**. Selecting that should lead you to a browser to log in to your Home Assistant instance, then redirect back to a screen where you can set rooms and nicknames for your devices if you wish.
-
-{% important %}
-If you've added Home Assistant to your phone's home screen, you have to first remove it from the home screen. Otherwise, this HTML5 app will show up instead of a browser. Using it would prevent Home Assistant redirecting back to the Google Home app.
-{% endimportant %}
-
-### Allow other users
-
-If you want to allow other household users to control the devices:
-
-1. Open the project you created in the [Google Home Developer Console](https://console.home.google.com/projects).
-2. Select **Members** on the top of the page. This redirects you to the Google Cloud Platform IAM permissions page.
-3. Select **Grant access** at the middle of the page.
-    1. Enter the email address of the user you want to add.
-    2. Select **Select a role** and choose **Project** > **Viewer**.
-    3. Select **Save**.
-    4. Copy and share the project link (`https://console.home.google.com/projects/YOUR_PROJECT_ID`) with the new user.
-4. Have the new user open the link with their own Google account, agree to the **Terms of Service** popup(s).
-5. Have the new user go to their **Google Assistant** app to add `[test] your app name` to their account.
-
-### Utilize device sync
-
-You are now able to support active reporting of state to Google's server (configuration option `report_state`) and synchronize Home Assistant devices with the Google Home app (`google_assistant.request_sync` service).
-
-Try it with "OK Google, sync my devices" - the Google Home app should import your exposed Home Assistant devices and prompt you to assign them to rooms.
-
-### Enable local fulfillment
-
-Google Home devices can send their commands locally to Home Assistant allowing them to respond faster.
-
-Your Home Assistant instance needs to be connected to the same network as the Google Home device that you’re talking to so that it can be discovered via mDNS discovery (UDP broadcasts).
-
-Your Google Home devices will still communicate via the internet to:
-
-- Get credentials to establish a local connection.
-- Send commands that involve a [secure device](#secure-devices).
-- Send commands if local fulfillment fails.
+4. 将 `google_assistant` 集成配置添加到您的 {% term "`configuration.yaml`" %} 文件中，并按照下方的[配置指南](#yaml-configuration)重启 Home Assistant。
+5. 在 Google Home 应用中添加服务（注意应用版本可能略有不同）。
+    1. 打开 Google Home 应用。
+    2. 选择底部的设备（Devices）选项卡，并选择右下角的 `+ Add` 按钮。
+    3. 在 **Choose a device** 屏幕上，选择 **Works with Google Home**。您应该会在 **Add new** 下看到 `[test] <Action Name>`。选择它应该会引导您进入浏览器登录您的 Home Assistant 实例，然后重定向回一个屏幕，您可以在其中为设备设置房间和昵称（如果需要）。
 
 {% important %}
-The [HTTP integration](/integrations/http) must **not** be configured to use an SSL certificate with the [`ssl_certificate` option](/integrations/http/#ssl_certificate).
-
-This is because the Google Home device will connect directly to the IP of your Home Assistant instance and will fail if it encounters an invalid SSL certificate.
-
-For secure remote access, use a reverse proxy such as the {% my supervisor_addon addon="core_nginx_proxy" title="NGINX SSL" %} app (formerly known as NGINX SSL add-on) instead of directing external traffic straight to Home Assistant.
+如果您已将 Home Assistant 添加到手机的主屏幕，则必须先将其从主屏幕移除。否则，此 HTML5 应用将显示而不是浏览器。使用它会阻止 Home Assistant 重定向回 Google Home 应用。
 {% endimportant %}
 
-1. Open the project you created in the [Google Home Developer Console](https://console.home.google.com/projects).
-2. Expand the **Cloud-to-cloud** menu on the left and select **Develop**, then select **Edit** next to your integration.
-3. Scroll down and enable **Local fulfillment**
-4. Upload JavaScript files
-   1. Download `app.js` from [here](https://github.com/NabuCasa/home-assistant-google-assistant-local-sdk/releases/latest)
-   2. Select **Upload your JavaScript targeting Node** and upload the `app.js` from step 4.1.
-   3. Select **Upload your JavaScript targeting Chrome (browser)** and upload the same `app.js` from step 4.1.
-5. Check the box **Support local queries**.
-6. Add device scan configuration:
-   1. Select **+ Add scan configuration** if no configuration exists.
-   2. For Discovery protocol select **mDNS**.
-   3. Set **Enter mDNS service name** to `_home-assistant._tcp.local`
-   4. Select **Add field**, then under **Select a field**, choose **Name**.
-   5. Enter a new **Value** field set to `.*\._home-assistant\._tcp\.local`
-7. Scroll to bottom of page and **Save** your changes.
-8. Either wait for 30 minutes, or restart all your Google Home devices.
-9. Restart Home Assistant Core.
-10. With a Google Assistant device, try saying "OK Google, sync my devices." This can be helpful to avoid issues, especially if you are enabling local fulfillment sometime after adding cloud Google Home support.
+### 允许其他用户
 
-You can debug the setup by following [these instructions](https://developers.home.google.com/local-home/test#debugging_from_chrome).
+如果您想允许家庭中的其他用户控制设备：
 
-### YAML configuration
+1. 打开您在 [Google Home Developer Console](https://console.home.google.com/projects) 中创建的项目。
+2. 选择页面顶部的 **Members**。这会将您重定向到 Google Cloud Platform IAM 权限页面。
+3. 在页面中间选择 **Grant access**。
+    1. 输入您要添加的用户的电子邮件地址。
+    2. 选择 **Select a role** 并选择 **Project** > **Viewer**。
+    3. 选择 **Save**。
+    4. 复制项目链接（`https://console.home.google.com/projects/YOUR_PROJECT_ID`）并与新用户共享。
+4. 让新用户使用自己的 Google 账户打开该链接，并同意 **Terms of Service** 弹窗。
+5. 让新用户前往其 **Google Assistant** 应用，将 `[test] your app name` 添加到其账户。
 
-Now add your setup to your {% term "`configuration.yaml`" %} file, such as:
+### 使用设备同步
+
+您现在可以支持向 Google 服务器主动报告状态（配置选项 `report_state`），并将 Home Assistant 设备与 Google Home 应用同步（`google_assistant.request_sync` 服务）。
+
+试试"OK Google, sync my devices"——Google Home 应用应该会导入您已暴露的 Home Assistant 设备，并提示您将它们分配到房间。
+
+### 启用本地执行（local fulfillment）
+
+Google Home 设备可以在本地将其命令发送到 Home Assistant，从而更快地响应。
+
+您的 Home Assistant 实例需要与您正在对话的 Google Home 设备连接到同一网络，以便通过 mDNS 发现（UDP 广播）被发现。
+
+您的 Google Home 设备仍将通过互联网进行通信以：
+
+- 获取建立本地连接的凭据。
+- 发送涉及[安全设备](#secure-devices)的命令。
+- 在本地执行失败时发送命令。
+
+{% important %}
+[HTTP 集成](/integrations/http) **不得**配置为使用带有 [`ssl_certificate` 选项](/integrations/http/#ssl_certificate) 的 SSL 证书。
+
+这是因为 Google Home 设备将直接连接到您的 Home Assistant 实例的 IP，如果遇到无效的 SSL 证书则会失败。
+
+对于安全的远程访问，请使用反向代理，例如 {% my supervisor_addon addon="core_nginx_proxy" title="NGINX SSL" %} 应用（以前称为 NGINX SSL 附加组件），而不是将外部流量直接引导到 Home Assistant。
+{% endimportant %}
+
+1. 打开您在 [Google Home Developer Console](https://console.home.google.com/projects) 中创建的项目。
+2. 展开左侧的 **Cloud-to-cloud** 菜单并选择 **Develop**，然后在您的集成旁边选择 **Edit**。
+3. 向下滚动并启用 **Local fulfillment**
+4. 上传 JavaScript 文件
+   1. 从[这里](https://github.com/NabuCasa/home-assistant-google-assistant-local-sdk/releases/latest)下载 `app.js`
+   2. 选择 **Upload your JavaScript targeting Node** 并上传步骤 4.1 中的 `app.js`。
+   3. 选择 **Upload your JavaScript targeting Chrome (browser)** 并上传步骤 4.1 中相同的 `app.js`。
+5. 勾选 **Support local queries** 复选框。
+6. 添加设备扫描配置：
+   1. 如果不存在配置，选择 **+ Add scan configuration**。
+   2. 对于发现协议（Discovery protocol），选择 **mDNS**。
+   3. 将 **Enter mDNS service name** 设置为 `_home-assistant._tcp.local`
+   4. 选择 **Add field**，然后在 **Select a field** 下，选择 **Name**。
+   5. 输入一个新的 **Value** 字段，设置为 `.*\._home-assistant\._tcp\.local`
+7. 滚动到页面底部并**保存**您的更改。
+8. 等待 30 分钟，或重启所有 Google Home 设备。
+9. 重启 Home Assistant Core。
+10. 使用 Google Assistant 设备，尝试说"OK Google, sync my devices"。这有助于避免问题，尤其是在添加云端 Google Home 支持一段时间后才启用本地执行的情况下。
+
+您可以按照[这些说明](https://developers.home.google.com/local-home/test#debugging_from_chrome)调试设置。
+
+### YAML 配置
+
+现在将您的设置添加到您的 {% term "`configuration.yaml`" %} 文件中，例如：
 
 ```yaml
 # Example configuration.yaml entry
@@ -170,213 +170,213 @@ google_assistant:
 
 {% configuration %}
 project_id:
-  description: "Project ID from the Google Home Developer Console (looks like `words-2ab12`)."
+  description: "来自 Google Home Developer Console 的项目 ID（形如 `words-2ab12`）。"
   required: true
   type: string
 secure_devices_pin:
-  description: "Pin code to say when you want to interact with a secure device."
+  description: "当您想与安全设备交互时要说的 PIN 码。"
   required: false
   type: string
   default: ""
 service_account:
-  description: Service account information. You can use an include statement with your downloaded JSON file, enter data here directly or use secrets file to populate.
+  description: 服务账户信息。您可以使用 include 语句引用下载的 JSON 文件，直接在此处输入数据，或使用 secrets 文件填充。
   required: true
   type: map
   keys:
     private_key:
-      description: Private key in PEM format
+      description: PEM 格式的私钥
       required: true
       type: string
     client_email:
-      description: Service email address
+      description: 服务电子邮件地址
       required: true
       type: string
 report_state:
-  description: Actively report state changes on entities. This speeds up response time for actions affecting multiple entities since Google Home knows beforehand what state they are. It is also required for some features on visual controls.
+  description: 主动报告实体的状态变化。这可以加快影响多个实体的动作的响应时间，因为 Google Home 事先知道它们的状态。某些视觉控件功能也需要它。
   required: false
   default: false
   type: boolean
 expose_by_default:
-  description: "Expose devices in all supported domains by default. If `exposed_domains` domains is set, only these domains are exposed by default. If `expose_by_default` is set to false, devices have to be manually exposed in `entity_config`."
+  description: "默认暴露所有支持域中的设备。如果设置了 `exposed_domains` 域，则默认只暴露这些域。如果 `expose_by_default` 设置为 false，则必须在 `entity_config` 中手动暴露设备。"
   required: false
   default: true
   type: boolean
 exposed_domains:
-  description: List of entity domains to expose to Google Home if `expose_by_default` is set to true. This has no effect if `expose_by_default` is set to false.
+  description: 当 `expose_by_default` 设置为 true 时，要暴露给 Google Home 的实体域列表。如果 `expose_by_default` 设置为 false，则此选项无效。
   required: false
   type: list
 entity_config:
-  description: Entity specific configuration for Google Home
+  description: Google Home 的实体特定配置
   required: false
   type: map
   keys:
     YOUR_ENTITY_ID:
-      description: Entity to configure
+      description: 要配置的实体
       required: false
       type: map
       keys:
         name:
-          description: Name of the entity to show in Google Home
+          description: 在 Google Home 中显示的实体名称
           required: false
           type: string
         expose:
-          description: Force an entity to be exposed/excluded.
+          description: 强制实体被暴露/排除。
           required: false
           type: boolean
           default: true
         aliases:
-          description: Aliases that can also be used to refer to this entity
+          description: 也可用于指代此实体的别名
           required: false
           type: list
         room:
-          description: Allows for associating this device to a Room in Google Home.
+          description: 允许将此设备关联到 Google Home 中的房间。
           required: false
           type: string
 {% endconfiguration %}
 
-To apply changes to this configuration without restarting Home Assistant, use the [`google_assistant.reload`](/actions/google_assistant.reload/) action. Changing `project_id` or `service_account` still requires a restart.
+要在不重启 Home Assistant 的情况下应用此配置的更改，请使用 [`google_assistant.reload`](/actions/google_assistant.reload/) 动作。更改 `project_id` 或 `service_account` 仍需要重启。
 
-### Available domains
+### 可用域
 
-Currently, the following domains are available to be used with Google Home, listed with their default types:
+目前，以下域可用于 Google Home，并列出了它们的默认类型：
 
-- alarm_control_panel (arm/disarm)
-- binary_sensor (entities with device class: `carbon_monoxide`, `door`, `garage_door`, `lock`, `moisture`, `opening`, `smoke`, `window`)
-- button (scene)
-- camera (streaming, requires compatible camera)
-- climate (on/off, temperature setting, hvac_mode)
-- cover (on/off/set position/stop/start=toggle cover)
-- event (only entities with device class `doorbell` are supported)
-- fan (on/off/speed percentage/preset mode)
-- group (on/off)
-- humidifier (humidity setting/on/off/mode)
-- input_boolean (on/off)
-- input_button (scene)
-- input_select (option/setting/mode/value)
-- light (on/off/brightness/rgb color/color temp)
-- lawn_mower (dock/start/pause)
+- alarm_control_panel（布防/撤防）
+- binary_sensor（具有以下设备类别的实体：`carbon_monoxide`、`door`、`garage_door`、`lock`、`moisture`、`opening`、`smoke`、`window`）
+- button（场景）
+- camera（流媒体，需要兼容的摄像头）
+- climate（开/关、温度设置、hvac_mode）
+- cover（开/关/设置位置/停止/启动=切换盖板）
+- event（仅支持设备类别为 `doorbell` 的实体）
+- fan（开/关/速度百分比/预设模式）
+- group（开/关）
+- humidifier（湿度设置/开/关/模式）
+- input_boolean（开/关）
+- input_button（场景）
+- input_select（选项/设置/模式/值）
+- light（开/关/亮度/RGB 颜色/色温）
+- lawn_mower（回坞/启动/暂停）
 - lock
-- media_player (on/off/set volume (via set volume)/source (via set input source)/control playback)
+- media_player（开/关/设置音量（通过设置音量）/音源（通过设置输入源）/控制播放）
 - scene
-- script (scene)
+- script（场景）
 - select
-- sensor (entities with device class: `aqi`, `carbon_dioxide`, `carbon_monoxide`, `humidity`, `pm10`, `pm25`, `temperature`, `volatile_organic_compounds`)
-- switch (on/off)
-- vacuum (dock/start/stop/pause)
-- valve (open/close/set position/stop/start=toggle valve)
-- water_heater (on-off/temperature setting/operation mode)
+- sensor（具有以下设备类别的实体：`aqi`、`carbon_dioxide`、`carbon_monoxide`、`humidity`、`pm10`、`pm25`、`temperature`、`volatile_organic_compounds`）
+- switch（开/关）
+- vacuum（回坞/启动/停止/暂停）
+- valve（打开/关闭/设置位置/停止/启动=切换阀门）
+- water_heater（开-关/温度设置/运行模式）
 
 {% note %}
-Some of these devices may not display correctly in the Google Home app, such as media_player, however voice commands will still work.
+其中一些设备在 Google Home 应用中可能无法正确显示，例如 media_player，但语音命令仍然有效。
 {% endnote %}
 
-### Secure devices
+### 安全设备
 
-Certain devices are considered secure. This includes devices in the `lock` domain, the `alarm_control_panel` domain, as well as `covers` with device types `door`, `garage`, or `gate`.
+某些设备被视为安全设备。这包括 `lock` 域、`alarm_control_panel` 域中的设备，以及设备类型为 `door`、`garage` 或 `gate` 的盖板（covers）。
 
-By default, secure devices cannot be opened by Google Home unless a `secure_devices_pin` code is set up. To allow opening, set the `secure_devices_pin` to something. You will then be prompted to speak the pin when opening the device. Closing or locking these devices does not require a pin.
+默认情况下，除非设置了 `secure_devices_pin` 码，否则 Google Home 无法打开安全设备。要允许打开，请将 `secure_devices_pin` 设置为某个值。然后，在打开设备时系统会提示您说出 PIN 码。关闭或锁定这些设备不需要 PIN 码。
 
-If a code is set for the Alarm control panel, it must be the same as the `secure_devices_pin`. If `code_arm_required` is set to `false`, the system will arm without prompting for the pin.
+如果为警报控制面板（Alarm control panel）设置了码，它必须与 `secure_devices_pin` 相同。如果 `code_arm_required` 设置为 `false`，系统将在不提示输入 PIN 的情况下布防。
 
-### Room/Area support
+### 房间/区域（Room/Area）支持
 
-Entities that have not been explicitly assigned to rooms but have been placed in Home Assistant areas will return room hints to Google with the devices in those areas.
+未明确分配到房间但已放置在 Home Assistant 区域（area）中的实体，将随这些区域中的设备一起向 Google 返回房间提示。
 
 {% note %}
-Some devices, such as `scene` or `script`, must be assigned to an `area` before other members of a shared Google Home Household can use them. This is because household members in a shared Google Home will not be able to view devices that are not assigned to a room _unless_ they were the user who linked the service to Google Home. This issue isn't immediately apparent because `script` and `scene` devices aren't visible in the main Google Home dashboard.
+某些设备（例如 `scene` 或 `script`）必须先分配到 `area`，共享 Google Home 家庭中的其他成员才能使用它们。这是因为共享 Google Home 中的家庭成员无法查看未分配到房间的设备，_除非_他们是将服务链接到 Google Home 的用户。这个问题并不明显，因为 `script` 和 `scene` 设备在 Google Home 主仪表盘中不可见。
   
-The automatic room assignment will not work when multiple homes are set up in your Google account.
+当您的 Google 账户中设置了多个住宅时，自动房间分配将无法工作。
 {% endnote %}
 
-### Climate operation modes
+### 空调运行模式
 
-There is not an exact 1-1 match between Home Assistant and Google Home for the available operation modes.
-Here are the modes that are currently available:
+Home Assistant 与 Google Home 之间可用的运行模式没有精确的一一对应关系。
+以下是当前可用的模式：
 
 - off
 - heat
 - cool
-- heatcool (auto)
+- heatcool（自动）
 - fan-only
 - dry
 - eco
 
-### TV Channels
+### 电视频道
 
-There is no TV channel object in Home Assistant. TV channel can only be changed by number, not by name (for example, `Turn to channel two`).
+Home Assistant 中没有电视频道对象。电视频道只能通过数字更改，而不能通过名称更改（例如，`Turn to channel two`）。
 
-### Troubleshooting
+### 故障排除
 
 {% note %}
 
-Some of the troubleshooting steps below reference the legacy [Actions on Google console](https://console.actions.google.com/). This console is separate from the [Google Home Developer Console](https://console.home.google.com/projects) used in the setup steps above. If you configured the integration following the current setup instructions, your project lives in the Google Home Developer Console and some of the legacy steps may not apply.
+下面的一些故障排除步骤引用了旧版 [Actions on Google 控制台](https://console.actions.google.com/)。此控制台与上述设置步骤中使用的 [Google Home Developer Console](https://console.home.google.com/projects) 是分开的。如果您按照当前的设置说明配置了集成，您的项目位于 Google Home Developer Console 中，某些旧版步骤可能不适用。
 
 {% endnote %}
 
-#### 404 errors on request sync
+#### 请求同步时出现 404 错误
 
-Syncing from Google Home may fail after a period of time, likely around 30 days, due to the fact that your Actions on Google app is technically in testing mode and has never been published. Eventually, it seems that the test expires. Control of devices will continue to work but syncing may not. If you say "Ok Google, sync my devices" and get the response "Unable to sync Home Assistant" (or whatever you named your project), this can usually be resolved by going back to your test app in the [Actions on Google console](https://console.actions.google.com/) and clicking `Simulator` under `TEST`. Regenerate the draft version Test App and try asking Google to sync your devices again. If regenerating the draft does not work, go back to the `Action` section and just hit the `enter` key for the URL to recreate the Preview.
+由于您的 Actions on Google 应用在技术上处于测试模式且从未发布过，从 Google Home 同步可能会在一段时间后（大约 30 天）失败。最终，测试似乎会过期。设备控制将继续工作，但同步可能不行。如果您说"Ok Google, sync my devices"并收到"Unable to sync Home Assistant"（或您为项目命名的任何名称）的响应，通常可以通过返回 [Actions on Google 控制台](https://console.actions.google.com/)中的测试应用并点击 `TEST` 下的 `Simulator` 来解决。重新生成草稿版本的测试应用，然后再次尝试让 Google 同步您的设备。如果重新生成草稿无效，请返回 `Action` 部分，只需按 `enter` 键输入 URL 以重新创建预览。
 
-Syncing from Home Assistant will always work and will automatically update entity changes.
+从 Home Assistant 同步始终有效，并且会自动更新实体更改。
 
-The `request_sync` service requires that the initial sync from Google includes the `agent_user_id`. If not, the service will log an error that reads something like "Request contains an invalid argument". If this happens, then [unlink the account](https://support.google.com/googlenest/answer/7126338) from Home Control and relink.
+`request_sync` 服务要求来自 Google 的初始同步包含 `agent_user_id`。否则，该服务将记录类似"Request contains an invalid argument"的错误。如果发生这种情况，请从家庭控制（Home Control）中[取消链接该账户](https://support.google.com/googlenest/answer/7126338)并重新链接。
 
-The `request_sync` service may fail with a 404 if the `project_id` of the HomeGraph API differs from the `project_id` of the Actions SDK found in the preferences of your project on [Actions on Google console](https://console.actions.google.com). Resolve this by:
+如果 HomeGraph API 的 `project_id` 与 [Actions on Google 控制台](https://console.actions.google.com)上您项目首选项中的 Actions SDK 的 `project_id` 不同，`request_sync` 服务可能会因 404 而失败。通过以下方式解决：
 
-  1. Removing your project from the [Google Cloud API Console](https://console.cloud.google.com).
-  2. Add a new project to the [Actions on Google console](https://console.actions.google.com) Here you get a new `project_id`.
-  3. Run through the previously mentioned [Actions on Google console] setup instructions until the step to create a `service_account`.
-  4. Once you begin to create a new `service_account` in the [Google Cloud API Console], ensure you select the project created in  [Actions on Google console] by verifying the `project_id`.
-  5. Enable HomeGraph API to the new project.
+  1. 从 [Google Cloud API Console](https://console.cloud.google.com) 中移除您的项目。
+  2. 向 [Actions on Google 控制台](https://console.actions.google.com)添加一个新项目。在这里您会得到一个新的 `project_id`。
+  3. 按照前面提到的 [Actions on Google 控制台]设置说明进行操作，直到创建 `service_account` 的步骤。
+  4. 一旦您开始在 [Google Cloud API Console] 中创建新的 `service_account`，请确保通过验证 `project_id` 来选择在 [Actions on Google 控制台]中创建的项目。
+  5. 为新项目启用 HomeGraph API。
 
-Verify that Google Home is available on `https://[YOUR HOME ASSISTANT URL:PORT]/api/google_assistant` If it is working it should return `405: Method Not Allowed` when opened in a browser or via curl.
+验证 Google Home 在 `https://[YOUR HOME ASSISTANT URL:PORT]/api/google_assistant` 上是否可用。如果正常工作，在浏览器或通过 curl 打开时应返回 `405: Method Not Allowed`。
 
-#### 403 errors on request sync
+#### 请求同步时出现 403 错误
 
-The `request_sync` action may fail with a 403 if the HomeGraph API is not enabled. Go to [Google API Console](https://console.cloud.google.com/apis/api/homegraph.googleapis.com/overview) and verify that HomeGraph API is enabled for your project.
+如果 HomeGraph API 未启用，`request_sync` 动作可能会因 403 而失败。前往 [Google API Console](https://console.cloud.google.com/apis/api/homegraph.googleapis.com/overview) 并验证您的项目已启用 HomeGraph API。
 
-#### 404 errors on report state
+#### 报告状态时出现 404 错误
 
-If you receive 404 errors linked to reporting state in your log, Home Assistant is reporting state for entities that were never synced to Google. Ask your Google Home to `Sync my devices` or run the `google_assistant.request_sync` action.
+如果您在日志中收到与报告状态相关的 404 错误，说明 Home Assistant 正在为从未同步到 Google 的实体报告状态。让您的 Google Home `Sync my devices` 或运行 `google_assistant.request_sync` 动作。
 
-#### Error during linking: "Could not update the setting. Please check your connection"
+#### 链接期间出错："Could not update the setting. Please check your connection"
 
-Your **Cloud fulfillment URL** may be invalid or unreachable. Recheck the **Cloud fulfillment URL** as specified in [Manual setup](#manual-setup-if-you-dont-have-home-assistant-link) and verify that it's publicly reachable.
+您的 **Cloud fulfillment URL** 可能无效或无法访问。重新检查[手动设置](#manual-setup-if-you-dont-have-home-assistant-link)中指定的 **Cloud fulfillment URL**，并验证它可以从公共网络访问。
 
-#### 500 / 429 error on request sync
+#### 请求同步时出现 500 / 429 错误
 
-This error may occur if the service key is invalid. Try deleting and creating a new service account and key.
+如果服务密钥无效，可能会发生此错误。尝试删除并创建一个新的服务账户和密钥。
 
 #### NGINX
 
-When using NGINX, ensure that your `proxy_pass` line _does not_ have a trailing `/`, as this will result in errors. Your line should look like:
+使用 NGINX 时，请确保您的 `proxy_pass` 行_没有_尾部斜杠 `/`，否则会导致错误。您的行应如下所示：
 
     proxy_pass http://localhost:8123;
 
-### Unlink and relink
+### 取消链接并重新链接
 
-If you're having trouble with _Account linking failed_ after you unlinked your service, try clearing the browser history and cache.
+如果您在取消链接服务后遇到_账户链接失败_的问题，请尝试清除浏览器历史记录和缓存。
 
-### Failed linking - Could not update the setting. Please check your connection
+### 链接失败 - Could not update the setting. Please check your connection
 
-If you're having trouble linking your account, with the error message `Could not update the setting. Please check your connection` after logging into your Home Assistant instance, try setting `expose_by_default: false` then exposing a single simple device (light or switch preferably). It is also worth checking if any home ad blocker is disabled if you are having issues.
+如果您在登录 Home Assistant 实例后链接账户时遇到问题，并收到错误消息 `Could not update the setting. Please check your connection`，请尝试设置 `expose_by_default: false`，然后暴露一个简单的设备（最好是灯或开关）。如果遇到问题，也值得检查是否禁用了任何家庭广告拦截器。
 
 {% include integrations/actions.md %}
 
-## Google Home automation examples
+## Google Home 自动化示例
 
-With the manual setup, Google doesn't always notice right away when your devices change. These examples keep the Google Home app up to date for you.
+使用手动设置时，Google 并不总是能立即注意到您的设备发生变化。这些示例可帮助您保持 Google Home 应用的最新状态。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: sync with Google after Home Assistant starts
+### 自动化：Home Assistant 启动后与 Google 同步
 
-When you add or remove devices in your YAML configuration, use the [`google_assistant.reload`](/actions/google_assistant.reload/) action, which asks Google to sync right away. This automation covers restarts: it asks Google to sync after Home Assistant starts, so the Google Home app shows your devices.
+当您在 YAML 配置中添加或移除设备时，请使用 [`google_assistant.reload`](/actions/google_assistant.reload/) 动作，它会要求 Google 立即同步。此自动化涵盖重启情况：它在 Home Assistant 启动后要求 Google 同步，以便 Google Home 应用显示您的设备。
 
-- **Trigger**: Home Assistant
-  - **Event**: Start
-- **Action**: Google Home: Request sync
-  - **Agent user ID**: Your Home Assistant user ID
+- **触发器**：Home Assistant
+  - **事件**：启动
+- **动作**：Google Home: Request sync
+  - **Agent user ID**：您的 Home Assistant 用户 ID
 
 {% details "YAML example for syncing with Google after a restart" %}
 
@@ -394,15 +394,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: sync with Google when you add a new entity
+### 自动化：添加新实体时与 Google 同步
 
-When a new entity is added to Home Assistant, ask Google to sync, so a new device shows up in the Google Home app without saying "Hey Google, sync my devices".
+当新实体添加到 Home Assistant 时，要求 Google 同步，这样新设备就会显示在 Google Home 应用中，而无需说"Hey Google, sync my devices"。
 
-- **Trigger**: Manual event received
-  - **Event type**: `entity_registry_updated`
-  - **Event data**: `action: create`
-- **Action**: Google Home: Request sync
-  - **Agent user ID**: Your Home Assistant user ID
+- **触发器**：收到手动事件
+  - **事件类型**：`entity_registry_updated`
+  - **事件数据**：`action: create`
+- **动作**：Google Home: Request sync
+  - **Agent user ID**：您的 Home Assistant 用户 ID
 
 {% details "YAML example for syncing with Google when an entity is added" %}
 

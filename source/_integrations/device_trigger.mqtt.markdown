@@ -1,68 +1,68 @@
 ---
-title: "MQTT Device trigger"
-description: "Instructions on how to integrate MQTT device triggers within Home Assistant."
+title: "MQTT 设备触发器"
+description: "关于如何在 Home Assistant 中集成 MQTT 设备触发器的说明。"
 ha_release: 0.106
 ha_iot_class: Configurable
 ha_domain: mqtt
 ---
 
-The **MQTT Device trigger** {% term integration %} uses an MQTT message payload to generate device trigger events.
+**MQTT 设备触发器** {% term integration %} 使用 MQTT 消息负载来生成设备触发器事件。
 
-An MQTT device trigger is a better option than a [binary sensor](/integrations/binary_sensor.mqtt/) for buttons and remote controls.
+对于按钮和遥控器而言，MQTT 设备触发器是比[二进制传感器](/integrations/binary_sensor.mqtt/)更好的选择。
 
-## Configuration
+## 配置
 
 {% include integrations/mqtt_config_methods.md item="device trigger" platform="device_automation" yaml=false %}
 
-Manual setup through {% term "`configuration.yaml`" %} is not supported. Note that only one trigger may be defined per unique discovery topic. Also note that the combination of `type` and `subtype` should be unique for a device.
+不支持通过 {% term "`configuration.yaml`" %} 手动设置。请注意，每个唯一的发现主题只能定义一个触发器。另请注意，`type` 和 `subtype` 的组合对于设备来说应当是唯一的。
 
 {% configuration %}
 automation_type:
-  description: The type of automation, must be 'trigger'.
+  description: 自动化类型，必须为 'trigger'。
   required: true
   type: string
 payload:
-  description: Optional payload to match the payload being sent over the topic.
+  description: 可选负载，用于匹配通过该主题发送的负载。
   required: false
   type: string
 platform:
-  description: Must be `device_automation`. Only allowed and required in [MQTT auto discovery device messages](/integrations/mqtt/#device-discovery-payload).
+  description: 必须为 `device_automation`。仅在 [MQTT 自动发现设备消息](/integrations/mqtt/#device-discovery-payload)中允许且必需。
   required: true
   type: string
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 topic:
-  description: The MQTT topic subscribed to receive trigger events.
+  description: 订阅以接收触发器事件的 MQTT 主题。
   required: true
   type: string
 type:
-  description: "The type of the trigger, for example, `button_short_press`. Entries supported by the frontend: `button_short_press`, `button_short_release`, `button_long_press`, `button_long_release`, `button_double_press`, `button_triple_press`, `button_quadruple_press`, `button_quintuple_press`. If set to an unsupported value, will render as `subtype type`, for example, `button_1 spammed` with `type` set to `spammed` and `subtype` set to `button_1`"
+  description: "触发器的类型，例如 `button_short_press`。前端支持的条目：`button_short_press`、`button_short_release`、`button_long_press`、`button_long_release`、`button_double_press`、`button_triple_press`、`button_quadruple_press`、`button_quintuple_press`。如果设置为不支持的值，将渲染为 `subtype type`，例如当 `type` 设置为 `spammed`、`subtype` 设置为 `button_1` 时，渲染为 `button_1 spammed`"
   required: true
   type: string
 subtype:
-  description: "The subtype of the trigger, for example, `button_1`. Entries supported by the frontend: `turn_on`, `turn_off`, `button_1`, `button_2`, `button_3`, `button_4`, `button_5`, `button_6`. If set to an unsupported value, will render as `subtype type`, for example, `left_button pressed` with `type` set to `button_short_press` and `subtype` set to `left_button`"
+  description: "触发器的子类型，例如 `button_1`。前端支持的条目：`turn_on`、`turn_off`、`button_1`、`button_2`、`button_3`、`button_4`、`button_5`、`button_6`。如果设置为不支持的值，将渲染为 `subtype type`，例如当 `type` 设置为 `button_short_press`、`subtype` 设置为 `left_button` 时，渲染为 `left_button pressed`"
   required: true
   type: string
 {% include integrations/mqtt_device.md item="device trigger" required=true unique_id=false %}
 value_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the value."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)来提取值。"
   required: false
   type: template
 {% endconfiguration %}
 
-### Example
+### 示例
 
-This shows a complete example of defining a remote control type device with two triggers: "left arrow click" and "right arrow click".
+以下展示了定义具有两个触发器的遥控器类型设备的完整示例：“左箭头单击”和“右箭头单击”。
 
-Note that it is not necessary to provide the full device information in each message, but the identifying information, `identifier` in the example, must be the same.
+请注意，不必在每条消息中提供完整的设备信息，但用于标识的信息（示例中的 `identifier`）必须相同。
 
-#### Left arrow click configuration
+#### 左箭头单击配置
 
-- Discovery topic: `homeassistant/device_automation/0x90fd9ffffedf1266/action_arrow_left_click/config`
-- Discovery payload:
+- 发现主题：`homeassistant/device_automation/0x90fd9ffffedf1266/action_arrow_left_click/config`
+- 发现负载：
 
   ```json
   {
@@ -83,13 +83,13 @@ Note that it is not necessary to provide the full device information in each mes
   }
   ```
 
-- Trigger topic: `zigbee2mqtt/0x90fd9ffffedf1266/action`
-- Trigger payload: `arrow_left_click`
+- 触发器主题：`zigbee2mqtt/0x90fd9ffffedf1266/action`
+- 触发器负载：`arrow_left_click`
 
-#### Right arrow click configuration
+#### 右箭头单击配置
 
-- Discovery topic: `homeassistant/device_automation/0x90fd9ffffedf1266/action_arrow_right_click/config`
-- Discovery payload:
+- 发现主题：`homeassistant/device_automation/0x90fd9ffffedf1266/action_arrow_right_click/config`
+- 发现负载：
 
   ```json
   {
@@ -106,5 +106,5 @@ Note that it is not necessary to provide the full device information in each mes
   }   
   ```
 
-- Trigger topic: `zigbee2mqtt/0x90fd9ffffedf1266/action`
-- Trigger payload: `arrow_right_click`
+- 触发器主题：`zigbee2mqtt/0x90fd9ffffedf1266/action`
+- 触发器负载：`arrow_right_click`

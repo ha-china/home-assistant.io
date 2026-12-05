@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate HaveIBeenPwned sensor into Home Assistant.
+description: 将 HaveIBeenPwned 传感器集成到 Home Assistant 的说明。
 ha_release: 0.31
 ha_domain: haveibeenpwned
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **HaveIBeenPwned** {% term integration %} creates sensors that check for breached email accounts on [haveibeenpwned](https://haveibeenpwned.com).
+**HaveIBeenPwned** {% term integration %} 集成会创建传感器，用于检查 [haveibeenpwned](https://haveibeenpwned.com) 上被泄露的电子邮件账户。
 
-## Configuration
+## 配置
 
-To use this integration you need to purchase an API key. Visit the [API key page](https://haveibeenpwned.com/API/Key) on the HIBP website to purchase one.
+要使用此集成，您需要购买一个 API 密钥。请访问 HIBP 网站上的 [API 密钥页面](https://haveibeenpwned.com/API/Key) 进行购买。
 
-## Configuration
+## 配置
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file. It will list every specified email address as a sensor showing the number of breaches on that email account.
+要启用此传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。它会将每个指定的电子邮件地址列为一个传感器，显示该电子邮件账户的泄露次数。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,27 +30,23 @@ sensor:
 
 {% configuration %}
 email:
-  description: List of email addresses.
+  description: 电子邮件地址列表。
   required: true
   type: list
 api_key:
-  description: HaveIBeenPwned API Key
+  description: HaveIBeenPwned API 密钥
   required: true
   type: string
 {% endconfiguration %}
 
-## Breach meta data
+## 泄露元数据
 
-If one of your email accounts is breached the sensor will display breach meta data. It will list the title of the site where your email
-account has been breached as well as the added date of the breach data. This data is displayed in descending order so that the state attribute
-`breach 1` will always contain the last known breach for the specific email account, if there are any breaches detected.
+如果您的某个电子邮件账户被泄露，传感器将显示泄露元数据。它会列出您的电子邮件账户被泄露的网站标题，以及泄露数据的添加日期。这些数据按降序显示，因此状态属性 `breach 1` 将始终包含特定电子邮件账户最近一次已知的泄露（如果检测到任何泄露）。
 
 <p class='img'>
   <img src='/images/integrations/haveibeenpwned/sensor.png' />
 </p>
 
 {% note %}
-The sensor will scan all email addresses specified with a 5 second delay between all breach data requests on Home Assistant startup.
-After this initial startup scanning, the sensor will only scan one email account per 15 minutes to prevent abuse, and not hammer "the
-Have I been Pwned" service, as this breach data almost never changes.
+在 Home Assistant 启动时，传感器将扫描所有指定的电子邮件地址，每次泄露数据请求之间间隔 5 秒。在此次初始启动扫描之后，传感器将每 15 分钟仅扫描一个电子邮件账户，以防止滥用，并避免对“Have I been Pwned”服务造成过大压力，因为这些泄露数据几乎从不变化。
 {% endnote %}

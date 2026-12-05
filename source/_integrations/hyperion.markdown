@@ -1,99 +1,69 @@
 ---
-description: Instructions on how to integrate Hyperion into Home Assistant.
+description: 将 Hyperion 集成到 Home Assistant 的说明。
 ha_release: 0.7.6
 ha_domain: hyperion
 ---
 
-The **Hyperion** {% term integration %} allows you to integrate your
-[Hyperion](https://docs.hyperion-project.org/) into Home Assistant. Hyperion is
-an open source Ambilight implementation which runs on many platforms.
+**Hyperion** {% term integration %} 允许您将 [Hyperion](https://docs.hyperion-project.org/) 集成到 Home Assistant 中。Hyperion 是一个开源的 Ambilight 实现，可运行在多种平台上。
 
-**NOTE**: [Hyperion-NG](https://github.com/hyperion-project/hyperion.ng) is
-supported, the original [discontinued Hyperion](https://github.com/hyperion-project/hyperion) is not supported by
-this integration.
+**注意**：支持 [Hyperion-NG](https://github.com/hyperion-project/hyperion.ng)，本集成不支持已停止维护的原始 [Hyperion](https://github.com/hyperion-project/hyperion)。
 
 {% include integrations/config_flow.md %}
 
-### Extra configuration of the integration
+### 集成的额外配置
 
-All configuration options are offered from the frontend. Choose `Options` under the
-relevant entry on the `Integrations` page.
+所有配置选项均可在前端中设置。在 `Integrations` 页面上选择相应条目下的 `Options`。
 
-Options supported:
-- **Priority**: The priority for color and effects. Hyperion will choose the source 
-  with the lowest priority number as active input. If you have other sources (not 
-  originating from Home Assistant) configured, make sure this option is lower than 
-  those sources priority in Hyperion itself (typically lower than 200 is appropriate).
-- **Effects to hide**: An optional selection of effects to hide from the light effects
-  list. New effects added to the Hyperion server will be shown by default.
+支持的选项：
+- **Priority（优先级）**：颜色和效果的优先级。Hyperion 会选择优先级数字最低的来源作为活动输入。如果您配置了其他来源（非来自 Home Assistant），请确保此选项的优先级低于这些来源在 Hyperion 本身中的优先级（通常低于 200 较为合适）。
+- **Effects to hide（要隐藏的效果）**：可选，用于从灯光效果列表中隐藏某些效果。添加到 Hyperion 服务器的新效果默认会显示。
 
-## Hyperion instances
+## Hyperion 实例
 
-This integration supports multiple Hyperion instances running on a single Hyperion
-server. As instances are added/removed on the Hyperion UI, they will automatically be
-added/removed from Home Assistant.
+本集成支持在同一台 Hyperion 服务器上运行多个 Hyperion 实例。当在 Hyperion UI 中添加/移除实例时，它们会自动在 Home Assistant 中添加/移除。
 
-## Light entity
+## 灯光实体
 
-The default light entity will send data to Hyperion on the priority you have configured 
-during integration setup. When turned off, it will clear the configured priority again. 
-Other light sources independent of Home Assistant configured in Hyperion might still be 
-active and cause light to be emitted. To turn the light output off entirely 
-regardless of active light sources, you can enable the LED device entity that acts as 
-a global switch (see [Entities for higher extensibility and interoperability](/integrations/hyperion/#entities-for-higher-extensibility-and-interoperability)).
+默认的灯光实体会在集成设置期间配置的优先级上向 Hyperion 发送数据。关闭时，它会再次清除已配置的优先级。在 Hyperion 中配置的独立于 Home Assistant 的其他灯光来源可能仍处于活动状态并继续发光。要完全关闭灯光输出（无论活动的灯光来源如何），您可以启用充当全局开关的 LED 设备实体（参见[用于更高扩展性和互操作性的实体](/integrations/hyperion/#entities-for-higher-extensibility-and-interoperability)）。
 
-## Effects
+## 效果
 
-The effect list is dynamically pulled from the Hyperion server. Additionally, there
-will be a 'Solid' effect to switch (back) to showing a solid color only.
+效果列表是从 Hyperion 服务器动态获取的。此外，还会有一个 'Solid'（纯色）效果，用于切换（回）仅显示纯色。
 
-## Hyperion camera
+## Hyperion 摄像头
 
-A Hyperion camera entity is created that shows a stream of the input to Hyperion (e.g., a
-USB Capture device). This could be used to show a small "preview window" next to TV
-controls, for example.
+会创建一个 Hyperion 摄像头实体，显示 Hyperion 输入的流（例如 USB 采集设备）。例如，这可用于在电视控制旁边显示一个小的“预览窗口”。
 
-Only the currently live Hyperion priority can be streamed, and only
-streamable sources will actually stream content (e.g., USB Capture Devices will work, but
-static colors will not).
+只有当前活动的 Hyperion 优先级才能被串流，并且只有可串流的来源才会实际串流内容（例如，USB 采集设备可以工作，但静态颜色不行）。
 
-## Sensors
+## 传感器
 
-A sensor (Visible Priority) provides the effect currently displayed by the Hyperion server for the selected instance. Attributes of this sensor provide more details on the nature of the effect. For a detailed description, refer to the [Hyperion API](https://docs.hyperion-project.org/en/json/ServerInfo.html#priorities).
+一个传感器（Visible Priority，可见优先级）提供所选实例当前由 Hyperion 服务器显示的效果。此传感器的属性提供有关该效果性质的更多详细信息。详细说明请参阅 [Hyperion API](https://docs.hyperion-project.org/en/json/ServerInfo.html#priorities)。
 
-## Entities for higher extensibility and interoperability
+## 用于更高扩展性和互操作性的实体
 
-The Hyperion integration comes with a series of disabled-by-default entities for
-particular use cases. These entities expose 'raw' underlying Hyperion API components for
-improved extensibility and interoperability which are particularly useful in cases where
-there are multiple Hyperion server clients (of which Home Assistant is one).
+Hyperion 集成附带一系列默认禁用的实体，用于特定用例。这些实体暴露了底层的 Hyperion API '原始' 组件，以提高扩展性和互操作性，在存在多个 Hyperion 服务器客户端（Home Assistant 是其中之一）的情况下尤其有用。
 
-These entities may be enabled by visiting the `Integrations` page, choosing the relevant
-entity and toggling `Enable entity`, followed by `Update`.
+这些实体可以通过访问 `Integrations` 页面、选择相关实体并切换 `Enable entity`，然后点击 `Update` 来启用。
 
-### Control over external sources: Screen capture and USB capture
+### 对外部来源的控制：屏幕采集和 USB 采集
 
-Provided entities for controlling external sources:
+提供的用于控制外部来源的实体：
 
-- `switch.[instance]_component_platform_capture`: Toggles the `Screen Capture` source
-- `switch.[instance]_component_usb_capture`: Toggles the `USB Capture` source
-- `switch.[instance]_component_audio_capture`: Toggles the `Audio Capture` source
+- `switch.[instance]_component_platform_capture`：切换 `Screen Capture`（屏幕采集）来源
+- `switch.[instance]_component_usb_capture`：切换 `USB Capture`（USB 采集）来源
+- `switch.[instance]_component_audio_capture`：切换 `Audio Capture`（音频采集）来源
 
-### Control over Hyperion functionality
+### 对 Hyperion 功能的控制
 
-Further entities to control Hyperion functionality:
+用于控制 Hyperion 功能的其他实体：
 
-- There will be additional `switch.[instance]_component_[component]` entities that can
-  be used to toggle the relevant underlying Hyperion component as shown on the Hyperion
-  server `Remote Control` page under `Components Control`. This allows fine grained 
-  control over Hyperion functionality (e.g. `Blackbar Detection`) or device
-  state (`LED Device`).
-- `switch.[instance]_component_all`: refers to the entire Hyperion instance state that
-  controls the toggle on the Hyperion server `Dashboard` page.
+- 会有额外的 `switch.[instance]_component_[component]` 实体，可用于切换 Hyperion 服务器 `Remote Control` 页面中 `Components Control` 下显示的相关底层 Hyperion 组件。这允许对 Hyperion 功能（例如 `Blackbar Detection`）或设备状态（`LED Device`）进行细粒度控制。
+- `switch.[instance]_component_all`：指整个 Hyperion 实例状态，控制 Hyperion 服务器 `Dashboard` 页面上的开关。
 
-## Examples
+## 示例
 
-To start Hyperion with an effect, use the following automation:
+要使用某个效果启动 Hyperion，请使用以下自动化：
 
 ```yaml
 automation:
@@ -110,7 +80,7 @@ automation:
         effect: "Full color mood blobs"
 ```
 
-To have the lights playing an effect when pausing, idle or turn off a media player like Plex you can use this example:
+要在暂停、空闲或关闭 Plex 等媒体播放器时让灯光播放某个效果，您可以使用此示例：
 
 ```yaml
 - alias: "Set hyperion effect after playback"
@@ -132,7 +102,7 @@ To have the lights playing an effect when pausing, idle or turn off a media play
         effect: "Full color mood blobs"
 ```
 
-To capture the screen on a USB capture device, when playing something on a media_player, you can use this example:
+要在 media_player 播放内容时通过 USB 采集设备采集屏幕，您可以使用此示例：
 
 ```yaml
 - alias: "Set hyperion when playback starts"
@@ -146,7 +116,7 @@ To capture the screen on a USB capture device, when playing something on a media
         entity_id: switch.[instance]_component_usb_capture
 ```
 
-To toggle the LED device together with the light entity to turn light output on or off for all sources. In this example both entities are turned on together, create another automation with the values reversed for turning both off:
+要切换 LED 设备与灯光实体以开启或关闭所有来源的灯光输出。在此示例中，两个实体一起开启；再创建一个值相反的自动化即可将两者一起关闭：
 
 ```yaml
 - alias: "Turn LED device on when Hyperion light is activated"

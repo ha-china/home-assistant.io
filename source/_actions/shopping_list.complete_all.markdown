@@ -1,47 +1,47 @@
 ---
-title: "Complete all shopping list items"
+title: "将购物清单中的所有项目标记为已完成"
 action: shopping_list.complete_all
 domain: shopping_list
-description: "Marks all items as completed in the shopping list."
+description: "将购物清单中的所有项目标记为已完成。"
 related_actions:
   - shopping_list.incomplete_all
   - shopping_list.complete_item
   - shopping_list.clear_completed_items
 ---
 
-Use this action to mark every item on your shopping list as completed at once, without removing them from the list. A common use is to tick off the whole list after you finish shopping, ready to clear it later.
+使用此动作可以一次性将购物清单中的所有项目标记为已完成，而不会将它们从清单中移除。一个常见的用法是购物结束后勾选整个清单，稍后再清除。
 
 {% include actions/ui_header.md %}
 
-To complete all items from an automation or a script:
+要在自动化或脚本中完成所有项目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shopping list: Complete all shopping list items**.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Shopping list: Complete all shopping list items**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shopping_list.complete_all`. It takes no options:
+在 YAML 中，此动作写作 `shopping_list.complete_all`。它不接受任何选项：
 
 {% example %}
 action: |
   action: shopping_list.complete_all
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有任何选项。
 
-## Good to know
+## 了解更多
 
-- The items stay on the list. To remove the completed ones afterwards, use [Clear completed shopping list items](/actions/shopping_list.clear_completed_items/).
+- 项目会保留在清单中。之后若要移除已完成的项目，请使用 [Clear completed shopping list items](/actions/shopping_list.clear_completed_items/)。
 
 {% include actions/stuck.md %}
 

@@ -1,39 +1,39 @@
 ---
-title: "Select media player sound mode"
+title: "选择媒体播放器声音模式"
 action: media_player.select_sound_mode
 domain: media_player
-description: "Selects a sound mode of a media player."
+description: "选择媒体播放器的声音模式。"
 related_actions:
   - media_player.select_source
   - media_player.volume_set
 ---
 
-Use this action to select a sound mode of a media player, for example to switch a receiver to a movie or music preset.
+使用此动作选择媒体播放器的声音模式，例如将功放切换到电影或音乐预设。
 
 {% include actions/ui_header.md %}
 
-To select a sound mode from an automation or a script:
+要在自动化或脚本中选择声音模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to control.
-6. From the actions shown for that target, select **Select media player sound mode**.
-7. Set the **Sound mode** you want to switch to.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择您要控制的媒体播放器。
+6. 从该目标显示的动作中，选择 **选择媒体播放器声音模式**。
+7. 设置您要切换到的 **声音模式**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Sound mode:
-  description: The name of the sound mode to switch to. The available modes depend on the media player.
+  description: 要切换到的声音模式的名称。可用模式取决于媒体播放器。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.select_sound_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.select_sound_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     sound_mode: "Movie"
 {% endexample %}
 
-This switches `media_player.living_room` to the Movie sound mode.
+这会将 `media_player.living_room` 切换到 Movie 声音模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 sound_mode:
-  description: The name of the sound mode to switch to. The available modes depend on the media player.
+  description: 要切换到的声音模式的名称。可用模式取决于媒体播放器。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The available sound modes depend on the media player.
+- 可用的声音模式取决于媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch to a movie sound mode when a film starts
+### 自动化：电影开始时切换到电影声音模式
 
-Select a sound mode when a trigger fires, for example to switch a receiver to a movie preset.
+在触发器触发时选择声音模式，例如将功放切换到电影预设。
 
-- **Trigger**: State changed
-  - **Entity**: Living room tv media player
-  - **To**: Playing
-- **Action**: Select media player sound mode
-  - **Target**: Living room receiver
-  - **Sound mode**: Movie
+- **触发器**：状态改变
+  - **实体**：客厅电视媒体播放器
+  - **到**：Playing
+- **动作**：选择媒体播放器声音模式
+  - **目标**：客厅功放
+  - **声音模式**：Movie
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

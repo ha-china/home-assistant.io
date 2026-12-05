@@ -1,54 +1,54 @@
 ---
-title: "Get lock credential status"
+title: "获取锁具凭据状态"
 action: matter.get_lock_credential_status
 domain: matter
 response: required
-description: "Returns the status of a credential slot on a Matter lock."
+description: "返回 Matter 锁具上某个凭据槽位的状态。"
 related_actions:
   - matter.set_lock_credential
   - matter.clear_lock_credential
   - matter.get_lock_users
 ---
 
-Use this action to check the status of a single credential slot on a Matter lock. The response tells you whether the slot is in use, which user it belongs to, and which controller created or last changed it. A common use is to check whether a slot is free before you add a new credential.
+使用此动作检查 Matter 锁具上单个凭据槽位的状态。响应会告诉你该槽位是否正在使用、属于哪个用户，以及由哪个控制器创建或最后修改。一个常见用途是在添加新凭据之前检查槽位是否空闲。
 
 {% include actions/ui_header.md %}
 
-To get a credential status from an automation or a script:
+要在自动化或脚本中获取凭据状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock you want to query.
-6. From the actions shown for that target, under **Matter**, select **Get lock credential status**.
-7. Set the **Credential type** and **Credential index** to check.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择你想要查询的锁具。
+6. 在该目标显示的动作中，在 **Matter** 下，选择 **Get lock credential status**。
+7. 设置要检查的 **Credential type** 和 **Credential index**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Credential type:
-  description: The type of credential to check. See the list of credential types below.
+  description: 要检查的凭据类型。请参见下方的凭据类型列表。
 Credential index:
-  description: The credential slot index (0-based) to query.
+  description: 要查询的凭据槽位索引（从 0 开始）。
 {% endoptions_ui %}
 
-The available credential types are:
+可用的凭据类型有：
 
-- `programming_pin`: A special administrative PIN used to manage the lock at the keypad.
-- `pin`: A numeric PIN code entered on the lock's keypad.
-- `rfid`: An RFID tag or card tapped against the lock's reader.
-- `fingerprint`: A fingerprint registered on the lock's biometric sensor.
-- `finger_vein`: A finger-vein pattern registered on the lock's biometric sensor.
-- `face`: A facial recognition profile registered on the lock.
-- `aliro_credential_issuer_key`: An Aliro credential issuer key, used by Aliro-compatible locks for NFC-based access.
-- `aliro_evictable_endpoint_key`: An Aliro endpoint key that the lock can remove when it runs out of space.
-- `aliro_non_evictable_endpoint_key`: An Aliro endpoint key that the lock must keep and cannot automatically remove.
+- `programming_pin`：一种特殊的管理 PIN，用于在锁具键盘上管理锁具。
+- `pin`：在锁具键盘上输入的数字 PIN 码。
+- `rfid`：在锁具读卡器上轻触的 RFID 标签或卡片。
+- `fingerprint`：在锁具生物识别传感器上注册的指纹。
+- `finger_vein`：在锁具生物识别传感器上注册的指静脉纹路。
+- `face`：在锁具上注册的面部识别档案。
+- `aliro_credential_issuer_key`：Aliro 凭据签发密钥，供兼容 Aliro 的锁具用于基于 NFC 的访问。
+- `aliro_evictable_endpoint_key`：一种 Aliro 端点密钥，当锁具空间不足时可以将其移除。
+- `aliro_non_evictable_endpoint_key`：一种 Aliro 端点密钥，锁具必须保留且不能自动移除。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `matter.get_lock_credential_status`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作称为 `matter.get_lock_credential_status`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -61,36 +61,36 @@ action: |
   response_variable: credential_status
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 credential_type:
-  description: The type of credential to check. See the list of credential types above.
+  description: 要检查的凭据类型。请参见上方的凭据类型列表。
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based) to query.
+  description: 要查询的凭据槽位索引（从 0 开始）。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the status of the credential slot you queried. The response includes the following fields:
+此动作返回你所查询的凭据槽位的状态。响应包含以下字段：
 
-- `credential_exists`: Whether a credential is stored in the slot.
-- `user_index`: The user the credential is linked to, if any.
-- `creator_fabric_index`: The controller that created the credential.
-- `last_modified_fabric_index`: The controller that last changed the credential.
-- `next_credential_index`: The next credential slot, if the lock reports one.
+- `credential_exists`：槽位中是否存储了凭据。
+- `user_index`：凭据关联的用户（如果有）。
+- `creator_fabric_index`：创建该凭据的控制器。
+- `last_modified_fabric_index`：最后修改该凭据的控制器。
+- `next_credential_index`：下一个凭据槽位（如果锁具报告了的话）。
 
-## Good to know
+## 相关信息
 
-- The `creator_fabric_index` and `last_modified_fabric_index` fields refer to the controller (such as Home Assistant, Apple Home, or Google Home) that created or changed the credential.
+- `creator_fabric_index` 和 `last_modified_fabric_index` 字段指的是创建或修改该凭据的控制器（例如 Home Assistant、Apple Home 或 Google Home）。
 
 {% include actions/stuck.md %}
 

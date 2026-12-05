@@ -1,193 +1,193 @@
 ---
-description: Instructions on enabling Habitica support for your Home Assistant
+description: 在 Home Assistant 中启用 Habitica 支持的说明
 ha_release: 0.78
 ha_domain: habitica
 related:
   - docs: /integrations/todo
-    title: To-do list integration documentation
+    title: 待办事项列表集成文档
   - docs: /integrations/#to-do-list
-    title: List of to-do list integrations
+    title: 待办事项列表集成列表
   - docs: /dashboards/todo-list/
-    title: To-do list card
+    title: 待办事项列表卡片
   - url: https://habitica.com/
     title: Habitica
 ---
 
-The **Habitica** {% term integration %} enables you to monitor your adventurer's progress and stats from [Habitica](https://habitica.com/) in Home Assistant and seamlessly integrates your to-do's, daily tasks, and many more things.
+**Habitica** {% term integration %}（集成）让您可以在 Home Assistant 中监控来自 [Habitica](https://habitica.com/) 的冒险者进度和属性，并无缝集成您的待办事项、每日任务以及更多内容。
 
-## About Habitica
+## 关于 Habitica
 
-Habitica is a gamified task manager and habit tracker that turns your daily goals and to-dos into a role-playing game, helping you stay motivated and productive while earning rewards and leveling up your avatar.
+Habitica 是一款游戏化任务管理器和习惯追踪器，它将您的日常目标和待办事项变成角色扮演游戏，帮助您在赚取奖励和提升角色等级的同时保持积极和高效。
 
-## How you can use this integration
+## 如何使用此集成
 
-The Habitica integration lets you automate task management, such as creating to-dos when appliances finish or marking dailies complete using smart sensors. You can visualize tasks and stats in Home Assistant dashboards or create notifications for due tasks, keeping you organized and on track with your goals.
+Habitica 集成让您可以自动化任务管理，例如在电器完成工作时创建待办事项，或使用智能传感器将每日任务标记为完成。您可以在 Home Assistant 仪表盘中可视化任务和属性，或为到期任务创建通知，让您保持条理并紧跟目标。
 
-## Prerequisites for Habitica integration
+## Habitica 集成的前提条件
 
-- To set up the Habitica integration, you must first have an active Habitica account. You can register for an account at [Habitica.com](https://habitica.com/).
-- During the setup process in Home Assistant, you can choose between two login options:
-  - "Login to Habitica", which allows you to log in with your *username* or *email* and *password*.
-  - "Login to other instances", which requires your `User ID` and `API Token`. The `User ID` and `API Token` can be retrieved by logging into your Habitica account, navigating to the **Settings** menu, and selecting **Site Data**.
-  - Additionally, you will need to provide the URL for the Habitica instance you wish to connect to; the default URL is `https://habitica.com`, but you can specify a different URL if you are using an alternative Habitica instance or a self-hosted instance.
+- 要设置 Habitica 集成，您必须首先拥有一个有效的 Habitica 账户。您可以在 [Habitica.com](https://habitica.com/) 注册账户。
+- 在 Home Assistant 的设置过程中，您可以在两种登录选项之间进行选择：
+  - “Login to Habitica”，允许您使用*用户名*或*电子邮箱*和*密码*登录。
+  - “Login to other instances”，需要您的 `User ID` 和 `API Token`。`User ID` 和 `API Token` 可以通过登录您的 Habitica 账户，进入 **Settings** 菜单并选择 **Site Data** 来获取。
+  - 此外，您还需要提供您想要连接的 Habitica 实例的 URL；默认 URL 为 `https://habitica.com`，但如果您使用的是其他 Habitica 实例或自托管实例，则可以指定不同的 URL。
 
 {% include integrations/config_flow.md %}
 
-### Log in to Habitica
+### 登录 Habitica
 
 {% configuration_basic %}
 "Email or username":
-  description: "Email or username (case-sensitive) to connect Home Assistant to your Habitica account"
+  description: "用于将 Home Assistant 连接到您的 Habitica 账户的电子邮箱或用户名（区分大小写）"
 Password:
-  description: "Password for the account to connect Home Assistant to Habitica"
+  description: "用于将 Home Assistant 连接到 Habitica 的账户密码"
 {% endconfiguration_basic %}
 
-### Advanced configuration
+### 高级配置
 
-If you choose "**Login to other instances**" you will be presented the following configuration options:
+如果您选择“**Login to other instances**”，将会看到以下配置选项：
 
 {% configuration_basic %}
 "User ID":
-  description: "User ID of your Habitica account (*see [prerequisites](#prerequisites-for-habitica-integration)*)"
+  description: "您的 Habitica 账户的 User ID（*参见[前提条件](#prerequisites-for-habitica-integration)*）"
 API Token:
-  description: "API Token of the Habitica account (*see [prerequisites](#prerequisites-for-habitica-integration)*)"
+  description: "Habitica 账户的 API Token（*参见[前提条件](#prerequisites-for-habitica-integration)*）"
 URL:
-  description: "URL of the Habitica installation to connect to. Defaults to `https://habitica.com` (*see [prerequisites](#prerequisites-for-habitica-integration)*)"
+  description: "要连接的 Habitica 安装的 URL。默认为 `https://habitica.com`（*参见[前提条件](#prerequisites-for-habitica-integration)*）"
 Verify SSL certificate:
-  description: Enable SSL certificate verification for secure connections. Disable only if connecting to a Habitica instance using a self-signed certificate
+  description: 启用 SSL 证书验证以确保安全连接。仅在连接到使用自签名证书的 Habitica 实例时才禁用
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-- **Class**: Indicates the class of your character (Warrior, Rogue, Healer, or Mage).
-- **Display name**:  Shows the character's display name.
-- **Experience**: Displays the current experience points of the character (for example, "144 XP").
-- **Gold**: Shows the amount of gold owned by your character (for example, "22.29 GP").
-- **Health**: Shows the current health points of the character (for example, "42 HP").
-- **Level**: Displays the current level of the character.
-- **Mana**: Displays the current mana points of your character (for example, "61 MP").
-- **Max. mana**: Indicates the maximum mana points your character can have at the current level (for example, "70 MP").
-- **Next level**: Indicates the remaining experience points needed to reach the next level (for example, "440 XP").
-- **Gems**: Shows the total number of gems currently owned by your Habitica character, used for purchasing items and customizations.
-- **Mystic hourglasses**: Displays the number of mystic hourglasses earned as a subscriber, which can be redeemed for exclusive items from past events.
-- **Strength, intelligence, constitution, perception**: Display your character's attribute points (stats). The sensors' attributes provide a breakdown of contributions from level, battle gear, class equip bonus, allocation, and buffs.
-- **Eggs**: Shows the total number of eggs in your inventory. The sensor's attributes provide a detailed list of each egg type and quantity.
-- **Pet food**: Displays the total amount of food available. The sensor's attributes list each food type and its quantity. Feed it to your pets and they may grow into a sturdy steed.
-- **Saddles**: Indicates the number of saddles owned, used for instantly raising pets to mounts.
-- **Hatching potions**: Shows the total count of available hatching potions. The sensor's attributes detail each potion type and quantity. Pour them on an egg to hatch a pet.
-- **Quest scrolls**: Displays the total number of quest scrolls in your inventory. A list of each quest scroll and its quantity is provided in the sensor's attributes.
-- **Pending damage**: Total damage accumulated during the day by completing your tasks. The quest boss is then attacked for this amount at the end of the day.
-- **Pending quest items**: Quest items found during the day when completing tasks. The total is counted towards the quest objective at the end of the day.
-- **Last check-in**: Last time a user checked in.
+- **Class**：显示您角色的职业（战士、盗贼、治疗师或法师）。
+- **Display name**：显示角色的显示名称。
+- **Experience**：显示角色当前的经验值（例如，“144 XP”）。
+- **Gold**：显示您的角色拥有的金币数量（例如，“22.29 GP”）。
+- **Health**：显示角色当前的生命值（例如，“42 HP”）。
+- **Level**：显示角色当前的等级。
+- **Mana**：显示您的角色当前的法力值（例如，“61 MP”）。
+- **Max. mana**：显示您的角色在当前等级可以拥有的最大法力值（例如，“70 MP”）。
+- **Next level**：显示达到下一级所需的经验值（例如，“440 XP”）。
+- **Gems**：显示您的 Habitica 角色当前拥有的宝石总数，用于购买物品和自定义。
+- **Mystic hourglasses**：显示作为订阅者获得的神秘沙漏数量，可用于兑换过去活动的专属物品。
+- **Strength, intelligence, constitution, perception**：显示您角色的属性点（stats）。传感器的属性提供了来自等级、战斗装备、职业装备加成、分配和增益的贡献明细。
+- **Eggs**：显示您库存中的蛋的总数。传感器的属性提供了每种蛋的类型和数量的详细列表。
+- **Pet food**：显示可用食物的总量。传感器的属性列出了每种食物类型及其数量。喂给您的宠物，它们可能会成长为健壮的坐骑。
+- **Saddles**：显示拥有的鞍具数量，用于立即将宠物提升为坐骑。
+- **Hatching potions**：显示可用的孵化药水的总数。传感器的属性详细列出了每种药水的类型和数量。将它们倒在蛋上即可孵化宠物。
+- **Quest scrolls**：显示您库存中的任务卷轴总数。传感器的属性中提供了每种任务卷轴及其数量的列表。
+- **Pending damage**：当天通过完成任务累积的总伤害。任务首领将在当天结束时受到此数量的攻击。
+- **Pending quest items**：当天完成任务时找到的任务物品。总数将在当天结束时计入任务目标。
+- **Last check-in**：用户上次签到的时间。
 
-## Binary sensors
+## 二进制传感器
 
-- **Pending quest invitation**: Indicates if you have an invitation to a quest awaiting your response.
+- **Pending quest invitation**：表示您是否有等待回复的任务邀请。
   
-## Image
+## 图像
 
-- **Avatar**: Displays your character's current avatar (note: animated avatars are currently not supported and will be displayed as static images).
+- **Avatar**：显示您角色的当前头像（注意：目前不支持动态头像，将显示为静态图像）。
 
-## To-do lists
+## 待办事项列表
 
-The following Habitica tasks are available as to-do lists in Home Assistant. You can add, delete, edit and check-off completed tasks
+以下 Habitica 任务可作为 Home Assistant 中的待办事项列表使用。您可以添加、删除、编辑和勾选已完成的任务
 
-- **To-Do's**: Displays a comprehensive list of active and completed to-dos. Each to-do includes its due date if applicable, allowing you to check them off, edit them, delete them, and create new to-dos seamlessly.
-- **Dailies**: Shows the daily tasks that need to be completed today or in the future. Tasks completed yesterday can still be marked off as "yesterdailies" until a new day starts.
+- **To-Do's**：显示活动和已完成的待办事项的综合列表。每个待办事项都包含其到期日期（如适用），让您可以无缝地勾选、编辑、删除它们并创建新的待办事项。
+- **Dailies**：显示今天或未来需要完成的每日任务。昨天完成的任务在新的一天开始之前仍可以被标记为“yesterdailies”。
 
-## Calendars
+## 日历
 
-The following {% term calendars %} will be created:
+将创建以下 {% term calendars %}（日历）：
 
-- **To-Do calendar**: Lists the due dates for all active to-do tasks. Each event on this calendar represents a to-do item that has a set due date, making it easy to track upcoming deadlines and plan accordingly.
-- **Dailies calendar**: Displays all daily tasks that are scheduled for today and are still active. It also shows all tasks scheduled for future dates, helping you stay organized and track upcoming routines. The calendar sensor will be active if there are unfinished tasks for today and display the next due daily (based on sort order if there are multiple tasks due for that day).
-- **To-Do reminders calendar**: Lists events for reminders associated with your to-dos in Habitica, helping you track when notifications for specific to-dos are expected.
-- **Dailies reminders calendar**: Shows events for reminders linked to your Habitica dailies, ensuring you know when notifications for your dailies will occur.
+- **To-Do calendar**：列出所有活动待办任务的到期日期。此日历上的每个事件代表一个设置了到期日期的待办事项，便于跟踪即将到来的截止日期并做出相应计划。
+- **Dailies calendar**：显示今天已安排且仍然活动的所有每日任务。它还显示为未来日期安排的所有任务，帮助您保持条理并跟踪即将到来的日常事务。如果今天有未完成的任务，日历传感器将处于活动状态，并显示下一个到期的每日任务（如果当天有多个任务到期，则根据排序顺序）。
+- **To-Do reminders calendar**：列出与您在 Habitica 中的待办事项相关联的提醒事件，帮助您跟踪特定待办事项的通知预计何时出现。
+- **Dailies reminders calendar**：显示与您的 Habitica 每日任务相关联的提醒事件，确保您知道每日任务的通知何时会出现。
 
-## Button controls
+## 按钮控件
 
-- **Start my day**: Initiates daily routine actions in Habitica, including resetting your dailies, deal damage from unfinished dailies and quest bosses, habits adjustment, buff expiration, and mana regeneration based on completed dailies.
-- **Revive from death**: Allows your character to revive from death in Habitica. Upon revival, HP is fully restored, but your character will lose all gold, 1 level, all experience points, one stat point, and one piece of equipment.
-- **Buy a health potion**: Allows your character to purchase a health potion in Habitica. Instantly applies the potion upon purchase, healing 15 HP at a cost of 25 GP.
-- **Allocate all stat points**: Assigns all unallocated stat points based on the previously set automatic allocation method. If no method is set, all points are assigned to strength (STR).
+- **Start my day**：启动 Habitica 中的每日例行操作，包括重置您的每日任务、结算未完成每日任务和任务首领造成的伤害、习惯调整、增益过期，以及根据已完成的每日任务恢复法力。
+- **Revive from death**：允许您的角色在 Habitica 中从死亡中复活。复活后，HP 将完全恢复，但您的角色将失去所有金币、1 个等级、所有经验值、1 个属性点和 1 件装备。
+- **Buy a health potion**：允许您的角色在 Habitica 中购买生命药水。购买后立即使用，花费 25 GP 恢复 15 HP。
+- **Allocate all stat points**：根据之前设置的自动分配方法分配所有未分配的属性点。如果未设置方法，则所有点数将分配给力量（STR）。
 
-## Button controls for class skills
+## 职业技能按钮控件
 
-If you've unlocked the class system, button controls for casting player and party skills will become available, depending on the class you've selected. For task skills see [action `habitica.cast_skill`](#action-cast-skill)
+如果您已解锁职业系统，则根据您选择的职业，将可以使用施放玩家和队伍技能的按钮控件。有关任务技能，请参见[动作 `habitica.cast_skill`](#action-cast-skill)
 
-### Mage
+### 法师
 
-- **Ethereal surge**: You sacrifice Mana so the rest of your party, except for other mages, gains MP. (based on: INT)
-- **Earthquake**: Your mental power shakes the earth and buffs your party's intelligence. (based on: unbuffed INT)
-- **Chilling frost**: With one cast, ice freezes all your streaks so they won't reset to zero tomorrow.
+- **Ethereal surge**：您牺牲法力，使队伍中除其他法师外的其他成员获得 MP。（基于：INT）
+- **Earthquake**：您的精神力量震撼大地，并为您的队伍增加智力增益。（基于：未增益的 INT）
+- **Chilling frost**：施放一次，冰冻您所有的连续记录，使它们明天不会重置为零。
 
-### Warrior
+### 战士
 
-- **Defensive stance**: You crouch low and gain a buff to constitution. (based on: unbuffed CON)
-- **Valorous presence**: Your boldness buffs your whole party's strength. (based on: unbuffed STR)
-- **Intimidating gaze**: Your fierce stare buffs your whole Party's constitution. (based on: unbuffed CON)
+- **Defensive stance**：您低身蹲伏，获得体质增益。（基于：未增益的 CON）
+- **Valorous presence**：您的英勇为整个队伍增加力量增益。（基于：未增益的 STR）
+- **Intimidating gaze**：您凶狠的凝视为整个队伍增加体质增益。（基于：未增益的 CON）
 
-### Rogue
+### 盗贼
 
-- **Tools of the trade**: Your tricky talents buff your whole party's perception. (based on: unbuffed PER)
-- **Stealth**: With each cast, a few of your undone dailies won't cause damage tonight. Their streaks and colors won't change. (based on: PER)
+- **Tools of the trade**：您的狡猾天赋为整个队伍增加感知增益。（基于：未增益的 PER）
+- **Stealth**：每施放一次，您的一些未完成的每日任务今晚将不会造成伤害。它们的连续记录和颜色不会改变。（基于：PER）
 
-### Healer
+### 治疗师
 
-- **Healing light**: Shining light restores your health. (based on: CON and INT)
-- **Searing brightness**: A burst of light makes your tasks more blue/less red. (based on: INT)
-- **Protective aura**: You shield your party by buffing their constitution. (based on: unbuffed CON)
-- **Blessing**: Your soothing spell restores your whole party's health. (based on: CON and INT)
+- **Healing light**：闪耀的光芒恢复您的生命值。（基于：CON 和 INT）
+- **Searing brightness**：一阵光芒使您的任务变得更蓝/更不红。（基于：INT）
+- **Protective aura**：您通过为队伍增加体质增益来保护他们。（基于：未增益的 CON）
+- **Blessing**：您的安抚法术恢复整个队伍的生命值。（基于：CON 和 INT）
 
-## Switch controls
+## 开关控件
 
-- **Rest in the Inn**: When enabled, allows your character to rest in the inn in Habitica, pausing damage dealt from dailies and quest bosses.
+- **Rest in the Inn**：启用后，允许您的角色在 Habitica 的旅店休息，暂停每日任务和任务首领造成的伤害。
 
-## Notifier
+## 通知器
 
-- **Party chat**: Sends a message to your party's group chat.
-- **Private message**: Sends a private message to an individual party member. A separate notify entity is created for each member of your party.
+- **Party chat**：向您的队伍群聊发送消息。
+- **Private message**：向单个队伍成员发送私信。会为您的队伍的每个成员创建一个单独的 notify 实体。
 
-## Party
+## 队伍
 
-If you’re part of a party, the integration creates a device with these entities.
+如果您是某个队伍的成员，该集成会创建一个包含这些实体的设备。
 
-- **Boss health**: The total health of the quest boss.
-- **Boss health remaining**: The remaining health of the quest boss.
-- **Collected quest items**: Displays the total number of items collected. Attributes include a breakdown of each required item type, showing both collected and required amounts.
-- **Group leader**: The username of your party's leader.
-- **Member count**: The current number of members in your party.
-- **Quest**: Shows the name of the current quest your party is engaged in.
-- **Quest boss**: The name and image of the foe your party is currently battling.
-- **Boss rage**: Rage accumulated when quest participants miss their daily tasks.
-- **Boss rage limit break**: The maximum rage a quest boss can hold. Once this limit is reached, the boss unleashes its rage skill.
+- **Boss health**：任务首领的总生命值。
+- **Boss health remaining**：任务首领的剩余生命值。
+- **Collected quest items**：显示收集的物品总数。属性包括每种所需物品类型的明细，同时显示已收集和所需的数量。
+- **Group leader**：您队伍队长的用户名。
+- **Member count**：您队伍当前的成员数量。
+- **Quest**：显示您的队伍当前正在进行的任务名称。
+- **Quest boss**：您的队伍当前正在对抗的敌人的名称和图像。
+- **Boss rage**：当任务参与者未完成每日任务时累积的怒气。
+- **Boss rage limit break**：任务首领可以拥有的最大怒气。一旦达到此上限，首领将释放其怒气技能。
 
 {% note %}
 
-Certain entities are only available depending on whether you are in a boss quest or a collect quest.
+某些实体仅在您处于首领任务或收集任务时才可用。
 
 {% endnote %}
 
-### Keep an eye on your team mates
+### 关注您的队友
 
-You can add members of your party to Home Assistant, so you can keep an eye on your mates health and other key stats. To add a party member, go to {% my integration domain="habitica" title="**Settings** > **Devices & services** > **Habitica**" %} and select **{% icon "mdi:plus" %} Add party member**.
+您可以将队伍成员添加到 Home Assistant，以便关注队友的生命值和其他关键属性。要添加队伍成员，请前往 {% my integration domain="habitica" title="**Settings** > **Devices & services** > **Habitica**" %} 并选择 **{% icon "mdi:plus" %} Add party member**。
 
-When you add someone, Home Assistant creates a new entry with the following entities:
+当您添加某人时，Home Assistant 会创建一个包含以下实体的新条目：
 
-- **Sensors**: Class, display name, health, mana, max. mana, experience, next level, strength, intelligence, constitution, and perception.
-- **Image**: Avatar
+- **Sensors**：职业、显示名称、生命值、法力值、最大法力值、经验值、下一级、力量、智力、体质和感知。
+- **Image**：头像
 
-For details about each of these entities, see the descriptions above under [**Sensors**](#sensors) and [**Image**](#image).
+有关这些实体的详细信息，请参见上文 [**Sensors**](#sensors) 和 [**Image**](#image) 下的描述。
 
 {% include integrations/actions.md %}
 
-## Automations
+## 自动化
 
-Get started with these automation examples for Habitica, each featuring ready-to-use blueprints!
+通过这些 Habitica 自动化示例开始使用，每个示例都配有即用型蓝图！
 
-### Auto-accept quest invitation
+### 自动接受任务邀请
 
-Automatically accepts quest invitations from your Habitica party and creates a persistent notification to inform you when a quest has been successfully accepted.
+自动接受来自您的 Habitica 队伍的任务邀请，并创建持久通知，在任务成功接受时通知您。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-auto-accept-quest-invitation/791002" %}
 
@@ -218,12 +218,12 @@ actions:
 {% enddetails %}
 
 {% note %}
-When creating automations, be mindful of the [rate limits](#known-limitations). Frequent triggers or multiple concurrent automations can quickly exceed the allowed number of requests.
+创建自动化时，请注意[速率限制](#known-limitations)。频繁的触发器或多个并发自动化可能会很快超过允许的请求数量。
 {% endnote %}
 
-### Create "Empty the dishwasher" to-do
+### 创建“Empty the dishwasher”待办事项
 
-Automatically create a Habitica to-do when the dishwasher finishes its cycle.
+当洗碗机完成其工作周期时，自动创建一个 Habitica 待办事项。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-create-to-do-when-dishwasher-finishes-its-cycle/786625" %}
 
@@ -248,9 +248,9 @@ actions:
 
 {% enddetails %}
 
-### Complete toothbrushing tasks on your Habitica Dailies list
+### 完成 Habitica 每日任务列表中的刷牙任务
 
-Automatically mark your morning and evening toothbrushing dailies as complete when your toothbrush usage is detected.
+当检测到您使用牙刷时，自动将您早晨和晚上的刷牙每日任务标记为完成。
 
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/habitica-complete-toothbrushing-tasks-on-your-habitica-dailies-list/786631" %}
 
@@ -293,31 +293,31 @@ actions:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-This integration syncs with Habitica every 60 seconds to keep your own data up to date.
-Party data, including any party members you’ve added as sub-entries, is refreshed every 15 minutes.
+此集成每 60 秒与 Habitica 同步一次，以保持您自己的数据为最新。
+队伍数据（包括您添加为子条目的任何队伍成员）每 15 分钟刷新一次。
 
-## Known limitations
+## 已知限制
 
-Habitica imposes a rate limit of 30 requests per minute for third-party applications, which applies collectively to all tools and integrations you use.
+Habitica 对第三方应用程序实施每分钟 30 个请求的速率限制，该限制共同适用于您使用的所有工具和集成。
 
-This integration performs the following requests:
+此集成执行以下请求：
 
-- 3 requests per data update (every 60 seconds).
-- 1 request per action, such as executing skills or interacting with to-dos and dailies.
-- 1 additional request 5 seconds after an action to sync the data with Habitica.
+- 每次数据更新 3 个请求（每 60 秒）。
+- 每个动作 1 个请求，例如执行技能或与待办事项和每日任务交互。
+- 动作后 5 秒额外 1 个请求，以将数据与 Habitica 同步。
 
-Please keep these limits in mind to avoid exceeding Habitica's request allowance. Efforts are ongoing to optimize the integration and reduce the number of requests it makes.
+请牢记这些限制，以避免超出 Habitica 的请求配额。我们正在努力优化集成并减少其发出的请求数量。
 
-## Troubleshooting
+## 故障排除
 
-The Habitica integration relies on an active internet connection to communicate with **Habitica**. If you encounter issues, verify that your network connection is stable. Additionally, the Habitica service itself may experience downtime, whether unexpected or due to scheduled maintenance. In these trying times of uncertainty and challenge, when fate tests your resolve, seek guidance from the [Habitica Outage Instructions](https://habitica.fandom.com/wiki/Outage_Instructions) on the community-maintained Habitica wiki — wisdom shared by adventurers who have faced such trials before.
+Habitica 集成依赖有效的互联网连接来与 **Habitica** 通信。如果遇到问题，请验证您的网络连接是否稳定。此外，Habitica 服务本身可能会出现停机，无论是意外的还是由于计划内的维护。在这充满不确定性和挑战的艰难时刻，当命运考验您的决心时，请从社区维护的 Habitica wiki 上的 [Habitica Outage Instructions](https://habitica.fandom.com/wiki/Outage_Instructions) 寻求指引——这是曾经历过此类考验的冒险者们分享的智慧。
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs stop the debug logging again (*download of debug log file will start automatically*). Further, if still possible, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
+无论如何，在报告问题时，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即停止调试日志记录（*调试日志文件将自动开始下载*）。此外，如果仍然可行，请同时下载[诊断](/integrations/diagnostics)数据。如果您已收集调试日志和诊断数据，请在问题报告中一并提供。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+可以按照以下步骤移除此集成：
 
 {% include integrations/remove_device_service.md %}

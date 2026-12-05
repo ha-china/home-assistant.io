@@ -1,75 +1,75 @@
 ---
-title: "Send document"
+title: "发送文档"
 action: telegram_bot.send_document
 domain: telegram_bot
 response: optional
-description: "Sends a document through a Telegram bot to one or more chats."
+description: "通过 Telegram 机器人向一个或多个聊天发送文档。"
 ---
 
-Use this action to send a document from your Telegram bot to one or more chats. You can point at a remote URL or a local file, and add a caption.
+使用此动作从你的 Telegram 机器人向一个或多个聊天发送文档。你可以指向远程 URL 或本地文件，并添加说明文字。
 
 {% include actions/ui_header.md %}
 
-To send a document from an automation or a script:
+要从自动化或脚本发送文档：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Send document**.
-6. Enter the **URL** or **File** of the document and, optionally, a **Caption** and other options.
-7. Choose where to send it.
-8. In the **Response variable** field, enter a name to store the data in, such as `document_message`.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。当其他对象调用它们时，它们就会运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Telegram 机器人：发送文档**。
+6. 输入文档的 **URL** 或 **文件**，并可选填写 **说明文字** 和其他选项。
+7. 选择要发送到的位置。
+8. 在 **响应变量** 字段中，输入用于存储数据的名称，例如 `document_message`。
+9. 选择 **保存**。
 
-This action does not use a standard target. Instead, you choose where it sends in one of these ways:
+此动作不使用标准目标。相反，你可以通过以下方式之一选择发送位置：
 
-- Select one or more **Notify target** entities. Each one already points at a specific Telegram bot and chat.
-- Provide a **Config entry ID** together with one or more **Chat IDs**.
-- If you have a single bot and provide neither, the bot's first chat is used by default.
+- 选择一个或多个 **通知目标** 实体。每个实体已指向特定的 Telegram 机器人和聊天。
+- 提供 **配置条目 ID** 以及一个或多个 **聊天 ID**。
+- 如果你只有一个机器人且两者都未提供，则默认使用该机器人的第一个聊天。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Notify target:
-  description: "One or more Telegram notify entities to send the document to. Each entity points at a specific bot and chat."
+通知目标:
+  description: "要向其发送文档的一个或多个 Telegram 通知实体。每个实体指向特定的机器人和聊天。"
 URL:
-  description: "Remote path to a document."
-File:
-  description: "Local path to a document."
-Caption:
-  description: "The caption shown with the document."
-Verify SSL:
-  description: "Check the server's SSL certificate when downloading from an HTTPS URL. Enabled by default."
-Authentication method:
-  description: "Authentication method for the URL. One of basic, digest, or bearer_token."
-Username:
-  description: "Username for a URL that requires basic or digest authentication."
-Password:
-  description: "Password or bearer token for a URL that requires authentication."
-Parse mode:
-  description: "How to interpret formatting in the caption. One of html, markdown, markdownv2, or plain_text."
-Disable notification:
-  description: "Send the message silently. The recipient receives a notification with no sound."
-Keyboard:
-  description: "Rows of commands to show as a custom keyboard. Use an empty list to clear a previously set keyboard."
-Inline keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL."
-Message tag:
-  description: "A tag added to the telegram_sent event when the message is sent, so you can identify it later."
-Reply to message ID:
-  description: "Mark the message as a reply to an earlier message, given its ID."
-Message thread ID:
-  description: "Send the message to a specific topic or thread in a forum supergroup."
-Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
-Chat ID:
-  description: "One or more pre-authorized chat IDs to send to. Defaults to the bot's first allowed chat."
+  description: "文档的远程路径。"
+文件:
+  description: "文档的本地路径。"
+说明文字:
+  description: "随文档显示的说明文字。"
+验证 SSL:
+  description: "从 HTTPS URL 下载时检查服务器的 SSL 证书。默认启用。"
+身份验证方法:
+  description: "URL 的身份验证方法。取值为 basic、digest 或 bearer_token 之一。"
+用户名:
+  description: "需要 basic 或 digest 身份验证的 URL 的用户名。"
+密码:
+  description: "需要身份验证的 URL 的密码或 bearer token。"
+解析模式:
+  description: "如何解析说明文字中的格式。取值为 html、markdown、markdownv2 或 plain_text 之一。"
+禁用通知:
+  description: "静默发送消息。接收者会收到无声音的通知。"
+键盘:
+  description: "作为自定义键盘显示的命令行。使用空列表可清除先前设置的键盘。"
+内联键盘:
+  description: "显示在消息下方的按钮行，每个按钮链接到回调数据或外部 URL。"
+消息标签:
+  description: "消息发送时添加到 telegram_sent 事件的标签，便于你之后识别它。"
+回复消息 ID:
+  description: "将消息标记为对较早消息的回复，需提供该消息的 ID。"
+消息主题 ID:
+  description: "将消息发送到论坛超级群组中的特定主题或会话串。"
+配置条目 ID:
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
+聊天 ID:
+  description: "要发送到的一个或多个预先授权的聊天 ID。默认为该机器人的第一个允许的聊天。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.send_document`:
+在 YAML 中，将此动作称为 `telegram_bot.send_document`：
 
 {% example %}
 action: |
@@ -80,92 +80,92 @@ action: |
   response_variable: document_message
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: "One or more Telegram notify entities to send the document to. Each entity points at a specific bot and chat."
+  description: "要向其发送文档的一个或多个 Telegram 通知实体。每个实体指向特定的机器人和聊天。"
   required: false
   type: [string, list]
 url:
-  description: "Remote path to a document."
+  description: "文档的远程路径。"
   required: false
   type: string
 file:
-  description: "Local path to a document."
+  description: "文档的本地路径。"
   required: false
   type: string
 caption:
-  description: "The caption shown with the document."
+  description: "随文档显示的说明文字。"
   required: false
   type: string
 verify_ssl:
-  description: "Check the server's SSL certificate when downloading from an HTTPS URL."
+  description: "从 HTTPS URL 下载时检查服务器的 SSL 证书。"
   required: false
   type: boolean
   default: true
 authentication:
-  description: "Authentication method for the URL. One of basic, digest, or bearer_token."
+  description: "URL 的身份验证方法。取值为 basic、digest 或 bearer_token 之一。"
   required: false
   type: string
 username:
-  description: "Username for a URL that requires basic or digest authentication."
+  description: "需要 basic 或 digest 身份验证的 URL 的用户名。"
   required: false
   type: string
 password:
-  description: "Password or bearer token for a URL that requires authentication."
+  description: "需要身份验证的 URL 的密码或 bearer token。"
   required: false
   type: string
 parse_mode:
-  description: "How to interpret formatting in the caption. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解析说明文字中的格式。取值为 html、markdown、markdownv2 或 plain_text 之一。"
   required: false
   type: string
 disable_notification:
-  description: "Send the message silently. The recipient receives a notification with no sound."
+  description: "静默发送消息。接收者会收到无声音的通知。"
   required: false
   type: boolean
   default: false
 keyboard:
-  description: "Rows of commands to show as a custom keyboard. Use an empty list to clear a previously set keyboard."
+  description: "作为自定义键盘显示的命令行。使用空列表可清除先前设置的键盘。"
   required: false
   type: list
 inline_keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL."
+  description: "显示在消息下方的按钮行，每个按钮链接到回调数据或外部 URL。"
   required: false
   type: list
 message_tag:
-  description: "A tag added to the telegram_sent event when the message is sent, so you can identify it later."
+  description: "消息发送时添加到 telegram_sent 事件的标签，便于你之后识别它。"
   required: false
   type: string
 reply_to_message_id:
-  description: "Mark the message as a reply to an earlier message, given its ID."
+  description: "将消息标记为对较早消息的回复，需提供该消息的 ID。"
   required: false
   type: integer
 message_thread_id:
-  description: "Send the message to a specific topic or thread in a forum supergroup."
+  description: "将消息发送到论坛超级群组中的特定主题或会话串。"
   required: false
   type: integer
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
   required: false
   type: string
 chat_id:
-  description: "One or more pre-authorized chat IDs to send to. Defaults to the bot's first allowed chat."
+  description: "要发送到的一个或多个预先授权的聊天 ID。默认为该机器人的第一个允许的聊天。"
   required: false
   type: [integer, list]
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-When the document is sent, the action returns a `chats` list. Each item describes one delivered message:
+文档发送后，该动作会返回一个 `chats` 列表。每一项描述一条已送达的消息：
 
-- `chat_id`: The chat the message was sent to.
-- `message_id`: The ID of the sent message. Use it later to edit or delete the message.
-- `entity_id`: The notify entity that sent the message.
+- `chat_id`：消息发送到的聊天。
+- `message_id`：已发送消息的 ID。之后可用它来编辑或删除该消息。
+- `entity_id`：发送该消息的通知实体。
 
-An example response looks like this:
+响应示例大致如下：
 
 ```yaml
 chats:

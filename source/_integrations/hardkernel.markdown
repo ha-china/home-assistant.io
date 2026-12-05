@@ -1,36 +1,36 @@
 ---
-description: Shows information about your Hardkernel ODROID board in Home Assistant.
+description: 在 Home Assistant 中显示您的 Hardkernel ODROID 开发板的信息。
 ha_release: 2022.6
 ha_domain: hardkernel
 ---
 
-The **Hardkernel** {% term integration %} shows which Hardkernel ODROID board Home Assistant is running on. This includes the Home Assistant Blue, which is based on the ODROID-N2+.
+**Hardkernel** {% term integration %} 集成会显示 Home Assistant 正在运行于哪块 Hardkernel ODROID 开发板上。这包括基于 ODROID-N2+ 的 Home Assistant Blue。
 
-You don't need to set anything up. When you run {% term "Home Assistant Operating System" %} on an ODROID board, Home Assistant detects the board and adds this integration by itself.
+您无需进行任何设置。当您在 ODROID 开发板上运行 {% term "Home Assistant Operating System" %} 时，Home Assistant 会自动检测该开发板并自行添加此集成。
 
-If you want to install Home Assistant on an ODROID, see the [ODROID installation guide](/installation/odroid/).
+如果您想在 ODROID 上安装 Home Assistant，请参阅 [ODROID 安装指南](/installation/odroid/)。
 
-## Supported devices
+## 支持的设备
 
-The integration recognizes these boards when they run Home Assistant Operating System:
+当这些开发板运行 Home Assistant Operating System 时，该集成可以识别它们：
 
 - Home Assistant Blue
-- ODROID-N2 and ODROID-N2+
-- ODROID-M1 and ODROID-M1S
+- ODROID-N2 和 ODROID-N2+
+- ODROID-M1 和 ODROID-M1S
 - ODROID-C4
 - ODROID-C2
 - ODROID-XU4
 
-The [installation guide](/installation/odroid/) lists the boards currently supported by Home Assistant Operating System. Older boards may still be recognized, even when they are no longer supported.
+[安装指南](/installation/odroid/)列出了 Home Assistant Operating System 目前支持的开发板。较旧的开发板即使不再受支持，也可能仍会被识别。
 
-## Configuration
+## 配置
 
-This integration is set up automatically. There is nothing to configure.
+此集成会自动设置，无需进行任何配置。
 
-## Supported functionality
+## 支持的功能
 
-Go to {% my hardware title="**Settings** > **System** > **Hardware**" %} to see which ODROID board you are running.
+前往 {% my hardware title="**Settings** > **System** > **Hardware**" %} 查看您正在使用的 ODROID 开发板。
 
-## Removing the integration
+## 移除集成
 
-You don't need to remove this integration. If you do, Home Assistant adds it again the next time it starts on an ODROID board.
+您无需移除此集成。即使移除了，Home Assistant 下次在 ODROID 开发板上启动时也会再次添加它。

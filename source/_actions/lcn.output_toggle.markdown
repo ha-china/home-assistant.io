@@ -1,47 +1,47 @@
 ---
-title: "Toggle output"
+title: "切换输出端口"
 action: lcn.output_toggle
 domain: lcn
-description: "Toggles output port."
+description: "切换输出端口的状态。"
 related_actions:
   - lcn.output_abs
   - lcn.output_rel
   - lcn.pck
 ---
 
-This action switches an output port on an LCN module between on and off. If the output is currently off, it turns on, and the other way around.
+此动作可将 LCN 模块上的输出端口在开和关之间切换。如果输出当前处于关闭状态，则会打开，反之亦然。
 
 {% include actions/ui_header.md %}
 
-To toggle an output port from an automation or a script:
+要在自动化或脚本中切换输出端口：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Toggle output**.
-6. Select the LCN module or group in the **Device** field and choose the **Output** port.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LCN: Toggle output**。
+6. 在 **Device** 字段中选择 LCN 模块或分组，并选择 **Output** 端口。
+7. 选择 **Save**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标（target）。您需要通过 **Device** 字段来选择 LCN 模块或分组。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 要发送命令的 LCN 模块或分组。
   required: true
 Output:
-  description: "The output port of the module. One of: `output1`, `output2`, `output3`, `output4`."
+  description: "模块的输出端口。可选值：`output1`、`output2`、`output3`、`output4`。"
   required: true
 Transition:
-  description: The transition (ramp) time in seconds, from 0 to 486.
+  description: 过渡（渐变）时间（以秒为单位），范围为 0 到 486。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.output_toggle`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lcn.output_toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,24 +51,24 @@ action: |
     output: output1
 {% endexample %}
 
-This toggles output port 1 of the selected module.
+这将切换所选模块的输出端口 1。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 output:
   description: >
-    The output port of the module. See [Ports](/integrations/lcn/#ports).
+    模块的输出端口。请参见 [Ports](/integrations/lcn/#ports)。
   required: true
   type: string
 transition:
   description: >
-    The transition (ramp) time in seconds, from 0 to 486.
+    过渡（渐变）时间（以秒为单位），范围为 0 到 486。
   required: false
   default: 0
   type: float

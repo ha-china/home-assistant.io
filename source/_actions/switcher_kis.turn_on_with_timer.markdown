@@ -1,36 +1,36 @@
 ---
-title: "Turn on with timer"
+title: "定时开启"
 action: switcher_kis.turn_on_with_timer
 domain: switcher_kis
-description: "Turns on a Switcher power device for a set number of minutes."
+description: "在设定的分钟数内开启 Switcher 电源设备。"
 ---
 
-Use this action to turn on a Switcher power device with a timer. Once the timer ends, the device turns itself off. This does not affect the device's auto-off setting.
+使用此动作通过定时器开启 Switcher 电源设备。定时器结束后，设备会自动关闭。这不会影响设备的自动关闭设置。
 
 {% include actions/ui_header.md %}
 
-To turn on a device with a timer from an automation or a script:
+要从自动化或脚本中通过定时器开启设备：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Switcher: Turn on with timer**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Switcher device.
-7. Enter the **Timer** in minutes.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Switcher: Turn on with timer**。
+6. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您的 Switcher 设备。
+7. 以分钟为单位输入 **Timer**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Timer:
-  description: How long the device stays on, in minutes. Must be between 1 and 150.
+  description: 设备保持开启的时长，以分钟为单位。必须在 1 到 150 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `switcher_kis.turn_on_with_timer`. A basic example looks like this:
+在 YAML 中，此动作写作 `switcher_kis.turn_on_with_timer`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,14 +41,14 @@ action: |
     timer_minutes: 90
 {% endexample %}
 
-This turns the device on for 90 minutes, after which it turns itself off.
+这会将设备开启 90 分钟，之后设备会自动关闭。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timer_minutes:
   description: >
-    How long the device stays on, in minutes. Must be between 1 and 150.
+    设备保持开启的时长，以分钟为单位。必须在 1 到 150 之间。
   required: true
   type: integer
 {% endoptions_yaml %}

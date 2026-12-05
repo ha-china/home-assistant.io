@@ -1,6 +1,6 @@
 ---
 title: HomeSeer
-description: Connect and control your HomeSeer Z-Wave devices using the Z-Wave integration
+description: 使用 Z-Wave 集成连接并控制您的 HomeSeer Z-Wave 设备
 ha_release: '2023.4'
 ha_iot_class: Local Push
 ha_categories:
@@ -19,16 +19,16 @@ ha_iot_standard: zwave
 ha_brand: true
 ---
 
-[HomeSeer](https://homeseer.com/) is a member of the Works with Home Assistant partner program for their Z-Wave products. Despite offering their own Home Automation software HomeSeer is committed to making sure their products are up-to-date and ready to use in Home Assistant.
+[HomeSeer](https://homeseer.com/) 是 Works with Home Assistant 合作伙伴计划的成员，其 Z-Wave 产品已加入该计划。尽管 HomeSeer 提供自己的家庭自动化软件，但他们仍致力于确保其产品保持最新状态，并可在 Home Assistant 中直接使用。
 
-HomeSeer products are all Z-Wave Plus certified. Their wall switches and dimmers offer convenient additional status LEDs that can signal events happening in your home and double-tap actions for triggering automations and scenes. Their water valves will stop the water flow when leaks are detected and notify you.
+HomeSeer 产品均通过 Z-Wave Plus 认证。其墙壁开关和调光器提供便捷的额外状态 LED，可以指示家中发生的事件，并支持双击操作来触发自动化和场景。其水阀在检测到漏水时会停止水流并通知您。
 
-HomeSeer Z-Wave devices work locally and integrate seamlessly with the Z-Wave integration in Home Assistant (Z-Wave stick required). As all connectivity is happening locally, status updates and controlling your devices happen instantly in Home Assistant.
+HomeSeer Z-Wave 设备可在本地工作，并与 Home Assistant 中的 Z-Wave 集成无缝协作（需要 Z-Wave 适配器）。由于所有连接均在本地进行，状态更新和设备控制都能在 Home Assistant 中即时完成。
 
-### Firmware updates
+### 固件更新
 
-HomeSeer periodically releases new firmware with additional features and functionality which can be sent to devices via an encrypted OTA (Over-The-Air) update process. In Home Assistant, you can navigate to your device page and use the Update Device Firmware option to upload the firmware from HomeSeer for your device.
+HomeSeer 会定期发布包含额外特性和功能的新固件，可通过加密的 OTA（Over-The-Air，空中升级）更新过程发送到设备。在 Home Assistant 中，您可以前往设备页面，使用“更新设备固件”选项从 HomeSeer 上传您设备的固件。
 
 {% my add_zwave_device badge domain=page.ha_domain %}
 
-[Learn more about Z-Wave in Home Assistant.](/integrations/zwave_js/)
+[了解更多关于 Home Assistant 中 Z-Wave 的信息。](/integrations/zwave_js/)

@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate Garadget covers within Home Assistant.
+description: 在 Home Assistant 中集成 Garadget 卷帘门的说明。
 ha_release: 0.32
 ha_domain: garadget
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Garadget** {% term integration %} lets you control [Garadget](https://www.garadget.com/) garage door futurizers through Home Assistant.
+**Garadget** {% term integration %} 集成让您可以通过 Home Assistant 控制 [Garadget](https://www.garadget.com/) 车库门。
 
-## Configuration
+## 配置
 
-To enable Garadget Covers in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中启用 Garadget 卷帘门，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -34,34 +34,34 @@ To enable Garadget Covers in your installation, add the following to your {% ter
 
 {% configuration %}
 covers:
-  description: List of your doors.
+  description: 您的车门列表。
   required: true
   type: list
   keys:
     device:
-      description: This is the device id from your Garadget portal. It can be found in the Settings section of the Garadget website or mobile application.
+      description: 这是来自您的 Garadget 门户的设备 ID。可以在 Garadget 网站或移动应用程序的 Settings（设置）部分找到。
       required: true
       type: string
     username:
-      description: Your Garadget account username. Use with `password` to obtain the `access_token` automatically.
+      description: 您的 Garadget 账户用户名。与 `password` 一起使用可自动获取 `access_token`。
       required: false
       type: string
     password:
-      description: Your Garadget account password. Use with `username` to obtain the `access_token` automatically.
+      description: 您的 Garadget 账户密码。与 `username` 一起使用可自动获取 `access_token`。
       required: false
       type: string
     access_token:
-      description: A generated `access_token` from your Garadget account. To obtain an `access_token`, use the network tab of the developer tools for your web browser while logged into the Garadget website. When supplied, the `username` and `password` values are not required.
+      description: 从您的 Garadget 账户生成的 `access_token`。要获取 `access_token`，请在登录 Garadget 网站时使用网页浏览器开发者工具中的网络（network）标签页。提供此值时，则无需 `username` 和 `password`。
       required: false
       type: string
     name:
-      description: Name to use in the frontend, will use name configured in Garadget otherwise.
+      description: 在前端使用的名称，否则将使用在 Garadget 中配置的名称。
       required: false
       default: Garadget
       type: string
 {% endconfiguration %}
 
-## Example
+## 示例
 
 <p class='img'>
   <img src='/images/integrations/garadget/cover_garadget_details.png' />
@@ -103,7 +103,7 @@ customize:
     icon: mdi:wifi
 ```
 
-Some of the Garadget sensors can create a lot of clutter in the **Activity** section. Use this section of code in your{% term "`configuration.yaml`" %} to exclude those entries.
+一些 Garadget 传感器可能会在 **Activity**（活动）部分造成大量杂乱信息。请在您的 {% term "`configuration.yaml`" %} 中使用这段代码来排除这些条目。
 
 ```yaml
 logbook:
@@ -113,9 +113,9 @@ logbook:
       - sensor.garage_door_wifi_signal_strength
 ```
 
-As of firmware release 1.17 the garadget device has native support for MQTT. The options allow the end-user to configure the device in the following ways 'cloud only', 'cloud and MQTT' or 'MQTT only'.
+从固件版本 1.17 开始，Garadget 设备原生支持 MQTT。这些选项允许最终用户以以下方式配置设备：“仅云端”、“云端和 MQTT”或“仅 MQTT”。
 
-For configuration of the garadget as an MQTT cover:
+要将 Garadget 配置为 MQTT 卷帘门：
 
 ```yaml
 mqtt:
@@ -139,4 +139,4 @@ mqtt:
 
 ```
 
-Replace device_name with the name of the device provided when configuring garadget.
+将 device_name 替换为配置 Garadget 时提供的设备名称。

@@ -1,42 +1,42 @@
 ---
-title: "Sensor zone bypass"
+title: "传感器防区旁路"
 action: elkm1.sensor_zone_bypass
 domain: elkm1
-description: "Bypasses a single Elk-M1 zone."
+description: "旁路单个 Elk-M1 防区。"
 related_actions:
   - elkm1.alarm_clear_bypass
   - elkm1.sensor_zone_trigger
 ---
 
-The **Elk-M1 Control: Sensor zone bypass** action bypasses a single Elk-M1 zone. A bypassed zone is ignored while the system is armed.
+**Elk-M1 Control: Sensor zone bypass** 动作会旁路单个 Elk-M1 防区。系统布防后，被旁路的防区将被忽略。
 
-This is useful when you want an automation to temporarily exclude one zone, for example a specific door or window that you want to leave open.
+当您希望自动化临时排除某个防区时，此功能非常有用，例如您想保持敞开的某个特定门或窗。
 
 {% include actions/targets.md domain="sensor" %}
 
 {% include actions/ui_header.md %}
 
-To bypass a zone from an automation or a script:
+要从自动化或脚本中旁路防区：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elk-M1 Control: Sensor zone bypass**.
-6. Choose the Elk-M1 zone to bypass, then enter the **Code**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Elk-M1 Control: Sensor zone bypass**。
+6. 选择要旁路的 Elk-M1 防区，然后输入 **密码**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Code:
-  description: The alarm code to authorize the bypass of the zone.
+  description: 用于授权旁路该防区的报警密码。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `elkm1.sensor_zone_bypass`. A basic example looks like this:
+在 YAML 中，此动作引用为 `elkm1.sensor_zone_bypass`。基本示例如下：
 
 {% example %}
 action: |
@@ -47,21 +47,21 @@ action: |
     code: "1234"
 {% endexample %}
 
-This bypasses the selected zone.
+这将旁路所选的防区。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The alarm code to authorize the bypass of the zone.
+    用于授权旁路该防区的报警密码。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Elk-M1 cannot clear the bypass of a single zone. To restore monitoring, use the [Alarm clear bypass](/actions/elkm1.alarm_clear_bypass/) action, which clears every bypassed zone in the area at once.
+- Elk-M1 无法清除单个防区的旁路。要恢复监控，请使用 [Alarm clear bypass](/actions/elkm1.alarm_clear_bypass/) 动作，它会一次性清除该区域内所有被旁路的防区。
 
 {% include actions/try_it.md %}
 

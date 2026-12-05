@@ -1,20 +1,20 @@
 ---
-description: Assist pipeline integration.
+description: Assist pipeline 集成。
 ha_release: '2023.5'
 ha_domain: assist_pipeline
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
   - docs: /voice_control/voice_remote_local_assistant/
-    title: Configuring a voice pipeline
+    title: 配置语音管道
   - docs: /voice_control/
     title: Assist
 ---
 
-The **Assist pipeline** {% term integration %} provides the foundation for the [Assist](/voice_control/) voice assistant in Home Assistant.
+**Assist pipeline** {% term integration %} 集成为 Home Assistant 中的 [Assist](/voice_control/) 语音助手提供了基础。
 
-For most users, there is no need to install this integration manually. The Assist pipeline integration is part of the default configuration and is set up automatically if needed by other integrations.
-If you are not using the default {% term integration %}, you need to add the following to your {% term "`configuration.yaml`" %} file.
+对于大多数用户来说，无需手动安装此集成。Assist pipeline 集成是默认配置的一部分，如果其他集成需要，会自动进行设置。
+如果您没有使用默认的 {% term integration %}，则需要在 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,31 +22,31 @@ If you are not using the default {% term integration %}, you need to add the fol
 assist_pipeline:
 ```
 
-For more information, refer to the procedure on [configuring a pipeline](/voice_control/voice_remote_local_assistant/).
+更多信息，请参考[配置管道](/voice_control/voice_remote_local_assistant/)的步骤说明。
 
-## Debug recordings
+## 调试录音
 
-If Assist doesn't understand you or doesn't react to the wake word, you can save the audio of your voice commands and listen to what Home Assistant received.
+如果 Assist 无法理解您或对唤醒词没有反应，您可以保存语音命令的音频，并收听 Home Assistant 实际接收到的内容。
 
 {% important %}
-**Risk of recording private conversations and running out of disk space**
+**存在录制私人对话和磁盘空间耗尽的风险**
 
-If Home Assistant listens for the wake word itself, debug recording saves everything the microphone picks up while it's waiting for the wake word, not only your commands. Home Assistant never deletes the recordings, so they keep using disk space until you remove them.
+如果 Home Assistant 自身监听唤醒词，调试录音会保存它在等待唤醒词期间麦克风拾取到的所有内容，而不仅仅是您的命令。Home Assistant 从不删除这些录音，因此它们会一直占用磁盘空间，直到您手动删除。
 
-To avoid this:
+为避免这种情况：
 
-- Turn on debug recording only while you reproduce the problem.
-- When you're done, [turn off debug recording](#turning-off-debug-recording) and delete the recordings folder.
+- 仅在重现问题时开启调试录音。
+- 完成后，[关闭调试录音](#turning-off-debug-recording)并删除录音文件夹。
 {% endimportant %}
 
-### Recording voice commands for debugging
+### 录制语音命令以进行调试
 
-Prerequisites:
+前提条件：
 
-- You can [edit your `configuration.yaml` file](/docs/configuration/#editing-configurationyaml).
-- On Home Assistant OS: the [Samba app](/common-tasks/os/#installing-and-using-the-samba-app) is installed, so you can open the recordings from another computer.
+- 您可以[编辑 `configuration.yaml` 文件](/docs/configuration/#editing-configurationyaml)。
+- 在 Home Assistant OS 上：已安装 [Samba 应用](/common-tasks/os/#installing-and-using-the-samba-app)，以便您可以从其他计算机打开录音。
 
-1. In your {% term "`configuration.yaml`" %} file, add `debug_recording_dir` under `assist_pipeline`:
+1. 在您的 {% term "`configuration.yaml`" %} 文件中，在 `assist_pipeline` 下添加 `debug_recording_dir`：
 
    ```yaml
    # Example configuration.yaml entry
@@ -54,24 +54,24 @@ Prerequisites:
      debug_recording_dir: /share/assist_pipeline
    ```
 
-   - On Home Assistant OS, use a folder in `/share`. This is the **share** folder in the Samba app.
-   - On other installation types, use a folder that you can access from outside Home Assistant.
-   - Home Assistant creates the folder if it doesn't exist.
-2. Restart Home Assistant.
-3. Reproduce the problem: say the wake word and your command to the device that has the problem.
-4. Open the folder with the recording.
-   - Each voice command gets its own folder: `<debug_recording_dir>/<device ID>/<assistant name>/<number>`. If the command didn't come from a device, there is no `<device ID>` folder.
-   - To find the device ID, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device. The ID is the last part of the URL.
-   - The folder numbers aren't dates. To find the latest recording, sort by **Date modified**.
-5. Listen to the recordings.
-   - `01_stt-*.wav`: the audio that was sent to speech-to-text.
-   - `00_wake-*.wav`: the audio Home Assistant listened to for the wake word. Only saved if Home Assistant detects the wake word, not the device itself.
-   - Result: You hear what wake word detection and speech-to-text received.
+   - 在 Home Assistant OS 上，请使用 `/share` 中的文件夹。这是 Samba 应用中的 **share** 文件夹。
+   - 在其他安装类型上，请使用可以从 Home Assistant 外部访问的文件夹。
+   - 如果文件夹不存在，Home Assistant 会自动创建。
+2. 重启 Home Assistant。
+3. 重现问题：对出现问题的设备说出唤醒词和您的命令。
+4. 打开录音所在的文件夹。
+   - 每个语音命令都有自己的文件夹：`<debug_recording_dir>/<device ID>/<assistant name>/<number>`。如果命令并非来自设备，则没有 `<device ID>` 文件夹。
+   - 要查找设备 ID，请前往 {% my devices title="**Settings** > **Devices & services** > **Devices**" %} 并选择该设备。ID 是 URL 的最后一部分。
+   - 文件夹编号不是日期。要找到最新的录音，请按 **Date modified**（修改日期）排序。
+5. 收听录音。
+   - `01_stt-*.wav`：发送到语音转文本（speech-to-text）的音频。
+   - `00_wake-*.wav`：Home Assistant 为监听唤醒词而收听的音频。仅当 Home Assistant（而非设备本身）检测到唤醒词时才会保存。
+   - 结果：您可以听到唤醒词检测和语音转文本所接收到的内容。
 
-When you're done, [turn off debug recording](#turning-off-debug-recording).
+完成后，请[关闭调试录音](#turning-off-debug-recording)。
 
-### Turning off debug recording
+### 关闭调试录音
 
-1. In your {% term "`configuration.yaml`" %} file, remove the `debug_recording_dir` line.
-2. Restart Home Assistant.
-3. Delete the folder with the recordings.
+1. 在您的 {% term "`configuration.yaml`" %} 文件中，删除 `debug_recording_dir` 这一行。
+2. 重启 Home Assistant。
+3. 删除录音所在的文件夹。

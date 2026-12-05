@@ -1,90 +1,88 @@
 ---
-description: Control Supervisor Apps and OS from Home Assistant
+description: 从 Home Assistant 控制 Supervisor 应用和操作系统
 ha_release: 0.42
 ha_domain: hassio
 ---
 
-The **Home Assistant Supervisor** {% term integration %} allows you to monitor and control Supervisor apps and operating system from Home Assistant.
-This integration is already installed if you run {% term "Home Assistant Operating System" %}. It
-cannot be installed on {% term "Home Assistant Container" %}.
+**Home Assistant Supervisor** {% term integration %} 集成允许您从 Home Assistant 监控和控制 Supervisor 应用及操作系统。
+如果您运行的是 {% term "Home Assistant Operating System" %}，则此集成已预先安装。它无法安装在 {% term "Home Assistant Container" %} 上。
 
-## Sensor entities
+## 传感器实体
 
-For each installed app, the following sensors are available:
+对于每个已安装的应用，以下传感器可用：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| Version | no | Current version of the app
-| Newest Version | no | Latest version of the app currently available
-| CPU Percent| no | The CPU Percent usage of the app
-| Memory Percent| no | The Memory (RAM) Percent usage of the app
+| Version | 否 | 应用的当前版本
+| Newest Version | 否 | 当前可用的应用最新版本
+| CPU Percent| 否 | 应用的 CPU 百分比使用率
+| Memory Percent| 否 | 应用的内存（RAM）百分比使用率
 
-For Home Assistant OS, the following sensors are available:
+对于 Home Assistant OS，以下传感器可用：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| Version | no | Current version of the Home Assistant OS
-| Newest Version | no | Latest version of the Home Assistant OS currently available
+| Version | 否 | Home Assistant OS 的当前版本
+| Newest Version | 否 | 当前可用的 Home Assistant OS 最新版本
 
-For Home Assistant Core, the following sensors are available:
+对于 Home Assistant Core，以下传感器可用：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| CPU Percent| no | The CPU Percent usage of the core
-| Memory Percent| no | The Memory (RAM) Percent usage of the core
+| CPU Percent| 否 | 核心的 CPU 百分比使用率
+| Memory Percent| 否 | 核心的内存（RAM）百分比使用率
 
-For Home Assistant Supervisor, the following sensors are available:
+对于 Home Assistant Supervisor，以下传感器可用：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| CPU Percent| no | The CPU Percent usage of the supervisor
-| Memory Percent| no | The Memory (RAM) Percent usage of the supervisor
+| CPU Percent| 否 | Supervisor 的 CPU 百分比使用率
+| Memory Percent| 否 | Supervisor 的内存（RAM）百分比使用率
 
-For Home Assistant Host, the following sensors are available:
+对于 Home Assistant Host，以下传感器可用：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| OS Agent Version | no | The version of the installed OS Agent
-| Apparmor Version | no | The version of apparmor
-| Disk Free | no | Free space (in GB) left on the device
-| Disk Total | no | Total space (in GB) on the device
-| Disk Used | no | Used space (in GB) on the device
-| Disk Lifetime | no | Estimated percentage of lifetime used by the disk storing your data, from 0 (new) to 100 (estimated lifetime reached). Only NVMe and eMMC disks report this value
+| OS Agent Version | 否 | 已安装的 OS Agent 版本
+| Apparmor Version | 否 | apparmor 的版本
+| Disk Free | 否 | 设备上的剩余空间（GB）
+| Disk Total | 否 | 设备上的总空间（GB）
+| Disk Used | 否 | 设备上的已用空间（GB）
+| Disk Lifetime | 否 | 存储您数据的磁盘已使用寿命的估计百分比，从 0（全新）到 100（估计寿命已到）。仅 NVMe 和 eMMC 磁盘会报告此值
 
-## Binary sensor entities
+## 二进制传感器实体
 
-For each installed app Supervisor provides following binary sensors:
+对于每个已安装的应用，Supervisor 提供以下二进制传感器：
 
-(These entities are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and must be re-enabled to appear)
+（这些实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，必须重新启用才能显示）
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| Update Available | no | Whether there is an update available for this app (This is deprecated, use the Update entities instead.)
-| Running | no | Whether the app is running or not.
+| Update Available | 否 | 此应用是否有可用更新（已弃用，请改用更新实体。）
+| Running | 否 | 应用是否正在运行。
 
-For each network storage Supervisor provides following binary sensors:
+对于每个网络存储，Supervisor 提供以下二进制传感器：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| Connected | no | Whether the network storage is connected and working properly.
+| Connected | 否 | 网络存储是否已连接并正常工作。
 
-For Home Assistant OS Supervisor provides following binary sensors:
+对于 Home Assistant OS，Supervisor 提供以下二进制传感器：
 
-| Sensor | Enabled by default | Description |
+| 传感器 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| Update Available | no | Whether there is an update available for OS
+| Update Available | 否 | 操作系统是否有可用更新
 
-## Switch entities
+## 开关实体
 
-For each installed app, the following switch is available:
+对于每个已安装的应用，以下开关可用：
 
-| Switch | Enabled by default | Description |
+| 开关 | 默认启用 | 描述 |
 | ------- | ------------------ | ----------- |
-| Running | no | Shows whether the app is running or not, and allows you to start or stop the app depending on its current state. |
+| Running | 否 | 显示应用是否正在运行，并允许您根据其当前状态启动或停止该应用。 |
 
-## Update entities
+## 更新实体
 
-For all your installed apps, Home Assistant Core, Home Assistant Supervisor, and for the Home Assistant Operating System (if you are running that), this integration will provide [update](/integrations/update) entities that provide information about pending updates, and will allow you to update to them.
+对于您所有已安装的应用、Home Assistant Core、Home Assistant Supervisor，以及 Home Assistant Operating System（如果您正在运行它），此集成将提供[更新](/integrations/update)实体，提供有关待处理更新的信息，并允许您更新到这些版本。
 
 {% include integrations/actions.md %}
-

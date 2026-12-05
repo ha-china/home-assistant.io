@@ -1,8 +1,8 @@
 ---
-description: This integration is responsible for providing the authentication endpoints.
+description: 此集成负责提供身份验证端点。
 ha_release: 0.73
 ha_domain: auth
 ---
 
-This {% term integration %} creates the endpoints for the [authentication system](/docs/authentication/) that is built into Home Assistant.
-There are no configuration options for this integration directly as it relies on the auth system in the core.
+此{% term integration %}为 Home Assistant 内置的[身份验证系统](/docs/authentication/)创建端点。
+此集成没有直接的配置选项，因为它依赖于核心中的身份验证系统。

@@ -1,86 +1,86 @@
 ---
-description: Instructions on how to integrate a Flexit air handling unit into Home Assistant.
+description: 将 Flexit 新风机组集成到 Home Assistant 的说明。
 ha_release: 0.47
 ha_domain: flexit
 ---
 
-The **Flexit** {% term integration %} connects [Flexit](https://www.flexit.no/en/) air handling units equipped with a CI66 Modbus adapter to Home Assistant.
+**Flexit** {% term integration %} 可将配备 CI66 Modbus 适配器的 [Flexit](https://www.flexit.no/en/) 新风机组连接到 Home Assistant。
 
-## Prerequisites
+## 前提条件
 
-Your Flexit unit needs a [CI66 Modbus adapter](https://www.flexit.com/en/products/111647/modbus-adapter-ci66-k2-c2-uni/). Depending on how the adapter is connected, you need one of the following:
+您的 Flexit 机组需要一个 [CI66 Modbus 适配器](https://www.flexit.com/en/products/111647/modbus-adapter-ci66-k2-c2-uni/)。根据适配器的连接方式，您需要以下方式之一：
 
-- **Serial port (Modbus RTU)**: The CI66 adapter is connected through an RS-485 interface. You can use a USB-to-RS485 converter connected to your Home Assistant host. Alternatively, as an experimental option, an [ESPHome Serial Proxy](https://esphome.io/components/serial_proxy/) with an RS-485 interface can expose the connection to Home Assistant as a network-attached serial port.
-- **Modbus TCP**: The CI66 adapter is wired to a Modbus TCP bridge or gateway on your network.
+- **串口（Modbus RTU）**：CI66 适配器通过 RS-485 接口连接。您可以使用连接到 Home Assistant 主机的 USB 转 RS485 转换器。或者，作为实验性选项，带有 RS-485 接口的 [ESPHome Serial Proxy](https://esphome.io/components/serial_proxy/) 可以将该连接作为网络串口暴露给 Home Assistant。
+- **Modbus TCP**：CI66 适配器连接到您网络中的 Modbus TCP 网桥或网关。
 
 {% include integrations/config_flow.md %}
 
-When you set up the integration, you're asked to choose between a serial or a network connection.
+设置集成时，系统会要求您在串口连接和网络连接之间进行选择。
 
 {% configuration_basic %}
 Serial port:
-  description: "The serial port your Flexit CI66 Modbus adapter is connected to. Only shown for a serial connection."
+  description: "您的 Flexit CI66 Modbus 适配器所连接的串口。仅在串口连接时显示。"
 Baud rate:
-  description: "The baud rate of the serial connection. Defaults to `9600`. Only shown for a serial connection."
+  description: "串口连接的波特率。默认为 `9600`。仅在串口连接时显示。"
 Host:
-  description: "The hostname or IP address of your Flexit CI66 Modbus bridge. Only shown for a network connection."
+  description: "您的 Flexit CI66 Modbus 网桥的主机名或 IP 地址。仅在网络连接时显示。"
 Port:
-  description: "The port of your Flexit CI66 Modbus bridge. Defaults to `502`. Only shown for a network connection."
+  description: "您的 Flexit CI66 Modbus 网桥的端口。默认为 `502`。仅在网络连接时显示。"
 Unit ID:
-  description: "The Modbus unit ID of your Flexit unit. Enter a value from `1` through `31`."
+  description: "您的 Flexit 机组的 Modbus 单元 ID。请输入 `1` 到 `31` 之间的值。"
 {% endconfiguration_basic %}
 
 {% note %}
-Home Assistant can share a Modbus connection between integrations when their connection settings are compatible. If another integration uses the same connection with incompatible settings, setup fails with a connection error.
+当连接设置兼容时，Home Assistant 可以在多个集成之间共享 Modbus 连接。如果另一个集成使用相同连接但不兼容的设置，设置将失败并出现连接错误。
 {% endnote %}
 
-## Migrating from YAML configuration
+## 从 YAML 配置迁移
 
-If you previously configured this integration through {% term "configuration.yaml" %}, it can't be imported automatically. The Modbus connection details used to live in a separate `modbus:` section, which isn't accessible from the `climate` platform configuration.
+如果您之前通过 {% term "configuration.yaml" %} 配置了此集成，则无法自动导入。Modbus 连接详细信息以前存放在单独的 `modbus:` 部分，而该部分无法从 `climate` 平台配置中访问。
 
-1. Remove the `flexit` entry under `climate:` from your {% term "configuration.yaml" %} file.
-2. Set up the integration again from the Home Assistant UI, providing the Modbus connection details and unit ID of your Flexit unit.
-3. Restart Home Assistant.
+1. 从您的 {% term "configuration.yaml" %} 文件中删除 `climate:` 下的 `flexit` 条目。
+2. 在 Home Assistant UI 中重新设置集成，提供您的 Flexit 机组的 Modbus 连接详细信息和单元 ID。
+3. 重启 Home Assistant。
 
-A repair issue in {% my integrations title="**Settings** > **Devices & services**" %} will guide you through the same steps.
+{% my integrations title="**Settings** > **Devices & services**" %} 中的修复问题将引导您完成相同的步骤。
 
-## Supported functionality
+## 支持的功能
 
 ### Climate
 
-The integration adds a climate entity for the Flexit unit. You can set a target temperature and choose a fan mode (**Off**, **Low**, **Medium**, or **High**). The current activity, such as heating, cooling, or idle, is shown as the entity's HVAC action.
+该集成为 Flexit 机组添加一个 climate 实体。您可以设置目标温度并选择风扇模式（**Off**、**Low**、**Medium** 或 **High**）。当前的运行状态（如制热、制冷或空闲）将显示为该实体的 HVAC 动作。
 
-### Binary sensors
+### 二进制传感器
 
-The following binary sensors are categorized as diagnostic entities:
+以下二进制传感器被归类为诊断实体：
 
-- **Filter alarm**: Indicates whether the unit needs a filter replacement.
-- **Electric heater enabled**: Indicates whether the electric heater is enabled.
+- **滤网报警**：指示机组是否需要更换滤网。
+- **电加热器已启用**：指示电加热器是否已启用。
 
-### Sensors
+### 传感器
 
-The following sensors are categorized as diagnostic entities:
+以下传感器被归类为诊断实体：
 
-- **Air filter operating time**: The number of hours the current air filter has been in use.
-- **Heat exchanger regulation**: The current regulation level of the heat exchanger.
-- **Electric heater regulation**: The current regulation level of the electric heater.
-- **Cooling regulation**: The current regulation level of the cooling function.
-- **Outdoor air temperature**: The temperature of the air entering the unit from outside.
+- **空气滤网运行时间**：当前空气滤网已使用的小时数。
+- **热交换器调节**：热交换器的当前调节级别。
+- **电加热器调节**：电加热器的当前调节级别。
+- **制冷调节**：制冷功能的当前调节级别。
+- **室外空气温度**：从室外进入机组的空气温度。
 
-## Data updates
+## 数据更新
 
-The **Flexit** integration {% term polling polls %} the unit every 30 seconds.
+**Flexit** 集成每 30 秒{% term polling polls %}一次机组。
 
-## Troubleshooting
+## 故障排除
 
-If setup fails with a connection error:
+如果设置失败并出现连接错误：
 
-- Make sure the serial port or host and port are correct and reachable from Home Assistant.
-- Make sure no other integration is already using the same connection with different settings.
-- Make sure the unit ID matches the Modbus address configured on your CI66 adapter.
+- 确保串口或主机和端口正确，并且可以从 Home Assistant 访问。
+- 确保没有其他集成已在使用相同连接但设置了不同的参数。
+- 确保单元 ID 与您的 CI66 适配器上配置的 Modbus 地址匹配。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

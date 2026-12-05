@@ -1,40 +1,40 @@
 ---
-title: "Get extra forecasts data"
+title: "获取额外预报数据"
 action: nws.get_forecasts_extra
 domain: nws
 response: required
-description: "Retrieves extra data for weather forecasts."
+description: "获取天气预报的额外数据。"
 ---
 
-The **National Weather Service (NWS): Get extra forecasts data** action retrieves extra forecast data from the National Weather Service that is not returned by the standard [`weather.get_forecasts`](/integrations/weather#action-weatherget_forecasts) action, such as the detailed and short text descriptions.
+**National Weather Service (NWS)：获取额外预报数据**动作可从 National Weather Service 获取标准 [`weather.get_forecasts`](/integrations/weather#action-weatherget_forecasts) 动作不会返回的额外预报数据，例如详细和简短的文字描述。
 
-This is useful when you want an automation or script to display the National Weather Service's worded forecast, for example a sentence like "50% chance of rain, otherwise partly cloudy with a high of 75°F."
+当您希望自动化或脚本来显示 National Weather Service 的文字预报时，这会很有用，例如类似“降雨概率 50%，其余时间局部多云，最高气温 75°F。”这样的句子。
 
 {% include actions/targets.md domain="weather" %}
 
 {% include actions/ui_header.md %}
 
-To get the extra forecast data from an automation or a script:
+要在自动化或脚本中获取额外预报数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **National Weather Service (NWS): Get extra forecasts data**.
-6. Select the weather entity as the target, then choose the **Forecast type**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **National Weather Service (NWS)：获取额外预报数据**。
+6. 选择天气实体作为目标，然后选择**预报类型**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Forecast type:
-  description: The scope of the weather forecast. Either hourly or twice daily.
+  description: 天气预报的范围。可以是每小时或每天两次。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nws.get_forecasts_extra`. Because this action returns data, use `response_variable` to capture the result. A basic example looks like this:
+在 YAML 中，此动作引用为 `nws.get_forecasts_extra`。由于此动作会返回数据，请使用 `response_variable` 来捕获结果。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,30 +46,30 @@ action: |
   response_variable: weather_forecast
 {% endexample %}
 
-This retrieves the extra forecast data and stores it in the `weather_forecast` variable.
+这会获取额外预报数据并将其存储在 `weather_forecast` 变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 type:
   description: >
-    The scope of the weather forecast. Either `hourly` or `twice_daily`.
+    天气预报的范围。可以是 `hourly` 或 `twice_daily`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is a mapping of the targeted weather entities, each containing a `forecast` field. The `forecast` field is a list of forecasted conditions at a given point in time. Each entry can include:
+响应是目标天气实体的映射，每个实体包含一个 `forecast` 字段。`forecast` 字段是给定时间点的预报状况列表。每个条目可以包含：
 
-- `datetime`: The start time of the forecasted conditions.
-- `short_description`: A short description of the weather condition.
-- `is_daytime`: Whether the forecast period is during the day. Only set for `twice_daily` forecasts.
-- `detailed_description`: A detailed, worded description of the forecast. Only set for `twice_daily` forecasts.
+- `datetime`：预报状况的开始时间。
+- `short_description`：天气状况的简短描述。
+- `is_daytime`：预报时段是否在白天。仅为 `twice_daily` 预报设置。
+- `detailed_description`：预报的详细文字描述。仅为 `twice_daily` 预报设置。
 
-For a `twice_daily` forecast, the response looks similar to this:
+对于 `twice_daily` 预报，响应类似于以下内容：
 
 {% example %}
 output: |

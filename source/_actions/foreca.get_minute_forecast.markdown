@@ -1,32 +1,32 @@
 ---
-title: "Get minute forecast"
+title: "获取逐分钟预报"
 action: foreca.get_minute_forecast
 domain: foreca
-description: "Retrieves the precipitation rate for each minute of the next hour from Foreca."
+description: "从 Foreca 获取未来一小时每分钟的降水率。"
 ---
 
-Use this action to get a minute-by-minute precipitation forecast for the next hour, for example to close a skylight or postpone watering the garden just before rain arrives. It returns the forecasted precipitation rate for each of the next 60 minutes as [response data](/docs/automation/action/#action-response-data).
+使用此动作获取未来一小时的逐分钟降水预报，例如在雨到来之前关闭天窗或推迟给花园浇水。它以[响应数据](/docs/automation/action/#action-response-data)的形式返回未来 60 分钟每分钟的预报降水率。
 
 {% include actions/ui_header.md %}
 
-To get a minute forecast from an automation or a script:
+要在自动化或脚本中使用此动作获取逐分钟预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what data you want to read. Under **By target** (see [Targets](#targets)), pick the Foreca weather entity of the location you want the forecast for. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Get minute forecast**.
-7. In the **Response variable** field, enter a name to store the data in, such as `minute_forecast`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要读取的数据。在 **By target** 下（参见[目标](#targets)），选择您想要预报的位置对应的 Foreca 天气实体。您也可以选择一个区域、一个设备或一个标签。
+6. 从该目标显示的动作中，选择 **Get minute forecast**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `minute_forecast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `foreca.get_minute_forecast`. Because it returns data, you store the result in a response variable. A basic example looks like this:
+在 YAML 中，此动作写作 `foreca.get_minute_forecast`。由于它会返回数据，您需要将结果存储在一个响应变量中。一个基本示例如下：
 
 {% example %}
 action: |
@@ -36,24 +36,24 @@ action: |
   response_variable: minute_forecast
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/targets.md domain="weather" entity_type="Foreca weather entity" example="weather.home" %}
 
-## Response data
+## 响应数据
 
-The action returns the forecast for each targeted weather entity, keyed by its entity ID. For each entity, the response contains a `resolution` field and a `forecast` field.
+此动作会返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `resolution` 字段和一个 `forecast` 字段。
 
-`resolution` is the forecast's time resolution in minutes. It is `1` where the forecast is a radar nowcast, which covers Europe and the continental USA, and `60` elsewhere.
+`resolution` 是预报的时间分辨率（单位为分钟）。当预报是雷达临近预报（nowcast）时为 `1`，该预报覆盖欧洲和美国本土；其他地区为 `60`。
 
-`forecast` is a list of up to 60 entries, one for each minute of the next hour. A minute that the API returns without a valid time is left out, so the list can be shorter. Each entry has the following fields:
+`forecast` 是一个最多包含 60 个条目的列表，对应未来一小时的每一分钟。API 返回的没有有效时间的分钟会被省略，因此列表可能会更短。每个条目包含以下字段：
 
-- `datetime`: the minute the forecast is for.
-- `precipitation`: the forecasted precipitation rate, in the weather entity's precipitation unit per hour. It is `null` for a minute the forecast doesn't include a rate for.
+- `datetime`：预报对应的分钟。
+- `precipitation`：预报的降水率，单位为该天气实体的降水单位每小时。对于预报中没有降水率的分钟，其值为 `null`。
 
-A trimmed example response looks like this:
+一个精简的响应示例如下：
 
 {% example %}
 output: |
@@ -68,10 +68,10 @@ output: |
         precipitation: 1.27
 {% endexample %}
 
-## Good to know
+## 了解更多
 
-- Each call requests fresh data from the Foreca Weather API, one request for every Foreca weather entity it targets, and each request counts toward your plan's daily request limit. Calling the action every few minutes around the clock can use more requests than the regular updates do.
-- A `precipitation` value of 0 means no rain or snow is expected for that minute.
+- 每次调用都会从 Foreca Weather API 请求新数据，每个目标 Foreca 天气实体会产生一个请求，且每个请求都会计入您套餐的每日请求限额。全天候每隔几分钟调用一次此动作，所消耗的请求量可能会超过常规更新。
+- `precipitation` 值为 0 表示该分钟预计不会下雨或下雪。
 
 {% include actions/try_it.md %}
 

@@ -1,103 +1,103 @@
 ---
-description: Instructions on how to set up Harbor Sleep baby monitors in Home Assistant.
+description: 在 Home Assistant 中设置 Harbor Sleep 婴儿监视器的说明。
 ha_release: 2026.8
 ha_domain: harbor
 ---
 
-The **Harbor Sleep** {% term integration %} lets you monitor a [Harbor Sleep](https://harbor.co/) baby monitor in Home Assistant.
+**Harbor Sleep** {% term integration %} 集成（integration）让您可以在 Home Assistant 中监控 [Harbor Sleep](https://harbor.co/) 婴儿监视器。
 
-For a walkthrough of the setup process, watch the video below.
+如需了解设置流程的完整演示，请观看下方视频。
 
 <lite-youtube videoid="2HrpScE2vLw" videotitle="Harbor Home Assistant Setup"></lite-youtube>
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported:
+支持以下设备：
 
-- Harbor Sleep baby monitors
+- Harbor Sleep 婴儿监视器
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, make sure you have:
+在设置集成之前，请确保您已具备：
 
-- A Harbor Sleep baby monitor set up in the Harbor app
-- The 10-digit serial number printed on the Harbor camera
-- The client certificate from the Harbor app
-- The private key that matches the client certificate
-- The local IP address of the Harbor device on your network
+- 已在 Harbor 应用中设置好的 Harbor Sleep 婴儿监视器
+- 印在 Harbor 摄像头上的 10 位序列号
+- 来自 Harbor 应用的客户端证书
+- 与客户端证书匹配的私钥
+- Harbor 设备在您网络中的本地 IP 地址
 
-### Getting the client certificate and private key
+### 获取客户端证书和私钥
 
-To get the client certificate and private key from the Harbor app:
+要从 Harbor 应用获取客户端证书和私钥：
 
-1. Open the app.
-2. Go to **Live**.
-3. Open **Camera Settings**.
-4. Scroll all the way down until you find **Advanced Settings**.
-5. Select **Request Client Certs**.
-6. Save the certs in a location that you can access for integration setup. Delete them once you set up the integration.
+1. 打开应用。
+2. 前往 **Live**。
+3. 打开 **Camera Settings**。
+4. 一直向下滚动，直到找到 **Advanced Settings**。
+5. 选择 **Request Client Certs**。
+6. 将证书保存在您在集成设置过程中可以访问的位置。集成设置完成后请将其删除。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Serial number:
-  description: "The 10-digit serial number printed on the Harbor device."
+  description: "印在 Harbor 设备上的 10 位序列号。"
 Client certificate:
-  description: "The client certificate from the Harbor app. Paste the full PEM certificate, including the `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----` lines."
+  description: "来自 Harbor 应用的客户端证书。请粘贴完整的 PEM 证书，包括 `-----BEGIN CERTIFICATE-----` 和 `-----END CERTIFICATE-----` 行。"
 Private key:
-  description: "The private key from the Harbor app. Paste the full PEM private key, including the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines."
+  description: "来自 Harbor 应用的私钥。请粘贴完整的 PEM 私钥，包括 `-----BEGIN PRIVATE KEY-----` 和 `-----END PRIVATE KEY-----` 行。"
 IP address:
-  description: "The local IP address of the Harbor device."
+  description: "Harbor 设备的本地 IP 地址。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The Harbor Sleep integration provides select, sensor, and switch entities for the connected Harbor device.
+Harbor Sleep 集成为已连接的 Harbor 设备提供选择（select）、传感器（sensor）和开关（switch）实体。
 
-### Selects
+### 选择实体
 
-- **Night mode**: Sets the camera's night mode to **Auto**, **On**, or **Off**.
+- **夜间模式**：将摄像头的夜间模式设置为 **Auto**、**On** 或 **Off**。
 
-### Sensors
+### 传感器
 
-- **Viewers**: The number of active viewers.
-- **Temperature**: The temperature reported by the Harbor device.
-- **Bitrate**: The current stream bitrate.
-- **Wi-Fi strength**: The Wi-Fi signal strength reported by the Harbor device.
-- **Stream quality**: The current stream quality. Possible values are **Excellent**, **Good**, **Fair**, **Poor**, and **Unknown**.
+- **观看者**：当前活跃观看者的数量。
+- **温度**：Harbor 设备报告的温度。
+- **比特率**：当前视频流的比特率。
+- **Wi-Fi 强度**：Harbor 设备报告的 Wi-Fi 信号强度。
+- **视频流质量**：当前视频流的质量。可能的值为 **Excellent**、**Good**、**Fair**、**Poor** 和 **Unknown**。
 
-### Switches
+### 开关
 
-- **Camera**: Turns the camera stream on or off.
-- **Flip image**: Rotates the camera image by 180 degrees, or restores it upright.
-- **Clock overlay**: Shows or hides the clock overlay that is burned into the video.
+- **摄像头**：开启或关闭摄像头视频流。
+- **翻转图像**：将摄像头图像旋转 180 度，或恢复为正向。
+- **时钟叠加**：显示或隐藏烧录在视频中的时钟叠加层。
 
-## Data updates
+## 数据更新
 
-The Harbor Sleep integration uses local push. Home Assistant keeps a local connection to the Harbor device and updates entities when the device sends new data.
+Harbor Sleep 集成使用本地推送。Home Assistant 与 Harbor 设备保持本地连接，并在设备发送新数据时更新实体。
 
-## Actions
+## 动作
 
-This integration does not provide additional actions.
+此集成不提供额外的动作。
 
-## Known limitations
+## 已知限制
 
-The integration does not provide a camera entity. To get the camera stream, you must set up a WHIP endpoint on `go2rtc`, `frigate`, or similar and then add a camera entity connecting to the server that is ingesting the WHIP endpoint. See [the Harbor Python README](https://github.com/Harbor-Systems/harbor-python#whip-endpoint) for more information.
+该集成不提供摄像头实体。要获取摄像头视频流，您必须在 `go2rtc`、`frigate` 或类似平台上设置 WHIP 端点，然后添加一个连接到接收该 WHIP 端点的服务器的摄像头实体。更多信息请参阅 [Harbor Python README](https://github.com/Harbor-Systems/harbor-python#whip-endpoint)。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect
+### 无法连接
 
-If Home Assistant cannot connect to the Harbor device during setup, try these steps:
+如果 Home Assistant 在设置过程中无法连接到 Harbor 设备，请尝试以下步骤：
 
-1. Make sure the Harbor device is powered on.
-2. Make sure the Harbor device and Home Assistant are on the same local network.
-3. Make sure the serial number is exactly 10 digits.
-4. Make sure the client certificate and private key are copied completely.
-5. Make sure the local IP address you entered belongs to the Harbor device and is reachable from Home Assistant.
+1. 确保 Harbor 设备已通电。
+2. 确保 Harbor 设备和 Home Assistant 处于同一本地网络。
+3. 确保序列号恰好为 10 位数字。
+4. 确保客户端证书和私钥已完整复制。
+5. 确保您输入的本地 IP 地址属于 Harbor 设备，并且可以从 Home Assistant 访问。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

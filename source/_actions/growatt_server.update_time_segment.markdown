@@ -1,58 +1,58 @@
 ---
-title: "Update time segment"
+title: "更新时间段"
 action: growatt_server.update_time_segment
 domain: growatt_server
-description: "Configures a battery time segment for supported MIN inverters."
+description: "为受支持的 MIN 逆变器配置电池时间段。"
 related_actions:
   - growatt_server.read_time_segments
 ---
 
-The **Growatt Server: Update time segment** action configures one of the nine time segments on a supported MIN inverter. Each segment combines a battery operation mode, a time range, and an enabled state, so you can automate when your battery charges, discharges, or prioritizes your home loads.
+**Growatt Server: 更新时间段**动作可配置受支持 MIN 逆变器上九个时间段中的一个。每个时间段由电池运行模式、时间范围和启用状态组成，因此您可以自动化设置电池何时充电、放电或优先为家庭负载供电。
 
 {% important %}
-This action changes your inverter's time-of-use scheduling. Incorrect settings can affect how your battery charges and discharges and what your energy costs are. Make sure you understand your electricity tariff before you make changes.
+此动作会更改逆变器的时间段（time-of-use）调度计划。不正确的设置可能会影响电池的充放电方式以及您的能源费用。在进行更改之前，请确保您了解自己的电价方案。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To update a time segment from an automation or a script:
+要从自动化或脚本中更新时间段：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Growatt Server: Update time segment**.
-6. Choose the **Device**, then set the segment values you want.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Growatt Server: 更新时间段**。
+6. 选择**设备**，然后设置您想要的时间段值。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Growatt MIN inverter to update.
+  description: 要更新的 Growatt MIN 逆变器。
   required: true
 Segment ID:
-  description: The time segment to configure (1 to 9).
+  description: 要配置的时间段（1 到 9）。
   required: true
 Battery mode:
-  description: "The energy priority mode for this segment. One of `load_first` (power your home from solar or battery first), `battery_first` (charge the battery from solar or grid first), or `grid_first` (export to the grid first, discharging the battery if needed)."
+  description: "此时间段的能量优先模式。可选 `load_first`（优先使用太阳能或电池为家庭供电）、`battery_first`（优先使用太阳能或电网为电池充电）或 `grid_first`（优先向电网送电，必要时放电电池）。"
   required: true
 Start time:
-  description: The start time for the segment, in `HH:MM` format.
+  description: 时间段的开始时间，格式为 `HH:MM`。
   required: true
 End time:
-  description: The end time for the segment, in `HH:MM` format.
+  description: 时间段的结束时间，格式为 `HH:MM`。
   required: true
 Enabled:
-  description: Whether this time segment is active.
+  description: 此时间段是否启用。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `growatt_server.update_time_segment`. A basic example looks like this:
+在 YAML 中，此动作引用为 `growatt_server.update_time_segment`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -66,49 +66,49 @@ action: |
     enabled: true
 {% endexample %}
 
-This charges the battery between midnight and 6 AM using the first time segment.
+这将使用第一个时间段在午夜到早上 6 点之间为电池充电。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The Growatt MIN inverter to update.
+    要更新的 Growatt MIN 逆变器。
   required: true
   type: string
 segment_id:
   description: >
-    The time segment to configure (1 to 9).
+    要配置的时间段（1 到 9）。
   required: true
   type: integer
 batt_mode:
   description: >
-    The energy priority mode for this segment. One of `load_first`
-    (power your home from solar or battery first), `battery_first`
-    (charge the battery from solar or grid first), or `grid_first`
-    (export to the grid first, discharging the battery if needed).
+    此时间段的能量优先模式。可选 `load_first`
+    （优先使用太阳能或电池为家庭供电）、`battery_first`
+    （优先使用太阳能或电网为电池充电）或 `grid_first`
+    （优先向电网送电，必要时放电电池）。
   required: true
   type: string
 start_time:
   description: >
-    The start time for the segment, in `HH:MM` format.
+    时间段的开始时间，格式为 `HH:MM`。
   required: true
   type: time
 end_time:
   description: >
-    The end time for the segment, in `HH:MM` format.
+    时间段的结束时间，格式为 `HH:MM`。
   required: true
   type: time
 enabled:
   description: >
-    Whether this time segment is active.
+    此时间段是否启用。
   required: true
   type: boolean
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-The battery mode controls when and why discharging happens. The actual discharge rate is controlled by the **Discharge power** number entity (0 to 100%).
+电池模式控制放电发生的时间和原因。实际放电功率由**放电功率**数字实体（0 到 100%）控制。
 
 {% include actions/try_it.md %}
 

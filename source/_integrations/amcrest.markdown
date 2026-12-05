@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate Amcrest (or Dahua) IP cameras within Home Assistant.
+description: 如何在 Home Assistant 中集成 Amcrest（或大华）IP 摄像头的说明。
 ha_release: 0.49
 ha_domain: amcrest
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Amcrest** {% term integration %} allows you to integrate your [Amcrest](https://amcrest.com/) or Dahua IP camera or doorbell in Home Assistant.
+**Amcrest** {% term integration %} 允许你将 [Amcrest](https://amcrest.com/) 或大华 IP 摄像头或门铃集成到 Home Assistant 中。
 
-There is currently support for the following {% term device %} types within Home Assistant:
+目前 Home Assistant 支持以下 {% term device %} 类型：
 
-- Binary sensor
-- Camera
-- Sensor
+- 二元传感器
+- 摄像头
+- 传感器
 
-## Configuration
+## 配置
 
-To enable your camera in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中启用摄像头，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,137 +32,137 @@ amcrest:
 {% configuration %}
 host:
   description: >
-    The IP address or hostname of your camera.
-    If using a hostname, make sure the DNS works as expected.
+    摄像头的 IP 地址或主机名。
+    如果使用主机名，请确保 DNS 按预期工作。
   required: true
   type: string
 username:
-  description: The username for accessing your camera. Most Amcrest devices use "admin" for the username, even if you've configured another username in their app.
+  description: 用于访问摄像头的用户名。大多数 Amcrest 设备使用“admin”作为用户名，即使你已在它们的应用中配置了其他用户名。
   required: true
   type: string
 password:
-  description: The password for accessing your camera.
+  description: 用于访问摄像头的密码。
   required: true
   type: string
 name:
   description: >
-    This parameter allows you to override the name of your camera. In the case of multi-camera setups,
-    this is highly recommended as camera id number will be randomly changed at each reboot if a name is not allocated.
+    此参数允许你覆盖摄像头的名称。在有多摄像头设置的情况下，
+    强烈建议设置此项，因为如果未分配名称，摄像头 ID 编号将在每次重启时随机更改。
   required: false
   type: string
   default: Amcrest Camera
 port:
-  description: The port that the camera is running on.
+  description: 摄像头运行的端口。
   required: false
   type: integer
   default: 80
 resolution:
   description: >
-    This parameter allows you to specify the camera resolution.
-    For a high resolution (1080/720p), specify the option `high`.
-    For VGA resolution (640x480p), specify the option `low`.
+    此参数允许你指定摄像头分辨率。
+    对于高分辨率（1080/720p），请指定选项 `high`。
+    对于 VGA 分辨率（640x480p），请指定选项 `low`。
   required: false
   type: string
   default: high
 stream_source:
   description: >
-    The data source for the live stream. `mjpeg` will use the camera's native
-    MJPEG stream, whereas `snapshot` will use the camera's snapshot API to
-    create a stream from still images. You can also set the `rtsp` option to
-    generate the streaming via RTSP protocol.
+    实时流的数据源。`mjpeg` 将使用摄像头原生的
+    MJPEG 流，而 `snapshot` 将使用摄像头的快照 API
+    从静态图像创建流。你也可以设置 `rtsp` 选项以
+    通过 RTSP 协议生成流。
   required: false
   type: string
   default: snapshot
 ffmpeg_arguments:
   description: >
-    Extra options to pass to FFmpeg, e.g.,
-    image quality or video filter options.
+    传递给 FFmpeg 的额外选项，例如
+    图像质量或视频滤镜选项。
   required: false
   type: string
   default: -pred 1
 authentication:
   description: >
-    Defines which authentication method to use only when `stream_source`
-    is `mjpeg`. Currently, `aiohttp` only support `basic`.
+    定义仅在 `stream_source` 为 `mjpeg` 时使用的身份验证方法。
+    目前，`aiohttp` 仅支持 `basic`。
   required: false
   type: string
   default: basic
 scan_interval:
-  description: Defines the update interval of the sensor in seconds.
+  description: 定义传感器的更新间隔（秒）。
   required: false
   type: integer
   default: 10
 binary_sensors:
   description: >
-    Conditions to display in the frontend.
-    The following conditions can be monitored:
+    要在前端显示的条件。
+    可以监视以下条件：
   required: false
   type: list
   default: None
   keys:
     audio_detected:
-      description: "Return `on` when audio is detected, `off` when not. To use this feature you must enable it in your cameras interface under Settings > Events > Audio Detection. Uses streaming method (see [below](#streaming-vs-polled-binary-sensors))."
+      description: "检测到音频时返回 `on`，未检测到时返回 `off`。要使用此功能，你必须在摄像头界面中的 设置 > 事件 > 音频检测 下启用它。使用流式方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     audio_detected_polled:
-      description: "Return `on` when audio is detected, `off` when not. To use this feature you must enable it in your cameras interface under Settings > Events > Audio Detection. Uses polled method (see [below](#streaming-vs-polled-binary-sensors))."
+      description: "检测到音频时返回 `on`，未检测到时返回 `off`。要使用此功能，你必须在摄像头界面中的 设置 > 事件 > 音频检测 下启用它。使用轮询方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     motion_detected:
-      description: "Return `on` when a motion is detected, `off` when not. Motion detection is enabled by default for most cameras, if this functionality is not working check that it is enabled in Settings > Events > Video Detection. Uses streaming method (see [below](#streaming-vs-polled-binary-sensors))."
+      description: "检测到移动时返回 `on`，未检测到时返回 `off`。大多数摄像头默认启用移动检测，如果此功能不工作，请检查是否在 设置 > 事件 > 视频检测 中启用了它。使用流式方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     motion_detected_polled:
-      description: "Return `on` when a motion is detected, `off` when not. Motion detection is enabled by default for most cameras, if this functionality is not working check that it is enabled in Settings > Events > Video Detection. Uses polled method (see [below](#streaming-vs-polled-binary-sensors))."
+      description: "检测到移动时返回 `on`，未检测到时返回 `off`。大多数摄像头默认启用移动检测，如果此功能不工作，请检查是否在 设置 > 事件 > 视频检测 中启用了它。使用轮询方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     crossline_detected:
-      description: "Return `on` when a tripwire tripping is detected, `off` when not. Uses streaming method (see [below](#streaming-vs-polled-binary-sensors))."
+      description: "检测到绊线触发时返回 `on`，未检测到时返回 `off`。使用流式方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     crossline_detected_polled:
-      description: "Return `on` when a tripwire is tripping is detected, `off` when not. Uses polled method (see [below](#streaming-vs-polled-binary-sensors))."
+      description: "检测到绊线触发时返回 `on`，未检测到时返回 `off`。使用轮询方法（参见[下文](#streaming-vs-polled-binary-sensors)）。"
     online:
-      description: "Return `on` when camera is available (that is, responding to commands), `off` when not."
+      description: "当摄像头可用时（即响应命令时）返回 `on`，不可用时返回 `off`。"
 sensors:
   description: >
-    Conditions to display in the frontend.
-    The following conditions can be monitored:
+    要在前端显示的条件。
+    可以监视以下条件：
   required: false
   type: list
   default: None
   keys:
     sdcard:
-      description: Return the SD card usage by reporting the total and used space.
+      description: 通过报告总空间和已用空间来返回 SD 卡使用情况。
     ptz_preset:
       description: >
-        Return the number of PTZ preset positions
-        configured for the given camera.
+        返回为给定摄像头配置的
+        PTZ 预置位数量。
 switches:
-  description: Switches to control certain aspects of the cameras.
+  description: 用于控制摄像头某些方面的开关。
   required: false
   type: list
   default: None
   keys:
     privacy_mode:
-      description: Controls the camera's Privacy Mode feature, if supported.
+      description: 如果支持，则控制摄像头的隐私模式功能。
 control_light:
   description: >
-    Automatically control the camera's indicator light, turning it on if the audio or video streams are enabled, and turning it off if both streams are disabled.
+    自动控制摄像头的指示灯，如果音频或视频流已启用则将其打开，如果两个流均已禁用则将其关闭。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
-**Note:** Amcrest cameras with newer firmware can no longer
-stream `high` definition video with MJPEG encoding. You may need to use `low`
-resolution stream or the `snapshot` stream source instead. If the quality seems
-too poor, lower the `Frame Rate (FPS)` and max out the `Bit Rate` settings in
-your camera's configuration manager. If you defined the `stream_source` to
-`mjpeg`, make sure your camera supports `Basic` HTTP authentication.
-Newer Amcrest firmware may not work, then `rtsp` is recommended instead.
+**注意：** 使用较新固件的 Amcrest 摄像头不再能够
+使用 MJPEG 编码传输 `high` 清晰度视频。你可能需要使用 `low`
+分辨率流或 `snapshot` 流源。如果质量看起来
+太差，请降低摄像头配置管理器中的 `Frame Rate (FPS)` 并将 `Bit Rate` 设置调到最大。
+如果你将 `stream_source` 定义为
+`mjpeg`，请确保你的摄像头支持 `Basic` HTTP 身份验证。
+较新的 Amcrest 固件可能无法工作，此时建议改用 `rtsp`。
 
-**Note:** If you set the `stream_source` option to `rtsp`,
-make sure to follow the steps mentioned at [FFmpeg](/integrations/ffmpeg/)
-documentation to install the `ffmpeg`.
+**注意：** 如果你将 `stream_source` 选项设置为 `rtsp`，
+请确保按照 [FFmpeg](/integrations/ffmpeg/)
+文档中提到的步骤安装 `ffmpeg`。
 
-### Streaming vs polled binary sensors
+### 流式与轮询二元传感器
 
-Some binary sensors provide two choices for method of operation: streaming or polled. Streaming is more responsive and causes less network traffic because the camera will tell Home Assistant when the sensor's state has changed. Polled mode queries the camera periodically (every five seconds) to check the state of the sensor. Therefore streaming is the better option. However, some camera models and versions of camera firmware do not seem to implement the streaming method properly. Therefore the polled mode is also available. It is recommended to use the streaming mode (e.g., `motion_detected`) first, and if that doesn't work (e.g., results in constant errors), then try the polled mode instead (e.g., `motion_detected_polled`.)
+一些二元传感器提供两种操作方式选择：流式或轮询。流式响应更及时且产生更少的网络流量，因为摄像头会在传感器状态发生变化时告知 Home Assistant。轮询模式会定期（每五秒）查询摄像头以检查传感器状态。因此，流式是更好的选择。然而，某些摄像头型号和摄像头固件版本似乎没有正确实现流式方法。因此也提供了轮询模式。建议先使用流式模式（例如 `motion_detected`），如果这不起作用（例如导致持续错误），则改用轮询模式（例如 `motion_detected_polled`）。
 
-## Events
+## 事件
 
-Once loaded, the Amcrest integration will generate (Home Assistant) {% term events %} when it receives event notifications in the stream sent by the camera. This is only possible if the camera model and firmware implement the streaming method (see [above](#streaming-vs-polled-binary-sensors)). The event type is `amcrest` and the data is as follows:
+加载后，Amcrest 集成会在收到摄像头发送的流中的事件通知时生成（Home Assistant）{% term events %}。这仅在摄像头型号和固件实现了流式方法时才有可能（参见[上文](#streaming-vs-polled-binary-sensors)）。事件类型为 `amcrest`，数据如下：
 
 ```json
 {
@@ -175,23 +175,23 @@ Once loaded, the Amcrest integration will generate (Home Assistant) {% term even
  }
 ```
 
-The event code is sent by Amcrest or Dahua devices in the payload as a "Code" member. To ease event matching in automations, this code is replicated in a more top-level `event` member in `data`.
+事件代码由 Amcrest 或大华设备在负载中作为 “Code” 成员发送。为了便于在自动化中匹配事件，此代码会在 `data` 中更顶层的 `event` 成员中复制一份。
 
 {% include integrations/actions.md %}
 
-## Notes
+## 备注
 
-- PTZ zoom capability does not control VariFocal lens adjustments.
-- There can be several seconds of lag before the video (snapshot or live) reflects the camera movement.
+- PTZ 变焦能力不控制 VariFocal 镜头调节。
+- 视频（快照或实时）反映摄像头移动之前可能会有数秒延迟。
 
-## Example card with controls
+## 带控制项的示例卡片
 
 <p class='img'>
-  <img src='/images/integrations/amcrest/amcrest_ptz.jpg' alt='Screenshot using a picture-elements with PTZ controls.'>
-  Example showing an Amcrest IP2M-841 PT camera with controls for Pan and Tilt.
+  <img src='/images/integrations/amcrest/amcrest_ptz.jpg' alt='使用 picture-elements 和 PTZ 控制的截图。'>
+  示例展示了一台 Amcrest IP2M-841 PT 摄像头以及平移和倾斜控制项。
 </p>
 
-Using the following picture-elements card code, you can display a live video feed from an Amcrest camera with controls for moving or zooming the camera.
+使用以下 picture-elements 卡片代码，你可以显示来自 Amcrest 摄像头的实时视频画面，并带有移动或缩放摄像头的控制项。
 
 ```yaml
 type: picture-elements
@@ -315,9 +315,9 @@ elements:
         movement: zoom_out
 ```
 
-## Advanced configuration
+## 高级配置
 
-You can also use this more advanced configuration example:
+你也可以使用这个更高级的配置示例：
 
 ```yaml
 # Example configuration.yaml entry
@@ -343,9 +343,9 @@ amcrest:
       - ptz_preset
 ```
 
-## Example automation to detect button presses on AD110 and AD410 doorbells
+## 用于检测 AD110 和 AD410 门铃按钮按下的示例自动化
 
-Using this {% term trigger %} in an {% term automation %} will allow you to detect the press of the doorbell call button and create automations based upon it.
+在 {% term automation %} 中使用此 {% term trigger %} 可以让你检测门铃呼叫按钮的按下，并基于此创建自动化。
 
 ```yaml
 # Example automations.yaml entry
@@ -364,4 +364,4 @@ actions:
     domain: light
 ```
 
-To check if your Amcrest camera is supported/tested, visit the [supportability matrix](https://github.com/tchellomello/python-amcrest#supportability-matrix) link from the `python-amcrest` project.
+要检查你的 Amcrest 摄像头是否受支持/已测试，请访问 `python-amcrest` 项目中的[支持性矩阵](https://github.com/tchellomello/python-amcrest#supportability-matrix)链接。

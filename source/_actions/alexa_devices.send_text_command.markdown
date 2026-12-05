@@ -1,42 +1,42 @@
 ---
-title: Send text command
+title: 发送文本命令
 action: alexa_devices.send_text_command
 domain: alexa_devices
-description: "Sends a text command to an Alexa device as if you had spoken it."
+description: "向 Alexa 设备发送文本命令，就像你亲口说出一样。"
 related_actions:
   - alexa_devices.send_sound
   - alexa_devices.send_info_skill
 ---
 
-With this action, you can control Alexa using text commands instead of speaking to it. Anything you could ask out loud, like asking for the time, setting the volume, or controlling another device linked to Alexa, you can send as text.
+通过此动作，你可以使用文本命令来控制 Alexa，而无需对它说话。任何你原本可以口头询问的内容，比如询问时间、调节音量，或控制其他与 Alexa 关联的设备，都可以以文本形式发送。
 
-Use it in automations to trigger Alexa routines and features that are not yet available through dedicated Home Assistant entities.
+在自动化中使用它，可以触发那些尚未通过专用 Home Assistant 实体提供的 Alexa 例程和功能。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Alexa Devices: Send text command**.
-6. Select the device that should run the command.
-7. In the **Alexa text command** field, enter the command you want to send.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果你正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Alexa Devices: 发送文本命令**。
+6. 选择应执行该命令的设备。
+7. 在 **Alexa 文本命令**字段中，输入你想要发送的命令。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Alexa device that should run the command.
+  description: 应执行该命令的 Alexa 设备。
 Alexa text command:
-  description: The command to send, written the same way you would say it out loud, for example "what's the time".
+  description: 要发送的命令，按照你口头说出时的写法书写，例如“what's the time”。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alexa_devices.send_text_command`. A basic example looks like this:
+在 YAML 中，此动作写作 `alexa_devices.send_text_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,39 +46,39 @@ action: |
     text_command: "what's the time"
 {% endexample %}
 
-This makes the selected Alexa device respond as if you had asked it for the time.
+这会让所选的 Alexa 设备做出回应，就像你询问了它时间一样。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the Alexa device that should run the command.
+  description: 应执行该命令的 Alexa 设备的 ID。
   required: true
   type: string
 text_command:
-  description: The command to send, written the same way you would say it out loud, for example "what's the time".
+  description: 要发送的命令，按照你口头说出时的写法书写，例如“what's the time”。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The command behaves exactly like a spoken request, so anything Alexa can do by voice should work here.
-- Some common uses are setting the volume (`volume 7`), controlling devices linked to Alexa (`turn study lights off`), and playing media (`play BBC Radio 6`).
+- 该命令的行为与口头请求完全相同，因此 Alexa 能通过语音完成的任何操作在这里都应该有效。
+- 一些常见用途包括设置音量（`volume 7`）、控制与 Alexa 关联的设备（`turn study lights off`）以及播放媒体（`play BBC Radio 6`）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: announce the time on a button press
+### 自动化：按下按钮时播报时间
 
-Make an Alexa device tell you the time when you press a dashboard button.
+让 Alexa 设备在你按下仪表盘按钮时告诉你时间。
 
-- **Trigger**: State changed
-  - **Entity**: Ask time helper
-- **Action**: Alexa Devices: Send text command
+- **触发器**：状态改变
+  - **实体**：询问时间辅助元素
+- **动作**：Alexa Devices: 发送文本命令
 
-{% details "YAML example for announcing the time" %}
+{% details "播报时间的 YAML 示例" %}
 
 {% example %}
 automation: |

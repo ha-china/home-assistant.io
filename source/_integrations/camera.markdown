@@ -1,202 +1,202 @@
 ---
-description: Instructions on how to integrate cameras within Home Assistant.
+description: 有关如何在 Home Assistant 中集成摄像头的说明。
 ha_release: 0.7
 ha_domain: camera
 ---
 
-The **Camera** {% term integration %} allows you to use IP cameras with Home Assistant.
+**摄像头（Camera）**{% term integration %}允许您在 Home Assistant 中使用 IP 摄像头。
 
 {% include integrations/building_block_integration.md %}
 
-## Streaming video
+## 视频流
 
-If your camera supports it, and the [`stream`](/integrations/stream) integration is set up, you will be able to stream your cameras in the frontend and on supported media players.
+如果您的摄像头支持，并且已设置[`stream`](/integrations/stream)集成，您将能够在前端以及受支持的媒体播放器上播放摄像头的视频流。
 
-The `Preload stream` option will start the camera feed on Home Assistant startup and continue to keep the stream alive. This will result in reduced latency when opening the stream in the frontend, as well as when using the `play_stream` action or Google Home integration. It does, however, utilize more resources on your machine, so it is recommended to check CPU usage if you plan to use this feature.
+`Preload stream` 选项会在 Home Assistant 启动时开启摄像头画面，并持续保持视频流活跃。这可以降低在前端打开视频流时的延迟，以及使用 `play_stream` 动作或 Google Home 集成时的延迟。不过，它会占用您机器上更多的资源，因此如果您计划使用此功能，建议检查 CPU 使用率。
 
 <p class='img'>
   <img src='/images/integrations/camera/preload-stream.png' alt='Screenshot showing Preload Stream option in Home Assistant front end.'>
-  Example showing the Preload Stream option in the camera dialog.
+  示例显示摄像头对话框中的 Preload Stream 选项。
 </p>
 
-### Watching the live stream
+### 观看实时视频流
 
-To watch the live stream of a camera, select the camera, for example on your dashboard. The camera dialog opens and plays the stream.
+要观看摄像头的实时视频流，请选择该摄像头，例如在您的仪表盘上。摄像头对话框会打开并播放视频流。
 
-- On larger screens, the dialog is as wide as the picture fits on your screen.
-- On small screens, such as a phone, the dialog opens from the bottom and uses the full height of the screen. The picture is in the middle, with black bars around it, and you can zoom in on the whole area.
-- While the dialog is open, the screen of your device stays on. Some browsers don't allow this, for example, when you don't use HTTPS or when the battery saver is on.
+- 在较大的屏幕上，对话框的宽度会根据图片在您屏幕上的显示效果而定。
+- 在小屏幕（如手机）上，对话框从底部打开并使用屏幕的整个高度。图片位于中间，周围有黑边，您可以放大整个区域。
+- 对话框打开时，您设备的屏幕会保持常亮。某些浏览器不允许这样做，例如在您未使用 HTTPS 或省电模式开启时。
 
-#### Using the player controls
+#### 使用播放器控件
 
-The controls show when you move the mouse over the picture or tap it. They hide again after 3 seconds.
+当您将鼠标移到图片上或点击图片时，控件会显示出来，并在 3 秒后再次隐藏。
 
-- Status: At the top of the picture, the status shows **Connecting**, **Live**, **Unavailable**, or **Disconnected**. If the stream isn't live, the status stays visible. To see how the stream is connected, select the status. For details, refer to [Checking the stream connection](#checking-the-stream-connection).
-- **Mute** {% icon "mdi:volume-high" %} or **Unmute** {% icon "mdi:volume-off" %}: Turns the sound of the camera off or on. This button is only shown if the stream has sound. While the sound is off, the button stays visible.
-- **Picture in picture** {% icon "mdi:picture-in-picture-bottom-right" %}: Shows the stream in a small window that stays on top of other windows. This also works for cameras that only show still images. This button is only shown if your browser supports picture in picture.
-- **Full screen** {% icon "mdi:fullscreen" %}: Shows the stream on the full screen.
-- **Play** {% icon "mdi:play" %}: If the stream is paused, for example, because your browser didn't start it, select **Play**.
+- 状态：在图片顶部，状态显示为**正在连接**、**实时**、**不可用**或**已断开连接**。如果视频流不是实时的，状态会保持可见。要查看视频流的连接方式，请选择该状态。详情请参阅[检查视频流连接](#checking-the-stream-connection)。
+- **静音**{% icon "mdi:volume-high" %}或**取消静音**{% icon "mdi:volume-off" %}：关闭或打开摄像头的声音。仅当视频流有声音时才会显示此按钮。声音关闭时，该按钮会保持可见。
+- **画中画**{% icon "mdi:picture-in-picture-bottom-right" %}：在一个小窗口中显示视频流，该窗口会保持在其他窗口之上。这也适用于只显示静态图片的摄像头。仅当您的浏览器支持画中画时才会显示此按钮。
+- **全屏**{% icon "mdi:fullscreen" %}：在全屏显示视频流。
+- **播放**{% icon "mdi:play" %}：如果视频流已暂停（例如因为您的浏览器没有自动启动它），请选择**播放**。
 
-In the Home Assistant app on Android, the app can play an HLS stream in its own player. Then the controls and zooming described here are not available.
+在 Android 上的 Home Assistant 应用中，应用可以在其自带的播放器中播放 HLS 视频流。此时此处描述的控件和缩放功能不可用。
 
-#### Zooming in on the picture
+#### 放大图片
 
-To see part of the picture in more detail, zoom in:
+要更详细地查看图片的某一部分，请放大：
 
-- On a touchscreen, pinch with two fingers.
-- With a mouse or touchpad, hold <kbd>Ctrl</kbd>, or <kbd>Cmd</kbd> on a Mac, and scroll. On a touchpad, you can also pinch. Scrolling without <kbd>Ctrl</kbd> or <kbd>Cmd</kbd> scrolls the page, and the player shows a hint.
-- Double-click a point in the picture to zoom in on it.
+- 在触摸屏上，用两根手指捏合。
+- 使用鼠标或触控板时，按住 <kbd>Ctrl</kbd>（Mac 上为 <kbd>Cmd</kbd>）并滚动。在触控板上，您也可以捏合。不按 <kbd>Ctrl</kbd> 或 <kbd>Cmd</kbd> 滚动会滚动页面，播放器会显示提示。
+- 双击图片中的某一点即可放大该处。
 
-While zoomed in, drag the picture to move around. A small map shows which part of the picture you are looking at. To zoom out, select **Reset zoom** {% icon "mdi:magnify-minus-outline" %}, or double-click the picture again.
+放大后，拖动图片即可移动。一个小地图会显示您正在查看图片的哪一部分。要缩小，请选择**重置缩放**{% icon "mdi:magnify-minus-outline" %}，或再次双击图片。
 
-#### Checking the stream connection
+#### 检查视频流连接
 
-Home Assistant can stream a camera in different ways. It starts with the connection that works most reliably, and switches to a faster one as soon as it is ready. To see which connection is used, select the status at the top of the picture. The **Stream connection** dialog opens.
+Home Assistant 可以通过不同方式播放摄像头视频流。它会从最可靠的连接开始，一旦更快的连接就绪就切换过去。要查看当前使用的连接，请选择图片顶部的状态。**视频流连接**对话框会打开。
 
-The dialog lists the connections that the camera supports. The connection that is used shows **In use**. A connection that Home Assistant is switching to shows **Connecting**.
+对话框列出了摄像头支持的连接。正在使用的连接显示**使用中**。Home Assistant 正在切换到的连接显示**正在连接**。
 
-- **WebRTC**: Real-time video with the lowest delay, usually below a second. The video takes the most direct path from the camera to your device, which might require extra network setup when you are away from home. WebRTC is needed to [talk through a camera](#talking-through-a-camera).
-  - If you use [Home Assistant Link](/integrations/cloud/), it can help WebRTC connect when you are away from home. Then WebRTC shows **Enhanced by Home Assistant Link**.
-- **HLS**: The video is sent in short pieces through Home Assistant. It works on almost every network and device, but is a few seconds behind. HLS is used while WebRTC connects, or when WebRTC is not available.
-- **MJPEG**: A series of still images, without sound. MJPEG is used when the camera has no video stream, or when the other connections failed.
+- **WebRTC**：延迟最低的实时视频，通常低于一秒。视频从摄像头到您的设备采用最直接的路径，当您不在家时可能需要额外的网络设置。要通过摄像头[通话](#talking-through-a-camera)需要 WebRTC。
+  - 如果您使用 [Home Assistant Link](/integrations/cloud/)，它可以在您不在家时帮助 WebRTC 建立连接。此时 WebRTC 会显示**由 Home Assistant Link 增强**。
+- **HLS**：视频以短片段的形式通过 Home Assistant 发送。它几乎适用于所有网络和设备，但会延迟几秒。在 WebRTC 连接期间或 WebRTC 不可用时使用 HLS。
+- **MJPEG**：一系列静态图片，没有声音。当摄像头没有视频流或其他连接失败时使用 MJPEG。
 
-Connections that the camera doesn't support are listed under **Not supported by this camera**.
+摄像头不支持的连接会列在**此摄像头不支持**之下。
 
-If the stream doesn't play, the dialog also shows why. For example, the camera is unavailable, the connection to Home Assistant was lost, or the video streams couldn't be started, so still images are shown instead.
+如果视频流无法播放，对话框还会显示原因。例如，摄像头不可用、与 Home Assistant 的连接丢失，或视频流无法启动，因此改为显示静态图片。
 
-## Two-way audio
+## 双向音频
 
 {% labs %}
-Requires the **Two-way audio** Labs preview feature. Enable it at {% my labs title="**Settings** > **System** > **Labs**" %}.
+需要**双向音频** Labs 预览功能。请在{% my labs title="**Settings** > **System** > **Labs**" %}中启用它。
 {% endlabs %}
 
-With two-way audio, you can talk to people near a camera or doorbell while you watch its live stream. For example, you can answer a visitor at your front door from your phone. Home Assistant sends the sound from your microphone to the speaker of the camera. Your microphone is only used after you select **Start talking**, and never by default.
+通过双向音频，您可以在观看摄像头的实时视频流时与摄像头或门铃附近的人通话。例如，您可以通过手机应答前门的访客。Home Assistant 会将您麦克风的声音发送到摄像头的扬声器。只有在您选择**开始通话**后才会使用您的麦克风，默认情况下绝不会使用。
 
-### Talking through a camera
+### 通过摄像头通话
 
-Prerequisites:
+前提条件：
 
-- The camera or doorbell supports two-way audio.
-- The integration of the camera supports two-way audio, such as [Matter](/integrations/matter/), [Reolink](/integrations/reolink/), or [Ring](/integrations/ring/). Some integrations have extra requirements, so check the documentation of your camera's integration.
-- Home Assistant can stream the camera using WebRTC.
+- 摄像头或门铃支持双向音频。
+- 摄像头的集成支持双向音频，例如 [Matter](/integrations/matter/)、[Reolink](/integrations/reolink/) 或 [Ring](/integrations/ring/)。某些集成有额外要求，请查看您的摄像头集成的文档。
+- Home Assistant 能够使用 WebRTC 播放摄像头视频流。
 
-  This is the case if the integration of the camera supports WebRTC, such as [Matter](/integrations/matter/) or [Ring](/integrations/ring/), or if the [`go2rtc`](/integrations/go2rtc/) integration is set up. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, `go2rtc` is set up by default if your configuration includes [`default_config`](/integrations/default_config/). If you see the **Start talking** button, this requirement is met.
-- You open Home Assistant in one of these ways:
-  - In a browser or a Home Assistant app, using an HTTPS address. Browsers only allow access to the microphone over a secure connection.
-  - In the Home Assistant app on iPhone or iPad, version 2026.10.3 or later. The app also supports two-way audio over HTTP.
-  - In the Home Assistant app on Android, version 2026.12.1 or later. The app also supports two-way audio over HTTP.
+  如果摄像头的集成支持 WebRTC（例如 [Matter](/integrations/matter/) 或 [Ring](/integrations/ring/)），或者已设置[`go2rtc`](/integrations/go2rtc/)集成，则属于这种情况。在{% term "Home Assistant Operating System" %}和{% term "Home Assistant Container" %}上，如果您的配置包含[`default_config`](/integrations/default_config/)，则默认会设置 `go2rtc`。如果您看到**开始通话**按钮，则说明已满足此要求。
+- 您通过以下方式之一打开 Home Assistant：
+  - 在浏览器或 Home Assistant 应用中，使用 HTTPS 地址。浏览器只允许通过安全连接访问麦克风。
+  - 在 iPhone 或 iPad 上的 Home Assistant 应用中，版本为 2026.10.3 或更高。该应用也支持通过 HTTP 进行双向音频。
+  - 在 Android 上的 Home Assistant 应用中，版本为 2026.12.1 或更高。该应用也支持通过 HTTP 进行双向音频。
 
-To talk through a camera:
+要通过摄像头通话：
 
-1. Open the {% term "more info dialog" %} of the camera. For example, select the camera on your dashboard.
-2. Below the live stream, select **Start talking**. The first time you do this, your browser or app asks for permission to use the microphone. Allow access.
+1. 打开摄像头的{% term "more info dialog" %}。例如，在仪表盘上选择该摄像头。
+2. 在实时视频流下方，选择**开始通话**。第一次执行此操作时，您的浏览器或应用会请求使用麦克风的权限。请允许访问。
 
-   The button changes to **Stop talking**. People near the camera can now hear you.
-3. When you're done, select **Stop talking**. The microphone also turns off when you close the live stream.
+   按钮会变为**停止通话**。摄像头附近的人现在可以听到您的声音。
+3. 完成后，选择**停止通话**。关闭实时视频流时，麦克风也会关闭。
 
-## Camera states
+## 摄像头状态
 
-A camera can have the following states. Not all camera integrations support all states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+摄像头可以具有以下状态。并非所有摄像头集成都支持所有状态。每一项都显示您在 Home Assistant 界面中看到的标签，以及 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Recording** (`recording`): The camera reports that it is recording video. This state takes priority over streaming.
-- **Streaming** (`streaming`): The camera reports that it is streaming live video, but not recording.
-- **Idle** (`idle`): The camera reports that it is not recording or streaming. Cameras that don't report either always show this state, even while you watch their live feed.
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
+- **录制中**（`recording`）：摄像头报告它正在录制视频。此状态优先于视频流。
+- **视频流中**（`streaming`）：摄像头报告它正在播放实时视频，但未在录制。
+- **空闲**（`idle`）：摄像头报告它既未录制也未播放视频流。不报告这两种情况的摄像头始终显示此状态，即使您正在观看其实时画面。
+- **不可用**（`unavailable`）：实体当前不可用。
 
 {% include integrations/actions.md %}
 
-## Test if it works
+## 测试是否正常工作
 
-A way to test if you have set up your `camera` platform correctly, is to use **Actions** from the **Tools**. Choose your action from the dropdown menu **Action**, enter something like the sample below into the **data** field, and select **Perform action**.
+测试您是否正确设置了 `camera` 平台的一种方法是使用**工具**中的**动作**。从**动作**下拉菜单中选择您的动作，在**数据**字段中输入类似下方示例的内容，然后选择**执行动作**。
 
 ```yaml
 entity_id: camera.living_room_camera
 ```
 
-## Troubleshooting
+## 故障排除
 
 {% details "The Start talking button doesn't appear" %}
 
-### Symptom: No Start talking button below the live stream
+### 症状：实时视频流下方没有“开始通话”按钮
 
-When you open the live stream of a camera, there is no **Start talking** button.
+当您打开摄像头的实时视频流时，没有**开始通话**按钮。
 
-#### Description
+#### 描述
 
-The button only appears when all of these are true:
+只有当以下所有条件都满足时，该按钮才会出现：
 
-- The **Two-way audio** Labs feature is enabled.
-- The camera and its integration support two-way audio.
-- Home Assistant can stream the camera using WebRTC.
+- 已启用**双向音频** Labs 功能。
+- 摄像头及其集成支持双向音频。
+- Home Assistant 能够使用 WebRTC 播放摄像头视频流。
 
-#### Resolution
+#### 解决方法
 
-To make the button appear:
+要让按钮出现：
 
-1. Make sure the **Two-way audio** preview feature is enabled in {% my labs title="**Settings** > **System** > **Labs**" %}.
-2. Check the documentation of the integration of your camera to see if it supports two-way audio.
-3. Make sure Home Assistant can stream the camera using WebRTC. On {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}, the [go2rtc](/integrations/go2rtc/) integration provides WebRTC for your cameras. It's set up automatically if your configuration includes [`default_config`](/integrations/default_config/).
+1. 确保在{% my labs title="**Settings** > **System** > **Labs**" %}中已启用**双向音频**预览功能。
+2. 查看您的摄像头集成的文档，确认它是否支持双向音频。
+3. 确保 Home Assistant 能够使用 WebRTC 播放摄像头视频流。在{% term "Home Assistant Operating System" %}和{% term "Home Assistant Container" %}上，[go2rtc](/integrations/go2rtc/)集成为您的摄像头提供 WebRTC。如果您的配置包含[`default_config`](/integrations/default_config/)，它会自动设置。
 
-When all of these are true, the **Start talking** button appears the next time you open the {% term "more info dialog" %} of the camera.
+当所有这些条件都满足时，下次打开摄像头的{% term "more info dialog" %}时，**开始通话**按钮就会出现。
 
 {% enddetails %}
 
 {% details "Can't select Start talking because the connection isn't secure" %}
 
-### Symptom: "Your browser blocks the microphone because your connection to Home Assistant is not secured using HTTPS."
+### 症状：“您的浏览器阻止了麦克风，因为您与 Home Assistant 的连接未使用 HTTPS 进行安全保护。”
 
-The **Start talking** button can't be selected. When you hover over or tap the button, it shows the message "Your browser blocks the microphone because your connection to Home Assistant is not secured using HTTPS."
+无法选择**开始通话**按钮。当您悬停或点击该按钮时，它会显示消息“您的浏览器阻止了麦克风，因为您与 Home Assistant 的连接未使用 HTTPS 进行安全保护。”
 
-#### Description
+#### 描述
 
-Browsers only allow access to the microphone over a secure connection. You opened Home Assistant using an HTTP address.
+浏览器只允许通过安全连接访问麦克风。您使用 HTTP 地址打开了 Home Assistant。
 
-#### Resolution
+#### 解决方法
 
-- Open Home Assistant using an HTTPS address, for example through [Home Assistant Link](/link/).
-- If you use an iPhone or iPad, update the Home Assistant app to version 2026.10.3 or later. This version supports two-way audio over HTTP.
-- If you use an Android device, update the Home Assistant app to version 2026.12.1 or later. This version supports two-way audio over HTTP.
+- 使用 HTTPS 地址打开 Home Assistant，例如通过 [Home Assistant Link](/link/)。
+- 如果您使用 iPhone 或 iPad，请将 Home Assistant 应用更新到 2026.10.3 或更高版本。此版本支持通过 HTTP 进行双向音频。
+- 如果您使用 Android 设备，请将 Home Assistant 应用更新到 2026.12.1 或更高版本。此版本支持通过 HTTP 进行双向音频。
 
-When the problem is solved, you can select **Start talking**.
+问题解决后，您就可以选择**开始通话**了。
 
 {% enddetails %}
 
 {% details "Can't select Start talking because the stream doesn't use WebRTC" %}
 
-### Symptom: "Talking to this camera is only possible when the stream uses WebRTC."
+### 症状：“只有当视频流使用 WebRTC 时，才能与此摄像头通话。”
 
-The **Start talking** button can't be selected. When you hover over or tap the button, it shows the message "Talking to this camera is only possible when the stream uses WebRTC."
+无法选择**开始通话**按钮。当您悬停或点击该按钮时，它会显示消息“只有当视频流使用 WebRTC 时，才能与此摄像头通话。”
 
-#### Description
+#### 描述
 
-Two-way audio needs a WebRTC stream. Home Assistant shows the live stream using another streaming method, for example because the WebRTC stream didn't load.
+双向音频需要 WebRTC 视频流。Home Assistant 使用其他流媒体方式显示实时视频流，例如因为 WebRTC 视频流未能加载。
 
-#### Resolution
+#### 解决方法
 
-To get a WebRTC stream:
+要获得 WebRTC 视频流：
 
-1. Close the live stream and open it again.
-2. If the message is still there, go to {% my logs title="**Settings** > **System** > **Logs**" %} and look for errors from the integration of your camera or from the [go2rtc](/integrations/go2rtc/) integration.
+1. 关闭实时视频流并重新打开。
+2. 如果消息仍然存在，请前往{% my logs title="**Settings** > **System** > **Logs**" %}，查找来自您的摄像头集成或 [go2rtc](/integrations/go2rtc/)集成的错误。
 
 {% enddetails %}
 
 {% details "Can't select Start talking because microphone access was denied" %}
 
-### Symptom: "Microphone access was denied. Allow it in your browser settings to talk to this camera."
+### 症状：“麦克风访问被拒绝。请在浏览器设置中允许访问，以便与此摄像头通话。”
 
-The **Start talking** button can't be selected. When you hover over or tap the button, it shows the message "Microphone access was denied. Allow it in your browser settings to talk to this camera."
+无法选择**开始通话**按钮。当您悬停或点击该按钮时，它会显示消息“麦克风访问被拒绝。请在浏览器设置中允许访问，以便与此摄像头通话。”
 
-#### Description
+#### 描述
 
-You or your device blocked Home Assistant from using the microphone.
+您或您的设备阻止了 Home Assistant 使用麦克风。
 
-#### Resolution
+#### 解决方法
 
-To allow microphone access:
+要允许访问麦克风：
 
-1. In the settings of your browser or device, allow Home Assistant to use the microphone.
-2. Close the live stream and open it again.
+1. 在您的浏览器或设备的设置中，允许 Home Assistant 使用麦克风。
+2. 关闭实时视频流并重新打开。
 
-When the problem is solved, you can select **Start talking**.
+问题解决后，您就可以选择**开始通话**了。
 
 {% enddetails %}

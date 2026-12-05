@@ -1,87 +1,87 @@
 ---
-description: Instructions on how to integrate Ghost with Home Assistant.
+description: 将 Ghost 与 Home Assistant 集成的说明。
 ha_release: '2026.3'
 ha_domain: ghost
 ---
 
-The **Ghost** {% term integration %} allows you to monitor your [Ghost](https://ghost.org) publication metrics in Home Assistant, including member counts, revenue, post statistics, and email newsletter performance.
+**Ghost** {% term integration %} 集成允许您在 Home Assistant 中监控您的 [Ghost](https://ghost.org) 出版物的各项指标，包括会员数量、收入、文章统计以及邮件通讯的表现。
 
-## Prerequisites
+## 前提条件
 
-- A Ghost site running version 6.0 or later
-- A Ghost administrator staff user account
+- 一个运行 6.0 或更高版本的 Ghost 站点
+- 一个 Ghost 管理员员工用户账户
 
-### Create a Ghost Admin API integration
+### 创建 Ghost Admin API 集成
 
-1. In Ghost Admin, go to **Settings** > **Integrations**.
-2. Under **Custom Integrations**, select **Add custom integration**.
-3. Enter a name, like **Home Assistant**.
-4. Copy the **API URL**.
-5. Copy the **Admin API Key**.
+1. 在 Ghost Admin 中，前往 **Settings** > **Integrations**。
+2. 在 **Custom Integrations** 下，选择 **Add custom integration**。
+3. 输入一个名称，例如 **Home Assistant**。
+4. 复制 **API URL**。
+5. 复制 **Admin API Key**。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API URL:
-    description: "The API URL of your Ghost site. You can find it in the Ghost Admin under **Settings** > **Integrations** > **Custom**."
+    description: "您的 Ghost 站点的 API URL。您可以在 Ghost Admin 的 **Settings** > **Integrations** > **Custom** 下找到它。"
 Admin API Key:
-    description: "The Admin API key for your Ghost site. You can find it in the Ghost Admin under **Settings** > **Integrations** > **Custom**."
+    description: "您的 Ghost 站点的 Admin API 密钥。您可以在 Ghost Admin 的 **Settings** > **Integrations** > **Custom** 下找到它。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Ghost** integration provides the following entities.
+**Ghost** 集成提供以下实体。
 
-#### Sensors
+#### 传感器
 
-##### Member metrics
+##### 会员指标
 
-- **Total Members**: Total number of subscribers
-- **Paid Members**: Number of paying subscribers
-- **Free Members**: Number of free subscribers
-- **Comped Members**: Number of complimentary subscribers
-- **Gift Members**: Number of subscribers with a gift subscription
+- **Total Members**：订阅者总数
+- **Paid Members**：付费订阅者数量
+- **Free Members**：免费订阅者数量
+- **Comped Members**：赠送订阅者数量
+- **Gift Members**：拥有礼品订阅的订阅者数量
 
-##### Revenue metrics
+##### 收入指标
 
-- **MRR**: Monthly Recurring Revenue (USD)
-- **ARR**: Annual Recurring Revenue (USD)
+- **MRR**：月度经常性收入（美元）
+- **ARR**：年度经常性收入（美元）
 
-##### Content metrics
+##### 内容指标
 
-- **Published Posts**: Number of published posts
-- **Draft Posts**: Number of draft posts
-- **Scheduled Posts**: Number of scheduled posts
-- **Latest Post**: Title of the most recent post
-- **Total Comments**: Total number of comments
+- **Published Posts**：已发布文章数量
+- **Draft Posts**：草稿文章数量
+- **Scheduled Posts**：已排期文章数量
+- **Latest Post**：最近一篇文章的标题
+- **Total Comments**：评论总数
 
-##### Email newsletter metrics
+##### 邮件通讯指标
 
-- **Latest Email**: Title of the most recent newsletter
-- **Latest Email Sent**: Number of emails sent
-- **Latest Email Opened**: Number of emails opened
-- **Latest Email Open Rate**: Open rate percentage
-- **Latest Email Clicked**: Number of link clicks
-- **Latest Email Click Rate**: Click rate percentage
+- **Latest Email**：最近一封邮件通讯的标题
+- **Latest Email Sent**：已发送邮件数量
+- **Latest Email Opened**：已打开邮件数量
+- **Latest Email Open Rate**：打开率百分比
+- **Latest Email Clicked**：链接点击次数
+- **Latest Email Click Rate**：点击率百分比
 
-##### SocialWeb (ActivityPub) metrics
+##### SocialWeb（ActivityPub）指标
 
-- **SocialWeb Followers**: Number of Fediverse followers
-- **SocialWeb Following**: Number of accounts being followed
+- **SocialWeb Followers**：Fediverse 关注者数量
+- **SocialWeb Following**：正在关注的账户数量
 
-##### Newsletter subscribers
+##### 邮件通讯订阅者
 
-For each active newsletter on your Ghost site, an additional sensor is created showing the subscriber count for that newsletter.
+对于您 Ghost 站点上的每个活跃邮件通讯，都会创建一个额外的传感器，显示该邮件通讯的订阅者数量。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} your Ghost site every 5 minutes to update sensor data.
+该集成每 5 分钟{% term polling 轮询 %}一次您的 Ghost 站点以更新传感器数据。
 
-## Examples
+## 示例
 
-### Announce milestone member counts
+### 播报会员数量里程碑
 
 ```yaml
 automation:
@@ -101,85 +101,85 @@ automation:
           message: "You now have {{ trigger.to_state.state }} members!"
 ```
 
-## Known limitations
+## 已知限制
 
-- Revenue metrics (MRR/ARR) are only available for sites with Stripe connected.
-- ActivityPub/SocialWeb metrics require Ghost 6 or later with ActivityPub enabled.
+- 收入指标（MRR/ARR）仅适用于已连接 Stripe 的站点。
+- ActivityPub/SocialWeb 指标需要启用 ActivityPub 的 Ghost 6 或更高版本。
 
-## Troubleshooting
+## 故障排除
 
-### Invalid API key
+### 无效的 API 密钥
 
-#### Symptom: "Invalid API key" error during setup
+#### 症状：设置过程中出现“Invalid API key”错误
 
-When trying to set up the integration, you receive an "Invalid API key" error.
+在尝试设置集成时，您收到“Invalid API key”错误。
 
-##### Description
+##### 描述
 
-This error occurs when the API key format is incorrect or the key has been invalidated.
+当 API 密钥格式不正确或密钥已失效时，会出现此错误。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Ensure the API key contains a colon (`:`) separating the key ID from the secret (format: `id:secret`).
-2. Verify you copied the Admin API Key, not the Content API Key.
-3. Check that the custom integration in Ghost has not been deleted or regenerated.
+1. 确保 API 密钥包含一个冒号（`:`），用于分隔密钥 ID 和密钥（格式：`id:secret`）。
+2. 确认您复制的是 Admin API Key，而不是 Content API Key。
+3. 检查 Ghost 中的自定义集成是否未被删除或重新生成。
 
-### Cannot connect to Ghost
+### 无法连接到 Ghost
 
-#### Symptom: "Cannot connect" error during setup
+#### 症状：设置过程中出现“Cannot connect”错误
 
-When trying to set up the integration, you receive a connection error.
+在尝试设置集成时，您收到连接错误。
 
-##### Description
+##### 描述
 
-This error occurs when Home Assistant cannot reach your Ghost site.
+当 Home Assistant 无法访问您的 Ghost 站点时，会出现此错误。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Verify the API URL is correct and includes the protocol (for example, `https://example.com`).
-2. Ensure your Ghost site is accessible from your Home Assistant instance.
-3. Check that no firewall or proxy is blocking the connection.
+1. 确认 API URL 正确并包含协议（例如，`https://example.com`）。
+2. 确保您的 Ghost 站点可以从您的 Home Assistant 实例访问。
+3. 检查是否有防火墙或代理阻止了连接。
 
-### Missing revenue data
+### 缺少收入数据
 
-#### Symptom: MRR and ARR sensors show as unavailable
+#### 症状：MRR 和 ARR 传感器显示为不可用
 
-The MRR (Monthly Recurring Revenue) and ARR (Annual Recurring Revenue) sensors display as unavailable.
+MRR（月度经常性收入）和 ARR（年度经常性收入）传感器显示为不可用。
 
-##### Description
+##### 描述
 
-Revenue sensors require an active Stripe connection with paid members.
+收入传感器需要与 Stripe 建立有效连接并有付费会员。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, check the following:
+要解决此问题，请检查以下内容：
 
-1. Verify your Ghost site has Stripe connected.
-2. Confirm you have at least one paid member.
+1. 确认您的 Ghost 站点已连接 Stripe。
+2. 确认您至少有一名付费会员。
 
-### Missing SocialWeb/ActivityPub data
+### 缺少 SocialWeb/ActivityPub 数据
 
-#### Symptom: SocialWeb sensors show as unavailable
+#### 症状：SocialWeb 传感器显示为不可用
 
-The SocialWeb followers and following sensors display as unavailable.
+SocialWeb 关注者和正在关注传感器显示为不可用。
 
-##### Description
+##### 描述
 
-These sensors require Ghost 6 or later with ActivityPub enabled.
+这些传感器需要启用 ActivityPub 的 Ghost 6 或更高版本。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, check the following:
+要解决此问题，请检查以下内容：
 
-1. Verify you are running Ghost 6 or later.
-2. Ensure ActivityPub is enabled in your Ghost settings.
+1. 确认您运行的是 Ghost 6 或更高版本。
+2. 确保在您的 Ghost 设置中已启用 ActivityPub。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

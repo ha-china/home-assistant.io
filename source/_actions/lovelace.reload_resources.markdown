@@ -1,58 +1,58 @@
 ---
-title: "Reload dashboard resources"
+title: "重新加载仪表盘资源"
 action: lovelace.reload_resources
 domain: lovelace
-description: "Reloads dashboard resources from the YAML configuration."
+description: "从 YAML 配置重新加载仪表盘资源。"
 related_actions:
   - frontend.reload_themes
 ---
 
-Use this action to load your [dashboard resources](/dashboards/dashboards/#adding-yaml-dashboards) from YAML again, without restarting Home Assistant. Resources are the extra JavaScript and CSS files, such as custom cards, that your dashboards load. Run this action after you change the `resources` list under `lovelace:` in your {% term "`configuration.yaml`" %} file.
+使用此操作可以从 YAML 重新加载您的[仪表盘资源](/dashboards/dashboards/#adding-yaml-dashboards)，而无需重启 Home Assistant。资源是您的仪表盘加载的额外 JavaScript 和 CSS 文件，例如自定义卡片。在 {% term "`configuration.yaml`" %} 文件中修改 `lovelace:` 下的 `resources` 列表后，请运行此操作。
 
-This action is only available when you load resources from YAML, with `resource_mode: yaml`. If you manage resources in the UI, under {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} in the three dots {% icon "mdi:dots-vertical" %} menu under **Resources**, you don't need this action.
+仅当您使用 `resource_mode: yaml` 从 YAML 加载资源时，此操作才可用。如果您在 UI 中管理资源，即在 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %} 中 **Resources** 下的三个点 {% icon "mdi:dots-vertical" %} 菜单中，则无需此操作。
 
 {% include actions/ui_header.md %}
 
-To reload the dashboard resources from an automation or a script:
+要从自动化或脚本中重新加载仪表盘资源：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Dashboards: Reload dashboard resources**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Dashboards: Reload dashboard resources**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此操作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lovelace.reload_resources`. A basic example looks like this:
+在 YAML 中，此操作写作 `lovelace.reload_resources`。一个基本示例如下：
 
 {% example %}
 action: |
   action: lovelace.reload_resources
 {% endexample %}
 
-This reloads the dashboard resources from your YAML configuration.
+这将从您的 YAML 配置重新加载仪表盘资源。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此操作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- You can also reload the resources from a dashboard: select the three dots {% icon "mdi:dots-vertical" %} menu in the top-right corner, and select **Reload resources**.
-- If your YAML configuration can't be loaded, nothing is reloaded and the action fails with an error. Check the logs to see what went wrong.
-- After the reload, refresh your browser to load the new resources in an open dashboard.
+- 只有管理员才能运行此操作。
+- 您也可以从仪表盘中重新加载资源：选择右上角的三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reload resources**。
+- 如果您的 YAML 配置无法加载，则不会重新加载任何内容，并且此操作会因错误而失败。请查看日志以了解出了什么问题。
+- 重新加载后，请刷新浏览器以在已打开的仪表盘中加载新资源。
 
-## Try it yourself
+## 自己试试看
 
-To test this action, open {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, search for **Dashboards: Reload dashboard resources**, and select **Perform action**. Refresh your browser to load the reloaded resources.
+要测试此操作，请打开 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}，搜索 **Dashboards: Reload dashboard resources**，然后选择 **Perform action**。刷新浏览器以加载重新加载后的资源。
 
 {% include actions/stuck.md %}
 

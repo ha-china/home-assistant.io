@@ -1,84 +1,83 @@
 ---
-description: Instructions on how to integrate Denon HEOS into Home Assistant.
+description: 将 Denon HEOS 集成到 Home Assistant 的说明。
 ha_release: 0.92
 ha_domain: heos
 ---
 
-The **Denon HEOS** {% term integration %} is used to connect a [HEOS](https://www.denon.com/en-gb/category/heos/) System to Home Assistant. HEOS is a wireless audio ecosystem
-that allows you to stream music to HEOS Built-in products from [Denon](https://www.denon.com/en-us/category/heos/) and [Marantz](https://www.marantz.com/en/world-of-marantz/heos-built-in.html).
+**Denon HEOS** {% term integration %} 用于将 [HEOS](https://www.denon.com/en-gb/category/heos/) 系统连接到 Home Assistant。HEOS 是一个无线音频生态系统，允许你将音乐流式传输到来自 [Denon](https://www.denon.com/en-us/category/heos/) 和 [Marantz](https://www.marantz.com/en/world-of-marantz/heos-built-in.html) 的 HEOS Built-in 产品。
 
-Add this integration to automate playback and group configuration of HEOS-capable products. For example, when a scene is activated, set the volume and play a specific Playlist on your receiver.
+添加此集成以自动化支持 HEOS 的产品的播放和分组配置。例如，当场景被激活时，设置音量并在你的功放上播放特定的播放列表。
 
-## Supported functionality
+## 支持的功能
 
-- [Media Player](/integrations/media_player) {% term entities %} for each HEOS-capable product, including speakers, amps, and receivers (Denon and Marantz)
-- Viewing the currently playing media
-- Controlling play mode (e.g., play/pause), volume, mute, and shuffle
-- Playing HEOS favorites, playlists, quick selects, URLs
-- Setting the source to physical inputs (e.g., `AUX1`)
-- Browsing HEOS music services (for example, **Tidal**) and sources (such as **Favorites**)
-- Grouping and ungrouping HEOS devices
-- Clearing playlists
+- 为每个支持 HEOS 的产品（包括音箱、功放和接收机（Denon 和 Marantz））提供[媒体播放器](/integrations/media_player) {% term entities %}
+- 查看当前正在播放的媒体
+- 控制播放模式（例如播放/暂停）、音量、静音和随机播放
+- 播放 HEOS 收藏夹、播放列表、快速选择和 URL
+- 将音源设置为物理输入（例如 `AUX1`）
+- 浏览 HEOS 音乐服务（例如 **Tidal**）和音源（例如 **收藏夹**）
+- 对 HEOS 设备进行分组和取消分组
+- 清除播放列表
 
-## Prerequisites
+## 前提条件
 
-1. One or more [HEOS-capable products](/integrations/heos#supported-devices).
-2. Optionally, a [HEOS Account](https://support.denon.com/app/answers/detail/a_id/17041) to access music services, playlists, and favorites.
+1. 一台或多台[支持 HEOS 的产品](/integrations/heos#supported-devices)。
+2. 可选：一个 [HEOS 账户](https://support.denon.com/app/answers/detail/a_id/17041)，用于访问音乐服务、播放列表和收藏夹。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-A single instance of the integration adds all devices in the HEOS system to Home Assistant. When set up through discovery, it will automatically select the best {% term host %}. The integration will automatically reconnect and fail over to other hosts in the HEOS system if the configured host goes offline.
+集成的一个实例会将 HEOS 系统中的所有设备添加到 Home Assistant。通过发现功能设置时，它会自动选择最佳的 {% term host %}。如果配置的主机离线，集成将自动重新连接并故障转移到 HEOS 系统中的其他主机。
 {% endnote %}
 
 {% configuration_basic %}
 Host:
-    description: "The host name or IP address (e.g., \"192.168.1.2\") of your HEOS-capable product. If you have more than one device, enter a host that is connected to the LAN via wire and is always powered on."
+    description: "你的支持 HEOS 的产品的主机名或 IP 地址（例如 \"192.168.1.2\"）。如果你有多个设备，请输入一个通过有线连接到局域网且始终通电的主机。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options. By entering your HEOS Account login information, the integration will be able to access streaming services, playlists, favorites, and other features. The integration will validate and sign in to your HEOS Account when credentials are entered or updated, and will ensure the HEOS System remains logged in while the credentials remain valid. Clearing the credentials will sign the HEOS System out of your account.
+该集成提供以下配置选项。通过输入你的 HEOS 账户登录信息，集成将能够访问流媒体服务、播放列表、收藏夹和其他功能。当凭据被输入或更新时，集成将验证并登录你的 HEOS 账户，并在凭据保持有效期间确保 HEOS 系统保持登录状态。清除凭据将使 HEOS 系统退出你的账户。
 
-1. Go to **{% my integrations icon title="Settings > Devices & services" %}**.
-2. Select **Denon HEOS**. Select **Configure**.
-3. Enter or clear your HEOS Account credentials.
-4. Select **Submit** to save the options.
+1. 转到 **{% my integrations icon title="Settings > Devices & services" %}**。
+2. 选择 **Denon HEOS**。选择 **Configure**。
+3. 输入或清除你的 HEOS 账户凭据。
+4. 选择 **Submit** 以保存选项。
 
 {% configuration_basic %}
 Username:
-  description: "The username or email address of your HEOS Account."
+  description: "你的 HEOS 账户的用户名或电子邮件地址。"
 Password:
-  description: "The password to your HEOS Account."
+  description: "你的 HEOS 账户的密码。"
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-Once set up, the host name or IP address used to access the HEOS System can be changed by reconfiguring the integration.
+设置完成后，可以通过重新配置集成来更改用于访问 HEOS 系统的主机名或 IP 地址。
 
-1. Go to **{% my integrations icon title="Settings > Devices & services" %}**.
-2. Select **Denon HEOS**. Click the three dots {% icon "mdi:dots-vertical" %} menu and then select **Reconfigure**.
-3. Enter a new [host name or IP address](/integrations/heos/#host).
-4. Click Submit to complete the reconfiguration.
+1. 转到 **{% my integrations icon title="Settings > Devices & services" %}**。
+2. 选择 **Denon HEOS**。点击三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**。
+3. 输入新的[主机名或 IP 地址](/integrations/heos/#host)。
+4. 点击 Submit 以完成重新配置。
 
-## Removal
+## 移除
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外的步骤。
 
-1. Go to **{% my integrations icon title="Settings > Devices & services" %}**.
-2. Select **Denon HEOS**. Click the three dots {% icon "mdi:dots-vertical" %} menu and then select **Delete**.
+1. 转到 **{% my integrations icon title="Settings > Devices & services" %}**。
+2. 选择 **Denon HEOS**。点击三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Delete**。
 
-In addition to the standard [media player actions](/integrations/media_player/#actions), the HEOS integration provides actions to control group volume and to manage a player's queue.
+除了标准的[媒体播放器动作](/integrations/media_player/#actions)之外，HEOS 集成还提供了控制分组音量和管理播放器队列的动作。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Playing media
+### 播放媒体
 
-#### Play a favorite
+#### 播放收藏项
 
-You can play a HEOS favorite by number or name with the `media_player.play_media` action. Example action data payload:
+你可以使用 `media_player.play_media` 动作按编号或名称播放 HEOS 收藏项。示例动作数据负载：
 
 ```yaml
 action: media_player.play_media
@@ -88,15 +87,15 @@ data:
   media_content_id: "1"
 ```
 
-| Data attribute | Optional | Description                                                         |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ------------------------------------------------------------------- |
-| `entity_id`            | yes      | `entity_id` of the player(s)                                        |
-| `media_content_type`   | no       | Set to the value `favorite`                                         |
-| `media_content_id`     | no       | (e.g., `1`) or name (e.g., `Thumbprint Radio`) of the HEOS favorite |
+| `entity_id`            | yes      | 播放器的 `entity_id` |
+| `media_content_type`   | no       | 设置为值 `favorite` |
+| `media_content_id`     | no       | HEOS 收藏项的编号（例如 `1`）或名称（例如 `Thumbprint Radio`） |
 
-#### Play a playlist
+#### 播放播放列表
 
-You can play a HEOS playlist with the `media_player.play_media` action. Example action data payload:
+你可以使用 `media_player.play_media` 动作播放 HEOS 播放列表。示例动作数据负载：
 
 ```yaml
 action: media_player.play_media
@@ -106,15 +105,15 @@ data:
   media_content_id: "Awesome Music"
 ```
 
-| Data attribute | Optional | Description                   |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ----------------------------- |
-| `entity_id`            | yes      | `entity_id` of the player(s)  |
-| `media_content_type`   | no       | Set to the value `playlist`   |
-| `media_content_id`     | no       | The name of the HEOS playlist |
+| `entity_id`            | yes      | 播放器的 `entity_id` |
+| `media_content_type`   | no       | 设置为值 `playlist` |
+| `media_content_id`     | no       | HEOS 播放列表的名称 |
 
-#### Play a Quick Select
+#### 播放快速选择
 
-You can play a HEOS Quick Select by number or name with the `media_player.play_media` action. Example action data payload:
+你可以使用 `media_player.play_media` 动作按编号或名称播放 HEOS 快速选择。示例动作数据负载：
 
 ```yaml
 action: media_player.play_media
@@ -124,21 +123,21 @@ data:
   media_content_id": "1"
 ```
 
-| Data attribute | Optional | Description                                                          |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | -------------------------------------------------------------------- |
-| `entity_id`            | yes      | `entity_id` of the player(s)                                         |
-| `media_content_type`   | no       | Set to the value `quick_select`                                      |
-| `media_content_id`     | no       | The quick select number (e.g., `1`) or name (e.g., `Quick Select 1`) |
+| `entity_id`            | yes      | 播放器的 `entity_id` |
+| `media_content_type`   | no       | 设置为值 `quick_select` |
+| `media_content_id`     | no       | 快速选择编号（例如 `1`）或名称（例如 `Quick Select 1`） |
 
-#### Play a URL
+#### 播放 URL
 
-You can play a URL through a HEOS media player using the `media_player.play_media` action. The HEOS player must be able to reach the URL.
+你可以使用 `media_player.play_media` 动作通过 HEOS 媒体播放器播放 URL。HEOS 播放器必须能够访问该 URL。
 
 {% note %}
-The URL (`media_content_type`) must be 255 characters or fewer due to a limitation in the HEOS firmware.
+由于 HEOS 固件的限制，URL（`media_content_type`）必须不超过 255 个字符。
 {% endnote %}
 
-Example action data payload:
+示例动作数据负载：
 
 ```yaml
 action: media_player.play_media
@@ -148,15 +147,15 @@ data:
   media_content_id: "http://path.to/stream.mp3"
 ```
 
-| Data attribute | Optional | Description                                              |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ------------------------------------------------ |
-| `entity_id`            | yes      | `entity_id` of the player(s) to play the URL     |
-| `media_content_type`   | no       | Set to the value `url`                           |
-| `media_content_id`     | no       | The full URL to the stream (max 255 characters)  |
+| `entity_id`            | yes      | 用于播放 URL 的播放器的 `entity_id` |
+| `media_content_type`   | no       | 设置为值 `url` |
+| `media_content_id`     | no       | 流媒体的完整 URL（最多 255 个字符） |
 
-#### Play a queue item
+#### 播放队列项
 
-You can play/move to an item within the player's queue by using the `media_player.play_media` action. Set `media_content_type` to `queue` and `media_content_id` to the index (starting from 1) of an item in the play queue. The play queue can be enumerated by using the `heos.get_queue` action. Example action data payload:
+你可以使用 `media_player.play_media` 动作播放/跳转到播放器队列中的某个项目。将 `media_content_type` 设置为 `queue`，并将 `media_content_id` 设置为播放队列中某个项目的索引（从 1 开始）。可以使用 `heos.get_queue` 动作枚举播放队列。示例动作数据负载：
 
 ```yaml
 action: media_player.play_media
@@ -166,23 +165,23 @@ data:
   media_content_id: "1"
 ```
 
-| Data attribute | Optional | Description                   |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ----------------------------- |
-| `entity_id`            | yes      | `entity_id` of the player(s)  |
-| `media_content_type`   | no       | Set to the value `queue`   |
-| `media_content_id`     | no       | The queue index (e.g. `1`) |
+| `entity_id`            | yes      | 播放器的 `entity_id` |
+| `media_content_type`   | no       | 设置为值 `queue` |
+| `media_content_id`     | no       | 队列索引（例如 `1`） |
 
-### Grouping players
+### 播放器分组
 
 #### Join
 
-To group HEOS media players together for synchronous playback, use the `media_player.join` action.
+要将 HEOS 媒体播放器组合在一起以进行同步播放，请使用 `media_player.join` 动作。
 
 {% note %}
-All `group_members` need to be HEOS media players.
+所有 `group_members` 都必须是 HEOS 媒体播放器。
 {% endnote %}
 
-The example action data payload below will expand playback of `media_player.office` to the `media_player.kitchen` and `media_player.bathroom` players:
+下面的示例动作数据负载将把 `media_player.office` 的播放扩展到 `media_player.kitchen` 和 `media_player.bathroom` 播放器：
 
 ```yaml
 action: media_player.join
@@ -193,14 +192,14 @@ data:
     - media_player.bathroom
 ```
 
-| Data attribute | Optional | Description                                                                                          |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `entity_id`            | yes      | The media player entity whose playback will be expanded to the players specified in `group_members`. |
-| `group_members`        | no       | The player entities which will be synced with the playback from `entity_id`.                         |
+| `entity_id`            | yes      | 其播放将被扩展到 `group_members` 中指定的播放器的媒体播放器实体。 |
+| `group_members`        | no       | 将与来自 `entity_id` 的播放同步的播放器实体。 |
 
 #### Unjoin
 
-For removing a HEOS player from a group, use the `media_player.unjoin` action.
+要将 HEOS 播放器从分组中移除，请使用 `media_player.unjoin` 动作。
 
 ```yaml
 action: media_player.unjoin
@@ -208,76 +207,75 @@ data:
   entity_id: media_player.office
 ```
 
-| Data attribute | Optional | Description                                      |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | ------------------------------------------------ |
-| `entity_id`            | yes      | Remove this media player from any player groups. |
+| `entity_id`            | yes      | 将此媒体播放器从任何播放器分组中移除。 |
 
 
 {% note %}
 
-Actions may fail if they cannot be processed by the HEOS device. For example, attempting to call `media_player.clear_playlist` when the queue is empty will result in an error. To prevent this from halting a script or automation, set [`continue_on_error: true`](/docs/automation/building-blocks/#continuing-on-error) in the action call.
+如果 HEOS 设备无法处理动作，动作可能会失败。例如，当队列为空时尝试调用 `media_player.clear_playlist` 将导致错误。为防止这种情况中断脚本或自动化，请在动作调用中设置 [`continue_on_error: true`](/docs/automation/building-blocks/#continuing-on-error)。
 {% endnote %}
 
-## Supported devices
+## 支持的设备
 
-Denon and Marantz do not currently publish an inventory of HEOS-enabled devices, however, many receiver and hi-fi products began including HEOS since 2013. Consult your product model to confirm support:
+Denon 和 Marantz 目前没有发布支持 HEOS 的设备清单，但自 2013 年以来，许多接收机和 hi-fi 产品开始包含 HEOS。请查询你的产品型号以确认是否支持：
 
-- Denon [online manuals](https://www.denon.com/en-us/online-manuals.html) and [product archive](https://www.denon.com/en-us/support/product-archive/)
-- Marantz [online manuals](https://www.marantz.com/en-us/support/online-manuals.html) and [product archive](https://www.marantz.com/en-us/category/archive/)
+- Denon [在线手册](https://www.denon.com/en-us/online-manuals.html)和[产品存档](https://www.denon.com/en-us/support/product-archive/)
+- Marantz [在线手册](https://www.marantz.com/en-us/support/online-manuals.html)和[产品存档](https://www.marantz.com/en-us/category/archive/)
 
-## Unsupported devices
+## 不支持的设备
 
-Denon and Marantz products before 2013 and non-network connected products (e.g., turntables and some CD players) do not support HEOS.
+2013 年之前的 Denon 和 Marantz 产品以及非网络连接的产品（例如黑胶唱机和某些 CD 播放器）不支持 HEOS。
 
-## Data updates
+## 数据更新
 
-HEOS pushes data to Home Assistant via the local network when data and entity states change in real-time.
+当数据和实体状态实时变化时，HEOS 会通过本地网络将数据推送到 Home Assistant。
 
-## Known limitations
+## 已知限制
 
-- AVR receiver features, such as zone selection/control and power on/off, cannot be controlled through this integration. Use the [Universal Media Player](/integrations/universal/#denon-avr--heos) to combine AVR receiver functionality with this integration.
-- {% term TTS %} is not supported.
-- The maximum length of a URL that can be used in the `play_media` action is 255 characters due to a limitation in the HEOS firmware.
+- AVR 接收机功能（例如区域选择/控制和电源开/关）无法通过此集成进行控制。请使用[通用媒体播放器](/integrations/universal/#denon-avr--heos)将 AVR 接收机功能与此集成结合使用。
+- 不支持 {% term TTS %}。
+- 由于 HEOS 固件的限制，`play_media` 动作中可使用的 URL 的最大长度为 255 个字符。
 
-## Logging and diagnostics
+## 日志和诊断
 
-The HEOS integration supports [Home Assistant debug logs and diagnostics](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics). Diagnostics are available at both the integration entry and device level.
+HEOS 集成支持 [Home Assistant 调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。诊断信息在集成条目级别和设备级别均可用。
 
-## Troubleshooting
+## 故障排除
 
-### Missing favorites
+### 缺少收藏夹
 
-#### Symptom: "The HEOS System is not logged in: Enter credentials in the integration options to access favorites and streaming services"
+#### 症状："The HEOS System is not logged in: Enter credentials in the integration options to access favorites and streaming services"
 
-The message above is logged during integration startup and the `source_list` attribute of the integration's media_player entities are empty. Attempting call the `media_player.play_media` action
-for `favorite` and `playlist` will fail. Other functionality of the integration is unaffected.
+上述消息在集成启动期间被记录，并且集成的 media_player 实体的 `source_list` 属性为空。尝试为 `favorite` 和 `playlist` 调用 `media_player.play_media` 动作将会失败。集成的其他功能不受影响。
 
-##### Description
+##### 描述
 
-To access features, such as favorites, playlists, and streaming services, the HEOS System must be logged in to your HEOS Account. This occurs when credentials are not entered in the configuration options and the HEOS System is in a logged out state.
+要访问收藏夹、播放列表和流媒体服务等功能，HEOS 系统必须登录到你的 HEOS 账户。当配置选项中未输入凭据且 HEOS 系统处于未登录状态时，会发生这种情况。
 
-##### Resolution
+##### 解决方法
 
-Enter the credentials to your HEOS Account in the [configuration options](#configuration-options) if you want to access playlists, favorites, and streaming services; otherwise, the logged warning can be ignored. If credentials are entered, the integration will ensure that the HEOS System remains logged in while the credentials remain valid.
+如果你想访问播放列表、收藏夹和流媒体服务，请在[配置选项](#configuration-options)中输入你的 HEOS 账户凭据；否则，可以忽略记录的警告。如果输入了凭据，集成将确保在凭据保持有效期间 HEOS 系统保持登录状态。
 
-### Error attempting to submit configuration options
+### 提交配置选项时出错
 
-#### Symptom: "Invalid authentication"
+#### 症状："Invalid authentication"
 
-##### Description
+##### 描述
 
-The integration was unable to log the HEOS System in using the credentials provided. An informational log message contains the specific reason, such as: `User not found (10)` or `Invalid credentials (6)`.
+集成无法使用提供的凭据登录 HEOS 系统。一条信息性日志消息包含具体原因，例如：`User not found (10)` 或 `Invalid credentials (6)`。
 
-##### Resolution
+##### 解决方法
 
-Validate your credentials by logging in to the HEOS Mobile App and then re-enter your credentials in the configuration options and try submitting again.
+通过登录 HEOS 移动应用来验证你的凭据，然后在配置选项中重新输入你的凭据并再次尝试提交。
 
-#### Symptom: "Unexpected error"
+#### 症状："Unexpected error"
 
-##### Description
+##### 描述
 
-An unexpected error occurred signing in or logging out of your HEOS Account. An error-level log message contains the error information.
+登录或登出你的 HEOS 账户时发生了意外错误。一条错误级别的日志消息包含错误信息。
 
-##### Resolution
+##### 解决方法
 
-Power-cycle the host that the integration is connected to and try again. If the problem persists, open an issue and include the error information.
+对集成所连接的主机进行断电重启，然后重试。如果问题仍然存在，请提交 issue 并附上错误信息。

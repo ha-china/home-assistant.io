@@ -1,29 +1,29 @@
 ---
-title: "Select input select option"
+title: "选择输入选择器的选项"
 action: input_select.select_option
 domain: input_select
-description: "Selects an option of an input select."
+description: "选择输入选择器（input select）的一个选项。"
 related_actions:
   - input_select.set_options
   - input_select.select_next
 ---
 
-Use this action to select a specific option of one or more input selects. An input select is a helper you can use in automations and scripts to pick from a list of predefined options.
+使用此动作可以选择一个或多个输入选择器（input select）的特定选项。输入选择器是一种辅助元素（helper），您可以在自动化和脚本中使用它，从预定义的选项列表中进行选择。
 
 {% include actions/ui_header.md %}
 
-To select an option from an automation or a script:
+要从自动化或脚本中选择一个选项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input select you want to change.
-6. From the actions shown for that target, under **Input select**, select **Select input select option**.
-7. Enter the **Option** you want to select.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要更改的输入选择器。
+6. 在该目标显示的动作中，在 **Input select** 下，选择 **Select input select option**。
+7. 输入您想要选择的 **Option**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Option:
@@ -32,7 +32,7 @@ Option:
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_select.select_option`. A basic example looks like this:
+在 YAML 中，此动作写作 `input_select.select_option`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,9 +43,9 @@ action: |
     option: "Paulus"
 {% endexample %}
 
-This selects the `Paulus` option on the `input_select.who_cooks` helper.
+这将在 `input_select.who_cooks` 辅助元素上选择 `Paulus` 选项。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 option:
@@ -56,9 +56,9 @@ option:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 谨记
 
-- The option you select must be one of the options configured for the input select.
+- 您选择的选项必须是输入选择器中已配置的选项之一。
 
 {% include actions/try_it.md %}
 

@@ -1,35 +1,35 @@
 ---
-title: "Beolink leave"
+title: "Beolink 离开"
 action: bang_olufsen.beolink_leave
 domain: bang_olufsen
-description: "Leaves a Beolink experience."
+description: "离开一个 Beolink 体验。"
 related_actions:
   - bang_olufsen.beolink_join
   - bang_olufsen.beolink_allstandby
   - bang_olufsen.beolink_unexpand
 ---
 
-The **Bang & Olufsen: Beolink leave** action makes the target Bang & Olufsen device leave the [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) experience it is part of.
+**Bang & Olufsen：Beolink 离开** 动作会让目标 Bang & Olufsen 设备离开它所参与的 [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) 体验。
 
-This is useful for taking a single device out of a multiroom group.
+这非常适合将单台设备从多房间组中移出。
 
 {% include actions/ui_header.md %}
 
-To leave a Beolink experience from an automation or a script:
+要从自动化或脚本中离开 Beolink 体验：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Bang & Olufsen device you want to control. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Bang & Olufsen**, select **Beolink leave**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在其他内容调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的内容。在 **按目标** 下（参见[目标](#targets)），选择你想要控制的 Bang & Olufsen 设备。你也可以选择一个区域、一个设备或一个标签。
+6. 从为该目标显示的动作中，在 **Bang & Olufsen** 下选择 **Beolink 离开**。
+7. 选择 **保存**。
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bang_olufsen.beolink_leave`. A basic example looks like this:
+在 YAML 中，将此动作称为 `bang_olufsen.beolink_leave`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -38,13 +38,13 @@ action: |
     entity_id: media_player.beosound_balance_12345678
 {% endexample %}
 
-This action has no additional options.
+此动作没有其他选项。
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- Calling the `media_player.unjoin` action on the device has the same effect.
+- 对设备调用 `media_player.unjoin` 动作具有相同的效果。
 
 {% include actions/try_it.md %}
 

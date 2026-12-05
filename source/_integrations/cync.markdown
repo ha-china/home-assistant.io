@@ -1,52 +1,52 @@
 ---
-description: Instructions on how to integrate Cync devices into Home Assistant.
+description: 将 Cync 设备集成到 Home Assistant 的说明。
 ha_release: '2025.10'
 ha_domain: cync
 ---
 
-The **Cync** {% term integration %} is used to integrate with smart devices sold by [GE Lighting](https://www.gelighting.com/). Cync, formerly known as "C by GE", is the name given to GE Lighting's line of smart devices.
+**Cync** {% term integration %} 用于集成 [GE Lighting](https://www.gelighting.com/) 销售的智能设备。Cync，前身为 "C by GE"，是 GE Lighting 智能设备产品线的名称。
 
-## Prerequisites
+## 前提条件
 
-- A Cync account is required to use this integration.
-- Any device you wish to add to Home Assistant must first be set up via the Cync app.
-- At least one Wi-Fi connected device is required to be set up in your Cync account.
-  - Older, Bluetooth-only Cync devices may not be recognized by the integration without a Cync bridge device.
+- 使用此集成（integration）需要拥有一个 Cync 账户。
+- 任何您想添加到 Home Assistant 的设备，必须先通过 Cync 应用进行设置。
+- 您的 Cync 账户中至少需要设置一台通过 Wi-Fi 连接的设备。
+  - 较旧的、仅支持蓝牙的 Cync 设备，如果没有 Cync 网桥设备，可能无法被集成识别。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: Your Cync account's email address
+    description: 您的 Cync 账户的电子邮箱地址
 Password:
-    description: Your Cync account's password
+    description: 您的 Cync 账户的密码
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Cync** integration provides the following entities.
+**Cync** 集成提供以下实体（entity）。
 
-### Lights
+### 灯光
 
-- Supported operations:
-  - On/Off
-  - Brightness*
-  - Color temperature*
-  - RGB color*
+- 支持的操作：
+  - 开/关
+  - 亮度*
+  - 色温*
+  - RGB 颜色*
 
-*If supported by device.
+*如果设备支持。
 
-## Known limitations
+## 已知限制
 
-- The following lighting features are not yet supported:
-  - Dynamic effects
-  - Light shows
-  - Music shows
-  - LED strip segment control
-- Cync servers only allow one instance of your account to connect at a time. If you open the Cync app while Home Assistant is running, the integration will briefly lose its connection. It will automatically reconnect after a 10 second waiting period.
+- 以下灯光功能尚不支持：
+  - 动态效果
+  - 灯光秀
+  - 音乐秀
+  - LED 灯带分段控制
+- Cync 服务器一次只允许一个账户实例连接。如果在 Home Assistant 运行时打开 Cync 应用，集成将短暂失去连接。它会在 10 秒的等待期后自动重新连接。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

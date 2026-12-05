@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to set up Egardia / Woonveilig within Home Assistant.
+description: 在 Home Assistant 中设置 Egardia / Woonveilig 的说明。
 ha_release: 0.65
 ha_domain: egardia
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Egardia** {% term integration %} enables the ability to control an [Egardia](https://egardia.com/)/[Woonveilig](https://woonveilig.nl) control panel. These alarm panels are known under different brand names across the world, including Woonveilig in the Netherlands. This was tested on the WL-1716, GATE-01, GATE-02 and GATE-03 versions of the Egardia/Woonveilig platform. Not only will you integrate your alarm control panel, supported sensors (door contacts at this moment) will be added automatically.
+**Egardia** {% term integration %} 集成可以控制 [Egardia](https://egardia.com/)/[Woonveilig](https://woonveilig.nl) 控制面板。这些报警面板在全球以不同的品牌名称销售，包括荷兰的 Woonveilig。此集成已在 Egardia/Woonveilig 平台的 WL-1716、GATE-01、GATE-02 和 GATE-03 版本上测试过。您不仅可以集成报警控制面板，受支持的传感器（目前为门磁）也会自动添加。
 
-You will need to know the IP of your alarm panel on your local network. Test if you can log in to the panel by browsing to the IP address and log in using your Egardia/Woonveilig account.
+您需要知道报警面板在本地网络中的 IP 地址。通过浏览器访问该 IP 地址并使用您的 Egardia/Woonveilig 账户登录，测试是否可以登录面板。
 
-## Basic configuration
+## 基本配置
 
-To enable the {% term integration %} with your alarm panel, add the following lines to your {% term "`configuration.yaml`" %} file.
+要在报警面板上启用 {% term integration %} 集成，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
  ```yaml
@@ -26,77 +26,77 @@ To enable the {% term integration %} with your alarm panel, add the following li
 
 {% configuration %}
 host:
-  description: The local IP address of the Egardia/Woonveilig alarm panel.
+  description: Egardia/Woonveilig 报警面板的本地 IP 地址。
   required: true
   type: string
 username:
-  description: Username for the Egardia/Woonveilig account.
+  description: Egardia/Woonveilig 账户的用户名。
   required: true
   type: string
 password:
-  description: Password for Egardia/Woonveilig account.
+  description: Egardia/Woonveilig 账户的密码。
   required: true
   type: string
 version:
-  description: The version of the Egardia system. `GATE-01`, `GATE-02` and `GATE-03` are currently supported.
+  description: Egardia 系统的版本。目前支持 `GATE-01`、`GATE-02` 和 `GATE-03`。
   required: false
   type: string
   default: "GATE-01"
 port:
-  description: The port of the alarm panel.
+  description: 报警面板的端口。
   required: false
   type: integer
   default: 80
 report_server_enabled:
-  description: Enable reporting by server.
+  description: 启用通过服务器进行报告。
   required: false
   type: string
   default: false
 report_server_port:
-  description:  Port of the Egardia server.
+  description:  Egardia 服务器的端口。
   required: false
   type: integer
   default: 52010
 report_server_codes:
-  description: Map of list of codes for the different states.
+  description: 不同状态对应代码列表的映射。
   required: false
   type: map
   keys:
     arm:
-      description: List of codes for the 'arm' state.
+      description: “布防（arm）”状态的代码列表。
       required: false
       type: list
     disarm:
-      description: List of codes for the 'disarm' state.
+      description: “撤防（disarm）”状态的代码列表。
       required: false
       type: list
     armhome:
-      description: List of codes for the 'armhome' state.
+      description: “在家布防（armhome）”状态的代码列表。
       required: false
       type: list
     triggered:
-      description: List of codes for the 'triggered' state.
+      description: “触发（triggered）”状态的代码列表。
       required: false
       type: list
     ignore:
-      description: List of codes that will be ignored.
+      description: 将被忽略的代码列表。
       required: false
       type: list
 {% endconfiguration %}
 
-Note that this basic configuration will only enable you to read the armed/armed away/disarmed status of your alarm and will **not** update the status if the alarm is triggered. This is because of how Egardia built their system. The alarm triggers normally go through their servers.
-You can change this, however, using the following procedure. This is a more advanced (and more useful) configuration.
+请注意，此基本配置只能让您读取报警的布防/外出布防/撤防状态，并且在报警被触发时**不会**更新状态。这是由于 Egardia 构建其系统的方式所致。报警触发通常通过他们的服务器进行。
+不过，您可以使用以下步骤来改变这一点。这是一种更高级（也更有用）的配置。
 
 {% note %}
-There seem to be multiple versions of software running on GATE-02 devices; we have received reports from GATE-02 users who successfully run this package in GATE-02 mode. Others have reported they needed to specify GATE-03 as their version to integrate their GATE-02.
+GATE-02 设备上似乎运行着多个软件版本；我们收到过 GATE-02 用户的报告，他们在 GATE-02 模式下成功运行了此软件包。也有用户报告说，他们需要将版本指定为 GATE-03 才能集成他们的 GATE-02。
 {% endnote %}
 
-## Advanced configuration
+## 高级配置
 
-1. Log in to your alarm system's control panel. You will need to access http://[IP of your control panel]. You know this already since you need it in the basic configuration from above. Log in to the control panel with your Egardia/Woonveilig username and password.
-2. Once logged in, go to *System Settings*, *Report* and change the Server Address for your primary server to the IP or hostname of your Home Assistant machine. You can leave the port number set to 52010 or change it to anything you like. **Make sure to change the settings of the primary server otherwise the messages will not come through. Note that this will limit (or fully stop) the number of alarm messages you will get through Egardia's / Woonveilig services.** Maybe, that is just what you want. Make sure to save your settings by selecting 'OK'. **If the system support XMPP, disable XMPP by invalidating the configuration in the XMPP menu (for example by changing the username). This is required for recent firmwares of the GATE-03 system as it does not use the Reporting server at all in the case of a valid XMPP configuration.**
-3. The Egardia integration relies on capturing the status codes that your alarm emits when something happens (status change or trigger). These codes will be unique for every situation, that is, the code emitted by the alarm when a sensor is triggered is unique to that sensor. Also, if you have multiple users or remotes, each remote has unique codes that are emitted by the alarm when status is changed using that remote or by that user. For the Egardia integration to work correctly you will need to capture the codes. To do this, on your Home Assistant machine run `$ sudo python3 egardiaserver.py`. Refer to the [python-egardia repository](https://github.com/jeroenterheerdt/python-egardia) for detailed documentation on parameters. This will receive status codes from your alarm control panel and display them. Record the codes shown as well as the status they relate to (see step 4 below). Make sure to change the status of your alarm to all states (disarm, arm, home) by all means possible (all users, remotes, web login, app) as well as trigger the alarm in all ways possible to get 100% coverage of all the codes the alarm system generates. You will need to run this script once and stop it once you have captured all the possible codes. Also, if you ever add users, remotes or sensors to your alarm system, make sure to re-run the script to capture the extra codes so you can update your configuration (see step 4 below). **For comfort, before triggering the alarm it might be good to disable the siren temporarily (can be done in Panel Settings).**
-4. Once you have the codes, update your {% term "`configuration.yaml`" %}:
+1. 登录到您的报警系统控制面板。您需要访问 http://[控制面板的 IP 地址]。由于上面的基本配置中已经用到，您应该已经知道这个地址了。使用您的 Egardia/Woonveilig 用户名和密码登录控制面板。
+2. 登录后，进入 *System Settings*（系统设置）、*Report*（报告），并将主服务器的服务器地址更改为您的 Home Assistant 机器的 IP 或主机名。您可以将端口号保持为 52010，也可以更改为您喜欢的任何端口。**请务必更改主服务器的设置，否则消息将无法送达。请注意，这将限制（或完全停止）您通过 Egardia / Woonveilig 服务接收的报警消息数量。** 也许这正是您想要的。请确保通过选择“OK”保存您的设置。**如果系统支持 XMPP，请通过使 XMPP 菜单中的配置失效来禁用 XMPP（例如通过更改用户名）。对于 GATE-03 系统的较新固件，这是必需的，因为当 XMPP 配置有效时，它完全不会使用报告服务器。**
+3. Egardia 集成依赖于捕获报警在发生事件（状态变化或触发）时发出的状态代码。这些代码对于每种情况都是唯一的，也就是说，报警在某个传感器被触发时发出的代码是该传感器独有的。此外，如果您有多个用户或遥控器，每个遥控器都有唯一的代码，当使用该遥控器或由该用户更改状态时，报警会发出这些代码。为了使 Egardia 集成正常工作，您需要捕获这些代码。为此，请在您的 Home Assistant 机器上运行 `$ sudo python3 egardiaserver.py`。有关参数的详细文档，请参阅 [python-egardia 仓库](https://github.com/jeroenterheerdt/python-egardia)。此脚本将从您的报警控制面板接收状态代码并显示它们。记录显示的代码及其对应的状态（参见下面的第 4 步）。请确保通过所有可能的方式（所有用户、遥控器、网页登录、应用）将报警状态更改为所有状态（撤防、布防、在家），并以所有可能的方式触发报警，以获得报警系统生成的所有代码的 100% 覆盖。您需要运行此脚本一次，并在捕获所有可能的代码后停止它。此外，如果您以后向报警系统添加用户、遥控器或传感器，请务必重新运行脚本以捕获额外的代码，以便更新您的配置（参见下面的第 4 步）。**为方便起见，在触发报警之前，最好暂时禁用警笛（可以在面板设置中完成）。**
+4. 获得代码后，更新您的 {% term "`configuration.yaml`" %}：
    ```yaml
    # Example configuration.yaml entry
    egardia:
@@ -112,10 +112,10 @@ There seem to be multiple versions of software running on GATE-02 devices; we ha
        triggered: XXXXXXXXXXXXXXXX, XXXXXXXXXXXXXXXX, XXXXXXXXXXXXXXXX
        ignore: XXXXXXXXXXXXXXXX
    ```
-Note that for all code groups (*arm*,*disarm*, etc) multiple codes can be entered since each sensor triggers with a different code and each user of the system has its own arm and disarm codes. Also note that your system will do regular system checks which will be reported as well. Since Home Assistant provides no way of handling them properly, you can enter those codes as *ignore* (again, multiple codes can be used here). The egardia integration will ignore these codes and continue returning the old status if it receives any of the codes that are listed as ignore. This is useful for example when you have armed your alarm at night: normally a system check will occur at least once during the night and if that code is not specified anywhere Home Assistant will set the status of the alarm to its default, which is unarmed. This is in fact wrong. Listing the code as ignore changes this behavior and Home Assistant will continue to show the status the alarm is in (disarm, arm, home, triggered) even when system checks occur.
-5. Test your setup and enjoy. The integration will update if the alarm status changes, including triggers. You can use this to build your own automations and send notifications as you wish. *Note*: previous versions required a separate egardiaserver to be set up. This is no longer necessary and corresponding system services can be removed (using systemctl).
+请注意，对于所有代码组（*arm*、*disarm* 等），可以输入多个代码，因为每个传感器触发时使用不同的代码，并且系统的每个用户都有自己的布防和撤防代码。另请注意，您的系统会进行定期系统检查，这些也会被报告。由于 Home Assistant 没有提供妥善处理它们的方法，您可以将这些代码输入为 *ignore*（同样，这里可以使用多个代码）。如果 egardia 集成收到任何被列为 ignore 的代码，它将忽略这些代码并继续返回旧状态。这在例如您在夜间布防报警时非常有用：通常在夜间至少会发生一次系统检查，如果该代码未在任何地方指定，Home Assistant 会将报警状态设置为其默认值，即未布防。这实际上是错误的。将该代码列为 ignore 会改变这种行为，Home Assistant 将继续显示报警所处的状态（撤防、布防、在家、触发），即使发生系统检查也是如此。
+5. 测试您的设置并享受吧。当报警状态发生变化（包括触发）时，集成将会更新。您可以使用它来构建自己的自动化并按需发送通知。*注意*：以前的版本需要单独设置 egardiaserver。现在已不再需要，可以删除相应的系统服务（使用 systemctl）。
 
-## Binary sensor
+## 二进制传感器
 
-The `egardia` platform allows you to get data from your [Egardia](https://www.egardia.com)/[Woonveilig](https://www.woonveilig.nl) binary sensors from within Home Assistant.
-Currently only door contacts are supported. IR sensors are not supported and will probably never be since their status cannot be read outside of the alarm control panel. Smoke sensors and others might be added but currently are not supported.
+`egardia` 平台允许您在 Home Assistant 中从 [Egardia](https://www.egardia.com)/[Woonveilig](https://www.woonveilig.nl) 二进制传感器获取数据。
+目前仅支持门磁。不支持红外传感器，并且可能永远不会支持，因为其状态无法在报警控制面板之外读取。烟雾传感器和其他传感器可能会被添加，但目前不受支持。

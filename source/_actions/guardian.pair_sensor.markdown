@@ -1,43 +1,43 @@
 ---
-title: "Pair sensor"
+title: "配对传感器"
 action: guardian.pair_sensor
 domain: guardian
-description: "Adds a new paired sensor to the valve controller."
+description: "将新的已配对传感器添加到阀门控制器。"
 related_actions:
   - guardian.unpair_sensor
   - guardian.upgrade_firmware
 ---
 
-The **Elexa Guardian: Pair sensor** action adds a new paired sensor to a Guardian valve controller.
+**Elexa Guardian: 配对传感器** 动作会将新的已配对传感器添加到 Guardian 阀门控制器。
 
-This is handy when you want to add a leak sensor from an automation or a script instead of pairing it by hand, for example as part of a setup routine when you install a new sensor.
+当您想通过自动化或脚本添加漏水传感器，而不是手动配对时，此功能非常实用，例如在安装新传感器时作为设置流程的一部分。
 
 {% include actions/ui_header.md %}
 
-To pair a sensor from an automation or a script:
+要通过自动化或脚本配对传感器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elexa Guardian: Pair sensor**.
-6. Select the **Valve controller** to add the sensor to, and enter the sensor **UID**.
-7. Select **Save**.
-This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. You select the valve controller through the **Valve controller** option instead.
-### Options in the UI
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Elexa Guardian: 配对传感器**。
+6. 选择要添加传感器的 **阀门控制器**，并输入传感器的 **UID**。
+7. 选择 **保存**。
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、实体或标签。您需要通过 **阀门控制器** 选项来选择阀门控制器。
+### 用户界面中的选项
 
 {% options_ui %}
 Valve controller:
-  description: The valve controller to add the sensor to.
+  description: 要添加传感器的阀门控制器。
   required: true
 UID:
-  description: The unique device ID printed on the bottom of the sensor.
+  description: 印在传感器底部的唯一设备 ID。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `guardian.pair_sensor`. A basic example looks like this:
+在 YAML 中，此动作引用为 `guardian.pair_sensor`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,19 +47,19 @@ action: |
     uid: "5410EC688BCF"
 {% endexample %}
 
-This pairs the sensor with the given UID to the selected valve controller.
+这会将具有给定 UID 的传感器与所选的阀门控制器配对。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the valve controller device to add the sensor to.
+    要添加传感器的阀门控制器设备的 ID。
   required: true
   type: string
 uid:
   description: >
-    The unique device ID printed on the bottom of the sensor.
+    印在传感器底部的唯一设备 ID。
   required: true
   type: string
 {% endoptions_yaml %}

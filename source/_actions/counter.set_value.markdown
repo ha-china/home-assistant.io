@@ -1,39 +1,39 @@
 ---
-title: "Set counter value"
+title: "设置计数器数值"
 action: counter.set_value
 domain: counter
-description: "Sets a counter to a specific value."
+description: "将计数器设置为特定数值。"
 related_actions:
   - counter.increment
   - counter.decrement
   - counter.reset
 ---
 
-Use this action to set a counter to a specific value, instead of stepping it up or down. This is handy when you know the exact number you want, for example to restock a supplies counter after you buy a new pack.
+使用此动作将计数器设置为特定数值，而不是逐步递增或递减。当您确切知道想要的数字时，这非常方便，例如在购买新的一包之后补充用品计数器的数量。
 
 {% include actions/ui_header.md %}
 
-To set a counter to a specific value from an automation or a script:
+要从自动化或脚本中将计数器设置为特定数值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the counter you want to set.
-6. From the actions shown for that target, under **Counter**, select **Set counter value**.
-7. Set the **Value** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要设置的计数器。
+6. 在该目标显示的动作中，在 **Counter** 下，选择 **Set counter value**。
+7. 设置您想要应用的 **Value**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Value:
-  description: The value to set the counter to. Must be a whole number. Negative numbers are allowed.
+  description: 要为计数器设置的数值。必须是整数。允许负数。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `counter.set_value`. A basic example looks like this:
+在 YAML 中，此动作称为 `counter.set_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,37 +44,37 @@ action: |
     value: 12
 {% endexample %}
 
-This sets `counter.paper_towels` to 12.
+这会将 `counter.paper_towels` 设置为 12。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 value:
-  description: The value to set the counter to. Must be a whole number. Negative numbers are allowed.
+  description: 要为计数器设置的数值。必须是整数。允许负数。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 需要了解的内容
 
-- The value must be a whole number. Negative numbers, like `-5`, are allowed.
-- The value must be a multiple of the counter's step size, and within the configured minimum and maximum. If it isn't, the action fails.
+- 数值必须是整数。允许负数，例如 `-5`。
+- 数值必须是计数器步长的倍数，并且在配置的最小值和最大值范围内。否则，该动作将失败。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: restock a supplies counter
+### 自动化：补充用品计数器
 
-Set a counter to a known amount when you restock, for example to reset a paper towel count after buying a new pack.
+在补充库存时将计数器设置为已知数量，例如在购买新的一包后重置纸巾计数。
 
-- **Trigger**: State changed
-  - **Entity**: Paper towels restocked helper
-- **Action**: Counter: Set counter value
-  - **Target**: Paper towels
-  - **Value**: `12`
+- **触发器**：状态已改变
+  - **实体**：Paper towels restocked 辅助元素
+- **动作**：Counter: Set counter value
+  - **目标**：Paper towels
+  - **数值**：`12`
 
 {% details "Show example YAML" %}
 

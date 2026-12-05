@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate EBox data usage within Home Assistant.
+description: 在 Home Assistant 中集成 EBox 数据使用量的说明。
 ha_release: 0.39
 ha_domain: ebox
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Integrate your [EBox](https://client.ebox.ca/) account information into Home Assistant.
+将您的 [EBox](https://client.ebox.ca/) 账户信息集成到 Home Assistant 中。
 
-## Configuration
+## 配置
 
-To use your EBox sensor in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 EBox 传感器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -28,45 +28,45 @@ sensor:
 
 {% configuration %}
 username:
-  description: Your EBox username.
+  description: 您的 EBox 用户名。
   required: true
   type: string
 password:
-  description: Your EBox password.
+  description: 您的 EBox 密码。
   required: true
   type: string
 name:
-  description: The name of the sensor.
+  description: 传感器的名称。
   required: false
   default: EBox
   type: string
 monitored_variables:
-  description: Variables to monitor.
+  description: 要监控的变量。
   required: true
   type: list
   keys:
     before_offpeak_download:
-      description: Download before offpeak usage
+      description: 非高峰时段前的下载量
     before_offpeak_upload:
-      description: Upload before offpeak usage
+      description: 非高峰时段前的上传量
     before_offpeak_total:
-      description: Total before offpeak usage
+      description: 非高峰时段前的总用量
     offpeak_download:
-      description: Download offpeak usage
+      description: 非高峰时段下载量
     offpeak_upload:
-      description: Upload offpeak usage
+      description: 非高峰时段上传量
     offpeak_total:
-      description: Total offpeak usage
+      description: 非高峰时段总用量
     download:
-      description: Download usage
+      description: 下载量
     upload:
-      description: Upload usage
+      description: 上传量
     total:
-      description: Total usage
+      description: 总用量
     balance:
-      description: Account balance
+      description: 账户余额
     limit:
-      description: Limit usage
+      description: 用量限制
     usage:
-      description: Percent usage
+      description: 用量百分比
 {% endconfiguration %}

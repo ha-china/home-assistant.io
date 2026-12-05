@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Cambridge Audio Receivers into Home Assistant.
+description: 如何将 Cambridge Audio 接收机集成到 Home Assistant 的说明。
 ha_release: '2024.10'
 ha_domain: cambridge_audio
 ---
 
-The **Cambridge Audio** {% term integration %} allows you to control all receivers and streamers that support the [StreamMagic](https://www.cambridgeaudio.com/usa/en/products/streammagic) app.
+**Cambridge Audio** {% term integration %} 允许您控制所有支持 [StreamMagic](https://www.cambridgeaudio.com/usa/en/products/streammagic) 应用的接收机和流媒体播放器。
 
-The integration automatically discovers all enabled zones and sources. Each zone is added as a media player device with the enabled sources available as inputs. Media information and controls (such as play, pause, skip) are supported if the selected source reports it. The integration allows you to navigate presets, control streaming (Spotify, Tidal, Qobuz), and play radio stations all from your Home Assistant dashboard.
+该集成会自动发现所有已启用的区域（zone）和音源。每个区域都会作为一个媒体播放器设备添加，已启用的音源将作为输入源提供。如果所选音源支持，则支持媒体信息和控制功能（如播放、暂停、跳过）。该集成允许您在 Home Assistant 仪表盘中浏览预设、控制流媒体（Spotify、Tidal、Qobuz）以及播放电台。
 
-## Supported devices
+## 支持的设备
 
-This integration allows you to connect the following devices:
+此集成允许您连接以下设备：
 
 - Cambridge Audio Evo One
 - Cambridge Audio Evo 75
@@ -26,58 +26,57 @@ This integration allows you to connect the following devices:
 - Cambridge Audio EXN100
 - Cambridge Audio Edge NQ
 
-Older, RS-232 serial-based amplifiers like the [CXA series](https://www.cambridgeaudio.com/usa/en/products/hi-fi/cx-series-2/cxa81)
-use a different protocol and are not currently supported.
+较旧的基于 RS-232 串口的功放（如 [CXA 系列](https://www.cambridgeaudio.com/usa/en/products/hi-fi/cx-series-2/cxa81)）使用不同的协议，目前不受支持。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The IP address of your device can be found by navigating to the device on the [StreamMagic app](https://www.cambridgeaudio.com/usa/en/products/streammagic) and selecting `Settings` → `IP address`.
+  description: 您设备的 IP 地址可以在 [StreamMagic 应用](https://www.cambridgeaudio.com/usa/en/products/streammagic)中找到该设备，然后选择 `Settings` → `IP address` 来查看。
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-Cambridge Audio devices push data directly to Home Assistant, enabling immediate updates for device state changes, media information, and playback status.
+Cambridge Audio 设备会直接向 Home Assistant 推送数据，从而在设备状态变化、媒体信息和播放状态更新时实现即时更新。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Available configuration entities
+## 可用的配置实体
 
-The integration provides a few entities to configure the device settings. The following entities are supported:
+该集成提供了一些用于配置设备设置的实体。支持以下实体：
 
-- Display brightness
-- Pre-Amp
-- Early update
-- Audio output (Speaker select)
-- Control Bus mode
-- Room correction
-- Volume limit
-- Equalizer state
+- 显示屏亮度
+- 前级（Pre-Amp）
+- 提前更新
+- 音频输出（扬声器选择）
+- 控制总线（Control Bus）模式
+- 房间校正
+- 音量限制
+- 均衡器状态
 
-### Pre-Amp
+### 前级（Pre-Amp）
 
-When Pre-Amp mode is enabled, Home Assistant can control the output volume of your device.
+启用前级模式后，Home Assistant 可以控制设备的输出音量。
 
-### Control Bus
+### 控制总线（Control Bus）
 
-When Control Bus mode is enabled, Home Assistant can control the output volume of your power amplifier when it is connected to a Cambridge Audio network player using the Control Bus interface. In this case, Pre-Amp mode can be disabled. The network player will send the signal at full volume to the power amplifier, and the power amplifier's volume can be controlled using the volume up and down controls. The Control Bus does not support setting the volume to a certain value; it can only increase and decrease the current volume.
+启用控制总线模式后，当您的后级功放通过控制总线接口连接到 Cambridge Audio 网络播放器时，Home Assistant 可以控制其输出音量。在这种情况下，可以禁用前级模式。网络播放器会以全音量向后级功放发送信号，后级功放的音量可以通过音量增大和减小控件进行控制。控制总线不支持将音量设置为特定值，只能增大或减小当前音量。
 
-### Equalizer
+### 均衡器
 
-If your device supports it, Home Assistant can enable or disable the equalizer.
+如果您的设备支持，Home Assistant 可以启用或禁用均衡器。
 
-## Playing media
+## 播放媒体
 
-Cambridge Audio supports playing a variety of formats using the `media_player.play_media` action.
+Cambridge Audio 支持使用 `media_player.play_media` 动作播放多种格式。
 
-### Examples:
+### 示例：
 
-Cambridge Audio can recall any stored presets saved on the device. An example action using a preset:
+Cambridge Audio 可以调用设备上保存的任何预设。使用预设的动作示例：
 
 ```yaml
 action: media_player.play_media
@@ -88,7 +87,7 @@ data:
   media_content_id: "1"
 ```
 
-An example action using an Airable radio ID:
+使用 Airable 电台 ID 的动作示例：
 
 ```yaml
 action: media_player.play_media
@@ -99,7 +98,7 @@ data:
   media_content_id: "12345678"
 ```
 
-An example action using an internet radio url:
+使用网络电台 URL 的动作示例：
 
 ```yaml
 action: media_player.play_media
@@ -110,29 +109,28 @@ data:
   media_content_id: "https://example.com/internet-radio/station_abcd.mp3"
 ```
 
-## Browsing media
+## 浏览媒体
 
-The Cambridge Audio integration allows you to browse saved presets from your dashboard.
-All stored presets will be categorized into playlists, artists, and tracks.
+Cambridge Audio 集成允许您从仪表盘中浏览已保存的预设。
+所有已保存的预设将按播放列表、艺术家和曲目进行分类。
 
-## Troubleshooting
+## 故障排除
 
-### The buttons to skip, shuffle, and repeat the track are missing
+### 缺少跳过、随机播放和重复播放曲目的按钮
 
-Control functionality depends on the source / service that is currently selected.
-The interface automatically sets which controls are available depending on which source is selected.
+控制功能取决于当前选择的音源/服务。
+界面会根据所选音源自动设置可用的控件。
 
-### The ability to change volume is missing
+### 缺少音量调节功能
 
-Volume control is supported only on all-in-one amplifiers, streamers in Pre-Amp mode, or streamers connected to an amplifier via the Control Bus interface.
-If you do not see volume controls, your device is likely not configured to use Pre-Amp mode, or the Control Bus feature is not activated.
-To check and adjust these settings:
+只有一体式功放、处于前级模式的流媒体播放器，或通过控制总线接口连接到功放的流媒体播放器才支持音量控制。
+如果您没有看到音量控件，则您的设备可能未配置为使用前级模式，或者控制总线功能未启用。
+要检查并调整这些设置：
 
-- In a web browser, go to the IP address of your device, or open the StreamMagic app, or open the device in Home Assistant.
-- In the settings, set **Pre-Amp** to **On**, or set **Control Bus mode** to **Amplifier**.
+- 在网页浏览器中，访问您设备的 IP 地址，或打开 StreamMagic 应用，或在 Home Assistant 中打开该设备。
+- 在设置中，将 **Pre-Amp** 设置为 **On**，或将 **Control Bus mode** 设置为 **Amplifier**。
 
-### Turning on the device doesn't work from Home Assistant
+### 无法从 Home Assistant 打开设备
 
-Cambridge Audio devices come with ECO mode enabled by default, which disables the network interface when
-the device is powered down. This can be changed by navigating to the IP address of the device in a web browser,
-or selecting settings in the StreamMagic app and setting **Standby Mode** to **Network standby**.
+Cambridge Audio 设备默认启用 ECO 模式，该模式会在设备断电时禁用网络接口。
+可以通过在网页浏览器中访问设备的 IP 地址，或在 StreamMagic 应用中选择设置并将 **Standby Mode** 设置为 **Network standby** 来更改此设置。

@@ -1,36 +1,36 @@
 ---
-title: "Snapshot"
+title: "快照"
 action: snapcast.snapshot
 domain: snapcast
-description: "Takes a snapshot of what is currently playing on one or more Snapcast speakers."
+description: "对一个或多个 Snapcast 扬声器当前正在播放的内容进行快照。"
 related_actions:
   - snapcast.restore
   - snapcast.set_latency
 ---
 
-The **Snapcast: Snapshot** action saves the current playback state of one or more Snapcast speakers, so you can return to it later with [Restore](/actions/snapcast.restore/).
+**Snapcast: Snapshot**（快照）动作会保存一个或多个 Snapcast 扬声器当前的播放状态，以便你之后可以通过 [Restore](/actions/snapcast.restore/)（恢复）返回到该状态。
 
-This pair is handy when you want to interrupt playback for a doorbell or a notification sound and then pick up right where you left off.
+当你想因为门铃或通知声音而中断播放，然后从上次中断的地方继续播放时，这一对动作非常实用。
 
 {% include actions/ui_header.md %}
 
-To take a snapshot from an automation or a script:
+要在自动化或脚本中创建快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Snapcast speakers you want to snapshot.
-6. From the actions shown for that target, under **Snapcast**, select **Snapshot**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当……时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择你想要创建快照的 Snapcast 扬声器。
+6. 在该目标显示的动作中，在 **Snapcast** 下，选择 **Snapshot**（快照）。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `snapcast.snapshot`. A basic example looks like this:
+在 YAML 中，此动作写作 `snapcast.snapshot`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,11 +39,11 @@ action: |
     entity_id: media_player.snapcast_living_room
 {% endexample %}
 
-This saves the current playback state of the selected speaker.
+这会保存所选扬声器当前的播放状态。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/targets.md domain="media_player" %}
 
@@ -51,16 +51,16 @@ This action has no additional options in YAML.
 
 {% include actions/more_examples.md %}
 
-### Automation: pause for a doorbell and resume afterwards
+### 自动化：门铃响时暂停并在之后恢复播放
 
-When the doorbell rings, snapshot the speakers, play a chime, then restore playback.
+当门铃响起时，对扬声器创建快照、播放提示音，然后恢复播放。
 
-- **Trigger**: State changed
-  - **Entity**: Doorbell sensor
-  - **To**: On
-- **Action**: Snapcast: Snapshot, play the chime, then Snapcast: Restore
+- **触发器**：状态改变
+  - **实体**：门铃传感器
+  - **到**：On
+- **动作**：Snapcast: Snapshot，播放提示音，然后 Snapcast: Restore
 
-{% details "YAML example for snapshot and restore around a doorbell chime" %}
+{% details "门铃提示音前后创建快照和恢复的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,39 +1,39 @@
 ---
-title: "Set light brightness tracked state"
+title: "设置灯光亮度跟踪状态"
 action: bond.set_light_brightness_tracked_state
 domain: bond
-description: "Updates the brightness Home Assistant believes a Bond light is set to."
+description: "更新 Home Assistant 所认为的 Bond 灯光当前亮度。"
 related_actions:
   - bond.set_light_power_tracked_state
   - bond.set_fan_speed_tracked_state
   - bond.set_switch_power_tracked_state
 ---
 
-Use this action to tell Home Assistant what brightness a Bond light is actually set to, without sending any signal to the light. Bond controls many devices over one-way radio, so it cannot always sense their real state. If the tracked brightness drifts out of sync with the light, this action corrects it.
+使用此动作告诉 Home Assistant 一盏 Bond 灯光实际设置的亮度，而不会向灯光发送任何信号。Bond 通过单向无线电控制许多设备，因此它无法总是感知设备的真实状态。如果跟踪的亮度与灯光实际状态不同步，此动作可以纠正它。
 
 {% include actions/ui_header.md %}
 
-To set the tracked light brightness from an automation or a script:
+要从自动化或脚本中设置跟踪的灯光亮度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Bond: Set light brightness tracked state**.
-6. In **Entity**, select the light you want to control.
-7. Set the **Brightness** to the value the light is actually at, from 0 to 255.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Bond: Set light brightness tracked state**。
+6. 在 **Entity** 中，选择您想要控制的灯光。
+7. 将 **Brightness** 设置为灯光实际所处的值，范围为 0 到 255。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Brightness:
-  description: "The brightness the light is actually set to, from 0 (off) to 255 (full brightness)."
+  description: "灯光实际设置的亮度，从 0（关闭）到 255（全亮度）。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bond.set_light_brightness_tracked_state`. A basic example looks like this:
+在 YAML 中，此动作引用为 `bond.set_light_brightness_tracked_state`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,33 +44,33 @@ action: |
     brightness: 128
 {% endexample %}
 
-This tells Home Assistant that `light.living_room_lights` is at half brightness.
+这告诉 Home Assistant `light.living_room_lights` 处于半亮度状态。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 brightness:
-  description: "The brightness the light is actually set to, from 0 (off) to 255 (full brightness)."
+  description: "灯光实际设置的亮度，从 0（关闭）到 255（全亮度）。"
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="light" entity_type="Bond light" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one light. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在界面中，此动作使用 **Entity** 字段而不是目标。在那里，您可以选择一盏灯光。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Edit in YAML**。
 
-## Good to know
+## 了解更多
 
-- This action only updates the tracked state. It does not send a signal to the light, so the light stays exactly as it is.
-- Brightness is on a 0 to 255 scale, where 255 is full brightness. To also correct whether the light is on or off, use [Set light power tracked state](/actions/bond.set_light_power_tracked_state/).
+- 此动作仅更新跟踪状态。它不会向灯光发送信号，因此灯光保持原样。
+- 亮度范围为 0 到 255，其中 255 为全亮度。若还要纠正灯光的开或关状态，请使用 [Set light power tracked state](/actions/bond.set_light_power_tracked_state/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: resync the light brightness after using the remote
+### 自动化：使用遥控器后重新同步灯光亮度
 
-Use this automation when a physical remote tells Home Assistant the light was dimmed, so the tracked brightness matches reality.
+当物理遥控器告诉 Home Assistant 灯光被调暗时，使用此自动化，使跟踪的亮度与实际情况一致。
 
 - **Trigger**: State changed
   - **Entity**: Light remote button sensor

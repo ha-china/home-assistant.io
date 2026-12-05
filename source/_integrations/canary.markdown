@@ -1,41 +1,41 @@
 ---
-description: Instructions on how to integrate your Canary devices into Home Assistant.
+description: 将您的 Canary 设备集成到 Home Assistant 的说明。
 ha_release: '0.60'
 ha_domain: canary
 ---
 
-The **Canary** {% term integration %} allows you to integrate your [Canary](https://canary.is) devices in Home Assistant.
+**Canary** {% term integration %} 允许您将 [Canary](https://canary.is) 设备集成到 Home Assistant 中。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Alarm
-- [Camera](#camera)
-- [Sensor](#sensor)
+- 报警
+- [摄像头](#camera)
+- [传感器](#sensor)
 
 {% include integrations/config_flow.md %}
 
-Once loaded, your front end will have the following entities:
+加载后，您的前端将拥有以下实体：
 
-- A camera image triggered by motion for each camera.
-- An alarm control panel for each location.
-- A sensor per camera that reports temperature.
-- A sensor per camera that reports humidity.
-- A sensor per camera that reports air quality.
+- 每个摄像头一个由移动触发的摄像头图像。
+- 每个位置一个报警控制面板。
+- 每个摄像头一个报告温度的传感器。
+- 每个摄像头一个报告湿度的传感器。
+- 每个摄像头一个报告空气质量的传感器。
 
-## Camera
+## 摄像头
 
-The `canary` camera platform allows you to watch the live stream of your [Canary](https://canary.is) camera in Home Assistant. This requires the [`ffmpeg` integration](/integrations/ffmpeg/) to be already configured.
+`canary` 摄像头平台允许您在 Home Assistant 中观看 [Canary](https://canary.is) 摄像头的实时视频流。这需要已配置 [`ffmpeg` 集成](/integrations/ffmpeg/)。
 
-Once you have [Canary integration](/integrations/canary/) setup, your [Canary](https://canary.is) camera(s) should show up automatically.
+设置好 [Canary 集成](/integrations/canary/)后，您的 [Canary](https://canary.is) 摄像头应会自动显示。
 
-## Sensor
+## 传感器
 
-The `canary` sensor platform allows you to integrate the sensors of your [Canary](https://canary.is) devices in Home Assistant.
+`canary` 传感器平台允许您将 [Canary](https://canary.is) 设备的传感器集成到 Home Assistant 中。
 
-To add `canary` sensors to your installation, follow instructions above.
+要将 `canary` 传感器添加到您的安装中，请按照上述说明操作。
 
-Once loaded, you will see following sensors:
+加载后，您将看到以下传感器：
 
-- A sensor per camera that reports temperature.
-- A sensor per camera that reports humidity.
-- A sensor per camera that reports air quality.
+- 每个摄像头一个报告温度的传感器。
+- 每个摄像头一个报告湿度的传感器。
+- 每个摄像头一个报告空气质量的传感器。

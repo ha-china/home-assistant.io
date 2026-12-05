@@ -1,72 +1,72 @@
 ---
-title: "Set lock user"
+title: "设置门锁用户"
 action: matter.set_lock_user
 domain: matter
-description: "Creates or updates a user on a Matter lock."
+description: "在 Matter 门锁上创建或更新用户。"
 related_actions:
   - matter.clear_lock_user
   - matter.get_lock_users
   - matter.set_lock_credential
 ---
 
-Use this action to create or update a user on a Matter lock. A user is a person who can unlock the lock, and each user can have one or more credentials, such as a PIN code or an RFID tag.
+使用此动作在 Matter 门锁上创建或更新用户。用户是能够解锁门锁的人，每个用户可以拥有一个或多个凭证，例如 PIN 码或 RFID 标签。
 
-If you leave the user index empty, the lock automatically assigns the next available slot.
+如果将用户索引留空，门锁会自动分配下一个可用的槽位。
 
-Your lock must support the Matter Door Lock cluster user management features for this action to work. Use the [Get lock info](/actions/matter.get_lock_info/) action to check what your lock supports.
+您的门锁必须支持 Matter 门锁集群（Door Lock cluster）的用户管理功能，此动作才能正常工作。请使用[获取门锁信息](/actions/matter.get_lock_info/)动作来查看您的门锁支持哪些功能。
 
 {% include actions/ui_header.md %}
 
-To set a lock user from an automation or a script:
+要在自动化或脚本中设置门锁用户：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock you want to manage.
-6. From the actions shown for that target, under **Matter**, select **Set lock user**.
-7. Fill in the user details you want to set.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择您想要管理的门锁。
+6. 在该目标显示的动作中，在 **Matter** 下，选择**设置门锁用户**。
+7. 填写您想要设置的用户详细信息。
+8. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 User index:
-  description: The user slot index (1-based). Leave empty to let the lock find an available slot.
+  description: 用户槽位索引（从 1 开始）。留空可让门锁自动查找可用槽位。
   required: false
 User name:
-  description: A name for the user.
+  description: 用户的名称。
   required: false
 User type:
-  description: The type of user to create. See the list of user types below.
+  description: 要创建的用户类型。请参见下方的用户类型列表。
   required: false
 Credential rule:
-  description: How many credentials the user must present to unlock, either single, dual, or tri.
+  description: 用户解锁时需要出示多少个凭证：单个（single）、双个（dual）或三个（tri）。
   required: false
 {% endoptions_ui %}
 
-The available user types are:
+可用的用户类型有：
 
-- `unrestricted_user`: A regular user with no access restrictions.
-- `year_day_schedule_user`: Access is limited to specific date ranges.
-- `week_day_schedule_user`: Access is limited to specific days and times each week.
-- `programming_user`: A user who can manage other users and credentials on the lock.
-- `non_access_user`: A user record that exists on the lock but cannot unlock it.
-- `forced_user`: A user whose access triggers a special alarm or notification, for example a duress code.
-- `disposable_user`: A user whose credential is automatically revoked after a single use.
-- `expiring_user`: A user whose access expires after a set period.
-- `schedule_restricted_user`: A user restricted by both week-day and year-day schedules.
-- `remote_only_user`: A user who can only operate the lock remotely, not from the physical keypad.
+- `unrestricted_user`：没有任何访问限制的普通用户。
+- `year_day_schedule_user`：访问仅限于特定的日期范围。
+- `week_day_schedule_user`：访问仅限于每周特定的日期和时间。
+- `programming_user`：可以管理门锁上其他用户和凭证的用户。
+- `non_access_user`：存在于门锁上但无法解锁的用户记录。
+- `forced_user`：其访问会触发特殊警报或通知的用户，例如胁迫码。
+- `disposable_user`：其凭证在单次使用后自动失效的用户。
+- `expiring_user`：其访问权限在设定的时间段后过期的用户。
+- `schedule_restricted_user`：同时受周日程和年日程限制的用户。
+- `remote_only_user`：只能远程操作门锁、无法通过物理键盘操作的用户。
 
-The available credential rules are:
+可用的凭证规则有：
 
-- `single`: One credential is required to unlock, for example just a PIN.
-- `dual`: Two different credentials are required to unlock, for example a PIN and an RFID tag.
-- `tri`: Three different credentials are required to unlock.
+- `single`：解锁需要一个凭证，例如仅一个 PIN 码。
+- `dual`：解锁需要两个不同的凭证，例如一个 PIN 码和一个 RFID 标签。
+- `tri`：解锁需要三个不同的凭证。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `matter.set_lock_user`. A basic example looks like this:
+在 YAML 中，此动作写作 `matter.set_lock_user`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -79,32 +79,32 @@ action: |
     credential_rule: single
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 user_index:
-  description: The user slot index (1-based). Omit this field to let the lock find an available slot.
+  description: 用户槽位索引（从 1 开始）。省略此字段可让门锁自动查找可用槽位。
   required: false
   type: integer
 user_name:
-  description: A name for the user.
+  description: 用户的名称。
   required: false
   type: string
 user_type:
-  description: The type of user to create. See the list of user types above.
+  description: 要创建的用户类型。请参见上方的用户类型列表。
   required: false
   type: string
 credential_rule:
-  description: "How many credentials the user must present to unlock: `single`, `dual`, or `tri`."
+  description: "用户解锁时需要出示多少个凭证：`single`、`dual` 或 `tri`。"
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
-## Good to know
+## 须知
 
-- Creating a user does not give them a way to unlock the door yet. Add a credential, such as a PIN, with the [Set lock credential](/actions/matter.set_lock_credential/) action.
+- 创建用户并不会让他们获得解锁门锁的方式。请使用[设置门锁凭证](/actions/matter.set_lock_credential/)动作添加凭证，例如 PIN 码。
 
 {% include actions/stuck.md %}
 

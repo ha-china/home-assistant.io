@@ -1,39 +1,39 @@
 ---
-title: "Get all torrents"
+title: "获取所有种子"
 action: qbittorrent.get_all_torrents
 domain: qbittorrent
 response: required
-description: "Gets the current torrents from all qBittorrent instances."
+description: "从所有 qBittorrent 实例获取当前的种子。"
 related_actions:
   - qbittorrent.get_torrents
 ---
 
-Use this action to get the current torrents from all of your qBittorrent instances at once, for example to show a combined overview on a dashboard. You can narrow the result down with a filter, such as only the active or paused torrents.
+使用此动作可一次性从所有 qBittorrent 实例获取当前的种子，例如在仪表盘上显示一个汇总概览。你可以使用筛选器缩小结果范围，例如仅显示活动或已暂停的种子。
 
 {% include actions/ui_header.md %}
 
-To get the torrents from all instances in an automation or a script:
+要在自动化或脚本中从所有实例获取种子：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **qBittorrent: Get all torrents**.
-6. Choose the **Torrent filter** you want.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **qBittorrent: Get all torrents**。
+6. 选择你想要的 **Torrent filter**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Torrent filter:
-  description: Which torrents to return, such as all, active, inactive, paused, seeding, started, or errored.
+  description: 返回哪些种子，例如全部（all）、活动（active）、非活动（inactive）、已暂停（paused）、做种（seeding）、已开始（started）或出错（errored）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `qbittorrent.get_all_torrents`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `qbittorrent.get_all_torrents`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -43,24 +43,24 @@ action: |
   response_variable: all_torrents
 {% endexample %}
 
-This returns the active torrents from every configured qBittorrent instance.
+这将返回每个已配置的 qBittorrent 实例中的活动种子。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 torrent_filter:
   description: >
-    Which torrents to return. One of `all`, `active`, `inactive`, `paused`,
-    `seeding`, `started`, or `errored`.
+    返回哪些种子。可以是 `all`、`active`、`inactive`、`paused`、
+    `seeding`、`started` 或 `errored` 之一。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a dictionary keyed by each qBittorrent instance, and each instance contains a dictionary of matching torrents keyed by torrent name.
+此动作返回一个以每个 qBittorrent 实例为键的字典，每个实例包含一个以种子名称为键的匹配种子字典。
 
 {% include actions/try_it.md %}
 

@@ -1,20 +1,20 @@
 ---
-description: Instructions for how to set up monitoring of public transport departures in Norway.
+description: 关于如何在挪威设置公共交通出发监控的说明。
 ha_release: 0.84
 ha_domain: entur_public_transport
 ---
 
-The **Entur** {% term integration %} gives real-time departure information for the next departures from any bus stop, car ferry quay, train station, airport and person ferries quay in Norway.
+**Entur** {% term integration %} 集成提供挪威境内任何公交车站、汽车轮渡码头、火车站、机场和人员轮渡码头即将出发的实时信息。
 
-For each stop place given in the configuration, a sensor will be mounted for that stop place. It will give remaining minutes until the nearest departure in the state, but also next departures in the attributes. Information about if the departure is monitored in real-time or is from scheduled times, and how many minutes there is in delays, are included as well.
+对于配置中给出的每个停靠点，都会为该停靠点挂载一个传感器。它会在状态中显示距离最近出发的剩余分钟数，同时也会在属性中显示后续的出发信息。此外还包含该出发信息是实时监控还是来自时刻表，以及延误了多少分钟等信息。
 
-Real-time data is fetched from [Entur](https://www.entur.no). Entur is a service which collects and delivers information about all public transport available in Norway under an [open source license](https://data.norge.no/nlod/no).
+实时数据从 [Entur](https://www.entur.no) 获取。Entur 是一项根据[开源许可证](https://data.norge.no/nlod/no)收集并交付挪威所有可用公共交通信息的服务。
 
 {% note %}
-Note that the underlying API is rate limited and to avoid getting your instance blocked from Entur the sensor is only fetching new information every 45 seconds. It's recommended to not schedule updates more often than this.
+请注意，底层 API 有速率限制，为避免您的实例被 Entur 封锁，传感器每 45 秒才获取一次新信息。建议不要将更新频率设置得比这更频繁。
 {% endnote %}
 
-## Configuration
+## 配置
 
 ```yaml
 # Example configuration.yaml entry
@@ -27,43 +27,43 @@ sensor:
 
 {% configuration %}
 stop_ids:
-  description: List of stop places or platforms to monitor departure times from.
+  description: 要监控出发时间的停靠点或站台列表。
   required: true
   type: list
 name:
-  description: Override parts of the sensor name.
+  description: 覆盖传感器名称的部分内容。
   required: false
   type: string
   default: Entur
 expand_platforms:
-  description: If additional sensors should be created for each platform under a stop place.
+  description: 是否为停靠点下的每个站台创建额外的传感器。
   required: false
   type: boolean
   default: true
 show_on_map:
-  description: If platform locations should be added to the sensor, and the map.
+  description: 是否将站台位置添加到传感器和地图上。
   required: false
   type: boolean
   default: false
 line_whitelist:
-  description: List of lines that should be whitelisted in the resulting sensors, and will only show when the defined lines are expected to leave the platform or station. All lines that you want on any of the sensors should be included in the list.
+  description: 应在生成的传感器中列入白名单的线路列表，只有当定义的线路预计离开站台或车站时才会显示。您希望在任意传感器上显示的所有线路都应包含在此列表中。
   required: false
   type: list
 omit_non_boarding:
-  description: If the sensors should remove resulting departures that doesn't take new passengers, or is at last stop.
+  description: 传感器是否应移除不再搭载新乘客或已到达终点站的出发信息。
   required: false
   type: boolean
   default: true
 number_of_departures:
-  description: The number of departures that should be shown in the sensor attributes. Maximum 10, Minimum 2.
+  description: 传感器属性中应显示的出发信息数量。最大 10，最小 2。
   required: false
   type: integer
   default: 2
 {% endconfiguration %}
 
-## Example usage
+## 使用示例
 
-Example of multiple stop places, with expanded sensors for each platform under the station, and with the platforms added to the map.
+多个停靠点的示例，为车站下的每个站台扩展了传感器，并将站台添加到地图上。
 
 ```yaml
 # Example configuration.yaml entry
@@ -81,7 +81,7 @@ sensor:
       - 'NSR:Quay:48550'      # Fiskepiren bus stop platform 1
 ```
 
-Example with whitelisting of one line on each stop place.
+在每个停靠点将一条线路列入白名单的示例。
 
 ```yaml
 # Example configuration.yaml entry
@@ -97,30 +97,30 @@ sensor:
       - 'NSB:Line:59'
 ```
 
-## Obtaining a stop id
+## 获取停靠点 ID
 
-[Entur's travel planer](https://entur.no) has a map of all stops used in Norway. Use the map to find the stops you're interested in. When you have found one of your stops, click on it.
+[Entur 的行程规划器](https://entur.no)提供了挪威所有停靠点的地图。使用该地图找到您感兴趣的停靠点。当您找到其中一个停靠点后，点击它。
 
-Now the web browser should contain a URL with the id in it. Such as this:
+此时网页浏览器的地址栏中应包含带有该 ID 的 URL，如下所示：
 
 `https://entur.no/nearby-stop-place-detail?id=NSR:StopPlace:32376`
 
-The stop id is the content after `id=` parameter in the URL. Copy paste this into the configuration.
+停靠点 ID 是 URL 中 `id=` 参数后面的内容。将其复制粘贴到配置中。
 
-## FAQ - Troubleshooting
+## 常见问题 - 故障排除
 
-**Q:** I have multiple stop ids and have added whitelisting of a line. Now some of the stop places are showing `unknown`.
+**问：** 我有多个停靠点 ID，并为一条线路添加了白名单。现在一些停靠点显示 `unknown`。
 
-**A:** A whitelisting of lines takes affect on all of the stops. So you have to whitelist all lines you are interested in on all stop places.
-
----
-
-**Q:** I have added whitelisting of lines, and everything has worked as fine before, but now it has stopped updating all of a sudden.
-
-**A:** Some transport companies, such as Kolumbus in Rogaland, have running numbers on the end of their line ids. These gets periodically updated and will make the whitelisting invalid. The new line ids needs to be added again. Most of the time it iterates by one.
+**答：** 线路白名单会对所有停靠点生效。因此，您必须在所有停靠点上将您感兴趣的所有线路都列入白名单。
 
 ---
 
-**Q:** Where do I find a line id to add to the whitelisting?
+**问：** 我已经为线路添加了白名单，之前一切正常，但现在突然停止更新了。
 
-**A:** The sensor will show the line id, and is the recommended way to find it, while we wait for 'Nasjonalt Stoppestedregister' to become public. It is also possible to see the line ids by using the developer tool in the browser while looking at the traffic in [Entur's travel planer](https://en-tur.no).
+**答：** 一些交通公司，例如 Rogaland 的 Kolumbus，其线路 ID 末尾带有运行编号。这些编号会定期更新，导致白名单失效。需要重新添加新的线路 ID。大多数情况下，编号会递增 1。
+
+---
+
+**问：** 我在哪里可以找到要添加到白名单中的线路 ID？
+
+**答：** 传感器会显示线路 ID，这是查找线路 ID 的推荐方式，同时我们也在等待“Nasjonalt Stoppestedregister”（国家停靠点登记系统）公开。您也可以在浏览器中使用开发者工具查看 [Entur 的行程规划器](https://en-tur.no)中的流量来查看线路 ID。

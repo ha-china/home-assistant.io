@@ -1,8 +1,8 @@
 ---
-title: "Stop effect"
+title: "停止效果"
 action: lifx.effect_stop
 domain: lifx
-description: "Stop a running effect on LIFX lights."
+description: "停止 LIFX 灯上正在运行的效果。"
 related_actions:
   - lifx.effect_pulse
   - lifx.effect_colorloop
@@ -13,29 +13,29 @@ related_actions:
   - lifx.set_state
 ---
 
-The **LIFX: Stop effect** action stops a running effect on LIFX lights. Use it to end an effect that runs until you stop it, such as [Color loop effect](/actions/lifx.effect_colorloop/) or [Move effect](/actions/lifx.effect_move/), or to cut a longer effect short.
+**LIFX: 停止效果**动作会停止 LIFX 灯上正在运行的效果。使用它可以结束一个会一直运行直到你手动停止的效果，例如[颜色循环效果](/actions/lifx.effect_colorloop/)或[移动效果](/actions/lifx.effect_move/)，也可以提前结束一个较长的效果。
 
-One call covers both kinds of effect. Home Assistant stops the effects it runs itself, such as Pulse and Color loop, and it also turns off the effects that run on the light's own firmware, such as Move, Flame, Morph, and Sky. Lights that aren't running an effect are left alone, so it's safe to point this action at a whole area or floor.
+一次调用即可涵盖两类效果。Home Assistant 会停止它自己运行的效果，例如脉冲（Pulse）和颜色循环（Color loop），同时也会关闭在灯自身固件上运行的效果，例如移动（Move）、火焰（Flame）、变形（Morph）和天空（Sky）。未在运行效果的灯不会受到影响，因此将此动作指向整个区域或楼层是安全的。
 
 {% include actions/ui_header.md %}
 
-To stop a running effect from an automation or a script:
+要在自动化或脚本中停止正在运行的效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Stop effect**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **LIFX: 停止效果**。
+6. 选择你要控制的对象。在**按目标**下（参见[目标](#targets)），选择你的 LIFX 灯所在的区域（例如客厅或卧室）。你也可以选择楼层、设备、特定实体或标签。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options. All you choose is what to target.
+此动作没有任何选项。你只需选择目标即可。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.effect_stop`. A basic example looks like this:
+在 YAML 中，此动作写作 `lifx.effect_stop`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,36 +44,36 @@ action: |
     entity_id: light.living_room
 {% endexample %}
 
-This stops any effect running on the living room lights.
+这会停止客厅灯上正在运行的任何效果。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options. All you provide is the target.
+此动作没有任何选项。你只需提供目标即可。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 需要了解的事项
 
-- This action only works on lights that belong to the LIFX {% term integration %}. When you target lights by entity and none of them is a LIFX light, Home Assistant reports an error: "The targets of action lifx.effect_stop include no LIFX light". When you target an area, floor, device, or label that holds no LIFX light, nothing happens and no error is returned.
-- Whichever effect you stop, each light goes back to the color and power state it had before the effect started. Home Assistant restores that state for the software effects, Pulse and Color loop, and the light restores it itself for the firmware effects, Move, Flame, Morph, and Sky.
-- This can turn a light off. A light that was off when the effect started with **Power on** enabled is turned back off when you stop the effect.
-- Starting Pulse or Color loop on a light ends the other software effect that's already running there, but it doesn't clear a firmware effect such as Move, Flame, Morph, or Sky. Use this action first when you want to swap a firmware effect for a software one, or whenever you want a light to stop animating without starting something new.
-- You can also stop an effect from the regular [`light.turn_on`](/actions/light.turn_on/) action by setting its effect to `effect_stop`.
+- 此动作仅适用于属于 LIFX {% term integration %} 的灯。当你按实体指定目标而其中没有 LIFX 灯时，Home Assistant 会报告错误：“动作 lifx.effect_stop 的目标中不包含 LIFX 灯”。当你指定的区域、楼层、设备或标签中不包含 LIFX 灯时，则不会发生任何事情，也不会返回错误。
+- 无论停止哪种效果，每盏灯都会恢复到效果开始前的颜色和电源状态。对于软件效果（脉冲和颜色循环），Home Assistant 会恢复该状态；对于固件效果（移动、火焰、变形和天空），灯会自行恢复。
+- 此动作可能会关闭灯。如果一盏灯在效果开始时处于关闭状态且启用了**开机**，那么停止效果时它会被重新关闭。
+- 在一盏灯上启动脉冲或颜色循环会结束该灯上已在运行的另一个软件效果，但不会清除固件效果（如移动、火焰、变形或天空）。当你想用软件效果替换固件效果，或者想让灯停止动态效果而不启动新效果时，请先使用此动作。
+- 你也可以通过常规的 [`light.turn_on`](/actions/light.turn_on/) 动作停止效果，只需将其效果设置为 `effect_stop`。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: stop all light effects at bedtime
+### 自动化：睡前停止所有灯光效果
 
-At 11 pm, stop any effect still running on your LIFX lights and turn them off, so nothing keeps animating overnight.
+在晚上 11 点，停止 LIFX 灯上仍在运行的任何效果并将其关闭，这样整夜不会有任何东西继续动态变化。
 
-- **Trigger**: Time
-  - **At time**: `23:00`
-- **Action**: LIFX: Stop effect
-  - **Target**: Living room lights (`light.living_room`)
-- **Action**: Turn off light
-  - **Target**: Living room lights (`light.living_room`)
+- **触发器**：时间
+  - **时间**：`23:00`
+- **动作**：LIFX: 停止效果
+  - **目标**：客厅灯（`light.living_room`）
+- **动作**：关闭灯
+  - **目标**：客厅灯（`light.living_room`）
 
 {% example %}
 automation: |
@@ -90,17 +90,17 @@ automation: |
         entity_id: light.living_room
 {% endexample %}
 
-### Automation: stop effects when everyone leaves
+### 自动化：所有人离开时停止效果
 
-When the last person leaves home, stop any running effect and send a confirmation to your phone.
+当最后一个人离开家时，停止任何正在运行的效果，并向你的手机发送确认消息。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Home
-  - **Below**: `1`
-- **Action**: LIFX: Stop effect
-  - **Target**: All LIFX lights (`light.living_room`, `light.hallway`)
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：数值状态越过阈值
+  - **实体**：Home
+  - **低于**：`1`
+- **动作**：LIFX: 停止效果
+  - **目标**：所有 LIFX 灯（`light.living_room`、`light.hallway`）
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% example %}
 automation: |

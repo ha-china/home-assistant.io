@@ -1,39 +1,39 @@
 ---
-title: "Select media player source"
+title: "选择媒体播放器音源"
 action: media_player.select_source
 domain: media_player
-description: "Changes the input source of a media player."
+description: "更改媒体播放器的输入音源。"
 related_actions:
   - media_player.select_sound_mode
   - media_player.turn_on
   - media_player.play_media
 ---
 
-Use this action to change the input source of a media player, for example to switch a receiver to a different input.
+使用此动作更改媒体播放器的输入音源，例如将功放切换到不同的输入。
 
 {% include actions/ui_header.md %}
 
-To select a source from an automation or a script:
+要在自动化或脚本中选择音源：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to control.
-6. From the actions shown for that target, select **Select media player source**.
-7. Set the **Source** you want to switch to.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要控制的媒体播放器。
+6. 在该目标显示的动作中，选择 **选择媒体播放器音源**。
+7. 设置您想要切换到的 **音源**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Source:
-  description: The name of the source to switch to. The available sources depend on the media player.
+  description: 要切换到的音源名称。可用音源取决于媒体播放器。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.select_source`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.select_source`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     source: "HDMI 1"
 {% endexample %}
 
-This switches `media_player.living_room` to the HDMI 1 source.
+这会将 `media_player.living_room` 切换到 HDMI 1 音源。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 source:
-  description: The name of the source to switch to. The available sources depend on the media player.
+  description: 要切换到的音源名称。可用音源取决于媒体播放器。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The available sources depend on the media player.
+- 可用音源取决于媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch the receiver to the TV input when the TV turns on
+### 自动化：当电视打开时，将功放切换到电视输入
 
-Select a source when a trigger fires, for example to switch a receiver to the TV input.
+在触发器触发时选择音源，例如将功放切换到电视输入。
 
-- **Trigger**: State changed
-  - **Entity**: Living room tv media player
-  - **To**: On
-- **Action**: Select media player source
-  - **Target**: Living room receiver
-  - **Source**: TV
+- **触发器**：状态已更改
+  - **实体**：客厅电视媒体播放器
+  - **到**：开
+- **动作**：选择媒体播放器音源
+  - **目标**：客厅功放
+  - **音源**：TV
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

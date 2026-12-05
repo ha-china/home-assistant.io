@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to connect Alexa/Amazon Echo to Home Assistant.
+description: 如何将 Alexa/Amazon Echo 连接到 Home Assistant 的说明。
 ha_categories:
   - other_ecosystems
 featured: true
@@ -7,32 +7,32 @@ ha_release: '0.10'
 ha_domain: alexa
 ---
 
-## Automatic setup via Home Assistant Link
+## 通过 Home Assistant Link 自动设置
 
-With [Home Assistant Link](/link/), you can connect your Home Assistant instance in a few simple clicks to Amazon Alexa. With Home Assistant Link, you don't have to deal with dynamic DNS, SSL certificates, or opening ports on your router. Just log in via the user interface and a secure connection with the cloud will be established. Home Assistant Link requires a paid subscription after a 30-day free trial.
+借助 [Home Assistant Link](/link/)，您只需简单点击几下即可将 Home Assistant 实例连接到 Amazon Alexa。使用 Home Assistant Link，您无需处理动态 DNS、SSL 证书或在路由器上开放端口。只需通过用户界面登录，即可建立与云端的安全连接。Home Assistant Link 在 30 天免费试用期后需要付费订阅。
 
-For Home Assistant Link Users, documentation can be found [here](https://www.nabucasa.com/config/amazon_alexa/).
+对于 Home Assistant Link 用户，可在此处找到相关文档[（英文）](https://www.nabucasa.com/config/amazon_alexa/)。
 
-## Manual setup
+## 手动设置
 
-There are a few ways that you can use Amazon Alexa and Home Assistant together.
+有几种方式可以将 Amazon Alexa 与 Home Assistant 配合使用。
 
-- [Create an Alexa Smart Home Skill to control lights and more](/integrations/alexa.smart_home/)
-  - Supports utterances without requiring the skill name, such as "Alexa, turn off the light."
-  - Support for controlling devices through Alexa routines.
-  - Support for viewing and controlling devices with the Alexa mobile app.
-- [Create a Custom Alexa Skill to build custom commands](/integrations/alexa.intent/)
-- [Create a new Flash Briefing source](/integrations/alexa.flash_briefings/)
-- Alternative: use the [Emulated Hue integration](/integrations/emulated_hue) to trick Alexa into thinking Home Assistant is a Philips Hue hub.
+- [创建 Alexa 智能家居技能以控制灯光等设备](/integrations/alexa.smart_home/)
+  - 支持无需说出技能名称的语音指令，例如“Alexa，关灯。”
+  - 支持通过 Alexa 例行程序控制设备。
+  - 支持使用 Alexa 移动应用查看和控制设备。
+- [创建自定义 Alexa 技能以构建自定义命令](/integrations/alexa.intent/)
+- [创建新的 Flash Briefing 源](/integrations/alexa.flash_briefings/)
+- 替代方案：使用 [Emulated Hue 集成](/integrations/emulated_hue) 让 Alexa 误以为 Home Assistant 是 Philips Hue 网关。
 
-### Requirements
+### 要求
 
-Manual setup of the integration with Amazon Alexa has several requirements:
+手动设置与 Amazon Alexa 的集成有以下几项要求：
 
-- Amazon Developer Account. You can sign up [here][amazon-dev-console].
-- Building custom commands and Flash Briefing require your Home Assistant instance to be accessible from the Internet with HTTPS on port 443.
-- An [AWS account](https://aws.amazon.com/free/) is needed if you want to use the Smart Home Skill API. A part of your Smart Home Skill will be hosted on [AWS Lambda](https://aws.amazon.com/lambda/pricing/). However, you don't need to worry about costs; AWS Lambda is free for up to 1 million requests and 1GB of outbound data transfer per month.
-- Smart Home API also needs your Home Assistant instance to be accessible from the Internet.
+- Amazon 开发者账户。您可以[在此][amazon-dev-console]注册。
+- 构建自定义命令和 Flash Briefing 需要您的 Home Assistant 实例能够通过 443 端口上的 HTTPS 从互联网访问。
+- 如果您想使用智能家居技能 API，则需要一个 [AWS 账户](https://aws.amazon.com/free/)。您的智能家居技能的一部分将托管在 [AWS Lambda](https://aws.amazon.com/lambda/pricing/) 上。不过，您不必担心费用问题；AWS Lambda 每月最多 100 万次请求和 1GB 出站数据传输量内是免费的。
+- 智能家居 API 还要求您的 Home Assistant 实例能够从互联网访问。
 
 [amazon-dev-console]: https://developer.amazon.com
 [emulated-hue-integration]: /integrations/emulated_hue/

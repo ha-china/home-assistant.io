@@ -1,40 +1,40 @@
 ---
-title: "Set pet location"
+title: "设置宠物位置"
 action: surepetcare.set_pet_location
 domain: surepetcare
-description: "Manually sets the location of a pet to inside or outside."
+description: "手动将宠物的位置设置为室内或室外。"
 ---
 
-Use this action to manually set the location of a pet to inside or outside. This is handy to correct the location when a pet was not detected entering or leaving.
+使用此操作可手动将宠物的位置设置为室内或室外。当宠物进出时未被检测到时，可以用它来修正位置。
 
 {% include actions/ui_header.md %}
 
-To set a pet's location from an automation or a script:
+要从自动化或脚本中设置宠物的位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Sure Petcare: Set pet location**.
-6. Enter the **Pet name** and select a **Location**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Sure Petcare: Set pet location**。
+6. 输入 **Pet name** 并选择一个 **Location**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Pet name:
-  description: The name of the pet whose location you want to set.
+  description: 您想要设置位置的宠物的名称。
   required: true
 Location:
-  description: "The pet's location: Inside or Outside."
+  description: "宠物的位置：Inside 或 Outside。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `surepetcare.set_pet_location`. A basic example looks like this:
+在 YAML 中，此操作写作 `surepetcare.set_pet_location`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,17 +44,17 @@ action: |
     location: Inside
 {% endexample %}
 
-This sets the location of the pet named "My_cat" to inside.
+这会将名为 "My_cat" 的宠物的位置设置为室内。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 pet_name:
-  description: The name of the pet whose location you want to set.
+  description: 您想要设置位置的宠物的名称。
   required: true
   type: string
 location:
-  description: "The pet's location. One of `Inside` or `Outside`."
+  description: "宠物的位置。为 `Inside` 或 `Outside` 之一。"
   required: true
   type: string
 {% endoptions_yaml %}

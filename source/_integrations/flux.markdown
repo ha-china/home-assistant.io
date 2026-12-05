@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to automate the color temperature of your lights based on the time of day with Home Assistant
+description: 关于如何使用 Home Assistant 根据一天中的时间自动调节灯光色温的说明
 ha_release: 0.21
 ha_domain: flux
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Flux** {% term integration %} will change the temperature of your lights similar to the way flux works on your computer, using circadian rhythm. They will be bright during the day, and gradually fade to a red/orange at night. The `flux` switch restores its last state after startup.
+**Flux** {% term integration %} 会像电脑上的 flux 一样，根据昼夜节律改变您灯光的色温。白天灯光会很明亮，到了夜晚则逐渐变为红色/橙色。`flux` 开关在启动后会恢复其上一次的状态。
 
-The {% term integration %} will update your lights based on the time of day. It will only affect lights that are turned on and listed in the flux configuration.
+该 {% term integration %} 会根据一天中的时间更新您的灯光。它只会影响已开启且列在 flux 配置中的灯光。
 
-During the day (in between `start_time` and `sunset_time`), it will fade the lights from the `start_colortemp` to the `sunset_colortemp`. After sunset (between `sunset_time` and `stop_time`), the lights will fade from the `sunset_colortemp` to the `stop_colortemp`. If the lights are still on after the `stop_time` it will continue to change the light to the `stop_colortemp` until the light is turned off. The fade effect is created by updating the lights periodically.
+白天（在 `start_time` 和 `sunset_time` 之间），灯光会从 `start_colortemp` 渐变到 `sunset_colortemp`。日落之后（在 `sunset_time` 和 `stop_time` 之间），灯光会从 `sunset_colortemp` 渐变到 `stop_colortemp`。如果在 `stop_time` 之后灯光仍然开启，它会继续将灯光调整为 `stop_colortemp`，直到灯光被关闭。渐变效果是通过定期更新灯光来实现的。
 
-The value of `sunset_time` is automatically calculated based on the location specified in your [Home Assistant configuration](/docs/configuration/basic).
+`sunset_time` 的值会根据您在 [Home Assistant 配置](/docs/configuration/basic)中指定的位置自动计算。
 
-The color temperature is specified in kelvin, and accepted values are between 1000 and 40000 kelvin. Lower values will seem more red, while higher will look more white.
+色温以开尔文（kelvin）为单位指定，可接受的值介于 1000 到 40000 开尔文之间。数值越低看起来越偏红，数值越高看起来越偏白。
 
-If you want to update at variable intervals, you can leave the switch turned off and use automation rules that use the `switch.<name>_update` action whenever you want the lights updated, where `<name>` equals the `name:` property in the switch configuration.
+如果您想以可变的时间间隔进行更新，可以将开关保持关闭状态，并在需要更新灯光时使用调用 `switch.<name>_update` 动作的自动化规则，其中 `<name>` 等于开关配置中的 `name:` 属性。
 
-To use the Flux switch in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 Flux 开关，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -33,70 +33,70 @@ switch:
 
 {% configuration %}
 lights:
-  description: array list of light entities.
+  description: 灯光实体（entity）的数组列表。
   required: true
   type: list
 name:
-  description: The name to use when displaying this switch.
+  description: 显示此开关时使用的名称。
   required: false
   default: Flux
   type: string
 start_time:
-  description: The start time.
+  description: 开始时间。
   required: false
   default: sunrise
   type: time
 stop_time:
-  description: The stop time.
+  description: 结束时间。
   required: false
   default: dusk
   type: time
 start_colortemp:
-  description: The color temperature at the start.
+  description: 开始时的色温。
   required: false
   default: 4000
   type: integer
 sunset_colortemp:
-  description: The sun set color temperature.
+  description: 日落时的色温。
   required: false
   default: 3000
   type: integer
 stop_colortemp:
-  description: The color temperature at the end.
+  description: 结束时的色温。
   required: false
   default: 1900
   type: integer
 brightness:
-  description: Constant brightness of the lights. Besides color temperature, brightness is also adjusted unless a value is specified here.
+  description: 灯光的恒定亮度。除了色温之外，亮度也会被调整，除非在此处指定了值。
   required: false
   type: integer
 disable_brightness_adjust:
-  description: If true, brightness will not be adjusted, only color temperature.
+  description: 如果为 true，则不会调整亮度，只调整色温。
   required: false
   type: boolean
   default: false
 mode:
-  description: Select how color temperature is passed to lights. Valid values are `xy`, `mired` (alias to kelvin) and `rgb`.
+  description: 选择将色温传递给灯光的方式。有效值为 `xy`、`mired`（kelvin 的别名）和 `rgb`。
   required: false
   default: xy
   type: string
 transition:
-  description: Transition time in seconds for the light changes (high values may not be supported by all light models).
+  description: 灯光变化的过渡时间（以秒为单位）（较高的值可能并非所有灯具型号都支持）。
   required: false
   default: 30
   type: integer
 interval:
-  description: Frequency in seconds at which the lights should be updated.
+  description: 灯光更新的频率（以秒为单位）。
   required: false
   default: 30
   type: integer
 unique_id:
-  description: An ID that uniquely identifies this switch. Set this to a unique value to allow customization through the UI.
+  description: 唯一标识此开关的 ID。将其设置为一个唯一值，以便通过用户界面进行自定义。
   required: false
   type: string
 {% endconfiguration %}
 
-Full example of an entry in the {% term "`configuration.yaml`" %} file:
+{% term "`configuration.yaml`" %} 文件中条目的完整示例：
 
 ```yaml
 # Example configuration.yaml entry

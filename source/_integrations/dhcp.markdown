@@ -1,25 +1,25 @@
 ---
-description: Discover integrations on the network using DHCP protocol.
+description: 使用 DHCP 协议发现网络上的集成。
 ha_release: 2021.2
 ha_domain: dhcp
 ---
 
-The **DHCP discovery** {% term integration %} will watch the network for DHCP requests for supported devices and services. Discovered integrations will show up in the discovered section on the integrations page in the configuration panel.
+**DHCP 发现**{% term integration %}会监视网络中对受支持设备和服务的 DHCP 请求。发现的集成将显示在配置面板的集成页面中的“已发现”部分。
 
-## Configuration
+## 配置
 
-This {% term integration %} is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually in the {% term "`configuration.yaml`" %} file:
+默认情况下，此{% term integration %}是启用的，除非您已从配置中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何在 {% term "`configuration.yaml`" %} 文件中手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry
 dhcp:
 ```
 
-## Troubleshooting
+## 故障排除
 
-### DHCP Browser
+### DHCP 浏览器
 
-The **DHCP Browser** displays devices discovered by Home Assistant using various network methods, such as DHCP, ARP + PTR lookups, and router-based device trackers. When a device connects to the network and requests an IP address via DHCP (Dynamic Host Configuration Protocol), Home Assistant can automatically detect it. All devices discovered through these methods will appear in the DHCP Browser.
+**DHCP 浏览器**显示 Home Assistant 通过各种网络方法发现的设备，例如 DHCP、ARP + PTR 查找以及基于路由器的设备追踪器。当设备连接到网络并通过 DHCP（动态主机配置协议）请求 IP 地址时，Home Assistant 可以自动检测到它。通过这些方法发现的所有设备都将显示在 DHCP 浏览器中。
 
-To open the DHCP Browser, go to:
+要打开 DHCP 浏览器，请前往：
 {% my config_dhcp title="**Settings** > **System** > **Network** > **DHCP Browser**" %}

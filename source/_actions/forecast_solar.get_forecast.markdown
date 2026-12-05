@@ -1,49 +1,49 @@
 ---
-title: "Get forecast"
+title: "获取预报"
 action: forecast_solar.get_forecast
 domain: forecast_solar
 response: required
-description: "Returns the solar production forecast from Forecast.Solar."
+description: "返回来自 Forecast.Solar 的太阳能发电预报。"
 ---
 
-Use this action to get the full solar production forecast from [Forecast.Solar](/integrations/forecast_solar/), for example to plan when to run your dishwasher or charge your car on sunshine. Where the forecast sensors give you a few key numbers, this action gives you the whole forecast, period by period.
+使用此动作从 [Forecast.Solar](/integrations/forecast_solar/) 获取完整的太阳能发电预报，例如用于规划何时在阳光充足时运行洗碗机或为汽车充电。预报传感器只提供几个关键数字，而此动作则按时间段为您提供完整的预报。
 
 {% include actions/ui_header.md %}
 
-To get the forecast from an automation or a script:
+要在自动化或脚本中获取预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Forecast.Solar: Get forecast**.
-6. In **Forecast.Solar entry**, select your Forecast.Solar setup.
-7. Optional: Set a **Start** and **End** to limit the forecast to a period, and choose a **Resolution**.
-8. In the **Response variable** field, enter a name to store the forecast in, such as `solar_forecast`. You'll use this name to read the forecast in later steps.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Forecast.Solar: Get forecast**。
+6. 在 **Forecast.Solar entry** 中，选择您的 Forecast.Solar 配置。
+7. 可选：设置 **Start** 和 **End** 以将预报限制在某个时间段内，并选择一个 **Resolution**。
+8. 在 **Response variable** 字段中，输入一个用于存储预报的名称，例如 `solar_forecast`。您将在后续步骤中使用此名称来读取预报。
+9. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Forecast.Solar entry:
-  description: The Forecast.Solar setup to get the forecast for.
+  description: 要获取其预报的 Forecast.Solar 配置。
   required: true
 Start:
-  description: The earliest time to include in the forecast. If you leave it empty, the forecast starts at the beginning of the available data.
+  description: 预报中包含的最早时间。如果留空，预报将从可用数据的起始处开始。
   required: false
 End:
-  description: The time the forecast should stop at. Periods starting at or after this time are left out. If you leave it empty, the forecast runs until the end of the available data.
+  description: 预报应停止的时间。在此时间或之后开始的时间段将被排除。如果留空，预报将持续到可用数据的末尾。
   required: false
 Resolution:
-  description: "How detailed the forecast is. **Native (15-minute or hourly, depending on account)** uses the periods Forecast.Solar provides: 15 minutes with a paid account, one hour with a free account. **Aggregated to whole hours** combines them into hourly periods. If you leave it empty, **Native** is used."
+  description: "预报的详细程度。**Native（15 分钟或每小时，取决于账户）**使用 Forecast.Solar 提供的时间段：付费账户为 15 分钟，免费账户为一小时。**Aggregated to whole hours** 将它们合并为每小时的时间段。如果留空，则使用 **Native**。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `forecast_solar.get_forecast`. Because this action returns a response, use `response_variable` to capture the result. A basic example looks like this:
+在 YAML 中，此动作称为 `forecast_solar.get_forecast`。由于此动作会返回响应，请使用 `response_variable` 来捕获结果。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,40 +56,40 @@ action: |
   response_variable: solar_forecast
 {% endexample %}
 
-This returns the hourly forecast for September 30, between 6:00 and 20:00.
+这将返回 9 月 30 日 6:00 到 20:00 之间的每小时预报。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The ID of the Forecast.Solar configuration entry to get the forecast for.
+  description: 要获取其预报的 Forecast.Solar 配置条目的 ID。
   required: true
   type: string
 start:
-  description: The earliest time to include. Times without a time zone use the time zone of your Forecast.Solar location.
+  description: 要包含的最早时间。不带时区的时间将使用您的 Forecast.Solar 位置的时区。
   required: false
   type: datetime
 end:
-  description: The time the forecast should stop at. Periods starting at or after this time are left out. Times without a time zone use the time zone of your Forecast.Solar location.
+  description: 预报应停止的时间。在此时间或之后开始的时间段将被排除。不带时区的时间将使用您的 Forecast.Solar 位置的时区。
   required: false
   type: datetime
 resolution:
-  description: Use `raw` for the periods Forecast.Solar provides, or `hourly` to combine them into whole hours.
+  description: 使用 `raw` 表示 Forecast.Solar 提供的时间段，或使用 `hourly` 将它们合并为整小时。
   required: false
   type: string
   default: raw
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains two mappings, each keyed by the start time of a period:
+响应包含两个映射，每个映射都以时间段的开始时间作为键：
 
-- `watts`: The estimated power at that time, in watts. With `hourly`, this is the average for the hour.
-- `wh_period`: The estimated energy produced during the period that starts at that time, in watt-hours. With `hourly`, this is the total for the hour.
+- `watts`：该时间的估计功率，单位为瓦。使用 `hourly` 时，这是该小时的平均值。
+- `wh_period`：从该时间开始的时间段内产生的估计能量，单位为瓦时。使用 `hourly` 时，这是该小时的总和。
 
-The times include the time zone of your Forecast.Solar location. A shortened example of the response looks like this:
+时间包含您的 Forecast.Solar 位置的时区。响应的简化示例如下：
 
 ```yaml
 watts:
@@ -102,30 +102,30 @@ wh_period:
   "2026-09-30T10:00:00+02:00": 2241
 ```
 
-## Good to know
+## 需要了解的信息
 
-- The action returns the forecast Home Assistant already has. It doesn't ask Forecast.Solar for a new one. How often the forecast updates depends on your account, see [Data updates](/integrations/forecast_solar/#data-updates).
-- If you set an **End** that is before the **Start**, the action fails with an error.
-- If you added more than one plane, the forecast combines all of them, just like the forecast sensors do.
+- 此动作返回 Home Assistant 已有的预报，不会向 Forecast.Solar 请求新的预报。预报更新的频率取决于您的账户，请参阅[数据更新](/integrations/forecast_solar/#data-updates)。
+- 如果您设置的 **End** 早于 **Start**，此动作将失败并报错。
+- 如果您添加了多个平面，预报会将它们全部合并，就像预报传感器一样。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: tell me the sunniest hour of tomorrow
+### 自动化：告诉我明天阳光最充足的一小时
 
-Every evening, get tomorrow's forecast and send the hour with the most expected solar power to your phone. Use it to plan when to run the washing machine or charge your car.
+每天晚上获取明天的预报，并将预期太阳能功率最大的一小时发送到您的手机。用它来规划何时运行洗衣机或为汽车充电。
 
-- **Trigger**: Time
-  - **At time**: 20:00
-- **Action**: Forecast.Solar: Get forecast
-  - **Forecast.Solar entry**: Your Forecast.Solar setup
-  - **Start**: Tomorrow at 00:00
-  - **End**: The day after tomorrow at 00:00
-  - **Resolution**: Aggregated to whole hours
-  - **Response variable**: `solar_forecast`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间
+  - **At time**：20:00
+- **动作**：Forecast.Solar: Get forecast
+  - **Forecast.Solar entry**：您的 Forecast.Solar 配置
+  - **Start**：明天 00:00
+  - **End**：后天 00:00
+  - **Resolution**：Aggregated to whole hours
+  - **Response variable**：`solar_forecast`
+- **动作**：发送通知消息
+  - **Target**：My Device（`notify.my_device`）
 
 {% details "YAML example for sending the sunniest hour of tomorrow" %}
 
@@ -156,21 +156,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start the dishwasher when enough sun is coming
+### 自动化：当阳光充足时启动洗碗机
 
-At noon, check how much solar energy is expected in the next three hours. If it's at least 2 kWh, turn on the dishwasher, which is plugged into a smart plug.
+在中午检查未来三小时内预计有多少太阳能。如果至少有 2 kWh，则打开插在智能插座上的洗碗机。
 
-- **Trigger**: Time
-  - **At time**: 12:00
-- **Action**: Forecast.Solar: Get forecast
-  - **Forecast.Solar entry**: Your Forecast.Solar setup
-  - **Start**: Now
-  - **End**: Three hours from now
-  - **Response variable**: `solar_forecast`
-- **Condition**: Template
-  - The total of `wh_period` is 2000 Wh or more
-- **Action**: Turn on switch
-  - **Target**: Dishwasher plug (`switch.dishwasher_plug`)
+- **触发器**：时间
+  - **At time**：12:00
+- **动作**：Forecast.Solar: Get forecast
+  - **Forecast.Solar entry**：您的 Forecast.Solar 配置
+  - **Start**：现在
+  - **End**：三小时后
+  - **Response variable**：`solar_forecast`
+- **条件**：模板
+  - `wh_period` 的总和为 2000 Wh 或更多
+- **动作**：打开开关
+  - **Target**：洗碗机插座（`switch.dishwasher_plug`）
 
 {% details "YAML example for starting the dishwasher on sunshine" %}
 

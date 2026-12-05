@@ -1,36 +1,36 @@
 ---
-title: "Get lock info"
+title: "获取锁信息"
 action: matter.get_lock_info
 domain: matter
 response: required
-description: "Returns the capabilities of a Matter lock."
+description: "返回 Matter 锁的功能能力。"
 related_actions:
   - matter.get_lock_users
   - matter.set_lock_user
   - matter.set_lock_credential
 ---
 
-Use this action to find out what a Matter lock supports, such as the credential types it accepts, how many users it can hold, and its PIN length limits. A common use is to check a lock's capabilities before you start adding users or credentials.
+使用此动作可以了解 Matter 锁支持哪些功能，例如它接受的凭据类型、可容纳的用户数量以及 PIN 长度限制。一个常见用途是在开始添加用户或凭据之前，先检查锁的功能能力。
 
 {% include actions/ui_header.md %}
 
-To get lock info from an automation or a script:
+要从自动化或脚本中获取锁信息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock you want to query.
-6. From the actions shown for that target, under **Matter**, select **Get lock info**.
-7. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您要查询的锁。
+6. 在该目标显示的动作中，在 **Matter** 下，选择 **Get lock info**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `matter.get_lock_info`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `matter.get_lock_info`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -40,34 +40,34 @@ action: |
   response_variable: lock_info
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the capabilities of the lock. The response includes the following fields:
+此动作返回锁的功能能力。响应包含以下字段：
 
-- `supports_user_management`: Whether the lock supports managing users and credentials.
-- `supported_credential_types`: The credential types the lock accepts, such as `pin` or `rfid`.
-- `max_users`: The maximum number of users the lock can hold.
-- `max_pin_users`: The maximum number of users that can have a PIN.
-- `max_rfid_users`: The maximum number of users that can have an RFID tag.
-- `max_credentials_per_user`: The maximum number of credentials each user can have.
-- `min_pin_length`: The minimum allowed PIN length.
-- `max_pin_length`: The maximum allowed PIN length.
-- `min_rfid_length`: The minimum allowed RFID length.
-- `max_rfid_length`: The maximum allowed RFID length.
+- `supports_user_management`：锁是否支持管理用户和凭据。
+- `supported_credential_types`：锁接受的凭据类型，例如 `pin` 或 `rfid`。
+- `max_users`：锁可容纳的最大用户数量。
+- `max_pin_users`：可以拥有 PIN 的最大用户数量。
+- `max_rfid_users`：可以拥有 RFID 标签的最大用户数量。
+- `max_credentials_per_user`：每个用户可拥有的最大凭据数量。
+- `min_pin_length`：允许的最小 PIN 长度。
+- `max_pin_length`：允许的最大 PIN 长度。
+- `min_rfid_length`：允许的最小 RFID 长度。
+- `max_rfid_length`：允许的最大 RFID 长度。
 
-Fields that the lock does not report are returned without a value.
+锁未报告的字段将不带值返回。
 
-## Good to know
+## 注意事项
 
-- Not all Matter locks support user and credential management. Check `supports_user_management` in the response before you try to add users or credentials.
+- 并非所有 Matter 锁都支持用户和凭据管理。在尝试添加用户或凭据之前，请先检查响应中的 `supports_user_management`。
 
 {% include actions/stuck.md %}
 

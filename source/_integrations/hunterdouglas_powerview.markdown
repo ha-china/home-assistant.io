@@ -1,51 +1,51 @@
 ---
-description: Instructions on how to set up Hunter Douglas PowerView scenes within Home Assistant.
+description: 在 Home Assistant 中设置 Hunter Douglas PowerView 场景的说明。
 ha_release: 0.15
 ha_domain: hunterdouglas_powerview
 ---
 
-The **Hunter Douglas PowerView** {% term integration %} allows you to integrate your [Hunter Douglas PowerView](https://www.hunterdouglas.com/smart-automation) devices in Home Assistant. The product is also known by the brand name Luxaflex Powerview in Europe and Australia [as explained on their website](https://www.hunterdouglasgroup.com/worldwide-offices/), however this integration should work for both brands.
+**Hunter Douglas PowerView** {% term integration %} 集成（integration）允许您将 [Hunter Douglas PowerView](https://www.hunterdouglas.com/smart-automation) 设备集成到 Home Assistant 中。在欧洲和澳大利亚，该产品也以 Luxaflex Powerview 品牌名称销售[如其网站所述](https://www.hunterdouglasgroup.com/worldwide-offices/)，但此集成应适用于这两个品牌。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Button
-- Cover
-- Number
-- Scene
-- Select
-- Sensor
+- 按钮
+- 窗帘
+- 数字
+- 场景
+- 选择
+- 传感器
 
 {% include integrations/config_flow.md %}
 
-## Hub capabilities
+## 网关功能
 
-### Generation 1 + 2
+### 第一代 + 第二代
 
-Generation 1 and 2 hubs work better with Home Assistant when all calls are made directly via the Powerview application or Home Assistant itself.
+当所有调用都直接通过 Powerview 应用程序或 Home Assistant 本身进行时，第一代和第二代网关与 Home Assistant 配合使用效果更好。
 
-Generation 1 and 2 Pebble remotes use proprietary Bluetooth Low Energy (PLE) and do not report shade position changes back to the hub.
+第一代和第二代 Pebble 遥控器使用专有的低功耗蓝牙（PLE），不会将窗帘位置变化报告回网关。
 
-This will result in the shade positioning displayed within Home Assistant being incorrect.
-
-{% note %}
-Calling the update entity action (`homeassistant.update_entity`) on a shade entity will trigger the hub to awaken a shade and report its current position.
-
-[An example automation is available](#force-update-shade-position) below for mains powered shades. While the automation will work for battery-powered shades, it will quickly drain the batteries for these devices.
-{% endnote %}
-
-### Generation 3
-
-Generation 3 introduced RF Radio Pebble Remotes.
-
-Generation 3 shades report position changes back to the hub automatically. They should appear correctly in Home Assistant without requiring any additional automations or considerations for positioning.
-
-## Shades
+这将导致 Home Assistant 中显示的窗帘位置不正确。
 
 {% note %}
-Your shades may still make work even if not listed. If you encounter issues, please raise a feature request on the community forum.
+对窗帘实体（entity）调用更新实体操作（`homeassistant.update_entity`）将触发网关唤醒窗帘并报告其当前位置。
+
+下面[提供了一个示例自动化（automation）](#force-update-shade-position)适用于市电供电的窗帘。虽然该自动化也适用于电池供电的窗帘，但会很快耗尽这些设备的电池。
 {% endnote %}
 
-| Name (Type)                               | Capabilities                    |
+### 第三代
+
+第三代引入了 RF 无线电 Pebble 遥控器。
+
+第三代窗帘会自动将位置变化报告回网关。它们应该能正确显示在 Home Assistant 中，无需任何额外的自动化或位置方面的考虑。
+
+## 窗帘
+
+{% note %}
+即使未列出，您的窗帘可能仍然可以正常工作。如果遇到问题，请在社区论坛上提出功能请求。
+{% endnote %}
+
+| 名称（类型）                              | 功能                            |
 | :---------------------------------------- | :------------------------------ |
 | AC Roller  (49)                           | Bottom Up                       |
 | Banded Shades (52)                        | Bottom Up                       |
@@ -77,124 +77,124 @@ Your shades may still make work even if not listed. If you encounter issues, ple
 | Venetian, Tilt Anywhere (51)              | Bottom Up TiltAnywhere 180°     |
 | Venetian, Tilt Anywhere (62)              | Bottom Up TiltAnywhere 180°     |
 | Vertical Slats, Left Stack (54)           | Vertical TiltAnywhere 180°      |
-| Vertical Slats, Right Stack (55)          | Vertical TiltAnywhere 180°      |
+| Vertical Slats, Right Stack (55)           | Vertical TiltAnywhere 180°      |
 | Vertical Slats, Split Stack (56)          | Vertical TiltAnywhere 180°      |
 | Vignette (31)                             | Bottom Up                       |
 | Vignette (32)                             | Bottom Up                       |
 | Vignette (84)                             | Bottom Up                       |
 | Vignette Duolite (65)                     | Dual Shade Overlapped           |
 
-## Capabilities Information
+## 功能信息
 
 ### Bottom Up
 
-These shades offer only the simple up/down movement of your conventional shades.
+这些窗帘仅提供传统窗帘的简单上下移动功能。
 
 ### Top Down
 
-These shades offer a unique movement that is inverse to your conventional shade, where the shade is fixed to the floor and lowered from the roof.
+这些窗帘提供一种与传统窗帘相反的独特移动方式，窗帘固定在地板上并从顶部向下放。
 
-### Top Down Bottom Up(TDBU)
+### Top Down Bottom Up（TDBU）
 
-TDBU shades consist of two rails controlled by two motors designated by Top and Bottom with fabric in between.
-The Top and Bottom can move independently to cover different parts of the window but cannot pass the other.
+TDBU 窗帘由两条导轨组成，由分别指定为顶部和底部的两个电机控制，中间是面料。
+顶部和底部可以独立移动以覆盖窗户的不同部分，但不能越过对方。
 
-Two different entities that will be created for each blind: Top and Bottom.
+每个窗帘将创建两个不同的实体：顶部和底部。
 
-#### Top entity
+#### 顶部实体
 
-- 'Up/Open' will move the Top rail to the bottom of the window and set the Bottom rail to its closed position.
-- 'Down/Close' will move the Top rail to the top of the window and set the Bottom rail to its closed position.
-- 'Position' is the position in which the Top rail can move from the top of the window (0) to the bottom (100).
-- The position of a Top rail cannot pass that of a Bottom rail. If you set an impossible position, the position will fall back to the closest possible value to that requested.
+- “向上/打开”将把顶部导轨移动到窗户底部，并将底部导轨设置为其关闭位置。
+- “向下/关闭”将把顶部导轨移动到窗户顶部，并将底部导轨设置为其关闭位置。
+- “位置”是顶部导轨可以从窗户顶部（0）移动到底部（100）的位置。
+- 顶部导轨的位置不能越过底部导轨的位置。如果您设置了一个不可能的位置，该位置将回退到最接近所请求值的可能值。
 
-#### Bottom entity
+#### 底部实体
 
-- 'Up/Open' will move the Bottom rail to the top of the window and set the Top rail to its closed position.
-- 'Down/Close' will move the Bottom rail to the bottom of the window and set the Top rail to its closed position.
-- 'Position' is the position in which the Bottom rail can move from the bottom of the window (0) to the top (100).
-- The position of a Bottom rail cannot pass that of a Top rail. If you set an impossible position, the position will fall back to the closest possible value to that requested.
+- “向上/打开”将把底部导轨移动到窗户顶部，并将顶部导轨设置为其关闭位置。
+- “向下/关闭”将把底部导轨移动到窗户底部，并将顶部导轨设置为其关闭位置。
+- “位置”是底部导轨可以从窗户底部（0）移动到顶部（100）的位置。
+- 底部导轨的位置不能越过顶部导轨的位置。如果您设置了一个不可能的位置，该位置将回退到最接近所请求值的可能值。
 
-### Tilt when closed
+### 关闭时倾斜
 
-Shades with Tilt when closed functionality only allow a shade to tilt when it is closed and will automatically close the vanes when the shade is moved from it's closed position.
+具有关闭时倾斜功能的窗帘仅允许在关闭状态下倾斜，并且当窗帘从关闭位置移动时会自动关闭叶片。
 
-### Tilt Anywhere
+### 任意位置倾斜
 
-These shades can tilt in any position and do not require the shade to be open or closed to adjust the tilt position.
+这些窗帘可以在任何位置倾斜，不需要窗帘处于打开或关闭状态即可调整倾斜位置。
 
-### Dual Shade Overlapped
+### 双层重叠窗帘
 
-These shades consist of two pieces of fabric attached to a single rail. The front shade is sheer, with the rear being opaque, and neither panel can move independently from the other.
+这些窗帘由连接到单条导轨上的两块面料组成。前帘是纱质的，后帘是不透明的，两个面板都不能独立于另一个移动。
 
-Three different entities that will be created for each blind: Front, Rear and Combined.
+每个窗帘将创建三个不同的实体：前帘、后帘和组合。
 
-#### Front entity
+#### 前帘实体
 
-- 'Up/Open' will move the front shade to the ceiling
-- 'Down/Close' will move the front shade to the floor
-- As the positioning of the front requires the rear opaque to be fully opened any move will force the rear shade to be opened
+- “向上/打开”将把前帘移动到天花板
+- “向下/关闭”将把前帘移动到地板
+- 由于前帘的定位需要后部不透明帘完全打开，任何移动都会强制后帘打开
 
-#### Rear entity
+#### 后帘实体
 
-- 'Up/Open' will move the rear shade to the ceiling
-- 'Down/Close' will move the rear shade to the floor
-- As the positioning of the rear requires the front sheer to be fully closed any move will force the front shade to be closed
+- “向上/打开”将把后帘移动到天花板
+- “向下/关闭”将把后帘移动到地板
+- 由于后帘的定位需要前部纱帘完全关闭，任何移动都会强制前帘关闭
 
-#### Combined entity
+#### 组合实体
 
-- 'Up/Open' will move the front and rear shades to the ceiling
-- 'Down/Close' will move the front and rear shades to the floor
-- This entity combines movement for two entities in one
-  - 0-50 represents the rear shade
-  - 51-100 represents the front shade
-- Tilt functionality will also be present on this entity for shades that support tilt
-  - When Tilted the front sheer needs to be fully closed, this will happen automatically
+- “向上/打开”将把前帘和后帘移动到天花板
+- “向下/关闭”将把前帘和后帘移动到地板
+- 此实体将两个实体的移动合二为一
+  - 0-50 代表后帘
+  - 51-100 代表前帘
+- 对于支持倾斜的窗帘，此实体也将具有倾斜功能
+  - 倾斜时前部纱帘需要完全关闭，这会自动发生
 
-## Buttons
+## 按钮
 
-### Calibrate
-
-{% important %}
-Gen 1 and Gen 2 Only.
-{% endimportant %}
-Initiate a calibration of the shade position. Calibration is a common requirement with Duette-type shades with a string drop that lowers and raises the blind and less so with roller types.
-
-### Identify
-
-Identify will 'jog' the shade position as a diagnostic tool to ensure the shade you are trying to move is both the intended shade and communicating correctly.
-
-### Favorite
+### 校准
 
 {% important %}
-Gen 1 and Gen 2 Only.
+仅限第一代和第二代。
 {% endimportant %}
+启动窗帘位置的校准。对于带有拉绳升降系统的 Duette 类型窗帘，校准是常见需求，而对于卷帘类型则较少需要。
 
-Move the shade to the favorite position as programmed physically on the device. This will perform the same move as the heart on the pebble remote.
+### 识别
 
-## Selection Entities
+识别将“轻移”窗帘位置，作为一种诊断工具，以确保您尝试移动的窗帘既是目标窗帘又能正常通信。
 
-### Power Source
+### 收藏
 
 {% important %}
-Gen 1 and Gen 2 Only.
+仅限第一代和第二代。
 {% endimportant %}
 
-Set the type for connected power source. Available options are Hardwired Power Supply, Battery Wand and Rechargeable Battery
+将窗帘移动到设备上物理编程的收藏位置。这将执行与 Pebble 遥控器上的心形按钮相同的移动。
 
-## Number entities
+## 选择实体
 
-### Velocity
+### 电源类型
 
 {% important %}
-Gen 3 Only.
+仅限第一代和第二代。
 {% endimportant %}
 
-Velocity controls the speed of the shade. The default speed from Hunter Douglas is 0; setting this higher will increase the speed of the shade.
+设置所连接电源的类型。可用选项为硬接线电源、电池棒和充电电池。
 
-## Example Automations
+## 数字实体
 
-### Calling a Powerview Scene
+### 速度
+
+{% important %}
+仅限第三代。
+{% endimportant %}
+
+速度控制窗帘的移动速度。Hunter Douglas 的默认速度为 0；将其设置为更高的值将提高窗帘的速度。
+
+## 自动化示例
+
+### 调用 Powerview 场景
 
 ``` yaml
 alias: "Blinds closed at night"
@@ -207,9 +207,9 @@ actions:
       entity_id: scene.10877
 ```
 
-### Force Update Shade Position
+### 强制更新窗帘位置
 
-This automation is not recommended for battery-powered shades.
+不建议对电池供电的窗帘使用此自动化。
 
 ``` yaml
 alias: "Force Update"

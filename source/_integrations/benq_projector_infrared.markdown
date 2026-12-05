@@ -1,120 +1,120 @@
 ---
-description: Integration to control BenQ projectors using an infrared emitter, and to follow the projector's own remote using an infrared receiver.
+description: 使用红外发射器控制 BenQ 投影仪的集成，并可通过红外接收器跟随投影仪自带的遥控器。
 ha_release: '2026.12'
 ha_domain: benq_projector_infrared
 related:
   - docs: /integrations/infrared/
-    title: Infrared integration
+    title: 红外集成
 ---
 
-The **BenQ Projector Infrared** {% term integration %} lets you control a BenQ projector using any infrared emitter previously configured in Home Assistant.
+**BenQ Projector Infrared** {% term integration %} 集成允许你使用之前在 Home Assistant 中配置的任意红外发射器来控制 BenQ 投影仪。
 
-You can optionally select an infrared receiver during setup. When the receiver captures a command from the projector's own remote, the integration updates the media player to match. For example, turning the projector on with the remote updates the media player to **On** in Home Assistant.
+你可以在设置过程中选择性地添加一个红外接收器。当接收器捕获到投影仪自带遥控器发出的命令时，该集成会更新媒体播放器以保持一致。例如，用遥控器打开投影仪后，Home Assistant 中的媒体播放器会更新为**开启**状态。
 
-Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the projector but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
+由于该集成通过红外通信，它以单向、即发即忘的方式工作：命令会发送到投影仪，但没有反馈通道来确认当前状态。因此该集成使用假定状态。
 
-## Use cases
+## 使用场景
 
-- Turn on the projector and switch to the right input when you start a movie.
-- Turn off the projector when you turn off the rest of your home cinema, or when everyone leaves the house.
-- Keep using the projector's own remote. With an infrared receiver, the media player follows the changes you make with it.
+- 开始看电影时，打开投影仪并切换到正确的输入源。
+- 当你关闭家庭影院的其他设备，或所有人都离开家时，关闭投影仪。
+- 继续使用投影仪自带的遥控器。有了红外接收器，媒体播放器会跟随你用遥控器所做的更改。
 
-## Supported devices
+## 支持的设备
 
-The integration uses the IR codes from the code list in BenQ's projector service manuals, combined with codes captured from the remotes of several BenQ home cinema and business projectors. BenQ projectors share one IR address (BenQ calls it custom code 0x30), so most BenQ projectors are expected to work.
+该集成使用 BenQ 投影仪维修手册中代码列表里的 IR 码，并结合从多款 BenQ 家庭影院和商用投影仪遥控器捕获的代码。BenQ 投影仪共享同一个 IR 地址（BenQ 称之为自定义代码 0x30），因此大多数 BenQ 投影仪预计都能正常工作。
 
-Not every projector supports every command. For example, most home cinema projectors only have HDMI inputs, while older and business projectors also have PC, component, video and S-Video inputs.
+并非每台投影仪都支持所有命令。例如，大多数家庭影院投影仪只有 HDMI 输入，而较旧的和商用投影仪还有 PC、分量、视频和 S-Video 输入。
 
-If you own a BenQ projector that uses codes not covered by this integration, you can help by [opening an issue](https://github.com/home-assistant/core/issues) with IR signals captured from your remote.
+如果你拥有的 BenQ 投影仪使用的代码未被本集成覆盖，你可以通过[提交 issue](https://github.com/home-assistant/core/issues) 并附上从遥控器捕获的 IR 信号来提供帮助。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/infrared_controlled.md %}
 
-To send commands, you need an infrared emitter positioned so that its infrared LED can reach the IR window of the projector. Many BenQ projectors have an IR window on both the front and the back.
+要发送命令，你需要一个红外发射器，其位置应使红外 LED 能够照射到投影仪的 IR 窗口。许多 BenQ 投影仪在前面和后面都有 IR 窗口。
 
-To follow the projector's own remote, you can optionally set up an infrared receiver positioned so that it can capture commands from the remote. A receiver keeps the media player in sync when the remote is used, but it is not required to control the projector from Home Assistant.
+要跟随投影仪自带的遥控器，你可以选择性地设置一个红外接收器，其位置应能够捕获遥控器发出的命令。接收器可以在使用遥控器时保持媒体播放器同步，但从 Home Assistant 控制投影仪并不需要它。
 
-For example, you can use an ESPHome device with an IR LED pointed at your projector to send commands, and an IR receiver module to capture commands from the remote.
+例如，你可以使用一个 ESPHome 设备，将 IR LED 对准投影仪来发送命令，并使用 IR 接收器模块来捕获遥控器的命令。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Infrared emitter:
-  description: The infrared emitter entity to use for sending commands to the projector. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR emitter.
+  description: 用于向投影仪发送命令的红外发射器实体。这必须是由硬件集成（如 ESPHome）提供的、且已设置好 IR 发射器的实体。
 Infrared receiver:
-  description: The optional infrared receiver entity to use for capturing commands from the projector's own remote. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR receiver.
+  description: 用于捕获投影仪自带遥控器命令的可选红外接收器实体。这必须是由硬件集成（如 ESPHome）提供的、且已设置好 IR 接收器的实体。
 {% endconfiguration_basic %}
 
-You can add one projector for each infrared emitter.
+你可以为每个红外发射器添加一台投影仪。
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Warm-up time:
-  description: How long, in seconds, the projector ignores commands after it is turned on. Commands sent during this time are refused. The default is 60 seconds.
+  description: 投影仪开机后忽略命令的时长（秒）。在此期间发送的命令会被拒绝。默认为 60 秒。
 Cool-down time:
-  description: How long, in seconds, the projector ignores commands after it is turned off. Commands sent during this time are refused. The default is 60 seconds.
+  description: 投影仪关机后忽略命令的时长（秒）。在此期间发送的命令会被拒绝。默认为 60 秒。
 {% endconfiguration_basic %}
 
-Set these to match your projector. After you change the options, the integration reloads.
+请将这些设置调整为与你的投影仪匹配。更改选项后，集成会重新加载。
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-Each projector gets one media player entity.
+每台投影仪会有一个媒体播放器实体。
 
-#### Media player
+#### 媒体播放器
 
-- **Supported features**: Turn on, turn off, volume up, volume down, mute, and source select.
-- **Sources**: HDMI 1, HDMI 2, PC 1, PC 2, Component 1, Component 2, Video 1, Video 2, S-Video 1, S-Video 2, DVI-D, and USB reader.
-- The last selected source and power state are remembered across restarts of Home Assistant.
+- **支持的功能**：开启、关闭、音量增大、音量减小、静音和选择信号源。
+- **信号源**：HDMI 1、HDMI 2、PC 1、PC 2、Component 1、Component 2、Video 1、Video 2、S-Video 1、S-Video 2、DVI-D 和 USB reader。
+- 最后选择的信号源和电源状态会在 Home Assistant 重启后被记住。
 
-### Turning off
+### 关闭
 
-A BenQ projector only turns off after the off command is confirmed by a second one. When you turn off the projector from Home Assistant, the integration sends the off command twice, one second apart.
+BenQ 投影仪只有在关闭命令被第二次确认后才会关闭。当你从 Home Assistant 关闭投影仪时，集成会间隔一秒发送两次关闭命令。
 
-### Warm-up and cool-down
+### 预热和冷却
 
-After it is turned on or off, a BenQ projector ignores every command while it warms up or cools down. During that time, the integration refuses commands from Home Assistant instead of sending them, and shows an error that says how many seconds are left. You can change both times in the [options](#options).
+在开机或关机后，BenQ 投影仪在预热或冷却期间会忽略所有命令。在此期间，集成会拒绝来自 Home Assistant 的命令而不是发送它们，并显示一条错误信息，说明还剩多少秒。你可以在[选项](#options)中更改这两个时间。
 
-The warm-up or cool-down starts when the power state changes, whether you turned the projector on or off from Home Assistant or, with a receiver, from the remote. Turning on a projector that is already on does not start a new warm-up.
+预热或冷却在电源状态改变时开始，无论你是从 Home Assistant 还是通过接收器用遥控器开关投影仪。对已经开机的投影仪发送开机命令不会重新开始预热。
 
-## Data updates
+## 数据更新
 
-The integration does not {% term polling poll %} the projector. After sending a command, it updates the media player to reflect the expected result.
+该集成不会{% term polling 轮询 %}投影仪。发送命令后，它会更新媒体播放器以反映预期的结果。
 
-If you configure an infrared receiver, the integration also updates the assumed state when the receiver captures a command from the projector's remote:
+如果你配置了红外接收器，当接收器捕获到投影仪遥控器的命令时，集成也会更新假定状态：
 
-- **On**: Sets the media player to on.
-- **Off**: Sets the media player to off after the second press, the same way the projector asks you to confirm. If the second press does not follow within about four seconds, the first press is ignored, just like the projector's confirmation prompt disappears. Pressing any other key in between also cancels it.
-- **Input keys**, such as **HDMI 1**: Set the source.
-- **Source**: This key cycles through the inputs, so the integration cannot know which input is selected. It clears the source.
+- **开启**：将媒体播放器设置为开启。
+- **关闭**：在第二次按下后将媒体播放器设置为关闭，与投影仪要求你确认的方式相同。如果第二次按下没有在大约四秒内发生，第一次按下会被忽略，就像投影仪的确认提示消失一样。在期间按下任何其他按键也会取消它。
+- **输入键**，例如 **HDMI 1**：设置信号源。
+- **Source**：此键会循环切换输入源，因此集成无法知道选择了哪个输入。它会清除信号源。
 
-Other keys, and commands from other remotes, do not change the state. Commands captured during the warm-up or cool-down are ignored, because the projector ignores them too.
+其他按键以及其他遥控器的命令不会改变状态。在预热或冷却期间捕获的命令会被忽略，因为投影仪也会忽略它们。
 
-## BenQ Projector Infrared automation examples
+## BenQ Projector Infrared 自动化示例
 
-The real power of this integration is using the projector together with the rest of your home cinema.
-Here are a few ideas to get you started.
+这个集成的真正威力在于将投影仪与家庭影院的其他设备结合使用。
+以下是一些帮助你入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Turn on the projector and select an input
+### 自动化：打开投影仪并选择输入源
 
-This automation turns on the projector when your streaming box turns on, waits for the projector to warm up, and then switches to HDMI 1.
+此自动化会在你的流媒体盒子开机时打开投影仪，等待投影仪预热完成，然后切换到 HDMI 1。
 
-To create this automation in the automation editor:
+要在自动化编辑器中创建此自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select **Create automation** > **Create new automation**.
-2. Under **When**, add a **State** trigger for your streaming box's media player entity, with **To** set to **On**.
-3. Under **Then do**, add the **Turn on media player** action, and select the BenQ projector as the target.
-4. Add a **Wait for time to pass (delay)** action of 1 minute, which matches the default warm-up time. Commands sent before the warm-up is over are refused.
-5. Add the **Select media player source** action, select the BenQ projector as the target, and set **Source** to **HDMI 1**.
-6. Save the automation.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择**创建自动化** > **创建新自动化**。
+2. 在**当**下，为你的流媒体盒子的媒体播放器实体添加一个**状态**触发器，并将**到**设置为**开启**。
+3. 在**那么执行**下，添加**打开媒体播放器**动作，并选择 BenQ 投影仪作为目标。
+4. 添加一个 1 分钟的**等待时间流逝（延迟）**动作，这与默认的预热时间相匹配。在预热结束前发送的命令会被拒绝。
+5. 添加**选择媒体播放器信号源**动作，选择 BenQ 投影仪作为目标，并将**信号源**设置为 **HDMI 1**。
+6. 保存自动化。
 
-{% details "YAML example for turning on the projector and selecting HDMI 1" %}
+{% details "打开投影仪并选择 HDMI 1 的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -138,104 +138,104 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- The integration uses assumed state, meaning Home Assistant cannot read the actual state of the projector. Without an infrared receiver, changes made with the remote or the buttons on the projector are not reflected in Home Assistant. With a receiver, only the remote is followed, and a command the receiver misses still makes the state drift.
-- The warm-up and cool-down times are estimates set in the options. The integration cannot detect when the projector is ready.
-- A warm-up or cool-down in progress is not remembered across a restart of Home Assistant.
-- Volume control is step-based only; there is no way to set an absolute volume level.
-- BenQ projectors only have a mute toggle, not separate mute on and mute off commands. Muting and unmuting both send the toggle, and the mute state is not tracked.
-- All BenQ projectors respond to the same IR codes. If more than one BenQ projector can see the infrared emitter, they all respond.
-- Some business projectors have a single power key that also turns the projector off when pressed twice. With a receiver, the integration treats that key as **On** only.
+- 该集成使用假定状态，这意味着 Home Assistant 无法读取投影仪的实际状态。没有红外接收器时，用遥控器或投影仪上的按钮所做的更改不会反映在 Home Assistant 中。有接收器时，只会跟随遥控器，接收器漏掉的命令仍会导致状态偏差。
+- 预热和冷却时间是在选项中设置的估计值。集成无法检测投影仪何时就绪。
+- 进行中的预热或冷却不会在 Home Assistant 重启后被记住。
+- 音量控制仅支持步进调节；无法设置绝对音量级别。
+- BenQ 投影仪只有一个静音切换键，没有单独的静音开和静音关命令。静音和取消静音都发送切换命令，且不跟踪静音状态。
+- 所有 BenQ 投影仪都响应相同的 IR 码。如果多台 BenQ 投影仪都能看到红外发射器，它们都会响应。
+- 一些商用投影仪只有一个电源键，按两次也会关闭投影仪。有接收器时，集成仅将该键视为**开启**。
 
-## Troubleshooting
+## 故障排除
 
-{% details "The projector does not respond" %}
+{% details "投影仪没有响应" %}
 
-### Symptom: The projector does not respond to commands
+### 症状：投影仪对命令没有响应
 
-Commands sent from Home Assistant do not turn the projector on or off, or do not change its input or volume.
+从 Home Assistant 发送的命令无法打开或关闭投影仪，或无法更改其输入源或音量。
 
-#### Description
+#### 描述
 
-The infrared signal is probably not reaching the projector.
+红外信号可能没有到达投影仪。
 
-#### Resolution
+#### 解决方案
 
-Make sure the infrared emitter points at one of the projector's IR windows and that nothing blocks the path between them. For more steps, refer to [The device does not respond to commands](/connectivity/infrared/#the-device-does-not-respond-to-commands).
-
-{% enddetails %}
-
-{% details "A command is refused because the projector is warming up or cooling down" %}
-
-### Symptom: A command is refused with a warm-up or cool-down error
-
-Home Assistant shows an error that says how many seconds are left before the projector accepts commands.
-
-#### Description
-
-The projector ignores commands for a while after it is turned on or off, so the integration refuses them during that time.
-
-#### Resolution
-
-1. Wait until the time in the error has passed and try again.
-2. In automations, add a delay after turning the projector on or off.
-3. If your projector is ready sooner or later than the integration expects, change the warm-up and cool-down times in the [options](#options).
+确保红外发射器对准投影仪的某个 IR 窗口，并且两者之间没有任何东西阻挡。有关更多步骤，请参阅[设备对命令没有响应](/connectivity/infrared/#the-device-does-not-respond-to-commands)。
 
 {% enddetails %}
 
-{% details "The projector does not turn off" %}
+{% details "由于投影仪正在预热或冷却，命令被拒绝" %}
 
-### Symptom: The projector does not turn off
+### 症状：命令因预热或冷却错误而被拒绝
 
-Home Assistant sends the off command, but the projector stays on or shows its confirmation prompt.
+Home Assistant 显示一条错误信息，说明投影仪接受命令前还剩多少秒。
 
-#### Description
+#### 描述
 
-The projector only turns off when both off commands reach it. If the projector still shows its confirmation prompt, the second command was probably missed.
+投影仪在开机或关机后会有一段时间忽略命令，因此集成会在该期间拒绝命令。
 
-#### Resolution
+#### 解决方案
 
-Check that the infrared emitter can reach the projector reliably, for example by moving it closer or changing its angle.
-
-{% enddetails %}
-
-{% details "Commands from the remote do not update the media player" %}
-
-### Symptom: Pressing the projector's remote does not update the media player
-
-The projector turns on or off with its remote, but the media player in Home Assistant does not change.
-
-#### Description
-
-The integration can only follow the remote when an infrared receiver is set up and picks up the remote's signals. Commands captured during the warm-up or cool-down are ignored.
-
-#### Resolution
-
-1. Make sure you selected an infrared receiver during setup.
-2. Check that the infrared receiver entity updates when you press a button on the remote. If it does not, refer to [An infrared receiver does not pick up signals](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals).
-3. Remember that commands captured during the warm-up or cool-down are ignored.
+1. 等待错误信息中的时间过去后再试。
+2. 在自动化中，在打开或关闭投影仪后添加延迟。
+3. 如果你的投影仪比集成预期的更早或更晚就绪，请在[选项](#options)中更改预热和冷却时间。
 
 {% enddetails %}
 
-{% details "The integration fails to set up after removing the infrared emitter or receiver" %}
+{% details "投影仪无法关闭" %}
 
-### Symptom: The integration fails to set up
+### 症状：投影仪无法关闭
 
-The projector is not set up, and the integration shows the error "The infrared emitter used by this BenQ projector no longer exists" or "The infrared receiver used by this BenQ projector no longer exists."
+Home Assistant 发送了关闭命令，但投影仪保持开启或显示确认提示。
 
-#### Description
+#### 描述
 
-The infrared emitter or receiver used by the projector has been removed, so the integration cannot find it.
+投影仪只有在两个关闭命令都到达时才会关闭。如果投影仪仍显示确认提示，则第二个命令可能被漏掉了。
 
-#### Resolution
+#### 解决方案
 
-Remove the projector and add it again with another emitter or receiver.
+检查红外发射器是否能够可靠地到达投影仪，例如将其移近或调整角度。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "遥控器的命令不会更新媒体播放器" %}
 
-This integration follows standard integration removal.
+### 症状：按下投影仪的遥控器不会更新媒体播放器
+
+投影仪可以用遥控器开关机，但 Home Assistant 中的媒体播放器没有变化。
+
+#### 描述
+
+只有在设置了红外接收器并且接收器能够拾取遥控器信号时，集成才能跟随遥控器。在预热或冷却期间捕获的命令会被忽略。
+
+#### 解决方案
+
+1. 确保你在设置过程中选择了红外接收器。
+2. 检查按下遥控器按钮时红外接收器实体是否更新。如果没有，请参阅[红外接收器无法拾取信号](/connectivity/infrared/#an-infrared-receiver-does-not-pick-up-signals)。
+3. 请记住，在预热或冷却期间捕获的命令会被忽略。
+
+{% enddetails %}
+
+{% details "移除红外发射器或接收器后集成设置失败" %}
+
+### 症状：集成设置失败
+
+投影仪未设置，集成显示错误"The infrared emitter used by this BenQ projector no longer exists"或"The infrared receiver used by this BenQ projector no longer exists"。
+
+#### 描述
+
+投影仪使用的红外发射器或接收器已被移除，因此集成无法找到它。
+
+#### 解决方案
+
+移除投影仪，然后使用另一个发射器或接收器重新添加。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

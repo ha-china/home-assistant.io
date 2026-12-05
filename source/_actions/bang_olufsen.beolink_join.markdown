@@ -1,45 +1,45 @@
 ---
-title: "Beolink join"
+title: "Beolink 加入"
 action: bang_olufsen.beolink_join
 domain: bang_olufsen
-description: "Joins a Beolink experience."
+description: "加入一个 Beolink 体验。"
 related_actions:
   - bang_olufsen.beolink_expand
   - bang_olufsen.beolink_leave
   - bang_olufsen.beolink_allstandby
 ---
 
-The **Bang & Olufsen: Beolink join** action makes a Bang & Olufsen device join an active [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) multiroom experience.
+**Bang & Olufsen: Beolink 加入**动作可让 Bang & Olufsen 设备加入一个正在进行的 [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) 多房间体验。
 
-This is useful for grouping a device with others that are already playing, so the same audio plays in another room.
+这适用于将一台设备与已经在播放的其他设备分组，让相同的音频在另一个房间播放。
 
 {% include actions/ui_header.md %}
 
-To join a Beolink experience from an automation or a script:
+要从自动化或脚本中加入 Beolink 体验：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Bang & Olufsen device you want to control. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Bang & Olufsen**, select **Beolink join**.
-7. Optionally, set the **Beolink JID** and **Source** to join a specific experience or source.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你在创建新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要控制的 Bang & Olufsen 设备。你也可以选择一个区域、设备或标签。
+6. 在该目标显示的动作中，在 **Bang & Olufsen** 下，选择 **Beolink 加入**。
+7. 可选：设置 **Beolink JID** 和 **音源**，以加入特定的体验或音源。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Beolink JID:
-  description: The Beolink JID of the experience to join. Leave empty to join the closest active experience.
+  description: 要加入的体验的 Beolink JID。留空则加入最近的活跃体验。
   required: false
 Source:
-  description: The source to join. Behavior varies between hardware platforms. A Beolink JID is required when you set a source.
+  description: 要加入的音源。具体行为因硬件平台而异。设置音源时必须提供 Beolink JID。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bang_olufsen.beolink_join`. A basic example looks like this:
+在 YAML 中，此动作写作 `bang_olufsen.beolink_join`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,42 +48,40 @@ action: |
     entity_id: media_player.beosound_balance_12345678
 {% endexample %}
 
-Without any data, this joins the closest active Beolink experience. Calling it repeatedly cycles through the available devices.
+不带任何数据时，将加入最近的活跃 Beolink 体验。重复调用会在可用设备之间循环切换。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 beolink_jid:
   description: >
-    The Beolink JID of the experience to join. Leave empty to join the closest
-    active experience.
+    要加入的体验的 Beolink JID。留空则加入最近的活跃体验。
   required: false
   type: string
 source_id:
   description: >
-    The source to join. Behavior varies between hardware platforms. A Beolink
-    JID is required when you set a source. One of: beoradio, deezer, spotify,
-    tidal, radio, tp1, tp2, cd, aux_a, or ph.
+    要加入的音源。具体行为因硬件平台而异。设置音源时必须提供 Beolink
+    JID。可选值：beoradio、deezer、spotify、tidal、radio、tp1、tp2、cd、aux_a 或 ph。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- Calling this action with an empty list of `group_members` on the `media_player.join` action has the same effect.
-- The available sources depend on the hardware platform of the device you join:
-  - ASE: `beoradio`
-  - ASE and Mozart: `deezer`, `spotify`
-  - Mozart: `tidal`
-  - Beolink Converter NL/ML: `radio`, `tp1`, `tp2`, `cd`, `aux_a`, `ph`
+- 在 `media_player.join` 动作中以空的 `group_members` 列表调用该动作具有相同的效果。
+- 可用的音源取决于你要加入的设备的硬件平台：
+  - ASE：`beoradio`
+  - ASE 和 Mozart：`deezer`、`spotify`
+  - Mozart：`tidal`
+  - Beolink Converter NL/ML：`radio`、`tp1`、`tp2`、`cd`、`aux_a`、`ph`
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Join a specific Beolink experience
+### 加入特定的 Beolink 体验
 
 {% example %}
 action: |
@@ -94,7 +92,7 @@ action: |
     beolink_jid: 1111.2222222.33333333@products.bang-olufsen.com
 {% endexample %}
 
-### Join the radio source on a Beolink Converter NL/ML
+### 在 Beolink Converter NL/ML 上加入收音机音源
 
 {% example %}
 action: |

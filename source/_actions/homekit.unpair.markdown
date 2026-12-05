@@ -1,40 +1,40 @@
 ---
-title: Unpair an accessory or bridge
+title: 取消配对配件或桥接器
 action: homekit.unpair
 domain: homekit
-description: "Forcefully removes all pairings from an accessory to allow re-pairing."
+description: "强制移除配件的所有配对，以便重新配对。"
 related_actions:
   - homekit.reload
   - homekit.reset_accessory
 ---
 
-The **HomeKit Bridge: Unpair an accessory or bridge** action forcefully removes all pairings from an accessory so you can pair it again. Use it when an accessory is no longer responsive and you want to avoid deleting and re-adding the integration entry.
+**HomeKit Bridge: 取消配对配件或桥接器** 动作会强制移除配件的所有配对，以便你能够重新配对。当配件不再响应，且你希望避免删除并重新添加集成条目时，请使用此动作。
 
-Occasionally, the public key for a paired device goes missing because of pairing failures, which can make one or more devices show the accessory as unavailable. Unpairing and re-pairing ensures the integration has the public key for each paired client.
+有时，由于配对失败，已配对设备的公钥会丢失，这可能导致一个或多个设备将该配件显示为不可用。取消配对并重新配对可确保集成拥有每个已配对客户端的公钥。
 
 {% include actions/ui_header.md %}
 
-To unpair an accessory from an automation or a script:
+要从自动化或脚本中取消配对配件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomeKit Bridge: Unpair an accessory or bridge**.
-6. Select the **Device** to unpair.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建** 以开始一个新的。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **HomeKit Bridge: 取消配对配件或桥接器**。
+6. 选择要取消配对的 **设备**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The device to unpair.
+  description: 要取消配对的设备。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homekit.unpair`:
+在 YAML 中，将此动作称为 `homekit.unpair`：
 
 {% example %}
 action: |
@@ -43,22 +43,22 @@ action: |
     device_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
 
-This removes all pairings from the selected device so you can pair it again.
+这会移除所选设备的所有配对，以便你能够重新配对。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the accessory or bridge to unpair.
+    要取消配对的配件或桥接器的设备 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 注意事项
 
-- After unpairing, the accessory behaves as if it's set up for the first time. You need to restore its name, group, room, scene, and automation settings.
-- When you set up HomeKit from the UI, this action avoids the sometimes time-consuming process of deleting and recreating the integration entry.
+- 取消配对后，配件的行为就像首次设置一样。你需要恢复其名称、分组、房间、场景和自动化设置。
+- 当你从 UI 设置 HomeKit 时，此动作可避免有时耗时的删除并重新创建集成条目的过程。
 
 {% include actions/try_it.md %}
 

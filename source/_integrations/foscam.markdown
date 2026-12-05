@@ -1,83 +1,83 @@
 ---
-description: Instructions on how to integrate Foscam IP cameras within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Foscam IP 摄像头的说明。
 ha_release: 0.7.3
 ha_domain: foscam
 ---
 
-The **Foscam** {% term integration %} allows you to watch the live stream of your [Foscam](https://www.foscam.com) IP camera in Home Assistant.
+**Foscam** {% term integration %} 集成允许您在 Home Assistant 中观看 [Foscam](https://www.foscam.com) IP 摄像头的实时视频流。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-There seems to be some issues within Foscam with lengthy passwords and passwords containing certain symbols. Be sure to check your camera's documentation.
+Foscam 在处理较长密码以及包含某些特殊符号的密码时似乎存在一些问题。请务必查阅您摄像头的文档。
 {% endnote %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
-The Foscam integration provides the following entities.
+### 实体（entity）
+Foscam 集成提供以下实体。
 
-#### Camera
-- **Streams**
-  - **Description**: Most Foscam IP Cameras support two video streams, by default the `Main` stream is the high quality stream while the `Sub` stream is a lower     quality stream. These streams can be configured in your camera preferences.
-  - **Available for machines**: all.
+#### 摄像头
+- **视频流**
+  - **描述**：大多数 Foscam IP 摄像头支持两路视频流，默认情况下 `Main` 流为高质量流，而 `Sub` 流为较低质量的流。这些视频流可以在摄像头偏好设置中进行配置。
+  - **适用设备**：全部。
     
-#### Switch
-- **Infrared**
-  - **Description**: Control the camera’s infrared illuminator.
-  - **Available for machines**: all.
+#### 开关
+- **红外**
+  - **描述**：控制摄像头的红外补光灯。
+  - **适用设备**：全部。
 
-- **Device indicator light**
-  - **Description**: Control the camera’s status indicator.
-  - **Available for machines**: all.
+- **设备指示灯**
+  - **描述**：控制摄像头的状态指示灯。
+  - **适用设备**：全部。
 
-- **White light**
-  - **Description**: Control the camera’s white light illuminator.
-  - **Available for machines**: Cameras equipped with white light illumination.
-  - **Remarks**: Since there is currently no mechanism to determine device capabilities for conditionally displaying the white light switch, unsupported models will still show the switch — but in a disabled state. This will be refined in a future update.
+- **白光**
+  - **描述**：控制摄像头的白光补光灯。
+  - **适用设备**：配备白光照明的摄像头。
+  - **备注**：由于目前尚无确定设备能力以条件性显示白光开关的机制，不支持的型号仍会显示该开关——但处于禁用状态。这将在未来的更新中改进。
 
-- **Siren alarm**
-  - **Description**: Control the device’s alarm.
-  - **Available for machines**: all.
+- **警笛警报**
+  - **描述**：控制设备的警报。
+  - **适用设备**：全部。
 
-- **Image flip/mirror**
-  - **Description**: Toggle image flip/mirror on the device.
-  - **Available for machines**: all.
+- **图像翻转/镜像**
+  - **描述**：切换设备上的图像翻转/镜像。
+  - **适用设备**：全部。
 
-- **Sleep**
-  - **Description**: Toggle sleep mode, when enabled, the device enters sleep state.
-  - **Available for machines**: all.
+- **休眠**
+  - **描述**：切换休眠模式，启用后设备将进入休眠状态。
+  - **适用设备**：全部。
 
 - **HDR**
-  - **Description**: Toggle the camera’s HDR, when enabled, the image will reveal more detail in shadows and highlights.
-  - **Available for machines**: all.
+  - **描述**：切换摄像头的 HDR，启用后图像将在阴影和高光部分呈现更多细节。
+  - **适用设备**：全部。
 
 - **WDR**
-  - **Description**: Toggle the camera’s WDR, when enabled, the image will reveal more detail in shadows and highlights.
-  - **Available for machines**: all.
+  - **描述**：切换摄像头的 WDR，启用后图像将在阴影和高光部分呈现更多细节。
+  - **适用设备**：全部。
     
-#### Number
-- **Device volume**
-  - **Description**: Adjust the volume of device alert sounds, such as alarms and power on/off tones.
-  - **Available for machines**: all.
+#### 数字（number）
+- **设备音量**
+  - **描述**：调整设备提示音的音量，例如警报声和开/关机提示音。
+  - **适用设备**：全部。
 
-- **Speak volume**
-  - **Description**: Adjust the device’s intercom volume.
-  - **Available for machines**: all.
+- **对讲音量**
+  - **描述**：调整设备的对讲音量。
+  - **适用设备**：全部。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Example card with controls
+### 带控制功能的示例卡片
 
 <p class='img'>
   <img src='/images/integrations/foscam/example-card.png' alt='Screenshot showing a foscam camera using a picture-elements with PTZ controls.'>
-  Example showing a Foscam camera with controls for Pan and Tilt.
+  示例展示了一个带有水平旋转（Pan）和垂直俯仰（Tilt）控制功能的 Foscam 摄像头。
 </p>
 
 
-Using the following card code you can achieve a card displaying the live video feed from a Foscam camera with controls for moving the camera at the bottom right corner.
+使用以下卡片代码，您可以实现一个卡片，显示 Foscam 摄像头的实时视频画面，并在右下角提供移动摄像头的控制按钮。
 
 ```yaml
 type: picture-elements
@@ -191,6 +191,6 @@ elements:
         movement: bottom_right
 ```
 
-## Extra CGI commands
+## 额外的 CGI 命令
 
-Foscam Webcams which support CGI Commands can be controlled by Home Assistant ([Source](https://community.jeedom.com/uploads/short-url/2A5aSBcCyoVZOdpiFC8HRDAOxqG.pdf)).
+支持 CGI 命令的 Foscam 网络摄像头可以由 Home Assistant 控制（[来源](https://community.jeedom.com/uploads/short-url/2A5aSBcCyoVZOdpiFC8HRDAOxqG.pdf)）。

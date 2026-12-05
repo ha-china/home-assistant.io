@@ -1,8 +1,8 @@
 ---
-title: "Toggle cover tilt"
+title: "切换卷帘倾斜"
 action: cover.toggle_cover_tilt
 domain: cover
-description: "Toggles a cover tilt open or closed."
+description: "切换卷帘倾斜的打开或关闭状态。"
 related_actions:
   - cover.open_cover_tilt
   - cover.close_cover_tilt
@@ -10,27 +10,27 @@ related_actions:
   - cover.set_cover_tilt_position
 ---
 
-Use this action to toggle a cover tilt, opening the tilt if it is closed and closing it if it is open.
+使用此动作切换卷帘倾斜：如果倾斜处于关闭状态则将其打开，如果处于打开状态则将其关闭。
 
 {% include actions/ui_header.md %}
 
-To toggle a cover tilt from an automation or a script:
+要在自动化或脚本中切换卷帘倾斜：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to tilt.
-6. From the actions shown for that target, select **Toggle cover tilt**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要倾斜的卷帘。
+6. 在该目标显示的动作中，选择 **切换卷帘倾斜**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.toggle_cover_tilt`. A basic example looks like this:
+在 YAML 中，此动作写作 `cover.toggle_cover_tilt`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,33 +39,33 @@ action: |
     entity_id: cover.living_room_blind
 {% endexample %}
 
-This toggles the tilt of `cover.living_room_blind` between open and closed.
+这会在打开和关闭之间切换 `cover.living_room_blind` 的倾斜状态。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with cover entities that support tilting.
-- Some covers have two closed tilt positions, 0 and 100. This action opens the slats from either of them. For details, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+- 此动作仅适用于支持倾斜的卷帘实体（entity）。
+- 有些卷帘有两个关闭的倾斜位置：0 和 100。此动作可以从其中任一位置打开叶片。详情请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: toggle a cover tilt with a button
+### 自动化：通过按钮切换卷帘倾斜
 
-Toggle a cover tilt each time you press a button.
+每次按下按钮时切换卷帘倾斜。
 
-- **Trigger**: State changed
-  - **Entity**: Toggle blind tilt helper
-- **Action**: Toggle cover tilt
-  - **Target**: Living room blind
+- **触发器**：状态改变
+  - **实体**：切换百叶倾斜辅助元素
+- **动作**：切换卷帘倾斜
+  - **目标**：客厅百叶
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

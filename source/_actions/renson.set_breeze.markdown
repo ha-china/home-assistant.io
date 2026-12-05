@@ -1,49 +1,49 @@
 ---
-title: "Set Breeze"
+title: "设置 Breeze"
 action: renson.set_breeze
 domain: renson
-description: "Configures the Breeze function of the Renson ventilation unit."
+description: "配置 Renson 新风机的 Breeze 功能。"
 related_actions:
   - renson.set_timer_level
   - renson.set_pollution_settings
 ---
 
-The **Renson: Set Breeze** action configures the Breeze function of your Renson ventilation unit. Breeze increases ventilation when the outdoor temperature rises above a set value, which helps cool your home naturally.
+**Renson: Set Breeze** 动作用于配置 Renson 新风机的 Breeze 功能。当室外温度超过设定值时，Breeze 会增强通风，从而帮助您的住宅自然降温。
 
-You set the ventilation level to use, the temperature that activates Breeze, and whether the function is turned on.
+您可以设置要使用的通风档位、激活 Breeze 的温度，以及是否开启该功能。
 
 {% include actions/targets.md domain="fan" %}
 
 {% include actions/ui_header.md %}
 
-To configure Breeze from an automation or a script:
+要在自动化或脚本中配置 Breeze：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Renson ventilation unit.
-6. From the actions shown for that target, under **Renson**, select **Set Breeze**.
-7. Select the **Level** and **Temperature**, then turn **Activate** on or off.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在创建新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择您要控制的设备。在 **按目标** 下（参见[目标](#targets)），选择 Renson 新风机。
+6. 在该目标显示的动作中，在 **Renson** 下选择 **Set Breeze**。
+7. 选择 **Level** 和 **Temperature**，然后开启或关闭 **Activate**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Level:
-  description: "The ventilation level to use while Breeze is active. One of: Level 1, Level 2, Level 3, or Level 4."
+  description: "Breeze 激活时使用的通风档位。可选：Level 1、Level 2、Level 3 或 Level 4。"
   required: true
 Temperature:
-  description: The outdoor temperature, in degrees Celsius, that activates Breeze, between 15 and 35.
+  description: 激活 Breeze 的室外温度，单位为摄氏度，取值范围为 15 到 35。
   required: true
 Activate:
-  description: Whether to turn the Breeze function on or off.
+  description: 是否开启或关闭 Breeze 功能。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `renson.set_breeze`. A basic example looks like this:
+在 YAML 中，此动作写作 `renson.set_breeze`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,25 +56,25 @@ action: |
     activate: true
 {% endexample %}
 
-This turns on Breeze at level 3 when the outdoor temperature rises above 22 °C.
+当室外温度超过 22 °C 时，这会以 3 级开启 Breeze。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 breeze_level:
   description: >
-    The ventilation level to use while Breeze is active. One of `level1`,
-    `level2`, `level3`, or `level4`.
+    Breeze 激活时使用的通风档位。可选 `level1`、
+    `level2`、`level3` 或 `level4`。
   required: true
   type: string
 temperature:
   description: >
-    The outdoor temperature, in degrees Celsius, that activates Breeze,
-    between 15 and 35.
+    激活 Breeze 的室外温度，单位为摄氏度，
+    取值范围为 15 到 35。
   required: true
   type: integer
 activate:
-  description: Whether to turn the Breeze function on or off.
+  description: 是否开启或关闭 Breeze 功能。
   required: true
   type: boolean
   default: false
@@ -84,18 +84,18 @@ activate:
 
 {% include actions/more_examples.md %}
 
-### Automation: Turn on Breeze in summer
+### 自动化：夏季开启 Breeze
 
-This automation enables the Breeze function at the start of summer so the unit ventilates more whenever it gets warm outside.
+此自动化在夏季开始时启用 Breeze 功能，这样每当室外变暖时，新风机就会加强通风。
 
-- **Trigger**: State changed
-  - **Entity**: Summer mode helper
-  - **To**: On
-- **Action**: Renson: Set Breeze
-  - **Target**: the ventilation unit
-  - **Level**: `level3`
-  - **Temperature**: `24`
-  - **Activate**: on
+- **触发器**：状态改变
+  - **实体**：Summer mode 辅助元素
+  - **到**：On
+- **动作**：Renson: Set Breeze
+  - **目标**：新风机
+  - **Level**：`level3`
+  - **Temperature**：`24`
+  - **Activate**：开启
 
 {% details "Show example YAML" %}
 

@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to have conversations with your Home Assistant.
+description: 如何与 Home Assistant 进行对话的说明。
 ha_release: 0.7
 ha_domain: conversation
 ---
 
-The **Conversation** {% term integration %} allows you to converse with Home Assistant. You can either converse by pressing the microphone in the frontend (supported browsers only (no iOS)) or by calling the `conversation.process` action with the transcribed text.
+**Conversation** {% term integration %} 允许你与 Home Assistant 进行对话。你可以通过在前端按下麦克风（仅支持部分浏览器（不支持 iOS））来对话，也可以通过调用 `conversation.process` 动作并传入转录文本来对话。
 
 <p class='img'>
   <img src="/images/screenshots/voice-commands.png" />
-  Screenshot of the conversation interface in Home Assistant.
+  Home Assistant 中对话界面的截图。
 </p>
 
 ```yaml
@@ -16,26 +16,26 @@ The **Conversation** {% term integration %} allows you to converse with Home Ass
 conversation:
 ```
 
-## Default sentences
+## 默认句子
 
-By default, a collection of [community contributed sentences](https://github.com/home-assistant/intents/) are supported in a growing [list of languages](https://contributors.home-assistant.io/translate/voice/languages/).
+默认情况下，支持一组[社区贡献的句子](https://github.com/home-assistant/intents/)，且支持的[语言列表](https://contributors.home-assistant.io/translate/voice/languages/)在不断增长。
 
-In English, you can say things like "turn on kitchen lights" or "turn off lights in the bedroom" if you have an area named "bedroom".
+在英语中，如果你有一个名为 “bedroom” 的区域，你可以说 “turn on kitchen lights” 或 “turn off lights in the bedroom” 之类的话。
 
-## Sentence triggers
+## 句子触发器
 
 <a id="sentence-wildcards"></a>
 <a id="inline-number-ranges"></a>
 
-To start an automation when Assist matches a sentence that you say or type, use the [**Sentence** trigger](/triggers/conversation/). It also explains wildcards and number ranges.
+当 Assist 匹配到你说出或输入的句子时，要启动自动化，请使用[**句子**触发器](/triggers/conversation/)。它还解释了通配符和数字范围。
 
-## Adding custom sentences
+## 添加自定义句子
 
-You can add your own [sentence templates](https://contributors.home-assistant.io/translate/voice/template-syntax/) to teach Home Assistant about new sentences. These sentences can work with the [built-in intents](https://contributors.home-assistant.io/core/internals/built-in-intents/) or trigger a custom action by defining custom {% term intents %} with the [intent script integration](/integrations/intent_script/).
+你可以添加自己的[句子模板](https://contributors.home-assistant.io/translate/voice/template-syntax/)，来教 Home Assistant 认识新的句子。这些句子可以与[内置意图](https://contributors.home-assistant.io/core/internals/built-in-intents/)配合使用，也可以通过[意图脚本集成](/integrations/intent_script/)定义自定义 {% term intents %} 来触发自定义动作。
 
-To get started, create a `custom_sentences/<language>` directory in your Home Assistant `config` directory where `<language>` is the [language code](https://contributors.home-assistant.io/translate/voice/languages/) of your language, such as `en` for English. These YAML files are automatically merged, and may contain intents, lists, or expansion rules.
+要开始使用，请在你的 Home Assistant `config` 目录中创建 `custom_sentences/<language>` 目录，其中 `<language>` 是你所用语言的[语言代码](https://contributors.home-assistant.io/translate/voice/languages/)，例如英语的 `en`。这些 YAML 文件会自动合并，并且可以包含意图、列表或扩展规则。
 
-For an English example, create the file `config/custom_sentences/en/temperature.yaml` and add:
+以一个英语示例来说，创建文件 `config/custom_sentences/en/temperature.yaml` 并添加：
 
 
 ```yaml
@@ -49,7 +49,7 @@ intents:
 ```
 
 
-To teach Home Assistant how to handle the custom `CustomOutsideHumidity` {% term intent %}, create an `intent_script` entry in your {% term "`configuration.yaml`" %} file:
+要教 Home Assistant 如何处理自定义的 `CustomOutsideHumidity` {% term intent %}，请在你的 {% term "`configuration.yaml`" %} 文件中创建一个 `intent_script` 条目：
 
 
 ```yaml
@@ -61,13 +61,13 @@ intent_script:
 ```
 
 
-More complex [actions](/docs/automation/building-blocks/) can be done in `intent_script`, such as performing actions and firing events.
+更复杂的[动作](/docs/automation/building-blocks/)可以在 `intent_script` 中完成，例如执行动作和触发事件。
 
-## Extending built-in intents
+## 扩展内置意图
 
-Extending the built-in {% term intents %}, such as `HassTurnOn` and `HassTurnOff`, can be done as well.
+也可以扩展内置 {% term intents %}，例如 `HassTurnOn` 和 `HassTurnOff`。
 
-For example, create the file `config/custom_sentences/en/on_off.yaml` and add:
+例如，创建文件 `config/custom_sentences/en/on_off.yaml` 并添加：
 
 
 ```yaml
@@ -89,11 +89,11 @@ intents:
 ```
 
 
-Now when you say "engage the kitchen lights", it will turn on a light named "kitchen lights". Saying "disengage kitchen lights" will turn it off.
+现在当你说 “engage the kitchen lights” 时，它会打开一个名为 “kitchen lights” 的灯。说 “disengage kitchen lights” 则会将其关闭。
 
-Let's generalize this to other entities. The built-in `{name}` and `{area}` lists contain the names of your Home Assistant entities and areas.
+让我们把这个扩展到其他实体。内置的 `{name}` 和 `{area}` 列表包含你的 Home Assistant 实体和区域的名称。
 
-Adding `{name}` to `config/custom_sentences/en/on_off.yaml`:
+将 `{name}` 添加到 `config/custom_sentences/en/on_off.yaml`：
 
 
 ```yaml
@@ -111,9 +111,9 @@ intents:
 ```
 
 
-You can now "engage" or "disengage" any entity.
+现在你可以对任意实体执行 “engage” 或 “disengage” 了。
 
-Lastly, let's add sentences for turning lights on and off in specific areas:
+最后，让我们添加用于打开和关闭特定区域内灯光的句子：
 
 
 ```yaml
@@ -141,28 +141,28 @@ intents:
 ```
 
 
-It's now possible to say "engage all lights in the bedroom", which will turn on every light in the area named "bedroom".
+现在可以说 “engage all lights in the bedroom”，这会打开名为 “bedroom” 的区域内的所有灯光。
 
 {% include integrations/triggers.md %}
 
 {% include integrations/actions.md %}
 
-## Conversation automation examples
+## 对话自动化示例
 
-With the [**Sentence** trigger](/triggers/conversation/), you can start an automation by saying or typing a sentence to Assist. Here is an idea to get you started.
+借助[**句子**触发器](/triggers/conversation/)，你可以通过向 Assist 说出或输入一个句子来启动自动化。这里有一个点子可以帮助你入门。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: answer whether the garage door is open
+### 自动化：回答车库门是否打开
 
-When you ask Assist "Is the garage door open?", this automation answers with the current state of the garage door, for example, "The garage door is closed."
+当你问 Assist “Is the garage door open?” 时，此自动化会用车库门的当前状态来回答，例如 “The garage door is closed.”。
 
-- **Trigger**: Sentence
-  - **Sentence**: `Is the garage door open`
-- **Action**: Set conversation response
-  - **Set conversation response**: {% raw %}`The garage door is {{ states('cover.garage_door') }}.`{% endraw %}
+- **触发器**：句子
+  - **句子**：`Is the garage door open`
+- **动作**：设置对话响应
+  - **设置对话响应**：{% raw %}`The garage door is {{ states('cover.garage_door') }}.`{% endraw %}
 
-{% details "YAML example for answering whether the garage door is open" %}
+{% details "回答车库门是否打开的 YAML 示例" %}
 
 {% example %}
 automation: |

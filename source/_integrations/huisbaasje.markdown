@@ -1,19 +1,18 @@
 ---
-description: Instructions on how to integrate EnergyFlip with Home Assistant.
+description: 将 EnergyFlip 与 Home Assistant 集成的说明。
 ha_release: 2021.2
 ha_domain: huisbaasje
 ---
 
-The **EnergyFlip** (formerly Huisbaasje) {% term integration %} allows you to track your energy consumption collected
-by the monitoring device installed on your energy meters.
+**EnergyFlip**（前身为 Huisbaasje）{% term integration %} 允许您追踪由安装在电表上的监测设备采集的能耗数据。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-This integration provides the following sensors:
+该集成提供以下传感器：
 
-- Current power usage
-- Total energy used today
-- Current gas usage
-- Total gas used today
+- 当前用电功率
+- 今日总用电量
+- 当前燃气用量
+- 今日总燃气用量

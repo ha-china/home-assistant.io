@@ -1,38 +1,38 @@
 ---
-title: "Set group volume"
+title: "设置组音量"
 action: heos.group_volume_set
 domain: heos
-description: "Sets the volume of a HEOS group while preserving member volume ratios."
+description: "设置 HEOS 组的音量，同时保持成员音量比例。"
 related_actions:
   - heos.group_volume_up
   - heos.group_volume_down
 ---
 
-Use this action to set the volume of a HEOS group. It keeps the relative balance between the group members, so a player that was quieter than the others stays quieter. You can call it on any player that is joined to the group.
+使用此操作来设置 HEOS 组的音量。它会保持组成员之间的相对平衡，因此原本比其他播放器更安静的播放器在调整后仍然更安静。您可以对加入该组的任何播放器调用此操作。
 
 {% include actions/ui_header.md %}
 
-To set the group volume from an automation or a script:
+要从自动化（automation）或脚本（script）中设置组音量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select a HEOS media player that is joined to the group.
-6. From the actions shown for that target, under **Denon HEOS**, select **Set group volume**.
-7. Set the **Level** you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择一个已加入该组的 HEOS 媒体播放器。
+6. 在该目标显示的操作中，在 **Denon HEOS** 下，选择 **Set group volume**。
+7. 设置您想要的 **Level**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Level:
-  description: The volume to set, where 0 is inaudible and 1 is the maximum volume.
+  description: 要设置的音量，其中 0 表示无声，1 表示最大音量。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `heos.group_volume_set`. A basic example looks like this:
+在 YAML 中，此操作引用为 `heos.group_volume_set`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -43,23 +43,23 @@ action: |
     volume_level: 0.4
 {% endexample %}
 
-This sets the group that `media_player.kitchen` belongs to, to 40% volume.
+这会将 `media_player.kitchen` 所属的组设置为 40% 的音量。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 volume_level:
-  description: The volume to set, where 0 is inaudible and 1 is the maximum volume.
+  description: 要设置的音量，其中 0 表示无声，1 表示最大音量。
   required: true
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- The action keeps the relative volume of each member. If one player was set lower than the rest, it stays proportionally lower after the change.
-- You can target any player in the group. The whole group's volume is adjusted, not just the one you target.
+- 此操作会保持每个成员的相对音量。如果某个播放器原本设置得比其他播放器低，更改后它仍按比例保持较低。
+- 您可以定位组中的任何播放器。整个组的音量都会被调整，而不仅仅是您定位的那个播放器。
 
 {% include actions/try_it.md %}
 

@@ -1,57 +1,57 @@
 ---
-description: Instructions on how to integrate your DoorBird video doorbell with Home Assistant.
+description: 有关如何将 DoorBird 视频门铃与 Home Assistant 集成的说明。
 ha_release: 0.54
 ha_domain: doorbird
 ---
 
-The **DoorBird** {% term integration %} allows you to integrate your [DoorBird](https://www.doorbird.com/) device in Home Assistant.
+**DoorBird** {% term integration %} 允许您将 [DoorBird](https://www.doorbird.com/) 设备集成到 Home Assistant 中。
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Camera](#camera) - View the live video.
-- [Image](#image) - View the last doorbell ring and last motion images.
-- [Button](#button) - Control relays and the low-light/night vision (IR) array, and reset favorites.
-- [Event](#event) - Monitor doorbell ring and motion events.
+- [摄像头](#camera) - 查看实时视频。
+- [图像](#image) - 查看最后一次门铃响铃和最后一次运动的图像。
+- [按钮](#button) - 控制继电器和低光照/夜视（IR）阵列，并重置收藏夹。
+- [事件](#event) - 监控门铃响铃和运动事件。
 
-## Setup
+## 设置
 
-It is recommended to set up a new & dedicated account on your DoorBird App/web portal for use with Home Assistant. The instructions in this document refer specifically to the DoorBird iOS/Android app. Still, most actions can also be performed using the web-based [DoorBird - WebAdmin](https://webadmin.doorbird.com) portal and logging in on your DoorBird admin account.
+建议在您的 DoorBird App/网页门户上设置一个新的专用账户，供 Home Assistant 使用。本文档中的说明专门针对 DoorBird iOS/Android 应用。不过，大多数操作也可以通过基于 Web 的 [DoorBird - WebAdmin](https://webadmin.doorbird.com) 门户并使用您的 DoorBird 管理员账户登录来执行。
 
-To set up a new account for Home Assistant, open the DoorBird App by selecting **Settings** (cog icon) > **Administration** > **LOGIN** (using your DoorBird App Administration details). Under the **USER** section, choose **Add**. This new user account requires specific permissions enabled (depending on what functionality you want). Permissions can be found under **Permissions**. The following permissions are recommended (or amend depending on your requirements:
+要设置用于 Home Assistant 的新账户，请打开 DoorBird App，并选择 **设置**（齿轮图标）> **管理** > **登录**（使用您的 DoorBird App 管理详细信息）。在 **用户** 部分下，选择 **添加**。这个新用户账户需要启用特定权限（取决于您想要的功能）。权限可以在 **权限** 下找到。建议启用以下权限（或根据您的需求进行调整：
 
-- "Watch Always" (live view)
-- "History" (last motion)
-- "Motion" (last motion)
-- "API-Operator" (this needed to be enabled as a minimum)
+- "Watch Always"（实时视图）
+- "History"（最后一次运动）
+- "Motion"（最后一次运动）
+- "API-Operator"（至少需要启用此项）
 
 {% include integrations/config_flow.md %}
 
-## Events
+## 事件
 
-Events can be defined for each configured DoorBird device independently. These events will be registered on the device and can be attached to a schedule via the DoorBird app.
+可以为每个已配置的 DoorBird 设备独立定义事件。这些事件将在设备上注册，并可通过 DoorBird 应用附加到计划中。
 
-For new installs, a `doorbell` and `motion` event will automatically be created and configured. If you do not need any additional events, you can skip configuring schedules.
-See [Schedules](#schedules) section below for details on how to configure schedules.
+对于新安装，将自动创建并配置 `doorbell` 和 `motion` 事件。如果您不需要任何其他事件，可以跳过配置计划。
+有关如何配置计划的详细信息，请参阅下面的[计划](#schedules)部分。
 
-Event names will be prefixed by `doorbird_devicename`. For example, the sample event `doorbell` for the device 'Driveway Gate' will be seen in Home Assistant as `doorbird_devicename_doorbell`. This is to prevent conflicts with other events.
+事件名称将带有 `doorbird_devicename` 前缀。例如，设备 'Driveway Gate' 的示例事件 `doorbell` 在 Home Assistant 中将显示为 `doorbird_devicename_doorbell`。这是为了防止与其他事件发生冲突。
 
-See [Automation Example](#automation-example) section below for details on how to use the event names in an automation.
+有关如何在自动化中使用事件名称的详细信息，请参阅下面的[自动化示例](#automation-example)部分。
 
 {% important %}
-Events other than `doorbell` and `motion` will not be received in Home Assistant until a schedule is defined via the DoorBird app.
+除 `doorbell` 和 `motion` 之外的事件，在通过 DoorBird 应用定义计划之前，不会在 Home Assistant 中收到。
 {% endimportant %}
 
-### Clearing registered events
+### 清除已注册的事件
 
-Events can be cleared from DoorBird devices by pressing the `Reset favorites` button.
+可以通过按下 `Reset favorites` 按钮来清除 DoorBird 设备上的事件。
 
-Clearing device events will require configuration steps above to be taken again. It could also affect other third-party applications you may use with your DoorBird device. It will not break the official mobile app in any way, so mobile push notifications will still work.
+清除设备事件将需要再次执行上述配置步骤。它也可能影响您与 DoorBird 设备一起使用的其他第三方应用程序。它不会以任何方式破坏官方移动应用，因此移动推送通知仍将正常工作。
 
-### Event data
+### 事件数据
 
-Each event will include live image and video URLs for the DoorBird device that triggered the event. These URLs can be found on the event data and are helpful in automation actions. For example, you could use `html5_viewer_url` on a notification to be linked directly to the live view of the device that triggered the automation.
+每个事件都将包含触发该事件的 DoorBird 设备的实时图像和视频 URL。这些 URL 可以在事件数据中找到，并且在自动化动作中很有用。例如，您可以在通知中使用 `html5_viewer_url`，以直接链接到触发自动化的设备的实时视图。
 
-The following keys are available on `event_data`:
+`event_data` 上可用的键如下：
 
 - `timestamp`
 - `live_video_url`
@@ -60,30 +60,30 @@ The following keys are available on `event_data`:
 - `html5_viewer_url`
 
 {% note %}
-The URLs on the event will be based on the configuration used to connect to your DoorBird device. The ability to connect from outside your network will depend on your configuration.
+事件中的 URL 将基于用于连接 DoorBird 设备的配置。从网络外部连接的能力将取决于您的配置。
 {% endnote %}
 
-## Schedules
+## 计划
 
-Once events have been registered on the DoorBird device, they must be attached to a schedule using the official DoorBird app on Android or iOS or the [DoorBird - WebAdmin](https://webadmin.doorbird.com) portal. Currently, there are schedules available for doorbell, motion, relay, and RFID events (on supported DoorBird devices). Essentially, you can enable an HTTP(S) call from your DoorBird device to the Home Assistant DoorBird API by configuring an action/event (by enabling a schedule).
+一旦事件已在 DoorBird 设备上注册，就必须使用 Android 或 iOS 上的官方 DoorBird 应用或 [DoorBird - WebAdmin](https://webadmin.doorbird.com) 门户将它们附加到计划中。目前，门铃、运动、继电器和 RFID 事件（在支持的 DoorBird 设备上）都有可用的计划。本质上，您可以通过配置动作/事件（通过启用计划）来启用从 DoorBird 设备到 Home Assistant DoorBird API 的 HTTP(S) 调用。
 
-The schedules can be found by navigating to the following area of the DoorBird app (Android or iOS):
+可以通过导航到 DoorBird 应用（Android 或 iOS）的以下区域来找到计划：
 
-**Settings** (cog icon) > **Administration** > **LOGIN** (using your App Administration details) > (under **EXPERT SETTINGS**) Schedule for doorbell.
+**设置**（齿轮图标）> **管理** > **登录**（使用您的 App 管理详细信息）>（在 **专家设置** 下）门铃计划。
 
 - `Push notification`
 - `Trigger Relay ("Relay 1" or "Relay 2")`
 - `HTTP(S) Calls (button, motion/movement, RFID)`
 
-Click on the dropdown button in the top left and choose your specific "Schedule for actions" (listed above). Depending on your selection, you may have to click on the center title to see the sub-categories menu.
+单击左上角的下拉按钮，然后选择您特定的“操作计划”（如上所列）。根据您的选择，您可能需要单击中心标题以查看子类别菜单。
 
-On the desired event, you should be able to specify blocks of time for when you would like the event to be sent to Home Assistant. If you want the event to always send, the square in the upper right can be used to populate the entire schedule. Events will be fired to Home Assistant for blocks of time that are blue.
+在所需事件上，您应该能够指定希望将事件发送到 Home Assistant 的时间块。如果您希望事件始终发送，可以使用右上角的方块来填充整个计划。事件将在蓝色时间块发送到 Home Assistant。
 
-Note: Remember to complete the schedule assignment steps above for each event type you registered. If you are configuring HTTP Call(s) schedules for registered RFID tags, you will have to enable/configure the schedule for each RFID tag.
+注意：请记住为您注册的每种事件类型完成上述计划分配步骤。如果您正在为已注册的 RFID 标签配置 HTTP 调用计划，则必须为每个 RFID 标签启用/配置计划。
 
-## Automation example
+## 自动化示例
 
-The example automation below shows how to turn on a light when somebody presses the DoorBird call button:
+下面的示例自动化显示了当有人按下 DoorBird 呼叫按钮时如何打开灯：
 
 ```yaml
 - alias: "Doorbird Ring"
@@ -96,29 +96,29 @@ The example automation below shows how to turn on a light when somebody presses 
         entity_id: light.side_entry_porch
 ```
 
-You can also create automation actions based on the DoorBird RFID scanner being successfully triggered (configured per RFID tag) and motion events.
+您还可以基于 DoorBird RFID 扫描器成功触发（按 RFID 标签配置）和运动事件创建自动化动作。
 
-## Camera
+## 摄像头
 
-The `doorbird` camera platform provides an entity for the live video from your DoorBird device.
+`doorbird` 摄像头平台为来自 DoorBird 设备的实时视频提供一个实体。
 
-Models that support it, such as the D11x series, also serve the live video in 1080p. This is available as a separate **Live 1080p** camera entity, which is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+支持该功能的型号（例如 D11x 系列）还提供 1080p 的实时视频。这可作为单独的 **Live 1080p** 摄像头实体使用，该实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-The last doorbell ring and last motion still images are available as [image](#image) entities.
+最后一次门铃响铃和最后一次运动的静态图像可作为[图像](#image)实体使用。
 
-## Image
+## 图像
 
-The `doorbird` image platform provides an entity for the last doorbell ring image and an entity for the last motion image from your DoorBird device.
-Each image refreshes the moment a doorbell ring or motion event fires.
+`doorbird` 图像平台为最后一次门铃响铃图像提供一个实体，并为来自 DoorBird 设备的最后一次运动图像提供一个实体。
+每当门铃响铃或运动事件触发时，每个图像都会刷新。
 
 {% important %}
-The image entities only update when your DoorBird device sends doorbell ring and motion events to Home Assistant. Make sure these [events](#events) are set up, or the images will not refresh.
+仅当您的 DoorBird 设备向 Home Assistant 发送门铃响铃和运动事件时，图像实体才会更新。请确保已设置这些[事件](#events)，否则图像将不会刷新。
 {% endimportant %}
 
-## Button
+## 按钮
 
-The `doorbird` button platform provides an entity for each connected relay, an entity for the low-light/night vision (IR) array, and an entity for resetting the favorites on your DoorBird device.
+`doorbird` 按钮平台为每个连接的继电器提供一个实体，为低光照/夜视（IR）阵列提供一个实体，并为重置 DoorBird 设备上的收藏夹提供一个实体。
 
-## Event
+## 事件
 
-The `doorbird` event platform provides an entity for each doorbell or motion event with a configured HTTP(S) call in the [schedule](#schedules).
+`doorbird` 事件平台为每个在[计划](#schedules)中配置了 HTTP(S) 调用的门铃或运动事件提供一个实体。

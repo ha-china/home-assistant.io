@@ -1,50 +1,50 @@
 ---
-title: "Reload scripts"
+title: "重新加载脚本"
 action: script.reload
 domain: script
-description: "Reloads all the available scripts."
+description: "重新加载所有可用的脚本。"
 related_actions:
   - script.turn_on
   - script.turn_off
 ---
 
-Use this action to load your scripts again, without restarting Home Assistant. Run it after you change your scripts in YAML so the changes take effect right away.
+使用此操作可以重新加载你的脚本，而无需重启 Home Assistant。在 YAML 中修改脚本后运行此操作，更改即可立即生效。
 
-Scripts you create or edit in the UI are reloaded for you when you save them, so you don't need this action for those.
+在 UI 中创建或编辑的脚本会在保存时自动重新加载，因此这些脚本无需使用此操作。
 
 {% include actions/ui_header.md %}
 
-To reload the scripts from an automation or a script:
+要从自动化或脚本中重新加载脚本：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Script: Reload scripts**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们会在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Script: Reload scripts**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此操作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `script.reload`. A basic example looks like this:
+在 YAML 中，此操作写作 `script.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: script.reload
 {% endexample %}
 
-This reloads all your scripts.
+这会重新加载你的所有脚本。
 
-## Good to know
+## 相关信息
 
-- Reloading removes scripts you deleted from your configuration and adds the ones you added.
-- Only scripts that you changed or removed are reloaded. If one of them is running, it stops. Scripts that didn't change keep running.
-- To reload everything in one step, use [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/).
+- 重新加载会移除你已从配置中删除的脚本，并添加你新添加的脚本。
+- 只有你更改或删除的脚本会被重新加载。如果其中某个脚本正在运行，它将停止。未更改的脚本会继续运行。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

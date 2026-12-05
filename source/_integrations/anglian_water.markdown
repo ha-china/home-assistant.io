@@ -1,90 +1,90 @@
 ---
-description: The Anglian Water integration allows you to access your smart meter data within Home Assistant.
+description: Anglian Water 集成允许您在 Home Assistant 中访问您的智能水表数据。
 ha_release: 2025.12
 ha_domain: anglian_water
 ---
 
-The **Anglian Water** {% term integration %} is used to integrate with the smart meters of [Anglian Water](https://www.anglianwater.co.uk).
+**Anglian Water** {% term integration 集成 %} 用于与 [Anglian Water](https://www.anglianwater.co.uk) 的智能水表集成。
 
-## Supported devices
+## 支持的设备
 
-- Smart water meters
-- Enhanced smart water meters
+- 智能水表
+- 增强型智能水表
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不受该集成支持：
 
-- Basic water meters that require manual readings
+- 需要手动抄表的基础水表
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-    description: "The username / email used to log in to your Anglian Water account."
+    description: "用于登录您的 Anglian Water 账户的用户名/电子邮箱。"
 Password:
-    description: "The password used to log in to your Anglian Water account."
+    description: "用于登录您的 Anglian Water 账户的密码。"
 Account number:
-    description: "If a valid smart meter is not associated with the default billing account linked to your Anglian Water login, please have your latest bill handy. You will be asked to provide the account number found at the top."
+    description: "如果与您的 Anglian Water 登录账户关联的默认账单账户没有关联有效的智能水表，请准备好您最近的账单。系统会要求您提供位于账单顶部的账户号码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Anglian Water** integration provides the following entities.
+**Anglian Water** 集成提供以下实体（entity）。
 
-### Sensors
+### 传感器
 
-- **Latest reading**
-  - **Description**: Latest reading of your smart water meter.
+- **最新读数**
+  - **描述**：您的智能水表的最新读数。
 
-- **Yesterday cost**
-  - **Description**: The total cost of yesterday's water consumption.
+- **昨日费用**
+  - **描述**：昨日用水量的总费用。
 
-- **Yesterday consumption**
-  - **Description**: Yesterday's total water consumption in litres (this may not update until after 12pm).
+- **昨日用水量**
+  - **描述**：昨日的总用水量，单位为升（可能要到中午 12 点后才会更新）。
 
-## Long-term statistics
+## 长期统计
 
-The **Anglian Water** integration allows you to import all your historical consumption readings from your Anglian Water account into long-term statistic entities. These entities can be displayed in your Home Assistant energy dashboard, providing a comprehensive view of your consumption data over time.
+**Anglian Water** 集成允许您将 Anglian Water 账户中的所有历史用水量读数导入长期统计实体。这些实体可以显示在您的 Home Assistant 能源仪表盘中，全面展示您随时间变化的用水数据。
 
-### Identifying Anglian Water statistic entities
+### 识别 Anglian Water 统计实体
 
-The statistic entities imported via this integration have an `anglian_water:` prefix. This prefix helps you identify and distinguish these entities from other sensor statistics when setting up the long-term statistics in the energy dashboard.
+通过此集成导入的统计实体带有 `anglian_water:` 前缀。此前缀可帮助您在能源仪表盘中设置长期统计时，识别并区分这些实体与其他传感器统计数据。
 
-### Setting up long-term statistics in the energy dashboard
+### 在能源仪表盘中设置长期统计
 
-To set up the **Anglian Water** long-term statistics in your Home Assistant energy dashboard, follow these steps:
+要在您的 Home Assistant 能源仪表盘中设置 **Anglian Water** 长期统计，请按照以下步骤操作：
 
-1. Go to the energy configuration panel of your Home Assistant instance.
-   [![Open your Home Assistant instance and show your energy configuration panel.](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)
-2. Go to **Water consumption**.
-3. Select **Add water source**.
-4. Choose the **Water** entity, for example, `anglian_water:account_meter_usage`.
+1. 进入您的 Home Assistant 实例的能源配置面板。
+   [![打开您的 Home Assistant 实例并显示能源配置面板。](https://my.home-assistant.io/badges/config_energy.svg)](https://my.home-assistant.io/redirect/config_energy/)
+2. 进入**用水量**。
+3. 选择**添加水源**。
+4. 选择**水**实体，例如 `anglian_water:account_meter_usage`。
 
-## Data updates
+## 数据更新
 
-The **Anglian Water** integration {% term polling polls %} data from the service every 60 minutes by default.
+**Anglian Water** 集成默认每 60 分钟从服务{% term polling 轮询 %}一次数据。
 
-## Known limitations
+## 已知限制
 
-Data is delayed by up to 24 hours (and can even last longer if there are issues with the smart metering service).
+数据最多延迟 24 小时（如果智能抄表服务出现问题，延迟时间可能会更长）。
 
-Home Assistant will only poll the API for new data once every 60 minutes as your smart meter does not frequently report changes.
+由于您的智能水表不会频繁上报变化，Home Assistant 每 60 分钟只会向 API 轮询一次新数据。
 
-Yesterday's cost sensor is provided by Anglian Water, as of 25th November 2025 this does not include standing charges or sewerage costs.
+昨日费用传感器由 Anglian Water 提供，截至 2025 年 11 月 25 日，该数据不包含固定费用或污水处理费用。
 
-## Troubleshooting
+## 故障排除
 
-### Readings are not updated
+### 读数未更新
 
-This can happen if the smart metering service is experiencing capacity problems or an outage. Check the Anglian Water website before logging an issue.
+如果智能抄表服务出现容量问题或中断，可能会发生这种情况。在提交问题之前，请先查看 Anglian Water 网站。
 
-### Smart meter unavailable
+### 智能水表不可用
 
-This means that the account number detected (or provided) does not have an active and supported smart meter and therefore cannot be used with this integration.
+这意味着检测到（或提供）的账户号码没有关联处于活动状态且受支持的智能水表，因此无法与此集成一起使用。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

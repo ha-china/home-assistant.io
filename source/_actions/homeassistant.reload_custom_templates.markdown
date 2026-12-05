@@ -1,50 +1,50 @@
 ---
-title: "Reload custom Jinja2 templates"
+title: "重新加载自定义 Jinja2 模板"
 action: homeassistant.reload_custom_templates
 domain: homeassistant
-description: "Reloads the custom Jinja2 templates from your custom_templates folder."
+description: "从你的 custom_templates 文件夹中重新加载自定义 Jinja2 模板。"
 related_actions:
   - homeassistant.reload_all
 ---
 
-Use this action to reload the custom Jinja templates stored in the `custom_templates` folder of your configuration. A common use is to apply edits to a shared template macro without restarting Home Assistant.
+使用此动作可重新加载存储在你配置中 `custom_templates` 文件夹内的自定义 Jinja 模板。常见的用法是在不重启 Home Assistant 的情况下应用对共享模板宏的修改。
 
-The new template values take effect the next time a template that imports them is rendered.
+新的模板值会在下次渲染导入它们的模板时生效。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To reload custom templates from an automation or a script:
+要从自动化或脚本重新加载自定义模板：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Reload custom Jinja2 templates**.
-6. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Core 集成：重新加载自定义 Jinja2 模板**。
+6. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.reload_custom_templates`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `homeassistant.reload_custom_templates`。一个基本示例如下所示：
 
 {% example %}
 action: |
   action: homeassistant.reload_custom_templates
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有选项。
 
-## Good to know
+## 须知
 
-- The new values are applied the next time an importing template is rendered, not instantly.
-- To reload everything at once, use the [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/) action.
+- 新值会在下次渲染导入模板时应用，而不是立即应用。
+- 要一次性重新加载所有内容，请使用[重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)动作。
 
 {% include actions/stuck.md %}
 

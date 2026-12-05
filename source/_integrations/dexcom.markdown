@@ -1,45 +1,45 @@
 ---
-description: Instructions on how to integrate your Dexcom CGM data into Home Assistant.
+description: 将您的 Dexcom CGM 数据集成到 Home Assistant 的说明。
 ha_release: 0.113
 ha_domain: dexcom
 ---
 
-The **Dexcom** {% term integration %} allows you to view your CGM data from [Dexcom](https://www.dexcom.com/) in Home Assistant.
+**Dexcom** {% term integration %} 允许您在 Home Assistant 中查看来自 [Dexcom](https://www.dexcom.com/) 的 CGM 数据。
 
-## Prerequisites
+## 先决条件
 
-You will need to set up the Dexcom Share feature in your Dexcom [G6](https://provider.dexcom.com/education-research/cgm-education-use/videos/setting-dexcom-share-and-follow) or [G7](https://www.dexcom.com/faqs/how-do-i-share-my-dexcom-g7-glucose-data-with-followers) app to use this integration. Enabling the Dexcom Share service requires setup of at least one follower. The integration will use the Dexcom user's credentials, not the follower's credentials. If you want to access a dependent's data, use the dependent's own credentials. Home Assistant cannot select a dependent profile when you sign in with a parent or manager account.
+您需要在 Dexcom [G6](https://provider.dexcom.com/education-research/cgm-education-use/videos/setting-dexcom-share-and-follow) 或 [G7](https://www.dexcom.com/faqs/how-do-i-share-my-dexcom-g7-glucose-data-with-followers) 应用中设置 Dexcom Share 功能，才能使用此集成。启用 Dexcom Share 服务需要至少设置一名关注者。该集成将使用 Dexcom 用户的凭据，而不是关注者的凭据。如果您想访问受抚养人的数据，请使用受抚养人自己的凭据。当您使用父母或管理者账户登录时，Home Assistant 无法选择受抚养人资料。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Username:
-    description: "Username, email address, or phone number. Format phone numbers with a `+`, your country code, then your phone number."
-Region:
-    description: "The Dexcom Share API endpoint, one of US, Outside of US, Japan."
+用户名:
+    description: "用户名、电子邮件地址或电话号码。电话号码格式为 `+`、您的国家/地区代码，然后是您的电话号码。"
+区域:
+    description: "Dexcom Share API 端点，可选值为美国、美国以外、日本。"
 {% endconfiguration_basic %}
 
-## Troubleshooting
+## 故障排除
 
-Validate your Dexcom account credentials by logging on to the Dexcom Account Management website for your region:
+通过登录您所在地区的 Dexcom 账户管理网站来验证您的 Dexcom 账户凭据：
 
-For users in the United States: [uam1.dexcom.com](uam1.dexcom.com).
-For users outside of the United States: [uam2.dexcom.com](uam2.dexcom.com).
-For users in Japan: [uam.dexcom.jp](uam.dexcom.jp).
+对于美国用户：[uam1.dexcom.com](uam1.dexcom.com)。
+对于美国以外的用户：[uam2.dexcom.com](uam2.dexcom.com)。
+对于日本用户：[uam.dexcom.jp](uam.dexcom.jp)。
 
-## Sensor
+## 传感器
 
-If you have a sensor session running, and once you have enabled the Dexcom integration, you should see the following sensors:
+如果您有正在运行的传感器会话，并且已启用 Dexcom 集成，您应该会看到以下传感器：
 
-- **Glucose value**
-- **Glucose trend**
-- **Glucose reading time**: the time Dexcom recorded the latest reading.
+- **血糖值**
+- **血糖趋势**
+- **血糖读数时间**：Dexcom 记录最新读数的时间。
 
-The **Glucose reading time** sensor shows when the latest reading was taken. For example, "3 minutes ago". Use it to check how recent the reading is. When your glucose level stays the same, the **Glucose value** sensor doesn't change, so its last-changed time doesn't tell you how old the reading is.
+**血糖读数时间** 传感器显示最新读数的采集时间。例如，“3 分钟前”。用它来检查读数的新鲜程度。当您的血糖水平保持不变时，**血糖值** 传感器不会变化，因此其上次更改时间无法告诉您读数有多旧。
 
-If Dexcom has no reading from the last 10 minutes, for example when the transmitter is out of range, the sensors show as unknown.
+如果 Dexcom 在过去 10 分钟内没有读数，例如当发射器超出范围时，传感器会显示为未知。
 
-## Example automation
+## 示例自动化
 
 ```yaml
 - alias: "Overnight low kitchen lights"

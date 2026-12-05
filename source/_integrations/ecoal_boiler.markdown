@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate eSterownik.pl eCoal.pl controller into Home Assistant.
+description: 将 eSterownik.pl eCoal.pl 控制器集成到 Home Assistant 的说明。
 ha_release: 0.87
 ha_domain: ecoal_boiler
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **eSterownik eCoal.pl Boiler** {% term integration %} is the base for pumps and sensors managed by [esterownik.pl eCoal boiler controller](https://esterownik.pl/nasze-produkty/ecoal).
+**eSterownik eCoal.pl Boiler** {% term integration %} 是由 [esterownik.pl eCoal 锅炉控制器](https://esterownik.pl/nasze-produkty/ecoal) 管理的泵和传感器的基础。
 
-## Configuration
+## 配置
 
-To use your eCoal pumps or sensors in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用 eCoal 泵或传感器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,36 +32,36 @@ ecoal_boiler:
 
 {% configuration %}
 host:
-  description: The IP address or the hostname of eCoal controller.
+  description: eCoal 控制器的 IP 地址或主机名。
   required: true
   type: string
 username:
-  description: Login used to connect to controller.
+  description: 用于连接控制器的登录名。
   required: false
   default: admin
   type: string
 password:
-  description: Password for username.
+  description: 用户名的密码。
   required: false
   default: admin
   type: string
 switches:
-  description: switch-related configuration options
+  description: 与开关（switch）相关的配置选项
   required: false
   type: map
   keys:
     monitored_conditions:
-      description: controller available source of switches
+      description: 控制器可用的开关来源
       required: false
       type: list
       default: all (`central_heating_pump`, `central_heating_pump2`, `domestic_hot_water_pump`)
 sensors:
-  description: sensor-related configuration options
+  description: 与传感器相关的配置选项
   required: false
   type: map
   keys:
     monitored_conditions:
-      description: controller available source of sensors
+      description: 控制器可用的传感器来源
       required: false
       type: list
       default: all (`outdoor_temp`, `indoor_temp`, `indoor2_temp`, `domestic_hot_water_temp`, `target_domestic_hot_water_temp`,

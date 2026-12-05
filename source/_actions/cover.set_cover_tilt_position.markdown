@@ -1,8 +1,8 @@
 ---
-title: "Set cover tilt position"
+title: "设置卷帘倾斜位置"
 action: cover.set_cover_tilt_position
 domain: cover
-description: "Tilts a cover to a specific position."
+description: "将卷帘倾斜到特定位置。"
 related_actions:
   - cover.open_cover_tilt
   - cover.close_cover_tilt
@@ -10,31 +10,31 @@ related_actions:
   - cover.toggle_cover_tilt
 ---
 
-Use this action to tilt a cover to a specific position, for example to angle the slats of a venetian blind halfway.
+使用此动作将卷帘（cover）倾斜到特定位置，例如将百叶窗的叶片调整到一半的角度。
 
 {% include actions/ui_header.md %}
 
-To set a cover tilt position from an automation or a script:
+要在自动化或脚本中设置卷帘倾斜位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to tilt.
-6. From the actions shown for that target, select **Set cover tilt position**.
-7. Set the **Tilt position** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要倾斜的卷帘。
+6. 在该目标显示的动作中，选择 **设置卷帘倾斜位置**。
+7. 设置您想要应用的 **倾斜位置**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Tilt position:
-  description: The target tilt position as a percentage, from 0 to 100. On most covers, the slats are closed at 0 and open at 100.
+  description: 目标倾斜位置，以百分比表示，范围为 0 到 100。在大多数卷帘上，叶片在 0 时关闭，在 100 时打开。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.set_cover_tilt_position`. A basic example looks like this:
+在 YAML 中，此动作引用为 `cover.set_cover_tilt_position`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,36 +45,36 @@ action: |
     tilt_position: 50
 {% endexample %}
 
-This tilts `cover.living_room_blind` to the halfway position.
+这会将 `cover.living_room_blind` 倾斜到一半的位置。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 tilt_position:
-  description: The target tilt position as a percentage, from 0 to 100. On most covers, the slats are closed at 0 and open at 100.
+  description: 目标倾斜位置，以百分比表示，范围为 0 到 100。在大多数卷帘上，叶片在 0 时关闭，在 100 时打开。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with cover entities that support setting a tilt position.
-- On some covers, the slats are open in the middle, for example at 50, and closed at both 0 and 100. For details, refer to [Tilt positions](/integrations/cover/#tilt-positions).
+- 此动作仅适用于支持设置倾斜位置的卷帘实体（entity）。
+- 在某些卷帘上，叶片在中间位置（例如 50）时打开，而在 0 和 100 时都关闭。详情请参阅[倾斜位置](/integrations/cover/#tilt-positions)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: tilt a blind halfway in the morning
+### 自动化：早晨将百叶窗倾斜到一半
 
-Tilt a cover to a specific position at a set time.
+在设定的时间将卷帘倾斜到特定位置。
 
-- **Trigger**: Time: 07:15
-- **Action**: Set cover tilt position
-  - **Target**: Living room blind
-  - **Tilt position**: 50
+- **触发器**：时间：07:15
+- **动作**：设置卷帘倾斜位置
+  - **目标**：客厅百叶窗
+  - **倾斜位置**：50
 
 {% details "Show example YAML" %}
 

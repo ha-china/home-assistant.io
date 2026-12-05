@@ -1,36 +1,36 @@
 ---
-title: "Select previous"
+title: "选择上一张"
 action: collection_image.select_previous
 domain: collection_image
-description: "Update the image entity to the previous image from the configured media."
+description: "将图像实体更新为已配置媒体中的上一张图像。"
 ---
 
-Use this action to select the previous image from the configured media for a collection image entity.
+使用此动作为集合图像实体从已配置的媒体中选择上一张图像。
 
 {% include actions/ui_header.md %}
 
-To update the image from an automation or a script:
+要通过自动化或脚本更新图像：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your collection_image entity.
-6. From the actions shown for that target, under **Collection image**, select **Select previous**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您的 collection_image 实体。
+6. 在该目标显示的动作中，在 **Collection image** 下，选择 **Select previous**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Wrap:
-  description: When true and the first image is selected, the action wraps around to the last image. If false, the first image remains selected.
+  description: 当为 true 且当前选中第一张图像时，该动作会循环回到最后一张图像。如果为 false，则保持选中第一张图像。
   default: false
 {% endoptions_ui %}
 
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `collection_image.select_previous`. A basic example looks like this:
+在 YAML 中，此动作写作 `collection_image.select_previous`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,11 +39,11 @@ action: |
     entity_id: image.my_photos
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 wrap:
-  description: When true and the first image is selected, the action wraps around to the last image. If false, the first image remains selected.
+  description: 当为 true 且当前选中第一张图像时，该动作会循环回到最后一张图像。如果为 false，则保持选中第一张图像。
   required: false
   default: false
   type: boolean

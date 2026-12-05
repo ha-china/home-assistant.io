@@ -1,23 +1,23 @@
 blueprint:
-  name: Battery Management (smart discharge)
-  description: Dynamically adjust battery discharge based on import/export and conditions
+  name: 电池管理（智能放电）
+  description: 根据购电/售电及条件动态调整电池放电
   domain: automation
 
   input:
     net_power:
-      name: Meter - Netto power (W)
+      name: 电表 - 净功率（W）
       selector:
         entity:
           domain: sensor
 
     production_remaining:
-      name: PV Forecast - Remaining production today (kWh)
+      name: 光伏预测 - 今日剩余发电量（kWh）
       selector:
         entity:
           domain: sensor
 
     production_threshold:
-      name: PV Forecast - Threshold for night mode (kWh)
+      name: 光伏预测 - 夜间模式阈值（kWh）
       default: 0.25
       selector:
         number:
@@ -26,19 +26,19 @@ blueprint:
           step: 0.05
 
     battery_soc:
-      name: Battery - Current SOC
+      name: 电池 - 当前 SOC
       selector:
         entity:
           domain: sensor
 
     ac_output_limit:
-      name: Battery - AC output limit
+      name: 电池 - 交流输出限制
       selector:
         entity:
           domain: number
 
     import_threshold:
-      name: Import threshold for allowing discharge (W)
+      name: 允许放电的购电阈值（W）
       default: 500
       selector:
         number:
@@ -48,7 +48,7 @@ blueprint:
           unit_of_measurement: W
 
     export_threshold:
-      name: Export threshold for disallowing discharge (W)
+      name: 禁止放电的售电阈值（W）
       default: 0
       selector:
         number:
@@ -58,7 +58,7 @@ blueprint:
           unit_of_measurement: W
 
     min_soc_threshold:
-      name: Minimum SOC for daytime discharge (%)
+      name: 白天放电的最低 SOC（%）
       default: 75
       selector:
         number:
@@ -68,7 +68,7 @@ blueprint:
           unit_of_measurement: "%"
 
     max_discharge_power:
-      name: Discharge power when importing (W)
+      name: 购电时的放电功率（W）
       default: 800
       selector:
         number:

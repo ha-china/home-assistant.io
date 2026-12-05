@@ -1,45 +1,45 @@
 ---
-title: "Remove"
+title: "移除"
 action: minio.remove
 domain: minio
-description: "Deletes a file from a MinIO bucket."
+description: "从 MinIO 存储桶中删除文件。"
 related_actions:
   - minio.get
   - minio.put
 ---
 
-The **Minio: Remove** action deletes an object from a MinIO bucket.
+**Minio: 移除** 动作会从 MinIO 存储桶中删除一个对象。
 
-This is useful for cleaning up files you no longer need, for example, removing an old snapshot after you have processed it.
+这适合清理不再需要的文件，例如，在处理完旧快照后将其删除。
 
 {% include actions/ui_header.md %}
 
-To delete a file from an automation or a script:
+要从自动化或脚本中删除文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Minio: Remove**.
-6. Enter the **Bucket** and the **Key** of the object to delete.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Minio: 移除**。
+6. 输入要删除的对象的 **存储桶** 和 **键**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Bucket:
-  description: The name of the bucket to delete from.
+  description: 要从中删除的存储桶的名称。
   required: true
 Key:
-  description: The object key of the file to delete.
+  description: 要删除的文件的对象键。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `minio.remove`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `minio.remove`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,19 +49,19 @@ action: |
     key: "front_camera/snapshot.jpg"
 {% endexample %}
 
-This deletes the object with the given key from the bucket.
+这会从存储桶中删除具有指定键的对象。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 bucket:
   description: >
-    The name of the bucket to delete from.
+    要从中删除的存储桶的名称。
   required: true
   type: string
 key:
   description: >
-    The object key of the file to delete.
+    要删除的文件的对象键。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -70,15 +70,15 @@ key:
 
 {% include actions/more_examples.md %}
 
-### Automation: remove a snapshot after a week
+### 自动化：一周后移除快照
 
-Once a day, delete last week's snapshot from the bucket to keep storage tidy.
+每天删除一次存储桶中上周的快照，以保持存储整洁。
 
-- **Trigger**: Time
-  - **At time**: `03:00`
-- **Action**: Minio: Remove
+- **触发器**：时间
+  - **在时间**：`03:00`
+- **动作**：Minio: 移除
 
-{% details "YAML example for removing an old snapshot" %}
+{% details "移除旧快照的 YAML 示例" %}
 
 {% example %}
 automation: |

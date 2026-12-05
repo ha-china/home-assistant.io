@@ -1,55 +1,55 @@
 ---
-title: "Set full state"
+title: "设置完整状态"
 action: sensibo.full_state
 domain: sensibo
-description: "Sends a complete state to a Sensibo climate device in a single command."
+description: "通过单条命令向 Sensibo 空调设备发送完整状态。"
 related_actions:
   - sensibo.get_device_capabilities
   - sensibo.assume_state
 ---
 
-Use this action to send a complete state to a Sensibo climate device in one command, instead of changing each setting separately.
+使用此动作（action）可以通过一条命令向 Sensibo 空调设备发送完整状态，而无需逐项更改各个设置。
 
-The values must match what the Sensibo API expects, and they are case-sensitive. Only provide the fields your device supports. Use the [Get device mode capabilities](/actions/sensibo.get_device_capabilities/) action first to find the valid values for your device.
+这些值必须与 Sensibo API 所期望的值一致，并且区分大小写。只需提供您的设备所支持的字段。请先使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
 
 {% include actions/ui_header.md %}
 
-To set the full state from an automation or a script:
+要从自动化（automation）或脚本（script）中设置完整状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sensibo climate device.
-6. From the actions shown for that target, under **Sensibo**, select **Set full state**.
-7. Select the **HVAC mode** and set the other options your device supports.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择 Sensibo 空调设备。
+6. 在该目标显示的动作中，在 **Sensibo** 下，选择**设置完整状态**。
+7. 选择 **HVAC 模式**并设置您的设备支持的其他选项。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 HVAC mode:
-  description: The HVAC mode to set. Choose from cool, heat, fan, auto, dry, or off.
+  description: 要设置的 HVAC 模式。可选择 cool、heat、fan、auto、dry 或 off。
 Target temperature:
-  description: The target temperature to set, if your device supports it.
+  description: 要设置的目标温度（如果您的设备支持）。
   required: false
 Fan mode:
-  description: The fan mode to set, if your device supports it.
+  description: 要设置的风扇模式（如果您的设备支持）。
   required: false
 Swing mode:
-  description: The swing mode to set, if your device supports it.
+  description: 要设置的摆风模式（如果您的设备支持）。
   required: false
 Horizontal swing mode:
-  description: The horizontal swing mode to set, if your device supports it.
+  description: 要设置的水平摆风模式（如果您的设备支持）。
   required: false
 Light:
-  description: Turn the device light on, off, or dim, if your device supports it.
+  description: 打开、关闭或调暗设备灯光（如果您的设备支持）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sensibo.full_state`. A basic example looks like this:
+在 YAML 中，此动作引用为 `sensibo.full_state`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -61,54 +61,54 @@ action: |
     target_temperature: 23
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
-  description: The HVAC mode to set. Choose from cool, heat, fan, auto, dry, or off.
+  description: 要设置的 HVAC 模式。可选择 cool、heat、fan、auto、dry 或 off。
   required: true
   type: string
 target_temperature:
-  description: The target temperature to set, if your device supports it.
+  description: 要设置的目标温度（如果您的设备支持）。
   required: false
   type: integer
 fan_mode:
-  description: The fan mode to set, if your device supports it.
+  description: 要设置的风扇模式（如果您的设备支持）。
   required: false
   type: string
 swing_mode:
-  description: The swing mode to set, if your device supports it.
+  description: 要设置的摆风模式（如果您的设备支持）。
   required: false
   type: string
 horizontal_swing_mode:
-  description: The horizontal swing mode to set, if your device supports it.
+  description: 要设置的水平摆风模式（如果您的设备支持）。
   required: false
   type: string
 light:
-  description: Turn the device light on, off, or dim, if your device supports it. Choose from on, off, or dim.
+  description: 打开、关闭或调暗设备灯光（如果您的设备支持）。可选择 on、off 或 dim。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Good to know
+## 须知
 
-- All values are case-sensitive and must match what the Sensibo API expects. Use the [Get device mode capabilities](/actions/sensibo.get_device_capabilities/) action to find the valid values for your device.
-- Only provide the fields your device supports.
+- 所有值均区分大小写，必须与 Sensibo API 所期望的值一致。使用[获取设备模式能力](/actions/sensibo.get_device_capabilities/)动作来查找您的设备的有效值。
+- 只需提供您的设备所支持的字段。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set a full state in the evening
+### 自动化：在傍晚设置完整状态
 
-Apply a complete state to the HVAC device every day at 6 PM.
+每天下午 6 点为 HVAC 设备应用完整状态。
 
-- **Trigger**: Time
-  - **At time**: `18:00`
-- **Action**: Sensibo: Set full state
-  - **Target**: Living room
+- **触发器**：时间
+  - **时间**：`18:00`
+- **动作**：Sensibo：设置完整状态
+  - **目标**：客厅
 
 {% details "Show example YAML" %}
 

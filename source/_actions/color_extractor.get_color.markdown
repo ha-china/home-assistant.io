@@ -1,49 +1,49 @@
 ---
-title: "Get predominant color"
+title: "获取主色调"
 action: color_extractor.get_color
 domain: color_extractor
 response: required
-description: "Returns the predominant RGB color found in an image provided by URL or file path."
+description: "返回通过 URL 或文件路径提供的图像中的主色调 RGB 颜色。"
 related_actions:
   - color_extractor.turn_on
 ---
 
-The **ColorExtractor: Get predominant color** action extracts the predominant color from an image and returns it as response data. Unlike [Turn on](/actions/color_extractor.turn_on/), this action does not change any light. It only reports the color, so you can use the result however you like, for example to set a different light, store it, or drive another action.
+**ColorExtractor: Get predominant color** 动作从图像中提取主色调，并将其作为响应数据返回。与 [Turn on](/actions/color_extractor.turn_on/) 不同，此动作不会改变任何灯光。它只报告颜色，因此您可以随意使用结果，例如设置另一盏灯、存储它，或驱动另一个动作。
 
-To use the returned color in later steps, store it in a response variable. This action does not target an entity. Instead, you provide the image as a web URL or as a file on the system running Home Assistant.
+要在后续步骤中使用返回的颜色，请将其存储在响应变量中。此动作不针对实体（entity）。相反，您需要以 Web URL 或运行 Home Assistant 的系统上的文件路径的形式提供图像。
 
-## Prerequisites
+## 前提条件
 
-Before using this action, make sure any external URLs are added to [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) and any local file paths are added to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs). Without this, the action cannot access the image and returns an error.
+在使用此动作之前，请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
 
 {% include actions/ui_header.md %}
 
-To get the predominant color from an automation or a script:
+要从自动化（automation）或脚本（script）中获取主色调：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **ColorExtractor: Get predominant color**.
-6. Enter either an **Image URL** or an **Image path**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **ColorExtractor: Get predominant color**。
+6. 输入 **Image URL** 或 **Image path**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Image URL:
-  description: The URL of the image to extract the color from. The URL must be allowed in `allowlist_external_urls`. Cannot be combined with an image path.
+  description: 要从中提取颜色的图像的 URL。该 URL 必须在 `allowlist_external_urls` 中被允许。不能与图像路径同时使用。
   required: false
 Image path:
-  description: The full system path to the image to extract the color from. The path must be allowed in `allowlist_external_dirs`. Cannot be combined with an image URL.
+  description: 要从中提取颜色的图像的完整系统路径。该路径必须在 `allowlist_external_dirs` 中被允许。不能与图像 URL 同时使用。
   required: false
 {% endoptions_ui %}
 
-Provide either an image URL or an image path. You cannot use both in the same action call.
+请提供图像 URL 或图像路径之一。在同一次动作调用中不能同时使用两者。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `color_extractor.get_color`. A basic example looks like this:
+在 YAML 中，此动作称为 `color_extractor.get_color`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,37 +53,37 @@ action: |
   response_variable: extracted_color
 {% endexample %}
 
-This extracts the predominant color and stores it in the `extracted_color` response variable.
+这将提取主色调并将其存储在 `extracted_color` 响应变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 color_extract_url:
   description: >
-    The URL of the image to extract the color from. The URL must be allowed
-    in `allowlist_external_urls`. Cannot be combined with `color_extract_path`.
+    要从中提取颜色的图像的 URL。该 URL 必须在
+    `allowlist_external_urls` 中被允许。不能与 `color_extract_path` 同时使用。
   required: false
   type: string
 color_extract_path:
   description: >
-    The full system path to the image to extract the color from. The path
-    must be allowed in `allowlist_external_dirs`. Cannot be combined with
-    `color_extract_url`.
+    要从中提取颜色的图像的完整系统路径。该路径
+    必须在 `allowlist_external_dirs` 中被允许。不能与
+    `color_extract_url` 同时使用。
   required: false
   type: string
 {% endoptions_yaml %}
 
-Provide either `color_extract_url` or `color_extract_path`. The two options are mutually exclusive and cannot be used together.
+请提供 `color_extract_url` 或 `color_extract_path` 之一。这两个选项互斥，不能同时使用。
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response data is a mapping with a single `color` field. It holds the predominant color as a list of three RGB values, each from 0 to 255, such as `[255, 128, 0]`.
+响应数据是一个包含单个 `color` 字段的映射。它以三个 RGB 值的列表形式保存主色调，每个值范围为 0 到 255，例如 `[255, 128, 0]`。
 
-## Good to know
+## 注意事项
 
-- Make sure any external URL is added to [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) and any local file path is added to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs). Otherwise, the action cannot access the image and returns an error.
+- 请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
 
 {% include actions/try_it.md %}
 

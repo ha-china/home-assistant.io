@@ -1,18 +1,18 @@
 blueprint:
-  name: Run actions when a Huum sauna is ready
-  description: Run actions when a Huum sauna reaches its configured target temperature after heating starts.
+  name: 当 Huum 桑拿房准备就绪时运行操作
+  description: 当 Huum 桑拿房在开始加热后达到其配置的目标温度时运行操作。
   domain: automation
   input:
     sauna:
-      name: Sauna climate entity
+      name: 桑拿房 climate 实体
       selector:
         entity:
           filter:
             - integration: huum
               domain: climate
     actions:
-      name: Actions
-      description: Actions to run when the sauna reaches its target temperature.
+      name: 操作
+      description: 当桑拿房达到目标温度时要运行的操作。
       selector:
         action:
 variables:

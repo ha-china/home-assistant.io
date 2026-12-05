@@ -1,53 +1,53 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: shell_command.reload
 domain: shell_command
-description: "Reloads shell commands from the YAML configuration."
+description: "从 YAML 配置中重新加载 shell 命令。"
 related_actions:
   - homeassistant.reload_all
 ---
 
-Use this action to load your [shell commands](/integrations/shell_command/) again, without restarting Home Assistant. Run it after you change the `shell_command` section of your YAML configuration so the changes take effect right away.
+使用此操作可以重新加载你的 [shell 命令](/integrations/shell_command/)，而无需重启 Home Assistant。在你修改了 YAML 配置中的 `shell_command` 部分之后运行它，更改即可立即生效。
 
 {% include actions/ui_header.md %}
 
-To reload your shell commands from an automation or a script:
+要在自动化或脚本中重新加载你的 shell 命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Shell Command: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Shell Command: Reload**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此操作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shell_command.reload`. A basic example looks like this:
+在 YAML 中，此操作写作 `shell_command.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: shell_command.reload
 {% endexample %}
 
-This reloads your shell commands from your YAML configuration.
+这会从你的 YAML 配置中重新加载 shell 命令。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此操作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Each shell command is its own action, like `shell_command.clean_up`. Reloading removes the actions of commands you deleted from your configuration and adds the ones you added.
-- Only administrators can run this action.
-- `reload` can't be used as the name of a shell command, because it's reserved for this action. A shell command with that name is skipped, and Home Assistant shows a repair under {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-- If your YAML configuration can't be loaded, nothing is reloaded and your current shell commands keep working. Check the logs to see what went wrong.
-- To reload everything in one step, use [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/).
+- 每个 shell 命令都是一个独立的操作，例如 `shell_command.clean_up`。重新加载会移除你从配置中删除的命令对应的操作，并添加你新增的命令对应的操作。
+- 只有管理员才能运行此操作。
+- `reload` 不能用作 shell 命令的名称，因为它已被此操作保留。使用该名称的 shell 命令会被跳过，并且 Home Assistant 会在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下显示一个修复项。
+- 如果你的 YAML 配置无法加载，则不会重新加载任何内容，你当前的 shell 命令仍会继续工作。请查看日志以了解出了什么问题。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

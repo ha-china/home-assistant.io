@@ -1,74 +1,74 @@
 ---
-description: Connect Homevolt batteries locally to expose sensors and controls in Home Assistant.
+description: 将 Homevolt 电池本地连接，以便在 Home Assistant 中公开传感器和控制项。
 ha_domain: homevolt
 ha_release: 2026.3
 ---
 
-The **Homevolt** {% term integration %} lets Home Assistant read local data from your Homevolt battery over your network, no cloud required.
+**Homevolt** {% term integration %} 集成让 Home Assistant 能够通过网络从您的 Homevolt 电池读取本地数据，无需云端。
 
 {% include integrations/config_flow.md %}
 
-API access must be explicitly enabled on the Homevolt device; contact Tibber Customer Support to activate the API.
-Configuration needs the device IP address and, if set on the device, a password.
+必须在 Homevolt 设备上显式启用 API 访问；请联系 Tibber 客户支持以激活 API。
+配置需要设备的 IP 地址，以及设备上设置的密码（如有）。
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your Homevolt device. You can find it in your router or via the device's discovery."
+  description: "您的 Homevolt 设备的 IP 地址或主机名。您可以在路由器中或通过设备的发现功能找到它。"
 Password:
-  description: "The password for your Homevolt device, if it is password protected. Leave empty if no password is set."
+  description: "您的 Homevolt 设备的密码（如果设备受密码保护）。如果未设置密码，请留空。"
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-The {% term integration %} creates sensors reported by the device, including:
+该 {% term integration %} 集成会创建设备报告的传感器，包括：
 
-- Power (W) and energy (Wh/kWh)
-- Voltage (V) and current (A)
-- Temperature (°C) and frequency (Hz)
-- Battery percentage (%)
-- Signal strength (dB)
-- Text, count, or schedule status values
+- 功率（W）和电能（Wh/kWh）
+- 电压（V）和电流（A）
+- 温度（°C）和频率（Hz）
+- 电池百分比（%）
+- 信号强度（dB）
+- 文本、计数或计划状态值
 
-## Switches
+## 开关
 
-The {% term integration %} creates the following switch:
+该 {% term integration %} 集成会创建以下开关：
 
-- **Local mode**: Enable or disable local control mode.
+- **本地模式（Local mode）**：启用或禁用本地控制模式。
 
-## Selects
+## 选择器
 
-The **Battery mode** select changes the battery's operating mode. It is available when the **Local mode** switch is enabled.
+**电池模式（Battery mode）** 选择器用于更改电池的运行模式。它仅在 **本地模式** 开关启用时可用。
 
-Available modes:
+可用模式：
 
-- Idle
-- Inverter charge
-- Inverter discharge
-- Frequency reserve
-- Solar charge
+- 空闲（Idle）
+- 逆变器充电（Inverter charge）
+- 逆变器放电（Inverter discharge）
+- 频率备用（Frequency reserve）
+- 太阳能充电（Solar charge）
 
-## Numbers
+## 数字输入
 
-The {% term integration %} provides the following power controls:
+该 {% term integration %} 集成提供以下功率控制项：
 
-- **Power setpoint**: Sets the battery power target.
-- **Grid import limit**: Sets the maximum power imported from the grid.
-- **Grid export limit**: Sets the maximum power exported to the grid.
+- **功率设定点（Power setpoint）**：设置电池功率目标。
+- **电网进口限制（Grid import limit）**：设置从电网导入的最大功率。
+- **电网出口限制（Grid export limit）**：设置向电网导出的最大功率。
 
-Each control accepts values from 0 to 11,000 W in 100 W increments.
+每个控制项接受 0 到 11,000 W 的值，以 100 W 为增量。
 
-Controls are available only when **Local mode** is enabled. **Power setpoint** is available in **Inverter charge** and **Inverter discharge** modes. **Grid import limit** and **Grid export limit** are available in **Frequency reserve** mode. The number controls are unavailable in **Idle** and **Solar charge** modes.
+这些控制项仅在启用 **本地模式** 时可用。**功率设定点** 在 **逆变器充电** 和 **逆变器放电** 模式下可用。**电网进口限制** 和 **电网出口限制** 在 **频率备用** 模式下可用。数字控制项在 **空闲** 和 **太阳能充电** 模式下不可用。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Homevolt battery every 15 seconds.
+该集成每 15 秒 {% term polling 轮询 %} 一次 Homevolt 电池。
 
-## Troubleshooting
+## 故障排除
 
-- `Failed to connect`: Confirm the IP address, that the device is powered on, and that it is reachable on your network.
-- `Invalid authentication`: Verify the device password, or remove it if no password is configured.
-- Number controls are unavailable: Enable **Local mode** and select a **Battery mode** that supports the desired control.
+- `Failed to connect`：确认 IP 地址正确、设备已通电，并且设备在您的网络中可访问。
+- `Invalid authentication`：核实设备密码，如果未配置密码，请将其移除。
+- 数字控制项不可用：启用 **本地模式** 并选择支持所需控制项的 **电池模式**。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

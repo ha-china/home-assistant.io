@@ -1,39 +1,39 @@
 ---
-title: "Start app"
+title: "启动应用"
 action: hassio.app_start
 domain: hassio
-description: "Starts a Home Assistant app."
+description: "启动一个 Home Assistant 应用。"
 related_actions:
   - hassio.app_stop
   - hassio.app_restart
   - hassio.app_stdin
 ---
 
-Use this action to start an installed {% term app %}. A common use is to start an app only when you need it, for example starting a download client in the evening and stopping it again in the morning.
+使用此动作启动已安装的 {% term app %}。一个常见的用法是只在需要时启动应用，例如在晚上启动下载客户端，早上再将其停止。
 
 {% include actions/ui_header.md %}
 
-To start an app from an automation or a script:
+要从自动化或脚本中启动应用：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Supervisor: Start app**.
-6. Select the **App** to start.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Supervisor: Start app**。
+6. 选择要启动的 **App**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 App:
-  description: The app to start.
+  description: 要启动的应用。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hassio.app_start`. A basic example looks like this:
+在 YAML 中，此动作写作 `hassio.app_start`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,31 +42,31 @@ action: |
     app: core_ssh
 {% endexample %}
 
-Use the slug of the app, which you can find on the app's page under **Settings** > **Add-ons**.
+使用应用的 slug，您可以在应用页面的 **Settings** > **Add-ons** 下找到它。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 app:
-  description: The slug of the app to start.
+  description: 要启动的应用的 slug。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 相关信息
 
-- Only administrators can run this action.
-- This action is only available when you run {% term "Home Assistant Operating System" %} or the Supervised installation method. It is not available on {% term "Home Assistant Container" %} or {% term "Home Assistant Core" %}.
+- 只有管理员才能运行此动作。
+- 此动作仅在您运行 {% term "Home Assistant Operating System" %} 或 Supervised 安装方式时可用。在 {% term "Home Assistant Container" %} 或 {% term "Home Assistant Core" %} 上不可用。
 
 {% include actions/more_examples.md %}
 
-### Automation: start a download app in the evening
+### 自动化：在晚上启动下载应用
 
-Start a download client at night, when your internet connection is quieter.
+在夜间互联网连接较空闲时启动下载客户端。
 
-- **Trigger**: Time, at 23:00
-- **Action**: Home Assistant Supervisor: Start app
-  - **App**: `a0d7b954_transmission`
+- **触发器**：时间，23:00
+- **动作**：Home Assistant Supervisor: Start app
+  - **App**：`a0d7b954_transmission`
 
 {% details "Show example YAML" %}
 

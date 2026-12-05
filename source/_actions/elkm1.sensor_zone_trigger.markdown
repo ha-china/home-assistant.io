@@ -1,35 +1,35 @@
 ---
-title: "Sensor zone trigger"
+title: "传感器区域触发"
 action: elkm1.sensor_zone_trigger
 domain: elkm1
-description: "Virtually triggers an Elk-M1 zone."
+description: "虚拟触发一个 Elk-M1 区域。"
 related_actions:
   - elkm1.sensor_zone_bypass
 ---
 
-The **Elk-M1 Control: Sensor zone trigger** action virtually triggers an Elk-M1 zone. It creates a momentary open condition on the zone, as if the end-of-line hardwired loop had been physically opened.
+**Elk-M1 Control: Sensor zone trigger** 动作会虚拟触发一个 Elk-M1 区域。它会在该区域上创建一个瞬时的开放状态，就像末端硬接线回路被物理断开一样。
 
-This is useful when you want an automation to simulate a zone activation, for example for testing or to drive panel logic that reacts to a zone opening.
+当你希望自动化模拟区域激活时，这很有用，例如用于测试，或用于驱动对区域开放作出反应的控制器逻辑。
 
 {% include actions/targets.md domain="sensor" %}
 
 {% include actions/ui_header.md %}
 
-To trigger a zone from an automation or a script:
+要从自动化或脚本触发区域：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elk-M1 Control: Sensor zone trigger**.
-6. Choose the Elk-M1 zone to trigger.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新自动化，请在 **When** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **Elk-M1 Control: Sensor zone trigger**。
+6. 选择要触发的 Elk-M1 区域。
+7. 选择 **Save**。
 
-This action has no additional options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `elkm1.sensor_zone_trigger`. A basic example looks like this:
+在 YAML 中，将此动作称为 `elkm1.sensor_zone_trigger`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -38,7 +38,7 @@ action: |
     entity_id: sensor.elkm1_zone_1
 {% endexample %}
 
-This creates a virtual momentary open condition on the selected zone.
+这会在所选区域上创建一个虚拟的瞬时开放状态。
 
 {% include actions/try_it.md %}
 

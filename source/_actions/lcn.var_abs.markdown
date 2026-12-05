@@ -1,55 +1,55 @@
 ---
-title: "Set absolute variable"
+title: "设置绝对变量"
 action: lcn.var_abs
 domain: lcn
-description: "Sets absolute value of a variable or setpoint."
+description: "设置变量或设定点的绝对值。"
 related_actions:
   - lcn.var_rel
   - lcn.var_reset
   - lcn.lock_regulator
 ---
 
-This action sets a variable or setpoint on an LCN module to a fixed value. Use it to write a known value, for example a target temperature, to a regulator setpoint.
+此操作将 LCN 模块上的变量或设定点设置为固定值。使用它可以将已知值（例如目标温度）写入调节器设定点。
 
 {% important %}
-Ensure that the LCN module is configured properly to provide access to the defined variable. Otherwise the module might show unexpected behavior or return error messages.
+请确保 LCN 模块已正确配置以提供对所定义变量的访问。否则，模块可能会出现意外行为或返回错误消息。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To set the absolute value of a variable from an automation or a script:
+要从自动化或脚本中设置变量的绝对值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Set absolute variable**.
-6. Select the LCN module or group in the **Device** field, and then choose the **Variable**.
-7. _Optional_: In **Value**, enter the variable or setpoint value.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **LCN: 设置绝对变量**。
+6. 在 **设备** 字段中选择 LCN 模块或分组，然后选择 **变量**。
+7. _可选_：在 **值** 中输入变量或设定点的值。
+8. 选择 **保存**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此操作不支持目标。您需要通过 **设备** 字段选择 LCN 模块或分组。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 要向其发送命令的 LCN 模块或分组。
   required: true
 Variable:
-  description: The variable or setpoint name.
+  description: 变量或设定点名称。
   required: true
 Value:
-  description: The value to set.
+  description: 要设置的值。
   required: false
 Unit of measurement:
-  description: The unit of the value. Defaults to `native`.
+  description: 值的单位。默认为 `native`。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.var_abs`. A basic example looks like this:
+在 YAML 中，此操作引用为 `lcn.var_abs`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -61,33 +61,33 @@ action: |
     unit_of_measurement: "%"
 {% endexample %}
 
-This sets variable 1 of the selected module to 75%.
+这会将所选模块的变量 1 设置为 75%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 variable:
   description: >
-    The variable or setpoint name. See
-    [Variables and units](/integrations/lcn/#variables-and-units).
+    变量或设定点名称。请参阅
+    [变量和单位](/integrations/lcn/#variables-and-units)。
   required: true
   type: string
 value:
   description: >
-    The value to set. If not provided, it is assumed to be 0.
+    要设置的值。如果未提供，则假定为 0。
   required: false
   default: 0
   type: integer
 unit_of_measurement:
   description: >
-    The unit of the value. See
-    [Variables and units](/integrations/lcn/#variables-and-units). If not
-    provided, it is assumed to be `native`.
+    值的单位。请参阅
+    [变量和单位](/integrations/lcn/#variables-and-units)。如果未提供，
+    则假定为 `native`。
   required: false
   type: string
 {% endoptions_yaml %}

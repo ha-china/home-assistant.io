@@ -1,47 +1,47 @@
 ---
-title: "Get packages"
+title: "获取包裹"
 action: seventeentrack.get_packages
 domain: seventeentrack
 response: required
-description: "Queries the 17Track API for the latest package data."
+description: "查询 17Track API 以获取最新的包裹数据。"
 related_actions:
   - seventeentrack.add_package
   - seventeentrack.archive_package
 ---
 
-The **17TRACK: Get packages** action queries the 17Track API and returns the latest data for your tracked packages. You can limit the result to packages in specific states, such as packages that are in transit or ready to be picked up.
+**17TRACK: Get packages** 动作会查询 17Track API，并返回您所追踪包裹的最新数据。您可以将结果限制为处于特定状态的包裹，例如运输途中或待取件的包裹。
 
-This is handy when you want to use up-to-date package information in an automation or a script, for example to send yourself a notification listing everything that is out for delivery today.
+当您想在自动化或脚本中使用最新的包裹信息时，这个动作非常实用，例如给自己发送一条通知，列出今天正在派送的所有包裹。
 
 {% include actions/ui_header.md %}
 
-To get package data from an automation or a script:
+要在自动化或脚本中获取包裹数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **17TRACK: Get packages**.
-6. Select the **17Track service** to query, and optionally choose which **Package states** to return.
-7. In the **Response variable** field, enter a name to store the data in, such as `result`.
-8. Select **Save**.```
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **17TRACK: Get packages**。
+6. 选择要查询的 **17Track service**，并可选择要返回哪些 **Package states**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `result`。
+8. 选择 **Save**。```
 
-This action does not support targets. In the UI, you select the 17Track service through the **17Track service** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您通过 **17Track service** 字段来选择 17Track 服务，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 17Track service:
-  description: The 17Track service to retrieve packages for.
+  description: 要为其获取包裹的 17Track 服务。
   required: true
 Package states:
-  description: Only return packages in the selected states. Returns all packages when left empty.
+  description: 仅返回处于所选状态的包裹。留空时返回所有包裹。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `seventeentrack.get_packages`. A basic example looks like this:
+在 YAML 中，此动作写作 `seventeentrack.get_packages`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,40 +54,40 @@ action: |
   response_variable: result
 {% endexample %}
 
-This returns the matching packages in the `result` response variable, under `result.packages`.
-### Options in YAML
+这会在 `result` 响应变量中返回匹配的包裹，位于 `result.packages` 下。
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the 17Track service config entry to retrieve packages for.
+    要为其获取包裹的 17Track 服务配置条目的 ID。
   required: true
   type: string
 package_state:
   description: >
-    Only return packages in the listed states. Returns all packages when
-    omitted. One or more of `not_found`, `in_transit`, `expired`,
-    `ready_to_be_picked_up`, `undelivered`, `delivered`, or `alert`.
+    仅返回处于所列状态的包裹。省略时返回所有包裹。可为
+    `not_found`、`in_transit`、`expired`、
+    `ready_to_be_picked_up`、`undelivered`、`delivered` 或 `alert` 中的一项或多项。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a `packages` list. Each entry describes a package with the following fields:
+此动作返回一个 `packages` 列表。每个条目通过以下字段描述一个包裹：
 
-- `tracking_number`: The tracking number of the package.
-- `friendly_name`: The friendly name you gave the package.
-- `status`: The current status of the package.
-- `info_text`: A short description of the latest tracking event.
-- `location`: The last known location of the package.
-- `timestamp`: The time of the latest tracking event, in ISO 8601 format. Only present when 17Track reports a time.
-- `origin_country`: The country the package is shipped from.
-- `destination_country`: The destination country of the package.
-- `package_type`: The type of package.
-- `tracking_info_language`: The language of the tracking information.
+- `tracking_number`：包裹的追踪单号。
+- `friendly_name`：您为包裹设置的友好名称。
+- `status`：包裹的当前状态。
+- `info_text`：最新追踪事件的简短描述。
+- `location`：包裹最后已知的位置。
+- `timestamp`：最新追踪事件的时间，采用 ISO 8601 格式。仅在 17Track 报告了时间时才会出现。
+- `origin_country`：包裹的发货国家/地区。
+- `destination_country`：包裹的目的地国家/地区。
+- `package_type`：包裹的类型。
+- `tracking_info_language`：追踪信息的语言。
 
 {% include actions/try_it.md %}
 

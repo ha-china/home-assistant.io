@@ -1,39 +1,39 @@
 ---
-title: "Browse"
+title: "浏览"
 action: browser.browse_url
 domain: browser
-description: "Opens a URL in the default browser on the machine running Home Assistant."
+description: "在运行 Home Assistant 的机器上，使用默认浏览器打开一个 URL。"
 ---
 
-Use this action to open a web page in the default browser on the machine that runs Home Assistant. This is useful for setups where Home Assistant runs on a computer connected to a screen, for example a wall-mounted dashboard or a kiosk, and you want an automation to bring up a specific page.
+使用此动作可在运行 Home Assistant 的机器上，使用默认浏览器打开一个网页。这适用于 Home Assistant 运行在连接了屏幕的计算机上的场景，例如壁挂式仪表盘或自助终端，而你想让自动化打开某个特定页面。
 
-The URL opens on the host machine, not on the device you are using to view Home Assistant.
+该 URL 会在主机上打开，而不是在你用于查看 Home Assistant 的设备上打开。
 
 {% include actions/ui_header.md %}
 
-To open a URL from an automation or a script:
+要从自动化或脚本中打开 URL：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Browser: Browse**.
-6. In the **URL** field, enter the web address you want to open.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **浏览器: 浏览**。
+6. 在 **URL** 字段中，输入你想要打开的网址。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 URL:
-  description: The web address to open in the default browser on the machine running Home Assistant.
+  description: 要在运行 Home Assistant 的机器上使用默认浏览器打开的网址。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `browser.browse_url`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `browser.browse_url`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -42,13 +42,13 @@ action: |
     url: "https://www.home-assistant.io"
 {% endexample %}
 
-This opens the Home Assistant website in the default browser on the host machine.
+这会在主机上使用默认浏览器打开 Home Assistant 网站。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 url:
-  description: The web address to open in the default browser on the machine running Home Assistant.
+  description: 要在运行 Home Assistant 的机器上使用默认浏览器打开的网址。
   required: true
   type: string
 {% endoptions_yaml %}

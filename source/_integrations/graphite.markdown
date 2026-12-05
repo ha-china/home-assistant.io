@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to record Home Assistant history in Graphite.
+description: 将 Home Assistant 历史记录存储到 Graphite 中的说明。
 ha_release: 0.13
 ha_domain: graphite
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Graphite** {% term integration %} records all events and state changes and feeds the data to a [graphite](http://graphiteapp.org/) instance.
+**Graphite** {% term integration %} 会记录所有事件和状态变化，并将数据传送到 [graphite](http://graphiteapp.org/) 实例。
 
-To enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下几行。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -19,22 +19,22 @@ graphite:
 
 {% configuration %}
 host:
-  description: IP address of your graphite host, e.g., 192.168.1.10.
+  description: 您的 graphite 主机的 IP 地址，例如 192.168.1.10。
   required: false
   type: string
   default: localhost
 port:
-  description: Port on graphite host.
+  description: graphite 主机上的端口。
   required: false
   type: integer
   default: 2003
 protocol:
-  description: "Type of communication protocol: `tcp` or `udp`."
+  description: "通信协议类型：`tcp` 或 `udp`。"
   required: false
   type: string
   default: tcp
 prefix:
-  description: Prefix is the metric prefix in graphite.
+  description: Prefix 是 graphite 中的指标前缀。
   required: false
   type: string
   default: ha

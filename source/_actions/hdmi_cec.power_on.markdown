@@ -1,8 +1,8 @@
 ---
-title: "Power on"
+title: "开机"
 action: hdmi_cec.power_on
 domain: hdmi_cec
-description: "Powers on all devices on the HDMI-CEC bus that support this function."
+description: "开启 HDMI-CEC 总线上所有支持此功能的设备。"
 related_actions:
   - hdmi_cec.standby
   - hdmi_cec.select_device
@@ -11,60 +11,60 @@ related_actions:
   - hdmi_cec.volume
 ---
 
-The **HDMI-CEC: Power on** action wakes up every device on the HDMI-CEC bus that supports being powered on over CEC. It sends a single command that the connected devices, such as your TV, AV receiver, or media player, act on together.
+**HDMI-CEC：开机** 动作会唤醒 HDMI-CEC 总线上所有支持通过 CEC 开机的设备。它会发送一条命令，让已连接的设备（例如电视、AV 接收器或媒体播放器）一起执行。
 
-This is handy as the start of a "movie night" automation, where one tap powers on your screen and sound system at the same time.
+这在“电影之夜”自动化开场时很方便，只需轻点一下即可同时开启屏幕和音响系统。
 
 {% include actions/ui_header.md %}
 
-To power on your HDMI-CEC devices from an automation or a script:
+要从自动化或脚本中开启 HDMI-CEC 设备：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HDMI-CEC: Power on**.
-6. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HDMI-CEC：开机**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hdmi_cec.power_on`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `hdmi_cec.power_on`。基本示例如下：
 
 {% example %}
 action: |
   action: hdmi_cec.power_on
 {% endexample %}
 
-This powers on all CEC devices that support the command.
+这会开启所有支持该命令的 CEC 设备。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 须知
 
-- Only devices that support the CEC power-on command respond. Some devices ignore it or only wake when they are the active source.
+- 只有支持 CEC 开机命令的设备才会响应。有些设备会忽略该命令，或仅在它们为活动信号源时才会唤醒。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: power on the screen and sound for movie night
+### 自动化：为电影之夜开启屏幕和音响
 
-When you start a movie night, power on every connected CEC device at once.
+当你开始电影之夜时，一次性开启所有已连接的 CEC 设备。
 
-- **Trigger**: State changed
-  - **Entity**: Movie night helper
-  - **To**: On
-- **Action**: HDMI-CEC: Power on
+- **触发器**：状态改变
+  - **实体**：电影之夜辅助元素
+  - **变为**：开启
+- **动作**：HDMI-CEC：开机
 
-{% details "YAML example for powering on devices at movie night" %}
+{% details "电影之夜开启设备的 YAML 示例" %}
 
 {% example %}
 automation: |

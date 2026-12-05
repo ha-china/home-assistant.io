@@ -1,47 +1,47 @@
 ---
-title: Move message
+title: 移动邮件
 action: imap.move
 domain: imap
-description: "Moves an IMAP email message to another folder."
+description: "将一封 IMAP 邮件移动到另一个文件夹。"
 related_actions:
   - imap.seen
   - imap.delete
   - imap.fetch
 ---
 
-The **IMAP: Move message** action moves an email message on your IMAP server to another folder, and can optionally mark it as seen at the same time. It is meant to run in an automation after an `imap_content` event, using the entry and the message `uid` from the event data.
+**IMAP: 移动邮件**动作会将您 IMAP 服务器上的一封邮件移动到另一个文件夹，并可选择同时将其标记为已读。它旨在在 `imap_content` 事件之后的自动化中运行，使用事件数据中的条目和邮件 `uid`。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IMAP: Move message**.
-6. Select the **Config entry**, provide the message **UID**, and set the **Target folder**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始新建一个。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **IMAP: 移动邮件**。
+6. 选择 **Config entry**，提供邮件的 **UID**，并设置 **Target folder**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select the IMAP config entry.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签，而是让您选择 IMAP 配置条目。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Config entry:
-  description: The IMAP config entry that holds the message.
+  description: 包含该邮件的 IMAP 配置条目。
 UID:
-  description: The UID of the message to move. You can find it in the message's event data.
+  description: 要移动的邮件的 UID。您可以在该邮件的事件数据中找到它。
 Target folder:
-  description: "The name of the folder to move the message to, for example `INBOX/Trash` or `INBOX.Trash` on older systems."
+  description: "要将邮件移动到的文件夹名称，例如 `INBOX/Trash`，在较旧的系统上为 `INBOX.Trash`。"
 Seen:
-  description: Mark the message as seen when it is moved.
+  description: 在移动邮件时将其标记为已读。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `imap.move`. A basic example looks like this:
+在 YAML 中，此动作写作 `imap.move`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,42 +52,42 @@ action: |
     target_folder: "INBOX.Trash"
 {% endexample %}
 
-This moves the message from the triggering event to the `INBOX.Trash` folder.
+这会将来自触发事件的邮件移动到 `INBOX.Trash` 文件夹。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry:
-  description: The ID of the IMAP config entry that holds the message. In UI mode, you can select the entry from a list. In YAML mode, you find the entry ID.
+  description: 包含该邮件的 IMAP 配置条目的 ID。在 UI 模式下，您可以从列表中选择该条目。在 YAML 模式下，您需要找到条目 ID。
   required: true
   type: string
 uid:
-  description: The UID of the message to move. You can find it in the message's event data.
+  description: 要移动的邮件的 UID。您可以在该邮件的事件数据中找到它。
   required: true
   type: string
 target_folder:
-  description: "The name of the folder to move the message to, for example `INBOX/Trash` or `INBOX.Trash` on older systems."
+  description: "要将邮件移动到的文件夹名称，例如 `INBOX/Trash`，在较旧的系统上为 `INBOX.Trash`。"
   required: true
   type: string
 seen:
-  description: Mark the message as seen when it is moved.
+  description: 在移动邮件时将其标记为已读。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 背景知识
 
-- Use the correct IMAP folder separator for your mail server. Common separators are:
-  - Gmail: `/`
-  - Dovecot: `.` (but often `/`)
-  - Courier IMAP: `.`
-  - Cyrus IMAP: `/`
-  - Microsoft Exchange: `/`
-  - Zimbra: `/`
-  - Yahoo Mail: `/`
-- When you have more than one IMAP config entry, filter the triggering events by `entry` so the correct messages are processed.
-- Moved messages cannot always be recovered. Make sure your triggers and filtering are set up correctly before you use this action.
+- 请为您的邮件服务器使用正确的 IMAP 文件夹分隔符。常见的分隔符有：
+  - Gmail：`/`
+  - Dovecot：`.`（但通常是 `/`）
+  - Courier IMAP：`.`
+  - Cyrus IMAP：`/`
+  - Microsoft Exchange：`/`
+  - Zimbra：`/`
+  - Yahoo Mail：`/`
+- 当您有多个 IMAP 配置条目时，请按 `entry` 过滤触发事件，以便处理正确的邮件。
+- 被移动的邮件不一定总能恢复。在使用此动作之前，请确保您的触发器和过滤设置正确。
 
 {% include actions/try_it.md %}
 

@@ -1,49 +1,49 @@
 ---
-title: "Send message"
+title: "发送消息"
 action: prowl.send_message
 domain: prowl
-description: "Send a Prowl push notification. Optionally set a priority and a URL that opens when the notification is selected."
+description: "发送 Prowl 推送通知。可选择设置优先级以及一个在选中通知时打开的 URL。"
 since: "2026.11"
 related_actions:
   - notify.send_message
 ---
 
-The **Send message** action sends a push notification to your iOS device through Prowl. You can set the priority of the notification and attach a URL that opens when you select the notification in the Prowl app.
+**发送消息**动作通过 Prowl 向您的 iOS 设备发送推送通知。您可以设置通知的优先级，并附加一个在您于 Prowl 应用中选中该通知时打开的 URL。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Prowl notify entity you want to send the message to.
-6. From the actions shown for that target, select **Send message**.
-7. In **Message**, enter a message for the notification.
-8. Optionally, enter a **Title**, select a **Priority**, or enter a **URL**.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的内容。在 **By target** 下（参见[目标](#targets)），选择您想要向其发送消息的 Prowl 通知实体。
+6. 从该目标显示的动作中，选择 **Send message**。
+7. 在 **Message** 中，输入通知的消息内容。
+8. 可选地，输入 **Title**、选择 **Priority** 或输入 **URL**。
+9. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Title:
-  description: Title (event) of the notification. Defaults to **Home Assistant**.
+  description: 通知的标题（事件）。默认为 **Home Assistant**。
   required: false
 Message:
-  description: The message body of the notification.
+  description: 通知的消息正文。
   required: true
 Priority:
-  description: Priority of the notification. Possible values are **Very low**, **Moderate**, **Normal**, **High**, and **Emergency**. Defaults to **Normal**. Emergency notifications may bypass quiet hours, depending on the settings in the Prowl app.
+  description: 通知的优先级。可能的值为 **Very low**、**Moderate**、**Normal**、**High** 和 **Emergency**。默认为 **Normal**。紧急通知可能会绕过免打扰时段，具体取决于 Prowl 应用中的设置。
   required: false
 URL:
-  description: A URL that is opened when the notification is selected in the Prowl app. Any URL the Prowl app can open is accepted, including app URL schemes such as `shortcuts://`, up to 512 characters.
+  description: 在 Prowl 应用中选中通知时打开的 URL。接受 Prowl 应用可以打开的任何 URL，包括应用 URL scheme（如 `shortcuts://`），最多 512 个字符。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `prowl.send_message`. A basic example looks like this:
+在 YAML 中，此动作写作 `prowl.send_message`。一个基本示例如下：
 
 {% example %}
 
@@ -57,27 +57,27 @@ action: |
 
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 title:
   description: >
-    Title (event) of the notification. Defaults to `Home Assistant`.
+    通知的标题（事件）。默认为 `Home Assistant`。
   required: false
   type: string
 message:
   description: >
-    The message body of the notification.
+    通知的消息正文。
   required: true
   type: string
 priority:
   description: >
-    Priority of the notification. Possible values are `very_low`, `moderate`, `normal`, `high`, and `emergency`. Defaults to `normal`. Emergency notifications may bypass quiet hours, depending on the settings in the Prowl app.
+    通知的优先级。可能的值为 `very_low`、`moderate`、`normal`、`high` 和 `emergency`。默认为 `normal`。紧急通知可能会绕过免打扰时段，具体取决于 Prowl 应用中的设置。
   required: false
   type: string
 url:
   description: >
-    A URL that is opened when the notification is selected in the Prowl app. Any URL the Prowl app can open is accepted, including app URL schemes such as `shortcuts://`, up to 512 characters.
+    在 Prowl 应用中选中通知时打开的 URL。接受 Prowl 应用可以打开的任何 URL，包括应用 URL scheme（如 `shortcuts://`），最多 512 个字符。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -88,16 +88,16 @@ url:
 
 {% include actions/more_examples.md %}
 
-### Automation: send a high-priority notification when the front door opens
+### 自动化：前门打开时发送高优先级通知
 
-When the front door opens, send a high-priority Prowl notification that links to your Home Assistant instance. Replace `https://homeassistant.example.com/` with the URL of your own Home Assistant instance, for example its external URL, so the link also works when you are away from home.
+当前门打开时，发送一条链接到您的 Home Assistant 实例的高优先级 Prowl 通知。将 `https://homeassistant.example.com/` 替换为您自己的 Home Assistant 实例的 URL，例如其外部 URL，这样即使您不在家，链接也能正常工作。
 
-- **Trigger**: Door opened
-  - **Target**: Front door (`binary_sensor.front_door`)
-- **Action**: Send message
-  - **Target**: Prowl (`notify.prowl`)
-  - **Priority**: High
-  - **URL**: `https://homeassistant.example.com/`
+- **触发器**：门被打开
+  - **目标**：前门（`binary_sensor.front_door`）
+- **动作**：发送消息
+  - **目标**：Prowl（`notify.prowl`）
+  - **优先级**：High
+  - **URL**：`https://homeassistant.example.com/`
 
 {% details "Show example YAML" %}
 
@@ -121,16 +121,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send an emergency notification when water is detected
+### 自动化：检测到水时发送紧急通知
 
-When a leak sensor detects water, send an emergency Prowl notification. Depending on your Prowl app settings, emergency notifications can bypass quiet hours, so you are alerted even at night.
+当漏水传感器检测到水时，发送一条紧急 Prowl 通知。根据您的 Prowl 应用设置，紧急通知可以绕过免打扰时段，因此即使在夜间您也会收到警报。
 
-- **Trigger**: State
-  - **Entity**: Kitchen leak sensor (`binary_sensor.kitchen_leak`)
-  - **To**: Wet
-- **Action**: Send message
-  - **Target**: Prowl (`notify.prowl`)
-  - **Priority**: Emergency
+- **触发器**：状态
+  - **实体**：厨房漏水传感器（`binary_sensor.kitchen_leak`）
+  - **到**：Wet
+- **动作**：发送消息
+  - **目标**：Prowl（`notify.prowl`）
+  - **优先级**：Emergency
 
 {% details "Show example YAML" %}
 

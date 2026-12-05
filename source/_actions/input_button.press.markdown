@@ -1,33 +1,33 @@
 ---
-title: "Press input button"
+title: "按下输入按钮"
 action: input_button.press
 domain: input_button
-description: "Presses an input button."
+description: "按下一个输入按钮。"
 related_actions:
   - input_button.reload
 ---
 
-Use this action to press one or more input buttons. An input button is a stateless helper you can use in automations and scripts, for example to trigger a routine on demand. Pressing it updates its timestamp, which triggers a state change you can respond to in automations.
+使用此动作来按下一个或多个输入按钮。输入按钮是一种无状态的辅助元素（helper），你可以在自动化和脚本中使用它，例如按需触发某个例程。按下它会更新其时间戳，从而触发一个状态变化，你可以在自动化中对此做出响应。
 
 {% include actions/ui_header.md %}
 
-To press an input button from an automation or a script:
+要从自动化或脚本中按下一个输入按钮：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input button you want to press.
-6. From the actions shown for that target, under **Input button**, select **Press input button**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择你想要按下的输入按钮。
+6. 在该目标显示的动作中，在 **Input button** 下，选择 **Press input button**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_button.press`. A basic example looks like this:
+在 YAML 中，此动作写作 `input_button.press`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -36,17 +36,17 @@ action: |
     entity_id: input_button.my_button
 {% endexample %}
 
-This presses the `input_button.my_button` helper.
+这会按下 `input_button.my_button` 辅助元素。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加的 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解
 
-- Pressing an input button updates its timestamp and fires a state change. Automations that trigger on that helper run in response.
+- 按下输入按钮会更新其时间戳并触发状态变化。以该辅助元素为触发条件的自动化会随之运行。
 
 {% include actions/try_it.md %}
 

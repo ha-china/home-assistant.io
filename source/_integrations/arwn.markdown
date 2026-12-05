@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate ARWN within Home Assistant.
+description: 在 Home Assistant 中集成 ARWN 的说明。
 ha_release: 0.31
 ha_domain: arwn
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Ambient Radio Weather Network** {% term integration %} is a client for the [Ambient Radio Weather Network](https://github.com/sdague/arwn) project. This collects weather station data and makes it available in an MQTT subtree.
+**Ambient Radio Weather Network** {% term integration %} 是 [Ambient Radio Weather Network](https://github.com/sdague/arwn) 项目的客户端。它收集气象站数据，并将其发布到 MQTT 子树中。
 
-To use your ARWN setup, you must already have configured the [MQTT](/integrations/mqtt/) platform. Then add the following to your {% term "`configuration.yaml`" %} file.
+要使用您的 ARWN 设置，您必须已经配置了 [MQTT](/integrations/mqtt/) 平台。然后将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -18,4 +18,4 @@ sensor:
   - platform: arwn
 ```
 
-Currently all temperatures, barometers, moisture, rain, and wind sensors will be displayed.
+目前，所有温度、气压、湿度、降雨和风速传感器都会被显示。

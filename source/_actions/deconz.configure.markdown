@@ -1,49 +1,49 @@
 ---
-title: Configure
+title: 配置
 action: deconz.configure
 domain: deconz
-description: "Set an attribute of a device endpoint in deCONZ or of the deCONZ service itself."
+description: "设置 deCONZ 中设备端点的某个属性，或 deCONZ 服务本身的属性。"
 related_actions:
   - deconz.device_refresh
   - deconz.remove_orphaned_entries
 ---
 
-Use this action to change a setting in deCONZ directly through its [REST API](https://dresden-elektronik.github.io/deconz-rest-doc/about_rest/). You can target a specific device endpoint, like a light or a sensor, or change the configuration of the deCONZ service itself. This is handy when deCONZ exposes a setting that Home Assistant does not surface on its own.
+使用此动作可以通过 deCONZ 的 [REST API](https://dresden-elektronik.github.io/deconz-rest-doc/about_rest/) 直接更改 deCONZ 中的设置。您可以针对特定的设备端点（如灯具或传感器），或更改 deCONZ 服务本身的配置。当 deCONZ 暴露了 Home Assistant 自身未显示的设置时，这会非常有用。
 
 {% important %}
-Only users with administrator privileges can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **deCONZ: Configure**.
-6. Fill in the options you want to use.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **deCONZ: 配置**。
+6. 填写您想要使用的选项。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The Home Assistant entity that represents the device endpoint in deCONZ you want to configure. Provide either an entity or a path.
+  description: 代表您想要配置的 deCONZ 中设备端点的 Home Assistant 实体。请提供实体或路径之一。
 Path:
-  description: "The full path to a deCONZ endpoint, such as `/lights/1/state`. When you also provide an entity, this is treated as a subpath of that entity's device path, such as `/state`."
+  description: "deCONZ 端点的完整路径，例如 `/lights/1/state`。如果您同时提供了实体，则此路径会被视为该实体设备路径的子路径，例如 `/state`。"
 Configuration payload:
-  description: "The data you want to change, as a JSON object. For example, `{\"on\": true}`."
+  description: "您想要更改的数据，以 JSON 对象形式表示。例如，`{\"on\": true}`。"
 Bridge identifier:
-  description: A unique string for each piece of deCONZ hardware. You can find it as part of the integration name. This is useful if you run multiple deCONZ integrations.
+  description: 每个 deCONZ 硬件的唯一字符串。您可以在集成名称中找到它。如果您运行多个 deCONZ 集成，这会很有用。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `deconz.configure`. A basic example looks like this:
+在 YAML 中，此动作写作 `deconz.configure`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,33 +54,33 @@ action: |
       on: true
 {% endexample %}
 
-This turns on the light that the `light.living_room` entity represents.
+这会打开 `light.living_room` 实体所代表的灯具。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity:
-  description: The Home Assistant entity that represents the device endpoint in deCONZ you want to configure. Provide either an entity or a field.
+  description: 代表您想要配置的 deCONZ 中设备端点的 Home Assistant 实体。请提供实体或字段之一。
   required: false
   type: string
 field:
-  description: "The full path to a deCONZ endpoint, such as `/lights/1/state`. When you also provide an entity, this is treated as a subpath of that entity's device path, such as `/state`."
+  description: "deCONZ 端点的完整路径，例如 `/lights/1/state`。如果您同时提供了实体，则此路径会被视为该实体设备路径的子路径，例如 `/state`。"
   required: false
   type: string
 data:
-  description: "The data you want to change, as a JSON object. For example, `{\"on\": true}`."
+  description: "您想要更改的数据，以 JSON 对象形式表示。例如，`{\"on\": true}`。"
   required: true
   type: map
 bridgeid:
-  description: A unique string for each piece of deCONZ hardware. You can find it as part of the integration name. This is useful if you run multiple deCONZ integrations.
+  description: 每个 deCONZ 硬件的唯一字符串。您可以在集成名称中找到它。如果您运行多个 deCONZ 集成，这会很有用。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 其他须知
 
-- You must provide either an entity or a field. If you provide both, the field is treated as a subpath under the device path of the entity.
-- If you do not provide a bridge identifier and you run more than one deCONZ integration, the action uses your main deCONZ gateway.
+- 您必须提供实体或字段之一。如果两者都提供，字段将被视为实体设备路径下的子路径。
+- 如果您未提供网桥标识符，并且运行了多个 deCONZ 集成，则此动作将使用您的主 deCONZ 网关。
 
 {% include actions/try_it.md %}
 

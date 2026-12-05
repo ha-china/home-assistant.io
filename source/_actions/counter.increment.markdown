@@ -1,37 +1,37 @@
 ---
-title: "Increment counter"
+title: "递增计数器"
 action: counter.increment
 domain: counter
-description: "Increases a counter by its step size."
+description: "按步长增加计数器。"
 related_actions:
   - counter.decrement
   - counter.reset
   - counter.set_value
 ---
 
-Use this action to increase a counter by its configured step size, for example to count how often something happens, like a door opening or a routine running. The step size defaults to 1, but you can set a different step when you create the counter.
+使用此动作可按配置的步长增加计数器，例如统计某件事发生的频率，比如门打开或例程运行。步长默认为 1，但你可以在创建计数器时设置不同的步长。
 
-If the counter has a maximum, it stops at that maximum and does not go higher.
+如果计数器有最大值，它会在达到该最大值时停止，不会继续增大。
 
 {% include actions/ui_header.md %}
 
-To increment a counter from an automation or a script:
+要从自动化或脚本中递增计数器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the counter you want to increase.
-6. From the actions shown for that target, under **Counter**, select **Increment counter**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果要设置新自动化，请在**当**部分添加触发器。脚本不需要触发器。当其他对象调用它们时，它们会运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择要控制的对象。在**按目标**下（参见[目标](#targets)），选择要递增的计数器。
+6. 在该目标所显示的动作中，在**计数器**下，选择**递增计数器**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `counter.increment`. A basic example looks like this:
+在 YAML 中，将此动作称为 `counter.increment`。基本示例如下：
 
 {% example %}
 action: |
@@ -40,32 +40,32 @@ action: |
     entity_id: counter.front_door_openings
 {% endexample %}
 
-This increases `counter.front_door_openings` by its step size.
+这会将 `counter.front_door_openings` 按其步长增加。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- The counter goes up by its step size, not always by 1. The step is whatever you set when you created the counter.
-- When the counter reaches its maximum, it stays there and does not increase further.
+- 计数器按其步长增加，并不总是增加 1。步长是创建计数器时设置的任何值。
+- 当计数器达到最大值时，它会保持在该值，不再继续增加。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: count how often the front door opens
+### 自动化：统计前门打开的次数
 
-Increase a counter each time a sensor reports an event, for example to count how many times the front door opens.
+每当传感器报告事件时增加计数器，例如统计前门打开的次数。
 
-- **Trigger**: State changed
-  - **Entity**: Front door sensor
-  - **To**: Open
-- **Action**: Counter: Increment counter
-  - **Target**: Front door openings
+- **触发器**：状态变化
+  - **实体**：前门传感器
+  - **到**：打开
+- **动作**：计数器：递增计数器
+  - **目标**：前门打开次数
 
 {% details "Show example YAML" %}
 

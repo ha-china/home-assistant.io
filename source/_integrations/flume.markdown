@@ -1,34 +1,34 @@
 ---
-description: Documentation about the flume sensor.
+description: 关于 Flume 传感器的文档。
 ha_release: 0.103
 ha_domain: flume
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Flume** {% term integration %} will show you the current [Flume](https://flumewater.com/) status for the given Device ID.
+**Flume** {% term integration %} 将显示指定设备 ID 的当前 [Flume](https://flumewater.com/) 状态。
 
-Flume monitors the real-time status of your home water meter. Allowing the end-user to detect small leaks, gain real-time information on household water consumption, set water goals and budgets, and receive push notifications when suspicious water activities occur. 
+Flume 监控您家用水表的实时状态。让最终用户能够检测微小泄漏、获取家庭用水量的实时信息、设置用水目标和预算，并在出现可疑用水活动时接收推送通知。
 
 {% include integrations/config_flow.md %}
 
-You can find your Client ID and Client Secret under "API Access" on the [settings page](https://portal.flumewater.com/#settings).
+您可以在[设置页面](https://portal.flumewater.com/#settings)的“API Access”下找到您的 Client ID 和 Client Secret。
 
-To add `Flume` to your installation, go to {% my integrations title="**Settings** > **Devices & services**" %} in the UI, click the button with `+` sign and from the list of integrations select **Flume**.
+要将 `Flume` 添加到您的安装中，请在界面中转到 {% my integrations title="**Settings** > **Devices & services**" %}，点击带有 `+` 号的按钮，然后从集成列表中选择 **Flume**。
 
-## Notifications
+## 通知
 
-Flume notifications are fetched every 5 minutes and are available via the `flume.list_notifications` action. Some notifications are available via the following binary sensors:
+Flume 通知每 5 分钟获取一次，可通过 `flume.list_notifications` 动作使用。某些通知可通过以下二进制传感器获取：
 
-- High flow
-- Leak detected
+- 高流量
+- 检测到漏水
 
-To clear these notifications, use your Flume app or the [Flume notifications portal](https://portal.flumewater.com/notifications). The **High flow** and **Leak detected** sensors stay on until you do.
+要清除这些通知，请使用您的 Flume 应用或 [Flume 通知门户](https://portal.flumewater.com/notifications)。**高流量**和**检测到漏水**传感器会一直保持开启，直到您清除为止。
 
-The **Battery** and **Connectivity** sensors do not use notifications. They report what your Flume device reports directly and are checked every hour. After you replace the batteries, the battery status updates on its own, with nothing for you to clear. The **Low battery** notification stays in your Flume app, and in the `flume.list_notifications` response, until you clear it.
+**电池**和**连接**传感器不使用通知。它们直接报告您的 Flume 设备所报告的内容，并且每小时检查一次。更换电池后，电池状态会自行更新，无需您清除任何内容。**低电量**通知会保留在您的 Flume 应用中，以及 `flume.list_notifications` 响应中，直到您将其清除。
 
-Example of an automation that sends a Home Assistant notification of the most recent usage alert:
+发送最近用水警报的 Home Assistant 通知的自动化示例：
 
 ```yaml
 alias: "Notify: flume"
@@ -60,9 +60,9 @@ actions:
             {{ usage_alert.title }}
 ```
 
-## Configuration for binary sensor
+## 二进制传感器配置
 
-The following YAML creates a binary sensor. This requires the default sensor to be configured successfully.
+以下 YAML 会创建一个二进制传感器。这要求默认传感器已成功配置。
 
 ```yaml
 # Example configuration.yaml entry

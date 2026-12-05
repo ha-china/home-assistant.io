@@ -1,126 +1,126 @@
 ---
-description: Instructions on how to set up AI task entities with Home Assistant.
+description: 有关如何在 Home Assistant 中设置 AI 任务实体的说明。
 ha_release: '2025.7'
 ha_domain: ai_task
 ---
 
-The **AI Task** {% term integration %} lets your automations, scripts, and the Home Assistant interface use AI for a single job. For example, to describe what a camera sees, to generate an image, or to decide whether a delivery driver is at the door.
+**AI 任务**{% term integration %}集成让您的自动化、脚本和 Home Assistant 界面能够使用 AI 完成单个任务。例如，描述摄像头看到的画面、生成图像，或判断门口是否有快递员。
 
 {% include integrations/building_block_integration.md %}
 
-The AI task {% term entities %} come from AI integrations. For example, OpenAI, Google Gemini, and Ollama add them. For the full list of AI integrations, refer to [AI integrations](/integrations/category/ai_voice/ai_models/).
+AI 任务{% term entities %}实体来自 AI 集成。例如，OpenAI、Google Gemini 和 Ollama 会添加它们。有关 AI 集成的完整列表，请参阅 [AI 集成](/integrations/category/ai_voice/ai_models/)。
 
-## Ways to use AI tasks
+## 使用 AI 任务的方式
 
-You can use AI tasks in the following ways:
+您可以通过以下方式使用 AI 任务：
 
-- In automations and scripts, with the AI task actions. With them, you can generate text or structured data, generate images, and evaluate questions. For all actions, refer to [List of actions](#list-of-actions).
-- In the Home Assistant interface, with the **Suggest** button. For example, when you save an automation, it suggests a name, a description, a category, and labels. The button only appears after you set up an AI integration. For details, refer to [Getting AI suggestions](#getting-ai-suggestions).
+- 在自动化和脚本中，使用 AI 任务动作。通过它们，您可以生成文本或结构化数据、生成图像以及评估问题。有关所有动作，请参阅[动作列表](#list-of-actions)。
+- 在 Home Assistant 界面中，使用**建议**按钮。例如，当您保存自动化时，它会建议一个名称、描述、类别和标签。只有在您设置了 AI 集成后，该按钮才会出现。有关详细信息，请参阅[获取 AI 建议](#getting-ai-suggestions)。
 
-Not every AI task supports every action. For example, some AI tasks can generate data, but not images.
+并非每个 AI 任务都支持所有动作。例如，某些 AI 任务可以生成数据，但不能生成图像。
 
-## AI tasks, AI tools, and conversation agents
+## AI 任务、AI 工具和对话代理
 
-AI tasks and {% term "AI tools" %} work in opposite directions:
+AI 任务和{% term "AI tools" %}的工作方向相反：
 
-- With AI tools, a {% term "conversation agent" %} or an {% term "AI app" %} uses Home Assistant. During a conversation, it decides which AI tools to call. For example, it calls an AI tool to turn off a light.
-- With an AI task, Home Assistant uses the AI model of an AI integration. Your automation, your script, or the **Suggest** button sends a single job to an AI task, and gets the result back. For example, when someone rings the doorbell, your automation asks an AI task whether the camera image shows a delivery driver. There's no conversation, and an AI task doesn't use AI tools.
+- 使用 AI 工具时，{% term "conversation agent" %}对话代理或{% term "AI app" %}会使用 Home Assistant。在对话过程中，它会决定调用哪些 AI 工具。例如，它调用一个 AI 工具来关闭灯。
+- 使用 AI 任务时，Home Assistant 会使用 AI 集成的 AI 模型。您的自动化、脚本或**建议**按钮向 AI 任务发送单个任务，并获取结果。例如，当有人按门铃时，您的自动化会询问 AI 任务摄像头画面中是否显示快递员。没有对话，AI 任务也不会使用 AI 工具。
 
-So an AI task can't control your devices. To control your devices with AI, use a conversation agent with the **Device control** set of AI tools. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools).
+因此，AI 任务无法控制您的设备。要使用 AI 控制设备，请使用启用了**设备控制** AI 工具集的对话代理。有关详细信息，请参阅 [AI 工具集](/integrations/llm/#sets-of-ai-tools)。
 
-## Choosing the preferred AI task entities
+## 选择首选 AI 任务实体
 
-When an action doesn't name an AI task entity, Home Assistant uses the preferred one. The **Suggest** button also uses the preferred AI task entity for data generation. You can choose a different one for each kind of task. For example, a fast model to generate text, and another model that can generate images.
+当动作未指定 AI 任务实体时，Home Assistant 会使用首选实体。**建议**按钮也会使用首选 AI 任务实体来生成数据。您可以为每种任务类型选择不同的实体。例如，用一个快速模型生成文本，用另一个能够生成图像的模型。
 
-Prerequisites:
+前提条件：
 
-- An administrator account in Home Assistant.
-- An AI integration that adds AI tasks. For example, [OpenAI](/integrations/openai_conversation/).
+- Home Assistant 中的管理员账户。
+- 一个会添加 AI 任务的 AI 集成。例如，[OpenAI](/integrations/openai_conversation/)。
 
-To choose the preferred AI task entities:
+要选择首选 AI 任务实体：
 
-1. Go to {% my config_ai title="**Settings** > **System** > **AI**" %}.
-2. On the **AI suggestions** card, under **Data generation tasks**, select an AI task entity.
-   - The list only shows AI tasks that can generate data.
-3. Optional: under **Image generation tasks**, select an AI task entity that can generate images.
-4. Optional: under **Decisions**, select an AI task entity that can evaluate questions.
-5. Select **Save**.
-   - Result: The actions and the **Suggest** button use these AI task entities when you don't select one yourself.
+1. 前往 {% my config_ai title="**Settings** > **System** > **AI**" %}。
+2. 在 **AI 建议**卡片上，在**数据生成任务**下，选择一个 AI 任务实体。
+   - 该列表仅显示能够生成数据的 AI 任务。
+3. 可选：在**图像生成任务**下，选择一个能够生成图像的 AI 任务实体。
+4. 可选：在**决策**下，选择一个能够评估问题的 AI 任务实体。
+5. 选择**保存**。
+   - 结果：当您没有自行选择时，动作和**建议**按钮将使用这些 AI 任务实体。
 
-## Getting AI suggestions
+## 获取 AI 建议
 
-When you save an automation, a script, or a scene, AI can suggest how to describe it. For example, it suggests a name and a description for your automation, based on its triggers and actions. You can change each suggestion before you save.
+当您保存自动化、脚本或场景时，AI 可以建议如何描述它。例如，它会根据自动化的触发器和动作，为您的自动化建议一个名称和描述。您可以在保存之前修改每项建议。
 
-The **Suggest** button isn't there by default. It only appears after you set up an AI integration that adds AI tasks, and choose one of its AI tasks for suggestions.
+**建议**按钮默认不存在。只有在您设置了会添加 AI 任务的 AI 集成，并选择其某个 AI 任务用于建议后，它才会出现。
 
 {% important %}
-**Risk of sharing private information with your AI provider**
+**与 AI 提供商共享私人信息的风险**
 
-To make its suggestions, the AI task sends information to its AI provider. For an automation, a script, or a scene, this includes its configuration and the names of your other automations, scripts, or scenes, with their categories and labels. For an area, it includes the names of your other areas, with their floors and labels. This information can be private. For example, an automation can contain the names of the people who live in your home, or the times when they usually leave and come home. It can also show how your home is secured. For example, it can show that your alarm turns on when everyone leaves.
+为了生成建议，AI 任务会向其 AI 提供商发送信息。对于自动化、脚本或场景，这包括其配置以及您其他自动化、脚本或场景的名称，及其类别和标签。对于区域，它包括您其他区域的名称，及其楼层和标签。这些信息可能是私密的。例如，一个自动化可能包含您家中居住者的姓名，或他们通常离家和回家的时间。它还可能显示您家的安全状况。例如，它可能显示当所有人都离开时您的警报器会开启。
 
-To avoid this:
+为避免这种情况：
 
-- Only select **Suggest** when you want a suggestion. Nothing is sent until you select it.
-- To keep this information on your network, use an AI task from a local AI integration, such as [Ollama](/integrations/ollama/). This needs a powerful computer.
+- 仅在您需要建议时才选择**建议**。在您选择之前不会发送任何内容。
+- 要将这些信息保留在您的网络内，请使用本地 AI 集成的 AI 任务，例如 [Ollama](/integrations/ollama/)。这需要一台性能强大的计算机。
 {% endimportant %}
 
-Prerequisites:
+前提条件：
 
-- An administrator account in Home Assistant.
+- Home Assistant 中的管理员账户。
 
-To get AI suggestions:
+要获取 AI 建议：
 
-1. If you haven't yet, set up an AI integration that adds AI tasks. For example, set up [OpenAI](/integrations/openai_conversation/).
-   - You don't need a conversation agent or an AI app.
-   - Some AI integrations don't add an AI task when you set them up. For example, in [Ollama](/integrations/ollama/#configuration-options), you add one with **Add AI task**.
-2. Choose a preferred AI task entity for data generation. For the steps, refer to [Choosing the preferred AI task entities](#choosing-the-preferred-ai-task-entities).
-   - Without it, the **Suggest** button doesn't appear.
-3. Open the dialog of what you want suggestions for:
-   - For an automation, a script, or a scene: Go to {% my automations title="**Settings** > **Automations & scenes**" %}, and open it. In the top-right corner, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**. For a new one, the dialog opens when you save it for the first time.
-   - For an area: Go to {% my areas title="**Settings** > **Areas, labels & zones**" %}, and open the area. Select **Area settings** {% icon "mdi:pencil" %}. For a new area, select **Create area**.
-4. In the dialog, select **Suggest** {% icon "mdi:star-four-points" %}.
-   - Result: AI fills in the fields with its suggestions.
-   - For an automation, a script, or a scene, it suggests a name, a description, a category, and labels.
-   - For an area, it suggests labels and a floor. If the name is empty, it also suggests a name.
-   - AI only suggests categories, labels, and floors that you already created.
-5. Check the suggestions, and change them if you want to.
-6. To save, select **Rename**, **Save**, or **Create**, depending on the dialog.
+1. 如果尚未设置，请设置一个会添加 AI 任务的 AI 集成。例如，设置 [OpenAI](/integrations/openai_conversation/)。
+   - 您不需要对话代理或 AI 应用。
+   - 某些 AI 集成在设置时不会添加 AI 任务。例如，在 [Ollama](/integrations/ollama/#configuration-options) 中，您需要通过**添加 AI 任务**来添加。
+2. 为数据生成选择一个首选 AI 任务实体。有关步骤，请参阅[选择首选 AI 任务实体](#choosing-the-preferred-ai-task-entities)。
+   - 否则，**建议**按钮不会出现。
+3. 打开您想要获取建议的对象的对话框：
+   - 对于自动化、脚本或场景：前往 {% my automations title="**Settings** > **Automations & scenes**" %}，并打开它。在右上角，选择**菜单** {% icon "mdi:dots-vertical" %} > **重命名**。对于新建的对象，首次保存时会打开该对话框。
+   - 对于区域：前往 {% my areas title="**Settings** > **Areas, labels & zones**" %}，并打开该区域。选择**区域设置** {% icon "mdi:pencil" %}。对于新区域，选择**创建区域**。
+4. 在对话框中，选择**建议** {% icon "mdi:star-four-points" %}。
+   - 结果：AI 会用其建议填充各个字段。
+   - 对于自动化、脚本或场景，它会建议一个名称、描述、类别和标签。
+   - 对于区域，它会建议标签和楼层。如果名称为空，它还会建议一个名称。
+   - AI 只会建议您已经创建的类别、标签和楼层。
+5. 检查建议，并根据需要进行修改。
+6. 要保存，请根据对话框选择**重命名**、**保存**或**创建**。
 
-## AI task states
+## AI 任务状态
 
-The {% term state %} of an AI task {% term entity %} is a timestamp showing the date and time when the AI task was last used. Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123456+00:00`. The Home Assistant interface shows it in your local date and time format.
+AI 任务{% term entity %}的{% term state %}是一个时间戳，显示 AI 任务上次使用的日期和时间。Home Assistant 以 UTC 格式存储该时间戳，例如 `2026-01-01T12:00:00.123456+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示它。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可能具有以下状态。每一项显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Automation: thank a delivery driver at the front door
+### 自动化：在前门感谢快递员
 
-When someone rings the doorbell, use [Evaluate](/actions/ai_task.evaluate/) to check a camera snapshot for a delivery driver. If the estimated probability is at least 90%, use [Speak](/actions/tts.speak/) to play a thank-you message through the doorbell speaker.
+当有人按门铃时，使用[评估](/actions/ai_task.evaluate/)检查摄像头快照中是否有快递员。如果估计概率至少为 90%，则使用[播报](/actions/tts.speak/)通过门铃扬声器播放感谢信息。
 
-Prerequisites:
+前提条件：
 
-- A doorbell with a camera and a doorbell event entity that supports the [Doorbell rang](/triggers/doorbell.rang/) trigger.
-- A doorbell speaker exposed as a media player that supports text-to-speech playback, such as a supported [UniFi Protect](/integrations/unifiprotect/) doorbell. Not every doorbell supports this.
-- A configured [text-to-speech](/integrations/tts/) entity and a preferred AI task evaluation entity that supports image attachments.
+- 一个带摄像头的门铃，以及一个支持[门铃响起](/triggers/doorbell.rang/)触发器的门铃事件实体。
+- 一个作为媒体播放器公开、支持文本转语音播放的门铃扬声器，例如受支持的 [UniFi Protect](/integrations/unifiprotect/) 门铃。并非每个门铃都支持此功能。
+- 一个已配置的[文本转语音](/integrations/tts/)实体，以及一个支持图像附件的首选 AI 任务评估实体。
 
-In the automation editor, use this sequence:
+在自动化编辑器中，使用以下序列：
 
-1. Add a **Doorbell rang** trigger and select your front door doorbell.
-2. Add an **Evaluate** action with a question named `delivery_driver`: "Is the person at the front door a delivery driver delivering a package?" Use the `noul` question type, attach the front door camera, and store the response in `delivery`.
-3. Add an **If-then** action with a template condition that checks whether `delivery.answers.delivery_driver.noul` is at least `0.9`.
-4. In the **Then** branch, add **Speak**, select your text-to-speech entity and doorbell media player, and enter "Thank you for delivering the package!".
+1. 添加一个**门铃响起**触发器，并选择您的前门门铃。
+2. 添加一个**评估**动作，包含一个名为 `delivery_driver` 的问题：“前门的人是正在投递包裹的快递员吗？”使用 `noul` 问题类型，附加前门摄像头，并将响应存储在 `delivery` 中。
+3. 添加一个**如果-则**动作，使用模板条件检查 `delivery.answers.delivery_driver.noul` 是否至少为 `0.9`。
+4. 在**则**分支中，添加**播报**，选择您的文本转语音实体和门铃媒体播放器，并输入“感谢您投递包裹！”。
 
-The example below includes the question format and condition. Replace the event, camera, media player, and text-to-speech entity IDs with your own. It uses your preferred evaluation entity; you can also set `entity_id` in the **Evaluate** action's data.
+下面的示例包含问题格式和条件。请将事件、摄像头、媒体播放器和文本转语音实体 ID 替换为您自己的。它使用您的首选评估实体；您也可以在**评估**动作的数据中设置 `entity_id`。
 
 {% details "YAML example for thanking a delivery driver" %}
 
-Paste this into the YAML editor of a new automation:
+将此内容粘贴到新自动化的 YAML 编辑器中：
 
 {% example %}
 automation: |
@@ -156,15 +156,15 @@ automation: |
 
 {% enddetails %}
 
-The `noul` value is the model's estimated probability, not a guarantee. Adjust the `0.9` threshold to suit your camera view. Below that threshold, the automation does not play a message.
+`noul` 值是模型的估计概率，并非保证。请根据您的摄像头视角调整 `0.9` 阈值。低于该阈值时，自动化不会播放信息。
 
-### Template sensor: count chickens in the coop
+### 模板传感器：统计鸡舍中的鸡的数量
 
-This template sensor uses [Generate data](/actions/ai_task.generate_data/) to count the chickens in a camera snapshot of your coop. It updates when Home Assistant starts and every 5 minutes. It uses your preferred AI task entity for data generation.
+此模板传感器使用[生成数据](/actions/ai_task.generate_data/)来统计鸡舍摄像头快照中鸡的数量。它在 Home Assistant 启动时以及每 5 分钟更新一次。它使用您的首选 AI 任务实体来生成数据。
 
-You can use the same approach for other counts. For example, count the free spots in a parking lot or the people in a room.
+您可以将相同的方法用于其他计数。例如，统计停车场的空余车位或房间内的人数。
 
-Add this to your {% term "`configuration.yaml`" %} file. Replace the camera entity ID with your own.
+将此内容添加到您的 {% term "`configuration.yaml`" %} 文件中。请将摄像头实体 ID 替换为您自己的。
 
 ```yaml
 template:
@@ -195,11 +195,11 @@ template:
         state_class: measurement
 ```
 
-### Script: create a weather and indoor comfort report
+### 脚本：创建天气和室内舒适度报告
 
-This script uses [Generate data](/actions/ai_task.generate_data/) with a structure. The AI task returns two separate fields: a funny description of the weather and an assessment of the indoor comfort. The script then shows both fields in a notification.
+此脚本使用[生成数据](/actions/ai_task.generate_data/)并带有结构。AI 任务返回两个独立的字段：一段有趣的天气描述和对室内舒适度的评估。然后，脚本在通知中显示这两个字段。
 
-Paste this into the YAML editor of a new script. Replace the weather and sensor entity IDs with your own.
+将此内容粘贴到新脚本的 YAML 编辑器中。请将天气和传感器实体 ID 替换为您自己的。
 
 {% example %}
 script: |
@@ -243,11 +243,11 @@ script: |
           {{ comfort_report.data.indoor_comfort }}
 {% endexample %}
 
-### Automation: notify when the garage door is left open
+### 自动化：车库门未关时通知
 
-When the garage door has been open for 10 minutes, this automation uses [Generate data](/actions/ai_task.generate_data/) to write a funny reminder. Without a structure, the AI task returns plain text. The automation then shows the text in a notification.
+当车库门已打开 10 分钟时，此自动化使用[生成数据](/actions/ai_task.generate_data/)撰写一条有趣的提醒。在没有结构的情况下，AI 任务返回纯文本。然后，自动化在通知中显示该文本。
 
-Paste this into the YAML editor of a new automation. Replace the cover entity ID with your own.
+将此内容粘贴到新自动化的 YAML 编辑器中。请将卷帘（cover）实体 ID 替换为您自己的。
 
 {% example %}
 automation: |
@@ -271,13 +271,13 @@ automation: |
         message: "{{ generated_text.data }}"
 {% endexample %}
 
-### Template image: show the current weather as a picture
+### 模板图像：以图片形式显示当前天气
 
-When the weather changes, and every hour, this automation uses [Generate image](/actions/ai_task.generate_image/) to create a picture of New York in the current weather. It then fires an event with the image URL. A template image entity reacts to that event and shows the new picture. The example uses your preferred AI task entity for image generation.
+当天气变化时以及每小时，此自动化使用[生成图像](/actions/ai_task.generate_image/)创建一张显示纽约当前天气的图片。然后，它会触发一个带有图像 URL 的事件。一个模板图像实体响应该事件并显示新图片。此示例使用您的首选 AI 任务实体来生成图像。
 
-Add this to your {% term "`configuration.yaml`" %} file. Replace the weather entity ID with your own. The action returns the image URL as a path, without the address of your Home Assistant. The template image adds `http://localhost:8123` in front of it. If your Home Assistant uses a different local address, replace that part.
+将此内容添加到您的 {% term "`configuration.yaml`" %} 文件中。请将天气实体 ID 替换为您自己的。该动作返回的图像 URL 是一个路径，不包含您的 Home Assistant 地址。模板图像会在其前面添加 `http://localhost:8123`。如果您的 Home Assistant 使用不同的本地地址，请替换该部分。
 
-The image URL is only valid for one hour. That's why the automation also creates a new picture every hour, even if the weather stays the same. Each new picture is a request to your AI provider, which might cost money.
+图像 URL 仅在一小时内有效。这就是为什么即使天气保持不变，自动化也会每小时创建一张新图片。每张新图片都是对您的 AI 提供商的一次请求，可能会产生费用。
 
 ```yaml
 automation:
@@ -311,26 +311,26 @@ template:
         url: "http://localhost:8123{{ trigger.event.data.url }}"
 ```
 
-## Troubleshooting
+## 故障排除
 
 {% details "The Suggest button doesn't appear" %}
 
-### Symptom: No Suggest button
+### 症状：没有建议按钮
 
-The **Suggest** {% icon "mdi:star-four-points" %} button is missing from the dialog where you save or rename an automation, a script, or a scene. Or it's missing from the dialog where you create or edit an area.
+在保存或重命名自动化、脚本或场景的对话框中，缺少**建议** {% icon "mdi:star-four-points" %} 按钮。或者在创建或编辑区域的对话框中缺少该按钮。
 
-#### Description
+#### 描述
 
-The **Suggest** button isn't there by default. It only appears when you have an AI integration that adds AI tasks, and one of its AI tasks is chosen as the preferred AI task entity for data generation.
+**建议**按钮默认不存在。只有当您拥有一个会添加 AI 任务的 AI 集成，并且其某个 AI 任务被选为用于数据生成的首选 AI 任务实体时，它才会出现。
 
-#### Resolution
+#### 解决方法
 
-1. If you don't have an AI integration yet, set up one that adds AI tasks. For example, set up [OpenAI](/integrations/openai_conversation/). For the full list, refer to [AI integrations](/integrations/category/ai_voice/ai_models/).
-2. Check that your AI integration has an AI task. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your AI integration.
-   - Some AI integrations don't add an AI task when you set them up. For example, in [Ollama](/integrations/ollama/#configuration-options), you add one with **Add AI task**.
-3. Go to {% my config_ai title="**Settings** > **System** > **AI**" %}. On the **AI suggestions** card, check that an AI task entity is selected under **Data generation tasks**.
-   - If none is selected, select one, and then select **Save**. For details, refer to [Choosing the preferred AI task entities](#choosing-the-preferred-ai-task-entities).
-4. Close the dialog, and open it again.
-   - Result: The **Suggest** button appears in the top-right corner of the dialog.
+1. 如果您还没有 AI 集成，请设置一个会添加 AI 任务的集成。例如，设置 [OpenAI](/integrations/openai_conversation/)。有关完整列表，请参阅 [AI 集成](/integrations/category/ai_voice/ai_models/)。
+2. 检查您的 AI 集成是否具有 AI 任务。前往 {% my integrations title="**Settings** > **Devices & services**" %}，并选择您的 AI 集成。
+   - 某些 AI 集成在设置时不会添加 AI 任务。例如，在 [Ollama](/integrations/ollama/#configuration-options) 中，您需要通过**添加 AI 任务**来添加。
+3. 前往 {% my config_ai title="**Settings** > **System** > **AI**" %}。在 **AI 建议**卡片上，检查**数据生成任务**下是否选择了一个 AI 任务实体。
+   - 如果未选择任何实体，请选择一个，然后选择**保存**。有关详细信息，请参阅[选择首选 AI 任务实体](#choosing-the-preferred-ai-task-entities)。
+4. 关闭对话框，然后重新打开。
+   - 结果：**建议**按钮出现在对话框的右上角。
 
 {% enddetails %}

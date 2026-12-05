@@ -2,46 +2,46 @@
 title: "Beolink expand"
 action: bang_olufsen.beolink_expand
 domain: bang_olufsen
-description: "Adds devices to the current Beolink experience."
+description: "将设备添加到当前的 Beolink 体验中。"
 related_actions:
   - bang_olufsen.beolink_unexpand
   - bang_olufsen.beolink_join
   - bang_olufsen.beolink_leave
 ---
 
-The **Bang & Olufsen: Beolink expand** action adds one or more devices to the [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) experience that the target device is hosting.
+**Bang & Olufsen: Beolink expand** 动作会将一个或多个设备添加到目标设备正在主持的 [Beolink](https://support.bang-olufsen.com/hc/en-us/articles/4411572883089-What-is-Beolink-Multiroom) 体验中。
 
-This is useful for extending the audio that is already playing on a device to other rooms.
+这可用于将设备上正在播放的音频扩展到其他房间。
 
 {% include actions/ui_header.md %}
 
-To expand a Beolink experience from an automation or a script:
+要从自动化或脚本中扩展 Beolink 体验：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Bang & Olufsen device you want to control. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Bang & Olufsen**, select **Beolink expand**.
-7. Enable **All discovered**, or enter the **Beolink JIDs** to add. Set only one of the two.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要控制的 Bang & Olufsen 设备。您也可以选择区域、设备或标签。
+6. 在该目标显示的动作中，在 **Bang & Olufsen** 下，选择 **Beolink expand**。
+7. 启用 **所有已发现的设备**，或输入要添加的 **Beolink JIDs**。两者只能设置其一。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 All discovered:
-  description: Expand the experience to all devices discovered by the target device.
+  description: 将体验扩展到目标设备发现的所有设备。
   required: false
 Beolink JIDs:
-  description: The Beolink JIDs of the devices to add to the experience.
+  description: 要添加到体验中的设备的 Beolink JID。
   required: false
 {% endoptions_ui %}
 
-Set either **All discovered** or **Beolink JIDs**, not both.
+请设置 **所有已发现的设备** 或 **Beolink JIDs** 之一，不要同时设置两者。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bang_olufsen.beolink_expand`. A basic example looks like this:
+在 YAML 中，此动作写作 `bang_olufsen.beolink_expand`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,37 +52,37 @@ action: |
     all_discovered: true
 {% endexample %}
 
-This expands the experience to every device the target device has discovered.
+这会将体验扩展到目标设备发现的每一台设备。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 all_discovered:
   description: >
-    Expand the experience to all devices discovered by the target device. Set
-    either this or beolink_jids, not both.
+    将体验扩展到目标设备发现的所有设备。此选项与
+    beolink_jids 只能设置其一，不要同时设置两者。
   required: false
   type: boolean
   default: false
 beolink_jids:
   description: >
-    The Beolink JIDs of the devices to add to the experience. Set either this
-    or all_discovered, not both.
+    要添加到体验中的设备的 Beolink JID。此选项与
+    all_discovered 只能设置其一，不要同时设置两者。
   required: false
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- Calling the `media_player.join` action with the entity IDs of other Bang & Olufsen media players in `group_members` has the same effect.
+- 使用其他 Bang & Olufsen 媒体播放器的实体 ID 作为 `group_members` 调用 `media_player.join` 动作，效果相同。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Expand to specific devices
+### 扩展到特定设备
 
 {% example %}
 action: |

@@ -1,221 +1,221 @@
 ---
-description: Instructions on how to integrate HomeWizard into Home Assistant.
+description: 将 HomeWizard 集成到 Home Assistant 的说明。
 ha_release: 2022.2
 ha_domain: homewizard
 works_with:
   - local
 ---
 
-Integration for the [HomeWizard](https://www.homewizard.com/) platform. It can collect data locally from HomeWizard products and create them as sensors in Home Assistant. Use this integration to monitor your energy, gas, and water usage to optimize your energy consumption. The information collected by this integration can be used by the [Energy dashboard](/home-energy-management).
+用于 [HomeWizard](https://www.homewizard.com/) 平台的集成。它可以从 HomeWizard 产品本地收集数据，并在 Home Assistant 中将其创建为传感器。使用此集成来监控您的电力、燃气和用水量，以优化您的能源消耗。此集成收集的信息可供[能源仪表盘](/home-energy-management)使用。
 
-## Works with Home Assistant certified devices
+## 适用于 Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="homewizard" %}
 
-## Other supported devices
+## 其他支持的设备
 
-In addition to the certified devices, the following device is also supported:
+除认证设备外，还支持以下设备：
 
-- [kWh Meter 3-Phase](https://www.homewizard.com/kwh-meter/): Sensors for power import/export and energy consumption (models: `HWE-KWH3`, `SDM630-wifi`).
+- [kWh Meter 3-Phase](https://www.homewizard.com/kwh-meter/)：用于电力输入/输出和能耗的传感器（型号：`HWE-KWH3`、`SDM630-wifi`）。
 
-## Enable the API
+## 启用 API
 
-You have to enable the local API to allow Home Assistant to communicate with your device. Do this in the HomeWizard app:
+您必须启用本地 API，才能让 Home Assistant 与您的设备通信。请在 HomeWizard 应用中进行以下操作：
 
 {% tip %}
-You can skip this step if you are configuring one of the following devices:
+如果您正在配置以下设备之一，可以跳过此步骤：
 
 - P1 Meter
 - kWh Meter
 - Plug-In Battery
 
-These products use a different authentication method that doesn't require enabling the local API.
+这些产品使用不同的身份验证方法，无需启用本地 API。
 {% endtip %}
 
-  1. Go to **Settings** (gear icon in the upper-right).
-  2. Go to **Meters**.
-  3. Select your device.
-  4. Scroll down and turn on **Local API**.
+  1. 前往**设置**（右上角的齿轮图标）。
+  2. 前往**Meters**。
+  3. 选择您的设备。
+  4. 向下滚动并打开**Local API**。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 IP address:
-  description: "The IP address of your device. You can find it in your router."
+  description: "您设备的 IP 地址。您可以在路由器中找到它。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The HomeWizard integration provides sensors about what your device is measuring or doing. All of them are provided as {% term entities %} in Home Assistant. Below is an overview of the entities provided by this integration.
+HomeWizard 集成提供关于设备正在测量或执行的操作的传感器。所有这些都作为{% term entities %}（实体）在 Home Assistant 中提供。以下是此集成提供的实体概览。
 
 ### P1 Meter
 
-_Not all sensors are provided by all Smart Meters, only the available sensors are shown in the integration._
+_并非所有智能电表都提供所有传感器，集成中仅显示可用的传感器。_
 
-- **Energy import/export (kWh)**: Total energy imported or exported since installation of your smart meter. Each tariff has its own sensor (e.g., T1, T2) and a sensor for the combined value.
-- **Power (W)**: Active consumed power measured, each phase has its own sensor. The sensors reading will negative if the power is generated.
-- **Voltage (V)**: Active voltage measured, each phase has its own sensor.
-- **Current (A)**: Active current measured, each phase has its own sensor.
-- **Tariff**: Current tariff that is used. Can be used to keep consumption as low as possible during peak hours.
-- **Frequency (Hz)**: Grid frequency.
-- **Voltage sags and swells**: Number of times a voltage sag or swell has been detected.
-- **Power failures**: Two sensors indicate the number of power failures detected by the smart meter. One for all power failures and another for 'long' power failures.
-- **Peak demand**: Belgium users are charged for the peak usage per month (see [capaciteitstarief](https://www.fluvius.be/thema/factuur-en-tarieven/capaciteitstarief)). Two sensors are available: one shows the current quarterly average, and another shows the peak measured this month. Both sensors are provided directly from the smart meter and can be used to keep the peak as low as possible.
-- **Status light brightness**: Controls the brightness of the green status light. Error statuses are always visualized, even when the brightness is set to 0.
+- **Energy import/export (kWh)**：自安装智能电表以来输入或输出的总能量。每个费率都有自己的传感器（例如 T1、T2），以及一个组合值的传感器。
+- **Power (W)**：测量的有功消耗功率，每个相位都有自己的传感器。如果正在发电，传感器读数将为负值。
+- **Voltage (V)**：测量的有功电压，每个相位都有自己的传感器。
+- **Current (A)**：测量的有功电流，每个相位都有自己的传感器。
+- **Tariff**：当前使用的费率。可用于在高峰时段尽量保持低消耗。
+- **Frequency (Hz)**：电网频率。
+- **Voltage sags and swells**：检测到电压骤降或骤升的次数。
+- **Power failures**：两个传感器指示智能电表检测到的停电次数。一个用于所有停电，另一个用于“长时间”停电。
+- **Peak demand**：比利时用户按每月峰值用量计费（参见 [capaciteitstarief](https://www.fluvius.be/thema/factuur-en-tarieven/capaciteitstarief)）。有两个传感器可用：一个显示当前季度平均值，另一个显示本月测得的峰值。两个传感器均直接由智能电表提供，可用于尽量保持低峰值。
+- **Status light brightness**：控制绿色状态灯的亮度。即使亮度设置为 0，错误状态也始终会显示。
 
-External meters, like a gas or water meter, can be connected to your Smart meter. Each device is exposed as a separate {% term device %} with its own measurement.
+外部仪表（如燃气表或水表）可以连接到您的智能电表。每个设备都作为一个单独的{% term device %}（设备）公开，并带有自己的测量数据。
 
 ### kWh Meter
 
-- **Energy import/export (kWh)**: Total energy imported or exported measured by kWh meter.
-- **Power (W)**: Active consumed power that is measured, each phase has its own sensor. The sensors reading will negative if the power is generated.
-- **Production power (W)**: Active production power measured. The reading will negative if the power is consumed. This sensor can be used in the energy dashboard as solar production power sensor.
-- **Voltage (V)**: Active voltage measured, each phase has its own sensor.
-- **Current (A)**: Active current measured, each phase has its own sensor.
-- **Frequency (Hz)**: Grid frequency.
-- **Reactive power (VAR)**: Active reactive power measurement, each phase has its own sensor.
-- **Apparent power (VA)**: Active apparent power measurement, each phase has its own sensor.
+- **Energy import/export (kWh)**：kWh 电表测量的输入或输出总能量。
+- **Power (W)**：测量的有功消耗功率，每个相位都有自己的传感器。如果正在发电，传感器读数将为负值。
+- **Production power (W)**：测量的有功发电功率。如果正在耗电，读数将为负值。此传感器可在能源仪表盘中用作太阳能发电功率传感器。
+- **Voltage (V)**：测量的有功电压，每个相位都有自己的传感器。
+- **Current (A)**：测量的有功电流，每个相位都有自己的传感器。
+- **Frequency (Hz)**：电网频率。
+- **Reactive power (VAR)**：有功无功功率测量，每个相位都有自己的传感器。
+- **Apparent power (VA)**：有功视在功率测量，每个相位都有自己的传感器。
 
 ### Energy Socket
 
-- **Energy import/export (kWh)**: Total energy imported or exported measured by Energy Socket.
-- **Power (W)**: Active power that is measured. The sensors reading will negative if the power is generated.
-- **Production power (W)**: Active production power measured. The reading will negative if the power is consumed. This sensor can be used in the energy dashboard as solar production power sensor.
-- **Voltage (V)**: Active voltage measured.
-- **Current (A)**: Active current measured.
-- **Frequency (Hz)**: Grid frequency.
-- **Reactive power (VAR)***: Active reactive power measurement.
-- **Apparent power (VA)***: Active apparent power measurement.
+- **Energy import/export (kWh)**：Energy Socket 测量的输入或输出总能量。
+- **Power (W)**：测量的有功功率。如果正在发电，传感器读数将为负值。
+- **Production power (W)**：测量的有功发电功率。如果正在耗电，读数将为负值。此传感器可在能源仪表盘中用作太阳能发电功率传感器。
+- **Voltage (V)**：测量的有功电压。
+- **Current (A)**：测量的有功电流。
+- **Frequency (Hz)**：电网频率。
+- **Reactive power (VAR)***：有功无功功率测量。
+- **Apparent power (VA)***：有功视在功率测量。
 
 {% note %}
-Reactive power and apparent power are not available for all hardware versions, this depends on the internal metering chip.
+并非所有硬件版本都提供无功功率和视在功率，这取决于内部的计量芯片。
 {% endnote %}
 
-The Energy Socket also has a switch to control the outlet state and a status light that can be controlled.
+Energy Socket 还有一个用于控制插座状态的开关，以及一个可控制的状态灯。
 
-- **Switch**: Controls the outlet state of the Energy Socket. This switch is permanently on when _Switch Lock_ is turned on. Use this to control the power of simple devices, such as a heater or a charger.
-- **Switch lock**: Forces the outlet state to the _on_ position and disables the physical button. This option is useful when the socket is used for a device that must not be turned off, such as a refrigerator.
-- **Status light brightness**: Controls the brightness of the green status light. This light turns on when the switch is on.
+- **Switch**：控制 Energy Socket 的插座状态。当 _Switch Lock_ 开启时，此开关将永久处于开启状态。使用它来控制简单设备的电源，例如加热器或充电器。
+- **Switch lock**：强制插座状态为 _on_ 位置，并禁用物理按钮。当插座用于不能关闭的设备（如冰箱）时，此选项非常有用。
+- **Status light brightness**：控制绿色状态灯的亮度。当开关开启时，此灯会亮起。
 
 ### Watermeter
 
-- **Water usage (L/min)**: Flow of water measured at that time.
-- **Total water usage (m³)**: Total water usage since the installation of the Watermeter.
+- **Water usage (L/min)**：当时测量的水流量。
+- **Total water usage (m³)**：自安装 Watermeter 以来的总用水量。
 
 ### Plug-In Battery
 
-- **Energy import/export (kWh)**: Total energy imported or exported by the battery.
-- **Power (W)**: Active power consumed or produced by the battery. The sensors reading will negative if the power is generated.
-- **Production power (W)**: Active production power measured. The sensors reading will negative if the power is consumed. This sensor is to be used in the energy dashboard as battery power sensor.
-- **Voltage (V)**: Active voltage measured.
-- **Current (A)**: Active current consumed or produced by the battery.
-- **Frequency (Hz)**: Grid frequency.
-- **Cycles**: Number of charge cycles the battery has gone through.
-- **State of charge (%)**: The current state of charge of the battery.
-- **Status light brightness**: Controls the brightness of the LED strip. Error statuses are always visualized, even when the brightness is set to 0.
+- **Energy import/export (kWh)**：电池输入或输出的总能量。
+- **Power (W)**：电池消耗或产生的有功功率。如果正在发电，传感器读数将为负值。
+- **Production power (W)**：测量的有功发电功率。如果正在耗电，传感器读数将为负值。此传感器应在能源仪表盘中用作电池功率传感器。
+- **Voltage (V)**：测量的有功电压。
+- **Current (A)**：电池消耗或产生的有功电流。
+- **Frequency (Hz)**：电网频率。
+- **Cycles**：电池经历的充电循环次数。
+- **State of charge (%)**：电池当前的充电状态。
+- **Status light brightness**：控制 LED 灯带的亮度。即使亮度设置为 0，错误状态也始终会显示。
 
-The Plug-In Battery provides some special group-level entities to help you manage your batteries:
+Plug-In Battery 提供一些特殊的组级实体，帮助您管理电池：
 
-- **Battery group charging strategy**: Lets you control how your group of Plug-In Batteries charges and discharges.
-- **Battery group power**: Shows the total power consumed or produced by the group of connected Plug-In Batteries.
-- **Battery group target power**: Shows the target power the group is trying to achieve.
+- **Battery group charging strategy**：让您控制 Plug-In Battery 组的充电和放电方式。
+- **Battery group power**：显示所连接的 Plug-In Battery 组消耗或产生的总功率。
+- **Battery group target power**：显示该组试图达到的目标功率。
 
-You can find these entities on the device that manages your batteries. This is either your P1 Meter or kWh Meter, depending on which is set as your mains connection in the HomeWizard app. These entities are not available directly on the battery itself. If you add Plug-In Batteries after your initial setup, these entities may be disabled by default. For information on how to enable them, see [I can't find entities like voltage, current, battery group charging strategy, or battery group target power](#i-cant-find-entities-like-voltage-current-or-battery-group-charging-strategy).
+您可以在管理电池的设备上找到这些实体。这是您的 P1 Meter 或 kWh Meter，具体取决于在 HomeWizard 应用中哪个被设置为您的市电连接。这些实体不能直接在电池本身上使用。如果您在初始设置后添加 Plug-In Battery，这些实体可能默认被禁用。有关如何启用它们的信息，请参阅[我找不到电压、电流、电池组充电策略或电池组目标功率等实体](#i-cant-find-entities-like-voltage-current-or-battery-group-charging-strategy)。
 
-#### Battery group charging strategy
+#### 电池组充电策略
 
-The group of connected Plug-In Batteries can be controlled in different modes using the **Battery group charging strategy** select entity:
+可以使用**Battery group charging strategy**选择实体以不同模式控制所连接的 Plug-In Battery 组：
 
-- **Net zero**: In this charging strategy, the Plug-In Battery works to keep your home's net power consumption or production as close to zero as possible. The battery will automatically charge or discharge to maintain a balanced power flow. This is the default setting and helps you maximize self-consumption and minimize grid interaction.
-- **Net zero (charge only)**: The Plug-In Battery will only charge to absorb excess solar production, aiming to keep your home's power production at zero. Discharging is disabled in this mode. This is useful if you want to store solar energy for later use, such as during the evening or when energy prices are higher.
-- **Net zero (discharge only)**: The Plug-In Battery will only discharge to supply power when your home's consumption exceeds solar production, aiming to keep your home's power consumption at zero. Charging is disabled in this mode. This can be helpful when energy prices are high and you prefer to use stored energy or sell excess solar production to the grid.
-- **One-time full charge**: All connected Plug-In Batteries will be charged to 100%, regardless of the power consumption/production of your home. When all batteries are fully charged, the Plug-In Battery will switch to the standby mode.
-- **Standby**: Plug-In Batteries will enter standby mode. This means that the Plug-In Battery will neither charge nor discharge.
-- **Smart charging**: With this strategy, the Plug-In Batteries continuously predict the best moments to charge and discharge based on your production, consumption, and the local weather. This helps keep the grid in your area more stable and sustainable, and lets you save extra with a dynamic energy contract. Note: Smart charging requires a [cloud connection](#cloud-communication) for requesting a prediction plan.
+- **Net zero**：在此充电策略下，Plug-In Battery 努力使您家庭的净用电或发电量尽可能接近零。电池将自动充电或放电以保持平衡的电力流动。这是默认设置，可帮助您最大化自用并最小化与电网的交互。
+- **Net zero (charge only)**：Plug-In Battery 将仅充电以吸收多余的太阳能发电，目标是使您家庭的发电量保持为零。在此模式下禁用放电。如果您想储存太阳能以备后用（例如在晚上或能源价格较高时），这非常有用。
+- **Net zero (discharge only)**：Plug-In Battery 将仅在您家庭的用电量超过太阳能发电量时放电以供电，目标是使您家庭的用电量保持为零。在此模式下禁用充电。当能源价格较高且您更愿意使用储存的能源或将多余的太阳能发电出售给电网时，这会很有帮助。
+- **One-time full charge**：无论您家庭的用电/发电量如何，所有连接的 Plug-In Battery 都将充电至 100%。当所有电池充满电后，Plug-In Battery 将切换到待机模式。
+- **Standby**：Plug-In Battery 将进入待机模式。这意味着 Plug-In Battery 既不充电也不放电。
+- **Smart charging**：使用此策略，Plug-In Battery 会根据您的发电量、用电量和当地天气，持续预测充电和放电的最佳时机。这有助于使您所在地区的电网更加稳定和可持续，并让您通过动态能源合同节省更多费用。注意：智能充电需要[云连接](#cloud-communication)来请求预测计划。
 
-Read more about the [HomeWizard charging strategies (Dutch)](https://helpdesk.homewizard.com/nl/articles/14209959-hoe-bepaalt-de-batterij-wanneer-hij-gaat-laden-en-ontladen).
+阅读更多关于 [HomeWizard 充电策略（荷兰语）](https://helpdesk.homewizard.com/nl/articles/14209959-hoe-bepaalt-de-batterij-wanneer-hij-gaat-laden-en-ontladen)的信息。
 
 {% tip %}
-**Smart charging** is available for the following devices:
+**Smart charging** 适用于以下设备：
 
-- P1 Meter with firmware version 6.0400 or higher
-- kWh Meter with firmware version 5.0200 or higher
+- 固件版本为 6.0400 或更高的 P1 Meter
+- 固件版本为 5.0200 或更高的 kWh Meter
 
-To learn how to update your device to the latest version, see [How do I check if I have the latest software on my HomeWizard product?](https://helpdesk.homewizard.com/en/articles/9167578-how-do-i-check-if-i-have-the-latest-software-on-my-homewizard-product)
+要了解如何将设备更新到最新版本，请参阅[如何检查我的 HomeWizard 产品是否拥有最新软件？](https://helpdesk.homewizard.com/en/articles/9167578-how-do-i-check-if-i-have-the-latest-software-on-my-homewizard-product)
 {% endtip %}
 
-#### Battery group power and battery group target power
+#### 电池组功率和电池组目标功率
 
-The **Battery group power** entity shows the total power consumed or produced by the group of connected Plug-In Batteries. The **Battery group target power** entity shows the target power for the battery group, as determined by the current battery group charging strategy. These values is expressed in watts (W). A negative value means the battery group is trying to produce power, while a positive value means the battery group is trying to consume power.
+**Battery group power** 实体显示所连接的 Plug-In Battery 组消耗或产生的总功率。**Battery group target power** 实体显示电池组的目标功率，由当前的电池组充电策略决定。这些值以瓦特（W）表示。负值表示电池组正在尝试发电，正值表示电池组正在尝试耗电。
 
-## Identify
+## 识别
 
-The identify button can be pressed to let the status light blink for a few seconds.
-_This feature is not available for the kWh Meter._
+可以按下识别按钮，让状态灯闪烁几秒钟。
+_此功能不适用于 kWh Meter。_
 
-## Cloud communication
+## 云通信
 
-The HomeWizard devices are designed to work with the HomeWizard app and require communication with the HomeWizard cloud to function with the app. The "Cloud connection" configuration toggle can be used to turn off all communication with the HomeWizard cloud, making the device fully local. The device cannot communicate with the app, and the device won't receive any future firmware updates.
+HomeWizard 设备设计为与 HomeWizard 应用配合使用，并需要与 HomeWizard 云通信才能在应用中正常工作。“Cloud connection”配置开关可用于关闭与 HomeWizard 云的所有通信，使设备完全本地化。设备将无法与应用通信，并且设备将不会收到任何未来的固件更新。
 
-This feature is not available for the Plug-In Battery. Cloud communication is restored when the switch is turned on again. Cloud communications are also restored after a factory reset, or when the device is put in pairing mode.
+此功能不适用于 Plug-In Battery。当开关再次打开时，云通信将恢复。恢复出厂设置或将设备置于配对模式后，云通信也会恢复。
 
-## Examples
+## 示例
 
-### Send a notification when your washing machine is done
+### 洗衣机完成时发送通知
 
-If you know the energy characteristics of your washing machine, you can create an automation that sends a notification when the energy usage drops below a certain threshold. This can notify you when your washing machine is done. You can use the following blueprint for this:
+如果您了解洗衣机的能耗特性，您可以创建一个自动化，当能耗降至某个阈值以下时发送通知。这可以在洗衣机完成时通知您。您可以使用以下蓝图：
 
-- [Appliance Power Monitor Blueprint With Elapsed Time and Energy Used Variables](https://community.home-assistant.io/t/549073), created by [@Jhonattan-Souza](https://community.home-assistant.io/u/jhonattan-souza)
+- [Appliance Power Monitor Blueprint With Elapsed Time and Energy Used Variables](https://community.home-assistant.io/t/549073)，由 [@Jhonattan-Souza](https://community.home-assistant.io/u/jhonattan-souza) 创建。
 
-### Add your Energy data to the Energy dashboard
+### 将您的能源数据添加到能源仪表盘
 
-The HomeWizard integration provides data that can be used in the Energy dashboard. To add your data to the Energy dashboard, follow the steps in the [Energy dashboard documentation](/home-energy-management).
+HomeWizard 集成提供可在能源仪表盘中使用的数据。要将您的数据添加到能源仪表盘，请按照[能源仪表盘文档](/home-energy-management)中的步骤操作。
 
-## Data fetching interval
+## 数据获取间隔
 
-The integration is {% term polling %} new data every 5 seconds. There is no limitation on the number or frequency of requests that can be made to the device.
+此集成每 5 秒{% term polling %}（轮询）一次新数据。对可以向设备发出的请求数量或频率没有限制。
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Known limitations
+## 已知限制
 
-### Watermeter cannot be used with batteries
+### Watermeter 不能与电池一起使用
 
-The Watermeter can be powered via a USB-C cable and with batteries. When using batteries, it only connects to Wi-Fi every couple of hours. Because of this, the API can only be used when powered via the USB-C cable. It is not possible to use this integration when the Watermeter is powered by batteries.
+Watermeter 可以通过 USB-C 线缆供电，也可以使用电池供电。使用电池时，它每隔几个小时才连接一次 Wi-Fi。因此，只有在通过 USB-C 线缆供电时才能使用 API。当 Watermeter 由电池供电时，无法使用此集成。
 
-### P1 Meter may update slowly
+### P1 Meter 可能更新缓慢
 
-The P1 Meter is updated by the smart meter, which usually updates every 1 or 10 seconds. This means that the P1 Meter may not update as fast as the other devices.
+P1 Meter 由智能电表更新，智能电表通常每 1 或 10 秒更新一次。这意味着 P1 Meter 的更新速度可能不如其他设备快。
 
-## Troubleshooting
+## 故障排除
 
-### My device is not showing up
+### 我的设备没有显示
 
-It may happen that you can't find your devices or they won't show up in the integration setup. This can be caused by the following:
+可能会出现找不到您的设备或设备未在集成设置中显示的情况。这可能由以下原因造成：
 
-- The device is not connected to the network. You have to connect your new device to the network first via the HomeWizard app.
-- Make sure you have updated the device to the latest firmware. Follow this guide to learn how to update your device: [How do I check if I have the latest software on my HomeWizard product?](https://helpdesk.homewizard.com/en/articles/9167578-how-do-i-check-if-i-have-the-latest-software-on-my-homewizard-product)
-- Make sure you have enabled the local API in device settings via the HomeWizard app.
-- Make sure both Home Assistant and the device are on the same network.
+- 设备未连接到网络。您必须先通过 HomeWizard 应用将新设备连接到网络。
+- 确保您已将设备更新到最新固件。请按照此指南了解如何更新您的设备：[如何检查我的 HomeWizard 产品是否拥有最新软件？](https://helpdesk.homewizard.com/en/articles/9167578-how-do-i-check-if-i-have-the-latest-software-on-my-homewizard-product)
+- 确保您已通过 HomeWizard 应用在设备设置中启用了本地 API。
+- 确保 Home Assistant 和设备在同一网络上。
 
-### Which button do I need to press to configure the device?
+### 配置设备时我需要按下哪个按钮？
 
-1. During setup, you may be asked to press a button on your device to authenticate it with Home Assistant.  
-    - **P1 Meter**: Press the white button on the front of the P1 Meter.  
-    - **Plug-In Battery**: Press the black touch button on the front of the device. You will hear a beep.
-    - **kWh Meter**: Press and hold the button with the Wi‑Fi icon for two seconds. Release the button before the display shows "AP".
-    - **Energy Socket** and **Watermeter**: they do not require this step.
-2. Setup continues automatically after you press the button. You have five minutes to press it.
-    - If you don't press the button in time, select **Submit** to try again.
+1. 在设置过程中，可能会要求您按下设备上的一个按钮，以便与 Home Assistant 进行身份验证。  
+    - **P1 Meter**：按下 P1 Meter 正面的白色按钮。  
+    - **Plug-In Battery**：按下设备正面的黑色触摸按钮。您会听到一声蜂鸣。
+    - **kWh Meter**：按住带有 Wi‑Fi 图标的按钮两秒钟。在显示屏显示“AP”之前松开按钮。
+    - **Energy Socket** 和 **Watermeter**：它们不需要此步骤。
+2. 按下按钮后，设置将自动继续。您有五分钟的时间按下按钮。
+    - 如果您没有及时按下按钮，请选择**Submit**重试。
     
-## I can't find entities like voltage, current, or battery group charging strategy
+## 我找不到电压、电流或电池组充电策略等实体
 
-Some entities are disabled by default. You can enable them in the integration setup. See the [enabling or disabling entities](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) documentation for more information.
+某些实体默认被禁用。您可以在集成设置中启用它们。有关更多信息，请参阅[启用或禁用实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)文档。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the HomeWizard app and disable the local API if no other integrations are using it.
+删除集成后，如果没有其他集成在使用本地 API，请前往 HomeWizard 应用将其禁用。

@@ -1,44 +1,44 @@
 ---
-title: "Pulse"
+title: "脉冲"
 action: ihc.pulse
 domain: ihc
-description: "Pulses an input on the IHC controller."
+description: "在 IHC 控制器上对一个输入发送脉冲。"
 related_actions:
   - ihc.set_runtime_value_bool
   - ihc.set_runtime_value_int
   - ihc.set_runtime_value_float
 ---
 
-The **IHC Controller: Pulse** action sends a short pulse to a resource on your IHC controller. The resource is switched on and then off again after a 400 ms delay, which is handy for triggering inputs that expect a momentary signal.
+**IHC 控制器：脉冲**动作会向 IHC 控制器上的一个资源发送一个短脉冲。该资源会被打开，然后在 400 毫秒后再次关闭，这对于触发需要瞬时信号的输入非常方便。
 
 {% include actions/ui_header.md %}
 
-To send a pulse from an automation or a script:
+要从自动化或脚本中发送脉冲：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IHC Controller: Pulse**.
-6. Enter the **IHC ID** of the resource to pulse.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **IHC Controller: Pulse**。
+6. 输入要发送脉冲的资源的 **IHC ID**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Controller ID:
-  description: If you have multiple controllers, this is the index of your controller, starting with 0.
+  description: 如果您有多个控制器，这是您的控制器的索引，从 0 开始。
   required: false
 IHC ID:
-  description: The IHC resource ID.
+  description: IHC 资源 ID。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ihc.pulse`. A basic example looks like this:
+在 YAML 中，此动作写作 `ihc.pulse`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,21 +47,21 @@ action: |
     ihc_id: 12345
 {% endexample %}
 
-This sends a pulse to the resource with ID `12345`.
+这会向 ID 为 `12345` 的资源发送一个脉冲。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 controller_id:
   description: >
-    If you have multiple controllers, this is the index of your controller,
-    starting with 0.
+    如果您有多个控制器，这是您的控制器的索引，
+    从 0 开始。
   required: false
   default: 0
   type: integer
 ihc_id:
   description: >
-    The IHC resource ID.
+    IHC 资源 ID。
   required: true
   type: integer
 {% endoptions_yaml %}

@@ -1,231 +1,231 @@
 ---
-description: Instructions for how to integrate your HomeKit devices within Home Assistant.
+description: 关于如何在 Home Assistant 中集成您的 HomeKit 设备的说明。
 ha_release: 0.68
 ha_domain: homekit_controller
 ---
 
-The [HomeKit](https://developer.apple.com/apple-home/) Device {% term integration %} allows you to connect accessories with the "Works with HomeKit" logo to Home Assistant. This integration should not be confused with the [HomeKit Bridge](/integrations/homekit/) integration, which allows you to control Home Assistant devices via HomeKit.
+[HomeKit](https://developer.apple.com/apple-home/) 设备{% term integration %}允许您将带有“Works with HomeKit”标志的配件连接到 Home Assistant。请勿将此集成与 [HomeKit Bridge](/integrations/homekit/) 集成混淆，后者允许您通过 HomeKit 控制 Home Assistant 设备。
 
-# Adding a HomeKit device
+# 添加 HomeKit 设备
 
-There are different methods to add a HomeKit device to Home Assistant:
+将 HomeKit 设备添加到 Home Assistant 有不同的方法：
 
-- [via Ethernet or Wi-Fi](#adding-a-homekit-device-via-ethernet-or-wi-fi)
-- [via Bluetooth](#adding-a-homekit-device-through-bluetooth)
-- [via Thread](#adding-a-homekit-device-through-thread)
-  - [by using Home Assistant’s preferred Thread network](#adding-a-homekit-device-to-a-thread-network-via-home-assistant)
-  - [by using Apple Thread border router](#adding-a-homekit-device-via-apple-thread-border-router)
+- [通过以太网或 Wi-Fi](#adding-a-homekit-device-via-ethernet-or-wi-fi)
+- [通过蓝牙](#adding-a-homekit-device-through-bluetooth)
+- [通过 Thread](#adding-a-homekit-device-through-thread)
+  - [使用 Home Assistant 首选的 Thread 网络](#adding-a-homekit-device-to-a-thread-network-via-home-assistant)
+  - [使用 Apple Thread 边界路由器](#adding-a-homekit-device-via-apple-thread-border-router)
 
-## Adding a HomeKit device via Ethernet or Wi-Fi
+## 通过以太网或 Wi-Fi 添加 HomeKit 设备
 
-The HomeKit Device integration automatically detects HomeKit [compatible devices](#supported-devices) on your network when they are ready to pair.
+当 HomeKit [兼容设备](#supported-devices)准备好配对时，HomeKit 设备集成会自动检测您网络上的这些设备。
 
-### Prerequisites
+### 前提条件
 
-- If you do not have the [`default_config`](/integrations/default_config/) integration, add [`zeroconf`](/integrations/zeroconf/) to your {% term "`configuration.yaml`" %} file.
-- Find your HomeKit pairing code. The code is on the device itself, or on the packaging. If your device has a screen, it may be shown on screen.
-  - There is no way to recover this if you do not have it. In this case, you will need to contact the manufacturer to see what options you have.
-- Make sure your device is powered up.
-- Make sure the device is on your network, but not paired with another HomeKit controller. Depending on the device, you need to follow a different set of steps:
-  - If your device is not already in your network: Join the device to your network:
-    - Follow the instructions of the manufacturer on how to join the device to the network
-    - If the device is HomeKit only (for example the Koogeek LS1 light strip), pair it with the Apple Home app, then follow the next step.
-  - If your device is in your network but is paired with an Apple device via HomeKit: **Remove** the device from the Apple Home app.
-    - Otherwise you won't be able to pair it with Home Assistant.
-  - **Explanation:** Adding the device to the Home app and then removing it again has two effects:
-    - It adds the device to your network. It stays in the network even after you removed it from the app.
-    - Removing the device from the app opens it up for pairing with Home Assistant's HomeKit Device integration directly. HomeKit devices can only be paired to a single controller at once.
+- 如果您没有 [`default_config`](/integrations/default_config/) 集成，请在您的 {% term "`configuration.yaml`" %} 文件中添加 [`zeroconf`](/integrations/zeroconf/)。
+- 找到您的 HomeKit 配对码。配对码位于设备本身或包装上。如果您的设备有屏幕，配对码可能会显示在屏幕上。
+  - 如果您没有配对码，则无法找回。在这种情况下，您需要联系制造商以了解可用的选项。
+- 确保您的设备已通电。
+- 确保设备在您的网络上，但未与其他 HomeKit 控制器配对。根据设备的不同，您需要执行不同的步骤：
+  - 如果您的设备尚未加入网络：将设备加入您的网络：
+    - 按照制造商的说明将设备加入网络
+    - 如果设备仅支持 HomeKit（例如 Koogeek LS1 灯带），请先与 Apple 家庭（Home）应用配对，然后执行下一步。
+  - 如果您的设备已在网络中，但已通过 HomeKit 与 Apple 设备配对：请在 Apple 家庭（Home）应用中**移除**该设备。
+    - 否则您将无法将其与 Home Assistant 配对。
+  - **说明：** 将设备添加到家庭（Home）应用然后再移除它有两个作用：
+    - 它会将设备添加到您的网络中。即使您从应用中移除了设备，它仍会保留在网络中。
+    - 从应用中移除设备后，设备便可以直接与 Home Assistant 的 HomeKit 设备集成配对。HomeKit 设备一次只能与一个控制器配对。
 
 
-### To add a HomeKit device via Ethernet or Wi-Fi
+### 通过以太网或 Wi-Fi 添加 HomeKit 设备
 
-1. The device should have been discovered under **{% my integrations title="Settings > Devices & services" %}**.
-2. On the HomeKit Device integration, select **Configure**.
+1. 设备应该已在**{% my integrations title="Settings > Devices & services" %}**下被发现。
+2. 在 HomeKit 设备集成上，选择**配置**。
      
      ![HomeKit integration](/images/integrations/homekit_controller/homekit_controller_add_01.png)
-3. Enter your HomeKit pairing code.
-   - Add the device to a room and select **Finish**.
-   - The device should now be added to your Home Assistant instance.
-4. Once Home Assistant is configured to work with the device, you can export it back to Siri and Apple Home with the [`HomeKit Bridge`](/integrations/homekit/) integration.
+3. 输入您的 HomeKit 配对码。
+   - 将设备添加到一个房间并选择**完成**。
+   - 设备现在应该已添加到您的 Home Assistant 实例中。
+4. 一旦 Home Assistant 配置为与该设备配合使用，您可以通过 [`HomeKit Bridge`](/integrations/homekit/) 集成将其导出回 Siri 和 Apple 家庭（Home）。
 
-## Adding a HomeKit device through Bluetooth
+## 通过蓝牙添加 HomeKit 设备
 
-You can add a HomeKit [compatible device](#supported-devices) to Home Assistant via [Bluetooth](/integrations/bluetooth).
+您可以通过[蓝牙](/integrations/bluetooth)将 HomeKit [兼容设备](#supported-devices)添加到 Home Assistant。
 
-### Prerequisites
+### 前提条件
 
-- Find your HomeKit pairing code. The code is on the device itself, or on the packaging. If your device has a screen, it may be shown on screen.
-   - There is no way to recover this if you do not have it. In this case, you will need to contact the manufacturer to see what options you have.
-- If your Home Assistant instance does not natively support Bluetooth, use an ESPHome Bluetooth proxy.
-  - A proxy can also be helpful if your Home Assistant device is too far away from the device you are trying to pair.
-- If your HomeKit device has been used with {% term Thread %} before, or is still paired with iOS, reset the device.
-  - HomeKit devices can only be paired to a single controller at once.
-  - If it has been in a {% term Thread %} network before, the device might remember the {% term Thread %} credentials of a different network. A reset makes sure the device is not connected to any {% term Thread %} network.
+- 找到您的 HomeKit 配对码。配对码位于设备本身或包装上。如果您的设备有屏幕，配对码可能会显示在屏幕上。
+   - 如果您没有配对码，则无法找回。在这种情况下，您需要联系制造商以了解可用的选项。
+- 如果您的 Home Assistant 实例本身不支持蓝牙，请使用 ESPHome 蓝牙代理。
+  - 如果您的 Home Assistant 设备距离您要配对的设备太远，代理也会很有帮助。
+- 如果您的 HomeKit 设备之前使用过 {% term Thread %}，或者仍与 iOS 配对，请重置该设备。
+  - HomeKit 设备一次只能与一个控制器配对。
+  - 如果它之前曾处于 {% term Thread %} 网络中，设备可能会记住其他网络的 {% term Thread %} 凭据。重置可确保设备未连接到任何 {% term Thread %} 网络。
 
-### To add a HomeKit device through Bluetooth
+### 通过蓝牙添加 HomeKit 设备
 
-1. Power up your HomeKit device.
-   - If you have Bluetooth enabled, the device should be discovered under **{% my integrations title="Settings > Devices & services" %}**.
-2. On the HomeKit Bridge integration, select **Configure**.
+1. 为您的 HomeKit 设备通电。
+   - 如果您已启用蓝牙，设备应该会在**{% my integrations title="Settings > Devices & services" %}**下被发现。
+2. 在 HomeKit Bridge 集成上，选择**配置**。
      
      ![HomeKit integration](/images/integrations/homekit_controller/homekit_controller_add_01.png)
-3. To pair the device, enter the HomeKit pairing code.
-   - To pair a battery-powered device, you may need to press a button on the device to wake it.
-   - Bluetooth devices may take significantly longer to pair than IP devices.
-   - Add the device to a room and **Finish**.
+3. 要配对设备，请输入 HomeKit 配对码。
+   - 要配对电池供电的设备，您可能需要按下设备上的按钮将其唤醒。
+   - 蓝牙设备的配对时间可能明显长于 IP 设备。
+   - 将设备添加到一个房间并**完成**。
 
-## Adding a HomeKit device through Thread
+## 通过 Thread 添加 HomeKit 设备
 
-This section shows the ways you can join a HomeKit device to a {% term Thread %} network:
+本节介绍了将 HomeKit 设备加入 {% term Thread %} 网络的方法：
 
-1. via Home Assistant
-2. via Apple Thread border router
+1. 通过 Home Assistant
+2. 通过 Apple Thread 边界路由器
 
-### Adding a HomeKit device to a Thread network via Home Assistant
+### 通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络
 
-There are two methods to add a HomeKit [compatible device](#supported-devices) to a {% term Thread %} network:
+将 HomeKit [兼容设备](#supported-devices)添加到 {% term Thread %} 网络有两种方法：
 
-- via Home Assistant's preferred {% term Thread %} network
-- via [Apple Thread border router](#adding-a-homekit-device-via-apple-thread-border-router)
+- 通过 Home Assistant 首选的 {% term Thread %} 网络
+- 通过 [Apple Thread 边界路由器](#adding-a-homekit-device-via-apple-thread-border-router)
 
-This section describes how to add it via Home Assistant's preferred {% term Thread %} network.
+本节介绍如何通过 Home Assistant 首选的 {% term Thread %} 网络添加设备。
 
-#### Prerequisites
+#### 前提条件
 
-- A HomeKit device which supports {% term Thread %}. This is indicated by the Thread label on the packaging.
-- Make sure the HomeKit device has been [joined using Bluetooth](#adding-a-homekit-device-through-bluetooth).
-- **Thread network**: To use HomeKit over Thread, you need a working border router.
-  - Make sure your Home Assistant device is on the same network (LAN) as the border router.
-  - Make sure the {% term Thread %} network you'd like to use is known by Home Assistant and marked as **Preferred network** in the {% term Thread %} configuration.
-  - If you have a Home Assistant Yellow, Connect&nbsp;ZBT-1, or Connect&nbsp;ZBT-2, you can enable Thread to set up an Open Thread border router and with that a {% term Thread %} network.
-    - Documentation on [enabling Thread on Yellow](https://support.nabucasa.com/hc/articles/25742476767517)
-    - Documentation on [enabling Thread on Connect ZBT-1](https://support.nabucasa.com/hc/sections/26122472719517)
-    - Documentation on [enabling Thread on Connect ZBT-2](https://support.nabucasa.com/hc/sections/31260019451421)
+- 一台支持 {% term Thread %} 的 HomeKit 设备。包装上的 Thread 标签即表示支持。
+- 确保 HomeKit 设备已[通过蓝牙加入](#adding-a-homekit-device-through-bluetooth)。
+- **Thread 网络**：要通过 Thread 使用 HomeKit，您需要一个可正常工作的边界路由器。
+  - 确保您的 Home Assistant 设备与边界路由器位于同一网络（LAN）中。
+  - 确保您想使用的 {% term Thread %} 网络已被 Home Assistant 识别，并在 {% term Thread %} 配置中标记为**首选网络**。
+  - 如果您有 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 Connect&nbsp;ZBT-2，您可以启用 Thread 来设置 Open Thread 边界路由器，从而建立 {% term Thread %} 网络。
+    - 关于[在 Yellow 上启用 Thread](https://support.nabucasa.com/hc/articles/25742476767517) 的文档
+    - 关于[在 Connect ZBT-1 上启用 Thread](https://support.nabucasa.com/hc/sections/26122472719517) 的文档
+    - 关于[在 Connect ZBT-2 上启用 Thread](https://support.nabucasa.com/hc/sections/31260019451421) 的文档
 
-#### To add a HomeKit device to a Thread network via Home Assistant
+#### 通过 Home Assistant 将 HomeKit 设备添加到 Thread 网络
 
-1. To open the device configuration page, on the **HomeKit** integration, select the **device**.
-2. Under **Diagnostic**, you can see the **Thread Status** as **Disabled**.
+1. 要打开设备配置页面，请在 **HomeKit** 集成上选择该**设备**。
+2. 在**诊断**下，您可以看到**Thread 状态**为**已禁用**。
    ![Device configuration page](/images/integrations/homekit_controller/homekit_controller_add_02.png)
-3. To enable {% term Thread %}, under **Configuration**, select **Press**. This will provision the preferred Thread credentials.
-   - The status has now changed:
-     - Depending on the device type, the mesh size and health, the Thread status can be **Child**, **Router**, or **Leader**.
+3. 要启用 {% term Thread %}，请在**配置**下选择**按下**。这将配置首选的 Thread 凭据。
+   - 状态现在已更改：
+     - 根据设备类型、网格大小和健康状况，Thread 状态可以是**Child**、**Router**或**Leader**。
        ![Thread status](/images/integrations/homekit_controller/homekit_controller_add_02.png)
-   - That's it. Your HomeKit device now communicates via {% term Thread %}.
+   - 就是这样。您的 HomeKit 设备现在通过 {% term Thread %} 进行通信。
 
-### Adding a HomeKit device via Apple Thread border router
+### 通过 Apple Thread 边界路由器添加 HomeKit 设备
 
-There are two methods to add a HomeKit [compatible device](#supported-devices) to a {% term Thread %} network:
+将 HomeKit [兼容设备](#supported-devices)添加到 {% term Thread %} 网络有两种方法：
 
-- via [Home Assistant's preferred Thread network](#adding-a-homekit-device-to-a-thread-network-via-home-assistant)
-- via Apple Thread border router
+- 通过 [Home Assistant 首选的 Thread 网络](#adding-a-homekit-device-to-a-thread-network-via-home-assistant)
+- 通过 Apple Thread 边界路由器
 
-This section describes how to add a HomeKit [compatible device](#supported-devices) using an Apple Thread border router device such as a HomePod mini.
+本节介绍如何使用 Apple Thread 边界路由器设备（例如 HomePod mini）添加 HomeKit [兼容设备](#supported-devices)。
 
-#### Prerequisites
+#### 前提条件
 
-- An Apple device that can act as a Thread border router, such as a HomePod mini.
-- A HomeKit device which supports {% term Thread %}. This is indicated by the Thread label on the packaging.
-- Make sure your Home Assistant instance is on the same network (LAN) as the border router.
-- Make sure the HomeKit device has been paired in the Apple Home app (using the iOS Home app).
+- 一台可以充当 Thread 边界路由器的 Apple 设备，例如 HomePod mini。
+- 一台支持 {% term Thread %} 的 HomeKit 设备。包装上的 Thread 标签即表示支持。
+- 确保您的 Home Assistant 实例与边界路由器位于同一网络（LAN）中。
+- 确保 HomeKit 设备已在 Apple 家庭（Home）应用中配对（使用 iOS 家庭应用）。
 
-#### To add a HomeKit device via Apple Thread border router
+#### 通过 Apple Thread 边界路由器添加 HomeKit 设备
 
-1. Remove the HomeKit device from the Apple Home app. Don't reset the device.
-   - This leaves the {% term Thread %} network details on the HomeKit device.
-   - The device will be automatically discovered by the HomeKit controller integration in Home Assistant.
-   - It will appear as a discovered device over {% term Thread %}.
-2. Under **{% my integrations title="Settings > Devices & services" %}**, on the HomeKit integration, select **Configure**.
+1. 从 Apple 家庭（Home）应用中移除 HomeKit 设备。不要重置设备。
+   - 这会将 {% term Thread %} 网络详细信息保留在 HomeKit 设备上。
+   - 该设备将被 Home Assistant 中的 HomeKit 控制器集成自动发现。
+   - 它将通过 {% term Thread %} 显示为已发现的设备。
+2. 在**{% my integrations title="Settings > Devices & services" %}**下，在 HomeKit 集成上选择**配置**。
 
    ![HomeKit integration](/images/integrations/homekit_controller/homekit_controller_add_01.png)
 
-3. To pair the device, enter the HomeKit pairing code. The code is on the device itself or the packaging.
-   - To pair a battery-powered device, you may need to press a button on the device to wake it.
-   - Bluetooth devices may take significantly longer to pair than IP devices.
-   - Add the device to a room and **Finish**.
-4. To open the device configuration page, on the **HomeKit** integration, select the **device**.
-5. Under **Diagnostic**, check the status:
-   - Depending on the device type, the mesh size and health, the Thread status can be **Child**, **Router**, or **Leader**.
+3. 要配对设备，请输入 HomeKit 配对码。配对码位于设备本身或包装上。
+   - 要配对电池供电的设备，您可能需要按下设备上的按钮将其唤醒。
+   - 蓝牙设备的配对时间可能明显长于 IP 设备。
+   - 将设备添加到一个房间并**完成**。
+4. 要打开设备配置页面，请在 **HomeKit** 集成上选择该**设备**。
+5. 在**诊断**下，检查状态：
+   - 根据设备类型、网格大小和健康状况，Thread 状态可以是**Child**、**Router**或**Leader**。
      ![Thread status](/images/integrations/homekit_controller/homekit_controller_add_02.png)
-   - That's it. Your HomeKit device now communicates via {% term Thread %}.
+   - 就是这样。您的 HomeKit 设备现在通过 {% term Thread %} 进行通信。
 
-## Supported devices
+## 支持的设备
 
-There is currently support for the following device types (also called *domains*) within Home Assistant. They are listed with their default types.
+Home Assistant 目前支持以下设备类型（也称为*域*）。它们按其默认类型列出。
 
-- Alarm control panel (HomeKit security system)
-- Climate (HomeKit thermostats and air conditioners)
-- Cover (HomeKit garage door openers, windows, or window coverings)
-- Light (HomeKit lights)
-- Lock (HomeKit lock)
-- Switch (HomeKit switches, outlets and valves)
-- Number (HomeKit valve duration controls)
-- Binary sensor (HomeKit motion, contact, occupancy, carbon monoxide, smoke, low battery, and fault sensors)
-- Sensor (HomeKit humidity, temperature, co2 and light level sensors)
-- Fan
-- Air quality
-- Humidifier (HomeKit humidifiers and dehumidifiers)
-- Automation triggers (HomeKit 'stateless' accessories like buttons, remotes and doorbells)
+- 报警控制面板（HomeKit 安防系统）
+- 气候（HomeKit 恒温器和空调）
+- 遮罩（HomeKit 车库门开启器、窗户或窗帘）
+- 灯（HomeKit 灯具）
+- 锁（HomeKit 门锁）
+- 开关（HomeKit 开关、插座和阀门）
+- 数字（HomeKit 阀门时长控制）
+- 二进制传感器（HomeKit 运动、门窗、占用、一氧化碳、烟雾、低电量和故障传感器）
+- 传感器（HomeKit 湿度、温度、二氧化碳和光照水平传感器）
+- 风扇
+- 空气质量
+- 加湿器（HomeKit 加湿器和除湿器）
+- 自动化触发器（HomeKit “无状态”配件，如按钮、遥控器和门铃）
 
 {% note %}
-If your device is not on this list then you may still be able to pair it, and it will be visible in the Device Registry. But Home Assistant may not create entities for it.
+如果您的设备不在此列表中，您仍然可以将其配对，它将显示在设备注册表中。但 Home Assistant 可能不会为它创建实体。
 {% endnote %}
 
-The integration will enable push updates. Devices that connect through Wi-Fi or Ethernet may fall back to only polling if the connection is unstable.
+该集成将启用推送更新。通过 Wi-Fi 或以太网连接的设备在连接不稳定时可能会退回到仅轮询模式。
 
-## 'Stateless' switches and sensors
+## “无状态”开关和传感器
 
-Some HomeKit devices (like buttons, remotes and doorbells) don't have sensors that can be read like a normal HomeKit device - they only inform Home Assistant when something happens. This means Home Assistant can't show an entity for them, as they have no state. But they are available for use as [device automations](/integrations/device_automation/).
+某些 HomeKit 设备（如按钮、遥控器和门铃）没有可以像普通 HomeKit 设备那样读取的传感器——它们只在发生某些事情时通知 Home Assistant。这意味着 Home Assistant 无法为它们显示实体，因为它们没有状态。但它们可以用作[设备自动化](/integrations/device_automation/)。
 
-For example, to add a new automation that is triggered by one of these devices go to the device registry UI and find the device you want to use as a trigger. Click on it to reveal the device registry entry for it. You will be able to see the devices model, manufacturer and firmware version. You might see related entities - like a battery sensor.
+例如，要添加一个由这些设备之一触发的新自动化，请转到设备注册表 UI 并找到您想用作触发器的设备。点击它以显示其设备注册表条目。您将能够看到设备的型号、制造商和固件版本。您可能会看到相关实体——例如电池传感器。
 
 <p class='img'>
 <img src='/images/integrations/homekit_controller/device_automation_start.png' />
 </p>
 
-Click on the button to add an automation. A popup will show you a list of triggers that are available.
+点击按钮以添加自动化。一个弹出窗口将显示可用触发器的列表。
 
 <p class='img'>
 <img src='/images/integrations/homekit_controller/device_automation_triggers.png' />
 </p>
 
-Clicking on one will drop you in to the automation editor with a trigger pre-filled in. If your device supports it you will be able to choose between types of event - like a short press or a long press.
+点击其中一个将带您进入自动化编辑器，并预填一个触发器。如果您的设备支持，您将能够在事件类型之间进行选择——例如短按或长按。
 
 <p class='img'>
 <img src='/images/integrations/homekit_controller/device_automation_new.png' />
 </p>
 
-When you have filled in the rest of the form to create your automation it will show up against that device in the device registry.
+当您填写完表单的其余部分以创建自动化后，它将显示在设备注册表中该设备的条目下。
 
 <p class='img'>
 <img src='/images/integrations/homekit_controller/device_automation_finish.png' />
 </p>
 
-## Pairing with an insecure setup code
+## 使用不安全的设置码配对
 
-Some device manufacturers do not follow the HomeKit spec and will use a fixed code or trivially guessable code such as `123-45-678` for pairing. The integration will warn when pairing about the insecure nature of this configuration and require additional consent before pairing with the accessory. Consider finding a replacement device that implements code randomization.
+一些设备制造商不遵循 HomeKit 规范，会使用固定代码或容易猜到的代码（如 `123-45-678`）进行配对。该集成在配对时会警告此配置的不安全性，并在与配件配对前要求额外确认。请考虑更换一台实现了代码随机化的设备。
 
-## Troubleshooting
+## 故障排除
 
-### I don't have a HomeKit PIN
+### 我没有 HomeKit PIN 码
 
-When you buy a certified HomeKit-enabled device, the PIN might be in the instructions or on a sticker on the accessory itself.
+当您购买经过认证的支持 HomeKit 的设备时，PIN 码可能在说明书中或配件本身的贴纸上。
 
-Devices with screens like thermostats may not have PIN codes in the packaging at all. Every time you click on "Configure" in the Home Assistant frontend, your accessory will generate a new pairing code and show it on the display.
+像恒温器这样带屏幕的设备可能在包装中根本没有 PIN 码。每次您在 Home Assistant 前端点击“配置”时，您的配件都会生成一个新的配对码并显示在屏幕上。
 
-If your device doesn't have a display and received HomeKit support after it was released, you may not have a pairing code. Dealing with this is manufacturer specific. Some manufacturers allow you to see the pairing code in their iOS app. Others force you to use their app to configure HomeKit and don't let you have the pairing pin - right now you won't be able to use the integration with those devices.
+如果您的设备没有显示屏，并且是在发布后才获得 HomeKit 支持的，您可能没有配对码。处理方式因制造商而异。一些制造商允许您在其 iOS 应用中查看配对码。另一些则强制您使用其应用来配置 HomeKit，并且不让您获得配对 PIN——目前您将无法在这些设备上使用该集成。
 
-If you have lost your PIN code, then you may not be able to pair your accessory. You should contact the manufacturer to see if there is anything you can do.
+如果您丢失了 PIN 码，您可能无法配对您的配件。您应该联系制造商，看看是否有解决办法。
 
-### Home Assistant cannot discover my device
+### Home Assistant 无法发现我的设备
 
-For IP accessories, Home Assistant can only find devices that are already on the same network as your device. If an accessory is Wi-Fi based and has no user interface for joining it to your Wi-Fi network, you will need an Apple HomeKit controller device (an iPhone or iPad). You should pair it with the controller and then remove the pairing in the UI (but do not reset the accessory itself). This will leave the accessory on your Wi-Fi network but in an unpaired state, and then Home Assistant can find it.
+对于 IP 配件，Home Assistant 只能找到已与您的设备位于同一网络上的设备。如果配件基于 Wi-Fi 且没有用于将其加入 Wi-Fi 网络的用户界面，您将需要一台 Apple HomeKit 控制器设备（iPhone 或 iPad）。您应该先将其与控制器配对，然后在 UI 中移除配对（但不要重置配件本身）。这会使配件保留在您的 Wi-Fi 网络上但处于未配对状态，然后 Home Assistant 就能找到它。
 
-Home Assistant can only find accessories that aren't already paired. Even if you reset your Home Assistant configuration, the accessory will still think it is paired and you won't be able to use it with Home Assistant. You should reset the accessory according to the manufacturer's instructions. Some devices have a "Reset HomeKit" option, and some may require a full reset.
+Home Assistant 只能找到尚未配对的配件。即使您重置了 Home Assistant 配置，配件仍会认为自己已配对，您将无法在 Home Assistant 中使用它。您应该按照制造商的说明重置配件。有些设备有“重置 HomeKit”选项，有些可能需要完全重置。
 
-If your devices are on a different VLAN to Home Assistant you must have an mDNS reflector for discovery and pairing to work.
+如果您的设备与 Home Assistant 位于不同的 VLAN，您必须有一个 mDNS 反射器才能使发现和配对正常工作。
 
-Check that your device is visible with an mDNS tool. If you are comfortable with the command line you can run `netdisco` from your Home Assistant installation:
+检查您的设备是否可以通过 mDNS 工具看到。如果您熟悉命令行，可以从您的 Home Assistant 安装中运行 `netdisco`：
 
 ```bash
 python3 -m netdisco
@@ -245,40 +245,40 @@ homekit:
                  'sf': '0'}},
 ```
 
-`netdisco` is not used by Home Assistant to discover HomeKit devices, so if it can't see your device the problem is more likely to be environmental than with Home Assistant itself.
+Home Assistant 不使用 `netdisco` 来发现 HomeKit 设备，因此如果它看不到您的设备，问题更可能出在环境而不是 Home Assistant 本身。
 
-Alternatively if you are less comfortable with the command line you could use Discovery for [Mac](https://apps.apple.com/app/id1381004916) or [iOS](https://apps.apple.com/app/id305441017), Android [Service Browser](https://play.google.com/store/apps/details?id=com.druk.servicebrowser) or [All My Lan](https://apps.microsoft.com/store/detail/all-my-lan/9WZDNCRDN19V). These are a less useful diagnostic as they aren't running from the same point on your network as Home Assistant. Even if it is visible in this tool it might still be a networking issue. They can give sometimes give clues.
+或者，如果您不太熟悉命令行，可以使用适用于 [Mac](https://apps.apple.com/app/id1381004916) 或 [iOS](https://apps.apple.com/app/id305441017) 的 Discovery、Android 的 [Service Browser](https://play.google.com/store/apps/details?id=com.druk.servicebrowser) 或 [All My Lan](https://apps.microsoft.com/store/detail/all-my-lan/9WZDNCRDN19V)。这些工具的诊断价值较低，因为它们不是从网络上与 Home Assistant 相同的位置运行的。即使在此工具中可见，仍可能是网络问题。它们有时可以提供线索。
 
-Where a discovery tool does give an IP, check it is what you expect (compare to DHCP leases in your router for example). Can you ping it? If not, you have a network problem.
+当发现工具给出 IP 时，请检查它是否符合您的预期（例如与路由器中的 DHCP 租约进行比较）。您能 ping 通它吗？如果不能，则说明您有网络问题。
 
-Some users have reported that their network configuration has interfered with using HomeKit devices with Home Assistant. The symptoms vary but include discovery not working at all or being unstable (sometimes working, sometimes not). This is very specific not only to the hardware in use but how it is configured and unfortunately we can't suggest appropriate settings. For example, we have seen IGMP Snooping be blamed as the cause of the problem and also suggested as the fix.
+一些用户报告说他们的网络配置干扰了在 Home Assistant 中使用 HomeKit 设备。症状各不相同，包括发现功能完全不起作用或不稳定（有时有效，有时无效）。这不仅与所使用的硬件非常相关，还与其配置方式有关，遗憾的是我们无法建议合适的设置。例如，我们看到 IGMP Snooping 既被指责为问题的原因，也被建议作为解决方法。
 
-### The integration is finding devices on my network even though I don't have any Apple devices
+### 即使我没有 Apple 设备，集成也在我的网络上发现设备
 
-This is completely normal. Unlike many other commercial IoT offerings, the HomeKit protocol is a local and offline protocol that does not rely on the Apple ecosystem to function. You do not need an Apple online account to use a "Works with HomeKit" device. Some Wi-Fi devices may need an iOS device briefly to get them onto your WiFi, but other than that you do not need any Apple hardware on your network.
+这完全正常。与许多其他商业 IoT 产品不同，HomeKit 协议是一种本地离线协议，不依赖 Apple 生态系统即可运行。您不需要 Apple 在线账户即可使用“Works with HomeKit”设备。某些 Wi-Fi 设备可能需要短暂使用 iOS 设备才能将其接入您的 WiFi，但除此之外，您的网络上不需要任何 Apple 硬件。
 
-Many IoT devices are getting a post-launch HomeKit upgrade. This might mean your device starts showing in Home Assistant as a `homekit_controller` device even though when you bought it without HomeKit support. This might be a better choice for you than a native integration. For example, many climate devices have an online-only API and a HomeKit API. The HomeKit one might not expose all of the settings and controls you are used to, but it also won't break if your Internet connection goes down or the cloud service goes away.
+许多 IoT 设备在发布后会获得 HomeKit 升级。这可能意味着您的设备开始在 Home Assistant 中显示为 `homekit_controller` 设备，即使您购买时它并不支持 HomeKit。对于您来说，这可能比原生集成是更好的选择。例如，许多气候设备只有在线 API 和 HomeKit API。HomeKit API 可能不会公开您习惯使用的所有设置和控制，但如果您的互联网连接中断或云服务消失，它也不会失效。
 
-### I have a warning in my logs about the integration skipping updates
+### 我的日志中有一条关于集成跳过更新的警告
 
-You may say a log entry that looks like this:
+您可能会看到如下所示的日志条目：
 
 ```log
 HomeKit device update skipped as previous poll still in flight
 ```
 
-In these cases it's unlikely that the integration itself is directly responsible. This is a safety feature to avoid overloading your Home Assistant instance. It means that Home Assistant tried to poll your accessory but the previous poll was still happening. This means it is taking over 1 minute to poll your accessory. This could be caused by several things:
+在这些情况下，集成本身不太可能是直接原因。这是一项安全功能，用于避免使您的 Home Assistant 实例过载。这意味着 Home Assistant 尝试轮询您的配件，但上一次轮询仍在进行中。这意味着轮询您的配件耗时超过 1 分钟。这可能由以下几种原因造成：
 
-- You have too many blocking synchronous integrations for your Home Assistant instance. All synchronous integrations share a thread pool, and if there are lots of tasks to run on it they will queued, which will cause delays. In the worst cases this queue can build up faster than it can be emptied. Faster hardware may help, but you may need to disable some integrations.
-- Your network connection to an accessory is poor and the integration is unable to reach the accessory reliably. This will likely require a change to your network setup to improve Wi-Fi coverage or replace damaged cabling.
-- There is a problem with the accessory itself which is causing intermittent network issues.
+- 您的 Home Assistant 实例有太多阻塞的同步集成。所有同步集成共享一个线程池，如果有很多任务要在其上运行，它们将被排队，从而导致延迟。在最坏的情况下，这个队列的积压速度可能快于清空速度。更快的硬件可能有帮助，但您可能需要禁用一些集成。
+- 您与配件的网络连接不佳，集成无法可靠地访问配件。这可能需要更改您的网络设置以改善 Wi-Fi 覆盖或更换损坏的线缆。
+- 配件本身存在问题，导致间歇性的网络问题。
 
-In these cases, the integration will skip polling to avoid a buildup of back pressure in your instance.
+在这些情况下，集成将跳过轮询，以避免在您的实例中积压反向压力。
 
-### I can't see any events generated for "stateless" accessories
+### 我看不到为“无状态”配件生成的任何事件
 
-This is expected. The only way to use stateless accessories like some doorbells, buttons or remotes with Home Assistant is through device automations. Home Assistant doesn't create duplicate events for device automation triggers, so for example you won't be able to watch them in {% my tools_events title="**Settings** > **Tools** > **Events**" %}.
+这是预期行为。在 Home Assistant 中使用无状态配件（如某些门铃、按钮或遥控器）的唯一方式是通过设备自动化。Home Assistant 不会为设备自动化触发器创建重复事件，因此例如您将无法在 {% my tools_events title="**Settings** > **Tools** > **Events**" %} 中查看它们。
 
-### Home Assistant can't see my Homebridge device(s)
+### Home Assistant 看不到我的 Homebridge 设备
 
-In your Homebridge settings/config, make sure you are using `ciao` and not `Bonjour-HAP`. `Bonjour-HAP` is no longer recommended by `homebridge` and is considered broken/unsupported.
+在您的 Homebridge 设置/配置中，请确保使用的是 `ciao` 而不是 `Bonjour-HAP`。`Bonjour-HAP` 已不再被 `homebridge` 推荐，被视为损坏/不受支持。

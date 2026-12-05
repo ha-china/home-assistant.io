@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate Harman Kardon AVR Network Receivers into Home Assistant.
+description: 将 Harman Kardon AVR 网络接收机集成到 Home Assistant 的说明。
 ha_release: 0.85
 ha_domain: harman_kardon_avr
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Harman Kardon AVR** {% term integration %} allows you to control Harman Kardon Network Receivers from Home Assistant.
+**Harman Kardon AVR** {% term integration %} 允许您从 Home Assistant 控制 Harman Kardon 网络接收机。
 
-Supported devices:
+支持的设备：
 
 - Harman Kardon AVR-151S
-- Other Harman Kardon AVR receivers (untested)
+- 其他 Harman Kardon AVR 接收机（未经测试）
 
-To add a Harman Kardon Network Receiver to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Harman Kardon 网络接收机添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,22 +26,22 @@ media_player:
 
 {% configuration %}
 host:
-  description: IP address of the device, e.g., 192.168.1.32.
+  description: 设备的 IP 地址，例如 192.168.1.32。
   required: true
   type: string
 name:
-  description: Name of the device. If not set, Harman Kardon AVR is used.
+  description: 设备的名称。如果未设置，则使用 Harman Kardon AVR。
   required: false
   default: Harman Kardon AVR
   type: string
 port:
-  description: The port to talk to the receiver. If not set, 10025 is used.
+  description: 与接收机通信的端口。如果未设置，则使用 10025。
   required: false
   default: 10025
   type: integer
 {% endconfiguration %}
 
-A few notes:
+一些注意事项：
 
-- The newest firmware automatically shuts down the AVR after a certain amount of time. The AVR is then not available on the network anymore, so the 'on' command will not work.
-- The AVR has no endpoints to determine the volume, muted, or playing, so if the remote control is used, HA will not know the new states of the device.
+- 最新的固件会在一定时间后自动关闭 AVR。此时 AVR 将不再出现在网络上，因此 'on' 命令将无法工作。
+- AVR 没有用于确定音量、静音或播放状态的端点，因此如果使用遥控器，HA 将无法获知设备的新状态。

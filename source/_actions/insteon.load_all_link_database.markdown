@@ -1,49 +1,49 @@
 ---
-title: "Load All-Link database"
+title: "加载 All-Link 数据库"
 action: insteon.load_all_link_database
 domain: insteon
-description: "Loads the All-Link database for a device into memory."
+description: "将设备的 All-Link 数据库加载到内存中。"
 related_actions:
   - insteon.print_all_link_database
   - insteon.print_im_all_link_database
 ---
 
-The **Insteon: Load All-Link database** action loads the All-Link database (ALDB) for a device into memory, so Home Assistant can read the links stored on that device.
+**Insteon: Load All-Link database** 动作会将设备的 All-Link 数据库（ALDB）加载到内存中，以便 Home Assistant 可以读取存储在该设备上的链接。
 
-This is useful when you want to inspect or work with the links on a device, for example before printing the database or troubleshooting how devices are linked together.
+当您想要检查或处理设备上的链接时，此操作非常有用，例如在打印数据库之前，或排查设备之间的链接方式时。
 
 {% caution %}
-Loading a device All-Link database is time-consuming and can be inconsistent. It may take a long time and may need to be repeated to obtain all records.
+加载设备的 All-Link 数据库非常耗时，且结果可能不一致。可能需要很长时间，并且可能需要重复操作才能获取所有记录。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To load an All-Link database from an automation or a script:
+要从自动化或脚本中加载 All-Link 数据库：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Insteon: Load All-Link database**.
-6. Enter the **Entity** to load. Optionally, turn on **Reload** to clear and reload all records.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Insteon: Load All-Link database**。
+6. 输入要加载的 **Entity**。可选地，打开 **Reload** 以清除并重新加载所有记录。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The device to load. Use `all` to load the database of all devices.
+  description: 要加载的设备。使用 `all` 可加载所有设备的数据库。
   required: true
 Reload:
-  description: If turned on, all current records are cleared from memory (this does not affect the device) and reloaded. Otherwise, the existing records are kept and only missing records are added.
+  description: 如果开启，所有当前记录将从内存中清除（这不会影响设备本身）并重新加载。否则，将保留现有记录，仅添加缺失的记录。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `insteon.load_all_link_database`. A basic example looks like this:
+在 YAML 中，此动作写作 `insteon.load_all_link_database`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,21 +52,21 @@ action: |
     entity_id: light.1a2b3c
 {% endexample %}
 
-This loads the All-Link database for the given device into memory.
+这会将指定设备的 All-Link 数据库加载到内存中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The device to load. Use `all` to load the database of all devices.
+    要加载的设备。使用 `all` 可加载所有设备的数据库。
   required: true
   type: string
 reload:
   description: >
-    If set to `true`, all current records are cleared from memory (this does
-    not affect the device) and reloaded. Otherwise, the existing records are
-    kept and only missing records are added.
+    如果设置为 `true`，所有当前记录将从内存中清除（这不会
+    影响设备本身）并重新加载。否则，将保留现有记录，
+    仅添加缺失的记录。
   required: false
   type: boolean
   default: false

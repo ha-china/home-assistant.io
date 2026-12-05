@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Atlantic Cozytouch devices using the Overkiz integration
+description: 使用 Overkiz 集成连接并控制您的 Atlantic Cozytouch 设备
 ha_domain: cozytouch
 ha_release: 2022.2
 ---

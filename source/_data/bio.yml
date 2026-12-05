@@ -52,14 +52,14 @@
 #   image is enough: the small cards get a resized copy automatically.
 
 avatar: /images/favicon-192x192-full.png
-tagline: Open source home automation that puts local control and privacy first.
+tagline: 以本地控制和隐私为先的开源家庭自动化。
 
 sections:
   # Blog posts, newsletter issues and releases in one list, newest first. A pinned
   # post always comes first. Add or remove feeds in `sources`.
   # hero: true shows the first item as a large card with its image on top.
   - type: feed
-    title: Latest
+    title: 最新
     sources: [pinned, blog, newsletter, releases]
     limit: 5
     images: true
@@ -77,16 +77,16 @@ sections:
     # Add anything else to the list here, with `starts` and, if you like,
     # `ends` (see the top of this file).
     insert:
-      - title: "The Open Home Foundation is a platinum sponsor of PyCon HK 2026"
+      - title: "开放之家基金会成为 PyCon HK 2026 的白金赞助商"
         url: https://pycon.hk/2026/en/
         image: /images/bio/2026-11-pycon-hk.webp
-        label: Event
+        label: 活动
         starts: 2026-11-11
         ends: 2026-11-15T16:00:00Z  # end of November 15, Hong Kong time (UTC+8)
-      - title: "The merch store is open!"
+      - title: "周边商店现已开放！"
         url: https://store.openhomefoundation.org
         starts: 2026-10-21
-        label: Announcement        # optional, shown before the date
+        label: 公告        # optional, shown before the date
         image: "https://store.openhomefoundation.org/cdn/shop/files/store-hero-bg.webp"  # optional
     # A scheduled item: it comes in at the top when `starts` passes.
     #  - title: "Community Day is this Saturday"
@@ -108,20 +108,20 @@ sections:
   # Links that always sit under the Latest list. Add a campaign here, and
   # give it `starts` and `ends` to show it only for a while.
   - type: links
-    title: Featured
+    title: 精选
     items:
-      - label: Merch store
+      - label: 周边商店
         url: https://store.openhomefoundation.org
 
   - type: links
-    title: Get started
+    title: 快速上手
     items:
-      - label: Install Home Assistant
+      - label: 安装 Home Assistant
         url: /installation/
         featured: true
-      - label: Documentation
+      - label: 文档
         url: /docs/
-      - label: Community forum
+      - label: 社区论坛
         url: https://community.home-assistant.io/
 
 socials:
@@ -140,14 +140,14 @@ sources:
   # below, so they are labeled "Release" rather than "Blog".
   blog:
     type: posts
-    label: Blog
+    label: 博客
     exclude_category: Release-Notes
 
   # Monthly release notes.
   releases:
     type: posts
     category: Release-Notes
-    label: Release
+    label: 发布
     limit: 1
 
   # The Open Home Foundation newsletter, downloaded before each build by the
@@ -156,7 +156,7 @@ sources:
   newsletter:
     type: data
     file: newsletter_data
-    label: Newsletter
+    label: 通讯
     limit: 1
 
   # Pin something to the top of the Latest list, such as a launch. Remove

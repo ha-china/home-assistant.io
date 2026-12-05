@@ -1,6 +1,6 @@
 ---
 title: Heatit
-description: Connect and control your Heatit Z-Wave devices using the Z-Wave integration
+description: 使用 Z-Wave 集成连接并控制您的 Heatit Z-Wave 设备
 ha_release: 2026.2
 ha_iot_class: Local Push
 ha_categories:
@@ -22,6 +22,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://heatit.com/" %}
 
-## Works with Home Assistant certified devices
+## Works with Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="heatit" %}

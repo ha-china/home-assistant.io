@@ -1,30 +1,30 @@
 ---
-description: Monitor air pollutants and receive alerts from gas, smoke, and carbon monoxide sensors with the Air quality integration in Home Assistant.
+description: 通过 Home Assistant 的空气质量（Air quality）集成监测空气污染物，并接收来自燃气、烟雾和一氧化碳传感器的警报。
 ha_release: 0.85
 ha_domain: air_quality
 ---
 
-The **Air quality** {% term integration %} brings together all the air quality sensors and detectors in your home. It gives you purpose-built triggers and conditions for pollutants like particulate matter (PM2.5, PM10), carbon dioxide (CO2), carbon monoxide (CO), volatile organic compounds (VOCs), ozone, nitrogen dioxide (NO2), radon, and gas or smoke detectors.
+**空气质量（Air quality）**{% term integration %} 将您家中的所有空气质量和检测传感器汇集在一起。它为颗粒物（PM2.5、PM10）、二氧化碳（CO2）、一氧化碳（CO）、挥发性有机化合物（VOCs）、臭氧、二氧化氮（NO2）、氡气以及燃气或烟雾探测器等污染物提供了专用的触发器和条件。
 
-Instead of writing complex template triggers to watch sensor values, you get dedicated triggers that understand pollutant thresholds, unit conversions, and multi-sensor behavior out of the box. Pair them with conditions to build automations that respond intelligently to the air around you.
+您无需编写复杂的模板触发器来监控传感器数值，而是可以直接使用开箱即用的专用触发器，它们能够理解污染物阈值、单位转换以及多传感器行为。将它们与条件搭配使用，即可构建能够智能响应您周围空气的自动化。
 
 {% include integrations/building_block_integration.md %}
 
-## Air quality automation examples
+## 空气质量自动化示例
 
-The real power of this integration is combining triggers and conditions into automations that keep your home healthy without you having to think about it. Here are a few ideas to get you started.
+这个集成的真正强大之处在于将触发器和条件组合成自动化，让您无需费心思考就能保持家中空气健康。以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: ventilate a stuffy bedroom overnight
+### 自动化：夜间为闷热的卧室通风
 
-CO2 builds up in a closed bedroom as you sleep. By the time you notice the air feels stale, the level is already well above 1,000 ppm. This automation turns on the bedroom ventilation fan when CO2 rises above that level.
+睡觉时，关闭的卧室中二氧化碳会不断积聚。当您察觉空气浑浊时，浓度早已远超 1,000 ppm。此自动化会在二氧化碳超过该水平时打开卧室通风风扇。
 
-- **Trigger**: Carbon dioxide level crossed threshold (above 1,000 ppm)
-- **Action**: Turn on fan
-  - **Target**: Bedroom ventilation fan
+- **触发器**：二氧化碳浓度越过阈值（高于 1,000 ppm）
+- **动作**：打开风扇
+  - **目标**：卧室通风风扇
 
-{% details "YAML example for overnight bedroom ventilation" %}
+{% details "夜间卧室通风的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -46,18 +46,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: get an urgent alert when carbon monoxide is detected
+### 自动化：检测到一氧化碳时发送紧急警报
 
-Carbon monoxide is colorless and odorless. You rely entirely on your sensors to know it is there. This automation sends an urgent notification the moment any CO sensor in the house detects carbon monoxide, no matter the time of day.
+一氧化碳无色无味，您完全依赖传感器来发现它的存在。此自动化会在家中任何一氧化碳传感器检测到一氧化碳的那一刻发送紧急通知，无论白天还是夜晚。
 
-- **Trigger**: Carbon monoxide detected
-  - **Target**: All CO sensors (by label)
-  - **Trigger when**: Each
-- **Action**: Send a notification
-  - **Title**: `Carbon monoxide detected`
-  - **Message**: `A carbon monoxide sensor has triggered. Open windows, leave the house, and call emergency services if needed.`
+- **触发器**：检测到一氧化碳
+  - **目标**：所有 CO 传感器（按标签）
+  - **触发时机**：每个
+- **动作**：发送通知
+  - **标题**：`Carbon monoxide detected`
+  - **消息**：`A carbon monoxide sensor has triggered. Open windows, leave the house, and call emergency services if needed.`
 
-{% details "YAML example for a carbon monoxide alert" %}
+{% details "一氧化碳警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -80,15 +80,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: run the air purifier during wildfire season
+### 自动化：山火季节运行空气净化器
 
-When wildfire smoke raises outdoor PM2.5 above a safe level, the last thing you want is to open the windows. This automation starts the air purifier when PM2.5 rises above 25 μg/m³.
+当山火烟雾使室外 PM2.5 超过安全水平时，您最不该做的就是打开窗户。此自动化会在 PM2.5 超过 25 μg/m³ 时启动空气净化器。
 
-- **Trigger**: PM2.5 level crossed threshold (above 25 μg/m³)
-- **Action**: Turn on fan
-  - **Target**: Living room purifier fan
+- **触发器**：PM2.5 浓度越过阈值（高于 25 μg/m³）
+- **动作**：打开风扇
+  - **目标**：客厅净化器风扇
 
-{% details "YAML example for a wildfire-triggered air purifier" %}
+{% details "山火触发空气净化器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -110,20 +110,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: only open the windows if outdoor air is clean
+### 自动化：仅在室外空气清洁时才打开窗户
 
-Before letting fresh air in, check that outdoor pollution is actually low. This automation runs when you press a dashboard button to open the living room covers, but only if PM2.5 is below a safe limit.
+在引入新鲜空气之前，先确认室外污染确实较低。此自动化会在您按下仪表盘按钮打开客厅窗帘时运行，但前提是 PM2.5 低于安全限值。
 
-- **Trigger**: State changed
-  - **Entity**: Open windows helper
-- **Condition**: PM2.5 value
-  - **Target**: Outdoor pm25 sensor
-  - **Threshold type**: Below `15`
-  - **Condition passes if**: Any
-- **Action**: Open cover
-  - **Target**: Living room area
+- **触发器**：状态改变
+  - **实体**：打开窗户辅助元素
+- **条件**：PM2.5 数值
+  - **目标**：室外 pm25 传感器
+  - **阈值类型**：低于 `15`
+  - **条件通过条件**：任意
+- **动作**：打开窗帘
+  - **目标**：客厅区域
 
-{% details "YAML example for pollution-gated window covers" %}
+{% details "污染受限窗帘的 YAML 示例" %}
 
 {% example %}
 automation: |

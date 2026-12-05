@@ -1,23 +1,23 @@
 ---
-description: Information about the device automation plugin.
+description: 有关设备自动化插件的信息。
 ha_release: 0.7
 ha_domain: device_automation
 ---
 
-**Device automation** is a plugin for the automation integration that allows other integrations to provide device-specific triggers, conditions, and actions.
+**设备自动化**（Device automation）是自动化集成的一个插件，允许其他集成提供特定于设备的触发器、条件和动作。
 
-There is no device automation-specific configuration. Instead, device automations are configured as part of regular automations.
+设备自动化没有专门的配置。相反，设备自动化是作为常规自动化的一部分进行配置的。
 
-Device automations are meant to be configured in the UI. For most automations, use the purpose-specific triggers and conditions instead, such as [Door opened](/triggers/door.opened/) or [Light is on](/conditions/light.is_on/). They're easier to set up and to read. Use device automations for things that no other trigger or condition covers, such as button presses on some remotes.
+设备自动化旨在通过 UI 进行配置。对于大多数自动化，请改用用途明确的触发器和条件，例如[门被打开](/triggers/door.opened/)或[灯处于开启状态](/conditions/light.is_on/)。它们更易于设置和阅读。仅当没有其他触发器或条件能覆盖时才使用设备自动化，例如某些遥控器上的按钮按下。
 
-[MQTT device triggers](/integrations/device_trigger.mqtt/) are set up through [MQTT discovery](/integrations/mqtt/#mqtt-discovery).
+[MQTT 设备触发器](/integrations/device_trigger.mqtt/)通过 [MQTT 发现](/integrations/mqtt/#mqtt-discovery)进行设置。
 
-## Device trigger
+## 设备触发器
 
-The [Device trigger](/triggers/device/) starts an automation when something happens to a device, such as a button press on a remote. In most cases, you don't need it. Use a purpose-specific trigger instead, such as [Light turned on](/triggers/light.turned_on/). For more information on the difference, refer to [How the Device trigger differs from other triggers](/triggers/device/#how-the-device-trigger-differs-from-other-triggers).
+[设备触发器](/triggers/device/)会在设备发生某些事情时启动自动化，例如遥控器上的按钮被按下。在大多数情况下，您并不需要它。请改用用途明确的触发器，例如[灯被打开](/triggers/light.turned_on/)。有关区别的更多信息，请参阅[设备触发器与其他触发器的区别](/triggers/device/#how-the-device-trigger-differs-from-other-triggers)。
 
 {% include integrations/conditions.md %}
 
-## Using device automations in YAML
+## 在 YAML 中使用设备自动化
 
-If you need YAML for an automation that is not managed in the UI, create the trigger in the visual automation editor first, then copy the YAML from the trigger. For examples, refer to the [Device trigger](/triggers/device/#more-examples) page.
+如果您需要为未在 UI 中管理的自动化使用 YAML，请先在可视化自动化编辑器中创建触发器，然后从该触发器复制 YAML。有关示例，请参阅[设备触发器](/triggers/device/#more-examples)页面。

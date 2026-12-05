@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate Cisco IOS routers into Home Assistant.
+description: 将 Cisco IOS 路由器集成到 Home Assistant 的说明。
 ha_release: 0.33
 ha_domain: cisco_ios
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-This is a presence detection scanner for [Cisco IOS](https://www.cisco.com/) devices.
+这是一个用于 [Cisco IOS](https://www.cisco.com/) 设备的在线检测扫描器。
 
 {% important %}
-This device tracker needs SSH to be enabled on the router.
+此设备跟踪器需要在路由器上启用 SSH。
 {% endimportant %}
 
-Before using this scanner it is recommended that you lower the ARP cache timeout on your router, as Cisco IOS normally comes with a 4 hour default ARP cache timeout.
+在使用此扫描器之前，建议您降低路由器上的 ARP 缓存超时时间，因为 Cisco IOS 默认的 ARP 缓存超时时间通常为 4 小时。
 
-For example, the following commands will lower the timeout to 2 minutes on Vlan1:
+例如，以下命令可将 Vlan1 上的超时时间降低到 2 分钟：
 
 ```bash
 # 1. use this command to see what Vlan your devices are on
@@ -39,11 +39,11 @@ copy running-config startup-config
 
 {% note %}
 
-If you have a very large number of devices on your VLan (+1000), then you may want to adjust the ARP cache timeout to suit your needs. See [this discussion](https://community.cisco.com/t5/switching/arp-timeout/td-p/839027) to learn more.
+如果您的 VLAN 上有非常多的设备（超过 1000 台），那么您可能需要根据需要调整 ARP 缓存超时时间。详情请参阅[此讨论](https://community.cisco.com/t5/switching/arp-timeout/td-p/839027)。
 
 {% endnote %}
 
-To use this device tracker in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用此设备跟踪器，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -57,32 +57,32 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The IP address of your router, for example, `192.168.1.1`.
+  description: 路由器的 IP 地址，例如 `192.168.1.1`。
   required: true
   type: string
 username:
-  description: The username of a user with administrative privileges.
+  description: 具有管理员权限的用户名。
   required: true
   type: string
 password:
-  description: The password for your given admin account.
+  description: 所给管理员账户的密码。
   required: true
   type: string
 port:
-  description: The SSH port of your router.
+  description: 路由器的 SSH 端口。
   required: false
   type: integer
   default: 22
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。
 
-## How presence detection works
+## 在线检测的工作原理
 
-Home Assistant connects to your router over SSH and reads its ARP table with the `show ip arp` command.
-For each device in the ARP table, it creates a device tracker, identified by the MAC address of the device.
-The integration does not create any other entities.
+Home Assistant 通过 SSH 连接到您的路由器，并使用 `show ip arp` 命令读取其 ARP 表。
+对于 ARP 表中的每个设备，它会创建一个以该设备 MAC 地址标识的设备跟踪器。
+该集成不会创建任何其他实体。
 
-- A device is shown as **Home** when its ARP entry on the router is less than one minute old, and **Away** otherwise.
-- ARP entries without an age, such as the router's own interfaces, are ignored.
-- The router does not provide device names, so each tracker is named after its MAC address.
+- 当设备在路由器上的 ARP 条目不足一分钟时，该设备显示为**在家**（Home），否则显示为**离开**（Away）。
+- 没有时长的 ARP 条目（例如路由器自身的接口）将被忽略。
+- 路由器不提供设备名称，因此每个跟踪器都以其 MAC 地址命名。

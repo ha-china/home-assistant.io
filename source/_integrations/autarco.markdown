@@ -1,71 +1,70 @@
 ---
-description: Instructions on how to integrate Autarco solar system within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Autarco 太阳能系统的说明。
 ha_release: 2024.8
 ha_domain: autarco
 ---
 
-The **Autarco** {% term integration %} allows you to gather data from the cloud API of [Autarco](https://www.autarco.com) and use it in Home Assistant.
+**Autarco** {% term integration %} 允许您从 [Autarco](https://www.autarco.com) 的云端 API 收集数据，并在 Home Assistant 中使用。
 
-Autarco is a Dutch company that provides solar panels, inverters and batteries. They have their own cloud platform where you can monitor the performance of your system.
+Autarco 是一家荷兰公司，提供太阳能电池板、逆变器和电池。他们拥有自己的云平台，您可以在其中监控系统的运行情况。
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
 Email:
-  description: The email address of your Autarco account.
+  description: 您的 Autarco 账户的电子邮箱地址。
 Password:
-  description: The password of your Autarco account.
+  description: 您的 Autarco 账户的密码。
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration will update its information by polling Autarco every
-5 minutes. This ensures the data in Home Assistant is up to date.
+该集成将每 5 分钟轮询一次 Autarco 来更新其信息。这确保了 Home Assistant 中的数据是最新的。
 
-## Actions
+## 动作
 
-This integration does not provide additional actions.
+此集成不提供额外的动作。
 
-## Supported functionality
+## 支持的功能
 
-The Autarco platform mainly provides sensors that you can use in your [energy dashboard](/energy).
+Autarco 平台主要提供传感器，您可以在[能量仪表盘](/energy)中使用它们。
 
-### Solar
+### 太阳能
 
-Gain insight into how much solar energy your site produces.
+了解您的站点产生多少太阳能。
 
-- Power production (W)
-- Energy production today (kWh)
-- Energy production this month (kWh)
-- Energy production total (kWh)
+- 功率产出（W）
+- 今日能量产出（kWh）
+- 本月能量产出（kWh）
+- 总能量产出（kWh）
 
-### Inverters
+### 逆变器
 
-Gain insight into how much energy an inverter produces. The integration will create a device for each inverter linked to your account.
+了解逆变器产生多少能量。该集成会为与您账户关联的每台逆变器创建一个设备。
 
-- AC output power (W)
-- AC output energy total (kWh)
+- 交流输出功率（W）
+- 交流输出总能量（kWh）
 
-### Battery
+### 电池
 
-If you have a battery connected to your system, you can monitor the battery status and see how much energy it charges or discharges.
+如果您的系统连接了电池，您可以监控电池状态，并查看它充放电的能量。
 
-- Power flow (W) - Positive values indicate charging, negative values indicate discharging
-- State of charge (%)
-- Discharged energy today (kWh)
-- Discharged energy this month (kWh)
-- Discharged energy total (kWh)
-- Charged energy today (kWh)
-- Charged energy this month (kWh)
-- Charged energy total (kWh)
+- 功率流向（W）- 正值表示充电，负值表示放电
+- 荷电状态（%）
+- 今日放电能量（kWh）
+- 本月放电能量（kWh）
+- 总放电能量（kWh）
+- 今日充电能量（kWh）
+- 本月充电能量（kWh）
+- 总充电能量（kWh）
 
-## Examples
+## 示例
 
-### Automation: Act when solar production is high
+### 自动化：太阳能产量高时执行操作
 
-This example sends a notification when solar power production remains above 2 kW for two minutes.
+此示例在太阳能功率产出持续高于 2 kW 两分钟时发送通知。
 
 ```yaml
 alias: "Autarco high solar production"
@@ -83,9 +82,9 @@ actions:
       message: "Autarco solar production has remained above 2 kW for two minutes."
 ```
 
-### Automation: Act when battery charge is low
+### 自动化：电池电量低时执行操作
 
-This example sends a notification when the battery state of charge drops below 20%.
+此示例在电池荷电状态低于 20% 时发送通知。
 
 ```yaml
 alias: "Autarco low battery charge"
@@ -101,16 +100,16 @@ actions:
       message: "The Autarco battery state of charge is below 20%."
 ```
 
-## Known limitations
+## 已知限制
 
-The integration does not show data about your self-sufficiency or CO2 savings.
+该集成不显示有关您的自给自足率或 CO2 节省量的数据。
 
-## Troubleshooting
+## 故障排除
 
-There are no commonly known issues with this integration.
+此集成没有常见的已知问题。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,52 +1,52 @@
 ---
-title: "Lost device"
+title: "丢失设备"
 action: icloud.lost_device
 domain: icloud
-description: "Puts an Apple device into Lost Mode."
+description: "将 Apple 设备置于丢失模式。"
 related_actions:
   - icloud.play_sound
   - icloud.display_message
   - icloud.update
 ---
 
-The **Apple iCloud: Lost device** action puts a compatible Apple device into Lost Mode. The device shows a message and a phone number so that whoever finds it can reach you.
+**Apple iCloud: 丢失设备** 动作会将兼容的 Apple 设备置于丢失模式。该设备会显示一条消息和一个电话号码，以便拾到设备的人能够联系到您。
 
-This is useful when a device goes missing and you want to lock it and display a way to contact you.
+当设备丢失时，若您希望将其锁定并显示联系方式，此动作非常有用。
 
 {% include actions/ui_header.md %}
 
-To put a device into Lost Mode from an automation or a script:
+要从自动化或脚本中将设备置于丢失模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Apple iCloud: Lost device**.
-6. Enter the **Account**, the **Device name**, the **Number** to call, and the **Message** to display.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Apple iCloud: 丢失设备**。
+6. 输入 **账户**、**设备名称**、要拨打的 **号码** 以及要显示的 **消息**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Account:
-  description: The Apple Account username (email) the device belongs to.
+账户:
+  description: 设备所属的 Apple 账户用户名（电子邮件）。
   required: true
-Device name:
-  description: The name of the Apple device to set to lost, as it appears in Find My.
+设备名称:
+  description: 要设置为丢失的 Apple 设备名称，与“查找”中显示的名称一致。
   required: true
-Number:
-  description: The phone number to call from the lost device. Include the country code. For example, +33450020100.
+号码:
+  description: 从丢失设备拨打的电话号码。请包含国家/地区代码。例如，+33450020100。
   required: true
-Message:
-  description: The message to display on the lost device.
+消息:
+  description: 在丢失设备上显示的消息。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `icloud.lost_device`. A basic example looks like this:
+在 YAML 中，将此动作称为 `icloud.lost_device`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,29 +58,29 @@ action: |
     message: "Please call me to return this phone."
 {% endexample %}
 
-This puts the device into Lost Mode with the given message and phone number.
+这会将设备置于丢失模式，并显示给定的消息和电话号码。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 account:
   description: >
-    The Apple Account username (email) the device belongs to.
+    设备所属的 Apple 账户用户名（电子邮件）。
   required: true
   type: string
 device_name:
   description: >
-    The name of the Apple device to set to lost, as it appears in Find My.
+    要设置为丢失的 Apple 设备名称，与“查找”中显示的名称一致。
   required: true
   type: string
 number:
   description: >
-    The phone number to call from the lost device. Include the country code. For example, +33450020100.
+    从丢失设备拨打的电话号码。请包含国家/地区代码。例如，+33450020100。
   required: true
   type: string
 message:
   description: >
-    The message to display on the lost device.
+    在丢失设备上显示的消息。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -89,17 +89,17 @@ message:
 
 {% include actions/more_examples.md %}
 
-### Automation: set a tablet to lost when it leaves home
+### 自动化：平板电脑离开家时将其设为丢失
 
-When a device has not been home for a while, put it into Lost Mode with your contact details.
+当设备已有一段时间不在家时，将其置于丢失模式并显示您的联系信息。
 
-- **Trigger**: State changed
-  - **Entity**: Family ipad device tracker
-  - **To**: Away
-  - **For at least**: `01:00:00`
-- **Action**: Apple iCloud: Lost device
+- **触发器**：状态改变
+  - **实体**：家庭 iPad 设备跟踪器
+  - **到**：离家
+  - **持续至少**：`01:00:00`
+- **动作**：Apple iCloud: 丢失设备
 
-{% details "YAML example for setting a device to lost" %}
+{% details "将设备设为丢失的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,8 +1,8 @@
 ---
-title: "Select device"
+title: "选择设备"
 action: hdmi_cec.select_device
 domain: hdmi_cec
-description: "Makes an HDMI-CEC device the active source."
+description: "将某个 HDMI-CEC 设备设为活动信号源。"
 related_actions:
   - hdmi_cec.power_on
   - hdmi_cec.standby
@@ -11,35 +11,35 @@ related_actions:
   - hdmi_cec.volume
 ---
 
-The **HDMI-CEC: Select device** action makes one HDMI-CEC device the active source, so your TV switches to its input. It is the CEC equivalent of pressing the input button on your remote and choosing, for example, your media player or game console.
+**HDMI-CEC：选择设备** 动作会将某个 HDMI-CEC 设备设为活动信号源，从而让电视切换到对应的输入源。它相当于按遥控器上的输入按钮并选择例如你的媒体播放器或游戏主机，只是通过 CEC 实现。
 
-Use it to jump straight to the right input as part of an automation, such as switching the TV to your streaming box when you start a movie.
+你可以利用它在自动化中直接跳转到正确的输入源，例如在开始播放电影时把电视切换到你的流媒体盒子。
 
 {% include actions/ui_header.md %}
 
-To switch to an HDMI-CEC device from an automation or a script:
+要从自动化或脚本切换到某个 HDMI-CEC 设备：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HDMI-CEC: Select device**.
-6. Enter the **Device** you want to make the active source.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开已有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HDMI-CEC：选择设备**。
+6. 输入你想要设为活动信号源的 **设备**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标（target）。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The device to select. Use an entity ID, a physical address, or an alias from your configuration.
+  description: 要选择的设备。可使用实体 ID、物理地址或配置中的别名。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hdmi_cec.select_device`. A basic example looks like this:
+在 YAML 中，请使用 `hdmi_cec.select_device` 引用此动作。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,9 +48,9 @@ action: |
     device: "Chromecast"
 {% endexample %}
 
-This makes the device you name the active source on your TV.
+这会将你指定的设备设为电视上的活动信号源。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device:
@@ -61,24 +61,24 @@ device:
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- You can refer to the device in three ways: by an alias from your `hdmi_cec` configuration (`"Chromecast"`), by an entity ID (`"switch.hdmi_3"`), or by a physical address (`"1.1.0.0"`).
+- 你可以通过三种方式引用设备：使用 `hdmi_cec` 配置中的别名（`"Chromecast"`）、实体 ID（`"switch.hdmi_3"`）或物理地址（`"1.1.0.0"`）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch to the streaming box for movie night
+### 自动化：电影之夜切换到流媒体盒子
 
-When movie night starts, make your streaming box the active source so the TV shows the right input.
+当电影之夜开始时，将你的流媒体盒子设为活动信号源，让电视显示正确的输入源。
 
-- **Trigger**: State changed
-  - **Entity**: Movie night helper
-  - **To**: On
-- **Action**: HDMI-CEC: Select device
+- **触发器**：状态改变
+  - **实体**：电影之夜辅助元素
+  - **变为**：开启
+- **动作**：HDMI-CEC：选择设备
 
-{% details "YAML example for switching to a device" %}
+{% details "切换到设备的 YAML 示例" %}
 
 {% example %}
 automation: |

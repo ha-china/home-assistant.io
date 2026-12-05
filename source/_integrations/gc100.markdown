@@ -1,26 +1,25 @@
 ---
-description: Instructions on how to integrate gc100 with Home Assistant.
+description: 将 gc100 集成到 Home Assistant 的说明。
 ha_release: 0.57
 ha_domain: gc100
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The Global Caché GC-100 can be integrated into Home Assistant. GC-100 is a TCP-controllable
-hardware device which has an array of relays, RS232 serial ports, and flexible ports which can be programmed to be either digital inputs or IR blaster outputs. There are a variety of submodels of the GC-100 which have different amounts of each I/O type.
+Global Caché GC-100 可以集成到 Home Assistant 中。GC-100 是一种可通过 TCP 控制的硬件设备，它带有一组继电器、RS232 串口，以及可编程为数字输入或红外（IR）发射输出的灵活端口。GC-100 有多种子型号，各种 I/O 类型的数量各不相同。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Configuration](#configuration)
-- [Binary sensor](#binary-sensor)
-- [Switch](#switch)
+- [配置](#configuration)
+- [二进制传感器](#binary-sensor)
+- [开关](#switch)
 
-Currently, only relays and ports configured to be digital inputs are supported in Home Assistant. For IR support, please use the [iTach remote platform](/integrations/itach), but note that it will likely not function concurrently on the same GC100 due to limitations in the TCP socket server implementation used by Global Caché.
+目前，Home Assistant 仅支持继电器和配置为数字输入的端口。如需红外支持，请使用 [iTach remote 平台](/integrations/itach)，但请注意，由于 Global Caché 所使用的 TCP 套接字服务器实现的限制，它很可能无法在同一台 GC100 上并发运行。
 
-## Configuration
+## 配置
 
-To enable this device, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此设备，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,19 +30,19 @@ gc100:
 
 {% configuration %}
 host:
-  description: The hostname or IP address of your GC100 device.
+  description: 您的 GC100 设备的主机名或 IP 地址。
   required: true
   type: string
 port:
-  description: The port on which the GC100 is listening.
+  description: GC100 正在监听的端口。
   required: false
   default: 4998
   type: integer
 {% endconfiguration %}
 
-## Binary sensor
+## 二进制传感器
 
-To enable this sensor, you first have to set up [gc100](#configuration), and add the following lines to your{% term "`configuration.yaml`" %} file:
+要启用此传感器，您首先必须设置 [gc100](#configuration)，并将以下几行添加到您的{% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -57,17 +56,17 @@ binary_sensor:
 {% configuration %}
 ports:
   description: >
-    A list of module-address to name mappings in the format `'x:y': name`,
-    where x is module #, y is address.
+    模块地址到名称的映射列表，格式为 `'x:y': name`，
+    其中 x 是模块编号，y 是地址。
   required: true
   type: list
 {% endconfiguration %}
 
-## Switch
+## 开关
 
-This allows you to control and monitor the relay state on your GC100.
+这允许您控制和监控 GC100 上的继电器状态。
 
-To enable this switch, you first have to set up [gc100](#configuration), and add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此开关，您首先必须设置 [gc100](#configuration)，并将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -81,7 +80,7 @@ switch:
 
 {% configuration %}
 ports:
-  description: "A list of module-address to name mappings in the format 'x:y': name, where x is module #, y is address."
+  description: "模块地址到名称的映射列表，格式为 'x:y': name，其中 x 是模块编号，y 是地址。"
   required: true
   type: list
 {% endconfiguration %}

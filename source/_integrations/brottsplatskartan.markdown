@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate brottsplatskartan.se into Home Assistant.
+description: 如何将 brottsplatskartan.se 集成到 Home Assistant 的说明。
 ha_release: 0.85
 ha_domain: brottsplatskartan
 ---
 
-The **Brottsplatskartan** {% term integration %} allows one to track reported incidents occurring in a given area. Incidents include anything reported to [Brottsplatskartan](https://brottsplatskartan.se). The sensor only counts incidents from the current day.
+**Brottsplatskartan** {% term integration %} 集成可用于追踪某一区域内报告的事件。事件包括所有报告给 [Brottsplatskartan](https://brottsplatskartan.se) 的内容。该传感器仅统计当天的事件。
 
 {% include integrations/config_flow.md %}
 
-## Notes
+## 说明
 
-### Area
+### 区域
 
-Brottsplatskartan captures all incidents in a region, for example, Stockholms län. If the area parameter is defined, any latitude and longitude parameters are ignored.
+Brottsplatskartan 会捕获某个地区（例如 Stockholms län）内的所有事件。如果定义了区域（area）参数，则任何经纬度参数都会被忽略。
 
-### Latitude and Longitude
+### 经纬度
 
-The radius is set to 5 km when using latitude and longitude to monitor an area. It's not possible to explicitly set radius to another value.
+使用经纬度监控某个区域时，半径固定为 5 公里。无法显式地将半径设置为其他值。

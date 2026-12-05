@@ -1,45 +1,45 @@
 ---
-title: "Charge"
+title: "充电"
 action: indevolt.charge
 domain: indevolt
-description: "Starts charging an Indevolt battery until the target state of charge is reached."
+description: "开始为 Indevolt 电池充电，直到达到目标荷电状态。"
 related_actions:
   - indevolt.discharge
 ---
 
-Use this action to start charging one or more Indevolt batteries with a set maximum power until the target state of charge is reached. Each device switches to real-time control mode if needed.
+使用此动作可以以设定的最大功率为一个或多个 Indevolt 电池开始充电，直到达到目标荷电状态。如有需要，每台设备会切换到实时控制模式。
 
 {% include actions/ui_header.md %}
 
-To start charging from an automation or a script:
+要从自动化或脚本中开始充电：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Indevolt: Charge**.
-6. Select the Indevolt devices in the **Device(s)** field, then set the **Target SOC** and **Max. power**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Indevolt: Charge**。
+6. 在 **Device(s)** 字段中选择 Indevolt 设备，然后设置 **Target SOC** 和 **Max. power**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you select the Indevolt devices through the **Device(s)** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您需要通过 **Device(s)** 字段选择 Indevolt 设备，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device(s):
-  description: The Indevolt devices to start charging.
+  description: 要开始充电的 Indevolt 设备。
   required: true
 Target SOC:
-  description: The target state of charge, as a percentage. Charging stops when it is reached.
+  description: 目标荷电状态，以百分比表示。达到该值后充电停止。
   required: true
 Max. power:
-  description: The maximum charging power, in watts.
+  description: 最大充电功率，单位为瓦特。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `indevolt.charge`. A basic example looks like this:
+在 YAML 中，此动作写作 `indevolt.charge`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,23 +50,22 @@ action: |
     power: 1000
 {% endexample %}
 
-This charges the battery at up to 1000 watts until it reaches 100%.
+这会以最高 1000 瓦特的功率为电池充电，直到达到 100%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Indevolt devices to start charging.
+  description: 要开始充电的 Indevolt 设备。
   required: true
   type: [string, list]
 target_soc:
   description: >
-    The target state of charge, as a percentage from 0 to 100. Charging stops
-    when it is reached.
+    目标荷电状态，以 0 到 100 的百分比表示。达到该值后充电停止。
   required: true
   type: integer
 power:
-  description: The maximum charging power, in watts, from 0 to 2400.
+  description: 最大充电功率，单位为瓦特，取值范围为 0 到 2400。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -75,12 +74,12 @@ power:
 
 {% include actions/more_examples.md %}
 
-### Automation: charge the battery every morning before the household wakes up
+### 自动化：每天早晨在家中人醒来之前为电池充电
 
-This automation starts charging the battery at 06:00 so it is ready to cover morning consumption from stored energy rather than the grid.
+此自动化在 06:00 开始为电池充电，使其准备好在早晨用储存的电能而非电网电力来满足用电需求。
 
-- **Trigger**: Time: 06:00
-- **Action**: Indevolt: Charge
+- **触发器**：时间：06:00
+- **动作**：Indevolt: Charge
 
 {% details "YAML example for charging battery every morning" %}
 

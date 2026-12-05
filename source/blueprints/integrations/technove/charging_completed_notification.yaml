@@ -1,8 +1,7 @@
 blueprint:
-  name: Notify when TechnoVE charging is complete
+  name: TechnoVE 充电完成时通知
   description: >
-    Send a notification or execute custom actions when your electric vehicle
-    finishes charging on a TechnoVE charging station.
+    当您的电动汽车在 TechnoVE 充电站完成充电时，发送通知或执行自定义操作。
   domain: automation
   author: Moustachauve
   homeassistant:
@@ -10,8 +9,8 @@ blueprint:
 
   input:
     status_sensor:
-      name: TechnoVE status sensor
-      description: Select the TechnoVE status sensor entity to monitor.
+      name: TechnoVE 状态传感器
+      description: 选择要监控的 TechnoVE 状态传感器实体。
       selector:
         entity:
           filter:
@@ -20,9 +19,9 @@ blueprint:
               device_class: enum
 
     actions:
-      name: Actions
+      name: 操作
       description: >
-        The actions to run when charging completes (for example, send a notification).
+        充电完成时要执行的操作（例如，发送通知）。
       default: []
       selector:
         action:

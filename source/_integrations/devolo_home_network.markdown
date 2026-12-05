@@ -1,80 +1,80 @@
 ---
-description: Instructions on how to integrate devolo Home Network devices with Home Assistant.
+description: 将 devolo Home Network 设备与 Home Assistant 集成的说明。
 ha_release: '2021.12'
 ha_domain: devolo_home_network
 ---
 
-The **devolo Home Network** {% term integration %} allows you to monitor and control your [devolo](https://www.devolo.global) PLC network. Depending on the device you add to Home Assistant, different use cases are possible. Roughly you can categorize the devices into Wi-Fi and non-Wi-Fi devices. Non-Wi-Fi devices are more or less limited in monitoring your PLC network. The Wi-Fi devices, however, can help with presence detection and remote control of your guest Wi-Fi. For details, please continue reading about the [entities](#entities) and look at the [supported devices](#supported-devolo-devices).
+**devolo Home Network** {% term integration %}（集成）允许您监控和控制您的 [devolo](https://www.devolo.global) PLC 网络。根据您添加到 Home Assistant 的设备，可以实现不同的用例。大致上，您可以将设备分为 Wi-Fi 设备和非 Wi-Fi 设备。非 Wi-Fi 设备在监控 PLC 网络方面的功能或多或少有所限制。而 Wi-Fi 设备则可以帮助进行在场检测（presence detection）以及远程控制您的访客 Wi-Fi。有关详细信息，请继续阅读[实体](#entities)部分，并查看[支持的设备](#supported-devolo-devices)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 IP address:
-  description: "IP address of your devolo Home Network device. This can be found in the devolo Home Network App on the device dashboard."
+  description: "您的 devolo Home Network 设备的 IP 地址。可以在设备仪表盘上的 devolo Home Network App 中找到。"
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
-Currently, the following entities within Home Assistant are supported.
+目前，Home Assistant 中支持以下实体。
 
-### Binary sensors
+### 二进制传感器
 
-- Device attached to the router
-  - Updates every 5 minutes
-  - Is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because it typically rarely changes
+- 连接到路由器的设备
+  - 每 5 分钟更新一次
+  - [默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它通常很少变化
 
-### Buttons
+### 按钮
 
-- Identify a PLC device by making its LED blink for 2 minutes
-- Start pairing on a PLC device
-- Restart the device
-- Start WPS
+- 通过让 PLC 设备的 LED 闪烁 2 分钟来识别该设备
+- 在 PLC 设备上开始配对
+- 重启设备
+- 启动 WPS
 
-### Images
+### 图像
 
-- QR code of your guest Wi-Fi credentials
-  - Updates every 15 seconds if changes are detected
-  - Is enabled by default
+- 您的访客 Wi-Fi 凭据的二维码
+  - 检测到变化时每 15 秒更新一次
+  - 默认启用
 
-### Presence detection
+### 在场检测
 
-- Detect presence of devices connected to the main or the guest Wi-Fi
-  - Updates every 15 seconds
-  - Automatically adds new devices as disabled entities unless disabled via system option
+- 检测连接到主 Wi-Fi 或访客 Wi-Fi 的设备的在场情况
+  - 每 15 秒更新一次
+  - 自动将新设备添加为禁用的实体，除非通过系统选项禁用此功能
 
-### Sensors
+### 传感器
 
-- Number of connected Wi-Fi clients
-  - Updates every 15 seconds
-  - Is enabled by default
-- Number of neighbored Wi-Fi networks
-  - Updates every 5 minutes
-  - Is disabled by default because it runs quite long
-- Number of PLC devices in the same PLC network
-  - Updates every 5 minutes
-  - Is disabled by default because it typically rarely changes
-- PLC PHY rates
-  - Updates every 5 minutes
-  - PHY rates to/from the device attached to the router are enabled by default. PHY rates between all other devices are disabled by default.
-- Last restart of the device
-  - Updates every 15 seconds
-  - Is disabled by default because it's of lower interest to most users.
+- 已连接的 Wi-Fi 客户端数量
+  - 每 15 秒更新一次
+  - 默认启用
+- 邻近 Wi-Fi 网络的数量
+  - 每 5 分钟更新一次
+  - 默认禁用，因为其运行时间较长
+- 同一 PLC 网络中 PLC 设备的数量
+  - 每 5 分钟更新一次
+  - 默认禁用，因为它通常很少变化
+- PLC PHY 速率
+  - 每 5 分钟更新一次
+  - 与连接到路由器的设备之间的 PHY 速率默认启用。所有其他设备之间的 PHY 速率默认禁用。
+- 设备上次重启时间
+  - 每 15 秒更新一次
+  - 默认禁用，因为对大多数用户来说意义不大。
 
-### Switch
+### 开关
 
-- Turn on/off guest Wi-Fi
-  - Is enabled by default
-- Turn on/off the device LEDs
-  - Is enabled by default
+- 开启/关闭访客 Wi-Fi
+  - 默认启用
+- 开启/关闭设备 LED
+  - 默认启用
 
-### Update
+### 更新
 
-- Update the firmware of a device.
-  - Is enabled by default but will only give a result if regular checks are enabled on the device.
+- 更新设备的固件。
+  - 默认启用，但只有在设备上启用了定期检查时才会给出结果。
 
-## Supported devolo Devices
+## 支持的 devolo 设备
 
-The list of supported devolo devices depends on the device firmware and the device features. The following devices were tested running firmware 5.6.0:
+支持的 devolo 设备列表取决于设备固件和设备功能。以下设备在运行固件 5.6.0 时经过了测试：
 
 - Magic 2 WiFi 6 next
 - Magic 2 WiFi 6
@@ -89,7 +89,7 @@ The list of supported devolo devices depends on the device firmware and the devi
 - dLAN 550+ Wifi
 - dLAN 550 WiFi
 
-Since firmware 7.10 also the following device without Wi-Fi can be used as long as the corresponding entities are supported:
+从固件 7.10 开始，只要支持相应的实体，以下不带 Wi-Fi 的设备也可以使用：
 
 - Magic 2 LAN triple
 - Magic 2 DinRail
@@ -97,21 +97,21 @@ Since firmware 7.10 also the following device without Wi-Fi can be used as long 
 - Magic 1 LAN 1-1
 - Gigabridge
 
-## Known limitations
+## 已知限制
 
-This integration only supports using the API the devolo Home Network App uses. The device website usually offers additional features. However, these features are not available via API and thus cannot be supported until devolo adds them to the API.
+此集成仅支持使用 devolo Home Network App 所使用的 API。设备网站通常提供额外的功能。然而，这些功能无法通过 API 使用，因此在 devolo 将它们添加到 API 之前无法获得支持。
 
-## Troubleshooting
+## 故障排除
 
 ### Gigabridge
 
-The devolo Gigabridge is the only device that comes with a default password. However, it seems that in factory default the password works for the device website but not for the API. If you give the device a new password via the website, it is applied to both and the integration starts working. Even using the same password again works.
+devolo Gigabridge 是唯一带有默认密码的设备。然而，在出厂默认状态下，该密码似乎适用于设备网站，但不适用于 API。如果您通过网站为设备设置新密码，则该密码会同时应用于两者，集成即可开始工作。即使再次使用相同的密码也可以。
 
-## Example automations
+## 自动化示例
 
-### Restart PLC device on loss of pairing
+### 在失去配对时重启 PLC 设备
 
-PLC networks are sometimes flaky. To restore a network's state, it's sometimes a good idea to reboot the PLC device attached to the router if the number of PLC devices is lower than expected. If you apply this automation, keep in mind that devices might be expected on standby. In this example, the expected number of devices is 3.
+PLC 网络有时不太稳定。为了恢复网络的状态，如果 PLC 设备的数量低于预期，有时重启连接到路由器的 PLC 设备是个好主意。如果您应用此自动化，请记住设备可能处于待机状态。在此示例中，预期设备数量为 3。
 
 
 ```yaml
@@ -133,9 +133,9 @@ actions:
 ```
 
 
-### Notify on data rate drop
+### 数据速率下降时通知
 
-Noise on the electric wire can significant disturb PLC data rates. A notification close to a drop can help identify the action that lead to the drop. The following example takes 25% as threshold.
+电线上的噪声会显著干扰 PLC 数据速率。在速率下降附近的通知可以帮助识别导致下降的操作。以下示例以 25% 作为阈值。
 
 
 ```yaml
@@ -164,9 +164,9 @@ actions:
 ```
 
 
-### Enable guest wifi on time basis
+### 按时间段启用访客 Wi-Fi
 
-You might want to expose your guest wifi only during the day but turn it off at night.
+您可能希望只在白天开放访客 Wi-Fi，而在夜间将其关闭。
 
 
 ```yaml
@@ -184,8 +184,8 @@ actions:
 ```
 
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

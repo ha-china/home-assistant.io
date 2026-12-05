@@ -1,108 +1,108 @@
 ---
-description: Instructions on how to integrate BSBLan device into Home Assistant.
+description: 将 BSBLan 设备集成到 Home Assistant 的说明。
 ha_release: '0.110'
 ha_domain: bsblan
 ---
 
-The **BSB-LAN** {% term integration %} integrates [BSB-LAN](https://github.com/fredlcore/BSB-LAN) devices into Home Assistant.
+**BSB-LAN** {% term integration %} 集成可将 [BSB-LAN](https://github.com/fredlcore/BSB-LAN) 设备集成到 Home Assistant 中。
 
-BSBLan is a device that is made by `Frederik Holst` and with the help of many other contributors. The board v3 is designed for an Arduino Due with an Ethernet-Shield for web-based controlling of heating systems such as `Elco Thision`, `Brötje` and similar systems. Also available is an ESP32 version of the board.
+BSBLan 是一款由 `Frederik Holst` 在众多其他贡献者的帮助下制造的设备。v3 版开发板专为 Arduino Due 配合 Ethernet-Shield 设计，用于通过网页控制供暖系统，例如 `Elco Thision`、`Brötje` 及类似系统。此外还有 ESP32 版本的开发板。
 
-It can interface with the heating system over Boiler-System-Bus, Local Process Bus, and <abbr title="Punkt-zu-Punkt Schnittstelle">PPS</abbr>. For more information on which systems it supports, take a look at their [documentation](https://docs.bsb-lan.de).
+它可以通过 Boiler-System-Bus（锅炉系统总线）、Local Process Bus（本地过程总线）以及 <abbr title="Punkt-zu-Punkt Schnittstelle">PPS</abbr>（点对点接口）与供暖系统通信。有关它支持哪些系统的更多信息，请查看其[文档](https://docs.bsb-lan.de)。
 
 {% include integrations/config_flow.md %}
 
-For authentication, HTTP authentication using a username and password or using a passkey is supported. Use either one.
+对于身份验证，支持使用用户名和密码的 HTTP 身份验证，或使用 passkey。请任选其一。
 
-If your heating system exposes more than one heating circuit, Home Assistant discovers the available circuits automatically during setup. The integration creates one main BSB-LAN device for shared entities, and adds each detected heating circuit as its own device, connected through the main BSB-LAN device, so you can control each zone independently.
+如果您的供暖系统包含多个供暖回路，Home Assistant 会在设置过程中自动发现可用的回路。该集成会创建一个用于共享实体的主 BSB-LAN 设备，并将每个检测到的供暖回路添加为独立设备，通过主 BSB-LAN 设备连接，这样您就可以独立控制每个区域。
 
-If your heating system changes later, for example after you enable an extra circuit in the controller, run the integration's reconfigure flow to let Home Assistant discover the updated circuit list.
+如果您的供暖系统之后发生了变化，例如您在控制器中启用了额外的回路，请运行该集成的重新配置流程，让 Home Assistant 发现更新后的回路列表。
 
-## Supported functionality
+## 支持的功能
 
-Depending on your system and the available heating circuits, the following entities are available:
+根据您的系统和可用的供暖回路，以下实体可用：
 
-- Button
-- Climate
-- Diagnostics
-- Number
-- Sensor
-- Water heater
+- 按钮
+- 空调（climate）
+- 诊断
+- 数字（number）
+- 传感器
+- 热水器
 
-### Device structure
+### 设备结构
 
-The integration groups entities by device in Home Assistant:
+该集成在 Home Assistant 中按设备对实体进行分组：
 
-- The main BSB-LAN device contains shared entities, like the **Sync time** button and the outside temperature sensor.
-- Each detected heating circuit appears as its own device, connected through the main BSB-LAN device, with its climate entity and temperature sensor.
-- If your system supports domestic hot water, it can also appear as its own device, connected through the main BSB-LAN device.
+- 主 BSB-LAN 设备包含共享实体，例如**同步时间**按钮和室外温度传感器。
+- 每个检测到的供暖回路都会显示为独立设备，通过主 BSB-LAN 设备连接，并带有其空调实体和温度传感器。
+- 如果您的系统支持生活热水，它也可以显示为独立设备，通过主 BSB-LAN 设备连接。
 
-### Buttons
+### 按钮
 
-- **Sync time**: Synchronizes the BSB-LAN device time with the current Home Assistant time. Use it when your device's time drifts or doesn't match Home Assistant's time.
+- **同步时间**：将 BSB-LAN 设备的时间与当前的 Home Assistant 时间同步。当您设备的时间出现偏差或与 Home Assistant 的时间不一致时，可以使用它。
 
-The **Sync time** button appears under the **Configuration** section of the device page, not on your dashboards by default. You can also trigger the same synchronization programmatically using the `bsblan.sync_time` action, such as in a daily automation.
+**同步时间**按钮显示在设备页面的**配置**部分下，默认不会显示在您的仪表盘上。您也可以通过 `bsblan.sync_time` 动作以编程方式触发相同的同步操作，例如在每日自动化中使用。
 
-### Climate
+### 空调（climate）
 
-- Home Assistant creates one climate entity for each detected heating circuit.
-- These appear in Home Assistant as **Heating circuit 1** and **Heating circuit 2**, depending on what your system exposes.
-- Each heating circuit has its own device, connected through the main BSB-LAN device.
+- Home Assistant 会为每个检测到的供暖回路创建一个空调实体。
+- 它们在 Home Assistant 中显示为**供暖回路 1** 和**供暖回路 2**，具体取决于您的系统提供了哪些回路。
+- 每个供暖回路都有自己的设备，通过主 BSB-LAN 设备连接。
 
-The target temperature is the setpoint the controller uses right now. The mode and preset set which setpoint that is:
+目标温度是控制器当前使用的设定值。模式和预设决定了它是哪个设定值：
 
-- **Auto**: The heating circuit follows its time program. The preset shows whether the comfort or reduced level is in effect.
-- **Heat** with the **Comfort** preset: The heating circuit heats to the comfort setpoint until you change the mode or preset.
-- **Heat** with the **Eco** preset: The heating circuit heats to the reduced setpoint until you change the mode or preset.
-- **Off**: The heating circuit only heats to protect against frost. Selecting a preset switches it to **Heat**.
+- **自动**：供暖回路遵循其时间程序。预设会显示当前生效的是舒适档还是节能档。
+- **制热**并选择**舒适**预设：供暖回路加热到舒适设定值，直到您更改模式或预设。
+- **制热**并选择**节能**预设：供暖回路加热到节能设定值，直到您更改模式或预设。
+- **关闭**：供暖回路仅在防冻保护时加热。选择预设会将其切换为**制热**。
 
-In **Auto** mode, selecting a preset overrides the time program until its next switch point.
+在**自动**模式下，选择预设会覆盖时间程序，直到其下一个切换点。
 
-In **Heat** mode, changing the target temperature changes the comfort setpoint, or the reduced setpoint when the **Eco** preset is active. In **Auto** and **Off** modes, the controller decides the setpoint, so changing the target temperature has no effect. To change the temperatures that **Auto** mode uses, change the [comfort and reduced temperatures](#numbers) of the heating circuit.
+在**制热**模式下，更改目标温度会更改舒适设定值，或者在**节能**预设激活时更改节能设定值。在**自动**和**关闭**模式下，设定值由控制器决定，因此更改目标温度不会产生任何效果。要更改**自动**模式使用的温度，请更改供暖回路的[舒适温度和节能温度](#numbers)。
 
-Presets aren't available for controllers connected over PPS.
+通过 PPS 连接的控制器不支持预设。
 
-### Water heater
+### 热水器
 
-- If your heating system exposes domestic hot water controls, Home Assistant creates a water heater entity for it.
-- The water heater entity has its own device, connected through the main BSB-LAN device.
-- The target temperature is the hot water setpoint the controller uses right now, the nominal or the reduced one depending on its release program. Changing it changes that setpoint.
-- When the water heater is off, the target temperature shows the frost protection setpoint, and changing it does nothing.
+- 如果您的供暖系统提供生活热水控制，Home Assistant 会为其创建一个热水器实体。
+- 热水器实体有自己的设备，通过主 BSB-LAN 设备连接。
+- 目标温度是控制器当前使用的热水设定值，根据其释放程序的不同，可能是标称设定值或节能设定值。更改它会更改该设定值。
+- 当热水器关闭时，目标温度显示防冻保护设定值，更改它不会产生任何效果。
 
-### Numbers
+### 数字（number）
 
-Home Assistant creates number entities for the setpoints of each heating circuit and of the domestic hot water. They appear under the **Configuration** section of the heating circuit or domestic hot water device page.
+Home Assistant 会为每个供暖回路和生活热水的设定值创建数字实体。它们显示在供暖回路或生活热水设备页面的**配置**部分下。
 
-- **Comfort temperature** and **Reduced temperature**: the setpoints a heating circuit uses during the comfort and reduced periods of its time program.
-- **Nominal temperature** and **Reduced temperature**: the setpoints of the domestic hot water.
+- **舒适温度**和**节能温度**：供暖回路在其时间程序的舒适时段和节能时段使用的设定值。
+- **标称温度**和**节能温度**：生活热水的设定值。
 
-You can change a setpoint at any time, even when the controller is not using it right now. The reduced setpoint can't be higher than the comfort or nominal one, so Home Assistant refuses a change that would break this order.
+您可以随时更改设定值，即使控制器当前并未使用它。节能设定值不能高于舒适或标称设定值，因此 Home Assistant 会拒绝会破坏此顺序的更改。
 
-A number entity only appears if your controller exposes that setpoint.
+只有当您的控制器提供该设定值时，才会显示对应的数字实体。
 
-### Sensors
+### 传感器
 
-The following sensors are available, depending on your heating system:
+根据您的供暖系统，以下传感器可用：
 
-- Temperature, one for each heating circuit
-- Outside temperature
-- Total Energy (disabled by default)
+- 温度，每个供暖回路一个
+- 室外温度
+- 总能耗（默认禁用）
 
-To use the **Total Energy** sensor, [enable the entity](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) in Home Assistant.
+要使用**总能耗**传感器，请在 Home Assistant 中[启用该实体](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 {% note %}
-The **Total Energy** sensor is not real-time. It updates in 1 kWh steps, so the value changes only after another 1 kWh has been used.
+**总能耗**传感器不是实时的。它以 1 kWh 为步长更新，因此只有在又消耗了 1 kWh 之后数值才会变化。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-The following examples show how to use the BSB-LAN integration actions in Home Assistant automations.
+以下示例展示了如何在 Home Assistant 自动化中使用 BSB-LAN 集成的动作。
 
-### Setting a weekday and weekend schedule
+### 设置工作日和周末计划
 
-This example sets different schedules for weekdays and weekends. Each day can have multiple time slots.
+此示例为工作日和周末设置不同的计划。每天可以有多个时间段。
 
 ```yaml
 action: bsblan.set_hot_water_schedule
@@ -142,9 +142,9 @@ data:
       end_time: "22:00:00"
 ```
 
-### Seasonal schedule automation
+### 季节性计划自动化
 
-This example automatically adjusts the hot water schedule based on the season.
+此示例根据季节自动调整热水计划。
 
 
 ```yaml
@@ -235,14 +235,14 @@ automation:
 ```
 
 
-For more documentation of the BSBLan device, check the [manual](https://docs.bsb-lan.de).
+有关 BSBLan 设备的更多文档，请查看[手册](https://docs.bsb-lan.de)。
 
-To see a more detailed listing of the reported systems which are successfully used with BSB-LAN, please follow the corresponding link:
+要查看已成功与 BSB-LAN 配合使用的系统的更详细列表，请访问相应的链接：
 
-[Supported heating systems](https://docs.bsb-lan.de/supported_heating_systems.html)
+[支持的供暖系统](https://docs.bsb-lan.de/supported_heating_systems.html)
 
-The integration is tested with the stable firmware version `5.0.16-20250525002819`. A newer firmware version may not work because the API could have changed. For autodiscovery, use the latest release: [release 5.0](https://github.com/fredlcore/bsb-lan/releases/tag/v5.0).
+该集成已使用稳定固件版本 `5.0.16-20250525002819` 进行测试。较新的固件版本可能无法工作，因为 API 可能已发生变化。对于自动发现，请使用最新版本：[release 5.0](https://github.com/fredlcore/bsb-lan/releases/tag/v5.0)。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the BSB-LAN device every 12 seconds for state and sensor values, and every 5 minutes for the domestic hot water settings. Each schedule is read at startup and again after Home Assistant writes that schedule.
+该集成每 12 秒{% term polling 轮询 %}一次 BSB-LAN 设备以获取状态和传感器数值，每 5 分钟轮询一次生活热水设置。每个计划在启动时读取一次，并在 Home Assistant 写入该计划后再次读取。

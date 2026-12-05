@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Gaggenau devices using the Home Connect integration
+description: 使用 Home Connect 集成连接并控制您的 Gaggenau 设备
 ha_release: '0.110'
 ha_domain: gaggenau
 ---

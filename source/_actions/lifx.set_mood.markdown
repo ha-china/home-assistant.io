@@ -1,8 +1,8 @@
 ---
-title: "Set mood"
+title: "设置氛围"
 action: lifx.set_mood
 domain: lifx
-description: "Sets the mood on one or more LIFX lights by applying a Mood the way the LIFX app does."
+description: "通过以 LIFX 应用的方式应用一个氛围（Mood），为一只或多只 LIFX 灯设置氛围。"
 related_actions:
   - lifx.paint_theme
   - lifx.effect_morph
@@ -10,36 +10,36 @@ related_actions:
   - lifx.effect_stop
 ---
 
-Use this action to apply one of the LIFX app's Moods to one or more LIFX lights. A Mood is a named set of colors, and this action lays it out on each kind of light the same way the LIFX app does. The lights keep their current brightness, so a Mood changes the colors of a room without making it brighter or darker.
+使用此动作将 LIFX 应用的某个氛围（Mood）应用到一只或多只 LIFX 灯上。氛围是一组命名的颜色，此动作会按照 LIFX 应用的方式将它们布置到每种灯上。灯会保持当前的亮度，因此氛围只会改变房间的颜色，而不会让房间变亮或变暗。
 
-When you target several lights in one call, they are treated as one group, as they are in the LIFX app. Bulbs with a single color share the Mood's colors out between them, instead of each one picking a color at random. The lights are turned on only if every target is off.
+当你在一次调用中针对多只灯时，它们会被视为一个组，就像在 LIFX 应用中一样。单色灯泡会共同分享氛围中的颜色，而不是每只灯随机挑选一种颜色。只有当所有目标灯都处于关闭状态时，才会将它们打开。
 
-If you want Home Assistant's own arrangement of a theme instead, with a transition and a choice of whether to turn the lights on, use the [Paint theme](/actions/lifx.paint_theme/) action.
+如果你想要 Home Assistant 自己的主题布置方式，包括过渡效果以及是否打开灯的选项，请使用[绘制主题](/actions/lifx.paint_theme/)动作。
 
 {% include actions/ui_header.md %}
 
-To apply a Mood from an automation or a script:
+要从自动化或脚本中应用一个氛围：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Set mood**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Pick a value in **Mood**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Set mood**。
+6. 选择你想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择你的 LIFX 灯所在的区域（例如客厅或卧室）。你也可以选择楼层、设备、特定实体或标签。
+7. 在 **Mood** 中选择一个值。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Mood:
-  description: The Mood to apply. The list shows each one as its category and name, such as **Moods > Dream**.
+  description: 要应用的氛围。列表会按类别和名称显示每个氛围，例如 **Moods > Dream**。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.set_mood`. A basic example looks like this:
+在 YAML 中，此动作写作 `lifx.set_mood`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,45 +50,45 @@ action: |
     mood: dream
 {% endexample %}
 
-This applies the `dream` Mood across the living room lights.
+这会将 `dream` 氛围应用到客厅的灯上。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mood:
-  description: The Mood to apply. Any of the [available themes](/integrations/lifx/#themes) is accepted, including a renamed one, which applies the Mood it became.
+  description: 要应用的氛围。接受任何[可用主题](/integrations/lifx/#themes)，包括已重命名的主题，此时会应用它所对应的氛围。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Available Moods
+## 可用氛围
 
-Every theme the integration knows can be applied as a Mood. The [Themes](/integrations/lifx/#themes) section of the LIFX integration page lists them by category. The **Moods** category holds the ones the LIFX app shows under Moods.
+集成所知的每个主题都可以作为氛围应用。LIFX 集成页面的[主题](/integrations/lifx/#themes)部分按类别列出了它们。**Moods** 类别包含 LIFX 应用在 Moods 下显示的那些氛围。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 需要了解的信息
 
-- This action works with every LIFX color light. White-only lights are skipped. When you target lights by entity and none of them is a LIFX light, the action fails with the message "The targets of action lifx.set_mood include no LIFX light". When you target an area, floor, device, or label that holds no LIFX light, nothing happens and no error is returned.
-- A Mood always covers the whole light. The separate uplight, downlight, front, and back entities of a LIFX Ceiling or Mirror can't be targeted: target the light itself instead.
-- On multizone and matrix lights, the **Mood** select shows the Mood afterwards, for as long as the light still shows it. Any change to the light, including a brightness change, clears it.
-- Applying a Mood paints a still set of colors, so there is usually nothing to stop afterwards. The exception is a light already running an effect that animates Moods, as the LIFX app does:
-  - On a multizone light running the [Move effect](/actions/lifx.effect_move/), the Mood is painted and Move carries on with it, moving forward at the LIFX app's speed. The **Mood** select shows unknown while Move runs.
-  - On a matrix light running the [Morph effect](/actions/lifx.effect_morph/), the Mood is animated the way the LIFX app animates it, and the **Mood** select shows the Mood.
-  - To stop the animation, use the [Stop effect](/actions/lifx.effect_stop/) action.
+- 此动作适用于所有 LIFX 彩色灯。仅白色的灯会被跳过。当你按实体针对灯进行操作，而其中没有 LIFX 灯时，动作会失败并显示消息 "The targets of action lifx.set_mood include no LIFX light"。当你针对的某个区域、楼层、设备或标签中不包含 LIFX 灯时，则什么都不会发生，也不会返回错误。
+- 氛围总是覆盖整只灯。LIFX Ceiling 或 Mirror 的独立上射灯、下射灯、前灯和后灯实体无法被单独针对：请改为针对灯本身。
+- 在多区域和矩阵灯上，**Mood** 选择器会在之后显示该氛围，只要灯仍在显示它。对灯的任何更改（包括亮度更改）都会将其清除。
+- 应用氛围会绘制一组静态的颜色，因此通常之后无需停止任何内容。例外情况是灯已经在运行动画化氛围的效果，就像 LIFX 应用那样：
+  - 在运行[移动效果](/actions/lifx.effect_move/)的多区域灯上，氛围会被绘制，并且移动效果会继续使用它，以 LIFX 应用的速度向前移动。在移动效果运行期间，**Mood** 选择器显示为未知。
+  - 在运行[变形效果](/actions/lifx.effect_morph/)的矩阵灯上，氛围会按照 LIFX 应用的方式进行动画化，并且 **Mood** 选择器会显示该氛围。
+  - 要停止动画，请使用[停止效果](/actions/lifx.effect_stop/)动作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: apply a Mood in the living room at sunset
+### 自动化：日落时在客厅应用氛围
 
-When the sun sets, apply the `warming` Mood to the living room lights, so the room shifts to an evening look at the brightness it already has.
+当太阳落山时，将 `warming` 氛围应用到客厅的灯上，让房间在保持现有亮度的情况下切换到夜晚的外观。
 
-- **Trigger**: Sunset
-- **Action**: Set mood
-  - **Target**: Living room (`light.living_room`)
-  - **Mood**: Moods > Warming
+- **触发器**：日落
+- **动作**：Set mood
+  - **目标**：客厅（`light.living_room`）
+  - **Mood**：Moods > Warming
 
 {% example %}
 automation: |
@@ -103,15 +103,15 @@ automation: |
         mood: warming
 {% endexample %}
 
-### Automation: wind the bedroom down at bedtime
+### 自动化：就寝时让卧室安静下来
 
-At 21:30, apply the `sleepy` Mood to every LIFX light in the bedroom. The bedside bulbs and the strip are treated as one group, so the bulbs share the Mood's colors out between them instead of each showing the same one.
+在 21:30，将 `sleepy` 氛围应用到卧室中的所有 LIFX 灯。床头灯泡和灯带被视为一个组，因此灯泡会共同分享氛围中的颜色，而不是每只灯都显示相同的颜色。
 
-- **Trigger**: Time
-  - **At**: 21:30
-- **Action**: Set mood
-  - **Target**: Bedroom area
-  - **Mood**: Moods > Sleepy
+- **触发器**：时间
+  - **At**：21:30
+- **动作**：Set mood
+  - **目标**：卧室区域
+  - **Mood**：Moods > Sleepy
 
 {% example %}
 automation: |

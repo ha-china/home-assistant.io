@@ -1,47 +1,47 @@
 ---
-description: Instructions on how to set up Fan devices within Home Assistant.
+description: 在 Home Assistant 中设置风扇设备的说明。
 ha_release: 0.27
 ha_domain: fan
 ---
 
-The **Fan** {% term integration %} allows you to control and monitor fan devices.
+**风扇**（Fan）{% term integration %} 允许您控制和监测风扇设备。
 
 {% include integrations/building_block_integration.md %}
 
-## Fan states
+## 风扇状态
 
-A fan entity can have the following states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+风扇实体（entity）可以具有以下状态。每一项都显示了您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化（automation），请使用存储的状态。
 
-- **On** (`on`): The fan is turned on.
-- **Off** (`off`): The fan is turned off.
+- **开启**（`on`）：风扇已打开。
+- **关闭**（`off`）：风扇已关闭。
 
-In addition, the entity can have the following states:
+此外，该实体还可能具有以下状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## Supported functionality
+## 支持的功能
 
-The **Fan** integration provides fan entities with these common features:
+**风扇**集成为风扇实体提供了以下常见功能：
 
-- Turning a fan on and off.
-- Setting the speed as a percentage.
-- Setting a preset mode.
-- Turning oscillation on or off.
-- Changing the rotation direction.
-- Increasing or decreasing the speed in steps.
+- 打开和关闭风扇。
+- 以百分比设置风速。
+- 设置预设模式。
+- 打开或关闭摆动。
+- 更改旋转方向。
+- 按档位增加或降低风速。
 
-Not every fan supports every action. The actions available for a specific fan depend on the features exposed by that device.
+并非每个风扇都支持所有操作。特定风扇可用的操作取决于该设备所暴露的功能。
 
 {% include integrations/triggers_conditions_actions.md %}
 
-## Fan automation examples
+## 风扇自动化示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Turn on the bedroom fan at bedtime
+### 自动化：就寝时打开卧室风扇
 
-Start the bedroom fan automatically when you usually go to bed.
+在您通常就寝的时间自动打开卧室风扇。
 
 ```yaml
 automation:
@@ -55,9 +55,9 @@ automation:
           entity_id: fan.bedroom
 ```
 
-### Automation: Notify when the bathroom fan has been left on
+### 自动化：浴室风扇未关闭时通知
 
-If the bathroom fan has been running for a while, send a reminder to turn it off after the room has cleared.
+如果浴室风扇已运行一段时间，在房间无人后发送提醒以将其关闭。
 
 ```yaml
 automation:

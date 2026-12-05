@@ -1,44 +1,44 @@
 ---
-title: "Pause all watering"
+title: "暂停所有浇水"
 action: rainmachine.pause_watering
 domain: rainmachine
-description: "Pauses all watering activities for a number of seconds."
+description: "暂停所有浇水活动若干秒。"
 related_actions:
   - rainmachine.unpause_watering
   - rainmachine.stop_all
   - rainmachine.restrict_watering
 ---
 
-The **RainMachine: Pause all watering** action pauses every watering activity on a RainMachine controller for a set number of seconds. When the pause ends, the previous watering activities resume on their own.
+**RainMachine: Pause all watering** 动作会暂停 RainMachine 控制器上的所有浇水活动，持续设定的秒数。暂停结束后，之前的浇水活动会自动恢复。
 
-This is useful for short interruptions, like pausing the sprinklers while you are in the garden, without changing the underlying schedule.
+这适用于短暂的中断，例如您在花园里时暂停洒水器，而无需更改底层的时间表。
 
 {% include actions/ui_header.md %}
 
-To pause watering from an automation or a script:
+要从自动化或脚本中暂停浇水：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **RainMachine: Pause all watering**.
-6. Select the **Controller** and enter the **Duration** (in seconds) to pause.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **RainMachine: Pause all watering**。
+6. 选择 **Controller** 并输入暂停的 **Duration**（以秒为单位）。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Controller:
-  description: The controller whose watering activities should be paused.
+  description: 要暂停其浇水活动的控制器。
   required: true
 Duration:
-  description: The amount of time, in seconds, to pause watering.
+  description: 暂停浇水的时长，以秒为单位。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rainmachine.pause_watering`. A basic example looks like this:
+在 YAML 中，此动作写作 `rainmachine.pause_watering`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,24 +48,24 @@ action: |
     seconds: 600
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The controller whose watering activities should be paused.
+    要暂停其浇水活动的控制器。
   required: true
   type: string
 seconds:
   description: >
-    The amount of time, in seconds, to pause watering.
+    暂停浇水的时长，以秒为单位。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A controller can be paused for a maximum of 12 hours (43200 seconds).
+- 控制器最多可暂停 12 小时（43200 秒）。
 
 {% include actions/try_it.md %}
 

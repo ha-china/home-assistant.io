@@ -1,67 +1,67 @@
 ---
-description: Instructions on how to integrate the Actron Air A/C controller into Home Assistant.
+description: 如何将 Actron Air 空调控制器集成到 Home Assistant 的说明。
 ha_release: 2025.11
 ha_domain: actron_air
 ---
 
-The **Actron Air** {% term integration %} allows you to control [Actron Air](https://www.actronair.com.au/) Air Conditioning controllers into Home Assistant.
+**Actron Air** {% term integration %} 允许你将 [Actron Air](https://www.actronair.com.au/) 空调控制器接入 Home Assistant 进行控制。
 
-## Prerequisites
+## 前提条件
 
-You must have an **Actron Air** air conditioner with the Neo or Que controller, an active internet connection, and be registered to an email address.
+你必须拥有一台配备 Neo 或 Que 控制器的 **Actron Air** 空调，具有可用的互联网连接，并且已使用电子邮件地址注册。
 
-## Supported devices
+## 支持的设备
 
-This integration supports the Actron Air Neo and Que controllers.
+此集成支持 Actron Air Neo 和 Que 控制器。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensor
+### 二元传感器
 
-The integration adds the **Clean Filter** and **Defrost Mode** binary sensors to your Actron Air air conditioner.
+该集成会为你的 Actron Air 空调添加 **清洁滤网** 和 **除霜模式** 二元传感器。
 
-### Climate
+### 气候
 
-The integration will create a climate entity for the main air conditioning system found and for each zone. The main air conditioner unit will be reflected based on the name in the Actron Air app. You can set the temperature, operation mode, and fan speed through this entity.
+该集成会为主空调系统以及每个区域创建一个气候实体。主空调机组将根据 Actron Air 应用中的名称进行显示。你可以通过此实体设置温度、运行模式和风速。
 
-Each zone will be reflected as a separate climate entity. You can set the temperature and operation mode per zone (if supported by your air conditioner).
+每个区域将显示为单独的气候实体。你可以按区域设置温度和运行模式（如果你的空调支持）。
 
-### Cover
+### 遮盖
 
-The integration creates a cover entity for each zone to report the damper position (open percentage).
+该集成会为每个区域创建一个遮盖实体，用于报告风阀位置（开启百分比）。
 
 {% note %}
 
-These entities are read-only. The Actron Air API does not support manually controlling the damper opening.
+这些实体为只读。Actron Air API 不支持手动控制风阀开启。
 
 {% endnote %}
-### Sensor
+### 传感器
 
-The integration will add the following sensors to Home Assistant for your air conditioner:
+该集成会将以下传感器添加到 Home Assistant，用于你的空调：
 
-- Compressor capacity
-- Compressor chasing temperature
-- Compressor live temperature
-- Compressor mode
-- Compressor power
-- Compressor speed
-- Fan speed
-- Outdoor temperature
+- 压缩机容量
+- 压缩机追踪温度
+- 压缩机实时温度
+- 压缩机模式
+- 压缩机功率
+- 压缩机转速
+- 风速
+- 室外温度
 
-The integration will add the following sensors for each peripheral connected to your air conditioner:
+该集成会为连接到空调的每个外设添加以下传感器：
 
-- Battery level
-- Humidity
-- Temperature
+- 电池电量
+- 湿度
+- 温度
 
-### Switch
+### 开关
 
-The integration will add the **Away mode**, **Continuous fan**, **Quiet mode**, and **Turbo mode** (if supported) switches to your Actron Air air conditioner.
+该集成会将 **外出模式**、**持续送风**、**静音模式** 和 **强劲模式**（如果支持）开关添加到你的 Actron Air 空调。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

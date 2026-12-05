@@ -1,50 +1,50 @@
 ---
-title: "Output absolute brightness"
+title: "输出绝对亮度"
 action: lcn.output_abs
 domain: lcn
-description: "Sets absolute brightness of output port in percent."
+description: "以百分比设置输出端口的绝对亮度。"
 related_actions:
   - lcn.output_rel
   - lcn.output_toggle
   - lcn.pck
 ---
 
-This action sets the brightness of an output port on an LCN module to a fixed percentage. Use it to drive a dimmable output directly, for example to set a light to exactly 60%.
+此动作将 LCN 模块上某个输出端口的亮度设置为固定百分比。可用它直接驱动可调光输出，例如将灯光精确设置为 60%。
 
 {% include actions/ui_header.md %}
 
-To set the absolute brightness of an output port from an automation or a script:
+要从自动化或脚本中设置输出端口的绝对亮度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Output absolute brightness**.
-6. Select the LCN module or group in the **Device** field, choose the **Output** port, and set the **Brightness**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LCN: Output absolute brightness**。
+6. 在 **Device** 字段中选择 LCN 模块或组，选择 **Output** 端口，并设置 **Brightness**。
+7. 选择 **Save**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标（target）。你需要通过 **Device** 字段选择 LCN 模块或组。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 要发送命令到的 LCN 模块或组。
   required: true
 Output:
-  description: "The output port of the module. One of: `output1`, `output2`, `output3`, `output4`."
+  description: "模块的输出端口。以下之一：`output1`、`output2`、`output3`、`output4`。"
   required: true
 Brightness:
-  description: The absolute brightness in percent, from 0 to 100.
+  description: 绝对亮度，以百分比表示，范围为 0 到 100。
   required: true
 Transition:
-  description: The transition (ramp) time in seconds, from 0 to 486.
+  description: 过渡（渐变）时间，以秒为单位，范围为 0 到 486。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.output_abs`. A basic example looks like this:
+在 YAML 中，请将此动作称为 `lcn.output_abs`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,29 +55,29 @@ action: |
     brightness: 100
 {% endexample %}
 
-This sets output port 1 of the selected module to full brightness.
+这会将所选模块的输出端口 1 设置为全亮度。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或组的设备 ID。
   required: true
   type: string
 output:
   description: >
-    The output port of the module. See [Ports](/integrations/lcn/#ports).
+    模块的输出端口。请参阅 [端口](/integrations/lcn/#ports)。
   required: true
   type: string
 brightness:
   description: >
-    The absolute brightness in percent, from 0 to 100.
+    绝对亮度，以百分比表示，范围为 0 到 100。
   required: true
   type: integer
 transition:
   description: >
-    The transition (ramp) time in seconds, from 0 to 486.
+    过渡（渐变）时间，以秒为单位，范围为 0 到 486。
   required: false
   default: 0
   type: float

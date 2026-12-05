@@ -1,48 +1,48 @@
 ---
-title: "Lock regulator"
+title: "锁定调节器"
 action: lcn.lock_regulator
 domain: lcn
-description: "Locks a regulator setpoint."
+description: "锁定调节器的设定值。"
 related_actions:
   - lcn.var_abs
   - lcn.var_rel
   - lcn.var_reset
 ---
 
-This action locks or unlocks a regulator setpoint on an LCN module. While a setpoint is locked, its value cannot be changed by the regulator.
+此动作用于锁定或解锁 LCN 模块上的调节器设定值。当设定值被锁定时，调节器无法更改其数值。
 
 {% include actions/ui_header.md %}
 
-To lock or unlock a regulator setpoint from an automation or a script:
+要在自动化或脚本中锁定或解锁调节器设定值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Lock regulator**.
-6. Select the LCN module or group in the **Device** field, choose the **Setpoint**.
-7. _Optional_: In **State**, select the state of the lock.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **LCN: Lock regulator**。
+6. 在 **设备** 字段中选择 LCN 模块或分组，然后选择 **设定值**。
+7. _可选_：在 **状态** 中选择锁定的状态。
+8. 选择 **保存**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标。您需要通过 **设备** 字段来选择 LCN 模块或分组。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 接收命令的 LCN 模块或分组。
   required: true
 Setpoint:
-  description: The setpoint name.
+  description: 设定值名称。
   required: true
 State:
-  description: Whether the setpoint should be locked. Defaults to off (unlocked).
+  description: 设定值是否应被锁定。默认为关闭（未锁定）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.lock_regulator`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lcn.lock_regulator`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,26 +53,26 @@ action: |
     state: true
 {% endexample %}
 
-This locks the first regulator setpoint of the selected module.
+这将锁定所选模块的第一个调节器设定值。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 setpoint:
   description: >
-    The setpoint name. See
-    [Variables and units](/integrations/lcn/#variables-and-units).
+    设定值名称。请参阅
+    [变量与单位](/integrations/lcn/#variables-and-units)。
   required: true
   type: string
 state:
   description: >
-    Whether the setpoint should be locked. If not provided, it is assumed to
-    be `false`.
+    设定值是否应被锁定。如果未提供，则默认为
+    `false`。
   required: false
   default: false
   type: boolean

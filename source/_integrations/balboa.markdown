@@ -1,52 +1,52 @@
 ---
-description: Instructions on how to integrate Balboa Spa WiFi within Home Assistant.
+description: 如何在 Home Assistant 中集成 Balboa Spa WiFi 的说明。
 ha_release: 2021.12
 ha_domain: balboa
 ---
 
-The **Balboa Spa Client** {% term integration %} adds support for [Balboa](https://www.balboawatergroup.com/) Spa WiFi Modules to be used within Home Assistant.
+**Balboa Spa Client** {% term integration %} 集成让 [Balboa](https://www.balboawatergroup.com/) Spa WiFi 模块可以在 Home Assistant 中使用。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- Binary sensor (Filter cycles and circulation pumps)
-- Climate
-- Event (Last known fault, if any)
-- Fan (Pumps/Jets)
-- Light
-- Select (Low/high temperature range)
-- Switch (Enable/disable filter cycle 2)
-- Time (Set filter cycle start/end times)
+- 二进制传感器（过滤循环和循环泵）
+- Climate（温控）
+- 事件（最近一次已知故障，如有）
+- 风扇（泵/喷嘴）
+- 灯
+- 选择（低温/高温范围）
+- 开关（启用/禁用过滤循环 2）
+- 时间（设置过滤循环开始/结束时间）
 
-## Compatible hardware
+## 兼容硬件
 
-Balboa Spa Client integration support local control of hot tub spas equipped with a Balboa BP system and a bwa™ Wi-Fi Module (50350).
+Balboa Spa Client 集成支持对配备 Balboa BP 系统和 bwa™ Wi-Fi 模块（50350）的热水浴缸进行本地控制。
 
-Balboa Spa Client integration is not compatible with ControlMySpa™ cloud API used by Balboa ControlMySpa Gateway Ultra (59303).
+Balboa Spa Client 集成不兼容 Balboa ControlMySpa Gateway Ultra（59303）所使用的 ControlMySpa™ 云 API。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 host:
-  description: "Hostname or IP address of your Balboa Spa Wifi Device, for example `192.168.1.58`."
+  description: "Balboa Spa WiFi 设备的主机名或 IP 地址，例如 `192.168.1.58`。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 sync_time:
-  description: Sync the Spa's internal clock with Home Assistant daily
+  description: 每天将 Spa 的内部时钟与 Home Assistant 同步
 {% endconfiguration_basic %}
 
-## Known limitations
+## 已知限制
 
-- The WiFi Module is a direct connection to the control panel of the spa. Certain combinations of settings are not possible due to limitations of the spa.
-- Turning on certain pumps, depending on the spa configuration, may cause other pumps to come online as well.
-- The spa WiFi Module will need to be configured initially by the phone app to authenticate and get an IP on your network.
-- The WiFi Module will automatically disconnect from Home Assistant periodically, and then be automatically reconnected. The disconnect is built-in to the hardware.
+- WiFi 模块是直接连接到 Spa 的控制面板。由于 Spa 本身的限制，某些设置组合无法实现。
+- 开启某些泵时，取决于 Spa 的配置，可能会导致其他泵也随之启动。
+- Spa WiFi 模块需要先通过手机应用进行初始配置，以完成身份验证并在您的网络中获取 IP 地址。
+- WiFi 模块会定期自动断开与 Home Assistant 的连接，然后自动重新连接。这种断开是硬件内置的行为。
 
-## Debugging integration
+## 调试集成
 
-If you have problems with Balboa or the integration you can add debug prints to the log.
+如果您在使用 Balboa 或该集成时遇到问题，可以在日志中添加调试输出。
 
 ```yaml
 logger:

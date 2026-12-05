@@ -1,39 +1,39 @@
 ---
-title: "Get datapoints"
+title: "获取数据点"
 action: myuplink.get_datapoints
 domain: myuplink
-description: "Gets datapoints from a myUplink appliance."
+description: "从 myUplink 设备获取数据点。"
 ---
 
-Use this action to get a list of datapoints fromn a myUplink heatpump. The action allows getting arbitrary datapoints that are available in the API output irrespective of being filtered out by the integration or not. The exact format for such datapoints is not documented by myUplink but the meaning of keys and values can often be deduced from the output of the action.
+使用此动作从 myUplink 热泵获取数据点列表。该动作允许获取 API 输出中可用的任意数据点，无论其是否被集成过滤掉。myUplink 并未记录这些数据点的确切格式，但通常可以从该动作的输出中推断出键和值的含义。
 
-This action does not change any settings on the heatpump.
+此动作不会更改热泵上的任何设置。
 
 {% include actions/ui_header.md %}
 
-To get a list of datapoints from an automation or a script:
+要从自动化或脚本中获取数据点列表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for the action **myuplink: Get datapoints** and select it.
-6. Select the appliance in the **Device** field and add one or more **Datapoint IDs**.
-7. In the **Response variable** field, enter a name to store the data in, such as `datapoints`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索动作 **myuplink: Get datapoints** 并选择它。
+6. 在 **设备** 字段中选择设备，并添加一个或多个 **数据点 ID**。
+7. 在 **响应变量** 字段中，输入一个用于存储数据的名称，例如 `datapoints`。
+8. 选择 **保存**。
 
-## Options in the UI
+## 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The myuplink appliance to set the datapoint on.
+  description: 要设置数据点的 myuplink 设备。
 Datapoints:
-  description: A list of the datapoints to get. To find the ID, fetch a diagnostics download and find the appropriate datapoint_id.
+  description: 要获取的数据点列表。要查找 ID，请下载诊断信息并找到相应的 datapoint_id。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `myuplink.get_datapoints`. A basic example looks like this:
+在 YAML 中，此动作引用为 `myuplink.get_datapoints`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,20 +46,20 @@ action: |
   response_variable: datapoints
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the myuplink appliance to get the datapoints from.
+  description: 要从中获取数据点的 myuplink 设备的 ID。
   required: true
   type: string
 datapoints:
-  description: The list of the datapoints to get. To find the ID, fetch a diagnostics download and find the appropriate datapoint_id.
+  description: 要获取的数据点列表。要查找 ID，请下载诊断信息并找到相应的 datapoint_id。
   required: true
   type: list
 {% endoptions_yaml %}
 
-This action does not support targets. Select the appliance through the **Device** field.
+此动作不支持目标。请通过 **设备** 字段选择设备。
 
 {% include actions/try_it.md %}
 

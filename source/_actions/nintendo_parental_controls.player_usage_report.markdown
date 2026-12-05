@@ -1,45 +1,45 @@
 ---
-title: "Get player usage report"
+title: "获取玩家使用报告"
 action: nintendo_parental_controls.player_usage_report
 domain: nintendo_parental_controls
-description: "Get today's application usage details for one player on a device."
+description: "获取设备上某位玩家当天的应用程序使用详情。"
 related_actions:
   - nintendo_parental_controls.device_usage_report
   - nintendo_parental_controls.player_usage_report
 ---
 
-The **Nintendo Switch parental controls: Get player usage report** action retrieves which Nintendo applications one player has used today on a specified Nintendo Switch device, and for how long.
+**Nintendo Switch 家长控制：获取玩家使用报告**动作会检索某位玩家当天在指定的 Nintendo Switch 设备上使用了哪些 Nintendo 应用程序，以及使用了多长时间。
 
-This action returns response data containing the player's application usage. To get the usage of every player on the device at once, use [Get device usage report](/actions/nintendo_parental_controls.device_usage_report/).
+此动作会返回包含该玩家应用程序使用情况的响应数据。要一次性获取设备上所有玩家的使用情况，请使用[获取设备使用报告](/actions/nintendo_parental_controls.device_usage_report/)。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. Instead, you select the Nintendo Switch through the **Device** option and the player through the **Player** option.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、实体或标签。而是通过**设备**选项选择 Nintendo Switch，并通过**玩家**选项选择玩家。
 
 {% include actions/ui_header.md %}
 
-To retrieve a player usage report from an automation or a script:
+要在自动化或脚本中检索玩家使用报告：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Nintendo Switch parental controls: Get player usage report**.
-6. Choose the **Device**.
-7. Under **Player**, choose the player's screen time sensor, for example **Alex used screen time**.
-8. In the **Response variable** field, enter a name to store the result, for example `player_report`.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Nintendo Switch 家长控制：获取玩家使用报告**。
+6. 选择**设备**。
+7. 在**玩家**下，选择该玩家的屏幕使用时间传感器，例如 **Alex used screen time**。
+8. 在**响应变量**字段中，输入一个名称来存储结果，例如 `player_report`。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The ID of the device to get player usage details for.
+  description: 要获取玩家使用详情的设备 ID。
 Player:
-  description: "The player entity to get usage for. This is the player's used screen time sensor on that device."
+  description: "要获取使用情况的玩家实体。这是该玩家在此设备上的屏幕使用时间传感器。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nintendo_parental_controls.player_usage_report`. Because this action returns data, supply a `response_variable` to capture the output:
+在 YAML 中，此动作写作 `nintendo_parental_controls.player_usage_report`。由于此动作会返回数据，因此需要提供 `response_variable` 来捕获输出：
 
 {% example %}
 action: |
@@ -50,24 +50,24 @@ action: |
   response_variable: player_report
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the device to get player usage details for.
+    要获取玩家使用详情的设备 ID。
   required: true
   type: string
 entity_id:
   description: >
-    The player entity to get usage for. This is the player's used screen time sensor on that device. Any other entity, or a player on another device, returns an error.
+    要获取使用情况的玩家实体。这是该玩家在此设备上的屏幕使用时间传感器。任何其他实体或其他设备上的玩家都会返回错误。
   required: true
   type: string
 {% endoptions_yaml %}
 
-### Response data
+### 响应数据
 
-The action returns the applications the player has played today. `playing_time` is in minutes, and `whitelisted` is `true` when the application is on the Allow List of the parental controls:
+此动作返回该玩家当天玩过的应用程序。`playing_time` 以分钟为单位，当应用程序在家长控制的允许列表中时，`whitelisted` 为 `true`：
 
 ```json
 {

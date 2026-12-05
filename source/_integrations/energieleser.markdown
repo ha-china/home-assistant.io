@@ -1,110 +1,110 @@
 ---
-description: Instructions on how to integrate energieleser devices in Home Assistant.
+description: 关于如何在 Home Assistant 中集成 energieleser 设备的说明。
 ha_release: 2026.7
 ha_domain: energieleser
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
 ---
 
-The energieleser {% term integration %} fetches real-time consumption data reported by energieleser devices, such as stromleser.one, gasleser, gasleser.pulse, wasserleser, and wärmeleser, using local HTTP API.
+energieleser {% term integration 集成 %} 通过本地 HTTP API 获取 energieleser 设备（如 stromleser.one、gasleser、gasleser.pulse、wasserleser 和 wärmeleser）上报的实时消耗数据。
 
-[energieleser](https://energieleser.de/) is a brand by nineti GmbH, a German company offering smart readers for utility meters.
+[energieleser](https://energieleser.de/) 是 nineti GmbH 旗下的品牌，这家德国公司提供用于公用事业仪表的智能读取器。
 
-## Supported devices
+## 支持的设备
 
-The integration supports the following energieleser devices:
+该集成支持以下 energieleser 设备：
 
-- **stromleser.one** (electricity meter reader)
-- **gasleser** (gas meter reader)
-- **gasleser.pulse** (gas meter reader, pulse-counting variant)
-- **wasserleser** (water meter reader)
-- **wärmeleser** (heat meter reader)
+- **stromleser.one**（电表读取器）
+- **gasleser**（燃气表读取器）
+- **gasleser.pulse**（燃气表读取器，脉冲计数版本）
+- **wasserleser**（水表读取器）
+- **wärmeleser**（热量表读取器）
 
-## Prerequisites
+## 前提条件
 
-Ensure your energieleser device is connected to the same local network as your Home Assistant instance and its IP address is accessible.
+请确保您的 energieleser 设备与 Home Assistant 实例连接到同一个本地网络，并且其 IP 地址可以访问。
 
-For detailed hardware setup instructions, refer to the [energieleser documentation](https://docs.energieleser.de/).
+有关详细的硬件设置说明，请参阅 [energieleser 文档](https://docs.energieleser.de/)。
 
 {% include integrations/config_flow.md %}
 
-## Configuration parameters
+## 配置参数
 
 {% configuration_basic %}
 IP address:
-  description: "The IP address of your energieleser device. For example, `192.168.178.100`."
+  description: "您的 energieleser 设备的 IP 地址。例如，`192.168.178.100`。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The energieleser integration primarily provides the following features based on the connected device type.
+energieleser 集成根据所连接设备的类型，主要提供以下功能。
 
 ### stromleser.one
 
-- **Imported energy**: Cumulative energy consumed (kWh)
-- **Exported energy**: Cumulative energy exported to the grid (kWh)
-- **Active power**: Current active power (W)
-- **Phase power**: Current active power for Phase 1, Phase 2, and Phase 3 (W)
+- **进口电能**：累计消耗的电能（kWh）
+- **出口电能**：累计回馈到电网的电能（kWh）
+- **有功功率**：当前有功功率（W）
+- **相功率**：相 1、相 2 和相 3 的当前有功功率（W）
 
 ### gasleser
 
-- **Total gas**: Total gas volume measured by the meter (m³)
-- **Gas flow rate**: Current gas flow rate (m³/h)
+- **燃气总量**：仪表测量的燃气总体积（m³）
+- **燃气流量**：当前燃气流量（m³/h）
 
-#### Diagnostic sensors
+#### 诊断传感器
 
-- **Pulse count**: Total number of pulses detected by the meter.
+- **脉冲计数**：仪表检测到的脉冲总数。
 
 ### gasleser.pulse
 
-- **Total gas**: Total gas volume measured by the meter (m³)
-- **Gas flow rate**: Current gas flow rate (m³/h)
+- **燃气总量**：仪表测量的燃气总体积（m³）
+- **燃气流量**：当前燃气流量（m³/h）
 
-#### Diagnostic sensors
+#### 诊断传感器
 
-- **Pulse count**: Total number of pulses detected by the meter.
+- **脉冲计数**：仪表检测到的脉冲总数。
 
 ### wasserleser
 
-- **Total water**: Total water volume measured by the meter (m³)
-- **Water flow rate**: Current water flow rate in liters per hour (L/h)
-- **Volume flow rate**: Current water flow rate in cubic meters per hour (m³/h)
+- **用水总量**：仪表测量的用水总体积（m³）
+- **水流量**：当前水流量，以升每小时为单位（L/h）
+- **体积流量**：当前水流量，以立方米每小时为单位（m³/h）
 
-#### Diagnostic sensors
+#### 诊断传感器
 
-- **Water today**: Cumulative water consumed today (m³)
+- **今日用水**：今日累计用水量（m³）
 
 ### wärmeleser
 
-- **Energy tariffs**: Cumulative heat energy for tariff 1, tariff 2, and tariff 3 (MWh)
-- **Power**: Current thermal power (kW)
-- **Total volume**: Total volume of heating medium measured by the meter (m³)
-- **Volume flow**: Current flow rate of heating medium (L/h)
-- **Temperatures**: Flow temperature and return temperature (°C)
-- **Temperature difference**: Difference between flow and return temperature (K)
+- **能量费率**：费率 1、费率 2 和费率 3 的累计热能（MWh）
+- **功率**：当前热功率（kW）
+- **总体积**：仪表测量的热介质总体积（m³）
+- **体积流量**：当前热介质流量（L/h）
+- **温度**：供水温度和回水温度（°C）
+- **温差**：供水温度与回水温度之差（K）
 
-### Common diagnostic sensors
+### 通用诊断传感器
 
-- **Signal strength**: Wi-Fi signal strength of the device (dBm). [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **信号强度**：设备的 Wi-Fi 信号强度（dBm）。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} data from the device every 10 seconds over your local network.
+该集成每 10 秒通过本地网络从设备{% term polling 轮询 %}一次数据。
 
-## Use cases
+## 使用场景
 
-You can use the energieleser integration for a variety of smart home scenarios, such as:
+您可以将 energieleser 集成用于多种智能家居场景，例如：
 
-- Monitoring your energy consumption: Add the sensors to the Home Assistant Energy dashboard to track your daily, monthly, and yearly consumption of electricity, gas, water, or heat.
-- Automation based on usage: Trigger automations when electricity consumption goes above or below certain thresholds (for example, turn on appliances when excess solar power is being exported).
-- Detection of leaks and anomalies: Create alerts for continuous water flow or unusual gas usage patterns to detect potential leaks.
+- 监控能源消耗：将传感器添加到 Home Assistant 能源仪表盘，以跟踪您每日、每月和每年的电、燃气、水或热量消耗。
+- 基于用量的自动化：当用电量高于或低于特定阈值时触发自动化（例如，在有富余太阳能电力回馈电网时开启电器）。
+- 检测泄漏和异常：为持续水流或异常燃气使用模式创建警报，以检测潜在泄漏。
 
-## Automation examples
+## 自动化示例
 
-Below is an example automation to notify you when high power consumption is detected.
+以下是一个自动化示例，当检测到高耗电量时向您发送通知。
 
-### Automation: Alert on high power consumption
+### 自动化：高耗电量警报
 
 ```yaml
 automation:
@@ -122,24 +122,24 @@ automation:
           message: "Your active power consumption has been above 5kW for 5 minutes."
 ```
 
-## Known limitations
+## 已知限制
 
-Rate limits: The energieleser devices can be overwhelmed by excessive HTTP requests. If you configure multiple apps or integrations to poll the same device simultaneously, the device may reach a rate limit or become temporarily unresponsive.
+速率限制：过多的 HTTP 请求可能会使 energieleser 设备不堪重负。如果您配置多个应用或集成同时轮询同一设备，设备可能会达到速率限制或暂时无响应。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect during setup
+### 设置期间无法连接
 
-If you see a "Failed to connect" error during setup, verify that:
+如果您在设置期间看到“无法连接”错误，请检查：
 
-- The energieleser device is powered on and connected to your network.
-- The IP address you entered is correct.
-- Home Assistant can reach the device on the local network.
+- energieleser 设备已通电并连接到您的网络。
+- 您输入的 IP 地址正确无误。
+- Home Assistant 可以在本地网络上访问该设备。
 
-Most energieleser devices are discovered automatically via zeroconf, so manual setup is rarely needed. If the device is not discovered, check that zeroconf/mDNS traffic is not blocked on your network.
+大多数 energieleser 设备会通过 zeroconf 自动发现，因此很少需要手动设置。如果未发现设备，请检查您网络上的 zeroconf/mDNS 流量是否未被阻止。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

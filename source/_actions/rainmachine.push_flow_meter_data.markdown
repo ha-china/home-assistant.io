@@ -1,43 +1,43 @@
 ---
-title: "Push flow meter data"
+title: "推送流量计数据"
 action: rainmachine.push_flow_meter_data
 domain: rainmachine
-description: "Sends flow meter data from Home Assistant to the RainMachine device."
+description: "将流量计数据从 Home Assistant 发送到 RainMachine 设备。"
 related_actions:
   - rainmachine.push_weather_data
 ---
 
-The **RainMachine: Push flow meter data** action sends a flow meter reading from Home Assistant to a RainMachine controller. This lets you feed the controller flow data from a meter that Home Assistant can read but RainMachine cannot reach directly.
+**RainMachine: Push flow meter data** 动作将流量计读数从 Home Assistant 发送到 RainMachine 控制器。这让你可以把 Home Assistant 能读取但 RainMachine 无法直接访问的流量计数据提供给控制器。
 
 {% include actions/ui_header.md %}
 
-To push flow meter data from an automation or a script:
+要从自动化或脚本中推送流量计数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **RainMachine: Push flow meter data**.
-6. Select the **Controller** and enter the **Value**, and optionally a **Unit of measurement**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **RainMachine: Push flow meter data**。
+6. 选择 **Controller** 并输入 **Value**，还可以选择填写 **Unit of measurement**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Controller:
-  description: The controller to send flow meter data to.
+  description: 要将流量计数据发送到的控制器。
   required: true
 Value:
-  description: The flow meter value to send. Any positive number is accepted.
+  description: 要发送的流量计数值。接受任何正数。
   required: true
 Unit of measurement:
-  description: "The flow meter units to send: clicks, gal, litre, or m3."
+  description: "要发送的流量计单位：clicks、gal、litre 或 m3。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rainmachine.push_flow_meter_data`. A basic example looks like this:
+在 YAML 中，此动作写作 `rainmachine.push_flow_meter_data`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,22 +48,22 @@ action: |
     unit_of_measurement: "litre"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The controller to send flow meter data to.
+    要将流量计数据发送到的控制器。
   required: true
   type: string
 value:
   description: >
-    The flow meter value to send. Any positive number is accepted.
+    要发送的流量计数值。接受任何正数。
   required: true
   type: float
 unit_of_measurement:
   description: >
-    The flow meter units to send: clicks, gal, litre, or m3.
+    要发送的流量计单位：clicks、gal、litre 或 m3。
   required: false
   type: string
 {% endoptions_yaml %}

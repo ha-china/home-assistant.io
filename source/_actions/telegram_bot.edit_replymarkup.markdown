@@ -1,50 +1,50 @@
 ---
-title: "Edit reply markup"
+title: "编辑回复标记"
 action: telegram_bot.edit_replymarkup
 domain: telegram_bot
-description: "Edits the inline keyboard of a message a Telegram bot sent earlier."
+description: "编辑 Telegram 机器人先前发送的消息的内联键盘。"
 ---
 
-Use this action to replace the inline keyboard below a message your Telegram bot sent earlier. You need the ID of the message you want to edit. To remove the keyboard, send an empty list.
+使用此动作可替换 Telegram 机器人先前发送的消息下方的内联键盘。你需要要编辑的消息的 ID。要移除键盘，请发送一个空列表。
 
 {% include actions/ui_header.md %}
 
-To edit the inline keyboard from an automation or a script:
+要从自动化或脚本中编辑内联键盘：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Edit reply markup**.
-6. Enter the **Message ID** and the **Inline keyboard** and, optionally, other options.
-7. Choose where the message lives, then select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Telegram bot: Edit reply markup**。
+6. 输入 **消息 ID** 和 **内联键盘**，并可选填写其他选项。
+7. 选择消息所在的位置，然后选择 **保存**。
 
-This action does not use a standard target. Instead, you point at the message you want to edit in one of these ways:
+此动作不使用标准目标。相反，你可以通过以下方式之一指向要编辑的消息：
 
-- Select a **Notify target** entity that points at the bot and chat holding the message.
-- Provide a **Config entry ID** together with the **Chat ID** of that chat.
-- If you have a single bot and provide neither, the bot's first chat is used by default.
+- 选择一个 **通知目标** 实体，它指向持有该消息的机器人和聊天。
+- 提供 **配置条目 ID** 以及该聊天的 **聊天 ID**。
+- 如果你只有一个机器人且两者都未提供，则默认使用该机器人的第一个聊天。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Notify target:
-  description: "One or more Telegram notify entities that point at the bot and chat holding the message."
+  description: "一个或多个 Telegram 通知实体，它们指向持有该消息的机器人和聊天。"
 Message ID:
-  description: "The ID of the message to edit. You can also use last to target the most recently sent message."
+  description: "要编辑的消息的 ID。你也可以使用 last 来指向最近发送的消息。"
   required: true
 Inline keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL. Use an empty list to remove the keyboard."
+  description: "要在消息下方显示的多行按钮，每个按钮链接到回调数据或外部 URL。使用空列表可移除键盘。"
   required: true
 Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
 Chat ID:
-  description: "The pre-authorized chat ID where the message lives. Defaults to the bot's first allowed chat."
+  description: "消息所在的预授权聊天 ID。默认为该机器人的第一个允许的聊天。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.edit_replymarkup`:
+在 YAML 中，请将此动作称为 `telegram_bot.edit_replymarkup`：
 
 {% example %}
 action: |
@@ -55,27 +55,27 @@ action: |
       - "Approve:/approve, Reject:/reject"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: "One or more Telegram notify entities that point at the bot and chat holding the message."
+  description: "一个或多个 Telegram 通知实体，它们指向持有该消息的机器人和聊天。"
   required: false
   type: [string, list]
 message_id:
-  description: "The ID of the message to edit. You can also use last to target the most recently sent message."
+  description: "要编辑的消息的 ID。你也可以使用 last 来指向最近发送的消息。"
   required: true
   type: [integer, string]
 inline_keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL. Use an empty list to remove the keyboard."
+  description: "要在消息下方显示的多行按钮，每个按钮链接到回调数据或外部 URL。使用空列表可移除键盘。"
   required: true
   type: list
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
   required: false
   type: string
 chat_id:
-  description: "The pre-authorized chat ID where the message lives. Defaults to the bot's first allowed chat."
+  description: "消息所在的预授权聊天 ID。默认为该机器人的第一个允许的聊天。"
   required: false
   type: integer
 {% endoptions_yaml %}

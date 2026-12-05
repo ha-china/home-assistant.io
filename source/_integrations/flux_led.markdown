@@ -1,43 +1,43 @@
 ---
-description: Instructions on how to set up Magic Home within Home Assistant.
+description: 在 Home Assistant 中设置 Magic Home 的说明。
 ha_release: 0.25
 ha_domain: flux_led
 ---
 
-The **Magic Home** {% term integration %} supports several brands of switches, bulbs, and controllers that use the same protocol. Chances are high that your bulb or controller (eg. WiFi LED CONTROLLER) will work with this integration if you can control the device with the Magic Home app or the Surp Life app.
+**Magic Home** {% term integration %} 集成支持多种使用相同协议的开关、灯泡和控制器品牌。如果您可以使用 Magic Home 应用或 Surp Life 应用控制您的灯泡或控制器（例如 WiFi LED CONTROLLER），那么它很有可能与此集成兼容。
 
-This integration will provide local control over your LED lights/strips and can be configured to auto-scan your network for controllers or for you to manually configure individual lights by their IP address.
+此集成为您的 LED 灯/灯带提供本地控制，可以配置为自动扫描网络中的控制器，也可以通过 IP 地址手动配置单个灯具。
 
-Example of bulbs:
+灯泡示例：
 
-- [MagicLight Smart Bulbs](https://www.magiclightbulbs.com/lightbulbs) or [Amazon](https://www.amazon.com/gp/product/B081YJHHB1/)
+- [MagicLight Smart Bulbs](https://www.magiclightbulbs.com/lightbulbs) 或 [Amazon](https://www.amazon.com/gp/product/B081YJHHB1/)
 - [RGBCW Downlights](https://www.amazon.com/gp/product/B093Q83G7S/)
 - [RGBCW Floodlights](https://www.amazon.com/dp/product/B08CDS3N6H)
 
-Examples of controllers with strips:
+带灯带的控制器示例：
 
-- [MagicLight Strip Lights](https://www.magiclightbulbs.com/strip-lights) or [Amazon](https://www.amazon.com/gp/product/B08LPSS4J3/)
+- [MagicLight Strip Lights](https://www.magiclightbulbs.com/strip-lights) 或 [Amazon](https://www.amazon.com/gp/product/B08LPSS4J3/)
 
-Examples of controllers:
+控制器示例：
 
-- [Single color](https://www.amazon.com/gp/product/B07J5B3R5L/)
+- [单色](https://www.amazon.com/gp/product/B07J5B3R5L/)
 - [RGB](https://www.amazon.com/gp/product/B07C1LN7FZ/)
 - [RGBW](https://www.amazon.com/gp/product/B07J9QCQNN/)
 - [RGBCW](https://www.amazon.co.uk/gp/product/B09BMC4JNJ/)
 - [RGB/W/CW](https://www.amazon.com/gp/product/B01DY56N8U/)
 
-Examples of addressable controllers:
+可寻址控制器示例：
 
 - [Addressable v3](https://www.amazon.com/gp/product/B09BMBSCRF/)
 
-Examples of addressable controllers with strip:
+带灯带的可寻址控制器示例：
 - [Addressable v1](https://www.amazon.com/gp/product/B07RLF7C86/)
 - [Addressable v2](https://www.amazon.com/gp/product/B07B7CQ2ZB/)
 
-Examples of sockets:
-- [MagicLight Smart Plugs](https://www.magiclightbulbs.com/smart-plugs) or [Amazon](https://www.amazon.com/gp/product/B07XNBVVXV/)
+插座示例：
+- [MagicLight Smart Plugs](https://www.magiclightbulbs.com/smart-plugs) 或 [Amazon](https://www.amazon.com/gp/product/B07XNBVVXV/)
 
-These devices have been sold under at least the following brands:
+这些设备至少曾以下品牌销售：
 
 - Aislan
 - [Allkeys](http://allkeystech.com/)
@@ -108,96 +108,96 @@ These devices have been sold under at least the following brands:
 
 {% include integrations/config_flow.md %}
 
-After the devices have been added they can be configured with different effects listed below. These settings can be accessed by navigating to the integration settings in Settings -> Integrations and selecting the "Magic Home" configuration for the bulb or controller. 
+添加设备后，可以使用下面列出的不同效果进行配置。这些设置可以通过导航到 设置 -> 集成 中的集成设置，并选择灯泡或控制器的 "Magic Home" 配置来访问。
 
-**Custom Effect**\
-A list of RGB colors can be entered to create an effect. The effect speed can be adjusted using the slider underneath.
+**自定义效果（Custom Effect）**\
+可以输入一组 RGB 颜色来创建效果。可以使用下方的滑块调整效果速度。
 
-**Custom Effect Type**\
-This determines the transition between each color.
+**自定义效果类型（Custom Effect Type）**\
+这决定了每种颜色之间的过渡方式。
 
-### Supported models
+### 支持的型号
 
-The following models have been tested.
+以下型号已经过测试。
 
-| Model | Description                 | Microphone | Notes                           |
+| 型号 | 描述 | 麦克风 | 备注 |
 | ----- | --------------------------- | ---------- | ------------------------------- |
-| 0x01  | Legacy RGB Controller       | no         | Original protocol               |
-| 0x03  | Legacy CCT Controller       | no         | Original protocol               |
-| 0x04  | UFO Controller RGBW         | no         |                                 |
-| 0x06  | Controller RGBW             | no         |                                 |
-| 0x07  | Controller RGBCW            | no         |                                 |
-| 0x08  | Controller RGB with MIC     | yes        |                                 |
-| 0x09  | Ceiling Light CCT           | no         |                                 |
-| 0x0E  | Floor Lamp RGBCW            | no         |                                 |
-| 0x10  | Christmas Light             | no         |                                 |
-| 0x16  | Magnetic Light CCT          | no         |                                 |
-| 0x17  | Magnetic Light Dimmable     | no         |                                 |
-| 0x1A  | Christmas Light             | no         |                                 |
-| 0x1C  | Table Light CCT             | no         |                                 |
-| 0x1E  | Ceiling Light RGBCW         | no         |                                 |
-| 0x21  | Bulb Dimmable               | no         |                                 |
-| 0x25  | Controller RGB/WW/CW        | no         | Supports RGB, RGBW, RGBWW, CW, DIM |
-| 0x33  | Controller RGB              | no         |                                 |
-| 0x35  | Bulb RGBCW                  | no         |                                 |
-| 0x41  | Controller Dimmable         | no         |                                 |
-| 0x44  | Bulb RGBW                   | no         |                                 |
-| 0x52  | Bulb CCT                    | no         |                                 |
-| 0x54  | Downlight RGBW              | no         |                                 |
-| 0x62  | Controller CCT              | no         |                                 |
-| 0x93  | Switch 1 Channel            | no         |                                 |
-| 0x97  | Socket                      | no         |                                 |
-| 0xA1  | Addressable v1              | no         | Supports UCS1903, SM16703, WS2811, WS2812B, SK6812, INK1003, WS2801, LB1914 |
-| 0xA2  | Addressable v2              | yes        | Supports UCS1903, SM16703, WS2811, WS2811B, SK6812, INK1003, WS2801, WS2815, APA102, TM1914, UCS2904B |
-| 0xA3  | Addressable v3              | yes        | Supports WS2812B, SM16703, SM16704, WS2811, UCS1903, SK6812, SK6812RGBW (WS2814), INK1003, UCS2904B |
-| 0xA4  | Addressable v4              | no         | Supports WS2812B, SM16703, SM16704, WS2811, UCS1903, SK6812, SK6812RGBW (WS2814), INK1003, UCS2904B |
-| 0xA6  | Addressable v6              | yes        | Supports WS2812B, SM16703, SM16704, WS2811, UCS1903, SK6812, SK6812RGBW (WS2814), INK1003, UCS2904B |
-| 0xA7  | Addressable v7              | yes        | Supports WS2812B, SM16703, SM16704, WS2811, UCS1903, SK6812, SK6812RGBW (WS2814), INK1003, UCS2904B |
-| 0xE1  | Ceiling Light CCT           | no         |                                 |
-| 0xE2  | Ceiling Light Assist        | no         | Auxiliary Switch not supported  |
+| 0x01  | 旧版 RGB 控制器 | 否 | 原始协议 |
+| 0x03  | 旧版 CCT 控制器 | 否 | 原始协议 |
+| 0x04  | UFO 控制器 RGBW | 否 | |
+| 0x06  | 控制器 RGBW | 否 | |
+| 0x07  | 控制器 RGBCW | 否 | |
+| 0x08  | 带 MIC 的 RGB 控制器 | 是 | |
+| 0x09  | CCT 吸顶灯 | 否 | |
+| 0x0E  | RGBCW 落地灯 | 否 | |
+| 0x10  | 圣诞灯 | 否 | |
+| 0x16  | CCT 磁吸灯 | 否 | |
+| 0x17  | 可调光磁吸灯 | 否 | |
+| 0x1A  | 圣诞灯 | 否 | |
+| 0x1C  | CCT 台灯 | 否 | |
+| 0x1E  | RGBCW 吸顶灯 | 否 | |
+| 0x21  | 可调光灯泡 | 否 | |
+| 0x25  | 控制器 RGB/WW/CW | 否 | 支持 RGB、RGBW、RGBWW、CW、DIM |
+| 0x33  | 控制器 RGB | 否 | |
+| 0x35  | RGBCW 灯泡 | 否 | |
+| 0x41  | 可调光控制器 | 否 | |
+| 0x44  | RGBW 灯泡 | 否 | |
+| 0x52  | CCT 灯泡 | 否 | |
+| 0x54  | RGBW 筒灯 | 否 | |
+| 0x62  | CCT 控制器 | 否 | |
+| 0x93  | 单通道开关 | 否 | |
+| 0x97  | 插座 | 否 | |
+| 0xA1  | Addressable v1 | 否 | 支持 UCS1903、SM16703、WS2811、WS2812B、SK6812、INK1003、WS2801、LB1914 |
+| 0xA2  | Addressable v2 | 是 | 支持 UCS1903、SM16703、WS2811、WS2811B、SK6812、INK1003、WS2801、WS2815、APA102、TM1914、UCS2904B |
+| 0xA3  | Addressable v3 | 是 | 支持 WS2812B、SM16703、SM16704、WS2811、UCS1903、SK6812、SK6812RGBW (WS2814)、INK1003、UCS2904B |
+| 0xA4  | Addressable v4 | 否 | 支持 WS2812B、SM16703、SM16704、WS2811、UCS1903、SK6812、SK6812RGBW (WS2814)、INK1003、UCS2904B |
+| 0xA6  | Addressable v6 | 是 | 支持 WS2812B、SM16703、SM16704、WS2811、UCS1903、SK6812、SK6812RGBW (WS2814)、INK1003、UCS2904B |
+| 0xA7  | Addressable v7 | 是 | 支持 WS2812B、SM16703、SM16704、WS2811、UCS1903、SK6812、SK6812RGBW (WS2814)、INK1003、UCS2904B |
+| 0xE1  | CCT 吸顶灯 | 否 | |
+| 0xE2  | 吸顶灯辅助 | 否 | 不支持辅助开关 |
 
-### Untested models
+### 未测试的型号
 
-The following models have not been tested but may work.
+以下型号未经测试，但可能可以使用。
 
-| Model | Description                 | Microphone | Notes                           |
+| 型号 | 描述 | 麦克风 | 备注 |
 | ----- | --------------------------- | ---------- | ------------------------------- |
-| 0x02  | Legacy Dimmable Controller  | no         | Original protocol, discontinued |
+| 0x02  | 旧版可调光控制器 | 否 | 原始协议，已停产 |
 
-### Unsupported Models
+### 不支持的型号
 
-The following models are confirmed to be unsupported.
+以下型号已确认不受支持。
 
-| Model | Description                 | Microphone | Notes                           |
+| 型号 | 描述 | 麦克风 | 备注 |
 | ----- | --------------------------- | ---------- | ------------------------------- |
-| 0x18  | Plant Grow Light            | no         |                                 |
-| 0x19  | Socket with 2 USB           | no         |                                 |
-| 0x1B  | Aroma Fragrance Lamp        | no         |                                 |
-| 0x1D  | Fill Light                  | no         |                                 |
-| 0x94  | Switch 1c Watt              | no         |                                 |
-| 0x95  | Switch 2 Channel            | no         |                                 |
-| 0x96  | Switch 4 Channel            | no         |                                 |
-| 0xD1  | Digital Time Lamp           | no         |                                 |
+| 0x18  | 植物生长灯 | 否 | |
+| 0x19  | 带 2 个 USB 的插座 | 否 | |
+| 0x1B  | 香薰灯 | 否 | |
+| 0x1D  | 补光灯 | 否 | |
+| 0x94  | 单通道带功率开关 | 否 | |
+| 0x95  | 双通道开关 | 否 | |
+| 0x96  | 四通道开关 | 否 | |
+| 0xD1  | 数显时间灯 | 否 | |
 
-### Troubleshooting
+### 故障排除
 
-If a strip controller device will not stay on wifi or goes offline during adjusting colors and effects, upgrading to a power supply with a higher amperage usually resolves any stability issues.
+如果灯带控制器设备无法保持 WiFi 连接，或在调整颜色和效果时掉线，升级到更大电流的电源通常可以解决稳定性问题。
 
-### Effects
+### 效果
 
-The Magic Home light offers several effects which are not included in other lighting packages. These can be selected from the front-end, or sent in the effect field of the `light.turn_on` command.
+Magic Home 灯光提供了其他灯光软件包中不包含的多种效果。这些效果可以在前端中选择，也可以通过 `light.turn_on` 命令的 effect 字段发送。
 
-| Effect Name                                                                                                  | Description                                                        |
+| 效果名称 | 描述 |
 |--------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------|
-| `colorloop`                                                                                                  | Smoothly transitions through the rainbow.                          |
-| `colorjump`                                                                                                  | Jumps through seven different rainbow colors.                      |
-| `colorstrobe`                                                                                                | Strobes each rainbow color in a loop.                              |
-| `red_fade`, `green_fade`, `blue_fade`, `yellow_fade`, `cyan_fade`, `purple_fade`, `white_fade`               | Fades between the color as indicated in the effect name and black. |
-| `rg_cross_fade`                                                                                              | Fades between red and green.                                       |
-| `rb_cross_fade`                                                                                              | Fades between red and blue.                                        |
-| `gb_cross_fade`                                                                                              | Fades between green and blue.                                      |
-| `red_strobe`, `green_strobe`, `blue_strobe`, `yellow_strobe`, `cyan_strobe`, `purple_strobe`, `white_strobe` | Strobes the color indicated by the effect name.                    |
-| `random`                                                                                                     | Chooses a random color by selecting random values for R, G, and B. |
+| `colorloop` | 平滑地在彩虹色之间过渡。 |
+| `colorjump` | 在七种不同的彩虹颜色之间跳变。 |
+| `colorstrobe` | 循环频闪每种彩虹颜色。 |
+| `red_fade`, `green_fade`, `blue_fade`, `yellow_fade`, `cyan_fade`, `purple_fade`, `white_fade` | 在效果名称所示颜色与黑色之间渐变。 |
+| `rg_cross_fade` | 在红色和绿色之间渐变。 |
+| `rb_cross_fade` | 在红色和蓝色之间渐变。 |
+| `gb_cross_fade` | 在绿色和蓝色之间渐变。 |
+| `red_strobe`, `green_strobe`, `blue_strobe`, `yellow_strobe`, `cyan_strobe`, `purple_strobe`, `white_strobe` | 频闪效果名称所示的颜色。 |
+| `random` | 通过为 R、G、B 选择随机值来随机选择一种颜色。 |
 
 
 {% include integrations/actions.md %}

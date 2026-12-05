@@ -1,26 +1,18 @@
 ---
-title: "RESTful binary sensor"
-description: "Instructions on how to integrate REST binary sensors into Home Assistant."
+title: "RESTful 二元传感器"
+description: "如何将 REST 二元传感器集成到 Home Assistant 的说明。"
 ha_release: "0.10"
 ha_iot_class: Local Polling
 ha_domain: rest
 ---
 
-The **RESTful binary sensor** {% term integration %} is consuming a given endpoint which is exposed
-by a
-[RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer)
-of a device, an application, or a web service.
-The binary sensor has support for GET and POST requests.
+**RESTful 二元传感器**{% term integration %} 集成会消费由设备、应用程序或 Web 服务的 [RESTful API](https://en.wikipedia.org/wiki/Representational_state_transfer) 暴露的指定端点。
+该二元传感器支持 GET 和 POST 请求。
 
-_Tip:_ If you want to create multiple `sensors` using the same endpoint, use the [RESTful](/integrations/rest) configuration instructions.
+_提示：_ 如果您想使用相同的端点创建多个 `sensors`，请参考 [RESTful](/integrations/rest) 的配置说明。
 
-If the endpoint returns one of the values of these pairs: `0`/`1`,
-`"0"`/`"1"`, `FALSE`/`TRUE`, `false`/`true`, `off`/`on` or `closed`/`open`
-it can be used as-is. If the return value differs, use a
-[template](/docs/templating/where-to-use/#processing-incoming-data).
-If the endpoint returns XML with the `text/xml`, `application/xml`, or 
-`application/xhtml+xml` content type, it will automatically be converted 
-to JSON according to this [specification](https://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html).
+如果端点返回以下配对值之一：`0`/`1`、`"0"`/`"1"`、`FALSE`/`TRUE`、`false`/`true`、`off`/`on` 或 `closed`/`open`，则可以直接使用。如果返回值不同，请使用[模板](/docs/templating/where-to-use/#processing-incoming-data)。
+如果端点返回 `text/xml`、`application/xml` 或 `application/xhtml+xml` 内容类型的 XML，它将根据此[规范](https://www.xml.com/pub/a/2006/05/31/converting-between-xml-and-json.html)自动转换为 JSON。
 
 ```json
 {
@@ -32,10 +24,9 @@ to JSON according to this [specification](https://www.xml.com/pub/a/2006/05/31/c
 }
 ```
 
-## Configuration
+## 配置
 
-To enable this sensor,
-add the following lines to your {% term "`configuration.yaml`" %} file for a GET request:
+要启用此传感器，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下行以进行 GET 请求：
 
 ```yaml
 # Example configuration.yaml entry
@@ -44,7 +35,7 @@ binary_sensor:
     resource: http://IP_ADDRESS/ENDPOINT
 ```
 
-or for a POST request:
+或进行 POST 请求：
 
 ```yaml
 # Example configuration.yaml entry
@@ -54,7 +45,7 @@ binary_sensor:
     method: POST
 ```
 
-or a template based request:
+或基于模板的请求：
 
 
 ```yaml
@@ -67,97 +58,94 @@ binary_sensor:
 
 {% configuration %}
 resource:
-  description: The resource or endpoint that contains the value.
+  description: 包含该值的资源或端点。
   required: true
   type: string
   default: string
 resource_template:
-  description: The resource or endpoint that contains the value with template support.
+  description: 包含该值的资源或端点，支持模板。
   required: false
   type: template
 method:
-  description: The method of the request.
+  description: 请求的方法。
   required: false
   type: string
   default: GET
 name:
-  description: Name of the REST binary sensor.
+  description: REST 二元传感器的名称。
   required: false
   type: template
   default: REST Binary Sensor
 icon:
-  description: Defines a template for the icon of the entity.
+  description: 为实体的图标定义一个模板。
   required: false
   type: template
 picture:
-  description: Defines a template for the entity picture of the entity.
+  description: 为实体的实体图片定义一个模板。
   required: false
   type: template
 availability:
-  description: Defines a template if the entity state is available or not.
+  description: 定义实体状态是否可用的模板。
   required: false
   type: template
 device_class:
-  description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备的类别](/integrations/binary_sensor/#device-class)，改变前端显示的设备状态和图标。
   required: false
   type: string
 value_template:
   description: >
-    Defines a [template](/docs/templating/where-to-use/#processing-incoming-data)
-    to extract the value.
+    定义一个用于提取该值的[模板](/docs/templating/where-to-use/#processing-incoming-data)。
   required: false
   type: template
 payload:
-  description: The payload to send with a POST request. Usually formed as a dictionary.
+  description: 随 POST 请求一起发送的有效载荷。通常以字典形式构成。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies this entity. This allows changing the `name`, `icon` and `entity_id` from the web interface.
+  description: 唯一标识此实体的 ID。这允许从 Web 界面更改 `name`、`icon` 和 `entity_id`。
   required: false
   type: string
 verify_ssl:
-  description: Verify the certification of the endpoint.
+  description: 验证端点的证书。
   required: false
   type: boolean
   default: true
 timeout:
-  description: Defines max time to wait data from the endpoint.
+  description: 定义等待端点数据的最长时间。
   required: false
   type: integer
   default: 10
 authentication:
-  description: "Type of the HTTP authentication. `basic` or `digest`."
+  description: "HTTP 认证的类型。`basic` 或 `digest`。"
   required: false
   type: string
 username:
-  description: The username for accessing the REST endpoint.
+  description: 访问 REST 端点的用户名。
   required: false
   type: string
 password:
-  description: The password for accessing the REST endpoint.
+  description: 访问 REST 端点的密码。
   required: false
   type: string
 headers:
-  description: The headers for the requests.
+  description: 请求的标头。
   required: false
   type: [list, template]
 params:
-  description: The query params for the requests.
+  description: 请求的查询参数。
   required: false
   type: [list, template]
 {% endconfiguration %}
 
 {% include integrations/using_templates.md %}
 
-## Examples
+## 示例
 
-In this section you find some real-life examples of how to use this sensor.
+在本节中，您可以找到一些如何使用此传感器的实际示例。
 
-### aREST sensor
+### aREST 传感器
 
-Instead of using an [aREST](/integrations/arest#binary-sensor) binary sensor,
-you could retrieve the value of a device supporting
-aREST directly with a REST binary sensor.
+无需使用 [aREST](/integrations/arest#binary-sensor) 二元传感器，您可以直接使用 REST 二元传感器获取支持 aREST 的设备的值。
 
 
 ```yaml
@@ -171,9 +159,9 @@ binary_sensor:
 ```
 
 
-### Accessing an HTTP authentication protected endpoint
+### 访问受 HTTP 认证保护的端点
 
-The REST sensor supports HTTP authentication and template-enabled customized headers.
+REST 传感器支持 HTTP 认证以及启用模板的自定义标头。
 
 
 ```yaml
@@ -190,8 +178,7 @@ binary_sensor:
 ```
 
 
-The headers will contain all relevant details. This will also give
-you the ability to access endpoints that are protected by tokens.
+标头将包含所有相关细节。这也使您能够访问受令牌保护的端点。
 
 ```bash
 Content-Length: 1024

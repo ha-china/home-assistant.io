@@ -1,39 +1,39 @@
 ---
-title: Go to preset
+title: 转到预置位
 action: amcrest.goto_preset
 domain: amcrest
-description: "Moves an Amcrest or Dahua camera to a configured PTZ preset position."
+description: "将 Amcrest 或 Dahua 摄像头移动到已配置的 PTZ 预置位。"
 related_actions:
   - amcrest.ptz_control
   - amcrest.start_tour
   - amcrest.stop_tour
 ---
 
-With this action, you can move your Amcrest or Dahua camera to one of the <abbr title="pan, tilt, and zoom">PTZ</abbr> positions configured within the camera.
+通过此动作，您可以将 Amcrest 或 Dahua 摄像头移动到摄像头中配置的 <abbr title="pan, tilt, and zoom">PTZ</abbr>（云台、俯仰和变焦）预置位之一。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Amcrest: Go to preset**.
-6. In **Entity**, select the camera you want to control.
-7. In the **Preset** field, enter the preset number you want to move to.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始创建新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Amcrest: Go to preset**。
+6. 在 **Entity** 中，选择您要控制的摄像头。
+7. 在 **Preset** 字段中，输入您要移动到的预置位编号。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Preset:
-  description: The preset number to move to, starting from 1.
+  description: 要移动到的预置位编号，从 1 开始。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `amcrest.goto_preset`. A basic example looks like this:
+在 YAML 中，此动作写作 `amcrest.goto_preset`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,20 +44,20 @@ action: |
     preset: 1
 {% endexample %}
 
-This moves the `camera.driveway` camera to preset 1.
+这会将 `camera.driveway` 摄像头移动到预置位 1。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 preset:
-  description: The preset number to move to, starting from 1.
+  description: 要移动到的预置位编号，从 1 开始。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" entity_type="Amcrest camera" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one camera. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在界面中，此动作使用 **Entity** 字段而不是目标。在那里，您可以选择一个摄像头。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Edit in YAML**。
 
 {% include actions/try_it.md %}
 

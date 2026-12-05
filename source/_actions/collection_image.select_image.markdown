@@ -1,36 +1,36 @@
 ---
-title: "Select image"
+title: "选择图片"
 action: collection_image.select_image
 domain: collection_image
-description: "Update the image entity to the selected image."
+description: "将图片实体更新为所选图片。"
 ---
 
-Use this action to show a specific image in a collection image entity. The image can be any image from your media sources. It doesn't need to be in the folders configured for the entity.
+使用此动作在集合图片实体中显示特定图片。图片可以是来自媒体源的任意图片，无需位于为该实体配置的文件夹中。
 
 {% include actions/ui_header.md %}
 
-To update the image from an automation or a script:
+要通过自动化或脚本更新图片：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your collection_image entity.
-6. From the actions shown for that target, under **Collection image**, select **Select image**.
-7. Under **Image**, choose the image to display from the media browser.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您的 collection_image 实体。
+6. 在该目标显示的动作中，在 **集合图片** 下，选择 **选择图片**。
+7. 在 **图片** 下，从媒体浏览器中选择要显示的图片。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Image:
-  description: The image to display.
+  description: 要显示的图片。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `collection_image.select_image`. A basic example looks like this:
+在 YAML 中，此动作写作 `collection_image.select_image`。基本示例如下：
 
 {% example %}
 action: |
@@ -43,19 +43,19 @@ action: |
       media_content_type: "image/jpeg"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 image:
-  description: The image to display.
+  description: 要显示的图片。
   required: true
   type: map
   keys:
     media_content_id:
-      description: The media source URL of the image, for example `media-source://media_source/local/photos/beach.jpg`.
+      description: 图片的媒体源 URL，例如 `media-source://media_source/local/photos/beach.jpg`。
       type: string
     media_content_type:
-      description: The MIME type of the image, for example `image/jpeg`.
+      description: 图片的 MIME 类型，例如 `image/jpeg`。
       type: string
 {% endoptions_yaml %}
 
@@ -65,16 +65,16 @@ image:
 
 {% include actions/more_examples.md %}
 
-### Automation: show a holiday image on New Year's Eve
+### 自动化：在除夕夜显示节日图片
 
-Show a festive picture on your dashboard on December 31. This example uses the **Date** sensor from the [Time & Date](/integrations/time_date/) integration, and a picture stored in a **holidays** folder in your [local media](/integrations/media_source/#local-media).
+在 12 月 31 日于您的仪表盘上显示一张节日图片。此示例使用 [Time & Date](/integrations/time_date/) 集成中的 **Date** 传感器，以及存储在[本地媒体](/integrations/media_source/#local-media)的 **holidays** 文件夹中的一张图片。
 
-- **Trigger**: Template, `{{ states('sensor.date').endswith('-12-31') }}`
-- **Action**: Collection image: Select image
-  - **Target**: My photos (`image.my_photos`)
-  - **Image**: Select `happy_new_year.jpg` from the `holidays` folder in the media browser
+- **触发器**：模板，`{{ states('sensor.date').endswith('-12-31') }}`
+- **动作**：集合图片：选择图片
+  - **目标**：My photos（`image.my_photos`）
+  - **图片**：从媒体浏览器的 `holidays` 文件夹中选择 `happy_new_year.jpg`
 
-{% details "YAML example for showing a holiday image on New Year's Eve" %}
+{% details "在除夕夜显示节日图片的 YAML 示例" %}
 
 {% example %}
 automation: |

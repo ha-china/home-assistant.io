@@ -1,6 +1,6 @@
 ---
-title: My integration
-description: Example document structure and text blocks for integration documentation.
+title: My 集成
+description: 集成文档的示例文档结构和文本块。
 # The title and the ha_ keys, except ha_domain and ha_release, come from the
 # integration manifest in core. A new page needs them until its integration
 # is synced from core, the sync then removes them.
@@ -12,47 +12,47 @@ ha_domain: my_integration
 ha_integration_type: hub
 related:
   - url: https://contributors.home-assistant.io/writing/reference/style/
-    title: Documentation standard
+    title: 文档标准
   - url: https://contributors.home-assistant.io/core/quality-scale/rules/
-    title: Integration Quality Scale - Rules
+    title: 集成质量等级 - 规则
   - docs: /docs/glossary/
-    title: Glossary
+    title: 术语表
   - docs: /docs/tools/quick-search/#my-links
-    title: My link
+    title: 我的链接
 ---
 
 <!--- The integration documentation template provides a documentation structure as well as some example content per section. The example content is meant for inspiration, it may not apply for your integration or will at least have to be adapted. -->
 
 <!--- Use this template together with the contributor documentation, under [Documentation standard](https://contributors.home-assistant.io/writing/reference/style/) and the documentation rules of the [Integration Quality Scale](https://contributors.home-assistant.io/core/quality-scale/rules/). -->
 
-The **My integration** {% term integration %} is used to integrate with the devices of [MyCompany](https://www.mycompany.com). MyCompany creates various smart home appliances and devices and are known for their MyProduct.
-Use case: When you combine it with their other device you can do x.
+**My 集成**{% term integration %}集成用于与 [MyCompany](https://www.mycompany.com) 的设备进行集成。MyCompany 生产各种智能家居电器和设备，并以其 MyProduct 而闻名。
+使用场景：当你将它与他们的其他设备结合使用时，你可以实现 x。
 
 <!-- Keep the "include" below if your integration is a building block integration -->
 {% include integrations/building_block_integration.md %}
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
-- Device 1
-- Device 2
-- Every appliance that runs MyOS
+- 设备 1
+- 设备 2
+- 所有运行 MyOS 的电器
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不被该集成支持：
 
-- Device 3
-- Appliances built before 2010
+- 设备 3
+- 2010 年之前制造的电器
 
-## Prerequisites
+## 前提条件
 
-1. Open the app store and install the **MyProduct** app.
-2. Create an account.
-3. Add a device to the app.
-4. Open the app and go to the **Settings** page.
-5. Select **Expose API**.
+1. 打开应用商店并安装 **MyProduct** 应用。
+2. 创建一个账户。
+3. 在应用中添加一台设备。
+4. 打开应用并进入 **Settings**（设置）页面。
+5. 选择 **Expose API**（公开 API）。
 
 {% include integrations/config_flow.md %}
 
@@ -62,79 +62,79 @@ The following devices are not supported by the integration:
 
 {% configuration_basic %}
 Host:
-    description: "The IP address or hostname of your bridge. For example, `192.168.1.100` or `my-bridge.local`. You can find it in your router or in the Integration app under **Bridge Settings** > **Local API**."
+    description: "你的网桥的 IP 地址或主机名。例如 `192.168.1.100` 或 `my-bridge.local`。你可以在路由器中，或在 Integration 应用中的 **Bridge Settings**（网桥设置）> **Local API**（本地 API）下找到它。"
 Local access token:
-    description: "The local access token for your bridge. You can find it in the Integration app under **Bridge Settings** > **Local API**."
+    description: "你的网桥的本地访问令牌。你可以在 Integration 应用中的 **Bridge Settings**（网桥设置）> **Local API**（本地 API）下找到它。"
 {% endconfiguration_basic %}
 
 <!--- In case an integration is set up via YAML in the {% term "`configuration.yaml`" %}: -->
 
 {% configuration %}
 Host:
-    description: "The IP address or hostname of your bridge. For example, `192.168.1.100` or `my-bridge.local`. You can find it in your router or in the Integration app under **Bridge Settings** > **Local API**."
+    description: "你的网桥的 IP 地址或主机名。例如 `192.168.1.100` 或 `my-bridge.local`。你可以在路由器中，或在 Integration 应用中的 **Bridge Settings**（网桥设置）> **Local API**（本地 API）下找到它。"
     required: false
     type: string
 Local access token:
-    description: "The local access token for your bridge. You can find it in the Integration app under **Bridge Settings** > **Local API**."
+    description: "你的网桥的本地访问令牌。你可以在 Integration 应用中的 **Bridge Settings**（网桥设置）> **Local API**（本地 API）下找到它。"
     required: false
     type: string
 {% endconfiguration %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 Country code:
-  description: You can specify the country code (NL or BE) of the country to display on the camera.
+  description: 你可以指定要在摄像头上显示的国家/地区代码（NL 或 BE）。
 Timeframe:
-  description: Minutes to look ahead for precipitation forecast sensors (minimum 5, maximum 120).
+  description: 降水预报传感器向前查看的分钟数（最小 5，最大 120）。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **My integration** integration provides the following entities.
+**My 集成**集成提供以下实体。
 
-### Buttons
+### 按钮
 
-- **Start backflush**
-  - **Description**: Starts the backflush process on your machine. You got 15 seconds to turn the paddle after activation.
-  - **Available for machines**: all
+- **Start backflush**（开始反冲洗）
+  - **描述**：在您的咖啡机上启动反冲洗过程。激活后您有 15 秒的时间转动拨杆。
+  - **可用机型**：全部
 
-### Numbers
+### 数字
 
-- **Dose**
-  - **Description**: Dosage (in ticks) for each key
-  - **Available for machines**: GS3 AV, Linea Mini.
-  - **Remarks**: GS3 has this multiple times, one for each physical key (1-4), and the entities are disabled by default.
+- **Dose**（剂量）
+  - **描述**：每个按键的剂量（以刻度为单位）
+  - **可用机型**：GS3 AV、Linea Mini。
+  - **备注**：GS3 有多个此类实体，每个物理按键（1-4）各一个，且这些实体默认处于禁用状态。
 
-### Sensors
+### 传感器
 
-- **Current coffee temperature**
-  - **Description**: Current temperature of the coffee boiler.
-  - **Available for machines**: all
-  - **Remarks**: When the machine reaches temperature, this will be approximately 3 degrees higher than the `Coffee target temperature`, due to different measurement points.
-- **Current steam temperature**
-  - **Description**: Current temperature of the steam boiler.
-  - **Available for machines**: Linea Micra, GS3 AV, GS3 MP.
-  - **Remarks**: -
+- **Current coffee temperature**（当前咖啡温度）
+  - **描述**：咖啡锅炉的当前温度。
+  - **可用机型**：全部
+  - **备注**：当机器达到目标温度时，由于测量点不同，该值会比 `Coffee target temperature` 高约 3 度。
+- **Current steam temperature**（当前蒸汽温度）
+  - **描述**：蒸汽锅炉的当前温度。
+  - **可用机型**：Linea Micra、GS3 AV、GS3 MP。
+  - **备注**：-
 
-### Selects
+### 选择
 
-- **Prebrew/-infusion mode**
-  - **Description**: Whether to use prebrew, preinfusion, or neither.
-  - **Options**: Disabled, Prebrew, Preinfusion
-  - **Available for machines**: Linea Micra, Linea Mini, GS3 AV
-- **Steam level**
-  - **Description**: The level your steam boiler should run at.
-  - **Options**: 1, 2, 3
-  - **Available for machines**: Linea Micra
+- **Prebrew/-infusion mode**（预冲泡/预浸泡模式）
+  - **描述**：是否使用预冲泡、预浸泡，或两者都不使用。
+  - **选项**：Disabled（禁用）、Prebrew（预冲泡）、Preinfusion（预浸泡）
+  - **可用机型**：Linea Micra、Linea Mini、GS3 AV
+- **Steam level**（蒸汽档位）
+  - **描述**：蒸汽锅炉应运行的档位。
+  - **选项**：1、2、3
+  - **可用机型**：Linea Micra
 
-### Updates
+### 更新
 
-- **Gateway firmware**
-  - **Description**: Firmware status of the gateway.
-  - **Available for machines**: all
+- **Gateway firmware**（网关固件）
+  - **描述**：网关的固件状态。
+  - **可用机型**：全部
 
 <!--
 The "include" elements below add sections (heading 2) for triggers, conditions, or actions for this integration. Use the one that applies to what you are adding.
@@ -154,24 +154,24 @@ If the integration has all three components (triggers, conditions, and actions),
 {% include integrations/triggers_conditions_actions.md %}
 -->
 
-## My-integration automation examples
+## My 集成自动化示例
 
-The real power of this integration is...
-Here are a few ideas to get you started.
+这个集成的真正强大之处在于……
+以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Turning off the LEDs during the night
+### 自动化：夜间关闭 LED
 
-The status LEDs on the device can be quite bright.
-To tackle this, you can use this blueprint to easily automate the LEDs turning off when the sun goes down.
+设备上的状态 LED 可能相当刺眼。
+为了解决这个问题，您可以使用这个蓝图，轻松实现太阳落山时自动关闭 LED。
 
-- **Trigger**: Sun: after sunset
-  - **Target**: Optional trigger target if needed
-- **Condition**: Optional condition if needed
-- **Action**: Turn off light
+- **触发器**：太阳：日落后
+  - **目标**：如需要，可选的触发器目标
+- **条件**：如需要，可选的条件
+- **动作**：关闭灯
 
-{% details "YAML example for turning off LEDs at night" %}
+{% details "夜间关闭 LED 的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -187,65 +187,65 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **My integration** integration {% term polling polls %} data from the device every 5 minutes by default.
-Newer devices (the ones running MyOS) have the possibility to push data.
-In this case, pushing data is enabled when the integration is started. If enabling data push fails, the integration uses data {% term polling %}.
+**My 集成**集成默认每 5 分钟从设备{% term polling 轮询 %}一次数据。
+较新的设备（运行 MyOS 的设备）支持推送数据。
+在这种情况下，集成启动时会启用数据推送。如果启用数据推送失败，集成将使用数据{% term polling 轮询 %}。
 
-## Known limitations
+## 已知限制
 
-The integration does not provide the ability to reboot, which can instead be done via the manufacturer's app.
+该集成不提供重启功能，可以通过制造商的应用来执行重启。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Can’t set up the device" %}
+{% details "无法设置设备" %}
 
-### Symptom: "This device can't be reached"
+### 症状：“无法连接到此设备”
 
-When trying to set up the integration, the form shows the message “This device can’t be reached”.
+在尝试设置集成时，表单显示“无法连接到此设备”的消息。
 
-#### Description
+#### 描述
 
-This means the settings on the device are incorrect, since the device needs to be enabled for local communication.
+这意味着设备上的设置不正确，因为设备需要启用本地通信。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure your device is powered up (LEDs are on).
-2. Make sure your device is connected to the internet:
-   - Make sure the app of the manufacturer can see the device.
-3. Make sure the device has the local communication enabled:
-   - Check the device’s settings.
-   - Check the device’s manual.
-
-{% enddetails %}
-
-{% details "Pairing a Thread device fails" %}
-
-### Symptom: The device is in pairing mode, but commissioning doesn't complete
-
-You are trying to add a Thread device through the Home Assistant Companion app. The device is in pairing mode, but the process fails or times out.
-
-#### Description
-
-Pairing a Thread device involves multiple steps that happen automatically: your phone connects to the device over Bluetooth Low Energy (BLE), shares the Thread network credentials, and then the device joins the Thread mesh and gets commissioned into Home Assistant. A failure at any of these steps can cause pairing to fail.
-
-#### Resolution
-
-First, make sure you have followed all the prerequisites for adding a Matter device, including phone setup and Bluetooth requirements. Refer to the [adding a Matter device to Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) procedure for the full checklist.
-
-If pairing still fails after verifying the prerequisites, check the following:
-
-- The device is still in pairing mode. Most devices only stay in pairing mode for a limited time. If it expires, reset the device to pairing mode and try again.
-- Restart your phone. If commissioning fails or stalls, a full restart of your phone can clear stale Bluetooth state or stale Thread routes and often resolves the issue.
-- Mesh Wi-Fi access points are not blocking multicast. Some mesh Wi-Fi systems aggressively filter multicast traffic on Wi-Fi. This can prevent your phone from discovering the border router via mDNS. If you suspect this, check your mesh system's settings for options related to multicast, IGMP snooping, or mDNS.
+1. 确保您的设备已通电（LED 亮起）。
+2. 确保您的设备已连接到互联网：
+   - 确保制造商的应用能够看到该设备。
+3. 确保设备已启用本地通信：
+   - 检查设备的设置。
+   - 查阅设备的说明书。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "配对 Thread 设备失败" %}
 
-This integration follows standard integration removal.
+### 症状：设备处于配对模式，但调试（commissioning）未完成
+
+您正在尝试通过 Home Assistant Companion 应用添加 Thread 设备。设备处于配对模式，但该过程失败或超时。
+
+#### 描述
+
+配对 Thread 设备涉及多个自动执行的步骤：您的手机通过低功耗蓝牙（BLE）连接到设备，共享 Thread 网络凭据，然后设备加入 Thread 网状网络并被调试（commissioned）到 Home Assistant 中。这些步骤中的任何一步失败都可能导致配对失败。
+
+#### 解决方法
+
+首先，确保您已遵循添加 Matter 设备的所有前提条件，包括手机设置和蓝牙要求。有关完整的检查清单，请参阅[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 的流程。
+
+如果在确认前提条件后配对仍然失败，请检查以下内容：
+
+- 设备仍处于配对模式。大多数设备只在配对模式下保持有限的时间。如果超时，请将设备重置为配对模式并重试。
+- 重启您的手机。如果调试失败或停滞，完全重启手机可以清除过期的蓝牙状态或过期的 Thread 路由，通常可以解决该问题。
+- 网状 Wi-Fi 接入点没有阻止组播。某些网状 Wi-Fi 系统会在 Wi-Fi 上激进地过滤组播流量。这可能会阻止您的手机通过 mDNS 发现边界路由器。如果您怀疑是这种情况，请检查网状系统的设置中与组播、IGMP 侦听或 mDNS 相关的选项。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the app of the manufacturer and remove the Home Assistant integration from there as well.
+删除集成后，请前往制造商的应用，并从那里也移除 Home Assistant 集成。

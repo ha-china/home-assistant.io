@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate a Honeywell Evohome/TCC system with Home Assistant.
+description: 将 Honeywell Evohome/TCC 系统与 Home Assistant 集成的说明。
 ha_release: '0.80'
 ha_domain: evohome
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Evohome** {% term integration %} links Home Assistant with all _non-US_ [Honeywell Total Connect Comfort (TCC)](https://international.mytotalconnectcomfort.com/Account/Login) CH/DHW systems, such as:
+**Evohome** {% term integration %} 将 Home Assistant 与所有_非美国_的 [Honeywell Total Connect Comfort (TCC)](https://international.mytotalconnectcomfort.com/Account/Login) 采暖/生活热水（CH/DHW）系统连接起来，例如：
 
-- the Honeywell Evohome CH/DHW system, and
-- the Honeywell Mobile Access Kit with a Round Thermostat
+- Honeywell Evohome 采暖/生活热水（CH/DHW）系统，以及
+- 配备圆形温控器（Round Thermostat）的 Honeywell Mobile Access Kit
 
-It does not support the home security functionality of TCC.
+它不支持 TCC 的家庭安防功能。
 
-It uses the [evohome-async](https://github.com/zxdavb/evohome-async) client library.
+它使用 [evohome-async](https://github.com/zxdavb/evohome-async) 客户端库。
 
-For your system to be compatible with this integration, then you must be able to access it via [https://international.mytotalconnectcomfort.com/](https://international.mytotalconnectcomfort.com/) (note the 'international').
+要使您的系统与此集成（integration）兼容，您必须能够通过 [https://international.mytotalconnectcomfort.com/](https://international.mytotalconnectcomfort.com/) 访问它（注意其中的 'international'）。
 
-## Configuration
+## 配置
 
-To set up this integration, add the following to your {% term "`configuration.yaml`" %} file.
+要设置此集成，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,91 +32,91 @@ evohome:
 
 {% configuration %}
 username:
-  description: The username (email address) that has access to the [TCC](https://international.mytotalconnectcomfort.com/Account/Login) website.
+  description: 拥有 [TCC](https://international.mytotalconnectcomfort.com/Account/Login) 网站访问权限的用户名（电子邮件地址）。
   required: true
   type: string
 password:
-  description: The password corresponding to the above username.
+  description: 与上述用户名对应的密码。
   required: true
   type: string
 location_idx:
-  description: Used to select which location to use, if your login has access to more than one location. Multiple locations at one time are not officially supported.
+  description: 如果您的登录账户可以访问多个位置（location），则用于选择要使用的位置。官方不支持同时使用多个位置。
   required: false
   type: integer
   default: 0
 scan_interval:
-  description: How often updates are retrieved from the vendor's web servers. The minimum interval is 60 seconds.
+  description: 从供应商的 Web 服务器获取更新的频率。最小间隔为 60 秒。
   required: false
   type: integer
   default: 300
 {% endconfiguration %}
 
-This is an IoT cloud-polling integration and the recommended minimum `scan_interval` is 180 seconds. Testing has indicated that this is a safe interval that - by itself - shouldn't cause you to be rate-limited by the vendor. There is little value in shorter intervals, as this integration will automatically force a refresh shortly after any configuration changes.
+这是一个 IoT 云轮询集成，建议的最小 `scan_interval` 为 180 秒。测试表明这是一个安全的间隔，仅凭它本身不会导致您被供应商限速。更短的间隔几乎没有价值，因为此集成会在任何配置更改后不久自动强制刷新。
 
-## Locations and zones
+## 位置与区域
 
-TCC systems are implemented as a _location_, which consists of 1-12 _zones_ and, optionally, a DHW controller:
+TCC 系统以_位置（location）_的形式实现，一个位置由 1-12 个_区域（zone）_以及可选的一个生活热水（DHW）控制器组成：
 
-- The system location (for example, a house) is used for operating modes such as **Auto**, **AutoWithEco**, and **Away**.
-- Heating zones (for example, rooms) are used for the target temperature.
+- 系统位置（例如一栋房子）用于 **Auto**、**AutoWithEco** 和 **Away** 等运行模式。
+- 采暖区域（例如房间）用于目标温度。
 
 ### Evohome
 
-Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
+每个采暖区域都表示为一个 **Climate** 实体（entity），它公开该区域的运行模式、当前温度和设定点。由于供应商公共 API 的限制，不支持制冷功能。
 
-Each zone also provides a **Button** entity to clear any override and return the zone to Evohome's **FollowSchedule** mode.
+每个区域还提供一个 **Button** 实体，用于清除任何覆盖（override）并将区域恢复到 Evohome 的 **FollowSchedule** 模式。
 
-The Evohome controller is also represented as a **Climate** entity that exposes the system's current operating mode. A controller has neither a current temperature nor a setpoint, but all **Climate** entities in Home Assistant are required to report a temperature, so this value is calculated as the average of all zones.
+Evohome 控制器也表示为一个 **Climate** 实体，它公开系统的当前运行模式。控制器既没有当前温度也没有设定点，但 Home Assistant 中的所有 **Climate** 实体都必须报告温度，因此该值计算为所有区域的平均值。
 
-The controller also provides a **Button** entity to reset the system mode. This returns the system to **AutoWithReset** when supported, or **Auto** when **AutoWithReset** is unsupported, and resets all zones and DHW to **FollowSchedule**.
+控制器还提供一个 **Button** 实体用于重置系统模式。这会在支持时将系统恢复到 **AutoWithReset**，不支持时恢复到 **Auto**，并将所有区域和生活热水重置为 **FollowSchedule**。
 
-The DHW controller is represented as a **WaterHeater** entity which will report its current temperature and can be turned on or off. Due to limitations with the vendor's RESTful API, the setpoint is not reported and cannot be changed.
+生活热水控制器表示为一个 **WaterHeater** 实体，它会报告当前温度，并且可以打开或关闭。由于供应商 RESTful API 的限制，设定点不会被报告，也无法更改。
 
-If present, it also provides a **Button** entity to clear any DHW override and return the DHW controller to Evohome's **FollowSchedule** mode.
+如果存在，它还提供一个 **Button** 实体，用于清除任何生活热水覆盖并将生活热水控制器恢复到 Evohome 的 **FollowSchedule** 模式。
 
-Note that support for schedules is limited. They cannot be changed, and there is no way to back up or restore that data. For that functionality, refer to the [evohome-async documentation](https://github.com/zxdavb/evohome-async).
+请注意，对日程安排（schedule）的支持是有限的。它们无法更改，也没有办法备份或恢复这些数据。有关该功能，请参阅 [evohome-async 文档](https://github.com/zxdavb/evohome-async)。
 
-### Round thermostat
+### 圆形温控器
 
-These systems use an internet gateway rather than an Evohome controller. They usually have only one Round Thermostat, although they can have two. Systems with one such thermostat will still appear as two **Climate** entities, one for system mode (Away, AutoWithEco, and similar modes), and another for the zone setpoint.
+这些系统使用互联网网关而不是 Evohome 控制器。它们通常只有一个圆形温控器，但也可以有两个。只有一个此类温控器的系统仍会显示为两个 **Climate** 实体，一个用于系统模式（Away、AutoWithEco 等），另一个用于区域设定点。
 
-## Temperature precision
+## 温度精度
 
-Note that TCC devices may well measure temperatures with very high precision, but the vendor API will report temperatures rounded _towards_ the setpoint (that is, either up or down) with a precision of 0.5 °C; this is a proxy for the deadband as used by other climate systems. Where possible, this integration will leverage an older vendor API to obtain current temperatures with a precision of 0.01 °C.
+请注意，TCC 设备可能以非常高的精度测量温度，但供应商 API 报告的温度会以 0.5 °C 的精度_朝_设定点方向（即向上或向下）取整；这是其他气候系统所用死区（deadband）的一种替代表示。在可能的情况下，此集成将利用较旧的供应商 API 以 0.01 °C 的精度获取当前温度。
 
-Therefore, depending upon the above, Home Assistant will display/record current temperatures with a precision of either 0.5 °C or 0.1 °C (its highest supported precision).
+因此，根据上述情况，Home Assistant 将以 0.5 °C 或 0.1 °C（其支持的最高精度）的精度显示/记录当前温度。
 
-## System modes, zone overrides and inheritance
+## 系统模式、区域覆盖与继承
 
-TCC systems can support up to six distinct operating modes: **Auto**, **AutoWithEco**, **Away**, **DayOff**, **HeatingOff**, and **Custom**. Not all systems support all modes.
+TCC 系统最多可以支持六种不同的运行模式：**Auto**、**AutoWithEco**、**Away**、**DayOff**、**HeatingOff** 和 **Custom**。并非所有系统都支持所有模式。
 
-Zones support three setpoint modes: **FollowSchedule**, **TemporaryOverride**, and **PermanentOverride**, but 'inherit' an operating mode from their system (the actual algorithm for this is a little more complicated than indicated below - please see the vendor's documentation).
+区域支持三种设定点模式：**FollowSchedule**、**TemporaryOverride** 和 **PermanentOverride**，但会从其系统“继承”运行模式（实际算法比下文所述稍微复杂一些——请参阅供应商的文档）。
 
-For **FollowSchedule**, a zone's `setpoint` (target temperature) is a function of its scheduled target temperature and its inherited mode:
+对于 **FollowSchedule**，区域的 `setpoint`（目标温度）是其计划目标温度及其继承模式的函数：
 
-- **Auto** setpoints are scheduled temperatures (the default)
-- **AutoWithEco** setpoints are scheduled temperatures, less 3 °C
+- **Auto** 设定点是计划温度（默认值）
+- **AutoWithEco** 设定点是计划温度减去 3 °C
 
-If the zone's target temperature is changed then it will either be a **TemporaryOverride** or a **PermanentOverride**, depending. A **TemporaryOverride** will revert to **FollowSchedule** after some specified time. A **PermanentOverride** is a persistent change until some subsequent intervention is made. Zones can be switched between the two override modes without changing the target temperature.
+如果更改了区域的目标温度，则它将根据情况成为 **TemporaryOverride** 或 **PermanentOverride**。**TemporaryOverride** 会在指定的某段时间后恢复为 **FollowSchedule**。**PermanentOverride** 是一种持久性更改，直到进行后续干预为止。区域可以在两种覆盖模式之间切换，而无需更改目标温度。
 
-For some system modes all zones will have a setpoint enforced upon them, regardless of their own mode:
+对于某些系统模式，所有区域都会被强制设定一个设定点，而不管它们自身的模式如何：
 
-- **Away** setpoints to 12 °C
-- **HeatingOff** setpoints to a minimum, usually 4 °C
+- **Away** 设定点为 12 °C
+- **HeatingOff** 设定点为最小值，通常为 4 °C
 
-For **Away**, the DHW controller will also be turned off.
+对于 **Away**，生活热水控制器也将被关闭。
 
-Some locations have a hidden mode, **AutoWithReset**, that will behave as **Auto**, and will reset all zones to **FollowSchedule**.
+某些位置有一个隐藏模式 **AutoWithReset**，其行为类似于 **Auto**，并将所有区域重置为 **FollowSchedule**。
 
-In the Home Assistant schema, all this is done via a combination of `HVAC_MODE` and `PRESET_MODE` (but also see the state attributes `system_mode_status` and `setpoint_status`, below).
+在 Home Assistant 的架构中，所有这些都是通过 `HVAC_MODE` 和 `PRESET_MODE` 的组合来实现的（另请参阅下文的状态属性 `system_mode_status` 和 `setpoint_status`）。
 
 {% include integrations/actions.md %}
 
-## Useful Jinja templates
+## 实用的 Jinja 模板
 
-The actual operating mode of Evohome entities can be tracked via their state attributes, which includes a JSON data structure for the current state called `status`.
+Evohome 实体的实际运行模式可以通过其状态属性进行跟踪，其中包括一个名为 `status` 的 JSON 数据结构，用于表示当前状态。
 
-For the system (controller), see `system_mode_status`:
+对于系统（控制器），请查看 `system_mode_status`：
 
 {% raw %}
 
@@ -130,7 +130,7 @@ For the system (controller), see `system_mode_status`:
 
 {% endraw %}
 
-For the Zones, it is `setpoint_status`:
+对于区域，则是 `setpoint_status`：
 
 {% raw %}
 
@@ -140,7 +140,7 @@ For the Zones, it is `setpoint_status`:
 
 {% endraw %}
 
-The Zones will expose the current/upcoming scheduled `setpoints`:
+区域将公开当前/即将到来的计划 `setpoints`：
 
 {% raw %}
 
@@ -150,7 +150,7 @@ The Zones will expose the current/upcoming scheduled `setpoints`:
 
 {% endraw %}
 
-All Evohome entities may have faults, and these can be turned into sensors, or:
+所有 Evohome 实体都可能出现故障，这些故障可以转换为传感器，或者：
 
 {% raw %}
 

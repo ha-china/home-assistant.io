@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate Blockchain.com data within Home Assistant.
+description: 如何在 Home Assistant 中集成 Blockchain.com 数据的说明。
 ha_release: 0.47
 ha_domain: blockchain
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Blockchain.com** {% term integration %} displays Bitcoin wallet balances from [blockchain.com](https://blockchain.com).
+**Blockchain.com** {% term integration %} 集成显示来自 [blockchain.com](https://blockchain.com) 的比特币钱包余额。
 
-To add the Blockchain sensor to your installation, specify a list of bitcoin addresses to watch in the {% term "`configuration.yaml`" %} file.
-{% include integrations/restart_ha_after_config_inclusion.md %}. The sensor state will be the sum of the balances of all addresses listed.
+要将 Blockchain 传感器添加到您的安装中，请在 {% term "`configuration.yaml`" %} 文件中指定要监视的比特币地址列表。
+{% include integrations/restart_ha_after_config_inclusion.md %}。传感器的状态将是所列所有地址余额的总和。
 
-Currently, the original Bitcoin address format is supported.
-For example, the newer Segwit and Taproot format are not supported.
+目前，仅支持原始的比特币地址格式。
+例如，较新的 Segwit 和 Taproot 格式不受支持。
 
 ```yaml
 # Example configuration.yaml entry
@@ -26,7 +26,7 @@ sensor:
 
 {% configuration %}
 addresses:
-  description: List of bitcoin wallet addresses to watch.
+  description: 要监视的比特币钱包地址列表。
   required: true
   type: [string, list]
 {% endconfiguration %}

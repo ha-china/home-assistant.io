@@ -1,8 +1,8 @@
 ---
-title: "Clear temperature setting"
+title: "清除温度设置"
 action: netatmo.clear_temperature_setting
 domain: netatmo
-description: "Clears a manual temperature setting on a Netatmo climate device."
+description: "清除 Netatmo 温控设备上的手动温度设置。"
 related_actions:
   - netatmo.set_temperature_with_end_datetime
   - netatmo.set_temperature_with_time_period
@@ -10,27 +10,27 @@ related_actions:
   - netatmo.set_schedule
 ---
 
-Use this action to clear any manual temperature setting on a Netatmo climate device. The device reverts to its current preset or schedule.
+使用此动作清除 Netatmo 温控设备上的任何手动温度设置。设备将恢复到当前的预设模式或计划。
 
 {% include actions/ui_header.md %}
 
-To clear a temperature setting from an automation or a script:
+要从自动化或脚本中清除温度设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Netatmo climate device you want to control.
-6. From the actions shown for that target, under **Netatmo**, select **Clear temperature setting**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的 Netatmo 温控设备。
+6. 在该目标显示的动作中，在 **Netatmo** 下，选择 **Clear temperature setting**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netatmo.clear_temperature_setting`. A basic example looks like this:
+在 YAML 中，此动作写作 `netatmo.clear_temperature_setting`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,13 +39,13 @@ action: |
     entity_id: climate.living_room
 {% endexample %}
 
-This clears any manual temperature setting on `climate.living_room`.
+这将清除 `climate.living_room` 上的任何手动温度设置。
 
 {% include actions/targets.md entity_type="Netatmo thermostat" example="climate.living_room" %}
 
-## Good to know
+## 温馨提示
 
-- After clearing the setting, the device follows its current preset or schedule again. This is handy to undo a manual temperature set earlier in an automation.
+- 清除设置后，设备将重新遵循其当前的预设模式或计划。这非常适合用来撤销自动化中早先设置的手动温度。
 
 {% include actions/try_it.md %}
 

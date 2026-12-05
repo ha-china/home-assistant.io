@@ -1,39 +1,39 @@
 ---
-title: "Set device time"
+title: "设置设备时间"
 action: neopool.set_device_time
 domain: neopool
-description: "Writes the current Home Assistant time to the controller's real-time clock."
+description: "将当前的 Home Assistant 时间写入控制器的实时时钟。"
 related_actions:
   - neopool.get_device_time
 ---
 
-Use this action to write the current Home Assistant time to the controller's real-time clock. Use it to correct a controller whose clock has drifted.
+使用此动作将当前的 Home Assistant 时间写入控制器的实时时钟。用于校正时钟出现偏差的控制器。
 
-This action requires a Home Assistant administrator account.
+此动作需要 Home Assistant 管理员账户。
 
 {% include actions/ui_header.md %}
 
-To set the device time from an automation or a script:
+要在自动化或脚本中设置设备时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NeoPool: Set device time**.
-6. Optionally select the **Device** to update. With a single controller, you can leave it empty.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **NeoPool: Set device time**。
+6. 可选择要更新的 **设备**。如果只有一个控制器，可以留空。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The NeoPool controller to update. Optional when only one controller is configured.
+  description: 要更新的 NeoPool 控制器。仅配置了一个控制器时为可选。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `neopool.set_device_time`. A basic example looks like this:
+在 YAML 中，此动作写作 `neopool.set_device_time`。基本示例如下：
 
 {% example %}
 action: |
@@ -42,30 +42,30 @@ action: |
     device_id: abc123device456
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The NeoPool controller to update. Optional when only one controller is configured.
+    要更新的 NeoPool 控制器。仅配置了一个控制器时为可选。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Each write wears the controller's memory, which has a limited number of write cycles. Only set the time when the clock has actually drifted, rather than on a fixed schedule.
-- To decide when to correct the clock, use the [Get device time](/actions/neopool.get_device_time/) action to read the drift first and only set the time when it exceeds a threshold you choose.
+- 每次写入都会损耗控制器的内存，其写入次数是有限的。仅在时钟确实出现偏差时才设置时间，而不要按固定计划执行。
+- 要决定何时校正时钟，请使用 [获取设备时间](/actions/neopool.get_device_time/) 动作先读取偏差，只有当偏差超过您选择的阈值时才设置时间。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Keep the controller clock in sync
+### 保持控制器时钟同步
 
-The controller's real-time clock can drift over time. Instead of a fixed daily overwrite, this automation checks the drift once an hour and only corrects the clock when it exceeds a threshold you choose. This also avoids unnecessary writes to the controller's memory.
+控制器的实时时钟会随时间产生偏差。与其每天固定覆盖，此自动化每小时检查一次偏差，只有当偏差超过您选择的阈值时才校正时钟。这也避免了对控制器内存的不必要写入。
 
-{% details "YAML example for keeping the clock in sync" %}
+{% details "保持时钟同步的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -89,7 +89,7 @@ automation: |
 
 {% enddetails %}
 
-Replace `abc123device456` with the device ID of your controller. If you only have one NeoPool controller, you can leave the `device_id` out of both actions. Raise or lower the `120` in the template to change how much drift you tolerate before the clock is corrected.
+将 `abc123device456` 替换为您控制器的设备 ID。如果您只有一个 NeoPool 控制器，可以在两个动作中都省略 `device_id`。调高或调低模板中的 `120` 可以更改时钟被校正前您能容忍的偏差大小。
 
 {% include actions/stuck.md %}
 

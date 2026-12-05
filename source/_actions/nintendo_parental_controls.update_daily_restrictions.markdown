@@ -1,58 +1,58 @@
 ---
-title: "Update daily restrictions"
+title: "更新每日限制"
 action: nintendo_parental_controls.update_daily_restrictions
 domain: nintendo_parental_controls
-description: "Updates restrictions for a specific day of the week on the selected Nintendo Switch."
+description: "更新所选 Nintendo Switch 上一周中特定日期的限制。"
 ---
 
-The **Update daily restrictions** action updates playtime and bedtime restrictions for a specific day of the week on a specified device.
+**更新每日限制**动作会更新指定设备上一周中特定日期的游戏时间和就寝限制。
 
-## Prerequisites
+## 前提条件
 
-- You are signed in with an administrator account. Only administrators can run this action.
-- The device's restriction mode is set to **Different for each day**. You can update daily restrictions only in this mode.
+- 您已使用管理员账户登录。只有管理员才能运行此动作。
+- 设备的限制模式已设置为**每天不同**。只有在此模式下才能更新每日限制。
 
 
 {% important %}
 
-Calling this action overwrites the existing daily configuration for the specified day:
+调用此动作会覆盖指定日期现有的每日配置：
 
-- Any omitted restriction setting (`max_play_time` or `bedtime_start`/`bedtime_end`) will be disabled for that day. For example, to adjust `max_play_time` while retaining an existing bedtime schedule, you must supply both `bedtime_start` and `bedtime_end` in the same call.
-- To disable all restrictions for a specific day, provide only the `device_id` and `day_of_week`.
+- 任何省略的限制设置（`max_play_time` 或 `bedtime_start`/`bedtime_end`）在该日期将被禁用。例如，要调整 `max_play_time` 同时保留现有的就寝时间安排，您必须在同一次调用中同时提供 `bedtime_start` 和 `bedtime_end`。
+- 要禁用特定日期的所有限制，只需提供 `device_id` 和 `day_of_week`。
 {% endimportant %}
 
-This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. Instead, you select the Nintendo Switch to update restrictions for through the **Device** option.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、实体或标签。而是通过**设备**选项选择要更新限制的 Nintendo Switch。
 
 {% include actions/ui_header.md %}
 
-To update daily restrictions from an automation or a script:
+要从自动化或脚本中更新每日限制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Nintendo Switch parental controls: Update daily restrictions**.
-6. Choose the **Device**, select the **Day of the week**, and configure the playtime or bedtime restrictions as needed.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Nintendo Switch parental controls: Update daily restrictions**。
+6. 选择**设备**，选择**星期几**，并根据需要配置游戏时间或就寝限制。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Nintendo Switch to update daily restrictions for.
+  description: 要更新每日限制的 Nintendo Switch。
 Day of the week:
-  description: The day of the week to update restrictions for (`monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`, or `sunday`).
+  description: 要更新限制的星期几（`monday`、`tuesday`、`wednesday`、`thursday`、`friday`、`saturday` 或 `sunday`）。
 Max playtime:
-  description: The maximum playtime allowed in minutes for this day (between 0 and 360). Omit to disable playtime limits for this day.
+  description: 此日期允许的最大游戏时间（分钟）（介于 0 和 360 之间）。省略则禁用此日期的游戏时间限制。
 Bedtime start:
-  description: The time when bedtime restrictions start (must be between 16:00 and 23:00, or 00:00). Both bedtime start and bedtime end must be provided to enable bedtime restrictions.
+  description: 就寝限制开始的时间（必须介于 16:00 和 23:00 之间，或 00:00）。必须同时提供就寝开始和就寝结束时间才能启用就寝限制。
 Bedtime end:
-  description: The time from which play is allowed (must be between 05:00 and 09:00). Both bedtime start and bedtime end must be provided to enable bedtime restrictions.
+  description: 允许开始游戏的时间（必须介于 05:00 和 09:00 之间）。必须同时提供就寝开始和就寝结束时间才能启用就寝限制。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nintendo_parental_controls.update_daily_restrictions`. A basic example looks like this:
+在 YAML 中，此动作引用为 `nintendo_parental_controls.update_daily_restrictions`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -65,34 +65,34 @@ action: |
     bedtime_end: "07:00:00"
 {% endexample %}
 
-This updates the restrictions for Friday on the selected Nintendo Switch.
+这会更新所选 Nintendo Switch 上周五的限制。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the device to update daily restrictions for.
+    要更新每日限制的设备的 ID。
   required: true
   type: string
 day_of_week:
   description: >
-    The day of the week to update restrictions for (`monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`, or `sunday`).
+    要更新限制的星期几（`monday`、`tuesday`、`wednesday`、`thursday`、`friday`、`saturday` 或 `sunday`）。
   required: true
   type: string
 max_play_time:
   description: >
-    The maximum playtime allowed in minutes for this day (between 0 and 360). Omit to disable playtime limits for this day.
+    此日期允许的最大游戏时间（分钟）（介于 0 和 360 之间）。省略则禁用此日期的游戏时间限制。
   required: false
   type: integer
 bedtime_start:
   description: >
-    The time when bedtime restrictions start (must be between 16:00 and 23:00, or 00:00). Both `bedtime_start` and `bedtime_end` must be provided to enable bedtime restrictions.
+    就寝限制开始的时间（必须介于 16:00 和 23:00 之间，或 00:00）。必须同时提供 `bedtime_start` 和 `bedtime_end` 才能启用就寝限制。
   required: false
   type: time
 bedtime_end:
   description: >
-    The time from which play is allowed (must be between 05:00 and 09:00). Both `bedtime_start` and `bedtime_end` must be provided to enable bedtime restrictions.
+    允许开始游戏的时间（必须介于 05:00 和 09:00 之间）。必须同时提供 `bedtime_start` 和 `bedtime_end` 才能启用就寝限制。
   required: false
   type: time
 {% endoptions_yaml %}
@@ -101,23 +101,23 @@ bedtime_end:
 
 {% include actions/more_examples.md %}
 
-### Automation: Adjust weekend playtime and bedtime
+### 自动化：调整周末的游戏时间和就寝时间
 
-This automation updates daily restrictions on Friday to allow more playtime and a later bedtime at the weekend.
+此自动化在周五更新每日限制，以允许周末有更多游戏时间和更晚的就寝时间。
 
-- Trigger: Friday morning at 06:00
-- Action: update daily restrictions on the Nintendo Switch
-  - Device: the child's Nintendo Switch
-  - Day of the week: `saturday`
-  - Max playtime: `180`
-  - Bedtime start: `22:00:00`
-  - Bedtime end: `08:00:00`
-- Action: update daily restrictions on the Nintendo Switch
-  - Device: the child's Nintendo Switch
-  - Day of the week: `sunday`
-  - Max playtime: `180`
-  - Bedtime start: `22:00:00`
-  - Bedtime end: `08:00:00`
+- 触发器：周五早上 06:00
+- 动作：更新 Nintendo Switch 上的每日限制
+  - 设备：孩子的 Nintendo Switch
+  - 星期几：`saturday`
+  - 最大游戏时间：`180`
+  - 就寝开始：`22:00:00`
+  - 就寝结束：`08:00:00`
+- 动作：更新 Nintendo Switch 上的每日限制
+  - 设备：孩子的 Nintendo Switch
+  - 星期几：`sunday`
+  - 最大游戏时间：`180`
+  - 就寝开始：`22:00:00`
+  - 就寝结束：`08:00:00`
 
 {% details "Show example YAML" %}
 

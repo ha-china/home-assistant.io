@@ -1,51 +1,51 @@
 ---
-title: "Trigger"
+title: "触发器"
 action: ifttt.trigger
 domain: ifttt
-description: "Sends an event to IFTTT, to start your IFTTT applets."
+description: "向 IFTTT 发送一个事件，以启动你的 IFTTT applet。"
 related_actions:
   - ifttt.push_alarm_state
 ---
 
-Use this action to send an event to [IFTTT](/integrations/ifttt/). In IFTTT, an applet with the **Webhooks** trigger listens for that event and runs its action, for example sending a notification or adding a row to a spreadsheet. You can send up to three values with the event, which the applet can use.
+使用此动作向 [IFTTT](/integrations/ifttt/) 发送事件。在 IFTTT 中，带有 **Webhooks** 触发器的 applet 会监听该事件并运行其动作，例如发送通知或向电子表格添加一行。你可以随事件一起发送最多三个值，供 applet 使用。
 
-This action is only available when you added your IFTTT key to your {% term "`configuration.yaml`" %} file. See [Sending events to IFTTT](/integrations/ifttt/#sending-events-to-ifttt).
+仅当你将 IFTTT 密钥添加到 {% term "`configuration.yaml`" %} 文件后，此动作才可用。请参阅[向 IFTTT 发送事件](/integrations/ifttt/#sending-events-to-ifttt)。
 
 {% include actions/ui_header.md %}
 
-To send an event to IFTTT from an automation or a script:
+要从自动化或脚本向 IFTTT 发送事件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IFTTT: Trigger**.
-6. In **Event**, enter the name of the event your IFTTT applet listens for.
-7. Optional: Enter up to three values in **Value 1**, **Value 2**, and **Value 3**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **IFTTT: Trigger**。
+6. 在 **Event** 中，输入你的 IFTTT applet 所监听的事件名称。
+7. 可选：在 **Value 1**、**Value 2** 和 **Value 3** 中输入最多三个值。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Event:
-  description: The name of the event to send. It must match the event name of the Webhooks trigger in your IFTTT applet.
+  description: 要发送的事件名称。它必须与你的 IFTTT applet 中 Webhooks 触发器的事件名称匹配。
   required: true
 Value 1:
-  description: A value to send with the event. Your applet can use it as `Value1`.
+  description: 随事件一起发送的一个值。你的 applet 可以将其用作 `Value1`。
   required: false
 Value 2:
-  description: A second value to send with the event. Your applet can use it as `Value2`.
+  description: 随事件一起发送的第二个值。你的 applet 可以将其用作 `Value2`。
   required: false
 Value 3:
-  description: A third value to send with the event. Your applet can use it as `Value3`.
+  description: 随事件一起发送的第三个值。你的 applet 可以将其用作 `Value3`。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ifttt.trigger`. A basic example looks like this:
+在 YAML 中，此动作称为 `ifttt.trigger`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,53 +55,53 @@ action: |
     value1: "Hello from Home Assistant"
 {% endexample %}
 
-This sends the `home_assistant_started` event to IFTTT.
+这会向 IFTTT 发送 `home_assistant_started` 事件。
 
-### Options in YAML
+### YAML 中的选项
 
-YAML has one more option that is not available in the UI: `target`, to choose which IFTTT keys to send the event to.
+YAML 中有一个用户界面中不可用的额外选项：`target`，用于选择将事件发送到哪些 IFTTT 密钥。
 
 {% options_yaml %}
 event:
-  description: The name of the event to send. It must match the event name of the Webhooks trigger in your IFTTT applet.
+  description: 要发送的事件名称。它必须与你的 IFTTT applet 中 Webhooks 触发器的事件名称匹配。
   required: true
   type: string
 value1:
-  description: A value to send with the event.
+  description: 随事件一起发送的一个值。
   required: false
   type: string
 value2:
-  description: A second value to send with the event.
+  description: 随事件一起发送的第二个值。
   required: false
   type: string
 value3:
-  description: A third value to send with the event.
+  description: 随事件一起发送的第三个值。
   required: false
   type: string
 target:
-  description: The name of the IFTTT key, or a list of key names, to send the event to. Only useful if you set up [multiple IFTTT keys](/integrations/ifttt/#multiple-ifttt-keys). If omitted, the event is sent to all your keys.
+  description: 要将事件发送到的 IFTTT 密钥名称，或密钥名称列表。仅在你设置了[多个 IFTTT 密钥](/integrations/ifttt/#multiple-ifttt-keys)时才有用。如果省略，事件将发送到你所有的密钥。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If a key name in `target` doesn't exist in your configuration, Home Assistant logs an error and skips that key.
-- If IFTTT can't be reached, the action fails with an error.
+- 如果 `target` 中的密钥名称在你的配置中不存在，Home Assistant 会记录一个错误并跳过该密钥。
+- 如果无法连接到 IFTTT，该动作将失败并报错。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: tell IFTTT when Home Assistant starts
+### 自动化：在 Home Assistant 启动时通知 IFTTT
 
-Send an event to IFTTT every time Home Assistant starts. In IFTTT, an applet with the **Webhooks** trigger for the `home_assistant_started` event can then send you a notification.
+每次 Home Assistant 启动时向 IFTTT 发送一个事件。在 IFTTT 中，带有针对 `home_assistant_started` 事件的 **Webhooks** 触发器的 applet 随后可以向你发送通知。
 
-- **Trigger**: Home Assistant
-  - **Event**: Start
-- **Action**: IFTTT: Trigger
-  - **Event**: `home_assistant_started`
-  - **Value 1**: `Home Assistant is up and running`
+- **触发器**：Home Assistant
+  - **Event**：Start
+- **动作**：IFTTT: Trigger
+  - **Event**：`home_assistant_started`
+  - **Value 1**：`Home Assistant is up and running`
 
 {% details "YAML example for telling IFTTT when Home Assistant starts" %}
 
@@ -120,16 +120,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: tell IFTTT when the front door opens
+### 自动化：在前门打开时通知 IFTTT
 
-Send an event to IFTTT when the front door opens, for example to log it in a spreadsheet with an IFTTT applet.
+当前门打开时向 IFTTT 发送一个事件，例如使用 IFTTT applet 将其记录到电子表格中。
 
-- **Trigger**: State changed
-  - **Entity**: Front door (`binary_sensor.front_door`)
-  - **To**: Open
-- **Action**: IFTTT: Trigger
-  - **Event**: `front_door_opened`
-  - **Value 1**: `Front door`
+- **触发器**：State changed
+  - **实体**：Front door (`binary_sensor.front_door`)
+  - **To**：Open
+- **动作**：IFTTT: Trigger
+  - **Event**：`front_door_opened`
+  - **Value 1**：`Front door`
 
 {% details "YAML example for telling IFTTT when the front door opens" %}
 

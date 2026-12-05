@@ -1,58 +1,58 @@
 ---
-title: "Edit message"
+title: "编辑消息"
 action: telegram_bot.edit_message
 domain: telegram_bot
-description: "Edits the text of a message a Telegram bot sent earlier."
+description: "编辑 Telegram 机器人之前发送的消息的文本。"
 ---
 
-Use this action to change the text of a message your Telegram bot sent earlier. You need the ID of the message you want to edit.
+使用此动作来更改你的 Telegram 机器人之前发送的消息的文本。你需要知道要编辑的消息的 ID。
 
 {% include actions/ui_header.md %}
 
-To edit a message from an automation or a script:
+要在自动化或脚本中编辑消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Edit message**.
-6. Enter the **Message ID** and the new **Message** and, optionally, other options.
-7. Choose where the message lives, then select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Telegram bot: Edit message**。
+6. 输入 **消息 ID** 和新的 **消息**，以及可选的其他选项。
+7. 选择消息所在的位置，然后选择 **保存**。
 
-This action does not use a standard target. Instead, you point at the message you want to edit in one of these ways:
+此动作不使用标准目标。相反，你可以通过以下方式之一指向要编辑的消息：
 
-- Select a **Notify target** entity that points at the bot and chat holding the message.
-- Provide a **Config entry ID** together with the **Chat ID** of that chat.
-- If you have a single bot and provide neither, the bot's first chat is used by default.
+- 选择一个指向持有该消息的机器人和聊天的 **通知目标** 实体（entity）。
+- 提供 **配置条目 ID** 以及该聊天的 **聊天 ID**。
+- 如果你只有一个机器人且两者都未提供，则默认使用机器人的第一个聊天。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Notify target:
-  description: "One or more Telegram notify entities that point at the bot and chat holding the message."
+  description: "一个或多个指向持有该消息的机器人和聊天的 Telegram 通知实体。"
 Message ID:
-  description: "The ID of the message to edit. You can also use last to target the most recently sent message."
+  description: "要编辑的消息的 ID。你也可以使用 last 来指向最近发送的消息。"
   required: true
 Message:
-  description: "The new body of the message."
+  description: "消息的新内容。"
   required: true
 Title:
-  description: "An optional title shown above the message."
+  description: "显示在消息上方的可选标题。"
 Parse mode:
-  description: "How to interpret formatting in the message text. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解释消息文本中的格式。可选值为 html、markdown、markdownv2 或 plain_text。"
 Disable web page preview:
-  description: "Disable link previews for links in the message."
+  description: "禁用消息中链接的链接预览。"
 Inline keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL."
+  description: "显示在消息下方的按钮行，每个按钮都关联到回调数据或外部 URL。"
 Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
 Chat ID:
-  description: "The pre-authorized chat ID where the message lives. Defaults to the bot's first allowed chat."
+  description: "消息所在的预先授权的聊天 ID。默认为机器人的第一个允许的聊天。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.edit_message`:
+在 YAML 中，此动作引用为 `telegram_bot.edit_message`：
 
 {% example %}
 action: |
@@ -62,44 +62,44 @@ action: |
     message: The garage door has been closed again.
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: "One or more Telegram notify entities that point at the bot and chat holding the message."
+  description: "一个或多个指向持有该消息的机器人和聊天的 Telegram 通知实体。"
   required: false
   type: [string, list]
 message_id:
-  description: "The ID of the message to edit. You can also use last to target the most recently sent message."
+  description: "要编辑的消息的 ID。你也可以使用 last 来指向最近发送的消息。"
   required: true
   type: [integer, string]
 message:
-  description: "The new body of the message."
+  description: "消息的新内容。"
   required: true
   type: string
 title:
-  description: "An optional title shown above the message."
+  description: "显示在消息上方的可选标题。"
   required: false
   type: string
 parse_mode:
-  description: "How to interpret formatting in the message text. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解释消息文本中的格式。可选值为 html、markdown、markdownv2 或 plain_text。"
   required: false
   type: string
 disable_web_page_preview:
-  description: "Disable link previews for links in the message."
+  description: "禁用消息中链接的链接预览。"
   required: false
   type: boolean
   default: false
 inline_keyboard:
-  description: "Rows of buttons to show below the message, each linked to callback data or an external URL."
+  description: "显示在消息下方的按钮行，每个按钮都关联到回调数据或外部 URL。"
   required: false
   type: list
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
   required: false
   type: string
 chat_id:
-  description: "The pre-authorized chat ID where the message lives. Defaults to the bot's first allowed chat."
+  description: "消息所在的预先授权的聊天 ID。默认为机器人的第一个允许的聊天。"
   required: false
   type: integer
 {% endoptions_yaml %}

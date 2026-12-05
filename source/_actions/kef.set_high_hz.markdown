@@ -1,38 +1,38 @@
 ---
-title: "Set high hertz"
+title: "设置高频赫兹"
 action: kef.set_high_hz
 domain: kef
-description: "Sets the high-pass mode slider of a KEF speaker, in hertz."
+description: "以赫兹为单位设置 KEF 音箱的高通模式滑块。"
 related_actions:
   - kef.set_mode
   - kef.set_low_hz
 ---
 
-Use this action to set the high-pass mode slider of a KEF speaker, in hertz (Hz). This is the same slider you find in the KEF Control app.
+使用此操作以赫兹（Hz）为单位设置 KEF 音箱的高通模式滑块。这与您在 KEF Control 应用中看到的滑块相同。
 
 {% include actions/ui_header.md %}
 
-To set the high hertz from an automation or a script:
+要在自动化或脚本中设置高频赫兹：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the KEF speaker.
-6. From the actions shown for that target, under **KEF**, select **Set high hertz**.
-7. Set the **Hertz value**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择 KEF 音箱。
+6. 在该目标显示的动作中，在 **KEF** 下，选择 **设置高频赫兹**。
+7. 设置 **赫兹值**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Hertz value:
-  description: The slider value in hertz, between 50 and 120 in steps of 5.
+  description: 以赫兹为单位的滑块值，范围在 50 到 120 之间，步长为 5。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `kef.set_high_hz`. A basic example looks like this:
+在 YAML 中，此操作引用为 `kef.set_high_hz`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,11 +43,11 @@ action: |
     hz_value: 95
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 hz_value:
-  description: The slider value in hertz, between 50 and 120 in steps of 5.
+  description: 以赫兹为单位的滑块值，范围在 50 到 120 之间，步长为 5。
   required: true
   type: integer
 {% endoptions_yaml %}

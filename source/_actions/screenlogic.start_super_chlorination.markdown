@@ -1,45 +1,45 @@
 ---
-title: "Start super chlorination"
+title: "开始超级氯化"
 action: screenlogic.start_super_chlorination
 domain: screenlogic
-description: "Starts super chlorination on a ScreenLogic gateway."
+description: "在 ScreenLogic 网关上启动超级氯化。"
 related_actions:
   - screenlogic.stop_super_chlorination
   - screenlogic.set_color_mode
 ---
 
-The **Pentair ScreenLogic: Start super chlorination** action begins a super chlorination cycle on your ScreenLogic gateway, raising the chlorine level to shock the pool. You can set how long it runs, or leave it at the default of 24 hours.
+**Pentair ScreenLogic: Start super chlorination**（开始超级氯化）动作会在您的 ScreenLogic 网关上启动一个超级氯化周期，提高氯含量以对泳池进行冲击处理。您可以设置运行时长，也可以保持默认的 24 小时。
 
-This is handy for scheduling a shock treatment automatically, for example after a busy weekend or a spell of hot weather.
+这非常适合自动安排冲击处理，例如在繁忙的周末或一段炎热天气之后。
 
 {% include actions/ui_header.md %}
 
-To start super chlorination from an automation or a script:
+要在自动化或脚本中启动超级氯化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Pentair ScreenLogic: Start super chlorination**.
-6. Choose the **Config entry** for your gateway and, optionally, set the **Run time**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Pentair ScreenLogic: Start super chlorination**。
+6. 为您的网关选择 **配置条目**，并可选择设置 **运行时间**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The ScreenLogic gateway to start super chlorination on.
+  description: 要在其上启动超级氯化的 ScreenLogic 网关。
   required: true
 Run time:
-  description: The number of hours for super chlorination to run, from 0 to 72. Defaults to 24 hours.
+  description: 超级氯化运行的小时数，范围为 0 到 72。默认为 24 小时。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `screenlogic.start_super_chlorination`. A basic example looks like this:
+在 YAML 中，此动作引用为 `screenlogic.start_super_chlorination`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,19 +49,19 @@ action: |
     runtime: 12
 {% endexample %}
 
-This starts super chlorination for 12 hours.
+这会启动 12 小时的超级氯化。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The ScreenLogic gateway to start super chlorination on.
+    要在其上启动超级氯化的 ScreenLogic 网关。
   required: true
   type: string
 runtime:
   description: >
-    The number of hours for super chlorination to run, from 0 to 72.
+    超级氯化运行的小时数，范围为 0 到 72。
   required: false
   type: integer
   default: 24

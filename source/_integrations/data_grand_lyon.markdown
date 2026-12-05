@@ -1,203 +1,203 @@
 ---
-description: Instructions on how to integrate Grand Lyon open data into Home Assistant.
+description: 关于如何将 Grand Lyon 开放数据集成到 Home Assistant 的说明。
 ha_release: 2026.6
 ha_domain: data_grand_lyon
 ---
 
-The **Data Grand Lyon** {% term integration %} lets you monitor data from the [Grand Lyon open data platform](https://data.grandlyon.com/) (city of Lyon, France).
+**Data Grand Lyon** {% term integration %} 集成可让您监控来自 [Grand Lyon 开放数据平台](https://data.grandlyon.com/)（法国里昂市）的数据。
 
-With this integration, you can:
+通过此集成，您可以：
 
-- Track upcoming departure times at transit stops.
-- Monitor real-time bike and dock availability at [Vélo'v](https://velov.grandlyon.com/) bike-sharing stations.
-- Monitor real-time parking space availability at TCL park & ride (P+R) facilities.
-- Follow traffic alerts on transit lines: disruptions, road work, and service information.
+- 跟踪公交站点的即将到站发车时间。
+- 监控 [Vélo'v](https://velov.grandlyon.com/) 公共自行车站点实时的自行车和停车架可用情况。
+- 监控 TCL 驻车换乘（P+R）停车场实时的车位可用情况。
+- 关注公交线路的交通警报：中断、道路施工和服务信息。
 
-## Prerequisites
+## 前提条件
 
-This integration uses data from the [Grand Lyon open data platform](https://data.grandlyon.com/).
+此集成使用来自 [Grand Lyon 开放数据平台](https://data.grandlyon.com/)的数据。
 
-You need an account on [data.grandlyon.com](https://data.grandlyon.com/). Sign up for a free account if you don't have one. You can find more information about how to properly create an account and set a password [in their documentation](https://rdata-grandlyon.readthedocs.io/fr/latest/authentification.html) (fr).
+您需要在 [data.grandlyon.com](https://data.grandlyon.com/) 上拥有一个账户。如果没有，请注册一个免费账户。有关如何正确创建账户和设置密码的更多信息，请参阅[他们的文档](https://rdata-grandlyon.readthedocs.io/fr/latest/authentification.html)（法语）。
 
 {% note %}
-Some users have reported issues with passwords containing special characters. If you have issues authenticating, try changing your password to remove them.
+一些用户报告包含特殊字符的密码会出现问题。如果您在身份验证时遇到问题，请尝试更改密码以移除这些字符。
 {% endnote %}
 
-If you want to monitor transit stops, you also need to request access to the [realtime next departures dataset](https://data.grandlyon.com/portail/fr/jeux-de-donnees/prochains-passages-reseau-transports-commun-lyonnais-rhonexpress-disponibilites-temps-reel/info). This is not required for Vélo'v stations.
+如果您想监控公交站点，还需要申请访问[实时下一班次数据集](https://data.grandlyon.com/portail/fr/jeux-de-donnees/prochains-passages-reseau-transports-commun-lyonnais-rhonexpress-disponibilites-temps-reel/info)。Vélo'v 站点不需要此操作。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: "Your username on data.grandlyon.com."
+  description: "您在 data.grandlyon.com 上的用户名。"
 Password:
-  description: "Your password on data.grandlyon.com."
+  description: "您在 data.grandlyon.com 上的密码。"
 {% endconfiguration_basic %}
 
-After setting up the integration, you can add transit stops, Vélo'v bike-sharing stations, park & ride facilities, and transit lines as sub-entries from the integration's configuration page.
+设置集成后，您可以在集成的配置页面中将公交站点、Vélo'v 公共自行车站点、驻车换乘停车场和公交线路添加为子条目。
 
-### Adding a transit stop
+### 添加公交站点
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Data Grand Lyon** integration.
-2. Select **Add transit stop**.
-3. Select the stop you want to monitor. You can filter the list by stop name, address or city, or enter a stop ID directly. Address and city aren't always available.
-4. Select the line you want to monitor on that stop. The list is pre-filtered by known lines on this stop. You can enter a line identifier directly.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Data Grand Lyon** 集成。
+2. 选择 **Add transit stop**。
+3. 选择您要监控的站点。您可以按站点名称、地址或城市筛选列表，或直接输入站点 ID。地址和城市并不总是可用。
+4. 选择您要在该站点监控的线路。列表会根据该站点的已知线路预先筛选。您也可以直接输入线路标识符。
 
 {% configuration_basic %}
 Stop ID:
-  description: "The stop identifier. You can find the stop identifier on the [Grand Lyon open data platform](https://data.grandlyon.com/portail/fr/jeux-de-donnees/points-arret-reseau-transports-commun-lyonnais/donnees). Zoom in on the map and select a stop. The ID will be displayed at the bottom of the panel displayed on the right of the screen. The field is called **id**."
+  description: "站点标识符。您可以在 [Grand Lyon 开放数据平台](https://data.grandlyon.com/portail/fr/jeux-de-donnees/points-arret-reseau-transports-commun-lyonnais/donnees)上找到站点标识符。在地图上放大并选择一个站点。ID 将显示在屏幕右侧面板的底部。该字段名为 **id**。"
 Line:
-  description: "The transit line identifier (for example, `C1` or `T2`)."
+  description: "公交线路标识符（例如 `C1` 或 `T2`）。"
 {% endconfiguration_basic %}
 
-### Adding a Vélo'v station
+### 添加 Vélo'v 站点
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Data Grand Lyon** integration.
-2. Select **Add Vélo'v station**.
-3. Select the station you want to monitor. You can filter the list by station name, address or city, or enter a station ID directly. Address and city aren't always available.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Data Grand Lyon** 集成。
+2. 选择 **Add Vélo'v station**。
+3. 选择您要监控的站点。您可以按站点名称、地址或城市筛选列表，或直接输入站点 ID。地址和城市并不总是可用。
 
 {% configuration_basic %}
 Station:
-  description: "The Vélo'v station identifier. You can find station IDs on the [Grand Lyon open data platform](https://data.grandlyon.com/portail/fr/jeux-de-donnees/stations-velo-v-metropole-lyon/donnees). Zoom in on the map and select a station. The ID will be displayed at the top of the panel displayed on the right of the screen. The field is called **idstation**."
+  description: "Vélo'v 站点标识符。您可以在 [Grand Lyon 开放数据平台](https://data.grandlyon.com/portail/fr/jeux-de-donnees/stations-velo-v-metropole-lyon/donnees)上找到站点 ID。在地图上放大并选择一个站点。ID 将显示在屏幕右侧面板的顶部。该字段名为 **idstation**。"
 {% endconfiguration_basic %}
 
-### Adding a park & ride
+### 添加驻车换乘停车场
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Data Grand Lyon** integration.
-2. Select **Add park & ride**.
-3. Select the park & ride you want to monitor. You can search the list by name, or enter a park & ride ID directly.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Data Grand Lyon** 集成。
+2. 选择 **Add park & ride**。
+3. 选择您要监控的驻车换乘停车场。您可以按名称搜索列表，或直接输入驻车换乘停车场 ID。
 
 {% configuration_basic %}
 Park & ride:
-  description: "The park & ride identifier. You can find park & ride IDs on the [Grand Lyon open data platform](https://data.grandlyon.com/portail/fr/jeux-de-donnees/parcs-relais-reseau-transports-commun-lyonnais-disponibilites-temps-reel/donnees). Zoom in on the map and select a park & ride. The ID will be displayed in the panel on the right of the screen."
+  description: "驻车换乘停车场标识符。您可以在 [Grand Lyon 开放数据平台](https://data.grandlyon.com/portail/fr/jeux-de-donnees/parcs-relais-reseau-transports-commun-lyonnais-disponibilites-temps-reel/donnees)上找到驻车换乘停车场 ID。在地图上放大并选择一个驻车换乘停车场。ID 将显示在屏幕右侧的面板中。"
 {% endconfiguration_basic %}
 
-### Adding a transit line
+### 添加公交线路
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **Data Grand Lyon** integration.
-2. Select **Add transit line**.
-3. Select the line you want to follow. If the line isn't in the list, enter its line code. A few lines have no pictogram, so they're missing from the list.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **Data Grand Lyon** 集成。
+2. 选择 **Add transit line**。
+3. 选择您要关注的线路。如果线路不在列表中，请输入其线路代码。少数线路没有图标，因此不会出现在列表中。
 
 {% configuration_basic %}
 Line:
-  description: "The transit line code, as displayed to passengers (for example, `C3`, `A`, or `T1`)."
+  description: "向乘客显示的公交线路代码（例如 `C3`、`A` 或 `T1`）。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Data Grand Lyon** integration provides the following entities.
+**Data Grand Lyon** 集成提供以下实体。
 
-#### Transit stop sensors
+#### 公交站点传感器
 
-For each transit stop you add, the following sensor entities are created:
+对于您添加的每个公交站点，将创建以下传感器实体：
 
 - **Next departure 1**
-  - **Description**: The departure time of the next vehicle at this stop.
+  - **Description**：此站点下一辆车（Next departure 1）的发车时间。
 
 - **Next departure 1 direction**
-  - **Description**: The direction (destination) of the next vehicle at this stop.
+  - **Description**：此站点下一辆车的方向（目的地）。
 
 - **Next departure 1 type**
-  - **Description**: Whether the departure time is _estimated_ (based on real-time vehicle tracking) or _theoretical_ (based on the scheduled timetable).
+  - **Description**：发车时间是_估计_（基于实时车辆跟踪）还是_理论_（基于时刻表）。
 
 - **Next departure 2**
-  - **Description**: The departure time of the second vehicle at this stop.
+  - **Description**：此站点第二辆车的发车时间。
 
 - **Next departure 2 direction**
-  - **Description**: The direction (destination) of the second vehicle at this stop. Disabled by default.
+  - **Description**：此站点第二辆车的方向（目的地）。默认禁用。
 
 - **Next departure 2 type**
-  - **Description**: Whether the departure time is _estimated_ or _theoretical_. Disabled by default.
+  - **Description**：发车时间是_估计_还是_理论_。默认禁用。
 
 - **Next departure 3**
-  - **Description**: The departure time of the third vehicle at this stop.
+  - **Description**：此站点第三辆车的发车时间。
 
 - **Next departure 3 direction**
-  - **Description**: The direction (destination) of the third vehicle at this stop. Disabled by default.
+  - **Description**：此站点第三辆车的方向（目的地）。默认禁用。
 
 - **Next departure 3 type**
-  - **Description**: Whether the departure time is _estimated_ or _theoretical_. Disabled by default.
+  - **Description**：发车时间是_估计_还是_理论_。默认禁用。
 
-#### Vélo'v station binary sensors
+#### Vélo'v 站点二进制传感器
 
-For each Vélo'v station you add, the following binary sensor entity is created:
+对于您添加的每个 Vélo'v 站点，将创建以下二进制传感器实体：
 
 - **Station open**
-  - **Description**: Whether the Vélo'v station is open. On means the station is open and available for use. Off means the station is closed.
+  - **Description**：Vélo'v 站点是否开放。开启表示站点开放且可用。关闭表示站点已关闭。
 
-#### Vélo'v station sensors
+#### Vélo'v 站点传感器
 
-For each Vélo'v station you add, the following sensor entities are created:
+对于您添加的每个 Vélo'v 站点，将创建以下传感器实体：
 
 - **Available bikes**
-  - **Description**: The total number of bikes currently available at the station.
+  - **Description**：站点当前可用的自行车总数。
 
 - **Available mechanical bikes**
-  - **Description**: The number of mechanical (non-electric) bikes available at the station.
+  - **Description**：站点可用的机械（非电动）自行车数量。
 
 - **Available electrical bikes**
-  - **Description**: The number of electrical bikes available at the station.
+  - **Description**：站点可用的电动自行车数量。
 
 - **Available stands**
-  - **Description**: The number of free docking stands available at the station.
+  - **Description**：站点可用的空闲停车架数量。
 
 - **Capacity**
-  - **Description**: The total number of docking stands at the station. [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  - **Description**：站点的停车架总数。[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 - **Electrical internal battery bikes**
-  - **Description**: The number of electrical bikes with an internal battery available at the station. Disabled by default.
+  - **Description**：站点可用的内置电池电动自行车数量。默认禁用。
 
 - **Electrical removable battery bikes**
-  - **Description**: The number of electrical bikes with a removable battery available at the station. Disabled by default.
+  - **Description**：站点可用的可拆卸电池电动自行车数量。默认禁用。
 
-#### Park & ride sensors
+#### 驻车换乘停车场传感器
 
-For each park & ride you add, the following sensor entities are created:
+对于您添加的每个驻车换乘停车场，将创建以下传感器实体：
 
 - **Available parking spaces**
-  - **Description**: The number of parking spaces currently available at the facility.
+  - **Description**：停车场当前可用的车位数量。
 
 - **Capacity**
-  - **Description**: The total number of parking spaces at the facility.
+  - **Description**：停车场的车位总数。
 
 - **Accessible parking spaces**
-  - **Description**: The number of parking spaces reserved for people with reduced mobility. Disabled by default.
+  - **Description**：为行动不便人士预留的车位数量。默认禁用。
 
 - **Opening hours**
-  - **Description**: The opening hours of the facility. Disabled by default.
+  - **Description**：停车场的开放时间。默认禁用。
 
 - **Name**
-  - **Description**: The name of the park & ride facility. Disabled by default.
+  - **Description**：驻车换乘停车场的名称。默认禁用。
 
-#### Transit line calendar
+#### 公交线路日历
 
-For each transit line you add, one calendar entity is created:
+对于您添加的每条公交线路，将创建一个日历实体：
 
 - **Alerts**
-  - **Description**: The traffic alerts published for this line. The entity is _on_ while an alert is in progress and _off_ otherwise. Each alert is an event whose summary is the title published by TCL, and whose description carries the full message along with the cause (for example, `travaux` or `accident voyageur`) and the alert type (`Perturbation`, `Information`, or `Information ligne`).
+  - **Description**：为此线路发布的交通警报。当警报进行中时实体为_开启_，否则为_关闭_。每个警报都是一个事件，其摘要是 TCL 发布的标题，其描述包含完整消息以及原因（例如 `travaux` 或 `accident voyageur`）和警报类型（`Perturbation`、`Information` 或 `Information ligne`）。
 
-Alert text is published in French by the transport operator.
+警报文本由交通运营商以法语发布。
 
 {% note %}
-The integration reports the alert type exactly as TCL publishes it. TCL labels roughly three alerts in four as a disruption, including a single stop being moved for months, so the label alone doesn't tell you how badly your journey is affected. Read the alert to judge. To react only to some causes, check the `Cause:` line of the event description, for example, with a template condition on `trigger.calendar_event.description`.
+此集成报告的警报类型与 TCL 发布的完全一致。TCL 将大约四分之三的警报标记为中断（Perturbation），包括某个站点被迁移数月的情况，因此仅凭标签无法判断您的行程受到多大影响。请阅读警报内容来判断。如果只想对某些原因做出反应，请检查事件描述中的 `Cause:` 行，例如使用基于 `trigger.calendar_event.description` 的模板条件。
 {% endnote %}
 
-## Automation examples
+## 自动化示例
 
-### Automation: Refresh data more frequently during a time window
+### 自动化：在时间段内更频繁地刷新数据
 
-Get fresher upcoming-departure data before your commute without raising the polling rate the rest of the day. This blueprint refreshes a transit stop's sensors at a configurable interval inside a time window — by default, every minute between 8:00 and 9:00.
+在通勤前获取更新的到站发车数据，而无需在一天中的其余时间提高轮询频率。此蓝图在时间窗口内以可配置的间隔刷新公交站点的传感器——默认情况下，在 8:00 到 9:00 之间每分钟刷新一次。
 
 {% blueprint_example blueprint="data_grand_lyon/refresh_during_time_window.yaml" %}
 
-### Automation: Get notified when a traffic alert starts on your line
+### 自动化：当您的线路开始交通警报时收到通知
 
-- **Trigger**: Calendar event started
-  - **Calendar**: Line C3 alerts
-- **Action**: Send a notification
-  - **Message**: The summary of the alert
+- **触发器**：日历事件开始
+  - **日历**：C3 线路警报
+- **动作**：发送通知
+  - **消息**：警报的摘要
 
 {% details "YAML example for notifying when a traffic alert starts" %}
 
@@ -218,71 +218,71 @@ automation: |
 
 {% enddetails %}
 
-The example uses `mode: queued` because several alerts can start at the same time. As the calendar documentation recommends, avoid `single` for calendar triggers and use `queued` or `parallel` instead.
+此示例使用 `mode: queued`，因为多个警报可能同时开始。正如日历文档所建议的，日历触发器应避免使用 `single`，而应使用 `queued` 或 `parallel`。
 
-## Data updates
+## 数据更新
 
-The integration polls data from the Data Grand Lyon API every 5 minutes by default.
+此集成默认每 5 分钟从 Data Grand Lyon API 轮询一次数据。
 
-Calendars are read once every 15 minutes for calendar triggers, so an automation triggered by an alert can fire up to 15 minutes after the alert starts.
+日历每 15 分钟读取一次以供日历触发器使用，因此由警报触发的自动化最多可能在警报开始 15 分钟后才触发。
 
-## Known limitations
+## 已知限制
 
-- The integration provides up to three upcoming departures per stop. If fewer departures are available, the remaining sensors show as unavailable.
-- There is no estimated data for subways, only theoretical.
-- Some TCL alerts have end dates that are years in the future. For instance, special fare information running to 2100. A line whose only alert is one of those has a permanently active calendar.
-- Alerts apply to a whole line, not to a specific stop. Adding a transit stop doesn't give you its line's alerts; add the line as well.
+- 此集成为每个站点提供最多三个即将到站的发车信息。如果可用的发车信息较少，其余传感器将显示为不可用。
+- 地铁没有估计数据，只有理论数据。
+- 一些 TCL 警报的结束日期在数年之后。例如，有效期到 2100 年的特殊票价信息。只有此类警报的线路，其日历将永久处于激活状态。
+- 警报适用于整条线路，而不是特定站点。添加公交站点不会为您提供其线路的警报；请同时添加该线路。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the integration
+### 无法设置集成
 
-#### Symptom: "Invalid authentication"
+#### 症状："Invalid authentication"
 
-When trying to set up the integration, the form shows the message "Invalid authentication".
+尝试设置集成时，表单显示消息 "Invalid authentication"。
 
-##### Description
+##### 描述
 
-This means the username or password you entered is incorrect.
+这意味着您输入的用户名或密码不正确。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Make sure you are using your [data.grandlyon.com](https://data.grandlyon.com/) credentials.
-2. Log in to the Grand Lyon data portal directly to verify your credentials work.
-3. If you forgot your password, reset it on the Grand Lyon data portal.
+1. 确保您使用的是 [data.grandlyon.com](https://data.grandlyon.com/) 的凭据。
+2. 直接登录 Grand Lyon 数据门户，验证您的凭据是否有效。
+3. 如果您忘记了密码，请在 Grand Lyon 数据门户上重置。
 
-### Transit stop shows no data
+### 公交站点不显示数据
 
-First, make sure the line identifier and stop ID are correct. You can verify these on the [Grand Lyon open data platform](https://data.grandlyon.com/portail/fr/jeux-de-donnees/prochains-passages-reseau-transports-commun-lyonnais-rhonexpress-disponibilites-temps-reel/info).
+首先，确保线路标识符和站点 ID 正确。您可以在 [Grand Lyon 开放数据平台](https://data.grandlyon.com/portail/fr/jeux-de-donnees/prochains-passages-reseau-transports-commun-lyonnais-rhonexpress-disponibilites-temps-reel/info)上验证这些信息。
 
-If the identifiers are correct, the source itself may not have real-time data for that stop. Real-time departures are not available for every stop or at every time of day. You can check whether the source has live data using the official [TCL app](https://www.tcl.fr/decouvrir/les-applications-tcl/lapplication-tcl). Open your stop in the app and look at the next departures:
+如果标识符正确，则可能是数据源本身没有该站点的实时数据。并非每个站点或一天中的每个时段都有实时发车数据。您可以使用官方 [TCL 应用](https://www.tcl.fr/decouvrir/les-applications-tcl/lapplication-tcl)检查数据源是否有实时数据。在应用中打开您的站点并查看下一班发车：
 
-- If the next departure shows a green real-time indicator, live data is available in the source and the integration should report departures.
+- 如果下一班发车显示绿色实时指示器，则数据源中有实时数据，集成应能报告发车信息。
 
   ![Screenshot of the TCL app showing departures with a green real-time indicator](/images/integrations/data_grand_lyon/tcl_live_data.jpeg)
 
-- If the next departure is shown in gray (for example, as a fixed time or as **Terminus de la ligne**), there is very likely no live data available in the source.
+- 如果下一班发车显示为灰色（例如，作为固定时间或显示为 **Terminus de la ligne**），则数据源中很可能没有实时数据。
 
   ![Screenshot of the TCL app showing departures in gray without real-time data](/images/integrations/data_grand_lyon/tcl_no_live_data.jpeg)
 
-When the source has no live data, it often comes back later. Sometimes the data returns after a few hours, and sometimes it takes a few days.
+当数据源没有实时数据时，通常稍后会恢复。有时数据在几小时后恢复，有时需要几天。
 
-### Vélo'v station shows no data
+### Vélo'v 站点不显示数据
 
-Make sure the station ID is correct. You can verify it on the [Grand Lyon open data platform](https://data.grandlyon.com/portail/fr/jeux-de-donnees/stations-velo-v-metropole-lyon/donnees).
+确保站点 ID 正确。您可以在 [Grand Lyon 开放数据平台](https://data.grandlyon.com/portail/fr/jeux-de-donnees/stations-velo-v-metropole-lyon/donnees)上验证。
 
-### Park & ride shows no data
+### 驻车换乘停车场不显示数据
 
-Make sure the park & ride ID is correct. You can verify it on the [Grand Lyon open data platform](https://data.grandlyon.com/portail/fr/jeux-de-donnees/parcs-relais-reseau-transports-commun-lyonnais-disponibilites-temps-reel/donnees).
+确保驻车换乘停车场 ID 正确。您可以在 [Grand Lyon 开放数据平台](https://data.grandlyon.com/portail/fr/jeux-de-donnees/parcs-relais-reseau-transports-commun-lyonnais-disponibilites-temps-reel/donnees)上验证。
 
-### Transit line shows no alerts
+### 公交线路不显示警报
 
-An empty calendar means the line currently has no published alert, which is the normal state for most lines. If you expect one, check that the line code matches the one TCL shows passengers. The code is case-sensitive and has no spaces.
+日历为空表示该线路当前没有发布的警报，这是大多数线路的正常状态。如果您预期有警报，请检查线路代码是否与 TCL 向乘客显示的一致。代码区分大小写且不含空格。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

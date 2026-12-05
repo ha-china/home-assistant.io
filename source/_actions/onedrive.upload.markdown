@@ -1,48 +1,48 @@
 ---
-title: "Upload files"
+title: "上传文件"
 action: onedrive.upload
 domain: onedrive
 response: optional
-description: "Uploads one or more files to OneDrive."
+description: "将一个或多个文件上传到 OneDrive。"
 related_actions:
   - onedrive.delete
 ---
 
-Use this action to upload one or more files from Home Assistant to your OneDrive, for example to keep a copy of your camera snapshots.
+使用此动作将 Home Assistant 中的一个或多个文件上传到您的 OneDrive，例如保存摄像头快照的副本。
 
-Files are uploaded into the application folder that the integration has access to (`Apps/Home Assistant`, sometimes shown as `Apps/Graph`). The destination folder is created if it does not exist yet.
+文件会被上传到集成有权访问的应用程序文件夹（`Apps/Home Assistant`，有时显示为 `Apps/Graph`）。如果目标文件夹尚不存在，则会自动创建。
 
 {% include actions/ui_header.md %}
 
-To upload files from an automation or a script:
+要从自动化或脚本中上传文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OneDrive: Upload files**.
-6. Select the OneDrive **Config entry** to upload to, enter the **Filenames** to upload, and the **Destination folder**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OneDrive: Upload files**。
+6. 选择要上传到的 OneDrive **Config entry**，输入要上传的 **Filenames** 以及 **Destination folder**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry ID:
-  description: The OneDrive to upload the files to.
+  description: 要将文件上传到的 OneDrive。
   required: true
 Filenames:
-  description: One or more paths to the files you want to upload.
+  description: 要上传的文件的一个或多个路径。
   required: true
 Destination folder:
-  description: The folder inside the application folder to upload the files to. It is created if it does not exist.
+  description: 应用程序文件夹内用于上传文件的目标文件夹。如果不存在则会创建。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `onedrive.upload`. A basic example looks like this:
+在 YAML 中，此动作写作 `onedrive.upload`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,47 +53,45 @@ action: |
     destination_folder: Snapshots/2025
 {% endexample %}
 
-This uploads a single file to the `Snapshots/2025` folder.
+这会将单个文件上传到 `Snapshots/2025` 文件夹。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The OneDrive to upload the files to.
+    要将文件上传到的 OneDrive。
   required: true
   type: string
 filename:
   description: >
-    One or more paths to the files you want to upload. The path must be in
-    the `allowlist_external_dirs` of your `homeassistant:` configuration.
-    Wildcards (glob patterns) are supported, so you can upload several files
-    at once. When you use a wildcard, the folder part before the first
-    wildcard must be in `allowlist_external_dirs`.
+    要上传的文件的一个或多个路径。路径必须位于您 `homeassistant:` 配置的
+    `allowlist_external_dirs` 中。支持通配符（glob 模式），因此您可以一次上传多个文件。
+    使用通配符时，第一个通配符之前的文件夹部分必须位于 `allowlist_external_dirs` 中。
   required: true
   type: [string, list]
 destination_folder:
   description: >
-    The folder inside the application folder to upload the files to.
-    Subfolders are supported, and the folder is created if it does not
-    exist. Folder names must comply with [OneDrive naming restrictions](https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa) (for example, they cannot contain `"`, `*`, `:`, `<`, `>`, `?`, `/`, `\`, or `|`).
+    应用程序文件夹内用于上传文件的目标文件夹。
+    支持子文件夹，如果文件夹不存在则会创建。文件夹名称必须符合
+    [OneDrive 命名限制](https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa)（例如，不能包含 `"`, `*`, `:`, `<`, `>`, `?`, `/`, `\` 或 `|`）。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-When you provide a response variable, the action returns a `files` list. Each entry describes one uploaded file, with the metadata that OneDrive returns for it, such as its ID, name, and size.
+当您提供响应变量时，该动作会返回一个 `files` 列表。每个条目描述一个已上传的文件，包含 OneDrive 为其返回的元数据，例如其 ID、名称和大小。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Upload multiple files
+### 上传多个文件
 
-You can upload several files at once by passing a list of paths.
+您可以通过传入路径列表来一次上传多个文件。
 
 {% details "Upload multiple files" %}
 
@@ -110,18 +108,18 @@ action: |
 
 {% enddetails %}
 
-### Upload files using wildcards
+### 使用通配符上传文件
 
-The `filename` option supports wildcards (glob patterns), so you can upload several files without listing each one:
+`filename` 选项支持通配符（glob 模式），因此您无需逐一列出即可上传多个文件：
 
-- `*` matches any number of characters within a single folder level. For example, `/media/snapshots/*.jpg` uploads every JPG file in the `snapshots` folder.
-- `**` matches folders recursively. For example, `/media/snapshots/**/*.jpg` uploads every JPG file in the `snapshots` folder and all of its subfolders.
-- `?` matches a single character.
-- `[` starts a character range, such as `[0-9]`.
+- `*` 匹配单个文件夹层级内的任意数量字符。例如，`/media/snapshots/*.jpg` 会上传 `snapshots` 文件夹中的所有 JPG 文件。
+- `**` 递归匹配文件夹。例如，`/media/snapshots/**/*.jpg` 会上传 `snapshots` 文件夹及其所有子文件夹中的所有 JPG 文件。
+- `?` 匹配单个字符。
+- `[` 开始一个字符范围，例如 `[0-9]`。
 
-When a wildcard matches files in subfolders, those subfolders are recreated inside the `destination_folder` on OneDrive, preserving the original structure.
+当通配符匹配到子文件夹中的文件时，这些子文件夹会在 OneDrive 的 `destination_folder` 中重新创建，并保留原始结构。
 
-If a wildcard pattern does not match any files, the action fails with an error listing the patterns that had no matches. The characters `*`, `?`, and `[` are always treated as wildcards.
+如果通配符模式未匹配到任何文件，该动作将失败并报错，列出没有匹配项的模式。字符 `*`、`?` 和 `[` 始终被视为通配符。
 
 {% details "Upload files using a wildcard" %}
 

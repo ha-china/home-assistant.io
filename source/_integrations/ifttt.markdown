@@ -1,28 +1,28 @@
 ---
-description: Instructions on how to set up IFTTT within Home Assistant.
+description: 在 Home Assistant 中设置 IFTTT 的说明。
 ha_release: 0.8
 ha_domain: ifttt
 ---
 
-[IFTTT](https://ifttt.com) is a web service that allows users to create chains of simple conditional statements, so-called "Applets". With the IFTTT integration, you can trigger applets through the **"Webhooks"** service (which was previously the **"Maker"** channel). This requires the [Pro plan](https://ifttt.com/plans) or higher.
+[IFTTT](https://ifttt.com) 是一项网络服务，允许用户创建简单的条件语句链，即所谓的"Applets"。通过 IFTTT 集成，你可以通过 **"Webhooks"** 服务（之前称为 **"Maker"** 频道）触发 applet。这需要 [Pro 计划](https://ifttt.com/plans)或更高版本。
 
-## Prerequisites
+## 前提条件
 
-To be able to receive events from IFTTT, your Home Assistant instance needs to be accessible from the web and you need to have the external URL [configured](/integrations/homeassistant/#allowlist_external_urls), or use your Nabu Casa account's webhook URL from the IFTTT integration.
+为了能够接收来自 IFTTT 的事件，你的 Home Assistant 实例需要可以从网络访问，并且你需要[配置](/integrations/homeassistant/#allowlist_external_urls)外部 URL，或者在 IFTTT 集成中使用你的 Nabu Casa 账户的 webhook URL。
 
 {% include integrations/config_flow.md %}
 
-### Receiving events from IFTTT
+### 接收来自 IFTTT 的事件
 
-Events coming in from IFTTT will be available as events in Home Assistant and are fired as `ifttt_webhook_received`. The data specified in the IFTTT recipe Body section will be available as the event data. You can use this event to trigger automations. Use POST as method.
+从 IFTTT 传入的事件将作为 Home Assistant 中的事件提供，并以 `ifttt_webhook_received` 触发。在 IFTTT 配方 Body 部分中指定的数据将作为事件数据提供。你可以使用此事件来触发自动化。请使用 POST 作为方法。
 
-For example, set the body of the IFTTT webhook to:
+例如，将 IFTTT webhook 的 body 设置为：
 
 ```json
 { "action": "call_service", "service": "light.turn_on", "entity_id": "light.living_room" }
 ```
 
-You then need to consume that incoming information with the following automation:
+然后，你需要使用以下自动化来处理传入的信息：
 
 ```yaml
 automation:
@@ -39,7 +39,7 @@ automation:
     
 ```
 
-## Sending events to IFTTT
+## 向 IFTTT 发送事件
 
 ```yaml
 # Example configuration.yaml entry
@@ -47,18 +47,18 @@ ifttt:
   key: YOUR_API_KEY
 ```
 
-`key` is your API key which can be obtained by viewing the **Settings** of the [Webhooks applet](https://ifttt.com/maker_webhooks/settings). It's the last part of the URL (e.g., https://maker.ifttt.com/use/MYAPIKEY) you will find under **My Applets** > **Webhooks** > **Settings**.
-![Property screen of the Maker Channel.](/images/integrations/ifttt/finding_key.png)
+`key` 是你的 API 密钥，可以通过查看 [Webhooks applet](https://ifttt.com/maker_webhooks/settings) 的 **Settings** 获得。它是你在 **My Applets** > **Webhooks** > **Settings** 下找到的 URL 的最后一部分（例如，https://maker.ifttt.com/use/MYAPIKEY）。
+![Maker 频道的属性屏幕。](/images/integrations/ifttt/finding_key.png)
 
-Once you have added your key to your {% term "`configuration.yaml`" %} file, restart your Home Assistant instance. This will load up the IFTTT integration and make an action available to trigger events in IFTTT.
+将密钥添加到你的 {% term "`configuration.yaml`" %} 文件后，重启你的 Home Assistant 实例。这将加载 IFTTT 集成，并提供一个用于触发 IFTTT 中事件的动作。
 
 {% important %}
-After restarting the server, be sure to watch the console for any logging errors that show up in red, white or yellow.
+重启服务器后，请务必留意控制台中以红色、白色或黄色显示的任何日志错误。
 {% endimportant %}
 
-### Multiple IFTTT keys
+### 多个 IFTTT 密钥
 
-If you have multiple IFTTT users you can specify multiple IFTTT keys with:
+如果你有多个 IFTTT 用户，可以使用以下方式指定多个 IFTTT 密钥：
 
 ```yaml
 # Example configuration.yaml entry
@@ -68,52 +68,51 @@ ifttt:
     YOUR_KEY_NAME2: YOUR_API_KEY2
 ```
 
-### Testing your trigger
+### 测试你的触发器
 
-You can use **Tools** to test your [Webhooks](https://ifttt.com/maker_webhooks) trigger. To do this, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}. Select `IFTTT: Trigger` as the action and fill in the following values:
+你可以使用 **Tools** 来测试你的 [Webhooks](https://ifttt.com/maker_webhooks) 触发器。为此，请前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}。选择 `IFTTT: Trigger` 作为动作，并填写以下值：
 
 {% configuration_basic %}
 event:
-  description: The name of the event to send.
+  description: 要发送的事件的名称。
 value1:
-  description: Generic field to send data via the event.
+  description: 通过事件发送数据的通用字段。
 value2:
-  description: Generic field to send data via the event.
+  description: 通过事件发送数据的通用字段。
 value3:
-  description: Generic field to send data via the event.
+  description: 通过事件发送数据的通用字段。
 {% endconfiguration_basic %}
 
-When your screen looks like this, select the **Perform action** button.
+当你的屏幕看起来像这样时，选择 **Perform action** 按钮。
 
-![Testing action.](/images/integrations/ifttt/testing_service.png)
+![测试动作。](/images/integrations/ifttt/testing_service.png)
 
-By default, the trigger is sent to all the API keys from {% term "`configuration.yaml`" %}. If you
-want to send the trigger to a specific key use the `target` field:
+默认情况下，触发器会发送给 {% term "`configuration.yaml`" %} 中的所有 API 密钥。如果你想将触发器发送到特定的密钥，请使用 `target` 字段：
 
-| Field   | Value                                                                         |
+| 字段    | 值                                                                            |
 | --------| ----------------------------------------------------------------------------- |
 | domain  | `ifttt`                                                                       |
 | service | `trigger`                                                                     |
 | data    | `{"event": "EventName", "value1": "Hello World", "target": "YOUR_KEY_NAME1"}` |
 
-The `target` field can contain a single key name or a list of key names.
+`target` 字段可以包含单个密钥名称或密钥名称列表。
 
-### Setting up an applet
+### 设置 applet
 
-Press the *Create* button and *Add* on **If This**. Search for *Webhooks*.
-![Create applet.](/images/integrations/ifttt/create_applet.png)
+按下 *Create* 按钮，然后在 **If This** 上点击 *Add*。搜索 *Webhooks*。
+![创建 applet。](/images/integrations/ifttt/create_applet.png)
 
-Choose *Webhooks* service.
-![Choose "Webhooks" service.](/images/integrations/ifttt/setup_service.png)
+选择 *Webhooks* 服务。
+![选择"Webhooks"服务。](/images/integrations/ifttt/setup_service.png)
 
-Select *Receive a web request*.
-![Receive a web request.](/images/integrations/ifttt/choose_webhook_trigger.png)
+选择 *Receive a web request*。
+![接收网络请求。](/images/integrations/ifttt/choose_webhook_trigger.png)
 
-You need to set up a unique trigger for each event you sent to IFTTT.
-![You need to set up a unique trigger for each event you sent to IFTTT.](/images/integrations/ifttt/setup_trigger.png)
+你需要为发送到 IFTTT 的每个事件设置一个唯一的触发器。
+![你需要为发送到 IFTTT 的每个事件设置一个唯一的触发器。](/images/integrations/ifttt/setup_trigger.png)
 
-Add the *Then That* action. The below example sends a notification to the IFTTT mobile app and adds `value1` to the message:
-![Example notification "then that" action.](/images/integrations/ifttt/setup_then_that.png)
+添加 *Then That* 动作。下面的示例向 IFTTT 移动应用发送通知，并将 `value1` 添加到消息中：
+![通知"then that"动作示例。](/images/integrations/ifttt/setup_then_that.png)
 
 ```yaml
 # Example configuration.yaml Automation entry
@@ -127,7 +126,7 @@ automation:
       data: {"event":"TestHA_Trigger", "value1":"Hello World!"}
 ```
 
-IFTTT can also be used in scripts and with templates. Here is the above automation broken into an automation and script using variables and templates.
+IFTTT 也可以在脚本中与模板一起使用。以下是将上面的自动化拆分为使用变量和模板的自动化和脚本。
 
 ```yaml
 # Example configuration.yaml Automation entry
@@ -154,21 +153,21 @@ ifttt_notify:
 
 {% include integrations/actions.md %}
 
-## IFTTT automation examples
+## IFTTT 自动化示例
 
-With the IFTTT trigger action, anything that happens in Home Assistant can start an IFTTT applet.
+借助 IFTTT 触发动作，Home Assistant 中发生的任何事情都可以启动 IFTTT applet。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: tell IFTTT when Home Assistant starts
+### 自动化：在 Home Assistant 启动时告知 IFTTT
 
-Send an event to IFTTT every time Home Assistant starts. In IFTTT, an applet with the **Webhooks** trigger for the `home_assistant_started` event can then send you a notification.
+每次 Home Assistant 启动时向 IFTTT 发送一个事件。在 IFTTT 中，一个针对 `home_assistant_started` 事件使用 **Webhooks** 触发器的 applet 随后可以向你发送通知。
 
-- **Trigger**: Home Assistant
-  - **Event**: Start
-- **Action**: IFTTT: Trigger
-  - **Event**: `home_assistant_started`
-  - **Value 1**: `Home Assistant is up and running`
+- **触发器**：Home Assistant
+  - **事件**：Start
+- **动作**：IFTTT: Trigger
+  - **事件**：`home_assistant_started`
+  - **Value 1**：`Home Assistant is up and running`
 
 {% details "YAML example for telling IFTTT when Home Assistant starts" %}
 
@@ -187,16 +186,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: tell IFTTT when the front door opens
+### 自动化：在前门打开时告知 IFTTT
 
-Send an event to IFTTT when the front door opens, for example to log it in a spreadsheet with an IFTTT applet.
+当前门打开时向 IFTTT 发送一个事件，例如使用 IFTTT applet 将其记录到电子表格中。
 
-- **Trigger**: State changed
-  - **Entity**: Front door (`binary_sensor.front_door`)
-  - **To**: Open
-- **Action**: IFTTT: Trigger
-  - **Event**: `front_door_opened`
-  - **Value 1**: `Front door`
+- **触发器**：状态改变
+  - **实体**：前门（`binary_sensor.front_door`）
+  - **到**：Open
+- **动作**：IFTTT: Trigger
+  - **事件**：`front_door_opened`
+  - **Value 1**：`Front door`
 
 {% details "YAML example for telling IFTTT when the front door opens" %}
 

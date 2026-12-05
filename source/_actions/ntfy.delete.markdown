@@ -1,42 +1,42 @@
 ---
-title: "Delete notification"
+title: "删除通知"
 action: ntfy.delete
 domain: ntfy
-description: "Delete a notification from a ntfy topic."
+description: "从 ntfy 主题中删除一条通知。"
 since: "2026.2"
 related_actions:
   - ntfy.publish
   - ntfy.clear
 ---
 
-The **ntfy: Delete notification** action deletes a notification from a ntfy topic.
+**ntfy: Delete notification**（删除通知）动作会从 ntfy 主题中删除一条通知。
 
-To delete a notification, you must provide its message ID or sequence ID. The sequence ID can be specified when sending a notification.
+要删除一条通知，你必须提供其消息 ID 或序列 ID。序列 ID 可以在发送通知时指定。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **ntfy: Delete notification**.
-6. Under **Targets**, select the topic of the notification you want to delete (see [Targets](#targets)).
-7. Under **Sequence ID**, enter the sequence ID or message ID of the notification you want to delete.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **ntfy: Delete notification**。
+6. 在 **Targets** 下，选择要删除的通知所在的主题（参见 [Targets](#targets)）。
+7. 在 **Sequence ID** 下，输入要删除的通知的序列 ID 或消息 ID。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Sequence ID:
-  description: The sequence ID or message ID of the notification to delete.
+  description: 要删除的通知的序列 ID 或消息 ID。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ntfy.delete`. A basic example looks like this:
+在 YAML 中，此动作写作 `ntfy.delete`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,12 +47,12 @@ action: |
     sequence_id: "motion-detected"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 sequence_id:
   description: >
-    The sequence ID or message ID of the notification to delete.
+    要删除的通知的序列 ID 或消息 ID。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -63,14 +63,14 @@ sequence_id:
 
 {% include actions/more_examples.md %}
 
-### Automation: delete notification when motion is cleared
+### 自动化：在移动检测解除时删除通知
 
-When motion in the backyard is cleared a previously sent motion-detected notification is deleted.
+当后院的移动检测解除时，删除之前发送的 motion-detected 通知。
 
-- **Trigger**: Motion cleared
-  - **Target**: Backyard area
-- **Action**: ntfy: Delete notification
-  - **Target**: ntfy topic `mytopic`
+- **Trigger**：移动检测解除
+  - **Target**：Backyard 区域
+- **Action**：ntfy: Delete notification
+  - **Target**：ntfy 主题 `mytopic`
 
 {% details "YAML example for deleting a notification when motion is cleared" %}
 {% example %}

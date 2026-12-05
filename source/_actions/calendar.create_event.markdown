@@ -1,58 +1,58 @@
 ---
-title: "Create calendar event"
+title: "创建日历事件"
 action: calendar.create_event
 domain: calendar
-description: "Adds a new event to a calendar."
+description: "向日历中添加一个新事件。"
 related_actions:
   - calendar.get_events
 ---
 
-Use this action to add a new event to a calendar, for example to block out time or record that something happened.
+使用此动作向日历中添加一个新事件，例如用于预留时间或记录某件事已发生。
 
 {% include actions/ui_header.md %}
 
-To create a calendar event from an automation or a script:
+要从自动化或脚本创建日历事件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the calendar you want to add the event to.
-6. From the actions shown for that target, select **Create calendar event**.
-7. Set the **Summary** and the start and end of the event.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置一个新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们在其他内容调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的内容。在 **By target** 下（请参阅[目标](#targets)），选择您想要添加事件的日历。
+6. 从该目标显示的动作中，选择 **Create calendar event**。
+7. 设置 **Summary** 以及事件的开始和结束时间。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Summary:
-  description: The title of the event.
+  description: 事件的标题。
 Description:
-  description: A longer description of the event than the summary provides.
+  description: 比摘要更详细的事件描述。
   required: false
 Start time:
-  description: The date and time the event should start.
+  description: 事件应开始的日期和时间。
   required: false
 End time:
-  description: The date and time the event should end. The end is exclusive.
+  description: 事件应结束的日期和时间。结束时间不包含在内。
   required: false
 Start date:
-  description: The date an all-day event should start.
+  description: 全天事件应开始的日期。
   required: false
 End date:
-  description: The date an all-day event should end. The end is exclusive.
+  description: 全天事件应结束的日期。结束日期不包含在内。
   required: false
 In:
-  description: Create the event a number of days or weeks from now.
+  description: 在从现在起若干天或若干周后创建事件。
   required: false
 Location:
-  description: The location of the event.
+  description: 事件的地点。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `calendar.create_event`. A basic example looks like this:
+在 YAML 中，将此动作称为 `calendar.create_event`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -66,68 +66,68 @@ action: |
     location: "Bowling center"
 {% endexample %}
 
-This adds a Bowling night event to `calendar.family`.
+这会向 `calendar.family` 添加一个 Bowling night 事件。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 summary:
-  description: The title of the event.
+  description: 事件的标题。
   required: true
   type: string
 description:
-  description: A longer description of the event than the summary provides.
+  description: 比摘要更详细的事件描述。
   required: false
   type: string
 start_date_time:
-  description: The date and time the event should start, such as 2024-03-10 20:00:00.
+  description: 事件应开始的日期和时间，例如 2024-03-10 20:00:00。
   required: false
   type: string
 end_date_time:
-  description: The date and time the event should end (exclusive), such as 2024-03-10 23:00:00.
+  description: 事件应结束的日期和时间（不包含在内），例如 2024-03-10 23:00:00。
   required: false
   type: string
 start_date:
-  description: The date an all-day event should start, such as 2024-03-10.
+  description: 全天事件应开始的日期，例如 2024-03-10。
   required: false
   type: string
 end_date:
-  description: The date an all-day event should end (exclusive), such as 2024-03-11.
+  description: 全天事件应结束的日期（不包含在内），例如 2024-03-11。
   required: false
   type: string
 in:
-  description: "Create the event a number of days or weeks from now, such as days: 2 or weeks: 2."
+  description: "在从现在起若干天或若干周后创建事件，例如 days: 2 或 weeks: 2。"
   required: false
   type: map
 location:
-  description: The location of the event.
+  description: 事件的地点。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- Set the timing of the event in one of three ways: a start and end time, a start and end date for an all-day event, or `in` to create it a number of days or weeks from now.
-- The end of an event is exclusive, so an all-day event on 2024-03-10 uses an end date of 2024-03-11.
+- 通过以下三种方式之一设置事件的时间：开始和结束时间、全天事件的开始和结束日期，或使用 `in` 在从现在起若干天或若干周后创建它。
+- 事件的结束时间不包含在内，因此 2024-03-10 的全天事件使用 2024-03-11 作为结束日期。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: log when the washing machine finishes
+### 自动化：在洗衣机完成时记录
 
-When the washing machine finishes, record it on a calendar so you have a history of when laundry was done.
+当洗衣机完成时，将其记录到日历上，以便您掌握洗衣完成时间的历史记录。
 
-- **Trigger**: State changed
-  - **Entity**: Washing machine status sensor
-  - **To**: Idle
-- **Action**: Create calendar event
-  - **Target**: Home log
-  - **Summary**: Laundry finished
+- **触发器**：状态变化
+  - **实体**：洗衣机状态传感器
+  - **变为**：空闲
+- **动作**：创建日历事件
+  - **目标**：家庭日志
+  - **摘要**：洗衣完成
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

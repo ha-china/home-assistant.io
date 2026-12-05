@@ -1,39 +1,39 @@
 ---
-title: "Set vane vertical"
+title: "设置垂直导风板"
 action: melcloud.set_vane_vertical
 domain: melcloud
-description: "Sets the vertical vane position of a MELCloud air conditioner."
+description: "设置 MELCloud 空调的垂直导风板位置。"
 related_actions:
   - melcloud.set_vane_horizontal
   - climate.set_swing_mode
 ---
 
-Use this action to set the vertical vane position of a [MELCloud](/integrations/melcloud/) air-to-air unit. The vanes control where the air goes up and down. For example, you can let the vanes swing to spread the air through the room, or fix them in one position.
+使用此动作设置 [MELCloud](/integrations/melcloud/) 空气对流机组的垂直导风板位置。导风板控制空气上下方向。例如，您可以让导风板摆动以将空气散布到房间各处，也可以将其固定在一个位置。
 
 {% include actions/ui_header.md %}
 
-To set the vertical vane position from an automation or a script:
+要从自动化或脚本中设置垂直导风板位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **MELCloud: Set vane vertical**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the air conditioner. You can also select an area, a device, or a label.
-7. In **Position**, enter the position, such as `auto` or `swing`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **MELCloud: Set vane vertical**。
+6. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择空调。您也可以选择区域、设备或标签。
+7. 在 **位置** 中输入位置，例如 `auto` 或 `swing`。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Position:
-  description: The vertical vane position. The positions your unit supports are listed in the `vane_vertical_positions` attribute of the climate entity, for example `auto`, `split`, or `swing`.
+  description: 垂直导风板位置。您的设备支持的位置列在气候实体（climate entity）的 `vane_vertical_positions` 属性中，例如 `auto`、`split` 或 `swing`。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `melcloud.set_vane_vertical`. A basic example looks like this:
+在 YAML 中，此动作引用为 `melcloud.set_vane_vertical`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,41 +44,41 @@ action: |
     position: swing
 {% endexample %}
 
-This lets the vertical vanes of the living room air conditioner swing.
+这会让客厅空调的垂直导风板摆动。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 position:
-  description: The vertical vane position. The positions your unit supports are listed in the `vane_vertical_positions` attribute of the climate entity.
+  description: 垂直导风板位置。您的设备支持的位置列在气候实体（climate entity）的 `vane_vertical_positions` 属性中。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Good to know
+## 了解更多
 
-- If you choose a position your unit doesn't support, the action fails with an error that lists the positions you can use.
-- Setting the swing mode of the climate entity does the same, see [Set thermostat swing mode](/actions/climate.set_swing_mode/).
+- 如果您选择设备不支持的位置，该动作将失败，并显示列出可用位置的错误。
+- 设置气候实体（climate entity）的摆动模式效果相同，参见[设置恒温器摆动模式](/actions/climate.set_swing_mode/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: swing the air up and down while heating
+### 自动化：制热时上下摆动空气
 
-Warm air rises. When the air conditioner starts heating, let the vanes swing up and down, so the warm air mixes better with the air in the room.
+暖空气会上升。当空调开始制热时，让导风板上下摆动，使暖空气与房间内的空气更好地混合。
 
-- **Trigger**: State changed
-  - **Entity**: Living room thermostat
-  - **Attribute**: Current action
-  - **To**: Heating
-- **Action**: MELCloud: Set vane vertical
-  - **Target**: Living room air conditioner (`climate.living_room`)
-  - **Position**: `swing`
+- **触发器**：状态改变
+  - **实体**：客厅恒温器
+  - **属性**：当前动作
+  - **变为**：制热
+- **动作**：MELCloud: Set vane vertical
+  - **目标**：客厅空调（`climate.living_room`）
+  - **位置**：`swing`
 
-{% details "YAML example for swinging the air while heating" %}
+{% details "制热时摆动空气的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -98,17 +98,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: set the vertical vanes back to automatic at night
+### 自动化：夜间将垂直导风板恢复为自动
 
-At night, set the vertical vanes back to automatic at 22:00, so the air conditioner picks the position itself.
+在夜间，于 22:00 将垂直导风板恢复为自动，让空调自行选择位置。
 
-- **Trigger**: Time
-  - **At time**: 22:00
-- **Action**: MELCloud: Set vane vertical
-  - **Target**: Living room air conditioner (`climate.living_room`)
-  - **Position**: `auto`
+- **触发器**：时间
+  - **在时间**：22:00
+- **动作**：MELCloud: Set vane vertical
+  - **目标**：客厅空调（`climate.living_room`）
+  - **位置**：`auto`
 
-{% details "YAML example for automatic vertical vanes at night" %}
+{% details "夜间垂直导风板自动的 YAML 示例" %}
 
 {% example %}
 automation: |

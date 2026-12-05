@@ -1,39 +1,39 @@
 ---
-title: "Action"
+title: "动作"
 action: motioneye.action
 domain: motioneye
-description: "Triggers a motionEye action."
+description: "触发一个 motionEye 动作。"
 related_actions:
   - motioneye.snapshot
   - motioneye.set_text_overlay
 ---
 
-Use this action to trigger a motionEye [action button](https://github.com/ccrisan/motioneye/wiki/Action-Buttons) on one or more motionEye cameras, such as taking a snapshot, controlling pan and tilt, or moving to a preset.
+使用此动作可在一台或多台 motionEye 摄像头上触发 motionEye [动作按钮](https://github.com/ccrisan/motioneye/wiki/Action-Buttons)，例如拍摄快照、控制云台转动，或移动到预置位。
 
 {% include actions/ui_header.md %}
 
-To trigger an action from an automation or a script:
+要从自动化或脚本中触发动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the motionEye camera you want to control.
-6. From the actions shown for that target, under **motionEye**, select **Action**.
-7. Select the **Action** to trigger.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要控制的 motionEye 摄像头。
+6. 在该目标显示的动作中，在 **motionEye** 下，选择 **Action**。
+7. 选择要触发的 **Action**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Action:
-  description: The motionEye action to trigger.
+  description: 要触发的 motionEye 动作。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `motioneye.action`. A basic example looks like this:
+在 YAML 中，此动作引用为 `motioneye.action`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,26 +44,26 @@ action: |
     action: snapshot
 {% endexample %}
 
-This triggers the `snapshot` action on the `camera.office` camera.
+这会在 `camera.office` 摄像头上触发 `snapshot` 动作。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 action:
   description: >
-    The motionEye action to trigger. One of `snapshot`, `record_start`,
-    `record_stop`, `lock`, `unlock`, `light_on`, `light_off`, `alarm_on`,
-    `alarm_off`, `up`, `right`, `down`, `left`, `zoom_in`, `zoom_out`, or
-    `preset1` through `preset9`.
+    要触发的 motionEye 动作。可以是 `snapshot`、`record_start`、
+    `record_stop`、`lock`、`unlock`、`light_on`、`light_off`、`alarm_on`、
+    `alarm_off`、`up`、`right`、`down`、`left`、`zoom_in`、`zoom_out`，或
+    `preset1` 到 `preset9`。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 了解更多
 
-- The `record_start` and `record_stop` actions are only partially implemented in motionEye itself, so they do not function as expected. See the [relevant motionEye code](https://github.com/ccrisan/motioneye/blob/dev/motioneye/handlers.py#L1741).
+- `record_start` 和 `record_stop` 动作在 motionEye 本身中仅部分实现，因此无法按预期工作。请参阅[相关 motionEye 代码](https://github.com/ccrisan/motioneye/blob/dev/motioneye/handlers.py#L1741)。
 
 {% include actions/try_it.md %}
 

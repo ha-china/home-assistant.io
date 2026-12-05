@@ -1,54 +1,54 @@
 ---
-title: "Alarm display message"
+title: "警报显示消息"
 action: elkm1.alarm_display_message
 domain: elkm1
-description: "Displays a text message on the keypads of an Elk-M1 area."
+description: "在 Elk-M1 区域的键盘上显示一条文本消息。"
 related_actions:
   - elkm1.speak_phrase
   - elkm1.speak_word
 ---
 
-The **Elk-M1 Control: Alarm display message** action shows up to two lines of text on the keypads of an Elk-M1 area. You can control how long the message stays on screen, whether the keypad beeps, and how it is cleared.
+**Elk-M1 Control: Alarm display message** 动作会在 Elk-M1 区域的键盘上显示最多两行文本。你可以控制消息在屏幕上停留的时长、键盘是否发出提示音，以及消息如何被清除。
 
-This is useful when you want an automation to leave a note on the keypad, for example a reminder, a status message, or a welcome-home greeting.
+当你希望自动化在键盘上留下一条备注时，这很有用，例如提醒、状态消息或回家欢迎语。
 
 {% include actions/targets.md domain="alarm_control_panel" %}
 
 {% include actions/ui_header.md %}
 
-To display a message from an automation or a script:
+要从自动化或脚本中显示消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elk-M1 Control: Alarm display message**.
-6. Choose the Elk-M1 area, then enter the message text and any options.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你要设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **Elk-M1 Control: Alarm display message**。
+6. 选择 Elk-M1 区域，然后输入消息文本和任何选项。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Line 1:
-  description: Up to 16 characters of text for the first line. Longer text is truncated.
+  description: 第一行最多 16 个字符的文本。更长的文本会被截断。
   required: false
 Line 2:
-  description: Up to 16 characters of text for the second line. Longer text is truncated.
+  description: 第二行最多 16 个字符的文本。更长的文本会被截断。
   required: false
 Clear:
-  description: "How the message is cleared: `0` clears the message, `1` clears the message with the `*` key, and `2` displays until timeout."
+  description: "消息如何被清除：`0` 清除消息，`1` 使用 `*` 键清除消息，`2` 显示直到超时。"
   required: false
 Beep:
-  description: Whether the keypad beeps when the message is shown.
+  description: 显示消息时键盘是否发出提示音。
   required: false
 Timeout:
-  description: How long to display the message, in seconds. Use `0` to display it forever. The maximum is 65535.
+  description: 显示消息的时长，以秒为单位。使用 `0` 表示永久显示。最大值为 65535。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `elkm1.alarm_display_message`. A basic example looks like this:
+在 YAML 中，将此动作称为 `elkm1.alarm_display_message`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -60,40 +60,40 @@ action: |
     line2: "Have a great day"
 {% endexample %}
 
-This shows a two-line message on the area's keypads until the timeout.
+这会在该区域的键盘上显示两行消息，直到超时。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 line1:
   description: >
-    Up to 16 characters of text for the first line. Longer text is truncated.
+    第一行最多 16 个字符的文本。更长的文本会被截断。
   required: false
   type: string
   default: ""
 line2:
   description: >
-    Up to 16 characters of text for the second line. Longer text is truncated.
+    第二行最多 16 个字符的文本。更长的文本会被截断。
   required: false
   type: string
   default: ""
 clear:
   description: >
-    How the message is cleared: `0` clears the message, `1` clears the
-    message with the `*` key, and `2` displays until timeout.
+    消息如何被清除：`0` 清除消息，`1` 使用 `*` 键清除
+    消息，`2` 显示直到超时。
   required: false
   type: integer
   default: 2
 beep:
   description: >
-    Whether the keypad beeps when the message is shown.
+    显示消息时键盘是否发出提示音。
   required: false
   type: boolean
   default: false
 timeout:
   description: >
-    How long to display the message, in seconds. Use `0` to display it
-    forever. The maximum is 65535.
+    显示消息的时长，以秒为单位。使用 `0` 表示永久显示。最大值为
+    65535。
   required: false
   type: integer
   default: 0

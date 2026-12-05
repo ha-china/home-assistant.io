@@ -1,47 +1,47 @@
 ---
-title: "Get disk space"
+title: "获取磁盘空间"
 action: sonarr.get_diskspace
 domain: sonarr
 response: required
-description: "Retrieves the disk space information for all storage locations configured in Sonarr."
+description: "检索 Sonarr 中配置的所有存储位置的磁盘空间信息。"
 related_actions:
   - sonarr.get_series
   - sonarr.get_queue
 ---
 
-Use this action to retrieve the disk space information for all storage locations configured in Sonarr.
+使用此动作（action）检索 Sonarr 中配置的所有存储位置的磁盘空间信息。
 
-For example, you can use the result to warn yourself when free space runs low.
+例如，当可用空间不足时，你可以使用结果来提醒自己。
 
 {% include actions/ui_header.md %}
 
-To get the disk space information from an automation or a script:
+要从自动化（automation）或脚本（script）中获取磁盘空间信息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Sonarr: Get disk space**.
-6. Select the **Sonarr entry** to query and optionally a **Space unit**.
-7. In the **Response variable** field, enter a name to store the disk space data in, such as `disk_data`. 
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Sonarr: Get disk space**。
+6. 选择要查询的 **Sonarr entry**，并可选择一个 **Space unit**。
+7. 在 **Response variable** 字段中，输入一个名称来存储磁盘空间数据，例如 `disk_data`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域（area）、设备（device）、实体（entity）或标签（label）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Sonarr entry:
-  description: The Sonarr config entry to query.
+  description: 要查询的 Sonarr 配置条目。
   required: true
 Space unit:
-  description: The unit for the space values. Use binary units such as KiB, MiB, GiB, TiB, or PiB for 1024-based values, or decimal units such as KB, MB, GB, TB, or PB for 1000-based values. The default is bytes.
+  description: 空间值的单位。对于基于 1024 的值，请使用二进制单位，如 KiB、MiB、GiB、TiB 或 PiB；对于基于 1000 的值，请使用十进制单位，如 KB、MB、GB、TB 或 PB。默认为字节（bytes）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sonarr.get_diskspace`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作称为 `sonarr.get_diskspace`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -52,38 +52,38 @@ action: |
   response_variable: disk_data
 {% endexample %}
 
-This fetches the disk space information, with the values expressed in gigabytes.
+这会获取磁盘空间信息，其值以千兆字节（GB）表示。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry_id:
-  description: The Sonarr config entry to query.
+  description: 要查询的 Sonarr 配置条目。
   required: true
   type: string
 space_unit:
   description: >
-    The unit for the space values. Accepted values are bytes, KB, KiB, MB,
-    MiB, GB, GiB, TB, TiB, PB, and PiB.
+    空间值的单位。接受的值为 bytes、KB、KiB、MB、
+    MiB、GB、GiB、TB、TiB、PB 和 PiB。
   required: false
   default: bytes
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `disks` key with a mapping of disk information keyed by path. Each disk includes the following fields:
+响应包含一个 `disks` 键，其中是一个以路径为键的磁盘信息映射。每个磁盘包含以下字段：
 
-- `path`: The storage path.
-- `label`: The disk label, if available.
-- `free_space`: Free space in the selected unit.
-- `total_space`: Total space in the selected unit.
-- `unit`: The unit used for the space values.
-- `usage_percent`: Percentage of disk space used.
+- `path`：存储路径。
+- `label`：磁盘标签（如果可用）。
+- `free_space`：以所选单位表示的可用空间。
+- `total_space`：以所选单位表示的总空间。
+- `unit`：用于空间值的单位。
+- `usage_percent`：磁盘空间使用百分比。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 disks:

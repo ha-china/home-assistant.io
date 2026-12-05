@@ -1,46 +1,46 @@
 ---
-title: "Reload automations"
+title: "重新加载自动化"
 action: automation.reload
 domain: automation
-description: "Reloads the automation configuration."
+description: "重新加载自动化配置。"
 related_actions:
   - automation.turn_on
   - automation.trigger
 ---
 
-Use this action to load your automations again, without restarting Home Assistant. Run it after you change your automations in YAML so the changes take effect right away.
+使用此动作可以在不重启 Home Assistant 的情况下重新加载您的自动化。在 YAML 中修改自动化后运行它，更改即可立即生效。
 
-Automations you create or edit in the UI are reloaded for you when you save them, so you don't need this action for those.
+在 UI 中创建或编辑的自动化会在保存时自动重新加载，因此对这些自动化无需使用此动作。
 
 {% include actions/ui_header.md %}
 
-To reload the automations from an automation or a script:
+要从自动化或脚本中重新加载自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Automation: Reload automations**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Automation: Reload automations**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `automation.reload`. A basic example looks like this:
+在 YAML 中，此动作写作 `automation.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: automation.reload
 {% endexample %}
 
-This reloads all your automations.
+这会重新加载您的所有自动化。
 
-## Good to know
+## 相关信息
 
-- Reloading stops the actions of the automations you changed. Automations you didn't change keep running.
-- Automations you removed from your configuration disappear, and the ones you added show up.
-- To reload everything that supports it in one step, use [Reload all](/actions/homeassistant.reload_all/).
+- 重新加载会停止您所修改的自动化的动作。未修改的自动化会继续运行。
+- 从配置中移除的自动化会消失，新添加的自动化会出现。
+- 要一步重新加载所有支持此功能的配置，请使用 [重新加载全部](/actions/homeassistant.reload_all/)。
 
 {% include actions/try_it.md %}
 

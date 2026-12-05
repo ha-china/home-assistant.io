@@ -1,52 +1,52 @@
 ---
-description: Instructions for how to integrate Blink camera/security system within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Blink 摄像头/安防系统的说明。
 ha_release: '0.40'
 ha_domain: blink
 ---
 
-The **Blink** {% term integration %}  lets you view camera images and motion events from [Blink](https://blinkforhome.com/) camera and security systems.
+**Blink** {% term integration %} 让您查看来自 [Blink](https://blinkforhome.com/) 摄像头和安防系统的摄像头图像及移动侦测事件。
 
 {% important %}
-This integration does NOT allow for live viewing of your Blink camera within Home Assistant.
+此集成不支持在 Home Assistant 中实时查看您的 Blink 摄像头。
 {% endimportant %}
 
-## Setup
+## 设置
 
-You will need your Blink login information (username, which is usually your email address, and password) to use this module.
+使用此模块需要您的 Blink 登录信息（用户名，通常是您的电子邮箱地址，以及密码）。
 
-## Configuration
+## 配置
 
-The preferred method for setting this up is by using the configuration flow. Go to the integrations page in your configuration and click on new integration -> Blink. When you are prompted for your pin, there are (currently) two possibilities:
+首选的设置方法是通过配置流程。前往配置中的集成页面，点击新建集成 -> Blink。当系统提示您输入 PIN 码时，（目前）有两种可能：
 
-1. You are sent an email asking for you to allow Home Assistant to access Blink. In this case, leave the pin field blank and hit `Submit`.
+1. 您会收到一封电子邮件，要求您允许 Home Assistant 访问 Blink。在这种情况下，将 PIN 码字段留空并点击 `Submit`。
 
-2. You are sent an email or SMS containing a 2FA pin. In this case, please enter the pin and hit `Submit`.
+2. 您会收到一封包含 2FA PIN 码的电子邮件或短信。在这种情况下，请输入该 PIN 码并点击 `Submit`。
 
-Your integration will then set up. Given that setup is asynchronous, you may see your sensors before they have finished extracting data from the Blink servers. After a few minutes (at most) this information should populate.
+随后您的集成将完成设置。由于设置是异步进行的，您可能会在传感器尚未完成从 Blink 服务器提取数据之前就看到它们。几分钟后（最多），这些信息应该就会填充完毕。
 
-Once Home Assistant starts and you authenticate access, the `blink` integration will create the following platforms (note: Blink Mini cameras do not currently support any of the sensors, nor the battery status binary sensor):
+Home Assistant 启动并且您完成访问验证后，`blink` 集成将创建以下平台（注意：Blink Mini 摄像头目前不支持任何传感器，也不支持电池状态的二进制传感器）：
 
-- An `alarm_control_panel` to arm/disarm the whole blink system (note, `alarm_arm_home` is not implemented and will not actually do anything, despite it being an option in the GUI).
-- A `camera` for each camera linked to your Blink sync module.
-- A `sensor` per camera for temperature and Wi-Fi strength.
-- A `binary_sensor` motion detection, camera armed status, and battery status.
-- A `switch` per camera to enable/disable motion detection
+- 一个 `alarm_control_panel`，用于布防/撤防整个 Blink 系统（注意，`alarm_arm_home` 尚未实现，尽管它在图形界面中是一个选项，但实际上不会执行任何操作）。
+- 每个连接到您的 Blink 同步模块的摄像头对应一个 `camera`。
+- 每个摄像头对应一个 `sensor`，用于温度和 Wi-Fi 信号强度。
+- 一个 `binary_sensor`，用于移动侦测、摄像头布防状态和电池状态。
+- 每个摄像头对应一个 `switch`，用于启用/禁用移动侦测。
 
-Since the cameras are battery operated, polling must be done with care so as to not drain the battery too quickly, or hammer Blink's servers with too many API requests. If an alternate polling rate is desired, disable the "enable poll for updates" option in the Blink integration system options and poll with `homeassistant.update_entity` action. The cameras can be also manually updated via the `trigger_camera` action. As a note, all of the camera-specific sensors are only polled when a new image is requested from the camera. This means that relying on any of these sensors to provide timely and accurate data is not recommended.
+由于摄像头由电池供电，轮询必须谨慎进行，以免电池电量消耗过快，或向 Blink 服务器发送过多 API 请求。如果需要其他轮询频率，请在 Blink 集成的系统选项中禁用“启用轮询更新”选项，并使用 `homeassistant.update_entity` 动作进行轮询。摄像头也可以通过 `trigger_camera` 动作手动更新。请注意，所有摄像头特定的传感器只会在从摄像头请求新图像时才进行轮询。这意味着不建议依赖这些传感器来提供及时准确的数据。
 
-Each camera reports two different states: one as `sensor.blink_<camera_name>_status` and the other as `binary_sensor.blink_<camera_name>_motion_enabled`. The `motion_enabled` property reports if the `camera` is ready to detect motion **regardless if the system is actually armed**.
+每个摄像头报告两种不同的状态：一种是 `sensor.blink_<camera_name>_status`，另一种是 `binary_sensor.blink_<camera_name>_motion_enabled`。`motion_enabled` 属性报告 `camera` 是否已准备好侦测移动，**而无论系统是否实际处于布防状态**。
 
 {% include integrations/actions.md %}
 
-In addition to these actions, the generic [camera](/integrations/camera/), [alarm control panel](/integrations/alarm_control_panel/), and [Home Assistant Core](/integrations/homeassistant/) actions are available. The `camera.enable_motion_detection` and `camera.disable_motion_detection` actions enable and disable motion detection for individual cameras. The `alarm_control_panel.alarm_arm_away` and `alarm_control_panel.alarm_disarm` actions arm and disarm the whole system. The `homeassistant.update_entity` action forces an update of the Blink system. Blink Mini cameras linked to an existing sync module cannot be armed or disarmed individually in Home Assistant.
+除了这些动作之外，通用的 [camera](/integrations/camera/)、[alarm control panel](/integrations/alarm_control_panel/) 和 [Home Assistant Core](/integrations/homeassistant/) 动作也可使用。`camera.enable_motion_detection` 和 `camera.disable_motion_detection` 动作可为单个摄像头启用和禁用移动侦测。`alarm_control_panel.alarm_arm_away` 和 `alarm_control_panel.alarm_disarm` 动作可布防和撤防整个系统。`homeassistant.update_entity` 动作会强制更新 Blink 系统。连接到现有同步模块的 Blink Mini 摄像头无法在 Home Assistant 中单独布防或撤防。
 
-## Examples
+## 示例
 
-The following are some examples showing how to correctly perform an action using Blink:
+以下是一些展示如何使用 Blink 正确执行动作的示例：
 
-### Snap picture and save locally
+### 拍摄照片并保存到本地
 
-This example script shows how to take a picture with your camera, named `My Camera` in your Blink app (this is **not necessarily** the friendly name in Home Assistant).  After snapping a picture, the image will then be saved to a local directory called `/tmp/my_image.jpg`.  Note that this example uses actions found in the [camera integration](/integrations/camera#action-snapshot)
+此示例脚本展示了如何使用您的摄像头拍摄照片，该摄像头在 Blink 应用中名为 `My Camera`（这**不一定**是 Home Assistant 中的友好名称）。拍摄照片后，图像将被保存到本地目录 `/tmp/my_image.jpg`。请注意，此示例使用了 [camera 集成](/integrations/camera#action-snapshot)中的动作。
 
 ```yaml
 alias: "Blink Snap Picture"
@@ -61,11 +61,11 @@ sequence:
       filename: /tmp/my_image.jpg
 ```
 
-### Arm Blink when away
+### 离家时布防 Blink
 
-This example automation will arm your blink sync module to detect motion on any of your blink cameras that have motion detection enabled. By default, Blink enables motion detection on all cameras so, unless you've changed anything in your app, you're all set. If you want to manually enable motion detection for individual cameras, you can use the [appropriate camera action](/integrations/camera/#action-enable-motion-detection) but motion will only be captured if the sync module is armed.
+此示例自动化将在您离开时布防您的 Blink 同步模块，以侦测任何已启用移动侦测的 Blink 摄像头上的移动。默认情况下，Blink 会在所有摄像头上启用移动侦测，因此，除非您在应用中做过更改，否则您已准备就绪。如果您想为单个摄像头手动启用移动侦测，可以使用[相应的摄像头动作](/integrations/camera/#action-enable-motion-detection)，但只有在同步模块处于布防状态时才会捕获移动。
 
-Here, this example assumes your blink module is named `My Sync Module` and that you have [device trackers](/integrations/device_tracker) set up for presence detection.
+此处，此示例假设您的 Blink 模块名为 `My Sync Module`，并且您已设置用于存在检测的 [device tracker](/integrations/device_tracker)。
 
 ```yaml
 - alias: "Arm Blink When Away"
@@ -79,9 +79,9 @@ Here, this example assumes your blink module is named `My Sync Module` and that 
         entity_id: alarm_control_panel.blink_my_sync_module
 ```
 
-### Disarm Blink when home
+### 到家时撤防 Blink
 
-Similar to the previous example, this automation will disarm blink when arriving home.
+与上一个示例类似，此自动化将在您到家时撤防 Blink。
 
 ```yaml
 - alias: "Disarm Blink When Home"
@@ -95,11 +95,11 @@ Similar to the previous example, this automation will disarm blink when arriving
         entity_id: alarm_control_panel.blink_my_sync_module
 ```
 
-### Save most recent video locally when motion detected
+### 侦测到移动时将最新视频保存到本地
 
-When motion is detected, you can use the Blink Home Assistant integration to save the last recorded video locally, rather than relying on Blink's servers to save your data.
+当侦测到移动时，您可以使用 Blink Home Assistant 集成将最近录制的视频保存到本地，而不是依赖 Blink 服务器来保存您的数据。
 
-The following example assumes your camera's name (in the Blink app) is `My Camera` and your sync module name is `My Sync Module`.  The file will be saved to `/tmp/videos/blink_video_{YYYMMDD_HHmmSS}.mp4` where `{YYYYMMDD_HHmmSS}` will be a timestamp create via the use of [templating](/docs/templating/).
+以下示例假设您的摄像头名称（在 Blink 应用中）为 `My Camera`，您的同步模块名称为 `My Sync Module`。文件将保存到 `/tmp/videos/blink_video_{YYYMMDD_HHmmSS}.mp4`，其中 `{YYYYMMDD_HHmmSS}` 是通过使用[模板](/docs/templating/)生成的时间戳。
 
 
 ```yaml
@@ -117,17 +117,17 @@ The following example assumes your camera's name (in the Blink app) is `My Camer
 ```
 
 
-### Save all recent clips locally on a schedule
+### 按计划将所有最新片段保存到本地
 
-A list of all the recent video clips is updated at each refresh of the Blink system.
-The video clips are available in a download list (per camera) for up to an hour,
-and they can be downloaded at any time before the one-hour expiration time.
-After a clip is downloaded it is removed from the list.
+所有最新视频片段的列表会在每次刷新 Blink 系统时更新。
+视频片段可在下载列表中（按摄像头）保留最多一小时，
+并且可以在一小时过期时间之前的任何时间下载。
+片段下载后会从列表中移除。
 
-The following example demonstrates saving recent clips every three minutes.
-It assumes your camera's name (in the Blink app) is `My Camera`.
-The file will be saved to `/tmp/videos/YYYYMMDD_HHmmSS_MyCamera.mp4`.
-The file name of the downloaded video file is not configurable.
+以下示例演示了每三分钟保存一次最新片段。
+它假设您的摄像头名称（在 Blink 应用中）为 `My Camera`。
+文件将保存到 `/tmp/videos/YYYYMMDD_HHmmSS_MyCamera.mp4`。
+下载的视频文件的文件名不可配置。
 
 ```yaml
 - alias: "Save Recent Clips from My Camera"

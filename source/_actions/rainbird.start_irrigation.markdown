@@ -1,36 +1,36 @@
 ---
-title: "Start irrigation"
+title: "开始灌溉"
 action: rainbird.start_irrigation
 domain: rainbird
-description: "Starts a Rain Bird sprinkler zone for a set number of minutes."
+description: "让 Rain Bird 洒水区域运行设定的分钟数。"
 ---
 
-Use this action to start a Rain Bird sprinkler zone for a set number of minutes. Unlike turning on the zone switch directly, this action lets you choose a custom run time, which is handy for building your own watering schedules in automations.
+使用此动作让 Rain Bird 洒水区域运行设定的分钟数。与直接打开区域开关不同，此动作允许您自定义运行时长，这非常便于在自动化中构建您自己的浇水计划。
 
 {% include actions/ui_header.md %}
 
-To start a zone from an automation or a script:
+要从自动化或脚本中启动一个区域：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Rain Bird: Start irrigation**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the zone switch you want to run.
-7. Enter the **Duration** in minutes.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Rain Bird: Start irrigation**。
+6. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要运行的区域开关。
+7. 输入以分钟为单位的 **Duration**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the zone runs, in minutes. Must be between 1 and 1440.
+  description: 区域运行的时长，以分钟为单位。必须在 1 到 1440 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rainbird.start_irrigation`. A basic example looks like this:
+在 YAML 中，此动作写作 `rainbird.start_irrigation`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,14 +41,14 @@ action: |
     duration: 5
 {% endexample %}
 
-This runs the selected zone for 5 minutes.
+这会让所选区域运行 5 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
   description: >
-    How long the zone runs, in minutes. Must be between 1 and 1440.
+    区域运行的时长，以分钟为单位。必须在 1 到 1440 之间。
   required: true
   type: integer
 {% endoptions_yaml %}

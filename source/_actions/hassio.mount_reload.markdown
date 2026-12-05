@@ -1,35 +1,35 @@
 ---
-title: "Reload network storage mount"
+title: "重新加载网络存储挂载"
 action: hassio.mount_reload
 domain: hassio
-description: "Reloads a network storage mount."
+description: "重新加载网络存储挂载。"
 ---
 
-Use this action to reload a network storage mount, such as a network share you use for backups or media. Reloading reconnects the mount, which is handy when it dropped its connection, for example after your <abbr title="network-attached storage">NAS</abbr> rebooted.
+使用此操作可以重新加载网络存储挂载，例如用于备份或媒体的网络共享。重新加载会重新连接挂载，当连接断开时（例如在您的 <abbr title="network-attached storage">NAS</abbr> 重启后）非常实用。
 
 {% include actions/ui_header.md %}
 
-To reload a network storage mount from an automation or a script:
+要从自动化或脚本中重新加载网络存储挂载：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Supervisor: Reload network storage mount**.
-6. Select the network storage **Device** to reload.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Supervisor: Reload network storage mount**。
+6. 选择要重新加载的网络存储 **Device**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The network storage mount to reload.
+  description: 要重新加载的网络存储挂载。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hassio.mount_reload`. It takes the device ID of the network storage mount:
+在 YAML 中，此操作引用为 `hassio.mount_reload`。它需要网络存储挂载的设备 ID：
 
 {% example %}
 action: |
@@ -38,20 +38,20 @@ action: |
     device_id: a1b2c3d4e5f60718293a4b5c6d7e8f90
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device ID of the network storage mount to reload.
+  description: 要重新加载的网络存储挂载的设备 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- This action is only available when you run {% term "Home Assistant Operating System" %} or the Supervised installation method. It is not available on {% term "Home Assistant Container" %} or {% term "Home Assistant Core" %}.
-- Each network storage mount has a **Connected** binary sensor. You can use it as a trigger to reload the mount automatically when it disconnects.
+- 只有管理员才能运行此操作。
+- 此操作仅在您运行 {% term "Home Assistant Operating System" %} 或 Supervised 安装方式时可用。在 {% term "Home Assistant Container" %} 或 {% term "Home Assistant Core" %} 上不可用。
+- 每个网络存储挂载都有一个 **Connected** 二进制传感器。您可以将其用作触发器，在挂载断开连接时自动重新加载。
 
 {% include actions/stuck.md %}
 

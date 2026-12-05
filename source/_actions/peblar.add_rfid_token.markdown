@@ -1,8 +1,8 @@
 ---
-title: "Add RFID token"
+title: "添加 RFID 令牌"
 action: peblar.add_rfid_token
 domain: peblar
-description: "Adds a new RFID token to the Peblar charger's standalone authorization list."
+description: "将新的 RFID 令牌添加到 Peblar 充电桩的独立授权列表中。"
 related:
   - docs: /integrations/peblar/
     title: Peblar
@@ -10,45 +10,44 @@ related:
   - action: peblar.delete_rfid_token
 ---
 
-The **Peblar: Add RFID token** action adds a new RFID token to the Peblar charger's standalone authorization list. Once added, the token can be used to authorize charging sessions on the charger without requiring a connection to an external backend.
+**Peblar: 添加 RFID 令牌**动作会将新的 RFID 令牌添加到 Peblar 充电桩的独立授权列表中。添加后，该令牌可用于在充电桩上授权充电会话，而无需连接到外部后端。
 
 {% note %}
-This action is only available on Peblar chargers that are equipped with an
-RFID reader. The standalone authorization list lives on that reader.
+此动作仅适用于配备 RFID 读卡器的 Peblar 充电桩。独立授权列表存储在该读卡器上。
 {% endnote %}
 
 {% include actions/try_it.md %}
 
 {% include actions/ui_header.md %}
 
-To add an RFID token from an automation or a script:
+要从自动化或脚本中添加 RFID 令牌：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. In the **Then do** section, select **Add action**.
-4. From the search box, search for and select **Peblar: Add RFID token**.
-5. Under **Peblar EV charger**, select the Peblar charger to add the token to.
-6. Enter the **UID** of the RFID token. This is typically printed on the card or key fob.
-7. Enter a **Description** to identify the token, for example, the name of the person it belongs to.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 在**然后执行**部分，选择**添加动作**。
+4. 在搜索框中搜索并选择 **Peblar: 添加 RFID 令牌**。
+5. 在 **Peblar EV charger** 下，选择要添加令牌的 Peblar 充电桩。
+6. 输入 RFID 令牌的 **UID**。这通常印在卡片或钥匙扣上。
+7. 输入**描述**以标识该令牌，例如其所属者的姓名。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Peblar EV charger:
-  description: The Peblar EV charger to add the RFID token to.
+  description: 要添加 RFID 令牌的 Peblar EV 充电桩。
   required: true
 UID:
-  description: The unique identifier of the RFID token.
+  description: RFID 令牌的唯一标识符。
   required: true
 Description:
-  description: A human-readable label for this RFID token.
+  description: 此 RFID 令牌的人类可读标签。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `peblar.add_rfid_token`. A basic example looks like this:
+在 YAML 中，此动作引用为 `peblar.add_rfid_token`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -59,36 +58,36 @@ action: |
     description: "Jane's key fob"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Peblar charger config entry to add the RFID token to.
+    要添加 RFID 令牌的 Peblar 充电桩配置条目的 ID。
   required: true
   type: string
 uid:
   description: >
-    The unique identifier (UID) of the RFID token to add. This is typically printed on the card or key fob.
+    要添加的 RFID 令牌的唯一标识符（UID）。这通常印在卡片或钥匙扣上。
   required: true
   type: string
 description:
   description: >
-    A human-readable label for this RFID token, for example, the name of the person it belongs to.
+    此 RFID 令牌的人类可读标签，例如其所属者的姓名。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- The UID is usually printed on the card or key fob.
+- 只有管理员才能运行此动作。
+- UID 通常印在卡片或钥匙扣上。
 
 {% include actions/more_examples.md %}
 
-### Automation: add a new RFID token when an input text is updated
+### 自动化：当输入文本更新时添加新的 RFID 令牌
 
-When you update an input text helper with a new token UID and description, automatically add it to the charger.
+当您使用新的令牌 UID 和描述更新输入文本辅助元素（helper）时，自动将其添加到充电桩。
 
 {% details "YAML example for adding an RFID token from an input text" %}
 

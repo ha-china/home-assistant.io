@@ -1,33 +1,25 @@
 ---
-description: Instructions on how to integrate the Instituto Geográfico Nacional Sismología (Earthquakes) Feed feed into Home Assistant.
+description: 将 Instituto Geográfico Nacional Sismología（地震）Feed 源集成到 Home Assistant 的说明。
 ha_release: 0.92
 ha_domain: ign_sismologia
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **IGN Sismología** {% term integration %} lets you integrate a GeoRSS feed provided by the 
-Spanish [Instituto Geográfico Nacional](https://www.ign.es/) with information 
-about seismic events like earthquakes on the Iberian Peninsula and Canary 
-Islands. It retrieves incidents from a feed and shows information of those 
-incidents filtered by distance to Home Assistant's location.
+**IGN Sismología** {% term integration %} 可让你集成由西班牙 [Instituto Geográfico Nacional](https://www.ign.es/) 提供的 GeoRSS 源，其中包含伊比利亚半岛和加那利群岛地震等地震事件的信息。它会从源中检索事件，并按与 Home Assistant 位置的距离筛选后显示这些事件的信息。
 
-Entities are generated, updated and removed automatically with each update 
-from the feed. Each entity defines latitude and longitude and will be shown 
-on the default map automatically, or on a map card by defining the source 
-`ign_sismologia`. The distance in kilometers is available as the state 
-of each entity.
+每次从源更新时，实体都会自动生成、更新和移除。每个实体都定义纬度和经度，并会自动显示在默认地图上，或通过定义源 `ign_sismologia` 显示在地图卡片上。以公里为单位的距离可作为每个实体的状态使用。
 
 <p class='img'>
   <img src='/images/screenshots/ign-sismologia-feed-map.png' />
 </p>
 
-The data is updated every 5 minutes.
+数据每 5 分钟更新一次。
 
-## Configuration
+## 配置
 
-To integrate the IGN Sismología feed, add the following lines to your {% term "`configuration.yaml`" %} file.
+要集成 IGN Sismología 源，请将以下行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -38,47 +30,46 @@ geo_location:
 
 {% configuration %}
 minimum_magnitude:
-  description: The minimum magnitude of an earthquake to be included.
+  description: 要包含的地震最小震级。
   required: false
   type: float
   default: 0.0
 radius:
-  description: The distance in kilometers around Home Assistant's coordinates in which seismic events are included.
+  description: 以 Home Assistant 坐标为中心、包含地震事件的半径（公里）。
   required: false
   type: float
   default: 50.0
 latitude:
-  description: Latitude of the coordinates around which events are considered.
+  description: 用于考虑事件范围的坐标纬度。
   required: false
   type: string
-  default: Latitude defined in your `configuration.yaml`
+  default: 在 `configuration.yaml` 中定义的纬度
 longitude:
-  description: Longitude of the coordinates around which events are considered.
+  description: 用于考虑事件范围的坐标经度。
   required: false
   type: string
-  default: Longitude defined in your `configuration.yaml`
+  default: 在 `configuration.yaml` 中定义的经度
 {% endconfiguration %}
 
 
-## State Attributes
+## 状态属性
 
-The following state attributes are available for each entity in addition to 
-the standard ones:
+除标准属性外，每个实体还提供以下状态属性：
 
-| Attribute        | Description                                                                                                           |
+| 属性             | 描述                                                                                                                  |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------- |
-| latitude         | Latitude of the earthquake.                                                                                           |
-| longitude        | Longitude of the earthquake.                                                                                          |
-| source           | `ign_sismologia` to be used in conjunction with `geo_location` automation trigger.                                    |
-| external_id      | The external ID used in the feed to identify the earthquake in the feed.                                              |
-| title            | Original title from the feed.                                                                                         |
-| region           | Textual description of named geographic region near to the event.                                                     |
-| magnitude        | Reported magnitude of the earthquake.                                                                                 |
-| publication_date | Date and time when this event occurred.                                                                               |
-| image_url        | URL to a map supplied in the feed marking the location of the event. This could for example be used in notifications. |
+| latitude         | 地震的纬度。                                                                                                          |
+| longitude        | 地震的经度。                                                                                                          |
+| source           | `ign_sismologia`，可与 `geo_location` 自动化触发器配合使用。                                                          |
+| external_id      | 源中用于标识该地震的外部 ID。                                                                                         |
+| title            | 来自源的原始标题。                                                                                                    |
+| region           | 事件附近具名地理区域的文本描述。                                                                                      |
+| magnitude        | 报告的地震震级。                                                                                                      |
+| publication_date | 此事件发生的日期和时间。                                                                                              |
+| image_url        | 源中提供的地图 URL，用于标记事件位置。例如可用于通知中。                                                              |
 
 
-## Full Configuration
+## 完整配置
 
 ```yaml
 # Example configuration.yaml entry

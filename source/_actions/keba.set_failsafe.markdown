@@ -1,51 +1,51 @@
 ---
-title: "Set failsafe"
+title: "设置失效保护"
 action: keba.set_failsafe
 domain: keba
-description: "Configures the failsafe mode of a Keba charging station."
+description: "配置 Keba 充电桩的失效保护模式。"
 related_actions:
   - keba.set_current
 ---
 
-Use this action to configure the failsafe mode of a Keba charging station. Failsafe mode protects the charging process if Home Assistant stops sending updates. When enabled, the charging station falls back to a defined current after a timeout, so charging continues safely without supervision.
+使用此动作配置 Keba 充电桩的失效保护（failsafe）模式。失效保护模式在 Home Assistant 停止发送更新时保护充电过程。启用后，充电桩会在超时后回退到定义的电流，从而在没有监控的情况下安全地继续充电。
 
-If you enable failsafe mode, make sure to call [Set current](/actions/keba.set_current/) regularly within the configured timeout. Otherwise, the charging station applies the fallback current.
+如果启用失效保护模式，请确保在配置的超时时间内定期调用[设置电流](/actions/keba.set_current/)。否则，充电桩将应用回退电流。
 
 {% caution %}
-Using this action changes the state of your charging station. Use it with care.
+使用此动作会改变充电桩的状态。请谨慎使用。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To configure the failsafe mode from an automation or a script:
+要从自动化或脚本中配置失效保护模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Keba Charging Station: Set failsafe**.
-6. Enter the **Failsafe timeout**, **Failsafe fallback**, and **Failsafe persist** values.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Keba Charging Station: Set failsafe**。
+6. 输入 **Failsafe timeout**、**Failsafe fallback** 和 **Failsafe persist** 的值。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Failsafe timeout:
-  description: The timeout in seconds after which the fallback current is applied if no new current is set. Allowed values are between 1 second and 3600 seconds. A value of 0 disables failsafe mode.
+  description: 超时时间（秒），如果在此时间内没有设置新电流，则应用回退电流。允许的值介于 1 秒和 3600 秒之间。值为 0 时禁用失效保护模式。
   required: true
 Failsafe fallback:
-  description: The fallback current in amperes that is applied when the timeout is reached. Allowed values are between 6 A and 63 A. A value of 0 stops the running charging process.
+  description: 达到超时后应用的回退电流（安培）。允许的值介于 6 A 和 63 A 之间。值为 0 时停止正在进行的充电过程。
   required: true
 Failsafe persist:
-  description: Whether to save the failsafe configuration to the charging station. Use 0 to keep it until the next restart of the charging station, or 1 to store it permanently.
+  description: 是否将失效保护配置保存到充电桩。使用 0 使其保留到充电桩下次重启，或使用 1 将其永久存储。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `keba.set_failsafe`. A basic example looks like this:
+在 YAML 中，此动作引用为 `keba.set_failsafe`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,28 +56,25 @@ action: |
     failsafe_persist: 0
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 failsafe_timeout:
   description: >
-    The timeout in seconds after which the fallback current is applied if no
-    new current is set. Allowed values are between 1 second and 3600 seconds.
-    A value of 0 disables failsafe mode.
+    超时时间（秒），如果在此时间内没有设置新电流，则应用回退电流。
+    允许的值介于 1 秒和 3600 秒之间。值为 0 时禁用失效保护模式。
   required: true
   type: integer
 failsafe_fallback:
   description: >
-    The fallback current in amperes that is applied when the timeout is
-    reached. Allowed values are between 6 A and 63 A. A value of 0 stops the
-    running charging process.
+    达到超时后应用的回退电流（安培）。允许的值介于 6 A 和 63 A 之间。
+    值为 0 时停止正在进行的充电过程。
   required: true
   type: float
 failsafe_persist:
   description: >
-    Whether to save the failsafe configuration to the charging station. Use 0
-    to keep it until the next restart of the charging station, or 1 to store
-    it permanently.
+    是否将失效保护配置保存到充电桩。使用 0 使其保留到充电桩下次重启，
+    或使用 1 将其永久存储。
   required: true
   type: integer
 {% endoptions_yaml %}

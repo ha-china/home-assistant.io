@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate Aussie Broadband within Home Assistant.
+description: 如何在 Home Assistant 中集成 Aussie Broadband 的说明。
 ha_release: 2022.2
 ha_domain: aussie_broadband
 ---
 
-The **Aussie Broadband** {% term integration %} displays various service metrics using the Aussie Broadband API.
+**Aussie Broadband** {% term integration %} 集成通过 Aussie Broadband API 显示各种服务指标。
 
-## Prerequisites
+## 前提条件
 
-You must have a [My Aussie Broadband](https://my.aussiebroadband.com.au) account, and at least 1 active service.
+您必须拥有一个 [My Aussie Broadband](https://my.aussiebroadband.com.au) 账户，并且至少有 1 个有效的服务。
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
-### Sensor
+### 传感器
 
-The integration will create sensor entities for a variety of metrics that relate to your service:
+该集成将为与您的服务相关的各种指标创建传感器实体：
 
-#### NBN/Internet Services
-- Total Usage
-- Downloaded Data
-- Uploaded Data
-- Billing Cycle Length
-- Billing Cycle Remaining
+#### NBN/互联网服务
+- 总用量
+- 下载数据
+- 上传数据
+- 账单周期长度
+- 账单周期剩余
 
-#### Mobile phone
-- Data Usage
-- National Calls
-- Mobile Calls
-- SMS Sent
-- Billing Cycle Length
-- Billing Cycle Remaining
+#### 手机
+- 数据用量
+- 国内通话
+- 手机通话
+- 已发送短信
+- 账单周期长度
+- 账单周期剩余

@@ -1,71 +1,65 @@
 ---
-description: Instructions on how to integrate Rheem EcoNet water heaters into Home Assistant.
+description: 将 Rheem EcoNet 热水器集成到 Home Assistant 的说明。
 ha_release: 0.61
 ha_domain: econet
 ---
 
-The **EcoNet** {% term integration %} is consuming the information provided by a [EcoNet enabled Rheem water heater or thermostat](https://www.rheem.com/econet).
+**EcoNet** {% term integration %} 集成会获取由 [支持 EcoNet 的 Rheem 热水器或恒温器](https://www.rheem.com/econet) 提供的信息。
 
 {% include integrations/config_flow.md %}
 
-## Platforms
+## 平台
 
-EcoNet devices may be represented by one or more platforms.
+EcoNet 设备可以由一个或多个平台表示。
 
-- [Binary sensor](#binary-sensor)
-- [Climate](#climate)
-- [Sensor](#sensor)
-- [Switch](#switch)
-- [Water heater](#water-heater)
+- [二进制传感器](#binary-sensor)
+- [气候](#climate)
+- [传感器](#sensor)
+- [开关](#switch)
+- [热水器](#water-heater)
 
-### Binary sensor
+### 二进制传感器
 
-The EcoNet Binary sensor platform lets you view binary states of sensors associated with your EcoNet thermostat or water heater. For example, if the device is currently running.
+EcoNet 二进制传感器平台让您可以查看与 EcoNet 恒温器或热水器关联的传感器的二进制状态。例如，设备当前是否正在运行。
 
-### Climate
+### 气候
 
-The EcoNet Climate platform lets you control your EcoNet thermostat. Multi-zone HVAC systems will have 1 Climate entity per zone.
+EcoNet 气候平台让您可以控制您的 EcoNet 恒温器。多区域 HVAC 系统的每个区域将有 1 个气候实体（entity）。
 
-### Sensor
+### 传感器
 
-The EcoNet Sensor platform lets you view sensors associated with your EcoNet thermostat or water heater. For example, alert count or available hot water.
+EcoNet 传感器平台让您可以查看与 EcoNet 恒温器或热水器关联的传感器。例如，警报数量或可用热水量。
 
-### Switch
+### 开关
 
-The EcoNet Switch platform lets you control the EcoNet thermostat emergency heat.
+EcoNet 开关平台让您可以控制 EcoNet 恒温器的紧急加热。
 
-### Water heater
+### 热水器
 
-The EcoNet water heater platform lets you control your EcoNet water heater. Water heaters do not report the current water temperature.
+EcoNet 热水器平台让您可以控制您的 EcoNet 热水器。热水器不会报告当前水温。
 
-## Troubleshooting
+## 故障排除
 
-### SSL certificate verification failed (Home Assistant Container installs)
+### SSL 证书验证失败（Home Assistant Container 安装）
 
-#### Symptom: Adding the integration fails with "Unknown error occurred"
+#### 症状：添加集成时失败并提示“发生未知错误”
 
-Adding the integration fails with "Unknown error occurred". Home Assistant logs show:
+添加集成时失败并提示“发生未知错误”。Home Assistant 日志显示：
 
 ```text
 SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify
 failed: unable to get local issuer certificate
 ```
 
-#### Cause
+#### 原因
 
-DigiCert Global Root CA (G1) was removed from Mozilla/Linux
-`ca-certificates` bundles on 2026-04-15. `rheem.clearblade.com` still chains
-to this root. Updated Home Assistant Container images ship the post-removal
-bundle, so OpenSSL cannot verify the chain. This is a server-side issue
-pending resolution by ClearBlade/Rheem
-([tracking issue](https://github.com/home-assistant/core/issues/172228)).
+DigiCert Global Root CA (G1) 已于 2026-04-15 从 Mozilla/Linux 的 `ca-certificates` 信任包中移除。`rheem.clearblade.com` 仍然链接到此根证书。更新后的 Home Assistant Container 镜像附带移除后的信任包，因此 OpenSSL 无法验证证书链。这是一个服务端问题，有待 ClearBlade/Rheem 解决（[跟踪问题](https://github.com/home-assistant/core/issues/172228)）。
 
-#### Workaround
+#### 解决方法
 
-Add the G1 root to the Home Assistant container's trust store.
+将 G1 根证书添加到 Home Assistant 容器的信任存储中。
 
-Run these commands on your host (replace `<ha-config-dir>` with the host path
-mounted at `/config`):
+在您的主机上运行以下命令（将 `<ha-config-dir>` 替换为挂载到 `/config` 的主机路径）：
 
 ```bash
 # 1. Confirm the server still uses the G1 chain
@@ -94,8 +88,7 @@ cat <ha-config-dir>/ssl/digicert-global-root-ca-g1.pem \
   >> <ha-config-dir>/ssl/ca-bundle+g1.pem
 ```
 
-Add to the `homeassistant` service in `docker-compose.yml`
-(must recreate, not just restart):
+添加到 `docker-compose.yml` 中的 `homeassistant` 服务（必须重新创建容器，而不仅仅是重启）：
 
 ```yaml
 environment:
@@ -106,9 +99,6 @@ environment:
 docker compose up -d homeassistant
 ```
 
-#### Rollback
+#### 回滚
 
-Remove the `SSL_CERT_FILE` line and the `/config/ssl/` files
-once ClearBlade reissues their certificate under the G2/G3 hierarchy. After
-major Home Assistant upgrades, regenerate the bundle (step 3) to keep it in
-sync with the container's updated roots.
+一旦 ClearBlade 在 G2/G3 层级下重新签发其证书，请移除 `SSL_CERT_FILE` 行和 `/config/ssl/` 文件。在 Home Assistant 进行重大升级后，请重新生成信任包（步骤 3），以使其与容器更新后的根证书保持同步。

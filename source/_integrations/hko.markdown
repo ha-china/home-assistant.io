@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate the Hong Kong Observatory (HKO) Open Data API into Home Assistant.
+description: 关于如何将香港天文台（HKO）开放数据 API 集成到 Home Assistant 的说明。
 ha_release: 2024.2
 ha_domain: hko
 ---
 
-The **Hong Kong Observatory** {% term integration %} retrieves weather data from the [Hong Kong Observatory](https://www.hko.gov.hk/tc/index.html) [Open Data API](https://www.hko.gov.hk/en/abouthko/opendata_intro.htm) for meteorological data in HKSAR.
+**香港天文台**（Hong Kong Observatory）{% term integration %} 会从香港天文台的[开放数据 API](https://www.hko.gov.hk/en/abouthko/opendata_intro.htm) 获取香港特别行政区的气象数据。
 
-There is currently support for the following platforms within Home Assistant:
+目前 Home Assistant 支持以下平台：
 
-- [Weather](#weather-platform)
+- [天气](#weather-platform)
 
-It displays the weather of your selected location and the 5-day weather forecast for Hong Kong.
+它会显示您所选位置的天气情况以及香港的 5 天天气预报。
 
 {% include integrations/config_flow.md %}

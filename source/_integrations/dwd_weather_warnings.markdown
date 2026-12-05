@@ -1,47 +1,47 @@
 ---
-description: Instructions on how to integrate Deutscher Wetterdienst weather warnings into Home Assistant.
+description: 有关如何将 Deutscher Wetterdienst 天气预警集成到 Home Assistant 的说明。
 ha_release: 0.51
 ha_domain: dwd_weather_warnings
 ---
 
-The **Deutscher Wetterdienst Weather Warnings** {% term integration %} uses the [Deutscher Wetterdienst (DWD)](https://www.dwd.de) as a source for current and advance weather warnings. The configured sensor checks for data every 15 minutes.
+**Deutscher Wetterdienst 天气预警** {% term integration %} 使用 [Deutscher Wetterdienst (DWD)](https://www.dwd.de) 作为当前和未来天气预警的来源。配置的传感器每 15 分钟检查一次数据。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Warncell ID or name:
-  description: Identifier of the region. It can be a warncell ID (integer) or a warncell name. It is heavily advised to use warncell ID because a warncell name is sometimes not unique. A list of valid warncell IDs and names can be found [here](https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_warncellids_csv.html). Some of the warncells are outdated but still listed. If the setup fails, search the list for a similar sounding warncell. If the warncell name is not unique, `" (not unique used ID)!"` will be added to the reported `region_name`.
-Device tracker entity:
-  description: A `device_tracker` entity that will be used to identify the warncell. The entity *has* to contain the attributes `latitude` and `longitude`. Setting either this field or `Warncell ID or name` is required, but not both.
+Warncell ID 或名称:
+  description: 区域的标识符。它可以是 warncell ID（整数）或 warncell 名称。强烈建议使用 warncell ID，因为 warncell 名称有时并不唯一。有效 warncell ID 和名称的列表可在[这里](https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_warncellids_csv.html)找到。部分 warncell 已过时但仍被列出。如果设置失败，请在列表中搜索名称相似的 warncell。如果 warncell 名称不唯一，则会在报告的 `region_name` 后附加 `" (not unique used ID)!"`。
+Device tracker 实体:
+  description: 用于识别 warncell 的 `device_tracker` 实体。该实体*必须*包含 `latitude` 和 `longitude` 属性。设置此字段或 `Warncell ID or name` 中的任一项是必需的，但不能同时设置两者。
 {% endconfiguration_basic %}
 
-### Attributes
+### 属性
 
-| Attribute    | Description                            |
+| 属性 | 描述 |
 | ------------ | -------------------------------------- |
-| `last_update` | *(time)* Time and date (UTC) of last update from DWD. |
-| `region_name` | *(str)* Requested region name. This should be the same as the region name in the configuration, if a name was given. |
-| `region_id` | *(int)* Region ID assigned by DWD. This should be the same as the region id in the configuration, if an id was given. |
-| `warning_count` | *(int)* Number of issued warnings. There can be more than one warning issued at once. |
-| `warning_<x>` | *(list)* The warning as a whole object containing the following attributes as nested attributes. |
-| `warning_<x>_level` | *(int)* Issued warning level (0 - 4).<br/>0: Keine Warnungen <br/>1: Wetterwarnungen <br/>2: Warnungen vor markantem Wetter<br/>3: Unwetterwarnungen<br/>4: Warnungen vor extremem Unwetter |
-| `warning_<x>_type` | *(int)* Issued warning type. More information can be found [here](https://www.dwd.de/DE/leistungen/opendata/help/warnungen/warning_codes_pdf.pdf?__blob=publicationFile&v=5). |
-| `warning_<x>_name` | *(str)* Warning name correlated with the warning type and represented as a short string. |
-| `warning_<x>_headline` | *(str)* Official headline of the weather warning. |
-| `warning_<x>_start` | *(time)* Starting time and date (UTC) of the issued warning. |
-| `warning_<x>_end` | *(time)* Ending time and date (UTC) of the issued warning. |
-| `warning_<x>_description` | *(str)* Details for the issued warning. |
-| `warning_<x>_instruction` | *(str)* The DWD sometimes provides helpful information about precautions to take for the issued warning. |
-| `warning_<x>_parameters` | *(list)* A list of additional warning parameters. More information can be found [here](https://www.dwd.de/DE/leistungen/opendata/help/warnungen/warning_codes_pdf.pdf?__blob=publicationFile&v=5). |
-| `warning_<x>_color` | *(str)* The DWD color of the warning encoded as `#rrggbb`. |
+| `last_update` | *（时间）* DWD 上次更新的时间和日期（UTC）。 |
+| `region_name` | *（字符串）* 请求的区域名称。如果提供了名称，这应与配置中的区域名称相同。 |
+| `region_id` | *（整数）* 由 DWD 分配的区域 ID。如果提供了 ID，这应与配置中的区域 ID 相同。 |
+| `warning_count` | *（整数）* 已发布预警的数量。同一时间可能会发布多个预警。 |
+| `warning_<x>` | *（列表）* 作为整体对象的预警，包含以下嵌套属性。 |
+| `warning_<x>_level` | *（整数）* 已发布的预警级别（0 - 4）。<br/>0：无警告（Keine Warnungen） <br/>1：天气预警（Wetterwarnungen） <br/>2：显著天气预警（Warnungen vor markantem Wetter）<br/>3：恶劣天气预警（Unwetterwarnungen）<br/>4：极端恶劣天气预警（Warnungen vor extremem Unwetter） |
+| `warning_<x>_type` | *（整数）* 已发布的预警类型。更多信息可在[这里](https://www.dwd.de/DE/leistungen/opendata/help/warnungen/warning_codes_pdf.pdf?__blob=publicationFile&v=5)找到。 |
+| `warning_<x>_name` | *（字符串）* 与预警类型相关的预警名称，以简短字符串表示。 |
+| `warning_<x>_headline` | *（字符串）* 天气预警的官方标题。 |
+| `warning_<x>_start` | *（时间）* 已发布预警的开始时间和日期（UTC）。 |
+| `warning_<x>_end` | *（时间）* 已发布预警的结束时间和日期（UTC）。 |
+| `warning_<x>_description` | *（字符串）* 已发布预警的详细信息。 |
+| `warning_<x>_instruction` | *（字符串）* DWD 有时会提供有关针对已发布预警应采取预防措施的有用信息。 |
+| `warning_<x>_parameters` | *（列表）* 附加预警参数的列表。更多信息可在[这里](https://www.dwd.de/DE/leistungen/opendata/help/warnungen/warning_codes_pdf.pdf?__blob=publicationFile&v=5)找到。 |
+| `warning_<x>_color` | *（字符串）* DWD 预警颜色，编码为 `#rrggbb`。 |
 
 {% note %}
-In the attribute name `x` is the counter of the warning starting from `1`.
+在属性名称中，`x` 是预警的计数器，从 `1` 开始。
 {% endnote %}
 
-### Some example automations
+### 一些示例自动化
 
-The following example reads out the headline and its description of the DWD warnings above 2 to your local media player.
+以下示例会将 DWD 高于 2 级的预警标题及其描述朗读到你的本地媒体播放器。
 
 ```yaml
 alias: DWD-Warning at level 3
@@ -89,10 +89,10 @@ actions:
 mode: single
 ```
 
-Substitute `<your_city>`, your `<your_device_id>` and `<your_mediaplayer>` with your entity-names.
+将 `<your_city>`、你的 `<your_device_id>` 和 `<your_mediaplayer>` 替换为你的实体名称。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

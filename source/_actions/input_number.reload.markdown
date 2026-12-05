@@ -1,50 +1,50 @@
 ---
-title: "Reload input numbers"
+title: "重新加载数字输入"
 action: input_number.reload
 domain: input_number
-description: "Reloads the input number helpers from the YAML configuration."
+description: "从 YAML 配置中重新加载数字输入辅助元素。"
 related_actions:
   - input_number.set_value
   - input_number.increment
 ---
 
-Use this action to reload the input number helpers you configured in YAML, without restarting Home Assistant. Helpers you created through the UI are not affected.
+使用此操作可以重新加载您在 YAML 中配置的数字输入辅助元素（helper），而无需重启 Home Assistant。通过用户界面创建的辅助元素不受影响。
 
 {% include actions/ui_header.md %}
 
-To reload the input number helpers from an automation or a script:
+在自动化或脚本中重新加载数字输入辅助元素：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Input number: Reload input numbers**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Input number: Reload input numbers**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此操作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。只有拥有管理员权限的用户才能运行此操作。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此操作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_number.reload`. A basic example looks like this:
+在 YAML 中，此操作写作 `input_number.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: input_number.reload
 {% endexample %}
 
-This reloads the input number helpers from your YAML configuration.
+这会从您的 YAML 配置中重新加载数字输入辅助元素。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此操作在 YAML 中没有其他选项。
 
-## Good to know
+## 相关信息
 
-- Run this action after you change the input number helpers in your YAML configuration so the changes take effect without a restart.
+- 在您修改了 YAML 配置中的数字输入辅助元素后，运行此操作可以让更改在不重启的情况下生效。
 
 {% include actions/try_it.md %}
 

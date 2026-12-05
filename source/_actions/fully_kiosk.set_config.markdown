@@ -1,47 +1,47 @@
 ---
-title: "Set configuration"
+title: "设置配置"
 action: fully_kiosk.set_config
 domain: fully_kiosk
-description: "Sets a configuration parameter on Fully Kiosk Browser."
+description: "在 Fully Kiosk Browser 上设置一个配置参数。"
 related_actions:
   - fully_kiosk.load_url
   - fully_kiosk.start_application
 ---
 
-This action changes one of the many configuration parameters of Fully Kiosk Browser on your device.
+此动作会更改设备上 Fully Kiosk Browser 的众多配置参数之一。
 
-You can find the list of available keys in the Fully Kiosk Browser remote admin panel by selecting the **Show keys** button.
+您可以在 Fully Kiosk Browser 远程管理面板中选择 **Show keys** 按钮，查看可用键的列表。
 
 {% include actions/ui_header.md %}
 
-To set a configuration parameter from an automation or a script:
+要从自动化或脚本中设置配置参数：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Fully Kiosk Browser: Set configuration**.
-6. Select the **Device ID** to change the parameter on.
-7. Enter the **Key** and the **Value** to set.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 新建一个。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Fully Kiosk Browser: Set configuration**。
+6. 选择要更改参数的 **Device ID**。
+7. 输入要设置的 **Key** 和 **Value**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device ID:
-  description: The device running Fully Kiosk Browser to change the parameter on.
+  description: 运行 Fully Kiosk Browser 且要更改其参数的设备。
   required: true
 Key:
-  description: The configuration parameter to set.
+  description: 要设置的配置参数。
   required: true
 Value:
-  description: The value to set the configuration parameter to.
+  description: 要为该配置参数设置的值。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fully_kiosk.set_config`:
+在 YAML 中，此动作写作 `fully_kiosk.set_config`：
 
 {% example %}
 action: |
@@ -52,21 +52,21 @@ action: |
     value: "90"
 {% endexample %}
 
-This sets the motion sensitivity to `90` on the selected device.
+这会将所选设备的移动灵敏度设置为 `90`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device running Fully Kiosk Browser to change the parameter on.
+  description: 运行 Fully Kiosk Browser 且要更改其参数的设备。
   required: true
   type: string
 key:
-  description: The configuration parameter to set.
+  description: 要设置的配置参数。
   required: true
   type: string
 value:
-  description: The value to set the configuration parameter to.
+  description: 要为该配置参数设置的值。
   required: true
   type: string
 {% endoptions_yaml %}

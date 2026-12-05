@@ -1,13 +1,10 @@
 blueprint:
-  name: Run a LIFX Clean cycle overnight
+  name: 在夜间运行 LIFX Clean 循环
   description: >
-    Start a Clean cycle using the HEV LEDs on one or more LIFX Clean lights
-    at the same time every night. The default start time of 2:00 AM is when
-    rooms are most likely to be empty. If your schedule is different, adjust
-    the start time.
+    每天晚上同一时间，使用一个或多个 LIFX Clean 灯上的 HEV LED 启动 Clean 循环。
+    默认开始时间为凌晨 2:00，此时房间最可能是空的。如果您的作息不同，请调整开始时间。
 
-    Only LIFX Clean lights have HEV LEDs. We strongly recommend running each
-    Clean cycle for at least 2 continuous hours.
+    只有 LIFX Clean 灯才配有 HEV LED。我们强烈建议每次 Clean 循环至少连续运行 2 小时。
   domain: automation
   author: Djelibeybi
   homeassistant:
@@ -15,18 +12,17 @@ blueprint:
 
   input:
     start_time:
-      name: Start time
+      name: 开始时间
       description: >
-        The time the Clean cycle starts each night. The default of 2:00 AM
-        with a 2-hour cycle runs it from 2:00 AM to 4:00 AM.
+        每晚 Clean 循环开始的时间。默认凌晨 2:00 开始、循环 2 小时，即从凌晨 2:00 运行到 4:00。
       default: "02:00:00"
       selector:
         time:
 
     lifx_lights:
-      name: LIFX Clean lights
+      name: LIFX Clean 灯
       description: >
-        The LIFX Clean lights that run the cycle.
+        运行该循环的 LIFX Clean 灯。
       selector:
         target:
           entity:
@@ -34,9 +30,9 @@ blueprint:
               domain: light
 
     cycle_duration:
-      name: Cycle duration
+      name: 循环时长
       description: >
-        How long the Clean cycle runs. We strongly recommend at least 120 minutes.
+        Clean 循环运行的时长。我们强烈建议至少 120 分钟。
       default: 120
       selector:
         number:

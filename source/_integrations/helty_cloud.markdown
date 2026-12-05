@@ -1,18 +1,18 @@
 ---
-description: Instructions on how to integrate cloud-connected Helty Flow ventilation units with Home Assistant.
+description: 介绍如何将云连接的 Helty Flow 新风设备与 Home Assistant 集成。
 ha_release: 2026.11
 ha_domain: helty_cloud
 ---
 
-The **Helty Flow Cloud** {% term integration %} lets you control [Helty Flow](https://www.heltyair.com/) decentralized heat-recovery ventilation units (also known as <abbr title="Mechanical ventilation with heat recovery">MVHR</abbr> units) that are fitted with the recent control panel, the one managed through the Helty Home app.
+**Helty Flow Cloud** {% term integration 集成 %} 让您可以控制配备了新款控制面板（即通过 Helty Home 应用管理的面板）的 [Helty Flow](https://www.heltyair.com/) 分散式热回收新风设备（也称为 <abbr title="Mechanical ventilation with heat recovery">MVHR</abbr> 设备）。
 
-That panel does not accept connections on your local network. It opens a connection of its own to the manufacturer's cloud and reports to it, which makes the cloud the only way to reach the unit. The integration therefore signs in to your Helty Home account and works through it, and needs a working internet connection.
+该面板不接受来自本地网络的连接。它会自行打开一条到制造商云端的连接并向其上报数据，这使得云端成为访问该设备的唯一途径。因此，该集成会登录您的 Helty Home 账户并通过它进行操作，需要可用的互联网连接。
 
-If your unit has the older panel, which does answer on your local network, use the [Helty Flow](/integrations/helty/) integration instead. It talks to the unit directly and keeps working without internet access.
+如果您的设备配备的是旧款面板（可以在本地网络上响应），请改用 [Helty Flow](/integrations/helty/) 集成。它直接与设备通信，并且无需互联网接入也能正常工作。
 
-## Supported devices
+## 支持的设备
 
-Any unit in the Helty Flow line that is paired with the recent control panel and appears in the Helty Home app is expected to work, including:
+Helty Flow 系列中任何与新款控制面板配对并出现在 Helty Home 应用中的设备，预计都可以正常工作，包括：
 
 - FlowPLUS
 - FlowULTRA
@@ -20,75 +20,75 @@ Any unit in the Helty Flow line that is paired with the recent control panel and
 - Flow120
 - FlowMANHATTAN
 
-The integration was developed and verified against a FlowPLUS. The other models are controlled by the same panel and are expected to be compatible.
+该集成是基于 FlowPLUS 开发和验证的。其他型号由相同的面板控制，预计也兼容。
 
-If your account holds more than one unit, each one is added as a separate device.
+如果您的账户中有多台设备，每台设备都会作为单独的设备添加。
 
-## Unsupported devices
+## 不支持的设备
 
-Units with the older panel are not supported here, because that panel does not report to the cloud. Use the [Helty Flow](/integrations/helty/) integration for those.
+配备旧款面板的设备不受此集成支持，因为旧款面板不会向云端上报数据。对于这些设备，请使用 [Helty Flow](/integrations/helty/) 集成。
 
-Units without any smart interface, such as models that only offer an RS-485 connection, are not supported by either integration, as they expose no network protocol.
+没有任何智能接口的设备（例如仅提供 RS-485 连接的型号）不受任何一种集成支持，因为它们不暴露任何网络协议。
 
-## Prerequisites
+## 前提条件
 
-You need a Helty Home account, the one you use with the Helty Home app, with your unit already set up in it.
+您需要一个 Helty Home 账户（即您在 Helty Home 应用中使用的账户），并且您的设备已在其中完成设置。
 
-1. Open the app store and install the **Helty Home** app.
-2. Create an account.
-3. Add your ventilation unit to the app.
-4. Check that the app can control the unit.
+1. 打开应用商店并安装 **Helty Home** 应用。
+2. 创建一个账户。
+3. 将您的新风设备添加到应用中。
+4. 确认应用可以控制该设备。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: "The email address of your Helty Home account."
+    description: "您的 Helty Home 账户的电子邮箱地址。"
 Password:
-    description: "The password of your Helty Home account."
+    description: "您的 Helty Home 账户的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration creates one device per ventilation unit on the account, each exposing a fan entity and a set of sensors.
+该集成为账户中的每台新风设备创建一个设备，每个设备暴露一个风扇实体和一组传感器。
 
-### Fans
+### 风扇
 
-- **Ventilation**
-  - **Description**: Turns the ventilation on and off, sets one of four speeds, and selects a preset mode (**Boost**, **Night**, or **Free cooling**). The fan entity has the same name as its device, so it appears under your unit's name. The four speeds correspond to 25%, 50%, 75%, and 100%. If you turn the fan on without choosing a speed or preset, it always starts at speed 1, not at the last speed you used.
+- **Ventilation（通风）**
+  - **描述**：打开和关闭通风，设置四档风速之一，并选择预设模式（**Boost（增压）**、**Night（夜间）** 或 **Free cooling（自由冷却）**）。风扇实体与其设备同名，因此会显示在您设备的名称下。四档风速分别对应 25%、50%、75% 和 100%。如果您在未选择风速或预设的情况下打开风扇，它总是以 1 档启动，而不是以您上次使用的风速启动。
 
-### Binary sensors
+### 二进制传感器（binary sensor）
 
-- **Filter**
-  - **Description**: Turns on when the unit raises its filter alarm, meaning the filter is due for replacement. Helty Flow units raise this alarm on the volume of air the filter has treated, not on hours of use. The sensor turns off again once the filter has been replaced and reset on the unit.
+- **Filter（滤网）**
+  - **描述**：当设备触发滤网警报时开启，表示滤网需要更换。Helty Flow 设备根据滤网处理的风量（而不是使用小时数）触发此警报。滤网在设备上更换并重置后，该传感器会重新关闭。
 
-### Sensors
+### 传感器
 
-- **Indoor temperature**
-  - **Description**: The indoor temperature measured by the unit, in °C.
-- **Outdoor temperature**
-  - **Description**: The outdoor temperature measured by the unit, in °C.
-- **Indoor humidity**
-  - **Description**: The indoor relative humidity measured by the unit.
-- **Air treated by filter**
-  - **Description**: The volume of air, in cubic meters, the unit has moved since its filter was last changed. Helty Flow units do not count filter hours: they measure the age of the filter by the air it has treated, and raise the filter alarm when this value reaches 90,000 m³ with current firmware. The value drops back to zero when the filter is reset.
-- **Total air treated**
-  - **Description**: The volume of air, in cubic meters, the unit has moved over its whole life.
-  - **Remarks**: This diagnostic entity is disabled by default.
+- **Indoor temperature（室内温度）**
+  - **描述**：设备测量的室内温度，单位为 °C。
+- **Outdoor temperature（室外温度）**
+  - **描述**：设备测量的室外温度，单位为 °C。
+- **Indoor humidity（室内湿度）**
+  - **描述**：设备测量的室内相对湿度。
+- **Air treated by filter（滤网处理的风量）**
+  - **描述**：自上次更换滤网以来，设备输送的风量，单位为立方米。Helty Flow 设备不计算滤网使用小时数：它们根据滤网处理的风量来衡量滤网的使用时长，并在当前固件下该值达到 90,000 m³ 时触发滤网警报。滤网重置后，该值会归零。
+- **Total air treated（累计处理风量）**
+  - **描述**：设备在其整个使用寿命期间输送的风量，单位为立方米。
+  - **备注**：此诊断实体默认处于禁用状态。
 
-## Examples
+## 示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Get a reminder before the filter is due
+### 在滤网到期前获取提醒
 
-The unit raises its filter alarm when the filter has treated 90,000 m³ of air. This automation sends you a reminder a little earlier, at 85,000 m³, so you have time to get a replacement filter before the alarm goes off.
+当滤网处理了 90,000 m³ 空气时，设备会触发滤网警报。此自动化会在稍早一点的时候（85,000 m³）向您发送提醒，以便您在警报触发之前有时间准备替换滤网。
 
-- **Trigger**: Numeric state
-  - **Entity**: the **Air treated by filter** sensor of your unit
-  - **Above**: 85000
-- **Action**: Notifications: Send a notification
-  - **Message**: The ventilation filter is close to its replacement point.
+- **触发器**：数值状态
+  - **实体**：您设备的 **Air treated by filter（滤网处理的风量）** 传感器
+  - **高于**：85000
+- **动作**：通知：发送通知
+  - **消息**：新风滤网即将到达更换点。
 
 {% details "YAML example for a filter reminder" %}
 
@@ -107,75 +107,75 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The unit's panel reports to the cloud on its own: whenever something changes noticeably, and on a timer besides. Home Assistant {% term polling polls %} the cloud every 5 minutes and reads the most recent of those reports, so a change you make at the panel itself, or through the app, appears within a few minutes rather than instantly.
+设备的面板会自行向云端上报：每当出现明显变化时上报，此外还会定时上报。Home Assistant {% term polling 轮询 %} 每 5 分钟轮询一次云端并读取其中最新的报告，因此您在面板本身或通过应用所做的更改，会在几分钟内出现，而不是立即出现。
 
-When you send a command from Home Assistant, the integration asks the panel to report straight after, so the new speed or preset shows up in a few seconds rather than at the next poll.
+当您从 Home Assistant 发送命令时，该集成会要求面板随后立即上报，因此新的风速或预设会在几秒钟内显示出来，而无需等到下一次轮询。
 
-## Known limitations
+## 已知限制
 
-### Cloud dependency
+### 云端依赖
 
-The integration depends on the manufacturer's cloud. If your internet connection or the Helty cloud is unavailable, the unit cannot be controlled from Home Assistant, even though it is on the same network as your Home Assistant instance. The unit keeps ventilating on its own and can still be controlled from its panel.
+该集成依赖制造商的云端。如果您的互联网连接或 Helty 云不可用，则无法从 Home Assistant 控制该设备，即使它与您的 Home Assistant 实例处于同一网络中。设备会继续自行通风，并且仍然可以通过其面板进行控制。
 
-### Auto and panel state
+### Auto 和面板状态
 
-Units with the recent panel cannot report whether their **Auto** function is switched on, nor the state of the panel itself. This is a limitation of this generation of machines, confirmed by the manufacturer, and not something the integration can work around. If you run the unit in Auto, Home Assistant shows the speed the unit has settled on, but gives no way to tell Auto apart from that speed having been set by hand.
+配备新款面板的设备无法报告其 **Auto（自动）** 功能是否已开启，也无法报告面板本身的状态。这是这一代机型的限制，已得到制造商确认，并非该集成可以绕过的问题。如果您以 Auto 模式运行设备，Home Assistant 会显示设备最终稳定的风速，但无法区分是 Auto 模式还是手动设置的风速。
 
-### CO₂ and VOC
+### CO₂ 和 VOC
 
-The units can be fitted with optional CO₂ and VOC probes. Their readings are not exposed yet.
+这些设备可以选配 CO₂ 和 VOC 探头。它们的读数尚未暴露。
 
-### Undocumented cloud API
+### 未公开的云端 API
 
-The cloud API is not documented by the manufacturer and has been reverse-engineered. It may change without notice.
+云端 API 未由制造商公开文档，是通过逆向工程获得的。它可能会在不另行通知的情况下发生更改。
 
-## Troubleshooting
+## 故障排除
 
 {% details "Home Assistant asks you to sign in again" %}
 
-### Symptom: Helty Flow Cloud needs attention
+### 症状：Helty Flow Cloud 需要关注
 
-On the {% my integrations title="**Settings** > **Devices & services**" %} page, the Helty Flow Cloud integration is listed among the integrations that need attention, and its entities are unavailable.
+在 {% my integrations title="**Settings** > **Devices & services**" %} 页面上，Helty Flow Cloud 集成被列在需要关注的集成之中，其实体不可用。
 
-#### Description
+#### 描述
 
-The integration signs in with the same credentials as the Helty Home app. When the Helty cloud stops accepting them, for example because you changed your Helty Home password, Home Assistant asks you to sign in again.
+该集成使用与 Helty Home 应用相同的凭据登录。当 Helty 云不再接受这些凭据时（例如您更改了 Helty Home 密码），Home Assistant 会要求您重新登录。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the Helty Home app can sign in with your current credentials.
-2. In Home Assistant, go to {% my integrations title="**Settings** > **Devices & services**" %}.
-3. On the **Helty Flow Cloud** card marked as needing attention, select **Reconfigure**.
-4. Enter the email address and password of your Helty Home account. If you changed the email address of the account in the app, enter the new one.
+1. 确认 Helty Home 应用可以使用您当前的凭据登录。
+2. 在 Home Assistant 中，前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+3. 在标记为需要关注的 **Helty Flow Cloud** 卡片上，选择 **重新配置**。
+4. 输入您的 Helty Home 账户的电子邮箱地址和密码。如果您在应用中更改了该账户的电子邮箱地址，请输入新的地址。
 
-The credentials must belong to the same Helty Home account the integration was set up with. To connect a different account, add the integration again.
+凭据必须属于该集成最初设置时所用的同一个 Helty Home 账户。要连接其他账户，请重新添加该集成。
 
 {% enddetails %}
 
 {% details "The entities are unavailable" %}
 
-### Symptom: All the entities of the unit show as unavailable
+### 症状：设备的所有实体都显示为不可用
 
-The entities of the unit show as unavailable, while the integration does not ask you to sign in again.
+设备的实体显示为不可用，但集成并未要求您重新登录。
 
-#### Description
+#### 描述
 
-The entities become unavailable when Home Assistant cannot get a recent report for the unit from the Helty cloud. This happens when your internet connection or the Helty cloud is down, or when the panel has not reported to the cloud for 2 hours.
+当 Home Assistant 无法从 Helty 云获取该设备的最新报告时，实体会变为不可用。这种情况发生在您的互联网连接或 Helty 云宕机时，或者面板已超过 2 小时未向云端上报时。
 
-A panel that has lost its Wi-Fi connection keeps ventilating, but the unit itself gives no sign of the problem.
+失去 Wi-Fi 连接的面板会继续通风，但设备本身不会显示任何问题迹象。
 
-#### Resolution
+#### 解决方法
 
-1. Check that your Home Assistant instance has a working internet connection.
-2. Check that the unit is powered on and that its panel is connected to your Wi-Fi network.
-3. Open the Helty Home app and check that it shows current values for the unit.
+1. 确认您的 Home Assistant 实例具有可用的互联网连接。
+2. 确认设备已通电，并且其面板已连接到您的 Wi-Fi 网络。
+3. 打开 Helty Home 应用，确认其显示该设备的当前数值。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

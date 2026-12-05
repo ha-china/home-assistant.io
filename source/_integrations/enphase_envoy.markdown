@@ -1,688 +1,685 @@
 ---
-description: Instructions on how to set up Enphase Envoy with Home Assistant.
+description: 关于如何使用 Home Assistant 设置 Enphase Envoy 的说明。
 ha_release: 0.76
 ha_domain: enphase_envoy
 ---
 
-The **Enphase Envoy** {% term integration %} is used to integrate with the [Enphase IQ Gateway](https://enphase.com/installers/communication), a communication device for [Enphase](https://enphase.com/homeowners) solar inverters and batteries. In this documentation, as well as in integration entity names, the Enphase IQ Gateway is commonly referred to as `Envoy`, a name from the conception times of this integration and retained for its compact format.
+**Enphase Envoy** {% term integration %} 用于与 [Enphase IQ Gateway](https://enphase.com/installers/communication) 集成，后者是 [Enphase](https://enphase.com/homeowners) 太阳能逆变器和电池的通信设备。在本文档以及集成实体名称中，Enphase IQ Gateway 通常称为 `Envoy`，这一名称源自此集成创建之时，并因其简洁的格式而得以保留。
 
-## Supported devices
+## 支持的设备
 
-The actual model and installed components will determine the available [capabilities](#capabilities) and which data can be provided to the [Energy dashboard](#energy-dashboard). The Envoy firmware has [known issues](#known-issues-and-limitations) that may come and go as versions change.
+实际型号和已安装的组件将决定可用的[功能](#capabilities)以及可以向[能源仪表盘](#energy-dashboard)提供哪些数据。Envoy 固件存在[已知问题](#known-issues-and-limitations)，这些问题可能会随着版本变化而出现或消失。
 
-This integration works with:
+此集成适用于：
 
-- Older and newer <abbr title="IQ Gateway">Envoy</abbr> models that only have production metrics (such as Envoy-R (LCD), Envoy-S (not metered))
-- Newer <abbr title="IQ Gateway">Envoy</abbr> models that offer both production and consumption metrics (such as Envoy-S Metered equipped with <abbr title="current transformers">CT</abbr>).
-- Various Enphase IQ Combiner products that have an embedded <abbr title="IQ Gateway">Envoy</abbr>, it will show-up in the same way as the stand-alone one.
-- Envoy installations without solar inverters and only batteries or other non-solar features. See the [No Solar](#no-solar-mode) topic.
+- 仅具有发电指标的较旧和较新 <abbr title="IQ Gateway">Envoy</abbr> 型号（例如 Envoy-R (LCD)、Envoy-S（非计量型））
+- 同时提供发电和用电指标的较新 <abbr title="IQ Gateway">Envoy</abbr> 型号（例如配备 <abbr title="current transformers">CT</abbr> 的 Envoy-S Metered）。
+- 各种内置 <abbr title="IQ Gateway">Envoy</abbr> 的 Enphase IQ Combiner 产品，其显示方式与独立网关相同。
+- 没有太阳能逆变器、仅有电池或其他非太阳能功能的 Envoy 安装。请参阅[无太阳能](#no-solar-mode)主题。
 
-## Unsupported devices
+## 不支持的设备
 
-This integration does not work with:
+此集成不适用于：
 
-- Older Envoy models running firmware before 3.9 which lack a REST API.
+- 运行 3.9 之前固件且缺少 REST API 的较旧 Envoy 型号。
 
-## Prerequisites
+## 前提条件
 
-- The <abbr title="IQ Gateway">Envoy</abbr> must be configured and commissioned.
-- The <abbr title="IQ Gateway">Envoy</abbr> must be on your local network with IPV4 connectivity from Home Assistant. (Also See troubleshooting, [periodic network connection issues](#periodic-network-connection-issues))
-- <abbr title="IQ Gateway">Envoy</abbr> firmware version 3.9 or newer.
-- With <abbr title="IQ Gateway">Envoy</abbr> firmware 7 and greater:
-  - An Enphase cloud username and password.
-  - Home Assistant 2023.9 or newer.
+- <abbr title="IQ Gateway">Envoy</abbr> 必须已完成配置和调试。
+- <abbr title="IQ Gateway">Envoy</abbr> 必须位于您的本地网络中，且 Home Assistant 能够通过 IPV4 与其连接。（另请参阅故障排除中的[周期性网络连接问题](#periodic-network-connection-issues)）
+- <abbr title="IQ Gateway">Envoy</abbr> 固件版本为 3.9 或更高。
+- 使用 <abbr title="IQ Gateway">Envoy</abbr> 固件 7 及更高版本时：
+  - 一个 Enphase 云端用户名和密码。
+  - Home Assistant 2023.9 或更高版本。
 
 {% note %}
-If you have multi-factor authentication enabled on your Enphase account, make sure to read the [required manual input](#required-manual-input) and [credentials and/or token configuration](#credentials-andor-token-configuration) for manual token entry.
+如果您的 Enphase 账户启用了多因素认证，请务必阅读[必需的手动输入](#required-manual-input)和[凭据和/或令牌配置](#credentials-andor-token-configuration)，以了解如何手动输入令牌。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-### Required Manual input
+### 必需的手动输入
 
-The configuration of an individual Envoy requires you to enter the following information:
+配置单个 Envoy 需要您输入以下信息：
 
 {% configuration_basic %}
 
 Host:
-  description: "The name or IP address of the Envoy to configure. <br> Will be pre-filled if the Envoy was auto-discovered"
+  description: "要配置的 Envoy 的名称或 IP 地址。<br> 如果 Envoy 已被自动发现，则会预先填写"
 Username:
-  description: "For firmware version 7.0 and later, enter your Enphase cloud username. The Enphase cloud username and password are used to obtain a one-year token from the Enphase website when first configured or when the token expires.<br>If your Enphase account uses multi-factor authentication, you must enter the access token manually instead of entering your username and password.<br>For firmware before 7.0, enter username *installer* without a password."
+  description: "对于固件版本 7.0 及更高版本，请输入您的 Enphase 云端用户名。在首次配置或令牌过期时，会使用 Enphase 云端用户名和密码从 Enphase 网站获取为期一年的令牌。<br>如果您的 Enphase 账户使用多因素认证，则必须手动输入访问令牌，而不是输入用户名和密码。<br>对于 7.0 之前的固件，请输入用户名 *installer*，无需密码。"
 Password:
-  description: "For firmware version 7.0 and later, enter your Enphase cloud password.<br>For firmware before 7.0, with username *installer*, leave blank."
+  description: "对于固件版本 7.0 及更高版本，请输入您的 Enphase 云端密码。<br>对于 7.0 之前的固件且用户名为 *installer* 时，请留空。"
 Enter the Envoy access token manually:
-  description: "If you want to enable or disable entering a token manually, select or clear this option and select **Submit**. The form will switch between username/password entry and token entry modes. Use manual token entry mode if your Enphase cloud account has multi-factor authentication enabled. See [credentials and/or token configuration](#credentials-andor-token-configuration)."
+  description: "如果您想启用或禁用手动输入令牌，请选中或清除此选项，然后选择**提交**。表单将在用户名/密码输入模式和令牌输入模式之间切换。如果您的 Enphase 云端账户启用了多因素认证，请使用手动令牌输入模式。请参阅[凭据和/或令牌配置](#credentials-andor-token-configuration)。"
 Envoy access token:
-  description: "Enter the access token retrieved from the [Enphase token portal](https://entrez.enphaseenergy.com). The description text below the field includes the link to the portal and the current token lifetime. This field is only available when **Enter the Envoy access token manually** is enabled."
+  description: "输入从 [Enphase 令牌门户](https://entrez.enphaseenergy.com) 获取的访问令牌。字段下方的说明文字包含门户链接以及当前令牌的有效期。此字段仅在启用 **Enter the Envoy access token manually** 时可用。"
 Envoy has no solar inverters:
-  description: "If your Envoy has no solar inverters installed, select this option. When selected, the integration will not collect the missing solar production data. This avoids significant response delays in the Envoy which may result in integration startup failures or data collection delays. See [NO SOLAR mode](#no-solar-mode) below."
+  description: "如果您的 Envoy 未安装太阳能逆变器，请选择此选项。选中后，集成将不会收集缺失的太阳能发电数据。这可避免 Envoy 出现显著的响应延迟，从而可能导致集成启动失败或数据收集延迟。请参阅下方的[无太阳能模式](#no-solar-mode)。"
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
-Options to enable/disable are listed below. Neither of these are set by default nor need to be set for proper functioning of the integration. Setting these options is only required in described circumstances.
+下面列出了可启用/禁用的选项。这些选项均未默认设置，也不需要设置即可使集成正常运行。仅在所述情况下才需要设置这些选项。
 
 {% configuration_basic %}
 Collect test fixture data in diagnostics report:
-  description: "No/Yes <br> When new features are requested or firmware is upgraded, it can happen that existing test fixtures no longer cover all test cases and new ones are needed. You may be requested to provide data for such test fixtures. If so, and you are willing to provide the data, setting this option enables the collection of test data as part of the [diagnostics report](#fixtures)."
+  description: "否/是 <br> 当请求新功能或固件升级时，可能会出现现有测试夹具不再覆盖所有测试用例而需要新夹具的情况。系统可能会要求您为此类测试夹具提供数据。如果是这样，并且您愿意提供数据，设置此选项可将测试数据的收集包含在[诊断报告](#fixtures)中。"
 Always use a new connection when requesting data from the Envoy:
-  description: "No/Yes <br> Some older Envoy firmware may exhibit connection issues when using the default keep-alive connection and report failures. When set, this option disables the use of keep-alive and builds a new connection at each data request. This makes the communication more reliable for these firmware versions. Reported for the Envoy-R, but may apply to other older firmware versions as well."
+  description: "否/是 <br> 某些较旧的 Envoy 固件在使用默认的 keep-alive 连接时可能会出现连接问题并报告失败。设置此选项后，将禁用 keep-alive，并在每次数据请求时建立新连接。这会使这些固件版本的通信更加可靠。此问题曾针对 Envoy-R 报告，但也可能适用于其他较旧固件版本。"
 {% endconfiguration_basic %}
 
-## Credentials and/or token configuration
+## 凭据和/或令牌配置
 
-When configuring an Envoy, a form appears that prompts you for the [required manual input](#required-manual-input). In all cases the Envoy IP address needs to be specified. In most cases the IP address will be pre-filled by the detection mechanism. If this is not the case, enter it as it is a required field.
+配置 Envoy 时，会出现一个表单，提示您输入[必需的手动输入](#required-manual-input)。在所有情况下都需要指定 Envoy 的 IP 地址。在大多数情况下，IP 地址会由检测机制预先填写。如果不是这样，请手动输入，因为它是必填字段。
 
 {% details "Configuration form in automatic token retrieval mode" %}
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_automatic_token.png" alt="Example screenshot of Envoy configuration form in automatic token retrieval mode.">
-  <figcaption>Envoy configuration form in automatic token retrieval mode.</figcaption>
+  <figcaption>自动令牌获取模式下的 Envoy 配置表单。</figcaption>
 </figure>
 {% enddetails %}
 
-For firmware before 7.0, the username *installer* without a password can be used to configure the Envoy. Enter these in the form and select **Submit**.
+对于 7.0 之前的固件，可以使用用户名 *installer* 且无需密码来配置 Envoy。在表单中输入这些信息，然后选择**提交**。
 
-For firmware version 7.0 and later, you need to enter your Enphase cloud username and password. Home Assistant stores these credentials in the configuration and uses them to retrieve an access token from the Enphase token portal. Token retrieval happens initially during the configuration process and again 30 days before the one-year token expires. The Enphase token portal must be reachable during configuration. If it is not, the configuration fails, and you need to retry it later. If the Enphase token portal is unreachable during a token refresh attempt 30 days before expiry, Home Assistant retries the refresh on subsequent days until it succeeds.
+对于固件版本 7.0 及更高版本，您需要输入您的 Enphase 云端用户名和密码。Home Assistant 会将这些凭据存储在配置中，并使用它们从 Enphase 令牌门户获取访问令牌。令牌获取会在配置过程中首次进行，并在一年期令牌过期前 30 天再次进行。配置期间必须能够访问 Enphase 令牌门户。如果不能访问，配置将失败，您需要稍后重试。如果在令牌过期前 30 天的令牌刷新尝试期间无法访问 Enphase 令牌门户，Home Assistant 将在接下来的几天内重试刷新，直到成功为止。
 
-If you have multi-factor authentication enabled on your Enphase cloud account, automatic token retrieval will not work. You will have to obtain a token manually and enter it in the form. If this is the case, you have to switch the configuration method to manual token entry. Do this by selecting the option `Enter the Envoy access token manually` and select **Submit**. This will change the form to only prompt for host and token. Enter the access token retrieved from the [Enphase token portal](https://entrez.enphaseenergy.com). The description below the form field includes the link to the portal for easy access and shows the number of days until the token expires.
+如果您的 Enphase 云端账户启用了多因素认证，自动令牌获取将无法工作。您将必须手动获取令牌并在表单中输入。如果是这种情况，您必须将配置方法切换为手动令牌输入。为此，请选中 `Enter the Envoy access token manually` 选项并选择**提交**。这会将表单更改为仅提示主机和令牌。输入从 [Enphase 令牌门户](https://entrez.enphaseenergy.com) 获取的访问令牌。表单字段下方的说明包含门户链接以便于访问，并显示令牌过期前的剩余天数。
 
 {% details "Configuration form in manual token entry mode" %}
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_manual_token_entry.png" alt="Example screenshot of Envoy configuration form in manual token entry mode.">
-  <figcaption>Envoy configuration form in manual token entry mode.</figcaption>
+  <figcaption>手动令牌输入模式下的 Envoy 配置表单。</figcaption>
 </figure>
 {% enddetails %}
 
-If you prefer not to have your Enphase cloud username and password stored by Home Assistant for this integration, you can use the manual token entry mode as well. In this mode, only the token is stored by Home Assistant for the integration.
+如果您不希望 Home Assistant 为此集成存储您的 Enphase 云端用户名和密码，您也可以使用手动令牌输入模式。在此模式下，Home Assistant 仅为此集成存储令牌。
 
-To switch back from manual token entry to automatic token retrieval use the reverse process. Deselect the option `Enter the Envoy access token manually` and select **Submit** to switch to the username/password entry mode.
+要从手动令牌输入切换回自动令牌获取，请使用相反的过程。取消选中 `Enter the Envoy access token manually` 选项并选择**提交**，以切换到用户名/密码输入模式。
 
-### Token expiry repair
+### 令牌过期修复
 
-When in manual token entry mode, you will have to take care of timely token update. To alert you in time, the integration will display a repair note in **Settings**. The repair will show when the token expiry is within the next 30 days. Use the [reconfigure](#reconfigure) menu option for the Envoy integration to update the token. If you opt to ignore the repair, it will show again the next day. The repair will disappear when the token is updated and valid again.
+在手动令牌输入模式下，您需要及时更新令牌。为了及时提醒您，集成会在**设置**中显示修复提示。当令牌将在未来 30 天内过期时，该修复提示会显示。使用 Envoy 集成的[重新配置](#reconfigure)菜单选项来更新令牌。如果您选择忽略该修复提示，它将在第二天再次显示。当令牌更新并再次有效后，该修复提示将消失。
 
-## Reconfigure
+## 重新配置
 
-This integration supports updating the Envoy configuration through a `reconfigure` menu option for the Enphase Envoy integration in {% my integrations title="**Settings** > **Devices & services** > **Integrations** " %}. The reconfiguration allows for changing the Envoy IP address, username, password, manual token entry mode, the token and/or Envoy has no solar inverters setting. The `reconfigure` menu will show the form as described in [Credentials and/or token configuration](#credentials-andor-token-configuration) and [Required manual input](#required-manual-input) with current configured information.
+此集成支持通过 {% my integrations title="**Settings** > **Devices & services** > **Integrations** " %} 中 Enphase Envoy 集成的 `reconfigure` 菜单选项来更新 Envoy 配置。重新配置可用于更改 Envoy 的 IP 地址、用户名、密码、手动令牌输入模式、令牌和/或 Envoy 无太阳能逆变器的设置。`reconfigure` 菜单会显示如[凭据和/或令牌配置](#credentials-andor-token-configuration)和[必需的手动输入](#required-manual-input)中所述的表单，并带有当前已配置的信息。
 
-Use this menu when:
+在以下情况下使用此菜单：
 
-- You changed your Enphase cloud credentials.
-- You need to change the IP address of the Envoy, even though a changed device IP address is typically automatically detected and updated.
-- You enable multi-factor authentication on your Enphase account and need to switch the configuration to manual token entry.
-- In manual token entry mode you need to update the manual token before expiry.
-- In case of an Envoy firmware upgrade requiring to switch from local Envoy username/password to token-based authentication with Enphase username/password.
+- 您更改了 Enphase 云端凭据。
+- 您需要更改 Envoy 的 IP 地址，即使设备 IP 地址的更改通常会被自动检测并更新。
+- 您在 Enphase 账户上启用了多因素认证，并需要将配置切换为手动令牌输入。
+- 在手动令牌输入模式下，您需要在过期前更新手动令牌。
+- 如果 Envoy 固件升级需要从本地 Envoy 用户名/密码切换为使用 Enphase 用户名/密码的基于令牌的认证。
 
-## Re-authenticating the Envoy
+## 重新认证 Envoy
 
-The Envoy requires re-authentication if the automatic token refresh fails to update the token, or the manually entered token is not updated before it expires. Home Assistant shows this state, and when you resolve it, the process is the same as described in [Credentials and/or token configuration](#credentials-andor-token-configuration). There is one difference: the IP address is not shown in the re-authentication form.
+如果自动令牌刷新未能更新令牌，或手动输入的令牌未在过期前更新，则 Envoy 需要重新认证。Home Assistant 会显示此状态，当您解决此问题时，过程与[凭据和/或令牌配置](#credentials-andor-token-configuration)中所述相同。有一个区别：重新认证表单中不显示 IP 地址。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Capabilities
+## 功能
 
-This integration offers various entities depending on the configuration of your Enphase system. The Envoy can communicate with Enphase IQ micro-inverters, Enphase ACB and IQ batteries, Enphase Ensemble Enpower switch and load shedding relays, Enphase compatible generators and the IQ Meter Collar.
+此集成会根据您的 Enphase 系统配置提供各种实体。Envoy 可以与 Enphase IQ 微逆变器、Enphase ACB 和 IQ 电池、Enphase Ensemble Enpower 开关和减载继电器、Enphase 兼容发电机以及 IQ Meter Collar 通信。
 
 {% note %}
 
-- You may know referred product names under other names from the past or future.
-- In this documentation, the term SN is used for a device serial-number placeholder. Entities will contain the actual serial-number of the device.
+- 您可能知道所指产品的名称在过去或未来有其他叫法。
+- 在本文档中，术语 SN 用作设备序列号的占位符。实体将包含设备的实际序列号。
 {% endnote %}
 
-### Solar production data
+### 太阳能发电数据
 
-All Envoy models with solar inverters, with or without installed production <abbr title="current transformers">CT</abbr>, for all firmware versions, report solar current and historical production data.
+所有带太阳能逆变器的 Envoy 型号（无论是否安装了发电 <abbr title="current transformers">CT</abbr>），以及所有固件版本，都会报告太阳能当前和历史发电数据。
 
-#### Aggregated production data
+#### 汇总发电数据
 
-The Envoy device reports aggregated data for all connected micro-inverters.
+Envoy 设备会报告所有已连接微逆变器的汇总数据。
 
-##### Production sensor entities
+##### 发电传感器实体
 
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Current power production**: Current aggregated inverter power production in W.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Energy production last seven days**: Energy produced in previous 7 days, not including today's, in Wh, display scaled to kWh. (See known limitations [Energy Incorrect](#energy-incorrect)). This entity is not logged in statistics.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Energy production today**: Energy produced since midnight in Wh, default display scaled to kWh. (See known limitations [Late reset](#late-reset), [Energy Incorrect](#energy-incorrect)).
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy production**: Lifetime energy production in Wh, default display scaled to MWh. (See known limitations [Lifetime reset](#lifetime-reset)).
+- **Envoy <abbr title="Envoy serial number">SN</abbr> 当前发电功率**：当前逆变器总发电功率，单位为 W。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> 过去七天的发电量**：前 7 天（不含今天）的发电量，单位为 Wh，显示时缩放为 kWh。（请参阅已知限制[能量不正确](#energy-incorrect)）。此实体不会记录在统计中。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> 今日发电量**：自午夜以来的发电量，单位为 Wh，默认显示缩放为 kWh。（请参阅已知限制[延迟重置](#late-reset)、[能量不正确](#energy-incorrect)）。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> 终身发电量**：终身发电量，单位为 Wh，默认显示缩放为 MWh。（请参阅已知限制[终身重置](#lifetime-reset)）。
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_solar_production.png" alt="Envoy device">
-  <figcaption>Envoy device with solar production entities.</figcaption>
+  <figcaption>带有太阳能发电实体的 Envoy 设备。</figcaption>
 </figure>
 
-When used with [multiphase CT phase data](#ct-aggregate-and-phase-data), disabled phase entities are available as well.
+与[多相 CT 相位数据](#ct-aggregate-and-phase-data)一起使用时，还会提供已禁用的相位实体。
 
 {% note %}
-For Envoy non-metered, the production data is read from an endpoint described in the [API](#enphase-api-reference). For Envoy-metered the data is read from an endpoint not listed in the API. The data quality of the used endpoint was fine in older firmware versions, but reportedly varies with recent firmware versions. As an alternative consider using the [Production CT](#current-transformers) entities.
+对于非计量型 Envoy，发电数据从 [API](#enphase-api-reference) 中描述的端点读取。对于计量型 Envoy，数据从不在此 API 中列出的端点读取。所使用的端点数据质量在较旧固件版本中表现良好，但据报道在近期固件版本中有所不同。作为替代方案，可考虑使用[发电 CT](#current-transformers)实体。
 {% endnote %}
 
-#### Individual micro-inverter production data
+#### 单个微逆变器发电数据
 
-The Envoy reports individual micro-inverter device production data. SN is the micro-inverter serial-number.
+Envoy 会报告单个微逆变器设备的发电数据。SN 是微逆变器的序列号。
 
-##### Sensor entities
+##### 传感器实体
 
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr>**: Current power generated by the inverter in W.
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> last reported**: Time when Envoy last received a data update from the inverter. Typical update rate for an inverter to the Envoy is every 5 to 15 minutes. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) for all inverters.
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Lifetime maximum power**: Maximum power production measured by the inverter (W). This entity is disabled by default for all inverters.
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr>**：逆变器当前发电功率，单位为 W。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 最后报告**：Envoy 最后一次从逆变器收到数据更新的时间。逆变器向 Envoy 报告的典型更新频率为每 5 到 15 分钟一次。此实体对所有逆变器均[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 终身最大功率**：逆变器测得的最大发电功率（W）。此实体对所有逆变器默认禁用。
 
-Based on the Envoy firmware version, the Envoy may provide inverter device data as well. If that is the case, additional entities are available. These are disabled by default for all inverters. Enable these as desired.
+根据 Envoy 固件版本，Envoy 可能还会提供逆变器设备数据。如果是这样，则会提供额外的实体。这些实体对所有逆变器默认禁用。请根据需要启用它们。
 
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> DC voltage**: DC voltage measured by the inverter (V).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> DC current**: DC current measured by the inverter (A).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> AC voltage**: AC voltage measured by the inverter (V).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> AC current**: AC current measured by the inverter (A).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Frequency**: Frequency measured by the inverter (Hz).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Temperature**: Temperature measured by the inverter (°C).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Energy produced**: Energy produced by the inverter during last report cycle (mWh).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Energy today**: Energy produced today by the inverter (Wh).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Lifetime energy**: Total energy produced during inverter lifetime (Wh).
-- **Inverter <abbr title="micro-inverter serial number">SN</abbr> Report duration**: Time in seconds covered by the last report data.
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 直流电压**：逆变器测得的直流电压（V）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 直流电流**：逆变器测得的直流电流（A）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 交流电压**：逆变器测得的交流电压（V）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 交流电流**：逆变器测得的交流电流（A）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 频率**：逆变器测得的频率（Hz）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 温度**：逆变器测得的温度（°C）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 发电量**：逆变器在上一个报告周期内产生的能量（mWh）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 今日发电量**：逆变器今天产生的能量（Wh）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 终身发电量**：逆变器终身产生的总能量（Wh）。
+- **Inverter <abbr title="micro-inverter serial number">SN</abbr> 报告持续时间**：上次报告数据所覆盖的时间，单位为秒。
 
 {% note %}
-Due to a limitation in the Envoy firmware, the inverter device data is only available when 49 or fewer inverters are configured. When more than 49 inverters are configured, only the 3 power production entities are available for each inverter.
+由于 Envoy 固件的限制，逆变器设备数据仅在配置了 49 个或更少逆变器时可用。当配置的逆变器超过 49 个时，每个逆变器仅提供 3 个发电实体。
 {% endnote %}
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_inverter_device.png" alt="micro-inverter device">
-  <figcaption>Micro-inverter device with solar production entities.</figcaption>
+  <figcaption>带有太阳能发电实体的微逆变器设备。</figcaption>
 </figure>
 
-### House consumption data
+### 家庭用电数据
+家庭用电数据需要配备并配置了至少 1 个用电（net-consumption 或 total-consumption）<abbr title="current transformers">[CT](#current-transformers)</abbr> 的 Envoy Metered。Envoy 会在其某个端点报告中计算家庭用电值。所使用的端点不在官方 [API](#enphase-api-reference) 文档中，且数据质量随固件演进有所变化/可能继续变化。如果安装的是 total-consumption CT，可以考虑使用 [total-consumption CT](#current-transformers) 实体作为替代方案。
 
-House consumption data requires an Envoy Metered equipped and configured with at least 1 consumption <abbr title="current transformers">[CT](#current-transformers)</abbr>, net- or total-consumption. The Envoy calculates the house consumption values in one of its endpoint reports. The used endpoint is not in the official [API](#enphase-api-reference) documentation and data quality has varied / may vary with firmware evolutions. If a total-consumption CT is installed , consider using the [total-consumption CT](#current-transformers) entities as an alternative.
+#### 用电传感器实体
 
-#### Consumption Sensor Entities
-
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Current power consumption**: Current power consumption in W.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy consumption**: Lifetime energy consumption in Wh, default display scaled to MWh.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Energy consumption last seven days**: Energy consumption in previous 7 days, not including today's, in Wh, display scaled to kWh. (See known limitations [Energy Incorrect](#energy-incorrect)) This entity is not logged in statistics.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Energy consumption today**: Energy consumption since midnight in Wh, default display scaled to kWh. (See known limitations [Energy Incorrect](#energy-incorrect))
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Current power consumption**：当前用电功率，单位 W。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy consumption**：累计用电量，单位 Wh，默认显示单位为 MWh。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Energy consumption last seven days**：过去 7 天（不含今天）的用电量，单位 Wh，显示单位为 kWh。（参见已知限制 [Energy Incorrect](#energy-incorrect)）该实体不记录统计数据。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Energy consumption today**：自午夜以来的用电量，单位 Wh，默认显示单位为 kWh。（参见已知限制 [Energy Incorrect](#energy-incorrect)）
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_consumption.png" alt="consumption entities">
-  <figcaption>Envoy metered with CT reporting production and consumption entities.</figcaption>
+  <figcaption>配备 CT 的 Envoy Metered，报告发电和用电实体。</figcaption>
 </figure>
 
-When used with [multiphase CT phase data](#ct-aggregate-and-phase-data), disabled phase entities are available but not shown. Enable as needed.
+与[多相 CT 相位数据](#ct-aggregate-and-phase-data)一起使用时，已禁用的相位实体可用但不会显示。可按需启用。
 
-### Current Transformers
+### 电流互感器（Current Transformers）
 
-The Envoy Metered can be equipped with up-to 6 <abbr title="current transformers">CT</abbr>. These can be assigned to production, consumption and/or storage measurements in single or multiple phase setups.
+Envoy Metered 最多可配备 6 个 <abbr title="current transformers">CT</abbr>。它们可以被分配用于单相或多相配置中的发电、用电和/或储能测量。
 
-The below diagram shows CT installation positions and how they are referred to. When used with an IQ Combiner more CT may be installed and visible. For more detail on combiner configuration see the [IQ Combiner reference](#iq-combiner-reference).
+下图显示了 CT 的安装位置及其称呼方式。与 IQ Combiner 一起使用时，可能会安装并显示更多 CT。有关汇流箱配置的更多详细信息，请参阅 [IQ Combiner 参考](#iq-combiner-reference)。
 
-- The production CT measures the energy exchange between Solar production and the switchboard.
-- If the consumption CT is installed as **Load only** a.k.a.  **total-consumption** it measures energy exchange from the switchboard to the loads/house.
-- If the consumption CT is installed as **Load with Solar** a.k.a. **net-consumption**, it measures energy exchange between the switchboard and the grid.
-- The storage CT measures the energy exchange between the battery storage and the switchboard.
+- 发电 CT 测量太阳能发电与配电盘之间的能量交换。
+- 如果用电 CT 安装为 **Load only**（即 **total-consumption**），它测量从配电盘到负载/家庭的能量交换。
+- 如果用电 CT 安装为 **Load with Solar**（即 **net-consumption**），它测量配电盘与电网之间的能量交换。
+- 储能 CT 测量电池储能与配电盘之间的能量交换。
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_ct_model.png" alt="ct model">
-  <figcaption>Envoy current transformers.</figcaption>
+  <figcaption>Envoy 电流互感器。</figcaption>
 </figure>
 
 {% note %}
-This in no way represents a configuration direction, as actual configuration is driven by local rules, installer designs and Enphase installation guidelines. Variations may exist, based on specific needs or rules. This merely describes a simplified view and naming conventions used in this documentation to clarify integration operation. Refer to [Enphase documentation](https://enphase.com/installers/resources/documentation/communication) for more information.
+这绝不代表配置方向，因为实际配置取决于当地规则、安装商设计和 Enphase 安装指南。基于特定需求或规则，可能存在差异。这仅描述了本文档中用于说明集成操作的简化视图和命名约定。更多信息请参阅 [Enphase 文档](https://enphase.com/installers/resources/documentation/communication)。
 {% endnote %}
 
-When an Envoy Metered is equipped with a production CT, the CT data will be used to provide the [aggregated solar production data](#aggregated-production-data). Likewise, the installed consumption CT will be the source for the [house consumption data](#house-consumption-data).
+当 Envoy Metered 配备发电 CT 时，CT 数据将用于提供[汇总太阳能发电数据](#aggregated-production-data)。同样，安装的用电 CT 将是[家庭用电数据](#house-consumption-data)的来源。
 
-Either a net-consumption or a total-consumption CT is installed. The Envoy will calculate the data for the other one.
+安装的要么是 net-consumption CT，要么是 total-consumption CT。Envoy 会计算另一个的数据。
 
-#### CT Aggregate and phase data
+#### CT 汇总与相位数据
 
-When using <abbr title="current transformers">[CT](#current-transformers)</abbr> in multiphase enabled configurations, both aggregated and individual phase data is available. If only 1 phase is configured, phase data is the same as the aggregated data and no phase entities are created. If more than 1 phase is configured, disabled phase entities for each phase are created, enable them as needed.
+在多相配置中使用 <abbr title="current transformers">[CT](#current-transformers)</abbr> 时，汇总数据和各相位数据均可用。如果只配置了 1 个相位，相位数据与汇总数据相同，不会创建相位实体。如果配置了多个相位，则会为每个相位创建已禁用的相位实体，可按需启用。
 
-Phase entity names are the names used for the aggregated entities, with the phase name in the post-fix. Phase names are **L1**, **L2**, **L3**. For example, once enabled, [**lifetime energy production**](#solar-production-data) on phase 3 is available as **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy production L3**.
+相位实体的名称使用汇总实体的名称，并在后缀中加上相位名称。相位名称为 **L1**、**L2**、**L3**。例如，启用后，相位 3 上的 [**lifetime energy production**](#solar-production-data) 可用为 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy production L3**。
 
-#### Current transformer entities
+#### 电流互感器实体
 
-CT measure multiple properties of the energy exchange which are available as Envoy device entities. Some are enabled by default, others not, enable the latter as desired.
+CT 测量能量交换的多个属性，这些属性作为 Envoy 设备实体提供。有些默认启用，有些则没有，可按需启用后者。
 
-The CT entity names use format: **Envoy <abbr title="Envoy serial number">SN</abbr> <abbr title="CT Entity name part from table">CT Entity</abbr>**. SN is the envoy serial number as with all other entities. The CT Entity part contains the actual CT name in the description, shown as \<type\> in the table below.
+CT 实体名称使用格式：**Envoy <abbr title="Envoy serial number">SN</abbr> <abbr title="CT Entity name part from table">CT Entity</abbr>**。SN 是 Envoy 的序列号，与所有其他实体一样。CT Entity 部分包含描述中的实际 CT 名称，在下表中显示为 \<type\>。
 
 | CT Entity | Enabled | Description |
 | ----------------------------------------- | - | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **\<type\> CT energy delivered**          | Y | Accumulated energy delivered to the switchboard in Wh.                                                                                    |
-| **\<type\> CT energy received**           | Y | Accumulated energy received from the switchboard in Wh.                                                                                   |
-| **\<type\> CT power**                     | Y | Power in W. Positive to the switchboard                                                                                                   |
-| **Frequency \<type\> CT**                 | N | Frequency in Hz.                                                                                                                          |
-| **Voltage \<type\> CT**                   | N | Voltage in V. (see limitations [Summed voltage](#summed-voltage)).                                                                        |
-| **\<type\> CT current**                   | N | Current in A.                                                                                                                             |
-| **Powerfactor \<type\> CT**               | N | Powerfactor, ratio of active to apparent power.                                                                                           |
-| **Metering status \<type\> CT**           | N | Status of the metering process: `normal`, `not-metering`, `check-wiring`.                                                                 |
-| **Meter status flags active \<type\> CT** | N | Count of CT status flags active. See troubleshooting [CT Active flag count is non-zero](#ct-active-flag-count-is-non-zero) when non-zero. |
+| **\<type\> CT energy delivered**          | Y | 输送到配电盘的累计能量，单位 Wh。                                                                                    |
+| **\<type\> CT energy received**           | Y | 从配电盘接收的累计能量，单位 Wh。                                                                                   |
+| **\<type\> CT power**                     | Y | 功率，单位 W。正值表示流向配电盘。                                                                                                   |
+| **Frequency \<type\> CT**                 | N | 频率，单位 Hz。                                                                                                                          |
+| **Voltage \<type\> CT**                   | N | 电压，单位 V。（参见限制 [Summed voltage](#summed-voltage)）。                                                                        |
+| **\<type\> CT current**                   | N | 电流，单位 A。                                                                                                                             |
+| **Powerfactor \<type\> CT**               | N | 功率因数，有功功率与视在功率之比。                                                                                           |
+| **Metering status \<type\> CT**           | N | 计量过程的状态：`normal`、`not-metering`、`check-wiring`。                                                                 |
+| **Meter status flags active \<type\> CT** | N | 激活的 CT 状态标志数量。非零时请参阅故障排除 [CT Active flag count is non-zero](#ct-active-flag-count-is-non-zero)。 |
 
-For example, the Production CT Voltage entity name for Envoy 1234 would be **Envoy 1234 Voltage production CT**.
+例如，Envoy 1234 的发电 CT 电压实体名称为 **Envoy 1234 Voltage production CT**。
 
-From the past, some name exceptions exist and are maintained for backward compatibility. These are listed in below table showing supported CT. For example, energy delivered by the net-consumption ct is named **Envoy 1234 lifetime net energy consumption** rather then the standard **Envoy 1234 net consumption CT energy delivered**.
+过去存在一些名称例外，为保持向后兼容而保留。这些列在下表中，显示支持的 CT。例如，net-consumption CT 输送的能量命名为 **Envoy 1234 lifetime net energy consumption**，而不是标准的 **Envoy 1234 net consumption CT energy delivered**。
 
 | CT Type | Description | entity name exceptions |
 | --- | --- | --- |
-| Production | solar to switchboard |  |
-| Net-consumption | [grid to switchboard](#grid-sensor-entities) | energy delivered: **lifetime net energy consumption** <br> energy received: **lifetime net energy production** <br> power: **current net power consumption** |
-| Total-consumption | House load to switchboard |  |
-| Storage | [Batteries to switchboard](#battery-storage-data) | energy delivered: **Lifetime battery energy discharged:** <br> energy received:**Lifetime battery energy charged** <br> power: **Current battery discharge** |
-| Backfeed | combiner to switchboard | |
-| Load | backup load to switchboard | |
-| EVSE | Combiner to EV | |
-| PV3P | 3th party PV to switchboard | |
+| Production | 太阳能到配电盘 |  |
+| Net-consumption | [电网到配电盘](#grid-sensor-entities) | energy delivered: **lifetime net energy consumption** <br> energy received: **lifetime net energy production** <br> power: **current net power consumption** |
+| Total-consumption | 家庭负载到配电盘 |  |
+| Storage | [电池到配电盘](#battery-storage-data) | energy delivered: **Lifetime battery energy discharged:** <br> energy received:**Lifetime battery energy charged** <br> power: **Current battery discharge** |
+| Backfeed | 汇流箱到配电盘 | |
+| Load | 备用负载到配电盘 | |
+| EVSE | 汇流箱到电动车 | |
+| PV3P | 第三方光伏到配电盘 | |
 
-### Grid sensor entities
+### 电网传感器实体
 
-When the Envoy Metered is equipped with a [net-consumption CT](#current-transformers), entities for Grid import and export are available. See Limitations, [Grid Import/Export values incorrect](#grid-importexport-values-incorrect) when using these. These are the net-consumption CT entities, but use a non-standard CT naming scheme.
+当 Envoy Metered 配备 [net-consumption CT](#current-transformers) 时，可提供电网输入和输出实体。使用这些实体时，请参阅限制 [Grid Import/Export values incorrect](#grid-importexport-values-incorrect)。这些是 net-consumption CT 实体，但使用非标准的 CT 命名方案。
 
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Current net power consumption**: Current power exchange from (positive) / to (negative) the grid in W, default display in kW.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy consumption**: Lifetime energy consumed / imported from the grid in Wh, default display in MWh.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy production**: Lifetime energy produced / exported to the grid in Wh, default display in MWh.
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Current net power consumption**：当前与电网之间的功率交换，从电网（正值）/到电网（负值），单位 W，默认显示单位为 kW。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy consumption**：从电网消耗/输入的累计能量，单位 Wh，默认显示单位为 MWh。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy production**：向电网生产/输出的累计能量，单位 Wh，默认显示单位为 MWh。
 
-When using an IQ Metered Collar, the net-consumption CT's are integrated in the collar.
+使用 IQ Metered Collar 时，net-consumption CT 集成在项圈中。
 
-When used with [multiphase CT phase data](#ct-aggregate-and-phase-data), disabled phase entities are available as well.
+与[多相 CT 相位数据](#ct-aggregate-and-phase-data)一起使用时，已禁用的相位实体也可用。
 
-#### Grid Balanced import/export sensor entities
+#### 电网平衡输入/输出传感器实体
 
-When the Envoy Metered is equipped with a [total-consumption CT](#current-transformers) instead of a [net-consumption CT](#current-transformers), no grid import and export measurements are available. The Envoy calculates a balance of grid import and export in one of its endpoint reports. These balanced power and energy entities are available, disabled by default.
+当 Envoy Metered 配备的是 [total-consumption CT](#current-transformers) 而非 [net-consumption CT](#current-transformers) 时，无法获得电网输入和输出测量值。Envoy 会在其某个端点报告中计算电网输入和输出的平衡值。这些平衡的功率和能量实体可用，默认禁用。
 
-The used endpoint is not in the official API documentation and data quality has varied / may vary with firmware evolutions.
+所使用的端点不在官方 API 文档中，且数据质量随固件演进有所变化/可能继续变化。
 
-- **Envoy <abbr title="Envoy serial number">SN</abbr> balanced net power consumption**: Current power exchange from (positive) / to (negative) the grid in W, default display in kW.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime balanced net energy consumption**: Lifetime energy balance (difference) of imported and exported grid energy in Wh, default display in kWh.
+- **Envoy <abbr title="Envoy serial number">SN</abbr> balanced net power consumption**：当前与电网之间的功率交换，从电网（正值）/到电网（负值），单位 W，默认显示单位为 kW。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime balanced net energy consumption**：电网输入和输出能量的累计平衡值（差值），单位 Wh，默认显示单位为 kWh。
 
-When used with [multiphase CT phase data](#ct-aggregate-and-phase-data), disabled phase entities are available as well.
+与[多相 CT 相位数据](#ct-aggregate-and-phase-data)一起使用时，已禁用的相位实体也可用。
 
-### Battery Storage data
+### 电池储能数据
 
-Enphase battery systems of multiple generations and configurations can provide integration entity data.
+多代和多配置的 Enphase 电池系统都可以提供集成实体数据。
 
-- **AC-Batteries**: first generation battery setup, no longer in production.
-- **IQ Batteries**: current Enphase battery models.
+- **AC-Batteries**：第一代电池系统，已停产。
+- **IQ Batteries**：当前的 Enphase 电池型号。
 
-The batteries can be implemented in stand-alone configuration or as part of Enphase Ensemble systems with the Enpower/IQ System Controller.  
+电池可以以独立配置实现，或作为带有 Enpower/IQ System Controller 的 Enphase Ensemble 系统的一部分。
 
-#### IQ battery data
+#### IQ 电池数据
 
-##### Aggregated IQ battery sensor entities
+##### 汇总 IQ 电池传感器实体
 
-Aggregated IQ battery data includes all installed IQ Batteries.
+汇总 IQ 电池数据包括所有已安装的 IQ Batteries。
 
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Battery**: Current aggregated state of charge in %
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Available battery energy**: Current aggregated IQ battery energy content in Wh
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Battery capacity**: Aggregated maximum IQ battery energy content in Wh
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Reserve battery level**: Configured aggregated IQ Battery backup state of charge in %
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Reserve battery energy**: Configured aggregated IQ battery backup energy content in Wh
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Battery**：当前汇总的充电状态，单位 %
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Available battery energy**：当前汇总的 IQ 电池能量含量，单位 Wh
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Battery capacity**：汇总的 IQ 电池最大能量含量，单位 Wh
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Reserve battery level**：配置的汇总 IQ 电池备用充电状态，单位 %
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Reserve battery energy**：配置的汇总 IQ 电池备用能量含量，单位 Wh
 
-If a [storage <abbr title="current transformers">CT</abbr>](#current-transformer-entities) is installed below entities are available. These are the storage CT entities, but use a non-standard CT naming scheme.
+如果安装了[储能 <abbr title="current transformers">CT</abbr>](#current-transformer-entities)，以下实体可用。这些是储能 CT 实体，但使用非标准的 CT 命名方案。
 
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Current battery discharge**: Current power in/out of the battery in W.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy discharged**: Lifetime energy discharged from the battery in Wh, default display format MWh.
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy charged**: Lifetime energy charged in the battery in Wh, default display format MWh.
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Current battery discharge**：当前电池的输入/输出功率，单位 W。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy discharged**：从电池放电的累计能量，单位 Wh，默认显示格式为 MWh。
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy charged**：充入电池的累计能量，单位 Wh，默认显示格式为 MWh。
 
 <figure id="aggregated-iq-battery-data">
   <img src="/images/integrations/enphase_envoy/enphase_envoy_aggr_iq_battery.png" alt="aggregated iq battery">
-  <figcaption>Envoy Aggregated IQ battery Sensor entities with no <a href="#current-transformers">storage CT</a> nor <a href="#enpower-data">Enpower</a> installed.</figcaption>
+  <figcaption>未安装 <a href="#current-transformers">储能 CT</a> 和 <a href="#enpower-data">Enpower</a> 的 Envoy 汇总 IQ 电池传感器实体。</figcaption>
 </figure>
 
 {% note %}
-If an Enpower device is installed, then **Charge from grid**, **Reserve battery level**, and **Storage mode** are available as [Enpower device entities](#enpower-binary-sensor-entities) instead of Envoy device entities.
+如果安装了 Enpower 设备，则 **Charge from grid**、**Reserve battery level** 和 **Storage mode** 将作为 [Enpower 设备实体](#enpower-binary-sensor-entities)提供，而不是 Envoy 设备实体。
 {% endnote %}
 
-#### Individual IQ battery data
+#### 单个 IQ 电池数据
 
-For each IQ Battery, an Encharge device is created, linked to the Envoy parent device. Each encharge devices offers individual battery sensors.
+对于每个 IQ Battery，都会创建一个 Encharge 设备，链接到 Envoy 父设备。每个 Encharge 设备都提供单个电池传感器。
 
-##### Individual IQ battery sensor entities
+##### 单个 IQ 电池传感器实体
 
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Battery**: Current state of charge of the battery in %
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Power**: Current power in W
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Apparent Power**: Current apparent power in VA
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Temperature**: Current temperature in degrees C or F, based on your localization.
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Last reported**: Time when Envoy received last update from the battery.
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Communication level 2.4 GHz**: Communication level of the wireless 2.4 GHz channel on a scale from 0 to 5. This diagnostic entity is disabled by default.
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Communication level sub-GHz**: Communication level of the sub-GHz channel on a scale from 0 to 5. This diagnostic entity is disabled by default.
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Battery**：电池当前充电状态，单位 %
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Power**：当前功率，单位 W
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Apparent Power**：当前视在功率，单位 VA
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Temperature**：当前温度，单位为摄氏度或华氏度，取决于您的本地化设置。
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Last reported**：Envoy 从电池收到最后一次更新的时间。
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Communication level 2.4 GHz**：无线 2.4 GHz 信道的通信水平，范围为 0 到 5。此诊断实体默认禁用。
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Communication level sub-GHz**：sub-GHz 信道的通信水平，范围为 0 到 5。此诊断实体默认禁用。
 
-##### Individual IQ battery binary sensor entities
+##### 单个 IQ 电池二进制传感器实体
 
-- **Encharge <abbr title="Encharge serial number">SN</abbr> Communicating**: Communication status of encharge battery, Connected / Disconnected. This is a diagnostic entity.
-- **Encharge <abbr title="Encharge serial number">SN</abbr> DC Switch**: DC Switched off status of encharge battery, On / Off. This is a diagnostic entity.
+- **Encharge <abbr title="Encharge serial number">SN</abbr> Communicating**：Encharge 电池的通信状态，Connected / Disconnected。这是一个诊断实体。
+- **Encharge <abbr title="Encharge serial number">SN</abbr> DC Switch**：Encharge 电池的直流开关关闭状态，On / Off。这是一个诊断实体。
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_encharge.png" alt="iq battery">
-  <figcaption>Envoy Encharge IQ battery sensor entities.</figcaption>
+  <figcaption>Envoy Encharge IQ 电池传感器实体。</figcaption>
 </figure>
 
-#### AC-battery data
+#### AC 电池数据
 
-Both aggregated AC-battery data (for all AC-batteries combined) and individual AC-battery data are available. An ACB aggregate device holds the combined values and the sleep/wake controls. Each AC-battery also has its own device, nested under the ACB aggregate device.
+汇总 AC 电池数据（所有 AC 电池合并）和单个 AC 电池数据均可用。ACB 汇总设备保存合并值和睡眠/唤醒控制。每个 AC 电池也有自己的设备，嵌套在 ACB 汇总设备下。
 
-##### Aggregated AC-battery sensor entities
+##### 汇总 AC 电池传感器实体
 
-The ACB aggregate device holds the combined values for all AC-batteries.
+ACB 汇总设备保存所有 AC 电池的合并值。
 
-- **ACB <abbr title="Envoy serial number">SN</abbr> Battery**: Current aggregated AC-battery state of charge in %
-- **ACB <abbr title="Envoy serial number">SN</abbr> Battery state**: Aggregated AC-battery state: charging, idle, discharging, full
-- **ACB <abbr title="Envoy serial number">SN</abbr> Power**: Current aggregated AC-battery power in W
-- **ACB <abbr title="Envoy serial number">SN</abbr> Sleep state**: Aggregated sleep state across all AC-batteries: awake, going to sleep, asleep, waking, or mixed when the batteries report different states
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Available ACB battery energy**: Current AC-battery energy content in Wh. This aggregate entity is on the Envoy device.
+- **ACB <abbr title="Envoy serial number">SN</abbr> Battery**：当前汇总的 AC 电池充电状态，单位 %
+- **ACB <abbr title="Envoy serial number">SN</abbr> Battery state**：汇总的 AC 电池状态：charging、idle、discharging、full
+- **ACB <abbr title="Envoy serial number">SN</abbr> Power**：当前汇总的 AC 电池功率，单位 W
+- **ACB <abbr title="Envoy serial number">SN</abbr> Sleep state**：所有 AC 电池的汇总睡眠状态：awake、going to sleep、asleep、waking，或当电池报告不同状态时为 mixed
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Available ACB battery energy**：当前 AC 电池能量含量，单位 Wh。此汇总实体位于 Envoy 设备上。
 
 {% note %}
-The **ACB <abbr title="Envoy serial number">SN</abbr> Power** value is not updated in real time and may lag behind the actual power flow in or out of the AC-batteries. If you convert this power into energy, for example with a Riemann sum integral helper, be aware that the result may not accurately reflect the actual energy going in or out of the batteries. For a more accurate view of the stored energy, use the **Envoy <abbr title="Envoy serial number">SN</abbr> Available ACB battery energy** entity, which reports the current AC-battery energy content.
+**ACB <abbr title="Envoy serial number">SN</abbr> Power** 值不会实时更新，可能滞后于 AC 电池实际的输入/输出功率流。如果您将此功率转换为能量，例如使用 Riemann sum integral 辅助元素，请注意结果可能无法准确反映电池实际输入或输出的能量。要更准确地查看存储的能量，请使用 **Envoy <abbr title="Envoy serial number">SN</abbr> Available ACB battery energy** 实体，它报告当前的 AC 电池能量含量。
 {% endnote %}
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_acb_battery.png" alt="acb battery">
-  <figcaption>Envoy aggregated AC-battery sensor entities.</figcaption>
+  <figcaption>Envoy 汇总 AC 电池传感器实体。</figcaption>
 </figure>
 
-##### Individual AC-battery sensor entities
+##### 单个 AC 电池传感器实体
 
-For each AC-battery a device is created, nested under the ACB aggregate device. SN is the AC-battery serial number.
+对于每个 AC 电池，都会创建一个设备，嵌套在 ACB 汇总设备下。SN 是 AC 电池的序列号。
 
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> State of charge**: State of charge of the battery in %
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Power**: Power reported by the battery in W
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Charge status**: Battery charge status: charging, discharging, idle, unknown
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Sleep state**: Battery sleep state: awake, going to sleep, asleep, waking
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Temperature**: Maximum cell temperature in degrees C or F, based on your localization. This is a diagnostic entity.
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Last reported**: Time when Envoy last received an update from the battery. This is a diagnostic entity.
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Sleep SOC target**: State of charge band the battery is configured to sleep within. This is a diagnostic entity.
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> State of charge**：电池充电状态，单位 %
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Power**：电池报告的功率，单位 W
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Charge status**：电池充电状态：charging、discharging、idle、unknown
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Sleep state**：电池睡眠状态：awake、going to sleep、asleep、waking
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Temperature**：最大电芯温度，单位为摄氏度或华氏度，取决于您的本地化设置。这是一个诊断实体。
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Last reported**：Envoy 最后一次从电池收到更新的时间。这是一个诊断实体。
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Sleep SOC target**：电池配置为进入睡眠的充电状态区间。这是一个诊断实体。
 
-##### Individual AC-battery binary sensor entities
+##### 单个 AC 电池二进制传感器实体
 
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Communicating**: Communication status of the AC-battery, Connected / Disconnected. This is a diagnostic entity.
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Operating**: Operating status of the AC-battery, On / Off. This is a diagnostic entity.
-- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Producing**: Producing status of the AC-battery, On / Off.
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Communicating**：AC 电池的通信状态，Connected / Disconnected。这是一个诊断实体。
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Operating**：AC 电池的运行状态，On / Off。这是一个诊断实体。
+- **AC Battery <abbr title="AC-battery serial number">SN</abbr> Producing**：AC 电池的发电状态，On / Off。
 
-##### AC-battery sleep and wake controls
+##### AC 电池睡眠和唤醒控制
 
-The ACB aggregate device provides controls to put all AC-batteries to sleep or to wake them.
+ACB 汇总设备提供将所有 AC 电池置于睡眠或唤醒它们的控制。
 
-- **ACB <abbr title="Envoy serial number">SN</abbr> Battery sleep SOC target**: The state of charge band, in 5% steps, applied when putting the AC-batteries to sleep. This selection is kept in memory and is not persisted across restarts.
-- **ACB <abbr title="Envoy serial number">SN</abbr> Sleep**: Put all AC-batteries to sleep using the selected sleep SOC target. Pressing the button, in the UI or in an [action](#action-buttonpress), sends the request to the Envoy.
-- **ACB <abbr title="Envoy serial number">SN</abbr> Wake**: Wake all AC-batteries.
+- **ACB <abbr title="Envoy serial number">SN</abbr> Battery sleep SOC target**：将 AC 电池置于睡眠时应用的充电状态区间，以 5% 为步长。此选择保存在内存中，不会在重启后保留。
+- **ACB <abbr title="Envoy serial number">SN</abbr> Sleep**：使用选定的睡眠 SOC 目标将所有 AC 电池置于睡眠。在 UI 中或在[动作](#action-buttonpress)中按下按钮，会将请求发送到 Envoy。
+- **ACB <abbr title="Envoy serial number">SN</abbr> Wake**：唤醒所有 AC 电池。
 
 {% note %}
-It can take several minutes for the Envoy to reflect a sleep or wake request in the AC-battery states.
+Envoy 可能需要几分钟才能在 AC 电池状态中反映睡眠或唤醒请求。
 {% endnote %}
 
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_acb_battery_individual.png" alt="acb battery">
-  <figcaption>Envoy individual AC-battery sensor entities.</figcaption>
+  <figcaption>Envoy 单个 AC 电池传感器实体。</figcaption>
 </figure>
 
-##### Using sleep and wake to control the AC-battery
+##### 使用睡眠和唤醒控制 AC 电池
 
-The Envoy local API does not expose a storage mode or a direct charge/discharge control for AC-batteries, and the Enphase app offers no AC-battery controls (the Enlighten web interface only offers very limited ones). The sleep and wake controls can be used as a workaround to influence charge and discharge behavior:
+Envoy 本地 API 不提供 AC 电池的储能模式或直接的充电/放电控制，Enphase 应用也不提供 AC 电池控制（Enlighten 网页界面仅提供非常有限的控制）。睡眠和唤醒控制可以用作影响充放电行为的变通方法：
 
-- **Charge or discharge to a target level, then hold**: while the AC-batteries are awake, set the **Battery sleep SOC target** to the desired band and press **Sleep**. The batteries charge or discharge toward that state of charge and then go to sleep, holding at that level. If the target is lower than the current state of charge, the batteries discharge at maximum power to reach it, regardless of whether that causes an energy export, unlike self-consumption, which only discharges to match house load.
-- **Return to normal (self-consumption) operation**: press **Wake**. The batteries resume normal operation and discharge only to cover house consumption, maximizing self-consumption. If a solar system is fitted and exporting, they also charge from the excess.
-- **Prevent unwanted discharge**: keeping the AC-batteries asleep until you want them to discharge stops them from discharging when you would rather they did not.
+- **充电或放电到目标水平，然后保持**：在 AC 电池处于唤醒状态时，将 **Battery sleep SOC target** 设置为所需的区间并按下 **Sleep**。电池会朝该充电状态充电或放电，然后进入睡眠，保持在该水平。如果目标低于当前充电状态，电池会以最大功率放电以达到目标，即使这会导致能量输出，这与自用电模式不同，后者只放电到匹配家庭负载的程度。
+- **恢复正常（自用电）运行**：按下 **Wake**。电池恢复正常运行，只放电以覆盖家庭用电，最大化自用电。如果安装了太阳能系统且有能量输出，它们也会用多余的能量充电。
+- **防止不必要的放电**：让 AC 电池保持睡眠状态，直到您希望它们放电，可以阻止它们在您不希望的时候放电。
+##### 聚合的 IQ 和 AC 电池传感器实体
 
-##### Aggregated IQ and AC battery sensor entities
+如果同时使用 IQ 电池和 AC 电池，则所有已安装的 IQ 电池和 AC 电池的聚合电池数据均可用。
 
-If both IQ and AC batteries are used, aggregated battery data for all installed IQ batteries and AC batteries is available.
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Aggregated Battery SOC**：所有电池的总体聚合充电状态（%）
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Aggregated Available battery energy**：总体聚合电池能量（Wh）
+- **Envoy <abbr title="Envoy serial number">SN</abbr> Aggregated Battery capacity**：总体聚合最大电池能量（Wh）
 
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Aggregated Battery SOC**: Overall aggregated battery state of charge in %
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Aggregated Available battery energy**: Overall aggregated battery energy content in Wh
-- **Envoy <abbr title="Envoy serial number">SN</abbr> Aggregated Battery capacity**: Overall aggregated maximum battery energy content in Wh
-
-The below figure shows the 3 aggregated entities along with the [AC-battery energy](#ac-battery-sensor-entities) and 3 of the [IQ Battery aggregate](#aggregated-iq-battery-sensor-entities) values.
+下图显示了这 3 个聚合实体，以及 [AC 电池能量](#ac-battery-sensor-entities) 和 [IQ 电池聚合](#aggregated-iq-battery-sensor-entities) 值中的 3 个。
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_aggr_acb_iq_battery.png" alt="aggregated acb iq battery">
-  <figcaption>Envoy aggregated ACB and IQ battery sensor entities.</figcaption>
+  <figcaption>Envoy 聚合的 ACB 和 IQ 电池传感器实体。</figcaption>
 </figure>
 
-### Enpower data
+### Enpower 数据
 
-Data for an installed Enphase Enpower off-grid enabling switch is available in various entities for an Enpower device.
+对于已安装的 Enphase Enpower 离网启用开关，其数据可在 Enpower 设备的多个实体中获取。
 
-#### Enpower binary sensor entities
+#### Enpower 二进制传感器实体
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Communicating**: Communication status of the Enpower switch: connected or disconnected. This is a diagnostic entity.
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Grid status**: status of the grid.
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Communicating**：Enpower 开关的通信状态：已连接或已断开。这是一个诊断实体。
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Grid status**：电网状态。
 
-#### Enpower number entities
+#### Enpower 数字（number）实体
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Reserve battery level**: reserve battery level to maintain for outages in %. Changing the value, on the UI or in an [action](#action-numberset_value), will update the setting in the Envoy. Also see limitations, [No battery controls](#no-battery-controls).
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Reserve battery level**：停电期间需要维持的备用电池电量（%）。在 UI 中或通过[动作](#action-numberset_value)更改该值，将更新 Envoy 中的设置。另请参阅限制部分 [无电池控制](#no-battery-controls)。
 
-#### Enpower select entities
+#### Enpower 选择（select）实体
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Storage mode**: Current configured storage mode, `Full backup`, `Self consumption`, `Savings mode`. Changing the selection, in the UI or in an [action](#action-selectselect), will update the setting in the Envoy. Also see limitations, [No battery controls](#no-battery-controls).
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Storage mode**：当前配置的储能模式：`Full backup`、`Self consumption`、`Savings mode`。在 UI 中或通过[动作](#action-selectselect)更改选择，将更新 Envoy 中的设置。另请参阅限制部分 [无电池控制](#no-battery-controls)。
 
-#### Enpower sensor entities
+#### Enpower 传感器实体
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Temperature**: Current temperature in degrees C or F, based on your localization.
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Last reported**: Time when Envoy received last update from the enpower device.
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Temperature**：当前温度，单位为摄氏度或华氏度，取决于您的本地化设置。
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Last reported**：Envoy 从 enpower 设备收到最后一次更新的时间。
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Communication level 2.4 GHz**: Communication level of the wireless 2.4 GHz channel on a scale from 0 to 5. This diagnostic entity is disabled by default.
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Communication level sub-GHz**: Communication level of the sub-GHz channel on a scale from 0 to 5. This diagnostic entity is disabled by default.
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Communication level 2.4 GHz**：无线 2.4 GHz 信道的通信强度，范围为 0 到 5。此诊断实体默认禁用。
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Communication level sub-GHz**：sub-GHz 信道的通信强度，范围为 0 到 5。此诊断实体默认禁用。
 
-#### Enpower switch entities
+#### Enpower 开关实体
 
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Charge from grid**: Allow or disallow charging Encharge/IQ batteries from grid when a charge schedule is active. Changing the switch, in the UI or in an [action](#action-switchturn_onswitchturn_offswitchtoggle), will update the setting in the Envoy. If no charge schedule is active, changing the setting will not have an immediate effect. Also see limitations, [No battery controls](#no-battery-controls).
-- **Enpower <abbr title="Enpower serial number">SN</abbr> Grid enabled**: Enable or disable grid connection. Note that the Enpower has a slight delay built-in between receiving these commands and actually switching the system on or off grid.
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Charge from grid**：允许或禁止在充电计划激活时从电网为 Encharge/IQ 电池充电。在 UI 中或通过[动作](#action-switchturn_onswitchturn_offswitchtoggle)更改该开关，将更新 Envoy 中的设置。如果没有激活的充电计划，更改该设置不会立即生效。另请参阅限制部分 [无电池控制](#no-battery-controls)。
+- **Enpower <abbr title="Enpower serial number">SN</abbr> Grid enabled**：启用或禁用电网连接。请注意，Enpower 在接收这些命令与实际切换系统并网/离网之间内置了轻微延迟。
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_enpower.png" alt="envoy enpower">
-  <figcaption>Envoy Enpower entities.</figcaption>
+  <figcaption>Envoy Enpower 实体。</figcaption>
 </figure>
 
 {% note %}
-If no Enpower is installed, then **Charge from grid**, **Reserve battery level**, and **Storage mode** are available as [Envoy device entities](#aggregated-iq-battery-data) instead of Enpower device entities.
+如果未安装 Enpower，则 **Charge from grid**、**Reserve battery level** 和 **Storage mode** 将作为 [Envoy 设备实体](#aggregated-iq-battery-data)提供，而不是 Enpower 设备实体。
 {% endnote %}
 
-### Enpower load shedding relays
+### Enpower 负载削减继电器
 
-With the Enpower/IQ System Controller installed, entities for the state and control of the Enpower's four load-shedding relays are available. In battery installations without load-shedding and off-grid functionality, used in many EU countries, these sensors and switches are not available.
+安装了 Enpower/IQ System Controller 后，可用于状态显示和控制 Enpower 四个负载削减继电器的实体即可用。在没有负载削减和离网功能的电池安装中（许多欧盟国家使用这种配置），这些传感器和开关不可用。
 
-The Enphase Enpower has 4 load shedding relays (volt-free contacts, often referred to as dry-contacts) that can be used to control non-essential loads in your home. These have two main modes of operation:
+Enphase Enpower 有 4 个负载削减继电器（无电压触点，通常称为干触点），可用于控制家中的非必要负载。它们有两种主要运行模式：
 
-- **Standard**: When the mode entity is set to standard, you can simply set the state of the relay to be powered or not powered for each mode of operation: on grid, off grid, and on generator.
+- **Standard（标准）**：当模式实体设置为 standard 时，您可以为每种运行模式（并网、离网和发电机供电）简单地将继电器状态设置为供电或不供电。
 
-- **Battery level**: When the relay mode is set to battery level, the relays will turn on and off based on the remaining battery level of your Encharge IQ batteries. Two number entities are available to control the cutoff and restore levels for the relays. When the battery level drops below the cutoff level, the relays will turn off, removing power from attached loads. When the battery level rises above the restore level, the relays will turn back on and restore power to attached loads.
+- **Battery level（电池电量）**：当继电器模式设置为 battery level 时，继电器将根据 Encharge IQ 电池的剩余电量开启和关闭。有两个数字实体可用于控制继电器的切断和恢复电平。当电池电量低于切断电平时，继电器将关闭，切断所连接负载的电源。当电池电量高于恢复电平时，继电器将重新开启并恢复所连接负载的供电。
 
-The names of entities and devices are derived from the load_name configured in the Enpower device.
+实体和设备的名称源自 Enpower 设备中配置的 load_name。
 
-#### Dry-contact number entities
+#### 干触点数字（number）实体
 
-- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> cutoff battery level**: battery level below which relay will turn off when in `Battery level` mode.
-- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> restore battery level**: battery level above which the relay will turn back on when in `Battery level` mode.
+- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> cutoff battery level**：在 `Battery level` 模式下，继电器关闭的电池电量下限。
+- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> restore battery level**：在 `Battery level` 模式下，继电器重新开启的电池电量上限。
 
-#### Dry-contact select entities
+#### 干触点选择（select）实体
 
-- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> mode**: dry-contact operational mode: `standard` or `battery`
-- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Grid action**: dry-contact on grid action: `Powered`, `Not powered`, `Follow schedule`, `None`
-- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Micro-grid action**: dry-contact on micro-grid action: `Powered`, `Not powered`, `Follow schedule`, `None`
-- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Generator action**: dry-contact on generator action:  `Powered`, `Not powered`, `Follow schedule`, `None`
+- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> mode**：干触点运行模式：`standard` 或 `battery`
+- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Grid action**：干触点并网动作：`Powered`、`Not powered`、`Follow schedule`、`None`
+- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Micro-grid action**：干触点微电网动作：`Powered`、`Not powered`、`Follow schedule`、`None`
+- **<abbr title="dry_contacts.load_name">LOAD_NAME</abbr> Generator action**：干触点发电机供电动作：`Powered`、`Not powered`、`Follow schedule`、`None`
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_dry_contact.png" alt="envoy dry-contact">
-  <figcaption>Envoy Enpower dry-contact entities.</figcaption>
+  <figcaption>Envoy Enpower 干触点实体。</figcaption>
 </figure>
 
-### Standby generator
+### 备用发电机
 
-If a standby generator is connected to an Enphase IQ System Controller (Enpower), the integration adds it as a separate device, named **Generator** followed by the Envoy serial number. The device shows the generator's manufacturer and model when the Envoy reports them. For details about supported generators, refer to the [Enphase generator integration tech brief](#generator-integration-with-enphase-system).
+如果备用发电机连接到 Enphase IQ System Controller（Enpower），该集成会将其添加为一个单独的设备，命名为 **Generator** 加上 Envoy 序列号。当 Envoy 报告发电机的制造商和型号时，该设备会显示这些信息。有关支持的发电机的详细信息，请参阅 [Enphase 发电机集成技术简报](#generator-integration-with-enphase-system)。
 
-Which entities are available depends on the generator brand and model, and on the data your Envoy reports for generator status, configuration, and mode.
-
-{% note %}
-Generator support is new to the integration. Some sensors can report values that are not listed below.
-{% endnote %}
-
-#### Generator sensor entities
-
-- **Generator <abbr title="Envoy serial number">SN</abbr> Admin state**: The administrative state of the generator, for example `open`, `auto`, `standby`, or `on`.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Operating state**: The operating state of the generator, for example `open`, `auto`, `standby`, or `on`.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Start battery level**: The battery level at which the generator starts. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Stop battery level**: The battery level at which the generator stops. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Nameplate rating**: The power rating of the generator, in kW. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Maximum continuous current**: The maximum continuous current of the generator, in A. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Start method**: How the generator starts, `manual` or `auto`. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Generator type**: The type of generator, typically `Standby`. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Warm-up time**: How long the generator warms up, in minutes. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Cool-down time**: How long the generator cools down, in minutes. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Requested mode**: The mode requested for the generator, for example `open`, `auto`, `standby`, or `on`.
-
-#### Generator binary sensor entities
-
-- **Generator <abbr title="Envoy serial number">SN</abbr> Present**: Shows **Connected** when a generator is present in the system. This is a diagnostic entity.
-- **Generator <abbr title="Envoy serial number">SN</abbr> Schedule enabled**: On when the generator has an exercise schedule enabled.
-
-### IQ Meter Collar data
-
-The IQ Meter Collar has the net-consumption CT integrated. The CT data is reported in the [net-consumption data](#current-transformers) and [grid sensors](#grid-sensor-entities). In addition the status of the collar is available in entities.
-
-#### Collar status entities
-
-- **Collar <abbr title="Collar serial number">SN</abbr> Admin state**: Collar admin status, on grid / off grid.
-- **Collar <abbr title="Collar serial number">SN</abbr> Grid state**: Grid connection status, on grid / off grid / synchronizing to grid / manual override active.
-- **Collar <abbr title="Collar serial number">SN</abbr> MID State**: Status of enphase Microgrid Interconnection Device, open / closed.
-- **Collar <abbr title="Collar serial number">SN</abbr> Temperature**: Current temperature in degrees C or F, based on your localization.
-- **Collar <abbr title="Collar serial number">SN</abbr> Last reported**: Time when Envoy received last update from the collar device.
-- **Collar <abbr title="Collar serial number">SN</abbr> Communicating**: Communication status of the collar, Connected / Disconnected. This is a diagnostic entity.
+可用的实体取决于发电机的品牌和型号，以及您的 Envoy 报告的发电机状态、配置和模式数据。
 
 {% note %}
-Practical use learned that "Grid state" does not seem to reflect actual grid state changes. Off/On grid state rather seems to be reflected in Admin state values on grid / off grid. Be aware when using these entities. With time, more accurate details for these Collar entities may become available.
+发电机支持是该集成的新功能。某些传感器可能会报告下面未列出的值。
 {% endnote %}
 
-### C6 Combiner Controller data
+#### 发电机传感器实体
 
-The Enphase C6 combiner controller (C6CC) provides some status information to the Envoy which are available in entities.
+- **Generator <abbr title="Envoy serial number">SN</abbr> Admin state**：发电机的管理状态，例如 `open`、`auto`、`standby` 或 `on`。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Operating state**：发电机的运行状态，例如 `open`、`auto`、`standby` 或 `on`。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Start battery level**：发电机启动时的电池电量。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Stop battery level**：发电机停止时的电池电量。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Nameplate rating**：发电机的额定功率（kW）。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Maximum continuous current**：发电机的最大持续电流（A）。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Start method**：发电机的启动方式，`manual` 或 `auto`。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Generator type**：发电机类型，通常为 `Standby`。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Warm-up time**：发电机预热时长（分钟）。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Cool-down time**：发电机冷却时长（分钟）。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Requested mode**：为发电机请求的模式，例如 `open`、`auto`、`standby` 或 `on`。
 
-#### C6CC status entities
+#### 发电机二进制传感器实体
 
-- **C6CC <abbr title="C6CC serial number">SN</abbr> Last reported**: Time when Envoy received last update from the combiner device.
-- **C6CC <abbr title="C6CC serial number">SN</abbr> Communicating**: Communication status of C6 Combiner, Connected / Disconnected. This is a diagnostic entity.
+- **Generator <abbr title="Envoy serial number">SN</abbr> Present**：当系统中存在发电机时显示 **Connected**。这是一个诊断实体。
+- **Generator <abbr title="Envoy serial number">SN</abbr> Schedule enabled**：当发电机启用了测试计划时开启。
+
+### IQ Meter Collar 数据
+
+IQ Meter Collar 集成了净用电 CT。CT 数据在[净用电数据](#current-transformers)和[电网传感器](#grid-sensor-entities)中报告。此外，Collar 的状态也可在实体中获取。
+
+#### Collar 状态实体
+
+- **Collar <abbr title="Collar serial number">SN</abbr> Admin state**：Collar 管理状态，并网 / 离网。
+- **Collar <abbr title="Collar serial number">SN</abbr> Grid state**：电网连接状态，并网 / 离网 / 正在与电网同步 / 手动覆盖激活。
+- **Collar <abbr title="Collar serial number">SN</abbr> MID State**：Enphase 微电网互联设备（Microgrid Interconnection Device）的状态，打开 / 关闭。
+- **Collar <abbr title="Collar serial number">SN</abbr> Temperature**：当前温度，单位为摄氏度或华氏度，取决于您的本地化设置。
+- **Collar <abbr title="Collar serial number">SN</abbr> Last reported**：Envoy 从 collar 设备收到最后一次更新的时间。
+- **Collar <abbr title="Collar serial number">SN</abbr> Communicating**：Collar 的通信状态，已连接 / 已断开。这是一个诊断实体。
+
+{% note %}
+实际使用中发现，“Grid state” 似乎并不能反映实际的电网状态变化。离网/并网状态似乎更多地体现在 Admin state 的并网 / 离网值中。使用这些实体时请注意。随着时间的推移，这些 Collar 实体可能会提供更准确的信息。
+{% endnote %}
+
+### C6 汇流箱控制器数据
+
+Enphase C6 汇流箱控制器（C6CC）向 Envoy 提供一些状态信息，这些信息可在实体中获取。
+
+#### C6CC 状态实体
+
+- **C6CC <abbr title="C6CC serial number">SN</abbr> Last reported**：Envoy 从汇流箱设备收到最后一次更新的时间。
+- **C6CC <abbr title="C6CC serial number">SN</abbr> Communicating**：C6 汇流箱的通信状态，已连接 / 已断开。这是一个诊断实体。
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_collar_and_ccc_data.png" alt="envoy collar and c6cc">
-  <figcaption>Envoy IQ Metered Collar and C6 Combiner Controller entities.</figcaption>
+  <figcaption>Envoy IQ Metered Collar 和 C6 汇流箱控制器实体。</figcaption>
 </figure>
 
-## No solar mode
+## 无光伏模式
 
-Originally the enphase_envoy integration and the Envoy device configurations were solar centric. It started with solar inverters and the Envoy as a gateway device for control. With the advent of battery installations, the landscape has changed. In many cases same brand batteries are added to an existing Enphase solar array. In other cases Enphase batteries are added to an existing solar installation of a different brand. The latter comes with an Envoy device that does not control the solar side, but only the batteries.
+最初，enphase_envoy 集成和 Envoy 设备配置是以光伏为核心的。它始于光伏逆变器和作为控制网关设备的 Envoy。随着电池安装的出现，情况发生了变化。在很多情况下，同一品牌的电池被添加到现有的 Enphase 光伏阵列中。在其他情况下，Enphase 电池被添加到现有其他品牌的光伏安装中。后一种情况附带的 Envoy 设备不控制光伏侧，而只控制电池。
 
-The Envoy without inverters has issues with requests for solar production data. These requests hang in the Envoy and lead to timeouts and retries. This is significantly delaying the integration startup to the extent that it may even fail off and on. And even when successfully started, data collection incurs delays. All this while there is no data to use in the first place.
+没有逆变器的 Envoy 在请求光伏发电数据时会出现问题。这些请求会在 Envoy 中挂起，导致超时和重试。这会显著延迟集成的启动，甚至可能导致启动时断时续地失败。即使成功启动，数据收集也会出现延迟。而这一切发生时，根本没有可用的数据。
 
-In this situation the integration can be [configured to run in NO SOLAR mode](#envoy-has-no-solar-inverters). It will not attempt to collect the solar production data which mitigates these issues. All other data, like for batteries or current transformers, is collected if these are available.
+在这种情况下，可以将集成[配置为以 NO SOLAR 模式运行](#envoy-has-no-solar-inverters)。它将不会尝试收集光伏发电数据，从而缓解这些问题。所有其他数据（如电池或电流互感器的数据）在可用时仍会被收集。
 
-The old envoy non-metered production data is still collected and used for production values. At the moment it is unclear what these values represent.
+旧的 Envoy 非计量发电数据仍会被收集并用于发电量数值。目前尚不清楚这些数值代表什么。
 
-## Data polling interval
+## 数据轮询间隔
 
-All data is collected in a single coordinated collection cycle and sourced from a limited set of endpoints on Envoy. For example, three different values sourced from the same endpoint are not pulled in three separate requests but are provided in a single request. This method minimizes the number of requests to the Envoy. The local REST API of the Envoy is used. The Enphase cloud is only used when configuring an Envoy and when the one-year-valid token is about to expire. 30 days before the expiry date, a new token is requested from the Enphase website.
+所有数据都在一个协调的收集周期内收集，并来源于 Envoy 上有限的一组端点。例如，来源于同一端点的三个不同值不会通过三个单独的请求获取，而是在单个请求中提供。这种方法最大限度地减少了对 Envoy 的请求数量。使用的是 Envoy 的本地 REST API。Enphase 云仅在配置 Envoy 时以及一年有效的令牌即将过期时使用。在到期日期前 30 天，会从 Enphase 网站请求一个新令牌。
 
-The integration collects data for all entities by default every 60 seconds. To customize the collection interval, refer to [defining a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval). Specify one single entity from the envoy device as target of the action using the `+ choose entity` button. Updating one entity will update all entities of the Envoy and the related devices like the inverters; there is no need to specify multiple or all entities or add (all) inverter entities. When using multiple Envoys, add one entity for each envoy as targets or create separate custom polling intervals with a single entity as needed.
+默认情况下，集成每 60 秒收集一次所有实体的数据。要自定义收集间隔，请参阅[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。使用 `+ choose entity` 按钮从 envoy 设备中指定一个实体作为动作的目标。更新一个实体将更新 Envoy 及相关设备（如逆变器）的所有实体；无需指定多个或所有实体，也无需添加（所有）逆变器实体。使用多个 Envoy 时，为每个 envoy 添加一个实体作为目标，或根据需要创建以单个实体为目标的单独自定义轮询间隔。
 
-Envoy installations without installed <abbr title="current transformers">CT</abbr>, collect individual solar inverter data every 5 minutes. This collection does not occur for each inverter at the same time in the 5-minute period. Shortening the collection interval will at best show updates for individual inverters quicker, but not yield more granular data.
+未安装<abbr title="current transformers">CT</abbr> 的 Envoy 安装，每 5 分钟收集一次各个光伏逆变器的数据。这种收集不会在 5 分钟周期内同时针对每个逆变器进行。缩短收集间隔最多只能更快地显示各个逆变器的更新，但不会产生更细粒度的数据。
 
-With installed <abbr title="current transformers">CT</abbr>, data granularity increases and shortening the collection interval can provide more details. The Envoy, however, has no unlimited resources and shortening the collection interval may result in dropped connections, Envoy freeze or restarts. It will require some step-wise tuning for each individual situation.
+安装了<abbr title="current transformers">CT</abbr> 后，数据粒度会增加，缩短收集间隔可以提供更多细节。然而，Envoy 的资源并非无限，缩短收集间隔可能导致连接断开、Envoy 冻结或重启。需要针对每种具体情况逐步调整。
 
-## Firmware updates
+## 固件更新
+固件版本在配置条目加载时从 Envoy 读取。固件版本随后用于确定功能特性和所需授权方式的过程。固件版本作为配置条目的 `sw_version` 属性提供，并显示在 Envoy 的设备视图中。
 
-The firmware version is read from the envoy when the configuration entry is loaded. The firmware version is then used in the process of determining capabilities and required authorization methods. The firmware version is available as the `sw_version` attribute of the configuration entry and shown on the device view of the envoy.
+每 4 小时，Envoy 中的实际固件版本会与已知版本进行比较。如果实际版本不同，配置条目将被重新加载以执行所需的配置更改。如果已知固件更新的时间，可以对 Envoy 配置条目进行手动重新加载以达到相同效果。
 
-Every 4 hours, the actual firmware version in the Envoy is compared to the known one. If the actual version differs, the configuration entry is reloaded to effect any needed configuration changes. If the moment of the firmware update is known, a manual reload on the envoy configuration entry can be done to achieve the same.
-
-The firmware version is not available as an entity, but rather as an attribute of the envoy. To use the firmware in automation, scripts or templates, use below example with any envoy entity.
+固件版本不是作为实体（entity）提供，而是作为 Envoy 的属性提供。要在自动化、脚本或模板中使用固件版本，请使用以下示例及任意 Envoy 实体。
 
 ```yaml
 {{device_attr(device_id('sensor.envoy_SN_current_power_production'),'sw_version')}}
 ```
 
-### Firmware update alert
+### 固件更新提醒
 
-To receive a notification when the firmware is updated, use this [Enphase Envoy Firmware update notification](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651) automation [blueprint](/docs/blueprint/) from the community blueprints exchange.
+要在固件更新时收到通知，请使用社区蓝图交换中的这个 [Enphase Envoy 固件更新通知](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651) 自动化[蓝图](/docs/blueprint/)。
 
-Import the blueprint using the **import blueprint to** button. This will install the blueprint as `/config/blueprints/automation/catsmanac/Track_envoy_firmware.yaml`. Use the [automation example](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651#p-3741023-example-10) shown in the blueprint exchange to implement an automation that will create a notification when the firmware changes.
+使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/automation/catsmanac/Track_envoy_firmware.yaml`。使用蓝图交换中展示的[自动化示例](https://community.home-assistant.io/t/enphase-envoy-firmware-update-notification/983651#p-3741023-example-10)来实现一个在固件更改时创建通知的自动化。
 
-## Energy dashboard
+## 能源仪表盘
 
-This integration provides several entities suitable for the energy dashboard.
+此集成提供了多个适用于能源仪表盘的实体。
 
-### Solar panels
+### 太阳能板
 
-For **Solar production**, use the **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy production** entity. Overall this has proven to be more stable as the daily value reported by the Envoy. (See known limitations [Late reset](#late-reset), [Energy Incorrect](#energy-incorrect)).
+对于 **Solar production**（太阳能产量），请使用 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime energy production** 实体。总体而言，这已被证明比 Envoy 报告的每日值更稳定。（参见已知限制 [Late reset](#late-reset)、[Energy Incorrect](#energy-incorrect)）。
 
-### Electricity grid
+### 电网
 
-Whether there is data available to use with the electricity grid depends on the installed <abbr title="current transformers">CT</abbr>, if any. Also, see Limitations, [Grid Import/Export values incorrect](#grid-importexport-values-incorrect) and [Balancing grid meter](#balancing-grid-meter).
+是否有可用于电网的数据取决于是否安装了 <abbr title="current transformers">CT</abbr>（电流互感器）。另请参阅限制部分，[Grid Import/Export values incorrect](#grid-importexport-values-incorrect) 和 [Balancing grid meter](#balancing-grid-meter)。
 
-#### Electricity grid with net-consumption CT
+#### 带有净用电 CT 的电网
 
-With a [net-consumption CT](#grid-sensor-entities) installed, both grid consumption and return to grid data is available. (Also, see [Limitations](#grid-importexport-values-incorrect))
+安装了[净用电 CT](#grid-sensor-entities) 后，电网用电量和回馈电网的数据均可用。（另请参阅[限制](#grid-importexport-values-incorrect)）
 
-- For **Grid consumption**, use the **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy consumption** entity.
-- For **Return to grid**, use the **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy production** entity.
+- 对于 **Grid consumption**（电网用电），请使用 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy consumption** 实体。
+- 对于 **Return to grid**（回馈电网），请使用 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime net energy production** 实体。
 
-#### Electricity grid with balanced consumption entities
+#### 带有平衡用电实体的电网
 
-With a [total-consumption CT](#grid-balanced-importexport-sensor-entities), the balanced grid import-export energy value is available. This value is not suited for direct use with the energy dashboard. It will require some templating to split the value into an import and export value.
+安装了[总用电 CT](#grid-balanced-importexport-sensor-entities) 后，平衡的电网输入-输出能量值可用。此值不适合直接用于能源仪表盘。需要一些模板处理才能将该值拆分为输入值和输出值。
 
-To split the balanced energy value **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime balanced net energy consumption** into import-export values, a sensor [blueprint template](/integrations/template/#using-blueprints) named [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/943919) is available in the community blueprints exchange.
+要将平衡能量值 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime balanced net energy consumption** 拆分为输入-输出值，社区蓝图交换中提供了一个名为 [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/943919) 的传感器[蓝图模板](/integrations/template/#using-blueprints)。
 
-Import the blueprint using the **import blueprint to** button. This will install the blueprint as `/config/blueprints/template/catsmanac/Filter_positive_or_negative_value_changes_in_sensor_entity.yaml`. Use the directions and templates in the blueprint exchange topic to implement such a split.
+使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/template/catsmanac/Filter_positive_or_negative_value_changes_in_sensor_entity.yaml`。使用蓝图交换主题中的说明和模板来实现这种拆分。
 
-Alternatively, creating 2 split energy sensors can be done by splitting the **Envoy <abbr title="Envoy serial number">SN</abbr> balanced net power consumption** into power import and export using [filter range](/integrations/filter/#range) helpers. These are then the source for two Riemann sum integral helpers to calculate energy from the power values.
+或者，可以通过使用 [filter range](/integrations/filter/#range) 辅助元素将 **Envoy <abbr title="Envoy serial number">SN</abbr> balanced net power consumption** 拆分为输入功率和输出功率，从而创建 2 个拆分的能量传感器。然后，这些传感器作为两个 Riemann sum integral 辅助元素的来源，用于从功率值计算能量。
 
-### Home battery storage
+### 家庭电池储能
 
-Whether there is data available to use with the electricity grid depends on the installed storage <abbr title="current transformers">CT</abbr>, if any.
+是否有可用于电网的数据取决于是否安装了储能 <abbr title="current transformers">CT</abbr>（电流互感器）。
 
-#### Home battery storage with storage CT
+#### 带有储能 CT 的家庭电池储能
 
-With a [storage CT](#aggregated-iq-battery-sensor-entities) installed, data for both Energy coming out and going into the battery is available.
+安装了[储能 CT](#aggregated-iq-battery-sensor-entities) 后，电池输出和输入能量的数据均可用。
 
-- For **Energy going into the battery**, use the **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy charged** entity.
-- For **Energy coming out of the battery**, use the **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy discharged** entity.
+- 对于 **Energy going into the battery**（充入电池的能量），请使用 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy charged** 实体。
+- 对于 **Energy coming out of the battery**（电池输出的能量），请使用 **Envoy <abbr title="Envoy serial number">SN</abbr> Lifetime battery energy discharged** 实体。
 
-#### Home battery storage without storage CT
+#### 没有储能 CT 的家庭电池储能
 
-Without a [storage CT](#aggregated-iq-battery-sensor-entities) installed, only the current Power in and out of individual batteries, or the current aggregated battery energy content is available. These values are not suited for direct use with the energy dashboard. It will require some templating to split the value into an import and export values.
+未安装[储能 CT](#aggregated-iq-battery-sensor-entities) 时，只有各个电池当前的输入/输出功率，或当前聚合的电池能量可用。这些值不适合直接用于能源仪表盘。需要一些模板处理才能将该值拆分为输入值和输出值。
 
-##### Home battery storage data using battery power
+##### 使用电池功率的家庭电池储能数据
 
-Battery power is the current power flow in or out of an individual battery. Using the summed Power values of all batteries, the result needs to be split in 2 entities, representing total power in and power out.
+电池功率是单个电池当前输入或输出的功率流。使用所有电池功率值的总和，需要将结果拆分为 2 个实体，分别表示总输入功率和总输出功率。
 
-This can be done using the [filter range](/integrations/filter/#range) helper. Next, each entity needs to be integrated into energy, using two Riemann sum integral helpers. The resulting data can be used for Energy going into the battery and Energy coming out of the battery.
+这可以使用 [filter range](/integrations/filter/#range) 辅助元素来完成。接下来，需要使用两个 Riemann sum integral 辅助元素将每个实体积分成能量。所得数据可用于 Energy going into the battery（充入电池的能量）和 Energy coming out of the battery（电池输出的能量）。
 
-If desired, this can also be done in a similar way for individual batteries.
+如有需要，也可以对单个电池以类似方式执行此操作。
 
-##### Home battery storage data on the available battery energy
+##### 基于可用电池能量的家庭电池储能数据
 
-Changes in the Available battery energy are a result from Energy going in or out of the battery. Splitting these energy changes into 2 entities, one tracking positive changes, one the negative changes, results in data that can be used for Energy going into the battery and Energy coming out off the battery. This method does not account for conversion losses as Energy content changes do not exactly match actual energy flow in and out of the battery.
+可用电池能量的变化是能量输入或输出电池的结果。将这些能量变化拆分为 2 个实体，一个跟踪正向变化，一个跟踪负向变化，所得数据可用于 Energy going into the battery（充入电池的能量）和 Energy coming out of the battery（电池输出的能量）。此方法不考虑转换损耗，因为能量含量的变化与实际进出电池的能量流并不完全一致。
 
-To split the changes in Available battery energy into charge-discharge values, a sensor [blueprint template](/integrations/template/#using-blueprints) named [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/filter-positive-or-negative-value-changes-in-a-sensor-entity/943919/1) is available in the community blueprints exchange.
+要将可用电池能量的变化拆分为充放电值，社区蓝图交换中提供了一个名为 [`Filter positive or negative value changes in a sensor entity`](https://community.home-assistant.io/t/filter-positive-or-negative-value-changes-in-a-sensor-entity/943919/1) 的传感器[蓝图模板](/integrations/template/#using-blueprints)。
 
-Import the blueprint using the **import blueprint to** button. This will install the blueprint as `/config/blueprints/template/catsmanac/Filter_positive_or_negative_value_changes_in_sensor_entity.yaml`. Use the directions and templates in the blueprint exchange topic to implement such a split using the **Envoy <abbr title="Envoy serial number">SN</abbr> available battery energy** entity as source entity. Add positive changes to a battery_charge entity and add negative changes to a battery_discharge entity.
+使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/template/catsmanac/Filter_positive_or_negative_value_changes_in_sensor_entity.yaml`。使用蓝图交换主题中的说明和模板，以 **Envoy <abbr title="Envoy serial number">SN</abbr> available battery energy** 实体作为源实体来实现这种拆分。将正向变化添加到 battery_charge 实体，将负向变化添加到 battery_discharge 实体。
 
-### Individual devices
+### 单个设备
 
-Although not a replacement for individual energy or power measurement devices, with multiphase CT installed, [energy consumption for phases](#ct-aggregate-and-phase-data) is available. These can be used for individual devices, if of interest.
+虽然不能替代单个能量或功率测量设备，但安装了多相 CT 后，[各相的能量消耗](#ct-aggregate-and-phase-data)可用。如有需要，这些可用于单个设备。
 
-## Actions
+## 动作
 
-Available actions are: `switch.turn_on`, `switch.turn_off`, `switch.toggle`, [`number.set_value`](#action-numberset_value), [`select.select_option`](#action-selectselect_option) and [`button.press`](#action-buttonpress).
+可用的动作有：`switch.turn_on`、`switch.turn_off`、`switch.toggle`、[`number.set_value`](#action-numberset_value)、[`select.select_option`](#action-selectselect_option) 和 [`button.press`](#action-buttonpress)。
 
-### Action `switch.turn_on`/`switch.turn_off`/`switch.toggle`
+### 动作 `switch.turn_on`/`switch.turn_off`/`switch.toggle`
 
-These actions turn on, off or toggle
+这些动作用于打开、关闭或切换
 
-- the Enpower device switches `grid_enabled`, `charge_from_grid`
-- the [Enpower load shedding relays](#enpower-load-shedding-relays) switch.
+- Enpower 设备开关 `grid_enabled`、`charge_from_grid`
+- [Enpower 负载削减继电器](#enpower-load-shedding-relays)开关。
 
-| Data attribute | Optional | Description |
+| 数据属性 | 可选 | 描述 |
 | - | - | - |
-| `entity_id` | no | Name(s) of entities. For example, `switch.enpower_12345678901001_grid_enabled`. |
+| `entity_id` | 否 | 实体名称。例如 `switch.enpower_12345678901001_grid_enabled`。 |
 
-Example:
+示例：
 
 ```yaml
 action: switch.toggle
@@ -699,16 +696,16 @@ target:
     - switch.nc2
 ```
 
-### Action `number.set_value`
+### 动作 `number.set_value`
 
-This action changes the setting for the Enpower `Reserve battery level`.
+此动作更改 Enpower `Reserve battery level`（备用电池电量）的设置。
 
-| Data attribute | Optional | Description |
+| 数据属性 | 可选 | 描述 |
 | - | - | - |
-| `entity_id` | no | Name(s) of entities. For example, `number.enpower_12345678901001_reserve_battery_level`. |
-| `value` | no | The target value between 0 and 100 to set Enpower reserve battery level to. |
+| `entity_id` | 否 | 实体名称。例如 `number.enpower_12345678901001_reserve_battery_level`。 |
+| `value` | 否 | 要设置的 Enpower 备用电池电量的目标值，介于 0 和 100 之间。 |
 
-Example:
+示例：
 
 ```yaml
 action: number.set_value
@@ -718,19 +715,19 @@ data:
   value: "25"
 ```
 
-### Action `select.select`
+### 动作 `select.select`
 
-This action changes the:
+此动作更改：
 
-- Relays relay_mode, grid_action, micro_grid_action or generator_action
-- Battery storage mode
+- 继电器的 relay_mode、grid_action、micro_grid_action 或 generator_action
+- 电池储能模式
 
-| Data attribute | Optional | Description |
+| 数据属性 | 可选 | 描述 |
 | - | - | - |
-| `entity_id` | no | Name(s) of entities. For example, `select.nc2_generator_action`. |
-| `option` | no | For relay modes: `powered`, `not_powered`, `schedule`, `none`. <br> For storage modes: `backup`, `self_consumption`, `savings` |
+| `entity_id` | 否 | 实体名称。例如 `select.nc2_generator_action`。 |
+| `option` | 否 | 对于继电器模式：`powered`、`not_powered`、`schedule`、`none`。<br>对于储能模式：`backup`、`self_consumption`、`savings` |
 
-Example:
+示例：
 
 ```yaml
 action: select.select_option
@@ -749,18 +746,18 @@ data:
 ```
 
 {% note %}
-Technically `select.first`, `select.last`, `select.previous`, `select.next` are available as well, but as there's no logical sequence in the values to select, their use is not advocated.
+从技术上讲，`select.first`、`select.last`、`select.previous`、`select.next` 也可用，但由于要选择的值没有逻辑顺序，不提倡使用它们。
 {% endnote %}
 
-### Action `button.press`
+### 动作 `button.press`
 
-This action presses the ACB [Sleep or Wake controls](#ac-battery-sleep-and-wake-controls), putting all AC-batteries to sleep (using the selected sleep SOC target) or waking them.
+此动作按下 ACB 的[睡眠或唤醒控制](#ac-battery-sleep-and-wake-controls)，使所有 AC 电池进入睡眠（使用选定的睡眠 SOC 目标）或唤醒它们。
 
-| Data attribute | Optional | Description |
+| 数据属性 | 可选 | 描述 |
 | - | - | - |
-| `entity_id` | no | Name(s) of entities. For example, `button.acb_1234_sleep`. |
+| `entity_id` | 否 | 实体名称。例如 `button.acb_1234_sleep`。 |
 
-Example:
+示例：
 
 ```yaml
 action: button.press
@@ -770,228 +767,227 @@ target:
 data: {}
 ```
 
-## Envoy replacement
+## Envoy 更换
 
-When the physical Envoy needs to be replaced, some preparation is needed to assure data continuation from the old one. This description assumes that the new Envoy replaces the old one in the existing installation and is connected in the same way. The new Envoy will have a different serial number and probably a different IP address.  
+当需要更换物理 Envoy 时，需要进行一些准备工作以确保数据从旧设备延续。此说明假设新 Envoy 在现有安装中替换旧设备，并以相同方式连接。新 Envoy 将具有不同的序列号，并且可能具有不同的 IP 地址。
 
-### Background
+### 背景
 
-In the Home Assistant configuration, the Envoy entities are identified by their unique identification. The Envoy serial number is part of this unique_id. For micro-inverters, Enpower and/or Encharge devices, the unique_id contains the serial number of these devices instead of the Envoy serial number.
+在 Home Assistant 配置中，Envoy 实体通过其唯一标识进行识别。Envoy 序列号是此 unique_id 的一部分。对于微型逆变器、Enpower 和/或 Encharge 设备，unique_id 包含这些设备的序列号而不是 Envoy 序列号。
 
-The actual data stored in states, short- and long-term statistics, is identified by an entity identifier. This entity_id is registered in the entity configuration as well. Using the entity_id, the data in the data stores is connected to the entity. Similar to the unique_id, this entity_id contains the serial number of the Envoy, micro-inverters, Enpower, and/or Encharge devices.
+存储在状态、短期和长期统计中的实际数据通过实体标识符进行识别。此 entity_id 也注册在实体配置中。通过 entity_id，数据存储中的数据与实体相关联。与 unique_id 类似，此 entity_id 包含 Envoy、微型逆变器、Enpower 和/或 Encharge 设备的序列号。
 
-When adding the new Envoy, new entities are created, each containing the new Envoy's serial number in unique_id and entity_id. For the Envoy data, this results in states and short- and long-term statistics starting from that point in time. Data from the old Envoy cannot be seen in the new Envoy. For the micro-inverters and Enpower/Encharge device data, the serial numbers remain the same, and data will continue from the old data.
+添加新 Envoy 时，会创建新实体，每个实体的 unique_id 和 entity_id 中都包含新 Envoy 的序列号。对于 Envoy 数据，这会导致状态和短期及长期统计从该时间点开始。旧 Envoy 的数据无法在新 Envoy 中看到。对于微型逆变器和 Enpower/Encharge 设备数据，序列号保持不变，数据将从旧数据继续。
 
-To 'chain' the data of the old Envoy to the new Envoy, the entities of the new Envoy should connect to the existing data. To do so, we need to make sure the existing data can be found when using the new entity_id that contains the new Envoy serial number. This can be done by updating the entity_id of the old Envoy entities and replacing their old serial numbers with the new Envoy serial number. See [customizing entities](/docs/configuration/customizing-entities/) for how to change the entity_id. This should be done **before** the new Envoy is configured in Home Assistant.
+要将旧 Envoy 的数据“链接”到新 Envoy，新 Envoy 的实体应连接到现有数据。为此，我们需要确保在使用包含新 Envoy 序列号的新 entity_id 时能够找到现有数据。这可以通过更新旧 Envoy 实体的 entity_id，并将其旧序列号替换为新 Envoy 序列号来实现。有关如何更改 entity_id，请参阅[自定义实体](/docs/configuration/customizing-entities/)。这应该在 Home Assistant 中配置新 Envoy **之前**完成。
 
-### Replacement process
+### 更换流程
 
-Do not add the new Envoy to Home Assistant yet, even if it shows as discovered. First, complete the steps below.
+不要立即将新 Envoy 添加到 Home Assistant，即使它显示为已发现。首先，完成以下步骤。
 
-1. Find all entities for the old Envoy.
-   1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
-   2. Use the filter to filter the Enphase_envoy integration. Also include disabled entities.
-2. For each entity inspect the entity ID field ([customizing entities](/docs/configuration/customizing-entities/)) and replace the old Envoy serial number by the new Envoy serial number.
-3. Update any actions, cards, scripts, automations, dashboards, and other tools that use the original entity_id to use the new entity_id.
-4. Once completed, remove the old Envoy from Home Assistant
-5. Only now add the new Envoy to Home Assistant. The data from the old Envoy should now be visible in the new Envoy.
+1. 查找旧 Envoy 的所有实体。
+   1. 前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}。
+   2. 使用过滤器筛选 Enphase_envoy 集成。同时包括已禁用的实体。
+2. 对于每个实体，检查实体 ID 字段（[自定义实体](/docs/configuration/customizing-entities/)），并将旧 Envoy 序列号替换为新 Envoy 序列号。
+3. 更新所有使用原始 entity_id 的动作、卡片、脚本、自动化、仪表盘和其他工具，使其使用新的 entity_id。
+4. 完成后，从 Home Assistant 中移除旧 Envoy。
+5. 现在才将新 Envoy 添加到 Home Assistant。旧 Envoy 的数据现在应该可以在新 Envoy 中看到。
 
-### Post replacement awareness
+### 更换后的注意事项
 
-Even though the data continues from the old envoy, there will be a discontinuity in time and/or value for entities. The lifetime values for Envoy and/or connected devices will most likely start from zero again, unless they were transferred between the old and new physical Envoy, if possible. Such discontinuity will be visible in trends and may affect any automations, calculations, and more.
+即使数据从旧 Envoy 延续，实体在时间和/或数值上仍会出现不连续。Envoy 和/或连接设备的生命周期值很可能会从零重新开始，除非（如果可能的话）它们在旧的和新的物理 Envoy 之间进行了转移。这种不连续将在趋势中可见，并可能影响任何自动化、计算等。
 
-When used with the energy dashboard, it may result in a peak at the start of the new data. Although the energy dashboard probably handles any reset to zero well. If any peaks occur, correct the first statistics entry of new data in {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} and set the value to zero. (See [Statistics Tab](/docs/tools/dev-tools/#statistics-tab))
+与能源仪表盘一起使用时，可能会导致新数据开始处出现峰值。尽管能源仪表盘可能能够很好地处理任何归零重置。如果出现峰值，请在 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**"%} 中更正新数据的第一个统计条目，并将该值设置为零。（参见[统计选项卡](/docs/tools/dev-tools/#statistics-tab)）
 
-## Known issues and limitations
+## 已知问题和限制
 
-### Reported issues
+### 已报告的问题
 
-For reported issues in GitHub, refer to [issues list for the Enphase Envoy integration](https://github.com/home-assistant/core/issues?q=label%3A%22integration%3A+enphase_envoy%22).
+有关 GitHub 上已报告的问题，请参阅 [Enphase Envoy 集成的问题列表](https://github.com/home-assistant/core/issues?q=label%3A%22integration%3A+enphase_envoy%22)。
 
-For topics in the Home Assistant community, use this [filter of topics that contain the text Enphase](https://community.home-assistant.io/search?q=enphase%20order%3Alatest).
+有关 Home Assistant 社区中的主题，请使用这个[包含 Enphase 文本的主题过滤器](https://community.home-assistant.io/search?q=enphase%20order%3Alatest)。
 
-### Firmware changes
+### 固件变更
 
-[Envoy firmware](https://enphase.com/installers/resources/documentation/communication?&f[0]=document%3A217) versions come with changing behavior, features, and potential issues. Firmware is pushed to the Envoy by Enphase, while 'not always communicated in detail upfront'. This may result in sudden changes in the Envoy behavior and is always accompanied by an outage while Envoy is being updated.
+[Envoy 固件](https://enphase.com/installers/resources/documentation/communication?&f[0]=document%3A217)版本伴随着行为、功能和潜在问题的变化。固件由 Enphase 推送到 Envoy，而“并不总是提前详细沟通”。这可能导致 Envoy 行为的突然变化，并且总是伴随着 Envoy 更新期间的中断。
 
-### No battery controls
+### 无电池控制
+自 Envoy 固件 8.2.4225 起，Envoy 不再支持通过 Home Assistant 所使用的本地 REST API 执行以下操作：
 
-As of Envoy firmware 8.2.4225, the Envoy no longer supports the following operations through the local REST API used by Home Assistant:
+- 设置电池模式
+- 启用/禁用从电网充电
+- 更改备用电池电量
 
-- Setting battery modes
-- Enabling/disabling charging from the grid
-- Changing reserve battery level
+在找到解决方案之前，您必须使用 Enphase App 来控制这些功能。
 
-Until a resolution is found, you must use the Enphase App to control these features.
+### 延迟重置
 
-### Late reset
+并非所有固件版本都会在午夜重置 `Energy production today` 或 `Energy consumption today`、`Energy production last seven days` 和 `Energy consumption last seven days`。有报告称存在 1 小时的延迟。在这种情况下，最好使用带有“Lifetime”实体的公用事业电表（utility meter）来进行每日统计。这似乎与夏令时切换有关，并在近期的固件版本中出现。一些较旧的固件版本会延迟最多 15 分钟才重置，即使在非夏令时期间也是如此。
 
-Not all firmware versions reset `Energy production today` or `Energy consumption today`, `Energy production last seven days` and `Energy consumption last seven days` at midnight. A 1 hour delay is reported. In this case, best use a utility meter with the 'Lifetime' entity for daily reporting. This seems to be daylight savings time change related and surfaced in recent firmware versions. Some older firmware versions would reset up to 15 minutes late, even outside daylight saving periods.
+### 能量数据不正确
 
-### Energy incorrect
+当使用带 <abbr title="current transformers">CT</abbr> 的 Envoy Metered 时
 
-When using Envoy Metered with <abbr title="current transformers">CT</abbr>
-
-- Not all firmware versions report `Energy production today` and/or `Energy consumption today` correctly. Zero data, changes to a lower value, unexpected spikes, or the same value as the lifetime value have been reported. Use a utility meter with the `Lifetime energy production` or `Lifetime energy consumption` entity for daily reporting.
-- Not all firmware versions report `Energy production last seven days` and/or `Energy consumption last seven days` correctly. Zero data, unexpected values, or the same value as the lifetime value have been reported.
-- `Energy production today` and `Energy consumption today` have been reported not to reset to zero. Instead, it resets to a non-zero value that seems to gradually increase over time, although other values have been reported as well. This issue has also been reported as starting suddenly overnight. For daily reporting, it is recommended to use a utility meter with the `Lifetime energy production` or `Lifetime energy consumption` entity.
+- 并非所有固件版本都能正确报告 `Energy production today` 和/或 `Energy consumption today`。有报告称出现零数据、数值变小、异常尖峰或与累计值相同的情况。请使用带有 `Lifetime energy production` 或 `Lifetime energy consumption` 实体的公用事业电表来进行每日统计。
+- 并非所有固件版本都能正确报告 `Energy production last seven days` 和/或 `Energy consumption last seven days`。有报告称出现零数据、异常值或与累计值相同的情况。
+- 有报告称 `Energy production today` 和 `Energy consumption today` 不会重置为零，而是重置为一个似乎随时间逐渐增加的非零值，不过也有报告出现其他数值。此问题也被报告为在一夜之间突然出现。对于每日统计，建议使用带有 `Lifetime energy production` 或 `Lifetime energy consumption` 实体的公用事业电表。
 
 {% details "History examples for Today's energy production value not resetting to zero" %}
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_production_non_zero_reset.png" alt="envoy today non zero reset">
-  <figcaption>Envoy Today's energy production value exhibits a daily reset to an ever increasing non-zero value.</figcaption>
+  <figcaption>Envoy Today's energy production 值每天重置为一个不断增大的非零值。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_production_non_zero_reset_step_change.png" alt="envoy today step change">
-  <figcaption>Envoy Today's energy production value exhibits a sudden onset of non-zero resets.</figcaption>
+  <figcaption>Envoy Today's energy production 值突然开始出现非零重置。</figcaption>
 </figure>
 {% enddetails %}
 
-These issues may result in log entries like:
+这些问题可能导致如下日志条目：
 
 ```txt
 Entity sensor.envoy_123456789012_energy_consumption_today from integration enphase_envoy has state class total_increasing, but its state is not strictly increasing. Triggered by state 12.345 (12.543) with last_updated set to 2025-09-05T18:00:23.432536+00:00. Please create a bug report at ...
 ```
 
-If these entries occur frequently and are a nuisance then disable the entity. Its data is at best doubtful.
+如果这些条目频繁出现并造成困扰，请禁用该实体。其数据充其量是可疑的。
 
-When using Envoy non-metered with firmware 8.3.5422 or newer, `Energy production today` and `Energy production last seven days` are both zero.
+当使用固件为 8.3.5422 或更新版本的 Envoy non-metered 时，`Energy production today` 和 `Energy production last seven days` 均为零。
 
-### Lifetime reset
+### 累计值重置
 
-Envoy Metered without installed CT, running older firmware versions, reportedly resets **Lifetime energy production** to 0 when reaching 1.2 MWh. For use with the energy dashboard, the reset is not an issue. In a recent firmware version 8.x.x the reset is solved, but results in a one-time step change to the full lifetime value. This has impact on the energy dashboard, it can be solved by setting the statistics value for that moment to 0 in the [Statistics tab](/docs/tools/dev-tools/#statistics-tab) of **Settings** > **Tools**.
+据报告，未安装 CT 且运行较旧固件版本的 Envoy Metered 在达到 1.2 MWh 时会将 **Lifetime energy production** 重置为 0。对于能量仪表盘的使用而言，重置不是问题。在近期的 8.x.x 固件版本中，重置问题已解决，但会导致一次性跳变到完整的累计值。这会影响能量仪表盘，可以通过在 **Settings** > **Tools** 的[统计信息标签页](/docs/tools/dev-tools/#statistics-tab)中将该时刻的统计值设置为 0 来解决。
 
 {% details "History example for Envoy Lifetime energy production value reset" %}
 
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_production_reset.png" alt="envoy dry-contact">
-  <figcaption>Envoy Lifetime energy production value reset.</figcaption>
+  <figcaption>Envoy Lifetime energy production 值重置。</figcaption>
 </figure>
 
 {% enddetails %}
 
-### Lifetime energy production decreases by 1.2 MWh
+### Lifetime energy production 减少 1.2 MWh
 
-The envoy, as of firmware 8.2.4264, reportedly decreases the **Lifetime energy production** value by 1.2 MWh at irregular times. The current hypothesis is that the step change occurs when one of the inverters exceeds an internal lifetime joules counter of 32 bit, which is 1.19 MWh, and resets to zero. This leads to a decrease of 1.2 MWh in the aggregated value for all inverters.
+据报告，自固件 8.2.4264 起，Envoy 会在不固定的时间将 **Lifetime energy production** 值减少 1.2 MWh。目前的假设是，当某个逆变器超过其 32 位内部累计焦耳计数器（即 1.19 MWh）并重置为零时，会发生这种跳变。这导致所有逆变器的聚合值减少 1.2 MWh。
 
 {% details "History example for Envoy Lifetime energy production value decrease" %}
 
-The example below shows decreases when multiple inverters reach a 1.2 MWh lifetime value over time. This would typically occur after some year(s) lifetime and then spread over some months based on individual solar panel production variations.
+下面的示例显示了随着时间推移，多个逆变器达到 1.2 MWh 累计值时的减少情况。这通常会在运行若干年后出现，然后根据各个太阳能电池板产量的差异在几个月内陆续发生。
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_production_decrease.png" alt="envoy lifetime energy production decrease">
-  <figcaption>Envoy Lifetime energy production value decrease.</figcaption>
+  <figcaption>Envoy Lifetime energy production 值减少。</figcaption>
 </figure>
 
 {% enddetails %}
 
-To correct for this issue, a sensor [blueprint template](/integrations/template/#using-blueprints) named [`Correct Envoy lifetime production energy`](https://community.home-assistant.io/t/942918) is available in the community blueprints exchange.
+要纠正此问题，社区蓝图交换区中提供了一个名为 [`Correct Envoy lifetime production energy`](https://community.home-assistant.io/t/942918) 的传感器[蓝图模板](/integrations/template/#using-blueprints)。
 
-Import the blueprint using the **import blueprint to** button. This will install the blueprint as `/config/blueprints/template/marcelhoogantink/correct_envoy_lifetime_production_energy.yaml`. Use the templates shown in the blueprint exchange to implement an entity with a corrected lifetime value.
+使用 **import blueprint to** 按钮导入蓝图。这会将蓝图安装为 `/config/blueprints/template/marcelhoogantink/correct_envoy_lifetime_production_energy.yaml`。使用蓝图交换区中显示的模板来实现一个带有修正后累计值的实体。
 
-### Missing inverter data
+### 缺少逆变器数据
 
-If you are not seeing all your installed [inverters](#sensor-entities), and you have more than 49 inverters installed, and you are running HA 2025.7, 2025.7.1, or 2025.7.2, then upgrade HA to 2025.7.3 or newer. Due to a limitation in the Envoy firmware. Only the inverter details for 49 inverters are available. In the mentioned releases, any more inverters got dropped. The 2025.7.3 version fixed this by only using the inverter base data, which does not have this limitation.
+如果您没有看到所有已安装的[逆变器](#sensor-entities)，并且您安装了超过 49 个逆变器，并且您正在运行 HA 2025.7、2025.7.1 或 2025.7.2，请将 HA 升级到 2025.7.3 或更新版本。由于 Envoy 固件的限制，只有 49 个逆变器的详细信息可用。在上述版本中，更多的逆变器被丢弃。2025.7.3 版本通过仅使用逆变器基础数据解决了此问题，该数据没有此限制。
 
-### Missing inverter details
+### 缺少逆变器详细信息
 
-If you are not seeing [inverters](#sensor-entities) detail data, verify if you have more than 49 inverters installed. Due to a limitation in the Envoy firmware, the inverter device detail data is only available when 49 or fewer inverters are configured. When more than 49 inverters are configured, only the 3 power production entities are available for each inverter.
+如果您没有看到[逆变器](#sensor-entities)的详细数据，请确认您是否安装了超过 49 个逆变器。由于 Envoy 固件的限制，逆变器设备详细数据仅在配置了 49 个或更少逆变器时可用。当配置了超过 49 个逆变器时，每个逆变器仅有 3 个电力生产实体可用。
 
-### Summed Voltage
+### 电压求和
 
-The Envoy Metered in multiphase setup, sums the voltages of the phases measured on the CT for the aggregated data. This may be valid for split-phase, but for 3-phase systems, use the individual phases rather than the summed value.
+多相设置中的 Envoy Metered 会将 CT 测量的各相电压求和作为聚合数据。这对分相（split-phase）可能有效，但对于三相系统，请使用各相的单独数值而非求和值。
 
-### Grid Import/Export values incorrect
+### 电网进口/出口值不正确
 
-Envoy Metered with a net-consumption CT measures current and energy exchange between switchboard and grid. Mismatches with other grid-meters and/or the Enphase web-site have been reported. It's not clear if this is related to a recent firmware version or longer existing. When using these values best validate if they are correct in your specific case.
+带有净消耗 CT 的 Envoy Metered 会测量配电盘与电网之间的电流和能量交换。有报告称其与其他电网电表和/或 Enphase 网站的数据不匹配。目前尚不清楚这是与近期固件版本有关还是早已存在。使用这些值时，最好验证它们在您的具体情况下是否正确。
 
-### Balancing grid meter
+### 平衡电网电表
 
-In multiphase installations with batteries, in countries with phase-balancing grid meters, the battery will export to the grid on one phase the amount it lacks on another phase. This other phase pulls the missing amount from the grid, as if it is using the grid as a 'transport' between phases. Since the grid meter will balance the amount imported and exported on the two phases, the net result is zero. The Envoy multiphase net-consumption CTs, however, will report the amounts on both phases, resulting in too high export on one and too high import on the other. One may consider using the `lifetime balanced net energy consumption` which is the sum of grid import and export to eliminate this effect. This would require some templating to split these values into import and export values. Alternatively, use the `current net power consumption` or `balanced net power consumption` with a Riemann integral sum helper.
+在带有电池的多相安装中，在具有相位平衡电网电表的国家，电池会将其在某相上缺少的电量从另一相输出到电网。另一相则从电网获取缺失的电量，仿佛将电网用作各相之间的“传输”通道。由于电网电表会平衡两相上的进口和出口电量，净结果为零。然而，Envoy 多相净消耗 CT 会分别报告两相上的电量，导致一相出口过高而另一相进口过高。可以考虑使用 `lifetime balanced net energy consumption`（即电网进口和出口之和）来消除此影响。这需要一些模板处理来将这些值拆分为进口和出口值。或者，使用 `current net power consumption` 或 `balanced net power consumption` 配合黎曼积分求和辅助元素。
 
-### Data outage around 11 PM
+### 晚上 11 点前后的数据中断
 
-Shortly after 11 PM, data requests to the Envoy may fail. This has been reported for various firmware versions and at different times. The Envoy is reportedly recycling internal processes or performing cleanup tasks. While this activity is ongoing, data requests may fail. The issue is typically observed as log entries and gaps in historical data. These gaps may last until a new value comes in. For some entities, this may not happen until the next sunrise, when solar generation resumes.
+在晚上 11 点过后不久，对 Envoy 的数据请求可能会失败。据报告，这发生在各种固件版本和不同时间。据报告，Envoy 此时正在回收内部进程或执行清理任务。在此活动进行期间，数据请求可能会失败。此问题通常表现为日志条目和历史数据中的空隙。这些空隙可能会持续到有新值传入为止。对于某些实体，这可能要到下一次日出、太阳能发电恢复时才会发生。
 
 {% details "History example for Envoy Lifetime energy production with gaps at 11 PM" %}
 
-The example below shows data gaps starting at 11 PM on multiple, but not all, days.
+下面的示例显示了在部分（但非全部）天数中从晚上 11 点开始的数据空隙。
 <figure>
   <img src="/images/integrations/enphase_envoy/enphase_envoy_11pm_outages.png" alt="envoy lifetime energy production 11 PM outages">
-  <figcaption>Envoy Lifetime energy production data gaps at 11 PM.</figcaption>
+  <figcaption>Envoy Lifetime energy production 在晚上 11 点的数据空隙。</figcaption>
 </figure>
 
 {% enddetails %}
 
-## Troubleshooting
+## 故障排除
 
-### Enphase authentication issues
+### Enphase 身份验证问题
 
-If you experience authentication errors during the (re-)configuration of the Envoy, verify if multi-factor authentication (MFA) is enabled for your Enphase account. When using MFA, automatic token retrieval will fail, and you need to use manual token entry as described in [Credentials and/or token configuration](#credentials-andor-token-configuration). Disabling MFA is not required if manual token entry mode is used. Any of the errors below indicate that MFA is enabled on your Enphase cloud account.
+如果您在（重新）配置 Envoy 时遇到身份验证错误，请确认您的 Enphase 账户是否启用了多因素身份验证（MFA）。使用 MFA 时，自动获取令牌将失败，您需要按照[凭据和/或令牌配置](#credentials-andor-token-configuration)中所述使用手动令牌输入。使用手动令牌输入模式时无需禁用 MFA。以下任何错误都表明您的 Enphase 云账户已启用 MFA。
 
-- Before HA version 2026.1.2: KeyError: 'is_consumer'
-- As of Home Assistant version 2026.1.2
+- 在 HA 版本 2026.1.2 之前：KeyError: 'is_consumer'
+- 自 Home Assistant 版本 2026.1.2 起
   - KeyError: 'session_id'
   - EnvoyAuthenticationError: No session id in Enphase login reply, disable multi-factor authentication
-    - Although the error mentions to disable multi-factor authentication, in the current HA version the resolution is to switch to manual token entry.
+    - 尽管错误信息提到要禁用多因素身份验证，但在当前 HA 版本中，解决方法是切换到手动令牌输入。
 
-These errors may also appear in the log upon token refresh, 11 months after initial token collection.
+这些错误也可能在令牌刷新时（即初始获取令牌 11 个月后）出现在日志中。
 
-### Periodic network connection issues
+### 周期性网络连接问题
 
-If you experience periodic connection issues, ensure the Envoy is connected to only one interface (either Ethernet OR Wi-Fi, not both). The Envoy should not be both on your local LAN (Ethernet) and local Wi-Fi simultaneously. Having both connections active can cause auto-discovery to alternate between interfaces, resulting in connection interruptions approximately every 30 minutes.
+如果您遇到周期性连接问题，请确保 Envoy 仅连接到一个接口（以太网或 Wi-Fi，二选一）。Envoy 不应同时连接到本地局域网（以太网）和本地 Wi-Fi。两个连接同时激活可能导致自动发现在接口之间交替，从而造成大约每 30 分钟一次的连接中断。
 
-### CT Active flag count is non-zero
+### CT Active flag count 非零
 
-The **CT active flag count** value shows the number of CT status flags that are raised. In a normal state, the value of **CT active flag count** is zero. If the value is non-zero, consult the [diagnostic](#diagnostics) report of the Envoy and look for `raw_data` - `/ivp/meters` - `statusFlags` for set flags, one or more from  (`production-imbalance` | `negative-production` | `power-on-unused-phase` | `negative-total-consumption`). Their somewhat descriptive names may be an indication of installation issues.
+**CT active flag count** 值显示被置位的 CT 状态标志的数量。在正常状态下，**CT active flag count** 的值为零。如果该值非零，请查看 Envoy 的[诊断](#diagnostics)报告，并在 `raw_data` - `/ivp/meters` - `statusFlags` 中查找被置位的标志，即（`production-imbalance` | `negative-production` | `power-on-unused-phase` | `negative-total-consumption`）中的一个或多个。这些名称具有一定描述性，可能表明安装存在问题。
 
-### Log entry for state is not strictly increasing
+### 状态未严格递增的日志条目
 
-The log shows an entry like below for energy consumption today or energy production today. See the [energy incorrect](#energy-incorrect) topic for a description of this issue.
+日志中会显示类似下面的条目，涉及 energy consumption today 或 energy production today。有关此问题的描述，请参见[能量数据不正确](#energy-incorrect)主题。
 
 ```txt
 Entity sensor.envoy_123456789012_energy_consumption_today from integration enphase_envoy has state class total_increasing, but its state is not strictly increasing. Triggered by state 12.345 (12.543) with last_updated set to 2025-09-05T18:00:23.432536+00:00. Please create a bug report at ...
 ```
 
-### Debug logs and diagnostics
+### 调试日志和诊断
 
-This integration provides debug log and {% term diagnostics %} report as described in the [Home Assistant troubleshooting pages](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics).
+此集成提供调试日志和 {% term diagnostics %} 报告，如 [Home Assistant 故障排除页面](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)所述。
 
-#### Debug log
+#### 调试日志
 
-When experiencing issues during the use of the integration, enable the debug log for the <abbr title="IQ Gateway">Envoy</abbr>. Then restart the integration. This will add details on the data collection to the Home Assistant log file. Leave the debug log enabled long enough to capture the occurrence of the issue. If the issue is intermittent, this may take a while and it may grow the log file quite a bit.
+在使用集成过程中遇到问题时，请为 <abbr title="IQ Gateway">Envoy</abbr> 启用调试日志，然后重启集成。这会将数据收集的详细信息添加到 Home Assistant 日志文件中。请保持调试日志启用足够长的时间以捕获问题的发生。如果问题是间歇性的，这可能需要一段时间，并且可能会使日志文件增长很多。
 
-If you're expecting features to show but they are not shown, make sure to reload the integration while debug logging is enabled.
-When this integration is loaded, it will scan the <abbr title="IQ Gateway">Envoy</abbr> for available features and configure these as needed. Following this initial scan, only data for the found features is collected. Performing a reload with debug enabled results in the debug log containing the initial full scan to assist with analyzing any missing features. Some features are disabled by default, and you need to enable them if you want them to show. Verify this before starting a debug session.
+如果您期望某些功能显示但它们没有显示，请确保在启用调试日志的情况下重新加载集成。
+加载此集成时，它会扫描 <abbr title="IQ Gateway">Envoy</abbr> 以查找可用功能并根据需要进行配置。在此次初始扫描之后，仅收集已找到功能的数据。在启用调试的情况下执行重新加载会使调试日志包含初始的完整扫描，以帮助分析任何缺失的功能。某些功能默认是禁用的，如果您希望它们显示，需要手动启用。在开始调试会话之前请先确认这一点。
 
-Once the issue occurred, stop the debug logging again (*download of debug log file will start automatically*). When reporting the issue, include the debug log file as well as a [{% term diagnostics %}](#diagnostics) file.
+问题发生后，再次停止调试日志记录（*调试日志文件将自动开始下载*）。报告问题时，请附上调试日志文件以及 [{% term diagnostics %}](#diagnostics) 文件。
 
-The debug log will show all communication with the Envoy / IQ Gateway. Lines starting with below examples are log entries for the integration:
+调试日志将显示与 Envoy / IQ Gateway 的所有通信。以下面示例开头的行是集成的日志条目：
 
 ```txt
 2024-03-07 11:20:11.897 DEBUG (MainThread) [homeassistant.components.enphase_envoy
 2024-03-07 11:20:11.898 DEBUG (MainThread) [pyenphase
 ```
 
-Below a typical data request / reply sequence in the log file. These lines will contain the data details received from the <abbr title="IQ Gateway">Envoy</abbr>.
+下面是日志文件中一个典型的数据请求/回复序列。这些行将包含从 <abbr title="IQ Gateway">Envoy</abbr> 接收到的数据详情。
 
 ```txt
 ... [pyenphase.envoy] Requesting https://192.168.1.2/ivp/meters with timeout ...
 ... [pyenphase.envoy] Request reply from https://192.168.1.2/ivp/meters status 200:...
 ```
 
-The end of a collection cycle is marked by:
+收集周期的结束标记为：
 
 ```txt
 ... [homeassistant.components.enphase_envoy.coordinator] Finished fetching Envoy 123456 data in 1.234 seconds (success: True)
 ```
 
-#### Diagnostics
+#### 诊断
 
-The {% term diagnostics %} data file is a JSON file and includes a `data` section with the details for this integration. The file can be viewed with any text editor. The data section has up to 6 major subsections which reflect how the integration is set up and data is used. Include the file when reporting issues.
+{% term diagnostics %} 数据文件是一个 JSON 文件，包含一个 `data` 部分，其中有此集成的详细信息。该文件可以用任何文本编辑器查看。数据部分最多有 6 个主要子部分，反映集成的设置方式和数据的使用方式。报告问题时请附上该文件。
 
-Below the 6 subsections, each collapsed.
+下面是这 6 个子部分，每个均已折叠。
 
 ```JSON
   "data": {
@@ -1011,47 +1007,46 @@ Below the 6 subsections, each collapsed.
 }    
 ```
 
-##### Config entry
+##### 配置条目
 
-Shows the integration configuration created when the integration was added.
+显示添加集成时创建的集成配置。
 
-##### Envoy properties
+##### Envoy 属性
 
-Shows the conclusions of the initial data scan and what features were identified, including the detected firmware version in the Envoy.
+显示初始数据扫描的结论以及识别出的功能，包括在 Envoy 中检测到的固件版本。
 
-##### Raw data
+##### 原始数据
 
-Shows the data collected from the Envoy during the last data scan when the diagnostic report was created. If in doubt about data shown in the dashboards, consult this section to find the raw data sent by the Envoy. The integration is not modifying this data, it's just providing the data to the entities.
+显示创建诊断报告时最后一次数据扫描期间从 Envoy 收集的数据。如果对仪表盘中显示的数据有疑问，请查看此部分以找到 Envoy 发送的原始数据。集成不会修改这些数据，只是将数据提供给实体。
 
-##### Envoy model data
+##### Envoy 模型数据
 
-Shows the data of the Envoy extracted from the raw_data into Envoy class data used by the Home Assistant integration. This is a subset of the full raw dataset.
+显示从 raw_data 中提取到 Home Assistant 集成所使用的 Envoy 类数据中的 Envoy 数据。这是完整原始数据集的一个子集。
 
-##### Envoy entities by device
+##### 按设备分组的 Envoy 实体
 
-Shows all entities created by the integration based on the findings of the initial scan, grouped by device. Entity state based on the last data collection cycle is included. State values here come from the Envoy model data and are the values visible in the dashboards.
+显示集成根据初始扫描结果创建的所有实体，按设备分组。包含基于最后一个数据收集周期的实体状态。此处的状态值来自 Envoy 模型数据，是仪表盘中可见的值。
 
-##### Fixtures
+##### 测试夹具
 
-The data to build test fixtures from. This section is only available when the option to Collect test fixture data is enabled in the integration [options](#options).
+用于构建测试夹具的数据。仅当在集成[选项](#options)中启用了 Collect test fixture data 选项时，此部分才可用。
 
 ___
 
-## References
+## 参考
+### Enphase API 参考
 
-### Enphase API reference
+[EB-00060-2.0-EN，2025 年 6 月](https://enphase.com/download/accessing-iq-gateway-local-apis-or-local-ui-token-based-authentication)
 
-[EB-00060-2.0-EN, June 2025](https://enphase.com/download/accessing-iq-gateway-local-apis-or-local-ui-token-based-authentication)
+### IQ Combiner 参考
 
-### IQ Combiner reference
+[TEB-00269-2.0-EN，2025 年 3 月](https://enphase.com/it-it/media/26097)
 
-[TEB-00269-2.0-EN, March 2025](https://enphase.com/it-it/media/26097)
+### 发电机与 Enphase 系统集成
 
-### Generator integration with Enphase system
+[TEB-00003-4.0，2023 年 5 月](https://enphase.com/download/generator-integration-enphase-energy-system-tech-brief)
 
-[TEB-00003-4.0, May 2023](https://enphase.com/download/generator-integration-enphase-energy-system-tech-brief)
+### Enphase 令牌门户
 
-### Enphase token portal
-
-Obtain a token from the [Enphase token portal](https://entrez.enphaseenergy.com)
+请从 [Enphase 令牌门户](https://entrez.enphaseenergy.com) 获取令牌
 ___

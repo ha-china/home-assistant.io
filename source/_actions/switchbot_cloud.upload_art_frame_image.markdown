@@ -1,40 +1,40 @@
 ---
-title: "Upload AI Art Frame image"
+title: "上传 AI Art Frame 图像"
 action: switchbot_cloud.upload_art_frame_image
 domain: switchbot_cloud
-description: "Uploads an image from a web address to one or more SwitchBot AI Art Frame devices."
+description: "从网址上传图像到一个或多个 SwitchBot AI Art Frame 设备。"
 since: "2026.7"
 ---
 
-Use this action to show a new image on a SwitchBot AI Art Frame. You provide the web address of the image, and the SwitchBot cloud downloads it and sends it to the frame.
+使用此动作可在 SwitchBot AI Art Frame 上显示新图像。你提供图像的网址，SwitchBot 云会下载图像并将其发送到画框。
 
-Use it to rotate through artwork on a schedule, show a photo when someone comes home, or put a generated image on the frame from an automation.
+你可以用它按计划轮换展示艺术作品、在有人回家时显示照片，或在自动化中将生成的图像显示在画框上。
 
 {% include actions/ui_header.md %}
 
-To upload an image from an automation or a script:
+要从自动化或脚本上传图像：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SwitchBot Cloud: Upload AI Art Frame image**.
-6. Under **Devices**, select one or more AI Art Frame devices.
-7. In **Image URL**, enter the web address of the image you want to show.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在别处调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **SwitchBot Cloud: Upload AI Art Frame image**。
+6. 在 **设备** 下，选择一个或多个 AI Art Frame 设备。
+7. 在 **Image URL** 中，输入要显示的图像的网址。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Devices:
-  description: One or more AI Art Frame devices to show the image on.
+  description: 要显示图像的一个或多个 AI Art Frame 设备。
 Image URL:
-  description: The web address of the image to upload. The address must be reachable from the internet, because the SwitchBot cloud downloads the image.
+  description: 要上传的图像的网址。该地址必须可从互联网访问，因为 SwitchBot 云会下载该图像。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `switchbot_cloud.upload_art_frame_image`. A basic example looks like this:
+在 YAML 中，将此动作称为 `switchbot_cloud.upload_art_frame_image`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -44,7 +44,7 @@ action: |
     image_url: "https://example.com/artwork.png"
 {% endexample %}
 
-To show the same image on several frames, pass a list of device IDs:
+要在多个画框上显示同一图像，请传入设备 ID 列表：
 
 {% example %}
 action: |
@@ -56,27 +56,27 @@ action: |
     image_url: "https://example.com/artwork.png"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the AI Art Frame device to show the image on. To use several
-    frames, pass a list of device IDs.
+    要显示图像的 AI Art Frame 设备的 ID。要使用多个画框，
+    请传入设备 ID 列表。
   required: true
   type: [string, list]
 image_url:
   description: >
-    The web address of the image to upload. The address must be reachable from
-    the internet, because the SwitchBot cloud downloads the image.
+    要上传的图像的网址。该地址必须可从互联网访问，
+    因为 SwitchBot 云会下载该图像。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- The SwitchBot cloud fetches the image itself, so a local Home Assistant address does not work here. Use an address that is reachable from the internet.
-- Each upload counts towards the SwitchBot Cloud API request limit. See [Important considerations](/integrations/switchbot_cloud/#important-considerations) on the integration page.
+- SwitchBot 云会自行获取图像，因此本地 Home Assistant 地址在这里不起作用。请使用可从互联网访问的地址。
+- 每次上传都会计入 SwitchBot Cloud API 请求限制。请参阅集成页面上的[重要注意事项](/integrations/switchbot_cloud/#important-considerations)。
 
 {% include actions/try_it.md %}
 

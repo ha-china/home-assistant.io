@@ -1,8 +1,8 @@
 ---
-title: "Toggle humidifier"
+title: "切换加湿器"
 action: humidifier.toggle
 domain: humidifier
-description: "Toggles a humidifier on or off."
+description: "开启或关闭加湿器。"
 related_actions:
   - humidifier.turn_on
   - humidifier.turn_off
@@ -10,27 +10,27 @@ related_actions:
   - humidifier.set_humidity
 ---
 
-Use this action to toggle a humidifier, dehumidifier, or hygrostat, switching it on if it is off and off if it is on.
+使用此动作可切换加湿器、除湿器或湿度调节器：若其处于关闭状态则开启，若其处于开启状态则关闭。
 
 {% include actions/ui_header.md %}
 
-To toggle a humidifier from an automation or a script:
+要从自动化或脚本中切换加湿器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to toggle.
-6. From the actions shown for that target, select **Toggle humidifier**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你想要切换的加湿器。
+6. 从该目标显示的动作中，选择 **切换加湿器**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `humidifier.toggle`. A basic example looks like this:
+在 YAML 中，将此动作称为 `humidifier.toggle`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -39,32 +39,32 @@ action: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This toggles `humidifier.bedroom` between on and off.
+这会在开启和关闭之间切换 `humidifier.bedroom`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除目标外没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- This action only works with humidifier entities.
+- 此动作仅适用于加湿器实体。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: toggle a humidifier with a button
+### 自动化：使用按钮切换加湿器
 
-Toggle a humidifier each time you press a button.
+每次按下按钮时切换加湿器。
 
-- **Trigger**: State changed
-  - **Entity**: Humidifier toggle helper
-- **Action**: Toggle humidifier
-  - **Target**: Bedroom humidifier
+- **触发器**：状态改变
+  - **实体**：加湿器切换辅助元素
+- **动作**：切换加湿器
+  - **目标**：卧室加湿器
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

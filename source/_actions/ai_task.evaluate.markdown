@@ -1,54 +1,54 @@
 ---
-title: "Evaluate"
+title: "评估"
 action: ai_task.evaluate
 domain: ai_task
-description: "Uses AI to evaluate questions about supplied text, structured data, or attachments."
+description: "使用 AI 评估关于所提供文本、结构化数据或附件的问题。"
 related_actions:
   - ai_task.generate_data
 ---
 
-The **Evaluate** action uses AI to answer questions about information you provide. For example, you can assess whether a delivery has arrived, classify where it was left, or score how urgently it needs attention. Each question returns a probability, a choice, or a score that you can use in later steps of an automation or script.
+**评估**（Evaluate）动作使用 AI 来回答关于您所提供信息的问题。例如，您可以判断包裹是否已送达、对包裹放置的位置进行分类，或评估其需要关注的紧急程度。每个问题都会返回一个概率、一个选项或一个分数，供您在自动化或脚本的后续步骤中使用。
 
-All questions in a task use the same input: text or structured data in **State**, files in **Attachments**, or both. The selected AI task entity must support evaluation.
+任务中的所有问题都使用相同的输入：**状态**（State）中的文本或结构化数据、**附件**（Attachments）中的文件，或两者兼有。所选的 AI 任务实体必须支持评估。
 
-## Using this action from the user interface
+## 从用户界面使用此动作
 
-To evaluate information from an automation or a script:
+要从自动化或脚本中评估信息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Evaluate**.
-6. Enter a **Task name** and choose an **Entity ID** that supports evaluation. You can leave the entity empty if you have set a preferred evaluation entity.
-7. Provide the information to evaluate in **State**, **Attachments**, or both.
-8. Enter the **Questions** to ask. **State** and **Questions** use YAML editors. For the question format, refer to [Question types](#question-types).
-9. In **Response variable**, enter a name to store the answers, such as `evaluation`.
-10. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Evaluate**。
+6. 输入 **Task name** 并选择一个支持评估的 **Entity ID**。如果您已设置了首选评估实体，可以将实体留空。
+7. 在 **State**、**Attachments** 或两者中提供要评估的信息。
+8. 输入要询问的 **Questions**。**State** 和 **Questions** 使用 YAML 编辑器。关于问题格式，请参阅[问题类型](#question-types)。
+9. 在 **Response variable** 中，输入一个名称来存储答案，例如 `evaluation`。
+10. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Task name:
-  description: A name that identifies the task, such as "Check delivery".
+  description: 用于标识任务的名称，例如“检查包裹”。
   required: true
 Entity ID:
-  description: The AI task entity to run the evaluation on. When left empty, the preferred evaluation entity is used.
+  description: 用于运行评估的 AI 任务实体。留空时将使用首选评估实体。
   required: false
 State:
-  description: The information to evaluate, entered as YAML. This can be text or structured data. Required when no attachments are supplied.
+  description: 要评估的信息，以 YAML 形式输入。可以是文本或结构化数据。未提供附件时为必填。
   required: false
 Questions:
-  description: Named questions to ask about the supplied information, entered as YAML. Each question has a type and instructions. Choice and score questions also need criteria.
+  description: 针对所提供信息要询问的命名问题，以 YAML 形式输入。每个问题都有一个类型和指令。选择和评分问题还需要标准。
   required: true
 Attachments:
-  description: Files to evaluate, such as a camera snapshot. Supported file types depend on the selected entity. Required when no state is supplied.
+  description: 要评估的文件，例如摄像头快照。支持的文件类型取决于所选实体。未提供状态时为必填。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ai_task.evaluate`. The following is a single action for the automation or script editor. It uses the preferred evaluation entity and stores the answers in `evaluation`:
+在 YAML 中，此动作写作 `ai_task.evaluate`。以下是一个用于自动化或脚本编辑器的单个动作。它使用首选评估实体，并将答案存储在 `evaluation` 中：
 
 {% example %}
 action: |
@@ -76,65 +76,63 @@ action: |
   response_variable: evaluation
 {% endexample %}
 
-This action does not support targets. To select an entity explicitly, add `entity_id` under `data`.
+此动作不支持目标（target）。要显式选择实体，请在 `data` 下添加 `entity_id`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 task_name:
-  description: A name that identifies the task.
+  description: 用于标识任务的名称。
   required: true
   type: string
 entity_id:
-  description: The AI task entity to run the evaluation on. If omitted, the preferred evaluation entity is used.
+  description: 用于运行评估的 AI 任务实体。如果省略，将使用首选评估实体。
   required: false
   type: string
 state:
   description: >
-    The information to evaluate. Accepts text or JSON-compatible data, such as
-    a mapping, a list, a number, or a boolean. Required when no attachments
-    are supplied.
+    要评估的信息。接受文本或与 JSON 兼容的数据，例如映射、列表、
+    数字或布尔值。未提供附件时为必填。
   required: false
   type: any
 questions:
   description: >
-    A nonempty mapping of question IDs to question definitions. Each
-    definition contains `type` and `instructions`, plus `criteria` for
-    choice and score questions. See [Question types](#question-types).
+    一个非空的映射，将问题 ID 映射到问题定义。每个定义包含
+    `type` 和 `instructions`，选择和评分问题还包含 `criteria`。
+    参见[问题类型](#question-types)。
   required: true
   type: map
 attachments:
   description: >
-    A list of files to evaluate. Each attachment is the output of the
-    [Media selector](/docs/blueprint/selectors/#media-selector).
-    Required when no state is supplied.
+    要评估的文件列表。每个附件是[媒体选择器](/docs/blueprint/selectors/#media-selector)的
+    输出。未提供状态时为必填。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Question types
+## 问题类型
 
-Each entry in `questions` has an ID you choose, such as `delivered`, and a definition with a `type` and nonempty `instructions`. You use that ID to find the answer in the response. You can mix question types in the same task.
+`questions` 中的每个条目都有一个您自选的 ID（例如 `delivered`），以及一个包含 `type` 和非空 `instructions` 的定义。您可以使用该 ID 在响应中查找答案。您可以在同一任务中混合使用不同的问题类型。
 
-### Yes-probability questions (`noul`)
+### 是概率问题（`noul`）
 
-Use `type: noul` for a yes-or-no question. The answer's `noul` field is the estimated probability of yes, from `0` to `1`. For example, `0.97` means an estimated 97% probability of yes. It is a number, not a boolean. This question type does not accept `criteria`.
+使用 `type: noul` 来提出是非问题。答案的 `noul` 字段是估计为“是”的概率，取值范围为 `0` 到 `1`。例如，`0.97` 表示估计有 97% 的概率为“是”。它是一个数字，而不是布尔值。此问题类型不接受 `criteria`。
 
-### Choice questions (`choice`)
+### 选择问题（`choice`）
 
-Use `type: choice` to choose between named alternatives. Set `criteria` to a mapping of at least two option names to descriptions. The answer's `choice` field contains the selected option name, and `probabilities` maps each option name to its probability.
+使用 `type: choice` 在命名的备选项之间进行选择。将 `criteria` 设置为一个映射，包含至少两个选项名称及其描述。答案的 `choice` 字段包含所选的选项名称，`probabilities` 将每个选项名称映射到其概率。
 
-### Score questions (`score`)
+### 评分问题（`score`）
 
-Use `type: score` to assess ordered levels. Set `criteria` to a list of at least two descriptions, ordered from the lowest level to the highest. The first level has index `0`, the next has index `1`, and so on.
+使用 `type: score` 来评估有序的等级。将 `criteria` 设置为一个包含至少两个描述的列表，按从最低等级到最高等级排序。第一个等级的索引为 `0`，下一个为 `1`，依此类推。
 
-The answer's `score` is the expected level index and can be fractional. With three levels, it ranges from `0` to `2`. The `probabilities` list follows the same order as `criteria`.
+答案的 `score` 是期望的等级索引，可以是小数。有三个等级时，其范围为 `0` 到 `2`。`probabilities` 列表的顺序与 `criteria` 相同。
 
-## Response data
+## 响应数据
 
-The response contains an `answers` mapping keyed by your question IDs. Every answer includes its `type` and the fields described above. Probabilities use values from `0` to `1`.
+响应包含一个以您的问题 ID 为键的 `answers` 映射。每个答案都包含其 `type` 以及上述字段。概率的取值范围为 `0` 到 `1`。
 
-For the delivery action above, a response could look like this:
+对于上面的包裹投递动作，响应可能如下所示：
 
 ```yaml
 answers:
@@ -156,17 +154,17 @@ answers:
       - 0.05
 ```
 
-With `response_variable: evaluation`, read these values in later templates as `evaluation.answers.delivered.noul`, `evaluation.answers.location.choice`, and `evaluation.answers.attention.score`. For example, comparing `evaluation.answers.delivered.noul` with `0.9` checks whether the estimated probability of delivery reaches 90%.
+使用 `response_variable: evaluation` 时，可以在后续模板中以 `evaluation.answers.delivered.noul`、`evaluation.answers.location.choice` 和 `evaluation.answers.attention.score` 读取这些值。例如，将 `evaluation.answers.delivered.noul` 与 `0.9` 比较可以检查包裹送达的估计概率是否达到 90%。
 
-## Good to know
+## 须知
 
-- Provide state, attachments, or both. The action cannot run without input.
-- The preferred evaluation entity is separate from the preferred data generation entity. An entity that supports generating data does not necessarily support evaluation.
-- Attachments must be local media or a supported media source, such as a camera snapshot. The selected entity must support attachments and their file types.
+- 请提供状态、附件或两者。没有输入时该动作无法运行。
+- 首选评估实体与首选数据生成实体是分开的。支持生成数据的实体不一定支持评估。
+- 附件必须是本地媒体或受支持的媒体源，例如摄像头快照。所选实体必须支持附件及其文件类型。
 
-## Try it yourself
+## 自己动手试试
 
-Open {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, search for **Evaluate**, and fill in the fields. Enter **State** and **Questions** as YAML, then select **Perform action** to inspect the response.
+打开 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}，搜索 **Evaluate**，并填写各字段。以 YAML 形式输入 **State** 和 **Questions**，然后选择 **Perform action** 来查看响应。
 
 {% include actions/stuck.md %}
 

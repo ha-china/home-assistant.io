@@ -1,44 +1,44 @@
 ---
-description: Integrate Bosch Alarms.
+description: 集成 Bosch 报警主机。
 ha_release: 2025.4
 ha_domain: bosch_alarm
 ---
 
-The **Bosch Alarm Panel** {% term integration %} allows you to connect your [Bosch Alarm Panel](https://www.boschsecurity.com) to Home Assistant to control and monitor your Bosch Alarm Panel.
+**Bosch Alarm Panel** {% term integration %} 允许您将 [Bosch Alarm Panel](https://www.boschsecurity.com) 连接到 Home Assistant，以控制和监控您的 Bosch 报警主机。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The IP address of your panel. You can find it in your router, or within A-Link Plus / RPS."
+    description: "您报警主机的 IP 地址。您可以在路由器中找到它，或在 A-Link Plus / RPS 中找到。"
 Port:
-    description: "The port used by your panel. This is usually 7700 unless it was changed when the panel was configured."
+    description: "您的报警主机使用的端口。通常为 7700，除非在配置报警主机时进行了更改。"
 Password:
-    description: "The automation code set up for your panel. This can be found within A-Link Plus or RPS. Used by the AMAX, B and G series panels."
+    description: "为您的报警主机设置的自动化密码。可以在 A-Link Plus 或 RPS 中找到。由 AMAX、B 和 G 系列报警主机使用。"
 User code:
-    description: "The user code for the user that this integration will communicate with the panel with. This is usually the code you would use when arming or disarming the panel via a code pad. Used by the Solution series panels."
+    description: "此集成与报警主机通信时所使用的用户码。通常就是您通过键盘布防或撤防报警主机时使用的码。由 Solution 系列报警主机使用。"
 Installer code:
-    description: "The installer code for your panel. This can be found within A-Link Plus. Used by the AMAX series panels."
+    description: "您的报警主机的安装员码。可以在 A-Link Plus 中找到。由 AMAX 系列报警主机使用。"
 
 {% endconfiguration_basic %}
 
 {% important %}
-Since the _Mode 2_ automation user has "superuser" privileges, it bypasses the regularly configured alarm pin: you will _not_ be prompted for a _User_ code when arming/disarming through the integration.
+由于 _Mode 2_ 自动化用户拥有“超级用户”权限，它会绕过常规配置的报警密码：通过集成进行布防/撤防时，_不会_ 提示您输入 _User_ 码。
 {% endimportant %}
 
-## Supported devices
+## 支持的设备
 
 - _Solution 2000/3000/4000_
-- B Series: _B3512/B4512/B5512/B6512_
-- G Series: _B8512G/B9512G_
+- B 系列：_B3512/B4512/B5512/B6512_
+- G 系列：_B8512G/B9512G_
 - _AMAX 2100/3000/4000_
 - _D7412GV4/D9412GV4_ [^1]
 
-[^1]: Firmware 2.0+
+[^1]: 固件 2.0+
 
-## Provided entities
+## 提供的实体
 
-The following {% term entities %} are provided:
+提供以下 {% term entities %}：
 
 - [Alarm Control Panel](#alarm-control-panel)
 - [Binary Sensor](#binary-sensor)
@@ -47,75 +47,75 @@ The following {% term entities %} are provided:
 
 ### Alarm Control Panel
 
-This integration adds an Alarm Control Panel device for each configured area, with the ability to issue arm/disarm commands.
-This entity reports state, such as _disarmed_ or _armed_away_.
+此集成为每个已配置的区域添加一个 Alarm Control Panel 设备，可以发出布防/撤防命令。
+该实体报告状态，例如 _disarmed_（已撤防）或 _armed_away_（外出布防）。
  
 ### Binary Sensor
 
-A binary sensor is added for each point configured on your alarm.
+为报警主机上配置的每个防区添加一个二进制传感器。
 
-Two binary sensors are added for each area to indicate whether it can be armed away or armed home.
+为每个区域添加两个二进制传感器，用于指示其是否可以外出布防或在家布防。
 
 ### Sensor
 
-A sensor is provided per area that lists how many points are currently in a faulted state.
+为每个区域提供一个传感器，列出当前处于故障状态的防区数量。
 
-A sensor is provided for each of the following alarm types that displays the health of that alarm
+为以下每种报警类型提供一个传感器，显示该报警的健康状况：
 
-- Fire
-- Gas
-- Burglary
+- 火警
+- 燃气
+- 入侵
 
-The state for the sensor can be one of the following:
+传感器的状态可以是以下之一：
 
-- No issues
-- Trouble
+- 无问题
+- 故障（Trouble）
 
-  These signals indicate a malfunction or failure within the system. These signals often point to something that, if left unresolved, could lead to a complete system failure. For example, a broken wire or a failed smoke detector could trigger a trouble signal. These signals generally require prompt action to ensure the system continues to work as intended.
+  这些信号表示系统内部出现故障或失效。这些信号通常指向某些问题，如果不加以解决，可能导致整个系统失效。例如，断线或烟雾探测器故障可能会触发故障信号。这些信号通常需要及时处理，以确保系统继续按预期工作。
 
-- Supervisory
+- 监管（Supervisory）
 
-  These signals relate to system components that require attention but are not in immediate danger of failing. They are typically non-urgent and indicate that something within the system needs maintenance or is functioning suboptimally. These signals might include a closed valve or a fire extinguisher that’s out of service.
+  这些信号与需要关注但不会立即失效的系统组件有关。它们通常不紧急，表示系统中的某些部分需要维护或运行欠佳。这些信号可能包括已关闭的阀门或停用的灭火器。
 
-- Alarm
+- 报警
 
-  The alarm is currently triggered.
+  报警当前已触发。
 
 ### Switch
 
-A switch is added for each output configured on the panel. Note that for some panels, only outputs with the type set to **remote output** can be controlled via _Mode 2_ API.
+为报警主机上配置的每个输出添加一个开关。请注意，对于某些报警主机，只有类型设置为 **remote output** 的输出才能通过 _Mode 2_ API 进行控制。
 
-Three switches are added per door, which allow for locking, securing, or momentarily unlocking the door.
+每扇门添加三个开关，用于锁门、设防或临时解锁。
 
 {% include integrations/actions.md %}
 
-## Authentication
+## 身份验证
 
-The primary means of authentication for the _Mode 2_ API is the _Automation_ passcode. It needs to be at least 10 characters long, and it is different from the _User_ code -- a shorter numeric pin used to arm/disarm the panel.
-The integration will prompt for the required passcodes, which depend on the panel type.
+_Mode 2_ API 的主要身份验证方式是 _Automation_ 密码。它长度至少为 10 个字符，并且与 _User_ 码不同——后者是用于布防/撤防报警主机的较短数字密码。
+集成会提示输入所需的密码，具体取决于报警主机的类型。
 
-| Panel    | Code       |
+| 报警主机 | 码         |
 | -------- | ---------- |
 | Solution | User [^2]  |
-| B Series | Automation |
-| G Series | Automation |
-| AMAX     | Both       |
+| B 系列   | Automation |
+| G 系列   | Automation |
+| AMAX     | 两者       |
 
-[^2]: The user needs to have the "master code functions" authority if you wish to interact with history events.
+[^2]: 如果您希望与历史事件交互，该用户需要拥有“主码功能”权限。
 
 {% important %}
-Since the _Mode 2_ automation user has "superuser" privileges, it bypasses the regularly configured alarm pin: you will _not_ be prompted for a _User_ code when arming/disarming through the integration.
+由于 _Mode 2_ 自动化用户拥有“超级用户”权限，它会绕过常规配置的报警密码：通过集成进行布防/撤防时，_不会_ 提示您输入 _User_ 码。
 {% endimportant %}
 
-## Data updates
+## 数据更新
 
-The **Bosch Alarm** {% term integration %} fetches data from the device every 30 seconds.
-Newer devices and firmware revisions have the possibility to push data instead of needing to rely on {% term polling %}.
-At startup, the integration checks whether your panel supports push data updates and falls back to {% term polling %} if not.
+**Bosch Alarm** {% term integration %} 每 30 秒从设备获取一次数据。
+较新的设备和固件版本支持推送数据，而无需依赖 {% term polling %}。
+在启动时，集成会检查您的报警主机是否支持推送数据更新，如果不支持，则回退到 {% term polling %}。
 
-## Examples
+## 示例
 
-### Turning on lights when walking into a room
+### 走进房间时打开灯光
 
 
 ```yaml
@@ -135,96 +135,96 @@ automation:
 ```
 
 
-## Reconfiguration
+## 重新配置
 
-This integration supports reconfiguration, so it is possible to change the configuration such as the IP Address after it is configured.
+此集成支持重新配置，因此可以在配置完成后更改 IP 地址等配置。
 
-## Troubleshooting
+## 故障排除
 
-### Issues with Bosch Solution 2000/3000/4000 panels
+### Bosch Solution 2000/3000/4000 报警主机的问题
 
-We have found that some panels end up with a configuration on them that is incompatible with the integration. 
-When this happens, you will get a connection error when attempting to communicate with the panel, even if the credentials are correct.
-If you continue to have connection errors even after rebooting your panel, then you have an issue with your configuration.
-The easiest way to solve this is to follow the full reset and restore procedure outline below.
+我们发现某些报警主机上的配置与集成不兼容。
+发生这种情况时，即使凭据正确，您在与报警主机通信时也会收到连接错误。
+如果您在重启报警主机后仍然遇到连接错误，则说明您的配置存在问题。
+解决此问题的最简单方法是按照下面概述的完整重置和恢复流程操作。
 
-#### Resetting the configuration and restoring the integration
+#### 重置配置并恢复集成
 
-1. Update firmware (Recommended).
-   1. Download and install the latest firmware for the control panel and IP module from the Bosch Security website.
-2. Back up the existing configuration.
-   1. Connect to the panel via A-Link Plus.
-   2. Perform an upload of the panel configuration.
-   3. Save the configuration to your computer.
-3. Default the control panel.
-   1. Press the default/reset button on the panel.
-   2. Use installer code 1234.
-   3. Set:
-      1. Location 0081 = 3 (Enables IP module mode)
-      2. Location 4456 = 4 (Enables RSC+ communication)
-   4. Set date and time using master code `25806#`.
-4. Initial Home Assistant test.
-   1. Wait 2 to 5 minutes after resetting the panel.
-   2. Set up the integration on the panel using its IP address.
-   3. Home Assistant should connect using default configuration and show panel status.
-5. Restore your original configuration.
-   1. Reconnect to the panel using A-Link Plus.
-   2. Modify zones, outputs, and user codes to match the original setup.
-   3. Save and download the updated config to the panel.
-   4. Wait 2 to 5 minutes.
-6. Reconnect to Home Assistant.
-   1. Open Home Assistant.
-   2. The integration should now detect the updated configuration.
-   3. All relevant entities (zones, partitions, outputs) should appear automatically.
+1. 更新固件（推荐）。
+   1. 从 Bosch Security 网站下载并安装适用于控制面板和 IP 模块的最新固件。
+2. 备份现有配置。
+   1. 通过 A-Link Plus 连接到报警主机。
+   2. 执行报警主机配置的上传。
+   3. 将配置保存到您的计算机。
+3. 将控制面板恢复出厂设置。
+   1. 按下报警主机上的默认/重置按钮。
+   2. 使用安装员码 1234。
+   3. 设置：
+      1. Location 0081 = 3（启用 IP 模块模式）
+      2. Location 4456 = 4（启用 RSC+ 通信）
+   4. 使用主码 `25806#` 设置日期和时间。
+4. 首次 Home Assistant 测试。
+   1. 重置报警主机后等待 2 到 5 分钟。
+   2. 使用报警主机的 IP 地址在面板上设置集成。
+   3. Home Assistant 应使用默认配置连接并显示报警主机状态。
+5. 恢复您的原始配置。
+   1. 使用 A-Link Plus 重新连接到报警主机。
+   2. 修改防区、输出和用户码以匹配原始设置。
+   3. 保存并将更新后的配置下载到报警主机。
+   4. 等待 2 到 5 分钟。
+6. 重新连接到 Home Assistant。
+   1. 打开 Home Assistant。
+   2. 集成现在应检测到更新后的配置。
+   3. 所有相关实体（防区、分区、输出）应自动出现。
 
-#### Restarting a panels network stack
+#### 重启报警主机的网络堆栈
 
-We have found that the Solution panels have a bug where they can get into a state where the network module stops letting us use the _Mode 2_ API.
-If your configuration information is correct, but you are still unable to connect to your panel, then you are likely encountering this bug.
-This can be resolved by restarting the network modules, which can be done with the following steps.
+我们发现 Solution 报警主机存在一个缺陷，可能会进入网络模块停止让我们使用 _Mode 2_ API 的状态。
+如果您的配置信息正确，但仍然无法连接到报警主机，那么您很可能遇到了此缺陷。
+可以通过重启网络模块来解决，具体步骤如下。
 
-##### Resetting network module 1
+##### 重置网络模块 1
 
-Using the codepad, enter your master code, followed by the `[9][4][1]` and `[#]` keys.
+使用键盘，输入您的主码，然后依次按 `[9][4][1]` 和 `[#]` 键。
 
-##### Resetting network module 2
+##### 重置网络模块 2
 
-Using the codepad, enter your master code, followed by the `[9][4][2]` and `[#]` keys.
+使用键盘，输入您的主码，然后依次按 `[9][4][2]` 和 `[#]` 键。
 
-### Issues with the Bosch B/G Series (B3512/B4512/B5512/B8512/B9512)
+### Bosch B/G 系列（B3512/B4512/B5512/B8512/B9512）的问题
 
-The following procedure can be used to configure the panel correctly so that it will work with the integration.
+可以使用以下流程正确配置报警主机，使其与集成配合工作。
 
-#### Panel configuration procedure
+#### 报警主机配置流程
 
-1. Update Firmware (Recommended).
-   1. Use RPS to update the control panel and B426 (IP module if used) to the latest firmware.
-   2. Download firmware from the Bosch Security website.
-2. Set IP Address.
-   1. Configure the panel’s IP settings using RPS or via the codepad.
-   2. Use DHCP for initial setup (optional), or assign a static IP.
-3. Configure the automation device.
-   1. In RPS:
-      1. Set **Automation Device** to **Mode 2** (Bosch Standard Protocol).
-      2. Set your automation passcode (used for Home Assistant authentication).
-4. Wait for changes to apply.
-   1. Wait 2 to 5 minutes for the panel to reboot and apply settings.
-5. Connect to Home Assistant.
-   1. Set up the integration using the panel’s IP address.
-   2. Enter the automation passcode in the Home Assistant configuration.
-   3. Home Assistant should connect and display panel status, zones, and partitions.
+1. 更新固件（推荐）。
+   1. 使用 RPS 将控制面板和 B426（如使用 IP 模块）更新到最新固件。
+   2. 从 Bosch Security 网站下载固件。
+2. 设置 IP 地址。
+   1. 使用 RPS 或通过键盘配置报警主机的 IP 设置。
+   2. 初始设置使用 DHCP（可选），或分配静态 IP。
+3. 配置自动化设备。
+   1. 在 RPS 中：
+      1. 将 **Automation Device** 设置为 **Mode 2**（Bosch 标准协议）。
+      2. 设置您的自动化密码（用于 Home Assistant 身份验证）。
+4. 等待更改生效。
+   1. 等待 2 到 5 分钟，让报警主机重启并应用设置。
+5. 连接到 Home Assistant。
+   1. 使用报警主机的 IP 地址设置集成。
+   2. 在 Home Assistant 配置中输入自动化密码。
+   3. Home Assistant 应连接并显示报警主机状态、防区和分区。
 
-#### TLS issues
+#### TLS 问题
 
-Some older firmwares for these panels use outdated certificates that are no longer trusted by Home Assistant. If you have issues connecting and see a TLS error in your logs, update the firmware on your panel.
+这些报警主机的某些较旧固件使用 Home Assistant 不再信任的过期证书。如果您在连接时遇到问题并在日志中看到 TLS 错误，请更新报警主机上的固件。
 
-## Known limitations
+## 已知限制
 
-- The integration does not allow you to configure the panel; you can instead do this via the panel's configuration utility.
-- Some older firmware versions for the Solution / AMAX series panels only support a single connection at a time. If you try to have a cloud connection and use the integration on these panels simultaneously, the panel's network stack can lock up, and the integration will stop working.
+- 该集成不允许您配置报警主机；您可以通过报警主机的配置工具来进行配置。
+- Solution / AMAX 系列报警主机的某些较旧固件版本一次仅支持单个连接。如果您在这些报警主机上同时使用云连接和该集成，报警主机的网络堆栈可能会锁死，集成将停止工作。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

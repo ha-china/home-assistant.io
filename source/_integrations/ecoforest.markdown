@@ -1,56 +1,56 @@
 ---
-description: Instructions on how to integrate Ecoforest fireplaces with Home Assistant.
+description: 将 Ecoforest 壁炉与 Home Assistant 集成的说明。
 ha_release: '2023.10'
 ha_domain: ecoforest
 ---
 
-The **Ecoforest** {% term integration %} allows monitoring and control of local [Ecoforest](https://ecoforest.com) fireplaces in Home Assistant.
+**Ecoforest** {% term integration %} 集成允许在 Home Assistant 中监控和控制本地 [Ecoforest](https://ecoforest.com) 壁炉。
 
-There is currently support for the following device platforms within Home Assistant:
+目前 Home Assistant 中支持以下设备平台：
 
 - [Number](#number)
 - [Switch](#switch)
 - [Sensor](#sensor)
 
-## Prerequisites
+## 前提条件
 
-To configure the Ecoforest integration you will need to enter your Ecoforest credentials which are the same ones you would use with the manufacturer app. The image below shows how to obtain the credentials:
+要配置 Ecoforest 集成，你需要输入你的 Ecoforest 凭据，这些凭据与你在制造商应用中使用的相同。下图展示了如何获取凭据：
 
-- Username: use the serial number of the device as identified by 1.
-- Password: use the first 8 characters of the wifi password as identified by 4.
+- 用户名：使用设备序列号，如图中 1 所示。
+- 密码：使用 Wi-Fi 密码的前 8 个字符，如图中 4 所示。
 
 ![Ecoforest Credentials](/images/integrations/ecoforest/credentials.png)
 
 {% include integrations/config_flow.md %}
 
-## Supported models
+## 支持的型号
 
-Any Ecoforest device working with [Ecoforest Home](https://ecoforesthome.com/) should be supported, this integration is confirmed to support:
+任何与 [Ecoforest Home](https://ecoforesthome.com/) 配合使用的 Ecoforest 设备都应受到支持，此集成已确认支持：
 
-- Ecoforest Cordoba Glass (using firmware version `30Abr19_v2z`)
+- Ecoforest Cordoba Glass（使用固件版本 `30Abr19_v2z`）
 
 ## Number
 
-The Ecoforest integration exposes a number entity for the device power level.
+Ecoforest 集成为设备功率级别提供一个数字（number）实体。
 
 ## Switch
 
-The Ecoforest integration exposes a switch entity to turn status of the device to on and off.
+Ecoforest 集成为设备的开和关状态提供一个开关（switch）实体。
 
 ## Sensor
 
-The Ecoforest integration exposes multiple sensors to monitor various features:
+Ecoforest 集成提供多个传感器以监控各种功能：
 
-- temperature: a sensor for the current ambient temperature
-- cpu_temperature: a sensor for the current CPU temperature
-- gas_temperature: a sensor for the current gas temperature
-- ntc_temperature: a sensor for the current <abbr title="negative temperature coefficient">NTC</abbr> probe temperature
-- status: a sensor for the current status of the device. Possible values are: off, starting, pre-heating, on, shutting down, standby, alarm.
-- alarm: a sensor for the current alarm of the device. Possible values are: air depression, pellets, CPU overheating, unknown.
-- depression: a sensor for the current depression air entrance.
-- working_hours: a sensor for the total number of working hours of the device.
-- ignitions: a sensor for the total number of ignitions of the device.
-- live_pulse: a sensor for the current duration of the live pulse.
-- pulse_offset: a sensor for the current duration of the waiting pulse.
-- extractor: a sensor for the current extractor velocity.
-- convecto_air_flow: a sensor for the current device air velocity.
+- temperature：用于当前环境温度的传感器
+- cpu_temperature：用于当前 CPU 温度的传感器
+- gas_temperature：用于当前气体温度的传感器
+- ntc_temperature：用于当前 <abbr title="negative temperature coefficient">NTC</abbr> 探头温度的传感器
+- status：用于设备当前状态的传感器。可能的值为：off（关闭）、starting（启动中）、pre-heating（预热中）、on（开启）、shutting down（关闭中）、standby（待机）、alarm（报警）。
+- alarm：用于设备当前报警的传感器。可能的值为：air depression（气压不足）、pellets（颗粒燃料）、CPU overheating（CPU 过热）、unknown（未知）。
+- depression：用于当前进气压力的传感器。
+- working_hours：用于设备总工作小时数的传感器。
+- ignitions：用于设备总点火次数的传感器。
+- live_pulse：用于当前 live pulse 持续时间的传感器。
+- pulse_offset：用于当前等待脉冲持续时间的传感器。
+- extractor：用于当前排风机速度的传感器。
+- convecto_air_flow：用于当前设备空气流速的传感器。

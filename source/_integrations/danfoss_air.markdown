@@ -1,20 +1,20 @@
 ---
-description: How to integrate Danfoss Air HRV in Home Assistant.
+description: 如何在 Home Assistant 中集成 Danfoss Air HRV。
 ha_release: 0.87
 ha_domain: danfoss_air
 ---
 
-The **Danfoss Air** {% term integration %} allows you to access information from your Danfoss Air HRV unit.
+**Danfoss Air** {% term integration %} 集成允许您访问 Danfoss Air HRV 设备的信息。
 
-*Note*: Danfoss Air CCM only accepts one TCP connection at a time. Due to this the integration will not work while you have the HRV PC-Tool open.
+*注意*：Danfoss Air CCM 一次只接受一个 TCP 连接。因此，当您打开 HRV PC-Tool 时，该集成将无法工作。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](#binary-sensor)
-- [Sensor](#sensor)
-- [Switch](#switch)
+- [二进制传感器](#binary-sensor)
+- [传感器](#sensor)
+- [开关](#switch)
 
-To enable Danfoss Air, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 Danfoss Air，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,36 +25,36 @@ danfoss_air:
 
 {% configuration %}
 host:
-  description: Danfoss Air CCM IP.
+  description: Danfoss Air CCM 的 IP 地址。
   required: true
   type: string
 {% endconfiguration %}
 
-## Binary sensor
+## 二进制传感器
 
-The following binary sensor is supported.
+支持以下二进制传感器。
 
-- **Bypass active:** Indicator if heat recovery is currently bypassed.
+- **旁通激活（Bypass active）：**指示热回收当前是否被旁通。
 
-## Sensor
+## 传感器
 
-The following sensors are supported.
+支持以下传感器。
 
-- **Outdoor temperature:** Outdoor air temperature.
-- **Supply temperature:** Air temperature of the air supplied to the house.
-- **Extract temperature:** Air temperature of the air extracted from the house.
-- **Exhaust temperature:** Exhausted air temperature.
-- **Remaining filter lifetime:** Remaining filter lifetime measured in percent.
-- **Humidity:** Relative humidity in percent.
-- **Fan step:** Fan step.
-- **Exhaust fan speed:** Exhausted fan speed.
-- **Supply fan speed:** Supply fan speed.
-- **Dial battery:** Dial battery level in percent.
+- **室外温度：**室外空气温度。
+- **送风温度：**送入房屋的空气温度。
+- **回风温度：**从房屋中抽取的空气温度。
+- **排风温度：**排出的空气温度。
+- **滤网剩余寿命：**以百分比表示的滤网剩余寿命。
+- **湿度：**以百分比表示的相对湿度。
+- **风扇档位：**风扇档位。
+- **排风扇速度：**排风扇速度。
+- **送风扇速度：**送风扇速度。
+- **控制面板电池：**以百分比表示的控制面板电池电量。
 
-## Switch
+## 开关
 
-The following switches are supported.
+支持以下开关。
 
-- **Boost:** Switch to manually activate boost.
-- **Bypass:** Switch to manually activate bypass.
-- **Automatic bypass:** Switch to enable automatic bypass.
+- **Boost（增强）：**手动激活增强模式的开关。
+- **Bypass（旁通）：**手动激活旁通的开关。
+- **自动旁通：**启用自动旁通的开关。

@@ -1,44 +1,44 @@
 ---
-title: "Set climate temperature offset"
+title: "设置气候温度偏移"
 action: tado.set_climate_temperature_offset
 domain: tado
-description: "Sets the temperature offset of Tado climate entities."
+description: "设置 Tado 气候实体的温度偏移。"
 related_actions:
   - tado.set_climate_timer
   - tado.set_water_heater_timer
   - tado.add_meter_reading
 ---
 
-The **Tado: Set climate temperature offset** action calibrates the temperature reading of a Tado climate device. If the device reports a temperature that is consistently higher or lower than the real room temperature, you can apply an offset to correct it.
+**Tado：设置气候温度偏移** 动作会校准 Tado 气候设备的温度读数。如果设备报告的温度始终高于或低于实际室温，你可以应用偏移来进行校正。
 
-This is useful when a radiator valve sits close to the radiator and reads warmer than the rest of the room. An automation can keep the offset in sync with a separate, better-placed temperature sensor.
+当暖气片阀门紧邻暖气片、读数比房间其他位置更暖时，这很有用。自动化可以让偏移与一个位置更合适的独立温度传感器保持同步。
 
 {% include actions/ui_header.md %}
 
-To set a temperature offset from an automation or a script:
+要从自动化或脚本中设置温度偏移：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tado: Set climate temperature offset**.
-6. Under **Targets**, choose the climate entities to adjust.
-7. Enter the **Offset**.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Tado：设置气候温度偏移**。
+6. 在 **目标** 下，选择要调整的气候实体。
+7. 输入 **偏移**。
+8. 选择 **保存**。
 
 {% include actions/targets.md domain="climate" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Offset:
-  description: The temperature offset to apply, in the unit your device uses.
+偏移:
+  description: 要应用的温度偏移，使用设备所用的单位。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tado.set_climate_temperature_offset`. A basic example looks like this:
+在 YAML 中，将此动作称为 `tado.set_climate_temperature_offset`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -49,13 +49,13 @@ action: |
     offset: -1.5
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 offset:
   description: >
-    The temperature offset to apply, in the unit your device uses.
-    When left out, the offset is set to 0, which means no correction.
+    要应用的温度偏移，使用设备所用的单位。
+    省略时，偏移会设为 0，表示不做校正。
   required: false
   type: float
   default: 0
@@ -65,19 +65,19 @@ offset:
 
 {% include actions/more_examples.md %}
 
-### Automation: keep the offset in sync with another sensor
+### 自动化：让偏移与另一个传感器保持同步
 
-When a better-placed room sensor and the Tado reading drift apart, recalculate the offset so the Tado device reflects the real room temperature.
+当位置更合适的房间传感器与 Tado 读数出现偏差时，重新计算偏移，使 Tado 设备反映实际室温。
 
-- **Trigger**: State changed
-  - **Entity**: Temp sensor room sensor, Tado temperature sensor
-- **Condition**: Template
-  - **Value template**: `{% set tado_temp = states('sensor.tado_temperature') | float(20) %} {% set room_temp = states('sensor.temp_sensor_room') | float(20) %} {{ (tado_temp - room_temp) | abs > 0.5 }}`
-- **Action**: Tado: Set climate temperature offset
-  - **Target**: Tado
-  - **Offset**: `{% set tado_temp = states('sensor.tado_temperature') | float(20) %} {% set room_temp = states('sensor.temp_sensor_room') | float(20) %} {% set current_offset = state_attr('climate.tado', 'offset_celsius') %} {{ (-(tado_temp - room_temp) + current_offset) | round(1) }}`
+- **触发器**：状态改变
+  - **实体**：Temp sensor room sensor、Tado temperature sensor
+- **条件**：模板
+  - **值模板**：`{% set tado_temp = states('sensor.tado_temperature') | float(20) %} {% set room_temp = states('sensor.temp_sensor_room') | float(20) %} {{ (tado_temp - room_temp) | abs > 0.5 }}`
+- **动作**：Tado：设置气候温度偏移
+  - **目标**：Tado
+  - **偏移**：`{% set tado_temp = states('sensor.tado_temperature') | float(20) %} {% set room_temp = states('sensor.temp_sensor_room') | float(20) %} {% set current_offset = state_attr('climate.tado', 'offset_celsius') %} {{ (-(tado_temp - room_temp) + current_offset) | round(1) }}`
 
-{% details "YAML example for syncing the offset" %}
+{% details "用于同步偏移的 YAML 示例" %}
 
 {% example %}
 automation: |

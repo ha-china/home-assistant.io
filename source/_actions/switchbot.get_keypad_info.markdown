@@ -1,39 +1,39 @@
 ---
-title: "Get keypad information"
+title: "获取键盘信息"
 action: switchbot.get_keypad_info
 domain: switchbot
-description: "Retrieves settings, firmware and hardware versions, and credential counts from a SwitchBot Keypad Vision device."
+description: "从 SwitchBot Keypad Vision 设备检索设置、固件和硬件版本以及凭据数量。"
 ---
 
-Use this action to retrieve the current settings, firmware and hardware versions, and aggregate credential counts from a SwitchBot Keypad Vision or Keypad Vision Pro device.
+使用此动作可从 SwitchBot Keypad Vision 或 Keypad Vision Pro 设备检索当前设置、固件和硬件版本以及汇总的凭据数量。
 
-Only counts of stored credentials are returned, such as the number of PINs, NFC cards, and fingerprints; no credential values or biometric data are exposed.
+仅返回已存储凭据的数量，例如 PIN 码、NFC 卡和指纹的数量；不会暴露任何凭据值或生物识别数据。
 
-This action returns its result in a response variable, which you can use in later steps of the same automation or script.
+此动作会将结果返回到响应变量中，你可以在同一自动化或脚本的后续步骤中使用该变量。
 
 {% include actions/ui_header.md %}
 
-To get keypad information from an automation or a script:
+要从自动化或脚本获取键盘信息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SwitchBot Bluetooth: Get keypad information**.
-6. Select the **Device**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **Create** 以开始新建一个。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **SwitchBot Bluetooth: Get keypad information**。
+6. 选择 **Device**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The Keypad Vision device to get information from.
+  description: 要从中获取信息的 Keypad Vision 设备。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `switchbot.get_keypad_info`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作称为 `switchbot.get_keypad_info`。将结果存储在响应变量中，以便你可以在后续步骤中使用：
 
 {% example %}
 action: |
@@ -43,35 +43,35 @@ action: |
   response_variable: keypad_info
 {% endexample %}
 
-This retrieves the information from the selected Keypad Vision device.
+这会从选定的 Keypad Vision 设备检索信息。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the Keypad Vision device to get information from.
+    要从中获取信息的 Keypad Vision 设备的设备 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
-The response contains a `basic_info` map and a `credential_counts` map.
+响应包含一个 `basic_info` 映射和一个 `credential_counts` 映射。
 
-`basic_info` includes the following fields:
+`basic_info` 包含以下字段：
 
-- `firmware`: The firmware version.
-- `hardware`: The hardware version.
-- `support_fingerprint`: Whether the device supports fingerprint credentials.
-- `lock_button_enabled`: Whether the lock button is enabled.
-- `backlight_enabled`: Whether the keypad backlight is enabled.
-- `backlight_level`: The keypad backlight brightness level.
-- `prompt_tone_enabled`: Whether the prompt tone is enabled.
+- `firmware`：固件版本。
+- `hardware`：硬件版本。
+- `support_fingerprint`：设备是否支持指纹凭据。
+- `lock_button_enabled`：锁定按钮是否已启用。
+- `backlight_enabled`：键盘背光是否已启用。
+- `backlight_level`：键盘背光亮度级别。
+- `prompt_tone_enabled`：提示音是否已启用。
 
-`credential_counts` includes the number of stored credentials of each type, such as `pin`, `nfc`, `fingerprint`, `duress_pin`, and `duress_fingerprint`. On Keypad Vision Pro devices, it also includes `face` and `palm_vein`.
+`credential_counts` 包含每种类型已存储凭据的数量，例如 `pin`、`nfc`、`fingerprint`、`duress_pin` 和 `duress_fingerprint`。在 Keypad Vision Pro 设备上，它还包含 `face` 和 `palm_vein`。
 
-A shortened example of the response looks like this:
+响应的简化示例如下所示：
 
 ```yaml
 basic_info:
@@ -90,10 +90,10 @@ credential_counts:
   duress_fingerprint: 0
 ```
 
-## Good to know
+## 须知
 
-- This action is available on SwitchBot Keypad Vision and Keypad Vision Pro devices.
-- This action is only invoked on demand; it is not part of the integration's periodic polling, to avoid extra Bluetooth traffic.
+- 此动作适用于 SwitchBot Keypad Vision 和 Keypad Vision Pro 设备。
+- 此动作仅按需调用；它不属于集成的定期轮询，以避免额外的蓝牙流量。
 
 {% include actions/try_it.md %}
 

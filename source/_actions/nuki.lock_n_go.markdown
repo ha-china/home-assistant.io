@@ -1,37 +1,37 @@
 ---
-title: "Lock 'n' Go"
+title: "Lock 'n' Go（即走即锁）"
 action: nuki.lock_n_go
 domain: nuki
-description: "Unlocks a Nuki lock, waits a few seconds, then locks it again."
+description: "解锁 Nuki 智能锁，等待几秒钟，然后重新上锁。"
 related_actions:
   - nuki.set_continuous_mode
 ---
 
-Use this action to unlock a Nuki Smart Lock, let it stay open for a short moment, then automatically lock it again. This is handy for letting someone in without leaving the door unlocked. The wait period (20 seconds by default) is set in the Nuki app.
+使用此动作解锁 Nuki 智能锁，让门保持开启片刻，然后自动重新上锁。这非常适合在不让门一直处于解锁状态的情况下放人进来。等待时间（默认为 20 秒）在 Nuki 应用中设置。
 
 {% include actions/ui_header.md %}
 
-To run Lock 'n' Go from an automation or a script:
+要从自动化或脚本中运行 Lock 'n' Go：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity you want to control.
-6. From the actions shown for that target, under **Nuki Bridge**, select **Lock 'n' Go**.
-7. To also pull the latch open when unlocking, turn on **Unlatch**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的区域、楼层、设备、标签或实体（entity）。
+6. 在该目标显示的动作中，在 **Nuki Bridge** 下，选择 **Lock 'n' Go**。
+7. 如果希望在解锁时同时拉开锁舌，请开启 **Unlatch**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Unlatch:
-  description: "Whether to also unlatch the door when unlocking it. The default is off."
+  description: "解锁时是否同时拉开锁舌。默认为关闭。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nuki.lock_n_go`. A basic example looks like this:
+在 YAML 中，此动作引用为 `nuki.lock_n_go`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,13 +40,13 @@ action: |
     entity_id: lock.front_door
 {% endexample %}
 
-This runs Lock 'n' Go on `lock.front_door`.
+这会在 `lock.front_door` 上运行 Lock 'n' Go。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 unlatch:
-  description: "Whether to also unlatch the door when unlocking it."
+  description: "解锁时是否同时拉开锁舌。"
   required: false
   type: boolean
   default: false
@@ -54,23 +54,23 @@ unlatch:
 
 {% include actions/targets.md domain="lock" %}
 
-## Good to know
+## 了解更多
 
-- Adjust the wait time between unlocking and re-locking in the Nuki app.
-- Unlatching pulls the door latch open. Only enable it if your installation supports it and you want the door to swing free.
+- 在 Nuki 应用中调整解锁与重新上锁之间的等待时间。
+- 拉开锁舌会将门闩拉开。仅当您的安装支持此功能且您希望门可以自由摆动时才启用它。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: let a guest in with a single button
+### 自动化：一键让访客进入
 
-Use this automation to run Lock 'n' Go when you press a dashboard button, so a visitor can come in without the door staying unlocked.
+使用此自动化，在您按下仪表盘按钮时运行 Lock 'n' Go，让访客可以进入，而门不会一直保持解锁状态。
 
-- **Trigger**: State changed
-  - **Entity**: Guest entry helper
-- **Action**: Nuki Bridge: Lock 'n' Go
-  - **Target**: Front door lock
+- **触发器**：状态已改变
+  - **实体**：访客入口辅助元素
+- **动作**：Nuki Bridge: Lock 'n' Go
+  - **目标**：前门锁
 
 {% details "Show example YAML" %}
 

@@ -1,128 +1,128 @@
 ---
-description: Instructions on how to integrate INDI Allsky with Home Assistant.
+description: 有关如何将 INDI Allsky 集成到 Home Assistant 的说明。
 ha_release: '2026.10'
 ha_domain: indi_allsky
 ---
 
-The **INDI Allsky** {% term integration %} connects Home Assistant with your [INDI Allsky](https://github.com/aaronwmorris/indi-allsky) camera server. INDI Allsky is an allsky camera system designed for astrophotography, night sky capture, cloud cover monitoring, and atmospheric monitoring.
+**INDI Allsky** {% term integration %}会将 Home Assistant 与你的 [INDI Allsky](https://github.com/aaronwmorris/indi-allsky) 摄像头服务器连接起来。INDI Allsky 是一套全天候摄像头系统，专为天文摄影、夜空拍摄、云量监测和大气监测而设计。
 
-## Prerequisites
+## 前提条件
 
-Your INDI Allsky server must be running and connected to your local network. In most cases, Home Assistant automatically discovers your server using Zeroconf/mDNS.
+你的 INDI Allsky 服务器必须正在运行并连接到你的本地网络。在大多数情况下，Home Assistant 会使用 Zeroconf/mDNS 自动发现你的服务器。
 
-If your server is not automatically discovered, you need the connection details of your INDI Allsky web server instance, including the hostname or IP address and port number (defaults to port `443` with SSL enabled).
+如果你的服务器未被自动发现，你需要提供 INDI Allsky Web 服务器实例的连接详细信息，包括主机名或 IP 地址以及端口号（默认启用 SSL 时使用端口 `443`）。
 
-If your instance requires a login, you also need the username and password of an INDI Allsky user account.
+如果你的实例需要登录，你还需要一个 INDI Allsky 用户账户的用户名和密码。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your INDI Allsky web server (for example, `allsky.local` or `192.168.1.100`)."
+  description: "你的 INDI Allsky Web 服务器的主机名或 IP 地址（例如 `allsky.local` 或 `192.168.1.100`）。"
 Port:
-  description: "The web server port number for INDI Allsky (default: `443`)."
+  description: "INDI Allsky 的 Web 服务器端口号（默认：`443`）。"
 Username:
-  description: "The username of your INDI Allsky user account. Required if your INDI Allsky instance requires a login to view pages, for example when `INDI_ALLSKY_AUTH_ALL_VIEWS` is enabled. Enter both the username and password, or leave both empty."
+  description: "你的 INDI Allsky 用户账户的用户名。如果你的 INDI Allsky 实例需要登录才能查看页面，例如启用了 `INDI_ALLSKY_AUTH_ALL_VIEWS`，则此项为必填项。请同时输入用户名和密码，或将两者都留空。"
 Password:
-  description: "The password of your INDI Allsky user account. Required if your INDI Allsky instance requires a login."
+  description: "你的 INDI Allsky 用户账户的密码。如果你的 INDI Allsky 实例需要登录，则此项为必填项。"
 SSL:
-  description: "Whether to connect using HTTPS/SSL (default: `true`)."
+  description: "是否使用 HTTPS/SSL 连接（默认：`true`）。"
 Verify SSL:
-  description: "Whether to verify the SSL certificate of the INDI Allsky web server (default: `true`)."
+  description: "是否验证 INDI Allsky Web 服务器的 SSL 证书（默认：`true`）。"
 {% endconfiguration_basic %}
 
-If you change the password in INDI Allsky or turn on login after setting up the integration, Home Assistant asks you to enter the username and password.
+如果你在 INDI Allsky 中更改了密码，或在设置集成后开启了登录功能，Home Assistant 会要求你输入用户名和密码。
 
-## Reconfiguring the integration
+## 重新配置集成
 
-To update your connection details (host, port, credentials, or SSL settings) after initial setup:
+要在初始设置后更新连接详细信息（主机、端口、凭据或 SSL 设置）：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the **INDI Allsky** integration entry, select the {% icon "mdi:dots-vertical" %} menu and select **Reconfigure**.
-3. Update the connection settings as needed and select **Submit**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}。
+2. 在 **INDI Allsky** 集成条目上，选择 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **重新配置**。
+3. 根据需要更新连接设置，然后选择 **提交**。
 
-## Supported functionality
+## 支持的功能
 
-The **INDI Allsky** {% term integration %} provides the following entities:
+**INDI Allsky** {% term integration %}提供以下实体：
 
-### Binary sensor
+### 二元传感器
 
-- **Night**: Indicates whether the latest capture occurred during nighttime.
+- **夜间**：指示最新一次拍摄是否发生在夜间。
 
-### Camera
+### 摄像头
 
-- **Latest capture**: Provides the latest image from your INDI Allsky server.
+- **最新拍摄**：提供来自你的 INDI Allsky 服务器的最新图像。
 
-### Image
+### 图像
 
-- **Latest keogram**: Displays the most recently generated keogram image composite.
-- **Latest star trail**: Displays the most recently generated star trail image composite.
+- **最新 keogram**：显示最近生成的全天图像合成图（keogram）。
+- **最新星轨**：显示最近生成的星轨图像合成图。
 
-### Sensors
+### 传感器
 
-- **Camera sensor temperature**: Camera sensor temperature (in °C).
-- **Camera SQM**: Sky Quality Meter magnitude calculated from camera exposures.
-- **Camera SQM ADU**: Camera SQM raw Analog-to-Digital Unit (ADU) count.
-- **Device SQM**: Sky Quality Meter magnitude reading from a dedicated hardware SQM device.
-- **Dew heater duty cycle**: Dew heater power output level (in %).
-- **Dew point**: Calculated atmospheric dew point temperature (in °C).
-- **Exposure time**: The exposure duration of the latest capture (in seconds).
-- **Fan duty cycle**: Cooling fan output level (in %).
-- **Frost point**: Calculated atmospheric frost point temperature (in °C).
-- **Heat index**: Calculated heat index temperature (in °C).
-- **Sky quality**: Sky Quality Meter (SQM) reading.
-- **Stars**: The number of stars detected in the latest image.
-- **Wind direction**: Measured wind direction (in degrees).
+- **摄像头传感器温度**：摄像头传感器温度（单位为 °C）。
+- **摄像头 SQM**：根据摄像头曝光计算出的天空质量计（SQM）星等值。
+- **摄像头 SQM ADU**：摄像头 SQM 原始模拟数字单位（ADU）计数。
+- **设备 SQM**：来自专用硬件 SQM 设备的天空质量计星等读数。
+- **除露加热器占空比**：除露加热器功率输出水平（单位为 %）。
+- **露点**：计算得出的空气露点温度（单位为 °C）。
+- **曝光时间**：最新一次拍摄的曝光时长（单位为秒）。
+- **风扇占空比**：散热风扇输出水平（单位为 %）。
+- **霜点**：计算得出的空气霜点温度（单位为 °C）。
+- **热指数**：计算得出的热指数温度（单位为 °C）。
+- **天空质量**：天空质量计（SQM）读数。
+- **恒星**：最新图像中检测到的恒星数量。
+- **风向**：测得的风向（单位为度）。
 
-- **Binning mode** (disabled by default): The binning mode used for capture.
-- **Camera ID** ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)): The identifier of the camera.
-- **CPU temperature** (disabled by default): Server host CPU temperature (in °C).
-- **Exposure creation time** (disabled by default): Timestamp when the exposure was created.
-- **Filename** (disabled by default): The filename of the latest captured image.
-- **Gain** (disabled by default): The camera gain setting.
+- **像素合并模式**（默认禁用）：拍摄时使用的像素合并模式。
+- **摄像头 ID**（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）：摄像头的标识符。
+- **CPU 温度**（默认禁用）：服务器主机的 CPU 温度（单位为 °C）。
+- **曝光创建时间**（默认禁用）：创建曝光时的时间戳。
+- **文件名**（默认禁用）：最新拍摄图像的文件名。
+- **增益**（默认禁用）：摄像头增益设置。
 
-### Dynamic hardware sensors
+### 动态硬件传感器
 
-Additional hardware sensors connected to your INDI Allsky instance (such as ambient temperature, relative humidity, barometric pressure, voltage, current, power, or illuminance sensors) are automatically discovered and created dynamically with appropriate units of measurement and device classes.
+连接到你的 INDI Allsky 实例的其他硬件传感器（例如环境温度、相对湿度、气压、电压、电流、功率或照度传感器）会自动被发现，并使用适当的测量单位和设备类别动态创建。
 
-## Media source
+## 媒体源
 
-The integration adds your INDI Allsky camera to the [media browser](/integrations/media_source/), so you can view its images and play its timelapse videos in Home Assistant. To open it, select **Media** in the sidebar, select **INDI Allsky**, and then select your INDI Allsky instance.
+该集成会将你的 INDI Allsky 摄像头添加到[媒体浏览器](/integrations/media_source/)中，以便你可以在 Home Assistant 中查看其图像并播放其延时视频。要打开它，请在侧边栏中选择 **媒体**，选择 **INDI Allsky**，然后选择你的 INDI Allsky 实例。
 
-The media is organized into three folders:
+媒体按三个文件夹组织：
 
-- **Latest media**: The latest snapshot, keogram, star trail, and timelapse video.
-- **Timelapses & generated media**: Day and night timelapse videos, with their keograms and star trails, organized by year and month.
-- **Captured images history**: The individual images your camera captured, organized by year, month, day, and hour.
+- **最新媒体**：最新的快照、keogram、星轨和延时视频。
+- **延时与生成的媒体**：白天和夜晚的延时视频及其 keogram 和星轨，按年份和月份组织。
+- **拍摄图像历史记录**：你的摄像头拍摄的各个图像，按年、月、日、小时组织。
 
-## Data updates
+## 数据更新
 
-The camera entity fetches the latest image on-demand from the INDI Allsky server whenever requested by Home Assistant. Sensor data is pushed in real time via a persistent local WebSocket connection.
+每当 Home Assistant 请求时，摄像头实体会按需从 INDI Allsky 服务器获取最新图像。传感器数据通过持久的本地 WebSocket 连接实时推送。
 
-## Troubleshooting
+## 故障排查
 
-### Cannot connect during setup
+### 设置期间无法连接
 
-If you see a "Cannot connect" error during setup, verify that:
+如果在设置期间看到“无法连接”错误，请验证以下事项：
 
-1. The INDI Allsky server is powered on and connected to your local network.
-2. The hostname or IP address and port number are correct and reachable from Home Assistant.
-3. If connecting using HTTPS with a self-signed SSL certificate, disable **Verify SSL** in the configuration options.
+1. INDI Allsky 服务器已开机并连接到你的本地网络。
+2. 主机名或 IP 地址以及端口号正确，并且可以从 Home Assistant 访问。
+3. 如果使用带有自签名 SSL 证书的 HTTPS 连接，请在配置选项中禁用 **验证 SSL**。
 
-Most INDI Allsky servers are discovered automatically via Zeroconf. If your server is not discovered, verify that Zeroconf/mDNS (Avahi) is enabled on your INDI Allsky server and that multicast traffic is not blocked across network subnets or VLANs.
+大多数 INDI Allsky 服务器会通过 Zeroconf 自动发现。如果你的服务器未被发现，请验证你的 INDI Allsky 服务器上已启用 Zeroconf/mDNS（Avahi），并且跨网络子网或 VLAN 的多播流量未被阻止。
 
-### Downloading diagnostics
+### 下载诊断信息
 
-If you need to report an issue, you can download [diagnostics](/integrations/diagnostics/) from the **INDI Allsky** integration.
+如果你需要报告问题，可以从 **INDI Allsky** 集成下载[诊断信息](/integrations/diagnostics/)。
 
-The downloaded JSON file contains your connection state and latest coordinator data. Sensitive fields such as your host, username, and password are automatically redacted. Review the file before sharing it to verify that it does not contain any other sensitive information.
+下载的 JSON 文件包含你的连接状态和最新的协调器数据。主机、用户名和密码等敏感字段会自动脱敏。在分享文件之前，请检查该文件，确认其中不包含任何其他敏感信息。
 
-## Known limitations
+## 已知限制
 
-- The integration can't sign in with OpenID Connect (OIDC). If you use OIDC with INDI Allsky, keep username and password sign-in turned on (`LOCAL_AUTH_ENABLE` set to `true`) and use a local user account for Home Assistant.
+- 该集成无法使用 OpenID Connect（OIDC）登录。如果你在 INDI Allsky 中使用 OIDC，请保持用户名和密码登录开启（将 `LOCAL_AUTH_ENABLE` 设置为 `true`），并为 Home Assistant 使用本地用户账户。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

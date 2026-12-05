@@ -1,28 +1,26 @@
 blueprint:
-  name: Conversation agent agenda notification
+  name: 对话代理日程通知
   description:
-    Conversation agent generates a notification based on the upcoming calendar
-    agenda, location, and weather.
+    对话代理根据即将到来的日历日程、位置和天气生成通知。
   author: allenporter
   domain: automation
   input:
     notify_time:
-      name: Notification time
-      description: Time the automation is triggered to send the notification.
+      name: 通知时间
+      description: 触发自动化以发送通知的时间。
       selector:
         time: {}
       default: 07:00:00
     notify_service:
-      name: Notify service name
+      name: 通知服务名称
       description:
-        The name of the notify service where the notification should be
-        sent.
+        应将通知发送到的通知服务的名称。
       selector:
         text: {}
       default: notify.notify
     calendar_entity:
-      name: Calendar
-      description: The calendar entity to use for finding upcoming calendar events.
+      name: 日历
+      description: 用于查找即将到来的日历事件的日历实体。
       selector:
         entity:
           multiple: false
@@ -30,15 +28,15 @@ blueprint:
             - domain:
                 - calendar
     calendar_duration:
-      name: Calendar event duration
-      description: How many hours ahead to look for upcoming calendar events.
+      name: 日历事件时长
+      description: 向前查找即将到来的日历事件的小时数。
       selector:
         duration:
       default:
         hours: 18
     weather_entity:
-      name: Weather entity
-      description: The weather entity to use for upcoming weather forecast.
+      name: 天气实体
+      description: 用于查看即将到来的天气预报的天气实体。
       selector:
         entity:
           multiple: false
@@ -46,10 +44,9 @@ blueprint:
             - domain:
                 - weather
     zone_entity:
-      name: Home zone entity
+      name: 家庭区域实体
       description:
-        The zone entity to use to determine approximate location for understanding
-        typical weather.
+        用于确定大致位置以了解典型天气的区域实体。
       selector:
         entity:
           multiple: false
@@ -57,14 +54,14 @@ blueprint:
             - domain:
                 - zone
     conversation_agent:
-      name: Conversation agent
+      name: 对话代理
       description: |-
-        The conversation agent to use for generating the notification text.
-        This should be a OpenAI conversation agent for this Blueprint to work.
+        用于生成通知文本的对话代理。
+        此蓝图需要使用 OpenAI 对话代理才能正常工作。
       selector:
         conversation_agent:
     prompt:
-      name: Conversation agent prompt
+      name: 对话代理提示词
       selector:
         text:
           multiline: true
@@ -92,14 +89,14 @@ action:
       zone_entity: !input zone_entity
       calendar_duration: !input calendar_duration
       prompt: !input prompt
-  - alias: Fetch Calendar Agenda
+  - alias: 获取日历日程
     service: calendar.list_events
     data:
       duration: !input calendar_duration
     target:
       entity_id: !input calendar_entity
     response_variable: agenda
-  - alias: "Conversation Agent Notification Text"
+  - alias: "对话代理通知文本"
     service: conversation.process
     data:
       text: |-
@@ -134,8 +131,8 @@ action:
         {{ prompt }}
       agent_id: !input conversation_agent
     response_variable: agent
-  - alias: "Send notification"
+  - alias: "发送通知"
     service: !input notify_service
     data:
-      title: "{{ now().strftime('%A') }} Agenda"
+      title: "{{ now().strftime('%A') }} 日程"
       message: "{{ agent.response.speech.plain.speech }}"

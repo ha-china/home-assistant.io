@@ -1,83 +1,83 @@
 ---
-description: Instructions on how to integrate the Cookidoo todo list with Home Assistant.
+description: 有关如何将 Cookidoo 待办清单集成到 Home Assistant 的说明。
 ha_release: 2025.1
 ha_domain: cookidoo
 related:
   - docs: /integrations/calendar
-    title: Calendar integration documentation
+    title: 日历集成文档
   - docs: /integrations/todo
-    title: To-do list integration documentation
+    title: 待办清单集成文档
   - docs: /integrations/#to-do-list
-    title: List of to-do list integrations
+    title: 待办清单集成列表
   - docs: /dashboards/todo-list/
-    title: To-do list card
+    title: 待办清单卡片
   - url: https://cookidoo.international/
-    title: Cookidoo the official Thermomix recipe platform
+    title: Cookidoo 官方 Thermomix 食谱平台
   - url: https://www.vorwerk.com/
     title: Vorwerk GmbH
 ---
 
-The **Cookidoo** {% term integration %} allows you to interact with your shopping lists of [Cookidoo the official Thermomix recipe platform](https://cookidoo.international/) within Home Assistant.
+**Cookidoo** {% term integration %} 可让您在 Home Assistant 中与 [Cookidoo 官方 Thermomix 食谱平台](https://cookidoo.international/)的购物清单进行交互。
 
 {% configuration_basic %}
 Email:
-    description: "Enter the email address associated with your Cookidoo."
+    description: "输入与您的 Cookidoo 关联的电子邮件地址。"
 Password:
-    description: "Enter the password for your Cookidoo account."
+    description: "输入您的 Cookidoo 账户密码。"
 Localization:
-    description: "Select the language and country for your Cookidoo account, for example, English - United States."
+    description: "选择您的 Cookidoo 账户的语言和国家/地区，例如 English - United States。"
 {% endconfiguration_basic %}
 
 {% include integrations/config_flow.md %}
 
-## To-do lists
+## 待办清单
 
-This integration provides two non-sortable to-do lists:
+此集成提供两个不可排序的待办清单：
 
-1. **Shopping list**
-   - Contains ingredients from recipes
-   - Items can only be `checked`
-   - Items cannot be `created`, `deleted`, or `renamed`
+1. **购物清单**
+   - 包含食谱中的食材
+   - 项目只能被 `checked`（勾选）
+   - 项目不能被 `created`（创建）、`deleted`（删除）或 `renamed`（重命名）
 
-2. **Additional purchases**
-   - Contains user-added items to purchase
-   - Items can be `created`, `deleted`, and `updated`
-   - Items do not have a `description` field
+2. **额外购买**
+   - 包含用户添加的待购买项目
+   - 项目可以被 `created`（创建）、`deleted`（删除）和 `updated`（更新）
+   - 项目没有 `description`（描述）字段
 
-For example, if you add a pasta recipe, ingredients like "500g pasta" and "2 tomatoes" will appear in your "Shopping list". You can check these items off as you shop, but you cannot modify the label.
+例如，如果您添加一个意大利面食谱，像“500g 意大利面”和“2 个西红柿”这样的食材会出现在您的“购物清单”中。您可以在购物时勾选这些项目，但无法修改标签。
 
-In contrast, in your "Additional purchases" list, you can freely add items like "Kitchen towels" or "Dish soap", and modify or remove them as needed.
+相比之下，在您的“额外购买”清单中，您可以自由添加像“厨房纸巾”或“洗洁精”这样的项目，并根据需要修改或移除它们。
 
-## Button entities
+## 按钮实体
 
-The _clear shopping list_ button entity allows you to clear both the shopping list and additional purchases list, mirroring the functionality available in the Cookidoo app. When triggered, this button will remove all items from both lists.
+_清空购物清单_ 按钮实体可让您同时清空购物清单和额外购买清单，与 Cookidoo 应用中的功能一致。触发后，此按钮将从两个清单中移除所有项目。
 
-This button entity will appear automatically in your Home Assistant instance after adding the integration. You can use it in automations or add it to your dashboard using the Button card.
+添加集成后，此按钮实体将自动出现在您的 Home Assistant 实例中。您可以在自动化中使用它，或使用按钮卡片将其添加到仪表盘。
 
-## Calendar
+## 日历
 
-This integration provides meal plan calendar entity. Each event is full-day event, with summary corresponding to the meal planned for that day.
+此集成提供膳食计划日历实体。每个事件都是全天事件，其摘要对应于当天计划的膳食。
 
-## Sensor entities
+## 传感器实体
 
-### Diagnostics
+### 诊断
 
-1. **Subscription**
-   - State: `premium`, `trial`, or `free`
-   - Description: Indicates the current subscription type
-     - `premium`: Yearly subscription with full recipe access
-     - `trial`: Time-limited premium access (available during account creation or new device linking)
-     - `free`: Limited recipe access with full shopping list features
+1. **订阅**
+   - 状态：`premium`、`trial` 或 `free`
+   - 描述：指示当前的订阅类型
+     - `premium`：可完全访问食谱的年度订阅
+     - `trial`：限时高级访问（在创建账户或关联新设备期间可用）
+     - `free`：食谱访问受限，但可使用完整的购物清单功能
 
-2. **Subscription expiration date**
-   - State: ISO 8601 timestamp or `unknown`
-   - Description: Shows when the current subscription expires
-     - For `premium` and `trial` subscriptions: Timestamp of expiration date
-     - For `free` subscriptions: Returns `unknown` state
+2. **订阅到期日期**
+   - 状态：ISO 8601 时间戳或 `unknown`
+   - 描述：显示当前订阅何时到期
+     - 对于 `premium` 和 `trial` 订阅：到期日期的时间戳
+     - 对于 `free` 订阅：返回 `unknown` 状态
 
-These sensor entities will appear automatically in your Home Assistant instance after adding the integration.
+添加集成后，这些传感器实体将自动出现在您的 Home Assistant 实例中。
 
-{% details "Example state attributes" %}
+{% details "示例状态属性" %}
 
 ```yaml
 subscription:
@@ -91,20 +91,20 @@ subscription_expiration_date:
 
 {% enddetails %}
 
-## Known Limitations
+## 已知限制
 
 {% important %}
-As Cookidoo cannot share shopping lists between accounts and everybody interacting with it uses the same credentials, make sure you protect your credentials accordingly. All users of your Home Assistant instance will have access to the same Cookidoo account.
+由于 Cookidoo 无法在账户之间共享购物清单，并且所有与其交互的人都使用相同的凭据，请务必妥善保护您的凭据。您 Home Assistant 实例的所有用户都将访问同一个 Cookidoo 账户。
 {% endimportant %}
 
-The Home Assistant to-do list interface allows both renaming items and changing their state. However, for the "Shopping list", only state changes (checking/unchecking items) are supported. Any attempts to rename items will not be saved.
+Home Assistant 的待办清单界面允许重命名项目并更改其状态。但是，对于“购物清单”，仅支持状态更改（勾选/取消勾选项目）。任何重命名项目的尝试都不会被保存。
 
-## Data updates
+## 数据更新
 
-The Cookidoo integration fetches data from the device every 90 seconds by default.
+默认情况下，Cookidoo 集成每 90 秒从设备获取一次数据。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

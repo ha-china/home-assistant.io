@@ -1,61 +1,61 @@
 ---
-title: "Get library items"
+title: "获取媒体库项目"
 action: music_assistant.get_library
 domain: music_assistant
 response: required
-description: "Retrieves items from a Music Assistant library."
+description: "从 Music Assistant 媒体库中检索项目。"
 related_actions:
   - music_assistant.search
   - music_assistant.play_media
 ---
 
-Use this action to retrieve items from your Music Assistant library. It gives you programmatic access to concise information about your library items, which you can use to build a queue of tracks for playback.
+使用此动作从您的 Music Assistant 媒体库中检索项目。它让您能够以编程方式访问媒体库项目的简要信息，可用于构建待播放的曲目队列。
 
-This action does not change anything on a player.
+此动作不会更改播放器上的任何内容。
 
 {% include actions/ui_header.md %}
 
-To get library items from an automation or a script:
+要在自动化或脚本中获取媒体库项目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Music Assistant: Get library items**.
-6. Fill in the options you want to use.
-7. In the **Response variable** field, enter a name to store the data in, such as `library_items`.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Music Assistant: Get library items**。
+6. 填写您想要使用的选项。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `library_items`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You select the Music Assistant instance through the **Music Assistant instance** option instead.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。您可以通过 **Music Assistant instance** 选项来选择 Music Assistant 实例。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Music Assistant instance:
-  description: The Music Assistant instance to retrieve the items from.
+  description: 要从中检索项目的 Music Assistant 实例。
 Media type:
-  description: The media type to request the items for.
+  description: 要请求项目的媒体类型。
 Favorites only:
-  description: Only return items that are marked as favorites.
+  description: 仅返回被标记为收藏的项目。
 Search:
-  description: An optional search string to filter the library items.
+  description: 用于筛选媒体库项目的可选搜索字符串。
 Limit:
-  description: The maximum number of items to return.
+  description: 返回项目的最大数量。
 Offset:
-  description: The point in the list to start returning items from.
+  description: 列表中开始返回项目的位置。
 Order by:
-  description: The field to sort the list by.
+  description: 用于排序列表的字段。
 Album type filter (albums library only):
-  description: When the media type is album, restrict the results to these album types.
+  description: 当媒体类型为专辑时，将结果限制为这些专辑类型。
 Enable album artists filter (only for artist library):
-  description: When the media type is artist, only return album artists.
+  description: 当媒体类型为艺术家时，仅返回专辑艺术家。
 Username:
-  description: Retrieve items from the library of this Music Assistant user.
+  description: 从此 Music Assistant 用户的媒体库中检索项目。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `music_assistant.get_library`. A basic example looks like this:
+在 YAML 中，此动作写作 `music_assistant.get_library`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -66,62 +66,62 @@ action: |
   response_variable: library_items
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The ID of the Music Assistant instance to retrieve the items from. Select the instance from the dropdown in the visual editor, then switch to YAML to read the value.
+  description: 要从中检索项目的 Music Assistant 实例的 ID。在可视化编辑器的下拉菜单中选择该实例，然后切换到 YAML 读取该值。
   required: true
   type: string
 media_type:
-  description: "The media type to request the items for. One of: `artist`, `album`, `audiobook`, `playlist`, `podcast`, `track`, or `radio`."
+  description: "要请求项目的媒体类型。可选值之一：`artist`、`album`、`audiobook`、`playlist`、`podcast`、`track` 或 `radio`。"
   required: true
   type: string
 favorite:
-  description: Only return items that are marked as favorites.
+  description: 仅返回被标记为收藏的项目。
   required: false
   type: boolean
   default: false
 search:
-  description: An optional search string to filter the library items.
+  description: 用于筛选媒体库项目的可选搜索字符串。
   required: false
   type: string
 limit:
-  description: The maximum number of items to return.
+  description: 返回项目的最大数量。
   required: false
   type: integer
   default: 25
 offset:
-  description: The point in the list to start returning items from.
+  description: 列表中开始返回项目的位置。
   required: false
   type: integer
   default: 0
 order_by:
-  description: The field to sort the list by, such as `name`, `year`, or `random`.
+  description: 用于排序列表的字段，例如 `name`、`year` 或 `random`。
   required: false
   type: string
 album_type:
-  description: "When the media type is album, restrict the results to these album types. One or more of: `album`, `single`, `compilation`, `ep`, or `unknown`."
+  description: "当媒体类型为专辑时，将结果限制为这些专辑类型。可选一个或多个：`album`、`single`、`compilation`、`ep` 或 `unknown`。"
   required: false
   type: [string, list]
 album_artists_only:
-  description: When the media type is artist, only return album artists.
+  description: 当媒体类型为艺术家时，仅返回专辑艺术家。
   required: false
   type: boolean
   default: false
 username:
-  description: Retrieve items from the library of this Music Assistant user.
+  description: 从此 Music Assistant 用户的媒体库中检索项目。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns an `items` list with the matching library items, along with the `limit`, `offset`, `order_by`, and `media_type` you requested. Each item includes details such as its name and URI, which you can pass to the [Play media](/actions/music_assistant.play_media/) action.
+此动作返回一个包含匹配媒体库项目的 `items` 列表，以及您请求的 `limit`、`offset`、`order_by` 和 `media_type`。每个项目包含其名称和 URI 等详细信息，您可以将这些信息传递给[播放媒体](/actions/music_assistant.play_media/)动作。
 
-This example starts playback of ten random tracks:
+此示例开始播放十首随机曲目：
 
 {% example %}
 script: |

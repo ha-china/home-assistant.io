@@ -1,8 +1,8 @@
 ---
-title: "Reconnect"
+title: "重新连接"
 action: homematic.reconnect
 domain: homematic
-description: "Reconnects to all Homematic hubs."
+description: "重新连接到所有 Homematic 集线器。"
 related_actions:
   - homematic.set_device_value
   - homematic.set_variable_value
@@ -11,24 +11,24 @@ related_actions:
   - homematic.set_install_mode
 ---
 
-Use this action to reconnect to all your Homematic hubs without restarting Home Assistant. This is useful when your CCU or Homegear has been restarted and Home Assistant stops getting updates from your devices.
+使用此动作（action）可以重新连接到所有 Homematic 集线器，而无需重启 Home Assistant。当您的 CCU 或 Homegear 已重启、Home Assistant 停止从设备接收更新时，此功能非常有用。
 
 {% include actions/ui_header.md %}
 
-To reconnect from an automation or a script:
+要从自动化（automation）或脚本（script）中重新连接：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Homematic: Reconnect**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Homematic: Reconnect**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标（target）。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签（label）。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematic.reconnect`:
+在 YAML 中，此动作引用为 `homematic.reconnect`：
 
 {% example %}
 action: |

@@ -1,13 +1,13 @@
 ---
-description: Instructions on how to set up Brunt Blind Engine within Home Assistant.
+description: 在 Home Assistant 中设置 Brunt Blind Engine 的说明。
 ha_release: 0.75
 ha_domain: brunt
 ---
 
-The **Brunt Blind Engine** {% term integration %} allows one to control Blind Engines by [Brunt](https://www.brunt.co). To use it, you need a Brunt App Account. All Brunt Blind devices registered to your account are automatically added to your Home Assistant with the names given them through the Brunt app.
+**Brunt Blind Engine** {% term integration %} 集成允许您控制 [Brunt](https://www.brunt.co) 的 Blind Engine。要使用它，您需要一个 Brunt App 账户。所有注册到您账户的 Brunt Blind 设备都会自动添加到您的 Home Assistant 中，并使用通过 Brunt 应用为其设置的名称。
 
 {% warning %}
-This integration is not affiliated with Brunt and retrieves data from the endpoints of the mobile application. Use at your own risk.
+此集成与 Brunt 无关联，它从移动应用的端点获取数据。使用风险自负。
 {% endwarning %}
 
 {% include integrations/config_flow.md %}

@@ -1,57 +1,57 @@
 ---
-title: "Shift variable"
+title: "偏移变量"
 action: lcn.var_rel
 domain: lcn
-description: "Shifts the value of a variable, setpoint, or threshold."
+description: "按相对量偏移变量、设定点或阈值的值。"
 related_actions:
   - lcn.var_abs
   - lcn.var_reset
   - lcn.lock_regulator
 ---
 
-This action changes a variable, setpoint, or threshold on an LCN module by a relative amount. Use a positive value to increase and a negative value to decrease the current value.
+此操作按相对量更改 LCN 模块上的变量、设定点或阈值。使用正值增加当前值，使用负值减少当前值。
 
 {% important %}
-Ensure that the LCN module is configured properly to provide access to the defined variable. Otherwise the module might show unexpected behavior or return error messages.
+请确保 LCN 模块已正确配置以提供对所定义变量的访问。否则模块可能会出现意外行为或返回错误消息。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To shift the value of a variable from an automation or a script:
+要从自动化或脚本中偏移变量的值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Shift variable**.
-6. Select the LCN module or group in the **Device** field, choose the **Variable**, and set the shift **Value**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **LCN: 偏移变量**。
+6. 在 **设备** 字段中选择 LCN 模块或分组，选择 **变量**，并设置偏移 **值**。
+7. 选择 **保存**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此操作不支持目标。您需要通过 **设备** 字段选择 LCN 模块或分组。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 要发送命令的 LCN 模块或分组。
   required: true
 Variable:
-  description: The variable, setpoint, or threshold name.
+  description: 变量、设定点或阈值的名称。
   required: true
 Value:
-  description: The shift value.
+  description: 偏移值。
   required: false
 Unit of measurement:
-  description: The unit of the value. Defaults to `native`.
+  description: 值的单位。默认为 `native`。
   required: false
 Reference value:
-  description: "The reference value for setpoints and thresholds. One of: `current`, `prog`."
+  description: "设定点和阈值的参考值。可选：`current`、`prog`。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.var_rel`. A basic example looks like this:
+在 YAML 中，此操作称为 `lcn.var_rel`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -63,39 +63,39 @@ action: |
     unit_of_measurement: "%"
 {% endexample %}
 
-This increases variable 1 of the selected module by 10%.
+这会将所选模块的变量 1 增加 10%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 variable:
   description: >
-    The variable, setpoint, or threshold name. See
-    [Variables and units](/integrations/lcn/#variables-and-units).
+    变量、设定点或阈值的名称。请参阅
+    [变量和单位](/integrations/lcn/#variables-and-units)。
   required: true
   type: string
 value:
   description: >
-    The shift value. If not provided, it is assumed to be 0.
+    偏移值。如果未提供，则假定为 0。
   required: false
   default: 0
   type: integer
 unit_of_measurement:
   description: >
-    The unit of the value. See
-    [Variables and units](/integrations/lcn/#variables-and-units). If not
-    provided, it is assumed to be `native`.
+    值的单位。请参阅
+    [变量和单位](/integrations/lcn/#variables-and-units)。如果未提供，
+    则假定为 `native`。
   required: false
   type: string
 value_reference:
   description: >
-    The reference value for setpoints and thresholds. One of `current` or
-    `prog`.
+    设定点和阈值的参考值。可选 `current` 或
+    `prog`。
   required: false
   default: current
   type: string

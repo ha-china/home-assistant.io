@@ -1,35 +1,35 @@
 ---
-title: "Set away mode"
+title: "设置离家模式"
 action: flo.set_away_mode
 domain: flo
-description: "Puts a Flo by Moen device into away mode."
+description: "将 Flo by Moen 设备设置为离家模式。"
 related_actions:
   - flo.set_home_mode
   - flo.set_sleep_mode
   - flo.run_health_test
 ---
 
-Use this action to put a Flo by Moen device into away mode. In away mode, Flo applies stricter monitoring rules, which is useful when nobody is home.
+使用此操作可将 Flo by Moen 设备设置为离家模式。在离家模式下，Flo 会应用更严格的监控规则，这在无人在家时非常有用。
 
 {% include actions/ui_header.md %}
 
-To set away mode from an automation or a script:
+要在自动化或脚本中设置离家模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Flo device.
-6. From the actions shown for that target, under **Flo**, select **Set away mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您的 Flo 设备。
+6. 在该目标显示的操作中，在 **Flo** 下，选择 **Set away mode**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此操作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `flo.set_away_mode`. A basic example looks like this:
+在 YAML 中，此操作写作 `flo.set_away_mode`。一个基本示例如下：
 
 {% example %}
 action: |

@@ -1,8 +1,8 @@
 ---
-title: "Delete a mealplan"
+title: "删除膳食计划"
 action: mealie.delete_mealplan
 domain: mealie
-description: "Delete an existing meal plan in Mealie."
+description: "删除 Mealie 中已有的膳食计划。"
 related_actions:
   - mealie.set_mealplan
   - mealie.set_random_mealplan
@@ -11,35 +11,35 @@ related_actions:
   - mealie.get_recipes
 ---
 
-Use this action to delete an existing meal plan in Mealie.
+使用此动作删除 Mealie 中已有的膳食计划。
 
 {% include actions/ui_header.md %}
 
-To delete a meal plan from an automation or a script:
+要从自动化或脚本中删除膳食计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mealie: Delete a mealplan**.
-6. Select the **Mealie instance** you want to use, and add the existing meal plan ID you want to delete.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开已有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Mealie: Delete a mealplan**。
+6. 选择要使用的 **Mealie instance**，并添加要删除的已有膳食计划 ID。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You select the Mealie instance instead.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签，而是由您选择 Mealie 实例。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mealie instance:
-  description: The Mealie instance to delete the meal plan on.
+  description: 要在其上删除膳食计划的 Mealie 实例。
 Mealplan ID:
-  description: The meal plan ID to delete.
+  description: 要删除的膳食计划 ID。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mealie.delete_mealplan`. A basic example looks like this:
+在 YAML 中，此动作写作 `mealie.delete_mealplan`。基本示例如下：
 
 {% example %}
 action: |
@@ -49,24 +49,24 @@ action: |
     mealplan_id: AN_EXISTING_MEALPLAN_ID
 {% endexample %}
 
-This deletes the specified meal plan.
+这将删除指定的膳食计划。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The ID of the Mealie config entry to plan the meal on.
+  description: 要在其上规划膳食的 Mealie 配置条目的 ID。
   required: true
   type: string
 mealplan_id:
-  description: The meal plan ID to delete.
+  description: 要删除的膳食计划 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- You can get existing meal plans using the [`mealie.get_mealplan`](/actions/mealie.get_mealplan/) action.
+- 您可以使用 [`mealie.get_mealplan`](/actions/mealie.get_mealplan/) 动作获取已有的膳食计划。
 
 {% include actions/try_it.md %}
 

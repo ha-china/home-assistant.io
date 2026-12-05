@@ -1,46 +1,46 @@
 ---
-title: Fetch message
+title: 获取邮件
 action: imap.fetch
 domain: imap
 response: required
-description: "Fetches the text body and part metadata of an IMAP email message."
+description: "获取 IMAP 邮件消息的文本正文和部分元数据。"
 related_actions:
   - imap.fetch_part
   - imap.seen
   - imap.move
 ---
 
-The **IMAP: Fetch message** action fetches the text body of an email message on your IMAP server and returns metadata about the parts inside the message. Unlike the `imap_content` event, the returned text is not limited in size.
+**IMAP: 获取邮件**动作会获取 IMAP 服务器上一封邮件的文本正文，并返回消息内部各部分的元数据。与 `imap_content` 事件不同，返回的文本不受大小限制。
 
-This action is meant to run after an `imap_content` event, using the entry and the message `uid` from the event data.
+此动作旨在在 `imap_content` 事件之后运行，使用事件数据中的条目和消息 `uid`。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IMAP: Fetch message**.
-6. Select the **Config entry** and provide the message **UID**.
-7. In the **Response variable** field, enter a name to store the data in, such as `message`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始创建新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **IMAP: 获取邮件**。
+6. 选择 **Config entry** 并提供消息的 **UID**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `message`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select the IMAP config entry.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。相反，您需要选择 IMAP 配置条目。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Config entry:
-  description: The IMAP config entry that holds the message.
+  description: 存放该消息的 IMAP 配置条目。
 UID:
-  description: The UID of the message to fetch. You can find it in the message's event data.
+  description: 要获取的消息的 UID。您可以在消息的事件数据中找到它。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `imap.fetch`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `imap.fetch`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -51,35 +51,35 @@ action: |
   response_variable: message
 {% endexample %}
 
-This fetches the message from the triggering event and stores it in the `message` response variable.
+这会从触发事件中获取消息，并将其存储在 `message` 响应变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry:
-  description: The ID of the IMAP config entry that holds the message. In UI mode, you can select the entry from a list. In YAML mode, you find the entry ID.
+  description: 存放该消息的 IMAP 配置条目的 ID。在 UI 模式下，您可以从列表中选择该条目。在 YAML 模式下，您需要找到条目 ID。
   required: true
   type: string
 uid:
-  description: The UID of the message to fetch. You can find it in the message's event data.
+  description: 要获取的消息的 UID。您可以在消息的事件数据中找到它。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains the following fields:
+响应包含以下字段：
 
-- `text`: The plain text version of the fetched email.
-- `subject`: The subject of the fetched email.
-- `sender`: The sender's email address.
-- `uid`: The UID of the message.
-- `parts`: A dictionary with metadata about the available parts in a multipart message. Each key is a part index that you can pass to the [Fetch message part](/actions/imap.fetch_part/) action. Each part includes its `content_type`, `content_transfer_encoding`, and, if set, its `filename`.
-- `date`: The date of the fetched email.
+- `text`：所获取邮件的纯文本版本。
+- `subject`：所获取邮件的主题。
+- `sender`：发件人的电子邮件地址。
+- `uid`：消息的 UID。
+- `parts`：一个字典，包含多部分消息中可用部分的元数据。每个键都是一个部分索引，您可以将其传递给[获取邮件部分](/actions/imap.fetch_part/)动作。每个部分包含其 `content_type`、`content_transfer_encoding`，以及（如果已设置）其 `filename`。
+- `date`：所获取邮件的日期。
 
-An example of the `parts` data for a multipart message looks like this:
+多部分消息的 `parts` 数据示例如下：
 
 ```json
 {

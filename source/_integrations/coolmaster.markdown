@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate CoolMasterNet within Home Assistant.
+description: 如何在 Home Assistant 中集成 CoolMasterNet 的说明。
 ha_release: 0.88
 ha_domain: coolmaster
 ---
 
-The **CoolMasterNet** {% term integration %} lets you control HVAC through [CoolMasterNet](https://coolautomation.com/products/coolmasternet/).
+**CoolMasterNet** {% term integration %} 让您可以通过 [CoolMasterNet](https://coolautomation.com/products/coolmasternet/) 控制 HVAC。
 
 {% include integrations/config_flow.md %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the CoolMasterNet device every 60 seconds.
+该集成每 60 秒{% term polling polls %}一次 CoolMasterNet 设备。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

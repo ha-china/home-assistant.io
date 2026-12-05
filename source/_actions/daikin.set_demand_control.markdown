@@ -1,45 +1,45 @@
 ---
-title: "Set demand control"
+title: "设置需求控制"
 action: daikin.set_demand_control
 domain: daikin
 since: "2026.11"
-description: "Limit the maximum power of the unit to a percentage of its nominal power."
+description: "将设备的最大功率限制为其标称功率的百分比。"
 ---
 
-Use this action to limit the unit's maximum power to a percentage of its nominal power, for example, to reduce power consumption during peak electricity price periods. Not all Daikin units support demand control. On units that don't, the action returns an error. It is only available on units that support demand control.
+使用此动作将设备的最大功率限制为其标称功率的百分比，例如在电价高峰时段降低功耗。并非所有 Daikin 设备都支持需求控制。在不支持的设备上，该动作会返回错误。此动作仅适用于支持需求控制的设备。
 
 {% include actions/ui_header.md %}
 
-To set a demand control from an automation or a script:
+要从自动化或脚本中设置需求控制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Under **By type**, select the **Set demand control** {% term action %} under the **Daikin AC** {% term integration %}.
-6. Select the **Device**, set **Enable**, and configure **Maximum power** and **Mode** as needed.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在 **按类型** 下，选择 **Daikin AC** {% term integration %} 下的 **设置需求控制** {% term action %}。
+6. 选择 **设备**，设置 **启用**，并根据需要配置 **最大功率** 和 **模式**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The Daikin {% term device %} to limit
+  description: 要限制的 Daikin {% term device %}
   required: true
 Enable:
-  description: Whether demand control should be enabled.
+  description: 是否应启用需求控制。
   required: true
 Maximum power:
-  description: Maximum power as a percentage of the unit's nominal power, from 40 to 100. Defaults to 100. Only used when **Enable** is on and **Mode** is **Manual**.
+  description: 最大功率，以设备标称功率的百分比表示，范围为 40 到 100。默认为 100。仅在 **启用** 打开且 **模式** 为 **手动** 时使用。
   required: false
 Mode:
-  description: "The demand control mode. Select **Manual** or **Auto**. Defaults to **Manual**. In **Auto** mode, the unit manages the limit, and **Maximum power** is not applied."
+  description: "需求控制模式。选择 **手动** 或 **自动**。默认为 **手动**。在 **自动** 模式下，设备自行管理限制，**最大功率** 不会生效。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `daikin.set_demand_control`. A basic example looks like this:
+在 YAML 中，此动作引用为 `daikin.set_demand_control`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,57 +50,57 @@ action: |
     max_pow: 40
 {% endexample %}
 
-This sets the {% term device %} `17159993ce512ff1794b6c1abc6f3df3` demand control to 40% of the nominal power. The easiest way to get the device ID is to create the action in the UI first. Then, on the action, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**.
+这会将 {% term device %} `17159993ce512ff1794b6c1abc6f3df3` 的需求控制设置为标称功率的 40%。获取设备 ID 最简单的方法是先在 UI 中创建该动作，然后在动作上选择 **菜单** {% icon "mdi:dots-vertical" %} > **以 YAML 编辑**。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Daikin {% term device %} to limit
+  description: 要限制的 Daikin {% term device %}
   required: true
   type: string
 en_demand:
-  description: Whether demand control should be enabled.
+  description: 是否应启用需求控制。
   required: true
   type: boolean
 max_pow:
-  description: Maximum power as a percentage of the unit's nominal power, from 40 to 100. Only used when `en_demand` is `true` and `mode` is `manual`.
+  description: 最大功率，以设备标称功率的百分比表示，范围为 40 到 100。仅在 `en_demand` 为 `true` 且 `mode` 为 `manual` 时使用。
   type: integer
   required: false
   default: 100
 mode:
-  description: "The demand control mode. Choose `manual` or `auto`. In `auto` mode, the unit manages the limit and `max_pow` is not applied."
+  description: "需求控制模式。选择 `manual` 或 `auto`。在 `auto` 模式下，设备自行管理限制，`max_pow` 不会生效。"
   type: string
   required: false
   default: manual
 
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action works with Daikin climate devices.
-- If multiple indoor units are connected to an outdoor unit, the outdoor unit automatically selects the least restrictive demand setting. For example, if one indoor unit is set to an 80% capacity limit and the other to a 50% capacity limit, the outdoor unit will operate at a maximum capacity of 80%.
+- 此动作适用于 Daikin 气候设备。
+- 如果多台室内机连接到一台室外机，室外机会自动选择限制最宽松的需求设置。例如，如果一台室内机设置为 80% 的容量限制，另一台设置为 50% 的容量限制，室外机将以最大 80% 的容量运行。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Limit the maximum power of the unit during high-rate electricity periods
+### 自动化：在高电价时段限制设备的最大功率
 
-This example assumes that `binary_sensor.electricity_high_rate` already exists and turns on during high-rate periods. Replace it with the entity provided by your electricity-rate integration or one you created separately.
+此示例假设 `binary_sensor.electricity_high_rate` 已存在，并在高电价时段开启。请将其替换为您的电价集成提供的实体，或您单独创建的实体。
 
-- **Trigger**: State
-  - **Entity**: High-rate signal (`binary_sensor.electricity_high_rate`)
-  - **To**: On or Off
-- **Action**: If-then
-  - **If**: High-rate signal is on
-  - **Then**: Set demand control
-    - **Device**: Daikin unit
-    - **Enable**: On
-    - **Maximum power**: 40%
-  - **Else**: Set demand control
-    - **Device**: Daikin unit
-    - **Enable**: Off
+- **触发器**：状态
+  - **实体**：高电价信号（`binary_sensor.electricity_high_rate`）
+  - **到**：开或关
+- **动作**：如果-则
+  - **如果**：高电价信号为开
+  - **则**：设置需求控制
+    - **设备**：Daikin 设备
+    - **启用**：开
+    - **最大功率**：40%
+  - **否则**：设置需求控制
+    - **设备**：Daikin 设备
+    - **启用**：关
 
 {% details "Show example YAML" %}
 
@@ -133,20 +133,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Limit the maximum power of the unit during the night
+### 自动化：在夜间限制设备的最大功率
 
-- **Trigger**: State
-  - **Entity**: Sun (`sun.sun`)
-  - **To**: Below horizon or Above horizon
-- **Action**: If-then
-  - **If**: Sun is below the horizon
-  - **Then**: Set demand control
-    - **Device**: Daikin unit
-    - **Enable**: On
-    - **Maximum power**: 60%
-  - **Else**: Set demand control
-    - **Device**: Daikin unit
-    - **Enable**: Off
+- **触发器**：状态
+  - **实体**：太阳（`sun.sun`）
+  - **到**：地平线以下或地平线以上
+- **动作**：如果-则
+  - **如果**：太阳位于地平线以下
+  - **则**：设置需求控制
+    - **设备**：Daikin 设备
+    - **启用**：开
+    - **最大功率**：60%
+  - **否则**：设置需求控制
+    - **设备**：Daikin 设备
+    - **启用**：关
 
 {% details "Show example YAML" %}
 

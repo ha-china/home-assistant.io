@@ -1,8 +1,8 @@
 ---
-title: "Set cover position"
+title: "设置卷帘位置"
 action: cover.set_cover_position
 domain: cover
-description: "Moves a cover to a specific position."
+description: "将卷帘移动到指定位置。"
 related_actions:
   - cover.open_cover
   - cover.close_cover
@@ -10,35 +10,35 @@ related_actions:
   - cover.toggle
 ---
 
-Use this action to move a cover to a specific position, for example to open a blind halfway.
+使用此操作将卷帘（cover）移动到指定位置，例如将百叶窗打开一半。
 
 {% include actions/ui_header.md %}
 
-To set a cover position from an automation or a script:
+要在自动化或脚本中设置卷帘位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to move.
-6. From the actions shown for that target, select **Set cover position**.
-7. Set the **Position** you want to apply.
-8. _Optional_: Set the **Speed** if your cover supports multiple speeds.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要移动的卷帘。
+6. 在该目标显示的动作中，选择 **设置卷帘位置**。
+7. 设置您要应用的 **位置**。
+8. _可选_：如果您的卷帘支持多种速度，请设置 **速度**。
+9. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Position:
-  description: The target position as a percentage, from 0 (closed) to 100 (open).
+  description: 目标位置，以百分比表示，从 0（关闭）到 100（打开）。
 Speed:
-  description: The speed at which to move the cover. This option only appears if your cover supports it, and the available speeds are listed in the `supported_speeds` attribute of the cover entity.
+  description: 移动卷帘的速度。仅当您的卷帘支持此选项时才会显示，可用速度列在卷帘实体的 `supported_speeds` 属性中。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.set_cover_position`. A basic example looks like this:
+在 YAML 中，此操作写作 `cover.set_cover_position`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,9 +49,9 @@ action: |
     position: 50
 {% endexample %}
 
-This moves `cover.living_room_blind` to the halfway position.
+这会将 `cover.living_room_blind` 移动到半开位置。
 
-If your cover supports multiple speeds, you can set the speed in the `data` section:
+如果您的卷帘支持多种速度，可以在 `data` 部分设置速度：
 
 {% example %}
 action: |
@@ -63,39 +63,39 @@ action: |
     speed: "fast"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 position:
-  description: The target position as a percentage, from 0 (closed) to 100 (open).
+  description: 目标位置，以百分比表示，从 0（关闭）到 100（打开）。
   required: true
   type: integer
 speed:
-  description: The speed at which to move the cover. Use one of the values listed in the `supported_speeds` attribute of the cover entity. Only use this if your cover supports it.
+  description: 移动卷帘的速度。使用卷帘实体 `supported_speeds` 属性中列出的值之一。仅当您的卷帘支持时才使用此选项。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with cover entities that support setting a position.
+- 此操作仅适用于支持设置位置的卷帘实体。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set a blind to half open in the morning
+### 自动化：早晨将百叶窗设置为半开
 
-Move a cover to a specific position at a set time.
+在设定的时间将卷帘移动到指定位置。
 
-- **Trigger**: Time: 07:15
-- **Action**: Set cover position
-  - **Target**: Living room blind
-  - **Position**: 50
+- **触发器**：时间：07:15
+- **动作**：设置卷帘位置
+  - **目标**：客厅百叶窗
+  - **位置**：50
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate threshold Bayesian sensors into Home Assistant.
+description: 将阈值贝叶斯（Bayesian）传感器集成到 Home Assistant 的说明。
 ha_release: 0.53
 ha_domain: bayesian
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-A **Bayesian** sensor is a virtual binary sensor that determines its state by combining the states of other sensors using probability.
+**贝叶斯（Bayesian）**传感器是一种虚拟二进制传感器，它通过结合其他传感器的状态并使用概率来确定自身状态。
 
-This approach enables the detection of complex events that are not directly or easily measurable, such as cooking, showering, being in bed, or starting a morning routine. Additionally, it can improve confidence and reliability in measurable events where sensors may be unreliable, such as some presence detectors.
+这种方法能够检测那些无法直接或轻松测量的事件，例如做饭、洗澡、躺在床上或开始晨间例行事务。此外，它还可以提高某些可能不可靠的传感器（例如一些存在检测器）所测事件的可信度和可靠性。
 
-Bayesian works by applying [Bayes' rule](https://en.wikipedia.org/wiki/Bayes%27_theorem). It estimates the likelihood that a specific event is occurring based on the combination of a baseline probability - known as a 'prior' - and the states of 'observed' sensors and. When the calculated probability - known as a 'posterior' - exceeds the defined `probability_threshold`, the `bayesian` sensor will turn `on`; otherwise, it will be `off`.
+贝叶斯的工作原理是应用[贝叶斯定理](https://en.wikipedia.org/wiki/Bayes%27_theorem)。它基于一个基准概率（称为“先验”概率）与“被观测”传感器状态的组合，来估计特定事件正在发生的可能性。当计算出的概率（称为“后验”概率）超过定义的 `probability_threshold` 时，`bayesian` 传感器将变为 `on`；否则为 `off`。
 
-Both UI and YAML setups are supported, importantly YAML uses probabilities of `0` to `1` whereas the UI uses percentages, `0` to `100`.
+同时支持 UI 和 YAML 两种配置方式，需要注意的是，YAML 使用 `0` 到 `1` 的概率值，而 UI 使用百分比，即 `0` 到 `100`。
 
 {% include integrations/config_flow.md %}
 
-Once you have created a Bayesian helper, you can add and edit 'observations' here:
+创建贝叶斯辅助元素（helper）后，您可以在此处添加和编辑“观测”（observations）：
 {% my integration badge domain="bayesian" %}
 
-To configure a YAML Bayesian sensor, add an entry using the following structure to your {% term "`configuration.yaml`" %} file.
+要通过 YAML 配置贝叶斯传感器，请按照以下结构在您的 {% term "`configuration.yaml`" %} 文件中添加条目。
  {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -41,92 +41,91 @@ binary_sensor:
 {% configuration %}
 prior:
   description: >
-     The baseline probability of the event (0 to 1). At any given time
-     (if you knew nothing of the 'observations') how likely is this event to be occurring?
+     事件的基准概率（0 到 1）。在任何给定时刻（如果您对“观测”一无所知），该事件发生的可能性有多大？
   required: true
   type: float
 probability_threshold:
   description: >
-    The posterior probability at which the sensor should trigger to `on`.
-    use higher values to reduce false positives (and increase false negatives)
-    Note: If the threshold is higher than the `prior`, then the default state will be `off`
+    触发传感器变为 `on` 的后验概率阈值。
+    使用较高的值可以减少误报（但会增加漏报）。
+    注意：如果该阈值高于 `prior`，则默认状态将为 `off`
   required: false
   type: float
   default: 0.5
 name:
-  description: Name of the sensor to use in the frontend.
+  description: 在前端显示的传感器名称。
   required: false
   type: string
   default: Bayesian Binary Sensor
 unique_id:
-  description: An ID that uniquely identifies this Bayesian entity. If two entities have the same unique ID, Home Assistant will raise an exception.
+  description: 唯一标识此贝叶斯实体的 ID。如果两个实体具有相同的唯一 ID，Home Assistant 将抛出异常。
   required: false
   type: string
 device_class:
-  description: Sets the [class of the device](/integrations/binary_sensor/#device-class), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备类别](/integrations/binary_sensor/#device-class)，从而改变前端显示的设备状态和图标。
   required: false
   type: string
 observations:
-  description: The observations which should influence the probability that the given event is occurring.
+  description: 应影响给定事件发生概率的观测。
   required: true
   type: list
   keys:
     platform:
       description: >
-        The supported platforms are `state`, `numeric_state`, and `template`.
-        They are modeled after their corresponding triggers for automations,
-        requiring `to_state` (for `state`), `below` and/or `above` (for `numeric_state`) and `value_template` (for `template`).
+        支持的平台有 `state`、`numeric_state` 和 `template`。
+        它们仿照自动化中对应的触发器建模，
+        分别需要 `to_state`（用于 `state`）、`below` 和/或 `above`（用于 `numeric_state`）以及 `value_template`（用于 `template`）。
       required: true
       type: string
     entity_id:
-      description: Name of the entity to monitor. Required for `state` and `numeric_state`.
+      description: 要监控的实体名称。`state` 和 `numeric_state` 必需。
       required: false
       type: string
     to_state:
-      description: The entity state that defines the observation. Required (for `state`).
+      description: 定义观测的实体状态。（`state`）必需。
       required: false
       type: string
     value_template:
-      description: Defines the template to be used, should evaluate to `True` or `False`. Required for `template`.
+      description: 定义要使用的模板，其结果应为 `True` 或 `False`。`template` 必需。
       required: false
       type: template
     prob_given_true:
       description: >
-        Assuming the Bayesian binary_sensor is `on`, the probability that the entity state is occurring.
+        假设贝叶斯 binary_sensor 为 `on`，该实体状态出现的概率。
       required: true
       type: float
     prob_given_false:
-      description: Assuming the Bayesian binary_sensor is `off`, the probability that the entity state is occurring.
+      description: 假设贝叶斯 binary_sensor 为 `off`，该实体状态出现的概率。
       required: true
       type: float
 {% endconfiguration %}
 
-## Theory
+## 理论
 
-A fundamental concept in Bayes' Rule is the distinction between the probability of an *event given an observation* and the probability of an *observation given an event*. These two probabilities are not interchangeable and must be considered separately. While they may be similar in some cases — for example, when motion sensors are accurate, the probability that someone is in the room *given* that motion is detected is often close to the probability that motion is detected *given* someone is in the room.
+贝叶斯定理中的一个基本概念是区分“给定观测时事件发生的概率”与“给定事件时观测出现的概率”。这两个概率不可互换，必须分别考虑。虽然它们在某些情况下可能相似——例如，当运动传感器很准确时，*给定*检测到运动时房间里有人存在的概率，通常接近*给定*房间里有人时检测到运动的概率。
 
-Now consider the above, but in a home that has cats. The probability that the room is human-occupied *given* that motion detected may be quite low (for example, 20%, p=0.2) if the room is popular with the cats. However, the probability that motion is detected *given* that it is occupied by a human is high (for example, 95%, p = 0.95) if our motion sensor is accurate. Said succinctly, not all motion is human, but all humans move.
+现在考虑上述情况，但假设家里养了猫。如果这个房间很受猫的欢迎，那么*给定*检测到运动时房间有人存在的概率可能相当低（例如 20%，p=0.2）。然而，如果我们的运动传感器很准确，*给定*房间有人时检测到运动的概率则很高（例如 95%，p = 0.95）。简而言之，并非所有运动都来自人，但所有人都会动。
 
-When configuring these conditional probabilities, define the probability of the sensor observation (for example, motion detected) *given* the thing you are trying to estimate (for example, human-occupancy of the room).
+在配置这些条件概率时，请定义*给定*您想要估计的对象（例如房间内有人）时传感器观测（例如检测到运动）的概率。
 
-## Estimating probabilities
+## 估算概率
 
-1. Avoid `0` and `1`; these will mess with the odds and are rarely true—sensors fail.
-2. When using `0.99` and `0.001`, the number of `9`s and `0`s matters.
-3. Most probabilities will be time-based - the fraction of time something is true is also the probability it will be true.
-4. Use your Home Assistant history to help estimate the probabilities.
-   - **Probability when Bayesian sensor `on`** (`prob_given_true:`) - Select the sensor in question over a time range when you think the `bayesian` sensor should have been `on`. `prob_given_true:` is the fraction of the time the sensor was in `to_state:`.
-   - **Probability when Bayesian sensor `off`** (`prob_given_false:`) - Select the sensor in question over a time range when you think the `bayesian` sensor should have been `off`. `prob_given_false:` is the fraction of the time the sensor was in `to_state:`.
-5. Don't work backwards by tweaking `prob_given_true:` and `prob_given_false:` to force desired outcomes; use guideline #4 to estimate probabilities as accurately as possible. If the behavior still isn’t as expected, consider adding more sensors or see #6.
-6. If your Bayesian sensor ends up triggering `on` too easily, re-check that the probabilities make sense, then consider increasing `probability_threshold:` and vice versa.
+1. 避免 `0` 和 `1`；这些值会扰乱几率，而且很少是真实的——传感器会出错。
+2. 使用 `0.99` 和 `0.001` 时，`9` 和 `0` 的个数很重要。
+3. 大多数概率都是基于时间的——某事为真的时间比例也是它为真的概率。
+4. 利用您的 Home Assistant 历史记录来帮助估算概率。
+   - **贝叶斯传感器为 `on` 时的概率**（`prob_given_true:`）——在您认为 `bayesian` 传感器本应为 `on` 的时间范围内选择相关传感器。`prob_given_true:` 就是该传感器处于 `to_state:` 状态的时间比例。
+   - **贝叶斯传感器为 `off` 时的概率**（`prob_given_false:`）——在您认为 `bayesian` 传感器本应为 `off` 的时间范围内选择相关传感器。`prob_given_false:` 就是该传感器处于 `to_state:` 状态的时间比例。
+5. 不要通过反复调整 `prob_given_true:` 和 `prob_given_false:` 来反向强行得到期望的结果；请使用准则 #4 尽可能准确地估算概率。如果行为仍不符合预期，请考虑添加更多传感器或参见 #6。
+6. 如果您的贝叶斯传感器最终太容易触发为 `on`，请重新检查概率是否合理，然后考虑提高 `probability_threshold:`，反之亦然。
 
-## Full examples
+## 完整示例
 
-These are several worked examples which you may find helpful for each of the observation types. While these are YAML examples, UI configurations work in the same way, except that probabilities are expressed in percentages.
+以下是针对每种观测类型的几个完整示例，可能会对您有所帮助。虽然这些是 YAML 示例，但 UI 配置的工作方式相同，只是概率以百分比表示。
 
 ### State
 
-The following is an example that only uses observations which test for exact matches of the `state` of entities.
+以下示例仅使用测试实体 `state` 是否完全匹配的观测。
 
 ```yaml
 # Example configuration.yaml entry
@@ -166,8 +165,8 @@ binary_sensor:
 
 ### Numeric State
 
-Next up is an example which uses the `numeric_state` - testing if the state of a numeric entity falls within a specified range,
-as seen in the configuration it requires `below` and/or `above` instead of `to_state`.
+接下来是一个使用 `numeric_state` 的示例——测试数值实体的状态是否落在指定范围内，
+如配置所示，它需要 `below` 和/或 `above` 而不是 `to_state`。
 
 ```yaml
 # Example configuration.yaml entry
@@ -186,7 +185,7 @@ binary_sensor:
 
 ### Template
 
-Here's an example for `template` observations, as seen in the configuration it requires `value_template`. This template will evaluate to true if the device tracker `device_tracker.paulus` has not been seen in the last 5 minutes.
+以下是一个 `template` 观测的示例，如配置所示，它需要 `value_template`。如果设备追踪器 `device_tracker.paulus` 在过去 5 分钟内未被检测到，则此模板的结果将为 true。
 
 
 ```yaml
@@ -206,13 +205,13 @@ binary_sensor:
 ```
 
 
-### Multiple state and numeric entries per entity
+### 每个实体的多个 state 和数值条目
 
-Lastly, an example illustrates how to configure Bayesian when there are more than two states of interest and several possible numeric ranges. When an entity can hold more than 2 values of interest (numeric ranges or states), then you may wish to specify probabilities for each possible value. Once you have specified more than one, Bayesian cannot infer anything about states or numeric values that are unspecified, like it usually does, so it is recommended that all possible values are included. As above, the `prob_given_true`s of all the possible states should sum to 1, as should the `prob_given_false`s. If a value that has not been specified is observed, then the observation will be ignored as it would be if the entity were `UNKNOWN` or `UNAVAILABLE`.
+最后，这个示例说明了当存在两个以上关注状态以及多个可能的数值范围时如何配置贝叶斯。当一个实体可以持有超过 2 个关注值（数值范围或状态）时，您可能希望为每个可能的值指定概率。一旦您指定了多个值，贝叶斯就无法像通常那样对未指定的状态或数值进行任何推断，因此建议包含所有可能的值。如上所述，所有可能状态的 `prob_given_true` 之和应为 1，`prob_given_false` 之和也应为 1。如果观测到未指定的值，则该观测将被忽略，就像实体处于 `UNKNOWN` 或 `UNAVAILABLE` 状态时一样。
 
-When multiple ranges are defined for the same entity, `below` is inclusive (≤) for any range that specifies it. For a single range, `above` and `below` remain exclusive.
+当为同一实体定义多个范围时，对于任何指定了 `below` 的范围，`below` 是包含边界（≤）的。对于单个范围，`above` 和 `below` 仍为不包含边界。
 
-This is an example sensor that can detect if the bins have been left on the side of the road and need to be brought closer to the house. It combines a theoretical presence sensor that gives a numeric signal strength and an API sensor from local government that can have 3 possible states: `due` when collection is due in the next 24 hours, `collected` when collection has happened in the last 24 hours, and `not_due` at other times.
+以下示例传感器可以检测垃圾桶是否被留在了路边，需要移到离房子更近的地方。它结合了一个理论上的存在传感器（提供数值信号强度）和一个来自地方政府的 API 传感器，后者可以有 3 种可能的状态：`due` 表示接下来 24 小时内将进行收集，`collected` 表示过去 24 小时内已完成收集，`not_due` 表示其他时间。
 
 ```yaml
 # Example configuration.yaml entry

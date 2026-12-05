@@ -1,31 +1,31 @@
 ---
-description: Instructions on how to set up the Electric Kiwi service in Home Assistant.
+description: 在 Home Assistant 中设置 Electric Kiwi 服务的说明。
 ha_release: '2023.8'
 ha_domain: electric_kiwi
 ---
 
-[Electric Kiwi](https://www.electrickiwi.co.nz/) is an independent power and broadband company in New Zealand, offering variable rates for peak, shoulder, and off-peak pricing with a selectable hour of free power. 
+[Electric Kiwi](https://www.electrickiwi.co.nz/) 是新西兰一家独立的电力和宽带公司，提供高峰、平段和低谷的可变电价，并可选择一小时免费用电。
 
-This integration uses the official [Electric Kiwi API](https://developer.electrickiwi.co.nz) to provide account information, including balances and savings, and to show and select your hour of free power.
+此集成使用官方的 [Electric Kiwi API](https://developer.electrickiwi.co.nz) 提供账户信息，包括余额和节省金额，并显示和选择您的免费用电时段。
 
 {% include integrations/config_flow.md %}
 
 {% note %}
-The configuration uses `client_id` and `client_secret` provided to Home Assistant, so all you need to do is install the integration and authenticate using your account credentials. 
+配置使用提供给 Home Assistant 的 `client_id` 和 `client_secret`，因此您只需安装该集成并使用您的账户凭据进行身份验证即可。
 {% endnote %}
 
 
-## Supported functionality
+## 支持的功能
 
-The integration provides `sensor` entities with account balances, billing, and hour of free power start and end time. It also provides a `select` entity to change the hour of free power.
+该集成提供包含账户余额、账单以及免费用电时段开始和结束时间的 `sensor` 实体。它还提供一个 `select` 实体，用于更改免费用电时段。
 
-## Use cases
+## 使用场景
 
-This integration can be used as part of an automation, for example, to turn on/off appliances automatically.
+此集成可以用作自动化的一部分，例如自动开启/关闭电器。
 
-## Example automations
+## 自动化示例
 
-{% details "Run the heat pump during the hour of free power" %}
+{% details "在免费用电时段运行热泵" %}
 
 ```yaml
 alias: "Turn on expensive heat pump"
@@ -54,12 +54,12 @@ actions:
 ```
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} Electric Kiwi every 20 minutes for your hour of free power, and every 6 hours for your account balances.
+该集成每 20 分钟{% term polling 轮询 %}一次 Electric Kiwi 以获取您的免费用电时段，每 6 小时获取一次您的账户余额。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,37 +1,34 @@
 blueprint:
-  name: Keep a Monzo account at a target balance
+  name: 将 Monzo 账户余额保持在目标值
   description: >
-    Move money between a Monzo account and one of its pots to keep the account
-    at a chosen balance. The automation runs when the account balance changes
-    and every 15 minutes as a fallback.
+    在 Monzo 账户与其某个储蓄罐之间转移资金，使账户余额保持在所选的目标值。
+    该自动化会在账户余额变化时运行，并每 15 分钟作为兜底运行一次。
   domain: automation
   author: Jake Martin
   homeassistant:
     min_version: 2026.9.0
   input:
     account:
-      name: Monzo account
-      description: The account to keep at the target balance.
+      name: Monzo 账户
+      description: 要保持目标余额的账户。
       selector:
         device:
           filter:
             - integration: monzo
               model: Account
     pot:
-      name: Monzo pot
+      name: Monzo 储蓄罐
       description: >
-        The pot to move money to and from. It must belong to the selected
-        account and Monzo connection.
+        用于存入和取出资金的储蓄罐。它必须属于所选的账户和 Monzo 连接。
       selector:
         device:
           filter:
             - integration: monzo
               model: Pot
     account_balance:
-      name: Account balance sensor
+      name: 账户余额传感器
       description: >
-        Select the sensor named Balance for the selected account, not Total
-        balance or Spent today.
+        为所选账户选择名为 Balance 的传感器，而不是 Total balance 或 Spent today。
       selector:
         entity:
           filter:
@@ -42,8 +39,8 @@ blueprint:
                 integration: monzo
                 model: Account
     pot_balance:
-      name: Pot balance sensor
-      description: Select the Balance sensor for the selected pot.
+      name: 储蓄罐余额传感器
+      description: 为所选储蓄罐选择 Balance 传感器。
       selector:
         entity:
           filter:
@@ -54,8 +51,8 @@ blueprint:
                 integration: monzo
                 model: Pot
     target_balance:
-      name: Target balance
-      description: The balance to keep in the account, in its currency.
+      name: 目标余额
+      description: 要在账户中保持的余额，以其货币为单位。
       default: 1000
       selector:
         number:

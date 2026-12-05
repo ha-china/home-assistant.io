@@ -1,38 +1,38 @@
 ---
-title: "Toggle chime"
+title: "切换提示音"
 action: alarmdecoder.alarm_toggle_chime
 domain: alarmdecoder
-description: "Toggles the chime on an AlarmDecoder alarm panel."
+description: "切换 AlarmDecoder 报警面板上的提示音。"
 related_actions:
   - alarmdecoder.alarm_keypress
 ---
 
-Use this action to send the toggle chime command to your AlarmDecoder alarm panel, switching the chime on or off.
+使用此操作向您的 AlarmDecoder 报警面板发送切换提示音命令，从而开启或关闭提示音。
 
 {% include actions/ui_header.md %}
 
-To toggle the chime from an automation or a script:
+要从自动化或脚本中切换提示音：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the alarm panel you want to toggle the chime on.
-6. From the actions shown for that target, select **Toggle chime**.
-7. Enter the **Code** to toggle the chime with.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要切换提示音的报警面板。
+6. 在该目标显示的动作中，选择 **Toggle chime**。
+7. 输入用于切换提示音的 **Code**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Code:
-  description: The code to toggle the alarm control panel chime with.
+  description: 用于切换报警控制面板提示音的代码。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alarmdecoder.alarm_toggle_chime`. A basic example looks like this:
+在 YAML 中，此操作引用为 `alarmdecoder.alarm_toggle_chime`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,13 +43,13 @@ action: |
     code: "1234"
 {% endexample %}
 
-This toggles the chime on the alarm panel.
+这将切换报警面板上的提示音。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
-  description: The code to toggle the alarm control panel chime with.
+  description: 用于切换报警控制面板提示音的代码。
   required: true
   type: string
 {% endoptions_yaml %}

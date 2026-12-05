@@ -1,155 +1,155 @@
 ---
-description: Instructions on how to integrate your Fumis-based pellet stove with Home Assistant.
+description: 介绍如何将基于 Fumis 的颗粒燃料炉与 Home Assistant 集成的说明。
 ha_release: 2026.5
 ha_domain: fumis
 ---
 
-The **Fumis** {% term integration %} connects your pellet stove to Home Assistant through the Fumis online service. Fumis, by [ATech Electronics](https://www.atech.si/) in Slovenia, makes the combustion controllers found in pellet stoves from many different manufacturers. The Fumis WiRCU Wi-Fi module connects your stove to the internet, making it possible to monitor and control your stove from anywhere.
+**Fumis** {% term integration %} 通过 Fumis 在线服务将您的颗粒燃料炉连接到 Home Assistant。Fumis 由斯洛文尼亚的 [ATech Electronics](https://www.atech.si/) 制造，是许多不同制造商的颗粒燃料炉中所使用的燃烧控制器。Fumis WiRCU Wi-Fi 模块将您的炉子连接到互联网，使您可以从任何地方监控和控制炉子。
 
-With this integration, you can keep an eye on your room temperature, set a comfortable target temperature, and turn your stove on or off right from your Home Assistant dashboard. Imagine coming home on a cold winter evening to a warm and cozy living room, with your pellet stove already running at just the right temperature. Or waking up on a chilly morning to a home that's been warmed up for you.
+通过此集成，您可以随时关注室温、设置舒适的目标温度，并直接从 Home Assistant 仪表盘打开或关闭炉子。想象一下，在寒冷的冬夜回到家，客厅温暖舒适，颗粒燃料炉已经以恰到好处的温度运行。或者在寒冷的清晨醒来，家里已经为您预热好了。
 
-By including your stove in your automations, you can create a personalized heating schedule that fits your daily routine. Smart heating helps you reduce pellet consumption by only burning when you actually need the warmth, which saves you money on fuel and is better for the environment. Or simply enjoy the peace of mind that comes from knowing your stove turns off automatically when everyone goes to bed or has left the home.
+通过将炉子纳入您的自动化中，您可以创建符合日常作息的个性化供暖计划。智能供暖只在您真正需要温暖时才燃烧，帮助您减少颗粒燃料消耗，既节省燃料费用，又更加环保。或者，您也可以安心地知道，当所有人都上床睡觉或离家后，炉子会自动关闭。
 
-## Supported devices
+## 支持的设备
 
-Any pellet stove, pellet boiler, or hybrid wood and pellet stove equipped with a Fumis WiRCU Wi-Fi module is expected to work with this integration. The integration has been designed to work with the following brands and models:
+任何配备 Fumis WiRCU Wi-Fi 模块的颗粒燃料炉、颗粒燃料锅炉或木柴与颗粒燃料混合炉，预计都可以与此集成配合使用。该集成设计用于以下品牌和型号：
 
 - [Austroflamm](https://www.austroflamm.com/en)
-  - [Clou Duo](https://www.austroflamm.com/en/our-stoves/hybrid-stoves/clou-duo-170) (hybrid wood and pellet stove)
-  - [MO DUO](https://www.austroflamm.com/en/our-stoves/hybrid-stoves/mo-duo-pellet-67666) (hybrid wood and pellet stove)
-  - Polly 2.0 (pellet stove)
+  - [Clou Duo](https://www.austroflamm.com/en/our-stoves/hybrid-stoves/clou-duo-170)（木柴与颗粒燃料混合炉）
+  - [MO DUO](https://www.austroflamm.com/en/our-stoves/hybrid-stoves/mo-duo-pellet-67666)（木柴与颗粒燃料混合炉）
+  - Polly 2.0（颗粒燃料炉）
 - [EcoSpar](https://ecospar.com.mk/)
-  - [Auriga](https://ecospar.com.mk/product/aurega/) (pellet boiler)
-  - Solara (pellet stove)
-  - Tukana (pellet stove)
-  - Karina (pellet stove)
-  - Nova (pellet boiler)
+  - [Auriga](https://ecospar.com.mk/product/aurega/)（颗粒燃料锅炉）
+  - Solara（颗粒燃料炉）
+  - Tukana（颗粒燃料炉）
+  - Karina（颗粒燃料炉）
+  - Nova（颗粒燃料锅炉）
 - [HAAS+SOHN](https://www.haassohn.com/)
 - [Heta](https://hetaheating.com/)
-  - Scan-Line Green 200 (pellet stove)
+  - Scan-Line Green 200（颗粒燃料炉）
 
-If your stove has a Fumis WiRCU module but is not listed here, it is still likely to work. You can identify the WiRCU module by the label on the device, which shows a MAC address and PIN code.
+如果您的炉子配有 Fumis WiRCU 模块但未在此列出，它仍然很可能可以使用。您可以通过设备上的标签识别 WiRCU 模块，标签上显示有 MAC 地址和 PIN 码。
 
-## Unsupported devices
+## 不支持的设备
 
-Stoves that use a Fumis Alpha controller without the WiRCU Wi-Fi module are not supported by this integration. These stoves connect through a serial interface and do not use the Fumis online service. Brands that commonly use this serial connection include Palazzetti, Jotul, TurboFonte, Godin, Fonte Flamme, and Invicta.
+使用不带 WiRCU Wi-Fi 模块的 Fumis Alpha 控制器的炉子不受此集成支持。这些炉子通过串行接口连接，不使用 Fumis 在线服务。通常使用这种串行连接的品牌包括 Palazzetti、Jotul、TurboFonte、Godin、Fonte Flamme 和 Invicta。
 
-## Prerequisites
+## 前提条件
 
-To set up this integration, you need a pellet stove with a Fumis WiRCU Wi-Fi module.
+要设置此集成，您需要一台配备 Fumis WiRCU Wi-Fi 模块的颗粒燃料炉。
 
-1. Make sure the WiRCU module is connected to your home Wi-Fi network. If you haven't set this up yet, follow the instructions included with the module.
-2. Locate the **MAC address** and **PIN code** on the label of your WiRCU module. The MAC address is a unique code of letters and numbers that identifies your stove. You will need both during setup.
+1. 确保 WiRCU 模块已连接到您的家庭 Wi-Fi 网络。如果您尚未设置，请按照模块随附的说明操作。
+2. 在 WiRCU 模块的标签上找到 **MAC 地址**和 **PIN 码**。MAC 地址是标识您炉子的唯一字母和数字代码。设置过程中您将需要这两项信息。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 MAC address:
-    description: "You can find the MAC address on the label of the Fumis WiRCU Wi-Fi module connected to your stove."
+    description: "您可以在连接到炉子的 Fumis WiRCU Wi-Fi 模块的标签上找到 MAC 地址。"
 PIN code:
-    description: "You can find the PIN code on the label of the Fumis WiRCU Wi-Fi module connected to your stove."
+    description: "您可以在连接到炉子的 Fumis WiRCU Wi-Fi 模块的标签上找到 PIN 码。"
 {% endconfiguration_basic %}
 
-This integration supports multiple stoves. If you have more than one stove with a Fumis WiRCU module, you can set up the integration once for each stove.
+此集成支持多台炉子。如果您有多台配备 Fumis WiRCU 模块的炉子，可以为每台炉子分别设置一次集成。
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Fumis** integration provides a climate entity, as well as binary sensor, button, sensor, and switch entities, for your pellet stove.
+**Fumis** 集成为您的颗粒燃料炉提供一个气候实体，以及二进制传感器、按钮、传感器和开关实体。
 
-#### Climate
+#### 气候
 
-The climate entity lets you monitor and control your stove's heating. It provides the following features:
+气候实体让您可以监控和控制炉子的供暖。它提供以下功能：
 
-- **Current temperature**: The room temperature as measured by your stove's built-in sensor.
-- **Target temperature**: Set the desired room temperature between 10°C and 35°C, in 0.5°C steps.
-- **HVAC modes**: Turn the stove on (heat) or off.
-- **Heating status**: Shows the current phase of your stove:
-  - **Off**: The stove is turned off or a heating cycle has ended.
-  - **Preheating**: The stove is starting up. This includes the ignition phase, where the stove lights the pellets and brings the combustion chamber up to temperature.
-  - **Heating**: The stove is actively burning pellets and heating your room.
-  - **Idle**: The stove is in a cooling-down phase after a heating cycle.
+- **当前温度**：由炉子内置传感器测量的室温。
+- **目标温度**：以 0.5°C 为步长，在 10°C 到 35°C 之间设置所需的室温。
+- **HVAC 模式**：打开（供暖）或关闭炉子。
+- **供暖状态**：显示炉子当前所处的阶段：
+  - **关闭**：炉子已关闭或供暖周期已结束。
+  - **预热**：炉子正在启动。这包括点火阶段，即炉子点燃颗粒燃料并使燃烧室升温。
+  - **供暖中**：炉子正在积极燃烧颗粒燃料并为房间供暖。
+  - **待机**：炉子在供暖周期后处于冷却阶段。
 
-#### Sensors
+#### 传感器
 
-The integration provides sensors that give you insight into your stove's operation and health. The available sensors depend on your stove model and its capabilities.
+此集成提供的传感器可让您了解炉子的运行状况和健康状态。可用的传感器取决于您的炉子型号及其功能。
 
-- **Temperature**: The current room temperature as measured by your stove.
-- **Stove status**: A simplified view of what your stove is doing (off, heating up, ignition, burning, eco, or cooling).
-- **Detailed stove status**: The precise operational phase of your stove, useful for automations.
-- **Alert**: The currently active alert on your stove. Shows "No alert" when there are no warnings. See the [alert codes](#alert-codes) below.
-- **Error**: The currently active error on your stove. Shows "No error" when everything is fine. See the [error codes](#error-codes) below.
-- **Fuel level**: How much fuel is left in the pellet hopper, shown as a percentage.
-- **Power output**: The current thermal output of your stove in kilowatts.
-- **Combustion chamber**: The temperature inside the combustion chamber.
-- **WiRCU module**: The temperature of the Wi-Fi module itself.
-- **Wi-Fi signal strength**: How strong the Wi-Fi connection of your stove's module is.
-- **Uptime**: When your stove was last powered on.
-- **Burning time**: Total time your stove has been actively burning.
-- **Fuel consumed**: Total amount of fuel your stove has used.
-- **Igniter starts**: How many times the igniter has been activated.
-- **Overheatings**: Number of overheating events recorded.
-- **Misfires**: Number of failed ignition attempts.
-- **Time to service**: Hours remaining until the next scheduled maintenance.
+- **温度**：由炉子测量的当前室温。
+- **炉子状态**：炉子当前工作状态的简化视图（关闭、升温、点火、燃烧、节能或冷却）。
+- **详细炉子状态**：炉子精确的运行阶段，对自动化很有用。
+- **警报**：炉子上当前激活的警报。没有警告时显示"No alert"。请参阅下方的[警报代码](#alert-codes)。
+- **错误**：炉子上当前激活的错误。一切正常时显示"No error"。请参阅下方的[错误代码](#error-codes)。
+- **燃料余量**：颗粒燃料料斗中剩余的燃料量，以百分比显示。
+- **功率输出**：炉子当前的热输出，单位为千瓦。
+- **燃烧室**：燃烧室内的温度。
+- **WiRCU 模块**：Wi-Fi 模块本身的温度。
+- **Wi-Fi 信号强度**：炉子模块的 Wi-Fi 连接强度。
+- **运行时间**：炉子上次开机的时间。
+- **燃烧时间**：炉子实际燃烧的总时间。
+- **燃料消耗**：炉子已使用的燃料总量。
+- **点火器启动次数**：点火器被激活的次数。
+- **过热次数**：记录的过热事件数量。
+- **点火失败次数**：点火尝试失败的次数。
+- **距保养时间**：距下次计划维护剩余的小时数。
 
-Some additional sensors are available but [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) because they are primarily useful for troubleshooting: fan speeds, Wi-Fi RSSI, and combustion chamber pressure. You can enable them from the entity settings if needed.
+还有一些额外的传感器可用，但[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，因为它们主要用于故障排除：风扇转速、Wi-Fi RSSI 和燃烧室压力。如有需要，您可以在实体设置中启用它们。
 
-#### Binary sensors
+#### 二进制传感器
 
-- **Door**: Shows whether the combustion chamber door is open or closed. This sensor is only available on stoves that have a door sensor (like the Austroflamm Clou Duo).
+- **门**：显示燃烧室门是打开还是关闭。此传感器仅在带有门传感器的炉子上可用（例如 Austroflamm Clou Duo）。
 
-#### Buttons
+#### 按钮
 
-- **Sync clock**: The Fumis WiRCU module does not synchronize its internal clock from the internet. Over time, the clock can drift, and it does not automatically adjust for daylight saving time changes. This button sends the current time from Home Assistant to your stove's controller, keeping its clock accurate. This is especially useful for stoves that use the built-in weekly timer schedule. You can automate this by pressing the button on a regular basis, for example, after a daylight saving time change.
+- **同步时钟**：Fumis WiRCU 模块不会从互联网同步其内部时钟。随着时间的推移，时钟可能会产生偏差，并且不会自动调整夏令时变化。此按钮将 Home Assistant 的当前时间发送到炉子的控制器，保持其时钟准确。这对于使用内置每周定时计划的炉子尤其有用。您可以通过定期按下此按钮来实现自动化，例如在夏令时调整之后。
 
-#### Switches
+#### 开关
 
-- **Eco mode**: Turn eco mode on or off. When eco mode is active and the room temperature exceeds the target temperature, the stove turns off automatically and restarts when the room temperature drops below the target temperature again. This switch is only available on stoves that support eco mode.
-- **Timer**: Enable or disable the weekly timer schedule. When enabled, the stove follows the programmed schedule to turn on and off at set times throughout the week.
-#### Numbers
+- **节能模式**：打开或关闭节能模式。当节能模式激活且室温超过目标温度时，炉子会自动关闭，并在室温再次降至目标温度以下时重新启动。此开关仅在支持节能模式的炉子上可用。
+- **定时器**：启用或禁用每周定时计划。启用后，炉子将按照编程的计划在一周内的设定时间自动开关。
+#### 数字
 
-- **Power level**: Set the stove's heating power from level 1 (lowest) to 5 (highest). A higher power level means more pellets are fed into the combustion chamber, producing more heat. The actual thermal output in kilowatts adjusts gradually after changing the power level.
-- **Fan speed**: Adjust the fan speed from 0 to 5. This controls the airflow through the stove and should typically not need to be changed. This entity is disabled by default and only available on stoves with a controllable fan.
+- **功率级别**：将炉子的供暖功率从 1 级（最低）设置到 5 级（最高）。更高的功率级别意味着更多颗粒燃料被送入燃烧室，产生更多热量。更改功率级别后，以千瓦为单位的实际热输出会逐渐调整。
+- **风扇转速**：将风扇转速从 0 调整到 5。这控制通过炉子的气流，通常无需更改。此实体默认禁用，仅在带有可控制风扇的炉子上可用。
 
-### Alert codes
+### 警报代码
 
-The alert sensor shows the currently active alert on your stove. Alerts are less critical than errors and typically indicate something that needs your attention. The following alert codes are recognized:
+警报传感器显示炉子上当前激活的警报。警报的严重程度低于错误，通常表示有需要您注意的事项。可识别以下警报代码：
 
-- **Low fuel level** (A001): The pellet tank is running low. Time to refill.
-- **Service due** (A002): Your stove is due for regular maintenance.
-- **Flue gas temperature warning** (A003): The flue gas temperature is elevated. Consider cleaning the chimney or heat exchanger.
-- **Low battery** (A004): The controller battery is low. Contact your service technician for a replacement.
-- **Speed sensor failure** (A005): The speed sensor is not working correctly. Contact your service technician.
-- **Door open** (A006): The combustion chamber door is open. Close the door.
-- **Airflow sensor malfunction** (A007): The airflow sensor is malfunctioning. The stove is operating in a limited mode.
+- **燃料余量低**（A001）：颗粒燃料箱余量不足。该补充燃料了。
+- **需要保养**（A002）：您的炉子需要进行定期维护。
+- **烟气温度警告**（A003）：烟气温度升高。请考虑清洁烟囱或热交换器。
+- **电池电量低**（A004）：控制器电池电量低。请联系您的维修技术人员进行更换。
+- **转速传感器故障**（A005）：转速传感器工作不正常。请联系您的维修技术人员。
+- **门未关闭**（A006）：燃烧室门处于打开状态。请关闭门。
+- **气流传感器故障**（A007）：气流传感器发生故障。炉子正以受限模式运行。
 
-### Error codes
+### 错误代码
 
-The error sensor shows the currently active error on your stove. When an error occurs, the sensor state changes to a descriptive name, and the original device error code is available as a `code` attribute on the sensor. The following error codes are recognized:
+错误传感器显示炉子上当前激活的错误。发生错误时，传感器状态会变为描述性名称，原始设备错误代码可作为传感器上的 `code` 属性获取。可识别以下错误代码：
 
-- **Ignition failed** (E101): Ignition failed, water overtemperature, or backfire protection triggered.
-- **Chimney or burning pot dirty** (E102): The chimney or burning pot needs cleaning, or the stove was manually stopped before flame detection.
-- **Sensor T02 malfunction** (E105): Temperature sensor T02 is malfunctioning or disconnected.
-- **Sensor T03/T05 malfunction** (E106): Temperature sensor T03 or T05 is malfunctioning or disconnected.
-- **Sensor T04 malfunction** (E107): Temperature sensor T04 is malfunctioning or disconnected.
-- **Safety switch tripped** (E108): The safety thermostat (STB) has tripped. Reset and restart the stove.
-- **Pressure sensor off** (E109): The pressure sensor has switched off. Reset and restart the stove.
-- **Sensor T01/T02 malfunction** (E110): Temperature sensor T01 or T02 is malfunctioning or disconnected.
-- **Sensor T01/T03 malfunction** (E111): Temperature sensor T01 or T03 is malfunctioning or disconnected.
-- **Flue gas overtemperature** (E113): The flue gas temperature is too high. Clean the chimney or heat exchanger.
-- **Fuel ignition timeout** (E114): The fuel did not ignite in time. The burning pot may be empty, or the pellet tank needs refilling.
-- **General error** (E115): A general error has occurred. Contact your service technician.
+- **点火失败**（E101）：点火失败、水温过高或回火保护被触发。
+- **烟囱或燃烧锅脏污**（E102）：烟囱或燃烧锅需要清洁，或在检测到火焰之前炉子被手动停止。
+- **传感器 T02 故障**（E105）：温度传感器 T02 发生故障或已断开连接。
+- **传感器 T03/T05 故障**（E106）：温度传感器 T03 或 T05 发生故障或已断开连接。
+- **传感器 T04 故障**（E107）：温度传感器 T04 发生故障或已断开连接。
+- **安全开关跳闸**（E108）：安全恒温器（STB）已跳闸。请重置并重新启动炉子。
+- **压力传感器关闭**（E109）：压力传感器已关闭。请重置并重新启动炉子。
+- **传感器 T01/T02 故障**（E110）：温度传感器 T01 或 T02 发生故障或已断开连接。
+- **传感器 T01/T03 故障**（E111）：温度传感器 T01 或 T03 发生故障或已断开连接。
+- **烟气温度过高**（E113）：烟气温度过高。请清洁烟囱或热交换器。
+- **燃料点火超时**（E114）：燃料未及时点燃。燃烧锅可能是空的，或者颗粒燃料箱需要补充。
+- **一般错误**（E115）：发生了一般错误。请联系您的维修技术人员。
 
 {% include integrations/triggers.md %}
 
-## Examples
+## 示例
 
-Your pellet stove works with all the features Home Assistant has to offer. Here are a couple of automation examples to get you started. You could also combine your stove with presence detection to heat only when someone is home, pair it with a weather forecast to prepare for cold nights, or use voice commands to adjust the temperature from the couch.
+您的颗粒燃料炉可以使用 Home Assistant 提供的所有功能。以下是一些帮助您入门的自动化示例。您还可以将炉子与在场检测结合，只在有人在家时供暖；与天气预报配对，为寒冷的夜晚做好准备；或者使用语音命令在沙发上调节温度。
 
-### Warming up your home in the morning
+### 早晨预热您的家
 
-Nobody likes stepping out of bed into a cold house. With this automation, your stove starts warming up your living room before your alarm goes off, so your home is already cozy when you start your day.
+没有人喜欢从床上起来走进冰冷的房子。通过此自动化，您的炉子会在闹钟响起之前开始为客厅预热，这样当您开始新的一天时，家里已经很温暖舒适了。
 
 ```yaml
 - alias: "Warm up the living room in the morning"
@@ -165,9 +165,9 @@ Nobody likes stepping out of bed into a cold house. With this automation, your s
         hvac_mode: heat
 ```
 
-### Turning off the stove at bedtime
+### 睡觉时关闭炉子
 
-Save energy and enjoy peace of mind by having your stove turn off automatically each evening. No more wondering whether you forgot to turn off the stove before going to sleep.
+让炉子每晚自动关闭，既节省能源又让您安心。再也不用担心睡前是否忘记关炉子了。
 
 ```yaml
 - alias: "Turn off the stove at bedtime"
@@ -180,9 +180,9 @@ Save energy and enjoy peace of mind by having your stove turn off automatically 
         entity_id: climate.pellet_stove
 ```
 
-### Turning off the stove when everyone leaves
+### 所有人离开时关闭炉子
 
-Why heat an empty house? This automation turns off your stove when the last person leaves home, saving pellets and energy while you're away.
+为什么要给空房子供暖？此自动化会在最后一个人离开家时关闭您的炉子，在您外出期间节省颗粒燃料和能源。
 
 ```yaml
 - alias: "Turn off the stove when nobody is home"
@@ -196,9 +196,9 @@ Why heat an empty house? This automation turns off your stove when the last pers
         entity_id: climate.pellet_stove
 ```
 
-### Getting a notification when fuel is running low
+### 燃料不足时收到通知
 
-Never run out of pellets unexpectedly. This automation sends you a notification when the fuel level drops below 20%, giving you plenty of time to refill the hopper.
+再也不会意外耗尽颗粒燃料。当燃料余量降至 20% 以下时，此自动化会向您发送通知，让您有充足的时间补充料斗。
 
 ```yaml
 - alias: "Notify when pellet fuel is running low"
@@ -215,75 +215,75 @@ Never run out of pellets unexpectedly. This automation sends you a notification 
         message: "Fuel level is running low. Time to refill the hopper."
 ```
 
-## Data updates
+## 数据更新
 
-The **Fumis** integration {% term polling polls %} data from the Fumis online service every 30 seconds. This matches the rate at which the WiRCU module sends updates, so polling more frequently would not provide fresher data.
+**Fumis** 集成每 30 秒从 Fumis 在线服务{% term polling polls %}一次数据。这与 WiRCU 模块发送更新的频率相匹配，因此更频繁地轮询不会提供更新的数据。
 
-When you change a setting, for example adjusting the target temperature or turning the stove on, the command is sent to the Fumis online service. The online service then relays the command to your stove on the next update cycle.
+当您更改设置（例如调整目标温度或打开炉子）时，命令会发送到 Fumis 在线服务。然后，在线服务会在下一个更新周期将命令转发到您的炉子。
 
-## Known limitations
+## 已知限制
 
-- The integration communicates with your stove through the Fumis online service. Both your Home Assistant instance and your stove's WiRCU module need an active internet connection. If either loses connectivity, the integration cannot communicate with your stove.
-- After sending a command to your stove, such as changing the target temperature or turning it on, it can take up to a few minutes for the change to take effect. The command travels from Home Assistant to the Fumis online service and then to your stove on the next update cycle.
+- 此集成通过 Fumis 在线服务与您的炉子通信。您的 Home Assistant 实例和炉子的 WiRCU 模块都需要有效的互联网连接。如果任何一方失去连接，集成将无法与您的炉子通信。
+- 向炉子发送命令（例如更改目标温度或打开炉子）后，更改可能需要几分钟才能生效。命令从 Home Assistant 传输到 Fumis 在线服务，然后在下一个更新周期传输到您的炉子。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the stove
+### 无法设置炉子
 
-#### Symptom: "Invalid authentication"
+#### 症状："Invalid authentication"
 
-When trying to set up the integration, the form shows the error message "Invalid authentication".
+尝试设置集成时，表单显示错误消息"Invalid authentication"。
 
-##### Description
+##### 描述
 
-The MAC address or PIN code you entered does not match any registered stove in the Fumis online service.
+您输入的 MAC 地址或 PIN 码与 Fumis 在线服务中任何已注册的炉子都不匹配。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Double-check the **MAC address** and **PIN code** on the label of your WiRCU module.
-2. Make sure you enter the MAC address exactly as shown on the label, including all letters and numbers.
-3. Make sure the PIN code is entered correctly.
-4. If your stove was recently installed, it may take some time for it to register with the Fumis online service. Wait a few minutes and try again.
+1. 仔细核对 WiRCU 模块标签上的 **MAC 地址**和 **PIN 码**。
+2. 确保您输入的 MAC 地址与标签上显示的完全一致，包括所有字母和数字。
+3. 确保 PIN 码输入正确。
+4. 如果您的炉子是最近安装的，它可能需要一些时间才能在 Fumis 在线服务中注册。请等待几分钟后再试。
 
-#### Symptom: "Your stove's Fumis WiRCU Wi-Fi module is not connected to the internet"
+#### 症状："Your stove's Fumis WiRCU Wi-Fi module is not connected to the internet"
 
-When trying to set up the integration, the form shows this error message.
+尝试设置集成时，表单显示此错误消息。
 
-##### Description
+##### 描述
 
-The Fumis online service cannot reach your stove's WiRCU module. The module is either powered off, not connected to Wi-Fi, or unable to reach the internet.
+Fumis 在线服务无法连接到您炉子的 WiRCU 模块。该模块可能已断电、未连接到 Wi-Fi，或无法访问互联网。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Make sure your stove is powered on.
-2. Check that the WiRCU module is properly connected to your Wi-Fi network.
-3. Verify that your Wi-Fi network has internet access.
-4. Try restarting the WiRCU module by briefly disconnecting and reconnecting its power supply.
-5. If the issue persists, check whether you can reach your stove through the manufacturer's mobile app. If the app also cannot reach the stove, the issue is with the WiRCU module or your network.
+1. 确保您的炉子已通电。
+2. 检查 WiRCU 模块是否已正确连接到您的 Wi-Fi 网络。
+3. 确认您的 Wi-Fi 网络可以访问互联网。
+4. 尝试通过短暂断开并重新连接电源来重启 WiRCU 模块。
+5. 如果问题仍然存在，请检查您是否可以通过制造商的移动应用程序访问您的炉子。如果应用程序也无法连接到炉子，则问题出在 WiRCU 模块或您的网络上。
 
-### Changes take a long time to apply
+### 更改需要很长时间才能生效
 
-After adjusting the target temperature or turning the stove on or off, the change does not seem to take effect immediately.
+调整目标温度或打开/关闭炉子后，更改似乎没有立即生效。
 
-This is expected behavior. Commands travel from Home Assistant to the Fumis online service, and then to your stove on the next update cycle. This process can take up to a few minutes. The state shown in Home Assistant updates once the stove confirms the change.
+这是预期行为。命令从 Home Assistant 传输到 Fumis 在线服务，然后在下一个更新周期传输到您的炉子。此过程可能需要几分钟。一旦炉子确认更改，Home Assistant 中显示的状态就会更新。
 
-### Stove shows as unavailable
+### 炉子显示为不可用
 
-If your stove entity shows as unavailable in Home Assistant, the integration cannot reach the Fumis online service, or your stove's WiRCU module has gone offline.
+如果您的炉子实体在 Home Assistant 中显示为不可用，则说明集成无法连接到 Fumis 在线服务，或者您炉子的 WiRCU 模块已离线。
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check your internet connection.
-2. Make sure your stove is powered on.
-3. Verify that the WiRCU module is connected to your Wi-Fi network.
-4. Check whether you can control your stove through the manufacturer's mobile app. If the app also cannot reach the stove, the issue is with the WiRCU module or your network, not with the Home Assistant integration.
+1. 检查您的互联网连接。
+2. 确保您的炉子已通电。
+3. 确认 WiRCU 模块已连接到您的 Wi-Fi 网络。
+4. 检查您是否可以通过制造商的移动应用程序控制您的炉子。如果应用程序也无法连接到炉子，则问题出在 WiRCU 模块或您的网络上，而不是 Home Assistant 集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

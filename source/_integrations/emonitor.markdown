@@ -1,9 +1,9 @@
 ---
-description: Instructions on how to integrate a SiteSage Emonitor within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 SiteSage Emonitor 的说明。
 ha_release: '2021.5'
 ha_domain: emonitor
 ---
 
-The **SiteSage Emonitor** {% term integration %} allows local power monitoring on a per circuit basis via an [Emonitor](https://powerhousedynamics.com/solutions/sitesage/) device.
+**SiteSage Emonitor** {% term integration %} 允许通过 [Emonitor](https://powerhousedynamics.com/solutions/sitesage/) 设备在本地按电路进行电力监测。
 
 {% include integrations/config_flow.md %}

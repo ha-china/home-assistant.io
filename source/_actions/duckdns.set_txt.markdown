@@ -1,42 +1,42 @@
 ---
-title: "Set TXT"
+title: "设置 TXT"
 action: duckdns.set_txt
 domain: duckdns
-description: "Sets the TXT record of your Duck DNS subdomain."
+description: "设置您的 Duck DNS 子域名的 TXT 记录。"
 ---
 
-The **Duck DNS: Set TXT** action sets the TXT record of your Duck DNS subdomain.
+**Duck DNS: Set TXT** 动作会设置您的 Duck DNS 子域名的 TXT 记录。
 
-This is mostly useful for automating an <abbr title="Automatic Certificate Management Environment">ACME</abbr> DNS-01 challenge, where a certificate authority asks you to publish a specific value in your domain's TXT record to prove that you control the domain.
+这主要用于自动化 <abbr title="Automatic Certificate Management Environment">ACME</abbr> DNS-01 验证，此时证书颁发机构会要求您在域名的 TXT 记录中发布一个特定值，以证明您对该域名拥有控制权。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Select the Duck DNS integration to update in **Integration ID**. Leaving **Integration ID** empty is deprecated and will be removed in a future release.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。请在 **Integration ID** 中选择要更新的 Duck DNS 集成。将 **Integration ID** 留空的做法已被弃用，并将在未来的版本中移除。
 
 {% include actions/ui_header.md %}
 
-To set the TXT record from an automation or a script:
+要从自动化或脚本中设置 TXT 记录：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Duck DNS: Set TXT**.
-6. Choose the **Integration ID**, then enter the **TXT** value.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们会在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Duck DNS: Set TXT**。
+6. 选择 **Integration ID**，然后输入 **TXT** 值。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Integration ID:
-  description: The Duck DNS integration to update.
+  description: 要更新的 Duck DNS 集成。
   required: true
 TXT:
-  description: The value for the TXT record. Leave empty to clear the TXT record.
+  description: TXT 记录的值。留空以清除 TXT 记录。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `duckdns.set_txt`. A basic example looks like this:
+在 YAML 中，此动作写作 `duckdns.set_txt`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,19 +46,19 @@ action: |
     txt: LoqXcYV8...jxAjEuX0.9jg46WB3...fm21mqTI
 {% endexample %}
 
-This sets the TXT record of your Duck DNS subdomain to the given value.
+这会将您的 Duck DNS 子域名的 TXT 记录设置为给定的值。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Duck DNS integration to update.
+    要更新的 Duck DNS 集成的 ID。
   required: true
   type: string
 txt:
   description: >
-    The value for the TXT record. Omit to clear the TXT record.
+    TXT 记录的值。省略以清除 TXT 记录。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -67,13 +67,13 @@ txt:
 
 {% include actions/more_examples.md %}
 
-### Script: clear the TXT record after a challenge
+### 脚本：验证完成后清除 TXT 记录
 
-Clear the TXT record once an <abbr title="Automatic Certificate Management Environment">ACME</abbr> DNS-01 challenge is complete, so the validation value is no longer published.
+在 <abbr title="Automatic Certificate Management Environment">ACME</abbr> DNS-01 验证完成后清除 TXT 记录，这样验证值就不会继续被发布。
 
-- **Action**: Duck DNS: Set TXT
-  - **Integration ID**: Your Duck DNS integration
-  - **TXT**: Leave empty to clear the record
+- **动作**：Duck DNS: Set TXT
+  - **Integration ID**：您的 Duck DNS 集成
+  - **TXT**：留空以清除该记录
 
 {% details "Show example YAML" %}
 

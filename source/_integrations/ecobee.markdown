@@ -1,10 +1,10 @@
 ---
-description: Instructions for how to integrate ecobee thermostats and sensors within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 ecobee 温控器和传感器的说明。
 ha_release: 0.9
 ha_domain: ecobee
 ---
 
-The **ecobee** {% term integration %} lets you control and view sensor data from [ecobee](https://ecobee.com) thermostats.
+**ecobee** {% term integration %} 集成允许您控制并查看来自 [ecobee](https://ecobee.com) 温控器的传感器数据。
 
 <p class='img'>
   <img src='/images/screenshots/ecobee-sensor-badges.png' />
@@ -12,47 +12,47 @@ The **ecobee** {% term integration %} lets you control and view sensor data from
   <img src='/images/screenshots/ecobee-thermostat-card.png' />
 </p>
 
-## Prerequisites
+## 前提条件
 
-- Either your username and password for [ecobee.com](https://ecobee.com) or an existing developer API key.
+- 您在 [ecobee.com](https://ecobee.com) 的用户名和密码，或现有的开发者 API 密钥。
 
-Registering your devices to your ecobee account before setting up the integration helps you confirm that Home Assistant detects them, but you can also register them afterward.
+在设置集成之前，先将设备注册到您的 ecobee 账户，有助于您确认 Home Assistant 能够检测到它们，但您也可以在之后注册。
 
 {% note %}
-Since version 2026.3, it is no longer required to get a [developer API key](https://www.ecobee.com/developers/) to use this integration. Existing API keys will continue to function. If you revoke your existing key in the ecobee portal, the integration will fail, and you will need to remove the service in Home Assistant and set it up again.
+自 2026.3 版本起，使用此集成不再需要获取[开发者 API 密钥](https://www.ecobee.com/developers/)。现有的 API 密钥将继续有效。如果您在 ecobee 门户中撤销了现有密钥，集成将失败，您需要在 Home Assistant 中移除该服务并重新设置。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: Leave this field blank to sign in with your username and password. If you have an existing developer API key, you can enter it instead and leave the username and password fields blank.
+  description: 将此字段留空即可使用用户名和密码登录。如果您已有开发者 API 密钥，也可以改为输入密钥，并将用户名和密码字段留空。
 Username:
-  description: The email address you use to sign in to [ecobee.com](https://ecobee.com).
+  description: 您用于登录 [ecobee.com](https://ecobee.com) 的电子邮件地址。
 Password:
-  description: Your ecobee account password.
+  description: 您的 ecobee 账户密码。
 {% endconfiguration_basic %}
 
-## Multi-factor authentication (MFA)
+## 多因素认证（MFA）
 
-When you sign in with your ecobee username and password, Home Assistant asks for an MFA code if your account has multi-factor authentication enabled. The integration supports the following methods:
+当您使用 ecobee 用户名和密码登录时，如果您的账户启用了多因素认证，Home Assistant 会要求输入 MFA 验证码。该集成支持以下方式：
 
-- Authenticator app: Enter the current six-digit time-based one-time password (TOTP) from your authenticator app.
-- SMS: Enter the code ecobee sends to the phone number registered for MFA on your account.
+- 身份验证器应用：输入您的身份验证器应用中当前的六位基于时间的一次性密码（TOTP）。
+- 短信：输入 ecobee 发送到您账户中注册用于 MFA 的电话号码的验证码。
 
-Enter the code in **MFA code** and select **Submit**. If ecobee does not accept the code, try again with the latest code from your authenticator app or SMS message.
+在 **MFA code** 中输入验证码并选择 **Submit**。如果 ecobee 不接受该验证码，请使用身份验证器应用或短信中的最新验证码重试。
 
-After you sign in, Home Assistant stores a refresh token. Routine token refreshes do not require you to enter another MFA code.
+登录后，Home Assistant 会存储一个刷新令牌。常规的令牌刷新不需要您再次输入 MFA 验证码。
 
-If ecobee requires you to sign in again, Home Assistant asks you to reauthenticate. Enter your current ecobee password and, if prompted, a new MFA code. For example, you may need to reauthenticate after changing your ecobee password.
+如果 ecobee 要求您重新登录，Home Assistant 会要求您重新进行身份验证。请输入您当前的 ecobee 密码，并在提示时输入新的 MFA 验证码。例如，在更改 ecobee 密码后，您可能需要重新进行身份验证。
 
-Push notifications and email codes are not supported.
+不支持推送通知和电子邮件验证码。
 
-## Notifications
+## 通知
 
-The `ecobee` notify platform allows you to send notifications to an ecobee thermostat. For each thermostat found, a `notify` entity will be added.
+`ecobee` 通知平台允许您向 ecobee 温控器发送通知。对于找到的每个温控器，都会添加一个 `notify` 实体。
 
-Example action:
+动作示例：
 
 ```yaml
 action: notify.send_message
@@ -61,76 +61,74 @@ data:
   entity_id: notify.ecobee
 ```
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知功能，请参阅[自动化入门页面](/getting-started/automation/)。
 
-## Thermostat
+## 温控器
 
-### Concepts
+### 概念
 
-The ecobee thermostat supports the following key concepts.
+ecobee 温控器支持以下关键概念。
 
-The _target temperature_ is the temperature that the device attempts to achieve. The target temperature is either determined by the currently active climate or it may be overridden by a hold. When the
-thermostat is not in auto mode, there is a single target temperature. When the thermostat is in auto HVAC mode, there is a pair of target temperatures: the lower target temperature determines the lowest desired temperature, while the higher target temperature determines the highest desired temperature (the thermostat will switch between heating and cooling to keep the temperature within these limits).
+_目标温度_ 是设备试图达到的温度。目标温度要么由当前激活的气候模式决定，要么可能被保持（hold）所覆盖。当温控器不处于自动模式时，只有一个目标温度。当温控器处于自动 HVAC 模式时，则有一对目标温度：较低的目标温度决定了期望的最低温度，而较高的目标温度决定了期望的最高温度（温控器将在制热和制冷之间切换，以将温度保持在这些范围内）。
 
-A _climate_ is a predefined or user-defined set of presets that the thermostat aims to achieve. The ecobee thermostat provides three predefined climates: Home, Away, and Sleep. Ecobee refers to these as _comfort settings_. The user can define additional climates.
+_气候模式_ 是温控器试图达到的一组预定义或用户定义的预设。ecobee 温控器提供三种预定义气候模式：Home（在家）、Away（离家）和 Sleep（睡眠）。Ecobee 将这些称为_舒适设置_。用户可以定义其他气候模式。
 
-A _preset_ is an override of the target temperature defined in the currently active climate. The temperature targeted in the preset mode may be explicitly set (temperature preset), it may be derived from a reference climate (such as home, away, or sleep), or it may be derived from a vacation defined by the thermostat. All holds are temporary. Temperature and climate holds expire when the thermostat transitions to the next climate defined in its program. A vacation hold starts at the beginning of the
-defined vacation period and expires when the vacation period ends.
+_预设_ 是对当前激活气候模式中定义的目标温度的覆盖。预设模式下的目标温度可以显式设置（温度预设），可以从参考气候模式（如 home、away 或 sleep）派生，也可以从温控器定义的度假计划派生。所有保持都是临时的。温度保持和气候模式保持会在温控器切换到其程序中定义的下一个气候模式时过期。度假保持从定义的度假期开始时启动，并在度假期结束时过期。
 
-When in _away preset_, the target temperature is permanently overridden by the target temperature defined for the away climate. The away preset is a simple way to emulate a vacation mode.
+在_离家预设_下，目标温度会被为离家气候模式定义的目标温度永久覆盖。离家预设是模拟度假模式的一种简单方式。
 
-The _HVAC mode_ of the device is the currently active operational modes that the ecobee thermostat provides: heat, cool, auto, and off.
+设备的 _HVAC 模式_ 是 ecobee 温控器提供的当前激活的运行模式：制热、制冷、自动和关闭。
 
-The _target humidity_ is the humidity set point of the thermostat when a humidifier is connected and in manual control or "On" mode.
+_目标湿度_ 是当连接加湿器并处于手动控制或“开启”模式时，温控器的湿度设定点。
 
-On a thermostat configured with auxiliary heat, an aux_heat_only switch will be present. When this switch is turned on, the ecobee thermostat HVAC mode will be changed to "Aux". However, Home Assistant will reflect that the thermostat is in "heat" mode. Turning off the aux_heat_only switch will change the thermostat back to the last active HVAC mode (heat, auto, etc).
+在配置了辅助制热的温控器上，会出现一个 aux_heat_only 开关。当此开关打开时，ecobee 温控器的 HVAC 模式将更改为“Aux”。不过，Home Assistant 会显示温控器处于“制热”模式。关闭 aux_heat_only 开关会将温控器恢复到上一个激活的 HVAC 模式（制热、自动等）。
 
-### Attributes
+### 属性
 
-The ecobee climate entity has some extra attributes to represent the state of the thermostat.
+ecobee 气候实体具有一些额外的属性来表示温控器的状态。
 
-| Name                | Description                                                                                                                                                                                       |
+| 名称                | 描述                                                                                                                                                                                       |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fan`               | If the fan is currently on or off: `on` / `off`.                                                                                                                                                  |
-| `climate_mode`      | This is the climate mode that is active, or would be active if no override is active.                                                                                                             |
-| `equipment_running` | This is a comma-separated list of equipment that is currently running.                                                                                                                            |
-| `fan_min_on_time`   | The minimum amount of time (in minutes) that the fan will run per hour. This is determined by the minimum fan runtime setting which can be changed in the ecobee app or on the thermostat itself. |
+| `fan`               | 风扇当前是开启还是关闭：`on` / `off`。                                                                                                                                                  |
+| `climate_mode`      | 当前激活的气候模式，或者在没有覆盖激活时将会激活的气候模式。                                                                                                             |
+| `equipment_running` | 当前正在运行的设备的逗号分隔列表。                                                                                                                            |
+| `fan_min_on_time`   | 风扇每小时运行的最短时间（以分钟为单位）。这由最短风扇运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
 
-## Ventilator
+## 新风机
 
-### Concepts
+### 概念
 
-The ecobee thermostat supports the addition of an accessory. If you have an air exchanger (ventilator, HRV, or ERV), you can control it via the minimum time home and minimum time away numbers.
+ecobee 温控器支持添加附件。如果您有空气交换机（新风机、HRV 或 ERV），可以通过“在家最短时间”和“离家最短时间”数字来控制它。
 
-### Switch
+### 开关
 
-The `ventilator 20 min` switch is behaving like the switch in the physical ecobee device. When switched on, the ventilator turns on for 20 min. When turned off, it stops the ventilator.
+`ventilator 20 min` 开关的行为类似于物理 ecobee 设备上的开关。打开时，新风机将运行 20 分钟。关闭时，它会停止新风机。
 
-*Note: this does not interact with the `ventilator min time`*
+*注意：此开关不会与 `ventilator min time` 交互*
 
-### Number
+### 数字
 
-| Name                          | Description                                                                                                                                                                                                                        |
+| 名称                          | 描述                                                                                                                                                                                                                        |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ventilator_min_on_time_home` | The minimum amount of time (in minutes) that the ventilator will run per hour, when you are home. This is determined by the minimum ventilator runtime setting which can be changed in the ecobee app or on the thermostat itself. |
-| `ventilator_min_on_time_away` | The minimum amount of time (in minutes) that the ventilator will run per hour, when you are away. This is determined by the minimum ventilator runtime setting which can be changed in the ecobee app or on the thermostat itself. |
+| `ventilator_min_on_time_home` | 您在家时，新风机每小时运行的最短时间（以分钟为单位）。这由最短新风运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
+| `ventilator_min_on_time_away` | 您离家时，新风机每小时运行的最短时间（以分钟为单位）。这由最短新风运行时间设置决定，可以在 ecobee 应用或温控器本身上更改。 |
 
-## Auxiliary Heat
+## 辅助制热
 
-### Concepts 
+### 概念 
 
-When an HVAC system is equipped with a heat pump, a form of auxiliary heat is usually included. This may also be referred to as 'Emergency Heat'. You can control whether the thermostat requests only auxiliary heat, and adjust the outdoor temperature at which the heat pump compressor will no longer be used, for example, in response to utility costs or solar production in a hybrid system. A hybrid system refers to a system that does not use electricity for the auxiliary heat (such as natural gas or propane). This applies more to air source heat pumps than geothermal. 
+当 HVAC 系统配备热泵时，通常会包含某种形式的辅助制热。这也可能被称为“紧急制热”。您可以控制温控器是否仅请求辅助制热，并调整热泵压缩机不再使用的室外温度，例如，以应对混合系统中的公用事业费用或太阳能发电。混合系统指的是辅助制热不使用电力（如天然气或丙烷）的系统。这更适用于空气源热泵，而非地源热泵。 
 
-### Switch
+### 开关
 
-The `Auxiliary heat only` switch is provided to disable the use of the compressor (heat pump), only using the auxiliary heater. Be careful with this setting, as it can incur additional utility costs from using a less-efficient heat source. 
+提供 `Auxiliary heat only` 开关用于禁用压缩机（热泵）的使用，仅使用辅助加热器。请谨慎使用此设置，因为使用效率较低的热源可能会产生额外的公用事业费用。 
 
-### Number
+### 数字
 
-The `Compressor minimum temperature` number represents the outdoor temperature at which the compressor (heat pump) will not run. This is represented in the temperature units you have selected in Home Assistant; however, ecobee allows configuration only in increments of 5 degrees Fahrenheit. This is also represented in the thermostat user interface. When the outdoor temperature is below this value, only auxiliary heat will be used. Be careful with this setting, as it can incur additional utility costs from using a less-efficient heat source.
+`Compressor minimum temperature` 数字表示压缩机（热泵）不会运行的室外温度。它以您在 Home Assistant 中选择的温度单位表示；不过，ecobee 仅允许以 5 华氏度的增量进行配置。这也会显示在温控器用户界面中。当室外温度低于此值时，将仅使用辅助制热。请谨慎使用此设置，因为使用效率较低的热源可能会产生额外的公用事业费用。
 
-Check your heat pump Owners' Manual before adjusting this value; do not adjust it below the rated minimum operating temperature of the heat pump. **Failure to observe the rated minimum operating temperature can cause damage to the system**
+在调整此值之前，请查阅您的热泵用户手册；不要将其调整到低于热泵额定最低运行温度。**不遵守额定最低运行温度可能会损坏系统**
 
 {% include integrations/actions.md %}
 
-In addition to these actions, the standard [Climate](/integrations/climate/) actions are available for ecobee thermostats.
+除了这些动作之外，ecobee 温控器还支持标准的[气候（Climate）](/integrations/climate/)动作。

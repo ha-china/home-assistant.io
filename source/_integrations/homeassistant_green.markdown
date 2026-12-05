@@ -1,14 +1,14 @@
 ---
-description: Home Assistant Green provides hardware information for the hardware configuration page.
+description: Home Assistant Green 为硬件配置页面提供硬件信息。
 ha_release: 2023.9
 ha_domain: homeassistant_green
 ---
 
-The **Home Assistant Green** {% term integration %} provides hardware information for the hardware configuration page.
+**Home Assistant Green** {% term integration %}（集成）为硬件配置页面提供硬件信息。
 
-For documentation on the Home Assistant Green, please visit the [documentation page](https://support.nabucasa.com/hc/categories/24638797677853).
-If you are looking to buy one, please visit the [product page](https://home-assistant.io/green).
+有关 Home Assistant Green 的文档，请访问[文档页面](https://support.nabucasa.com/hc/categories/24638797677853)。
+如果您想购买一台，请访问[产品页面](https://home-assistant.io/green)。
 
-## Configuration
+## 配置
 
-This integration is not user configurable.
+此集成不支持用户配置。

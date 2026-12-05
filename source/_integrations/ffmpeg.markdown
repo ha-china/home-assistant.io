@@ -1,20 +1,16 @@
 ---
-description: Instructions on how to integrate FFmpeg within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 FFmpeg 的说明。
 ha_release: 0.29
 ha_domain: ffmpeg
 ---
 
-The **FFmpeg** {% term integration %} allows other Home Assistant integrations to process
-video and audio streams.
+**FFmpeg** {% term integration %} 允许其他 Home Assistant 集成处理视频和音频流。
 
-This integration supports all FFmpeg versions since 3.0.0. If you run
-the Home Assistant Operating System or use the Home Assistant Container,
-this is already pre-installed for you. In all other cases, make sure
-you have FFmpeg installed on your system.
+此集成支持 3.0.0 及以上所有版本的 FFmpeg。如果您运行 Home Assistant Operating System 或使用 Home Assistant Container，则已为您预装。在其他所有情况下，请确保您的系统上已安装 FFmpeg。
 
-## Configuration
+## 配置
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file:
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 ffmpeg:
@@ -22,33 +18,30 @@ ffmpeg:
 
 {% configuration %}
 ffmpeg_bin:
-  description: The name or path to the `ffmpeg` binary.
+  description: `ffmpeg` 二进制文件的名称或路径。
   required: false
   default: "`ffmpeg`"
   type: string
 {% endconfiguration %}
 
-### Troubleshooting
+### 故障排除
 
-In most cases, `ffmpeg` automatically detects all needed options to read
-a video or audio stream or file. But it is possible in rare cases that you
-will need to set options to help `ffmpeg` out.
+在大多数情况下，`ffmpeg` 会自动检测读取视频或音频流或文件所需的所有选项。但在极少数情况下，您可能需要设置一些选项来帮助 `ffmpeg`。
 
-First, check that your stream is playable by `ffmpeg` outside of Home Assistant
-with (use option `-an` or `-vn` to disable video or audio stream):
+首先，在 Home Assistant 之外检查您的流是否可以由 `ffmpeg` 播放（使用选项 `-an` 或 `-vn` 来禁用视频或音频流）：
 
 ```bash
 ffmpeg -i INPUT -an -f null -
 ```
 
-Now you should be able to see what is going wrong. The following list contains some common problems and solutions:
+现在您应该能够看到出了什么问题。以下列表包含一些常见问题及解决方案：
 
-- `[rtsp @ ...] UDP timeout, retrying with TCP`: You need to set an RTSP transport in the configuration with: `input: -rtsp_transport tcp -i INPUT`
-- `[rtsp @ ...] Could not find codec parameters for stream 0 (Video: ..., none): unspecified size`: FFmpeg needs more data or time for autodetection (the default is 5 seconds). You can set the `analyzeduration` and/or `probesize` options to experiment with giving FFmpeg more leeway. If you find the needed value, you can set it with: `input: -analyzeduration xy -probesize xy -i INPUT`. More information about this can be found [here](https://www.ffmpeg.org/ffmpeg-formats.html#Description).
+- `[rtsp @ ...] UDP timeout, retrying with TCP`：您需要在配置中设置 RTSP 传输方式：`input: -rtsp_transport tcp -i INPUT`
+- `[rtsp @ ...] Could not find codec parameters for stream 0 (Video: ..., none): unspecified size`：FFmpeg 需要更多数据或时间来进行自动检测（默认为 5 秒）。您可以设置 `analyzeduration` 和/或 `probesize` 选项，尝试给 FFmpeg 更多的余地。如果找到了所需的值，可以这样设置：`input: -analyzeduration xy -probesize xy -i INPUT`。更多信息请参见[这里](https://www.ffmpeg.org/ffmpeg-formats.html#Description)。
 
-#### USB cameras
+#### USB 摄像头
 
-For `INPUT` a valid source is needed. A USB camera is an easy way to test your video setup. To get all available USB cameras connected to the system, e.g., use the v4l2 tools on a Linux machine.
+`INPUT` 需要一个有效的源。USB 摄像头是测试视频设置的简便方法。例如，要获取连接到系统的所有可用 USB 摄像头，可以在 Linux 机器上使用 v4l2 工具。
 
 ```bash
 $ v4l2-ctl --list-devices
@@ -59,7 +52,7 @@ Integrated Camera (usb-0000:00:14.0-10):
   /dev/video0
 ```
 
-Record a test video with your USB device `/dev/video1`:
+使用您的 USB 设备 `/dev/video1` 录制测试视频：
 
 ```bash
 $ ffmpeg -i /dev/video1 -codec:v libx264 -qp 0 lossless.mp4
@@ -84,21 +77,21 @@ frame=  223 fps= 40 q=-1.0 Lsize=   16709kB time=00:00:07.40 bitrate=18497.5kbit
 
 {% include integrations/actions.md %}
 
-## FFmpeg automation examples
+## FFmpeg 自动化示例
 
-With the FFmpeg actions, you decide when your FFmpeg motion and noise sensors analyze their streams.
+通过 FFmpeg 动作，您可以决定 FFmpeg 移动和噪声传感器何时分析其流。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: start motion analysis when you leave
+### 自动化：离开时开始移动分析
 
-When you leave home, you want to know about motion on the driveway camera. This automation starts the FFmpeg motion sensor when you leave.
+当您离开家时，您想了解车道摄像头上的移动情况。此自动化会在您离开时启动 FFmpeg 移动传感器。
 
-- **Trigger**: Zone left
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: FFmpeg: Start
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
+- **触发器**：离开地理区域（zone）
+  - **目标**：您
+  - **地理区域**：Home
+- **动作**：FFmpeg: Start
+  - **实体**：车道移动（`binary_sensor.driveway_motion`）
 
 {% details "YAML example for starting motion analysis when you leave" %}
 
@@ -119,15 +112,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop motion analysis when you get home
+### 自动化：到家时停止移动分析
 
-When you're home, you don't need motion alerts from the driveway camera. Stopping the sensor also saves the processing power FFmpeg uses.
+当您在家时，不需要来自车道摄像头的移动警报。停止传感器还可以节省 FFmpeg 占用的处理能力。
 
-- **Trigger**: Zone entered
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: FFmpeg: Stop
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
+- **触发器**：进入地理区域（zone）
+  - **目标**：您
+  - **地理区域**：Home
+- **动作**：FFmpeg: Stop
+  - **实体**：车道移动（`binary_sensor.driveway_motion`）
 
 {% details "YAML example for stopping motion analysis when you get home" %}
 

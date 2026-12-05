@@ -1,40 +1,40 @@
 ---
-title: "Start multiple zones"
+title: "启动多个区域"
 action: rachio.start_multiple_zone_schedule
 domain: rachio
-description: "Creates a custom schedule from a list of zones and run times."
+description: "根据区域和运行时长的列表创建自定义计划。"
 related_actions:
   - rachio.start_watering
   - rachio.set_zone_moisture_percent
   - rachio.stop_watering
 ---
 
-Use this action to build a custom schedule on the fly. You pass a list of zones and the run times to use, and Rachio runs them in the order listed. Keep all zones on the same controller to avoid issues.
+使用此动作可以即时构建自定义计划。你传入区域列表和要使用的运行时长，Rachio 会按列出的顺序依次运行它们。请将所有区域保持在同一个控制器上，以避免出现问题。
 
 {% include actions/ui_header.md %}
 
-To start multiple zones from an automation or a script:
+要从自动化或脚本中启动多个区域：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Rachio: Start multiple zones**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the zones to run, in the order you want them to run.
-7. Enter the **Duration** in minutes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Rachio: 启动多个区域**。
+6. 选择你想要控制的内容。在 **按目标** 下（参见[目标](#targets)），按你希望它们运行的顺序选择要运行的区域。
+7. 以分钟为单位输入 **持续时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: The number of minutes to run. Provide a single value to use for every zone, or a comma-separated list to give each zone its own run time, in the same order as the zones.
+  description: 运行的分钟数。提供一个单一值以用于每个区域，或提供以逗号分隔的列表，按照区域的相同顺序为每个区域指定各自的运行时长。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rachio.start_multiple_zone_schedule`. Give each zone its own run time by passing a comma-separated list of minutes in the same order as the zones:
+在 YAML 中，将此动作称为 `rachio.start_multiple_zone_schedule`。按照区域的相同顺序传入以逗号分隔的分钟数列表，为每个区域指定各自的运行时长：
 
 {% example %}
 action: |
@@ -48,9 +48,9 @@ action: |
     duration: "20, 15, 10"
 {% endexample %}
 
-This runs the front yard west zone for 20 minutes, the front yard east zone for 15 minutes, and the side yard west zone for 10 minutes.
+这会运行前院西区 20 分钟、前院东区 15 分钟，以及侧院西区 10 分钟。
 
-To use the same run time for every zone, pass a single value:
+要为每个区域使用相同的运行时长，请传入一个单一值：
 
 {% example %}
 action: |
@@ -64,14 +64,14 @@ action: |
     duration: 20
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
   description: >
-    The number of minutes to run. Provide a single value to use for every zone,
-    or a comma-separated list to give each zone its own run time, in the same
-    order as the zones.
+    运行的分钟数。提供一个单一值以用于每个区域，
+    或提供以逗号分隔的列表，按照区域的相同顺序为每个
+    区域指定各自的运行时长。
   required: true
   type: string
 {% endoptions_yaml %}

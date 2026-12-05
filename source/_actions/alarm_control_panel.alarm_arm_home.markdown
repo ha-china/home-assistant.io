@@ -1,41 +1,41 @@
 ---
-title: "Arm alarm home"
+title: "在家布防警报"
 action: alarm_control_panel.alarm_arm_home
 domain: alarm_control_panel
-description: "Arm an alarm control panel in home mode. Optionally provide a code if your alarm panel requires one."
+description: "以在家模式布防警报控制面板。如果您的警报面板需要密码，可以选择提供密码。"
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_away
 ---
 
-The **Arm alarm home** action arms your alarm control panel in home mode. This is perfect for when you're relaxing inside but still want the perimeter secured. Doors and windows stay monitored while interior motion sensors stay quiet, so you can move around freely.
+**在家布防警报**（Arm alarm home）动作会以在家模式布防您的警报控制面板。这非常适合您在室内放松但仍希望周界保持警戒的情况。门窗保持监控，而室内运动传感器保持静默，因此您可以自由活动。
 
-This action works with any alarm control panel {% term entity %} in Home Assistant that supports home mode. If the alarm is already armed in home mode, calling the action does nothing.
+此动作适用于 Home Assistant 中任何支持在家模式的警报控制面板{% term 实体 %}。如果警报已处于在家布防模式，调用此动作不会有任何效果。
 
 {% include actions/ui_header.md %}
 
-To arm an alarm in home mode from an automation or a script:
+要从自动化或脚本中以在家模式布防警报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-6. From the actions shown for that target, select **Arm alarm home**.
-7. _Optional_: enter the **Code** if your alarm panel requires one.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择您的警报面板所在的区域（例如走廊或玄关）。您也可以选择楼层、设备、特定实体或标签。
+6. 在该目标显示的动作中，选择**在家布防警报**。
+7. _可选_：如果您的警报面板需要密码，请输入**密码**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Code:
-  description: The code to arm the alarm. Not every alarm panel requires a code for arming.
+  description: 布防警报所需的密码。并非所有警报面板布防时都需要密码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alarm_control_panel.alarm_arm_home`. A basic example looks like this:
+在 YAML 中，此动作写作 `alarm_control_panel.alarm_arm_home`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,9 +44,9 @@ action: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This arms `alarm_control_panel.home_alarm` in home mode without a code.
+这会以在家模式布防 `alarm_control_panel.home_alarm`，无需密码。
 
-If your alarm panel requires a code, include it in the `data` section:
+如果您的警报面板需要密码，请将其包含在 `data` 部分中：
 
 {% example %}
 action: |
@@ -57,38 +57,38 @@ action: |
     code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The code to arm the alarm. Not every alarm panel requires a code for arming.
+    布防警报所需的密码。并非所有警报面板布防时都需要密码。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The **Arm alarm home** action works on any alarm control panel {% term entity %} in Home Assistant that supports home mode.
-- Home mode typically monitors perimeter sensors (doors and windows) while keeping interior motion sensors inactive. This lets you move around inside without triggering the alarm.
-- Whether a code is required depends on your alarm panel and its configuration.
-- To arm all zones when leaving the house, use [Arm alarm away](/actions/alarm_control_panel.alarm_arm_away/). To disarm the alarm entirely, use [Disarm alarm](/actions/alarm_control_panel.alarm_disarm/).
+- **在家布防警报**动作适用于 Home Assistant 中任何支持在家模式的警报控制面板{% term 实体 %}。
+- 在家模式通常监控周界传感器（门窗），同时保持室内运动传感器不活动。这让您可以在室内自由活动而不会触发警报。
+- 是否需要密码取决于您的警报面板及其配置。
+- 离家时若要布防所有地理位置区域，请使用[离家布防警报](/actions/alarm_control_panel.alarm_arm_away/)。若要完全撤防警报，请使用[警报撤防](/actions/alarm_control_panel.alarm_disarm/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Action: arm in home mode from a dashboard
+### 动作：从仪表盘以在家模式布防
 
-Set up a quick action on your dashboard so you can arm the perimeter with a single tap while you're lounging on the couch.
+在您的仪表盘上设置一个快捷动作，这样您窝在沙发上时只需轻点一下即可布防周界。
 
-- **Action**: Arm alarm home
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **动作**：在家布防警报
+  - **目标**：Home alarm
+  - **密码**：`1234`
 
-{% details "YAML example for arming home with a code" %}
+{% details "带密码在家布防的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -101,19 +101,19 @@ action: |
 
 {% enddetails %}
 
-### Automation: arm the perimeter when you arrive home at night
+### 自动化：夜间到家时布防周界
 
-When you get home after dark, automatically arm the alarm in home mode. Your doors and windows stay protected while you settle in for the evening.
+当天黑后到家时，自动以在家模式布防警报。在您安顿下来享受夜晚时光的同时，门窗保持受保护状态。
 
-- **Trigger**: State changed
-  - **Entity**: Paulus person
-  - **To**: Home
-- **Condition**: Sun is set
-- **Action**: Arm alarm home
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **触发器**：状态改变
+  - **实体**：Paulus person
+  - **到**：Home
+- **条件**：太阳已落山
+- **动作**：在家布防警报
+  - **目标**：Home alarm
+  - **密码**：`1234`
 
-{% details "YAML example for arming home on nighttime arrival" %}
+{% details "夜间到家时在家布防的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -134,16 +134,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: arm the perimeter every evening
+### 自动化：每晚布防周界
 
-Each evening at 10 o'clock, arm the alarm in home mode so the perimeter is secured while you sleep. Pair this with a night mode automation for even tighter protection later on.
+每天晚上 10 点，以在家模式布防警报，让您在睡觉时周界保持安全。之后再搭配一个夜间模式自动化，可获得更严密的保护。
 
-- **Trigger**: Time: 22:00
-- **Action**: Arm alarm home
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **触发器**：时间：22:00
+- **动作**：在家布防警报
+  - **目标**：Home alarm
+  - **密码**：`1234`
 
-{% details "YAML example for an evening perimeter arm" %}
+{% details "每晚布防周界的 YAML 示例" %}
 
 {% example %}
 automation: |

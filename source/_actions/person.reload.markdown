@@ -1,66 +1,66 @@
 ---
-title: Reload persons
+title: 重新加载人员
 action: person.reload
 domain: person
-description: "Reloads persons from the YAML configuration."
+description: "从 YAML 配置中重新加载人员。"
 ---
 
-The **Person: Reload persons** action reloads person definitions from YAML. Use it after you change YAML-defined persons and want Home Assistant to apply those changes without a restart.
+**Person: Reload persons**（人员：重新加载人员）动作会从 YAML 重新加载人员定义。在修改了 YAML 定义的人员并希望 Home Assistant 无需重启即可应用这些更改时，可以使用该动作。
 
-This action only reloads persons that are defined in YAML. It does not change people you manage from the UI.
+此动作仅重新加载在 YAML 中定义的人员。它不会更改您在 UI 中管理的人员。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Person: Reload persons**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create**（创建）以新建一个。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加触发器。脚本不需要触发器。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **Person: Reload persons**（人员：重新加载人员）。
+6. 选择 **Save**（保存）。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `person.reload`:
+在 YAML 中，此动作写作 `person.reload`：
 
 {% example %}
 action: |
   action: person.reload
 {% endexample %}
 
-This reloads persons that are defined in YAML.
+这会重新加载在 YAML 中定义的人员。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- This action reloads YAML-defined persons only.
-- People you add or edit from the UI are not changed by this action.
-- If you have not changed your YAML, running this action does not make any visible changes.
+- 此动作仅重新加载 YAML 定义的人员。
+- 您在 UI 中添加或编辑的人员不会被此动作更改。
+- 如果您没有修改过 YAML，运行此动作不会产生任何可见的变化。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: reload YAML-defined persons from a helper
+### 自动化：从辅助元素重新加载 YAML 定义的人员
 
-If you want a simple way to apply person changes from a dashboard, you can create a {% term helper %} separately and let it trigger this action.
+如果您想通过仪表盘简单地应用人员更改，可以单独创建一个 {% term helper %}，并让它触发此动作。
 
-- **Trigger**: State changed
-  - **Entity**: Reload persons helper
-  - **To**: On
-- **Action**: Person: Reload persons
+- **触发器**：状态改变
+  - **实体**：Reload persons 辅助元素
+  - **到**：On
+- **动作**：Person: Reload persons
 
-{% details "YAML example for reloading persons from a helper" %}
+{% details "从辅助元素重新加载人员的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -78,15 +78,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: reload YAML-defined persons after a scheduled sync
+### 自动化：在定时同步后重新加载 YAML 定义的人员
 
-If another process updates your person YAML before a set time, you can schedule this action so Home Assistant picks up those changes automatically.
+如果另一个进程在设定时间之前更新了您的人员 YAML，您可以调度此动作，让 Home Assistant 自动获取这些更改。
 
-- **Trigger**: Time
-  - **At time**: `03:05`
-- **Action**: Person: Reload persons
+- **触发器**：时间
+  - **在时间**：`03:05`
+- **动作**：Person: Reload persons
 
-{% details "YAML example for reloading persons after a scheduled sync" %}
+{% details "在定时同步后重新加载人员的 YAML 示例" %}
 
 {% example %}
 automation: |

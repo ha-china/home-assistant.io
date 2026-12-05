@@ -1,46 +1,46 @@
 ---
-title: "Start logging object sources"
+title: "开始记录对象来源"
 action: profiler.start_log_object_sources
 domain: profiler
-description: "Starts logging the growth of objects in memory and tries to find their source."
+description: "开始记录内存中对象的增长情况，并尝试找到它们的来源。"
 related_actions:
   - profiler.stop_log_object_sources
   - profiler.start_log_objects
   - profiler.dump_log_objects
 ---
 
-Use this action to start logging the growth of objects in memory and attempt to find the source of the new objects. Its primary use case is finding memory leaks.
+使用此动作开始记录内存中对象的增长情况，并尝试找到新对象的来源。它的主要用途是查找内存泄漏。
 
-This action is similar to [Start logging objects](/actions/profiler.start_log_objects/). **Profiler: Start logging object sources** is much more CPU intensive, because it attempts to locate the source of each new object, up to the **Max objects** value each time it logs.
+此动作类似于[开始记录对象](/actions/profiler.start_log_objects/)。**Profiler: Start logging object sources** 的 CPU 占用要高得多，因为它每次记录时都会尝试定位每个新对象的来源，最多检查 **Max objects** 数量的对象。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To start logging object sources from an automation or a script:
+要从自动化或脚本中开始记录对象来源：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Start logging object sources**.
-6. Optionally, set the **Scan interval** and **Max objects**.
-7. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Start logging object sources**。
+6. 可选地，设置 **Scan interval** 和 **Max objects**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Scan interval:
-  description: How often to log the objects, in seconds. Defaults to 30.
+  description: 记录对象的频率，单位为秒。默认为 30。
   required: false
 Max objects:
-  description: The number of new objects to examine for source information. Defaults to 5.
+  description: 要检查来源信息的新对象数量。默认为 5。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.start_log_object_sources`. A basic example looks like this:
+在 YAML 中，此动作引用为 `profiler.start_log_object_sources`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,22 +50,22 @@ action: |
     max_objects: 10
 {% endexample %}
 
-This logs the growth of objects in memory every 60 seconds, examining up to 10 new objects for their source.
+这会每 60 秒记录一次内存中对象的增长情况，并检查最多 10 个新对象的来源。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 scan_interval:
-  description: How often to log the objects, in seconds. Defaults to 30.
+  description: 记录对象的频率，单位为秒。默认为 30。
   required: false
   type: float
 max_objects:
-  description: The number of new objects to examine for source information, between 1 and 1024. Defaults to 5.
+  description: 要检查来源信息的新对象数量，取值范围为 1 到 1024。默认为 5。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标（target）。
 
 {% include actions/try_it.md %}
 

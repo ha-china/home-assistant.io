@@ -1,8 +1,8 @@
 ---
-title: "Move effect"
+title: "Move 效果"
 action: lifx.effect_move
 domain: lifx
-description: "Start the firmware-based Move effect on a multizone LIFX light, such as the LIFX Z, Lightstrip, or Beam."
+description: "在多区域 LIFX 灯（如 LIFX Z、Lightstrip 或 Beam）上启动基于固件的 Move 效果。"
 related_actions:
   - lifx.paint_theme
   - lifx.set_state
@@ -10,43 +10,43 @@ related_actions:
   - lifx.effect_stop
 ---
 
-Use this action to start the firmware-based Move effect on a multizone LIFX light. The effect scrolls the colors that are already on the light along its length, so it is a good fit for accent lighting behind a TV, under a kitchen counter, or along a hallway.
+使用此动作在多区域 LIFX 灯上启动基于固件的 Move 效果。该效果会将灯上已有的颜色沿灯的长度方向滚动，因此非常适合用作电视后方、厨房台面下方或走廊沿线的氛围照明。
 
-The Move effect runs on the light itself, so it keeps going even if Home Assistant restarts. Because the light animates its existing colors, the effect is invisible when every zone is set to the same color. Give the light something to move by choosing a theme, or by setting the colors first with [Paint theme](/actions/lifx.paint_theme/) or [Set state](/actions/lifx.set_state/). To stop the effect, use [Stop effect](/actions/lifx.effect_stop/).
+Move 效果在灯本身上运行，因此即使 Home Assistant 重启也会继续。由于灯是对其现有颜色进行动画处理，当所有区域都设置为相同颜色时，该效果将不可见。请通过选择一个主题，或先使用 [Paint theme](/actions/lifx.paint_theme/) 或 [Set state](/actions/lifx.set_state/) 设置颜色，为灯提供可移动的内容。要停止该效果，请使用 [Stop effect](/actions/lifx.effect_stop/)。
 
 {% include actions/ui_header.md %}
 
-To start the Move effect from an automation or a script:
+要从自动化或脚本中启动 Move 效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LIFX: Move effect**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your LIFX lights are in (like your living room or bedroom). You can also select a floor, a device, a specific entity, or a label.
-7. Set **Speed** and **Direction** to control the animation. To recolor the light before the effect starts, pick a value in **Theme**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **LIFX: Move effect**。
+6. 选择您想要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择您的 LIFX 灯所在的区域（例如客厅或卧室）。您也可以选择楼层、设备、特定实体或标签。
+7. 设置 **速度** 和 **方向** 来控制动画。要在效果开始前为灯重新着色，请在 **主题** 中选择一个值。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Speed:
-  description: How long, in seconds, the effect takes to move across the length of the light. Choose a value between 0.1 and 60. Defaults to 3 seconds.
+  description: 效果沿灯的长度方向移动一遍所需的时长（以秒为单位）。请选择 0.1 到 60 之间的值。默认为 3 秒。
   required: false
 Direction:
-  description: "The direction the colors move along the light. Select either `right` or `left`. Defaults to `right`."
+  description: "颜色沿灯移动的方向。选择 `right` 或 `left`。默认为 `right`。"
   required: false
 Theme:
-  description: A predefined color theme to set on the light before the effect starts. Leave this empty to animate the colors the light already shows.
+  description: 在效果开始前设置到灯上的预定义颜色主题。留空则对灯当前已显示的颜色进行动画处理。
   required: false
 Power on:
-  description: Turn this off to leave lights that are currently off untouched. On by default.
+  description: 关闭此项可保持当前处于关闭状态的灯不被改动。默认开启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lifx.effect_move`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lifx.effect_move`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,62 +58,62 @@ action: |
     direction: left
 {% endexample %}
 
-This scrolls the colors already on the living room strip to the left, taking five seconds for one complete cycle.
+这会将客厅灯带上已有的颜色向左滚动，一个完整周期需要五秒钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
-  description: How long, in seconds, the effect takes to move across the length of the light. Accepts a value between 0.1 and 60, in steps of 0.1.
+  description: 效果沿灯的长度方向移动一遍所需的时长（以秒为单位）。接受 0.1 到 60 之间的值，步长为 0.1。
   required: false
   type: float
   default: 3.0
 direction:
-  description: "The direction the colors move along the light. Accepts either `right` or `left`."
+  description: "颜色沿灯移动的方向。接受 `right` 或 `left`。"
   required: false
   type: string
   default: right
 theme:
-  description: A predefined color theme to set on the light before the effect starts. If you leave this out, the light keeps the colors it already shows.
+  description: 在效果开始前设置到灯上的预定义颜色主题。如果省略此项，灯将保持其当前已显示的颜色。
   required: false
   type: string
 power_on:
-  description: Set to false to leave lights that are currently off untouched.
+  description: 设置为 false 可保持当前处于关闭状态的灯不被改动。
   required: false
   type: boolean
   default: true
 {% endoptions_yaml %}
 
-## Available themes
+## 可用主题
 
-The [Themes](/integrations/lifx/#themes) section of the LIFX integration page lists every theme by category, along with the renamed and retired themes and their replacements.
+LIFX 集成页面的 [主题](/integrations/lifx/#themes) 部分按类别列出了所有主题，以及已重命名和已停用的主题及其替代主题。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 注意事项
 
-- Only multizone lights run the Move effect. That means the LIFX Z, Lightstrip, Beam, Neon, Outdoor Neon, String, and Permanent Outdoor. If your target also covers other LIFX lights, those lights are skipped and the rest of the action still runs.
-- When you target lights by entity and none of them is a LIFX light, the action fails with the message "The targets of action lifx.effect_move include no LIFX light". If they include LIFX lights but no multizone light, it fails with "The targets of action lifx.effect_move include no LIFX multizone light". When you target an area, floor, device, or label instead, lights the effect cannot run on are left alone and no error is returned.
-- **Theme** is optional and Home Assistant applies no theme when you leave it out, so the light keeps whatever colors it already shows. Pick a theme when you want a known starting point.
-- The effect is invisible when every zone on the light is the same color. Use [Paint theme](/actions/lifx.paint_theme/) or [Set state](/actions/lifx.set_state/) to give the light a mix of colors first, or choose a theme in this action.
-- You can change the colors while the effect is running. The animation continues with the new colors.
-- **Power on** is on by default, so a light that is off is turned on before the effect starts.
-- To stop the animation, use [Stop effect](/actions/lifx.effect_stop/).
-- You can also start this effect with default options by calling [Turn on light](/actions/light.turn_on/) with the effect set to `effect_move`.
+- 只有多区域灯才能运行 Move 效果，即 LIFX Z、Lightstrip、Beam、Neon、Outdoor Neon、String 和 Permanent Outdoor。如果您的目标还包含其他 LIFX 灯，这些灯将被跳过，而动作的其余部分仍会运行。
+- 当您按实体指定灯的目标，而其中没有 LIFX 灯时，动作将失败并显示消息 "The targets of action lifx.effect_move include no LIFX light"。如果其中包含 LIFX 灯但没有多区域灯，则会失败并显示 "The targets of action lifx.effect_move include no LIFX multizone light"。当您改为指定区域、楼层、设备或标签时，无法运行该效果的灯将被忽略，且不会返回错误。
+- **主题** 是可选的，如果您不选择，Home Assistant 不会应用任何主题，灯将保持其当前已显示的颜色。当您想要一个已知的起始状态时，请选择一个主题。
+- 当灯上的所有区域颜色相同时，该效果不可见。请先使用 [Paint theme](/actions/lifx.paint_theme/) 或 [Set state](/actions/lifx.set_state/) 为灯提供多种颜色的组合，或在此动作中选择一个主题。
+- 您可以在效果运行时更改颜色。动画将使用新颜色继续。
+- **Power on** 默认开启，因此处于关闭状态的灯会在效果开始前被打开。
+- 要停止动画，请使用 [Stop effect](/actions/lifx.effect_stop/)。
+- 您也可以通过调用 [Turn on light](/actions/light.turn_on/) 并将 effect 设置为 `effect_move`，以默认选项启动此效果。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start a moving light effect at sunset
+### 自动化：日落时启动移动灯光效果
 
-Set an evening mood on the living room strip when the sun goes down, with the colors drifting slowly to the left.
+当太阳落山时，在客厅灯带上营造夜晚氛围，让颜色缓缓向左漂移。
 
-- **Trigger**: Sunset
-- **Action**: LIFX: Move effect
-  - **Target**: Living room strip (`light.living_room_strip`)
-  - **Speed**: `10` seconds
-  - **Theme**: Evening
+- **触发器**：日落
+- **动作**：LIFX: Move effect
+  - **目标**：客厅灯带（`light.living_room_strip`）
+  - **速度**：`10` 秒
+  - **主题**：Evening
 
 {% example %}
 automation: |
@@ -129,17 +129,17 @@ automation: |
         theme: evening
 {% endexample %}
 
-### Automation: welcome someone home with a short light show
+### 自动化：用简短的灯光秀欢迎某人回家
 
-When someone arrives home, run a fast, colorful animation on the hallway beam for two minutes, then stop it.
+当有人到家时，在走廊灯条上运行一段快速、多彩的动画两分钟，然后停止。
 
-- **Trigger**: State changed
-  - **Entity**: Anne person
-  - **To**: Home
-- **Action**: LIFX: Move effect
-  - **Target**: Hallway beam (`light.hallway_beam`)
-- **Action**: LIFX: Stop effect
-  - **Target**: Hallway beam (`light.hallway_beam`)
+- **触发器**：状态改变
+  - **实体**：Anne person
+  - **到**：Home
+- **动作**：LIFX: Move effect
+  - **目标**：走廊灯条（`light.hallway_beam`）
+- **动作**：LIFX: Stop effect
+  - **目标**：走廊灯条（`light.hallway_beam`）
 
 {% example %}
 automation: |

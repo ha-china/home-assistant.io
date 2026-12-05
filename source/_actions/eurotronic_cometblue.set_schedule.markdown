@@ -1,59 +1,59 @@
 ---
-title: "Set schedule"
+title: "设置计划"
 action: eurotronic_cometblue.set_schedule
 domain: eurotronic_cometblue
-description: Push a schedule to a thermostat.
+description: 将计划推送到温控器。
 since: "2026.7"
 related_actions:
   - eurotronic_cometblue.get_schedule
 ---
 
-The **Eurotronic Comet Blue: Set schedule** action pushes a new schedule to a Eurotronic Comet Blue thermostat.
+**Eurotronic Comet Blue: Set schedule** 动作会将新的计划推送到 Eurotronic Comet Blue 温控器。
 
-During the times when the schedule is active, the device will automatically try to reach the **Comfort** preset temperature.
-When inactive, the **Eco** preset is used.
+在计划生效的时间段内，设备会自动尝试达到**舒适（Comfort）**预设温度。
+在非生效时间段，则使用**节能（Eco）**预设。
 
-You can set up to four time ranges per day. If you omit a day, that day's schedule is left unchanged. If you send an empty list for a day, that day's schedule is cleared.
+您可以为每天设置最多四个时间段。如果省略某一天，那天的计划将保持不变。如果为某天发送空列表，那天的计划将被清除。
 
-Time ranges cannot overlap. The device supports 10-minute intervals, so other times are rounded down to the previous 10-minute mark.
+时间段不能重叠。设备支持 10 分钟的间隔，因此其他时间会向下取整到之前的 10 分钟刻度。
 
 {% include actions/ui_header.md %}
 
-To push the device schedule from an automation or a script:
+要从自动化或脚本中推送设备计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Eurotronic Comet Blue: Set schedule**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick one or more thermostats.
-7. Set the desired schedules for each day.
-8. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Eurotronic Comet Blue: Set schedule**。
+6. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择一个或多个温控器。
+7. 为每一天设置所需的计划。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-For each day, add one or more heating periods by entering a start time and an end time.
+对于每一天，通过输入开始时间和结束时间来添加一个或多个供暖时段。
 
 {% options_ui %}
 Monday:
-  description: "Heating time periods for Monday. Up to 4 heat times can be set."
+  description: "周一的供暖时间段。最多可设置 4 个供暖时间。"
 Tuesday:
-  description: "Heating time periods for Tuesday. Up to 4 heat times can be set."
+  description: "周二的供暖时间段。最多可设置 4 个供暖时间。"
 Wednesday:
-  description: "Heating time periods for Wednesday. Up to 4 heat times can be set.."
+  description: "周三的供暖时间段。最多可设置 4 个供暖时间。"
 Thursday:
-  description: "Heating time periods for Thursday. Up to 4 heat times can be set."
+  description: "周四的供暖时间段。最多可设置 4 个供暖时间。"
 Friday:
-  description: "Heating time periods for Friday. Up to 4 heat times can be set."
+  description: "周五的供暖时间段。最多可设置 4 个供暖时间。"
 Saturday:
-  description: "Heating time periods for Saturday. Up to 4 heat times can be set."
+  description: "周六的供暖时间段。最多可设置 4 个供暖时间。"
 Sunday:
-  description: "Heating time periods for Sunday. Up to 4 heat times can be set."
+  description: "周日的供暖时间段。最多可设置 4 个供暖时间。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `eurotronic_cometblue.set_schedule`. A basic example looks like this:
+在 YAML 中，此动作写作 `eurotronic_cometblue.set_schedule`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -68,53 +68,46 @@ action: |
         to: "23:30"
 {% endexample %}
 
-This updates the schedule of `climate.kitchen` for Monday.
-The climate entity will use the **Comfort** preset between 5:00 AM and 7:00 AM, as well as between 4:00 PM and 11:30 PM.
-As no other days are defined, they will not be changed.
+这会更新 `climate.kitchen` 周一的计划。
+该气候实体（climate entity）将在凌晨 5:00 到早上 7:00 之间，以及下午 4:00 到晚上 11:30 之间使用**舒适（Comfort）**预设。
+由于未定义其他日期，它们的计划不会更改。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 monday:
   description: >
-    Heating periods for Monday. Provide up to four time ranges using `from`
-    and `to`.
+    周一的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 tuesday:
   description: >
-    Heating periods for Tuesday. Provide up to four time ranges using `from`
-    and `to`.
+    周二的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 wednesday:
   description: >
-    Heating periods for Wednesday. Provide up to four time ranges using `from`
-    and `to`.
+    周三的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 thursday:
   description: >
-    Heating periods for Thursday. Provide up to four time ranges using `from`
-    and `to`.
+    周四的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 friday:
   description: >
-    Heating periods for Friday. Provide up to four time ranges using `from`
-    and `to`.
+    周五的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 saturday:
   description: >
-    Heating periods for Saturday. Provide up to four time ranges using `from`
-    and `to`.
+    周六的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 sunday:
   description: >
-    Heating periods for Sunday. Provide up to four time ranges using `from`
-    and `to`.
+    周日的供暖时段。使用 `from` 和 `to` 提供最多四个时间段。
   required: false
   type: list
 {% endoptions_yaml %}

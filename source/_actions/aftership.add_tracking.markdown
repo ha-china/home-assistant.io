@@ -1,45 +1,45 @@
 ---
-title: "Add tracking"
+title: "添加跟踪"
 action: aftership.add_tracking
 domain: aftership
-description: "Adds a new tracking number to AfterShip."
+description: "向 AfterShip 添加一个新的跟踪号。"
 related_actions:
   - aftership.remove_tracking
 ---
 
-The **AfterShip: Add tracking** action adds a new tracking number to your AfterShip account, so its delivery status starts showing up in Home Assistant.
+**AfterShip: Add tracking** 动作会向您的 AfterShip 账户添加一个新的跟踪号，其配送状态将开始显示在 Home Assistant 中。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you provide the tracking number and, optionally, the carrier and a friendly title.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。您只需提供跟踪号，以及可选的承运商和友好的标题。
 
 {% include actions/ui_header.md %}
 
-To add a tracking number from an automation or a script:
+要从自动化或脚本中添加跟踪号：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AfterShip: Add tracking**.
-6. Enter the **Tracking number**, and set any of the options you need.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **AfterShip: Add tracking**。
+6. 输入 **Tracking number**，并根据需要设置任意选项。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Tracking number:
-  description: The tracking number to add.
+  description: 要添加的跟踪号。
   required: true
 Slug:
-  description: The carrier (slug) of the tracking, such as `usps` or `fedex`. When left empty, AfterShip tries to detect the carrier automatically.
+  description: 该跟踪的承运商（slug），例如 `usps` 或 `fedex`。留空时，AfterShip 会尝试自动检测承运商。
   required: false
 Title:
-  description: A custom title for the tracking, used as a friendly name for the package.
+  description: 该跟踪的自定义标题，用作包裹的友好名称。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `aftership.add_tracking`. A basic example looks like this:
+在 YAML 中，此动作引用为 `aftership.add_tracking`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,23 +48,23 @@ action: |
     tracking_number: "123456789"
 {% endexample %}
 
-This adds the tracking number to your AfterShip account.
+这会将跟踪号添加到您的 AfterShip 账户中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 tracking_number:
-  description: The tracking number to add.
+  description: 要添加的跟踪号。
   required: true
   type: string
 slug:
   description: >
-    The carrier (slug) of the tracking, such as `usps` or `fedex`. When left
-    empty, AfterShip tries to detect the carrier automatically.
+    该跟踪的承运商（slug），例如 `usps` 或 `fedex`。留空时，
+    AfterShip 会尝试自动检测承运商。
   required: false
   type: string
 title:
-  description: A custom title for the tracking, used as a friendly name for the package.
+  description: 该跟踪的自定义标题，用作包裹的友好名称。
   required: false
   type: string
 {% endoptions_yaml %}

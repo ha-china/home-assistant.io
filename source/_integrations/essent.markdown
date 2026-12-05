@@ -1,61 +1,61 @@
 ---
-description: Monitor dynamic energy prices from Essent Netherlands
+description: 监控来自荷兰 Essent 的动态能源价格
 ha_release: 2025.12
 ha_domain: essent
 ---
 
-The **Essent** {% term integration %} monitors dynamic energy prices for Essent customers in the Netherlands with Dynamic Contracts.
+**Essent** {% term integration %} 集成为荷兰拥有动态合同（Dynamic Contracts）的 Essent 客户监控动态能源价格。
 
-Price data is fetched from Essent's public API and requires no authentication. The integration provides real-time electricity and gas pricing information.
+价格数据从 Essent 的公开 API 获取，无需身份验证。该集成提供实时的电力和天然气价格信息。
 
 {% note %}
-This is a community integration using Essent's public API, not officially provided by Essent.
+这是一个使用 Essent 公开 API 的社区集成，并非由 Essent 官方提供。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-The integration provides the following sensors:
+该集成提供以下传感器：
 
-### Electricity
+### 电力
 
-The following sensors are created for electricity prices:
+为电力价格创建以下传感器：
 
-- **Current electricity price** - Current hourly electricity price per kWh including VAT
-- **Next electricity price** - Next hour's electricity price per kWh ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
-- **Average electricity price today** - Average of all hourly electricity prices for today
-- **Lowest electricity price today** - Minimum electricity price for today (disabled by default)
-- **Highest electricity price today** - Maximum electricity price for today (disabled by default)
-- **Current electricity price excl. VAT** - Current hourly price excluding VAT (disabled by default)
-- **Current electricity VAT** - VAT component of the current price (disabled by default)
-- **Current electricity market price** - Spot market component of the current price (disabled by default)
-- **Current electricity purchasing fee** - Supplier purchasing fee component (disabled by default)
-- **Current electricity tax** - Tax component of the current price (disabled by default)
+- **当前电价** - 当前每小时的电价（每千瓦时，含增值税）
+- **下一时段电价** - 下一小时的电价（每千瓦时）（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- **今日平均电价** - 今日所有小时电价的平均值
+- **今日最低电价** - 今日的最低电价（默认禁用）
+- **今日最高电价** - 今日的最高电价（默认禁用）
+- **当前电价（不含增值税）** - 当前每小时价格（不含增值税）（默认禁用）
+- **当前电力增值税** - 当前价格中的增值税部分（默认禁用）
+- **当前电力市场价格** - 当前价格中的现货市场部分（默认禁用）
+- **当前电力采购费** - 供应商采购费部分（默认禁用）
+- **当前电力税** - 当前价格中的税费部分（默认禁用）
 
-### Gas
+### 天然气
 
-The following sensors are created for gas prices:
+为天然气价格创建以下传感器：
 
-- **Current gas price** - Current daily gas price per m³ including VAT
-- **Next gas price** - Next day's gas price per m³ (disabled by default)
-- **Current gas price excl. VAT** - Current daily price excluding VAT (disabled by default)
-- **Current gas VAT** - VAT component of the current price (disabled by default)
-- **Current gas market price** - Spot market component of the current price (disabled by default)
-- **Current gas purchasing fee** - Supplier purchasing fee component (disabled by default)
-- **Current gas tax** - Tax component of the current price (disabled by default)
+- **当前天然气价格** - 当前的每日天然气价格（每立方米，含增值税）
+- **下一时段天然气价格** - 下一日的天然气价格（每立方米）（默认禁用）
+- **当前天然气价格（不含增值税）** - 当前的每日价格（不含增值税）（默认禁用）
+- **当前天然气增值税** - 当前价格中的增值税部分（默认禁用）
+- **当前天然气市场价格** - 当前价格中的现货市场部分（默认禁用）
+- **当前天然气采购费** - 供应商采购费部分（默认禁用）
+- **当前天然气税** - 当前价格中的税费部分（默认禁用）
 
-## Data updates
+## 数据更新
 
-The API is polled every hour to fetch price data. Each call fetches all hourly prices for today and tomorrow (when available). Tomorrow's prices typically appear after 12:00 CET for electricity and 19:00 CET for gas.
+API 每小时轮询一次以获取价格数据。每次调用会获取今天和明天（如有）的所有小时价格。明天的价格通常在中欧时间（CET）12:00 之后发布电力价格，19:00 之后发布天然气价格。
 
-Sensors update on the hour using cached API data, so they advance to the current price without additional API calls between polls.
+传感器在整点使用缓存的 API 数据进行更新，因此它们会推进到当前价格，而无需在轮询之间进行额外的 API 调用。
 
-## Examples
+## 示例
 
-### Smart EV charging
+### 智能电动汽车充电
 
-Charge your electric vehicle when electricity prices are lowest:
+在电价最低时为您的电动汽车充电：
 
 ```yaml
 alias: Charge EV at lowest price
@@ -70,30 +70,30 @@ actions:
       entity_id: switch.ev_charger
 ```
 
-## Troubleshooting
+## 故障排除
 
-### Sensors show "Unavailable" or "Unknown"
+### 传感器显示“不可用”或“未知”
 
-If your sensors are showing unavailable or unknown states, check the following:
+如果您的传感器显示不可用或未知状态，请检查以下内容：
 
-1. **Network connectivity**: Verify that Home Assistant can reach `essent.nl`
-   - Check your network and firewall settings
-   - Verify internet connectivity
+1. **网络连接**：验证 Home Assistant 是否可以访问 `essent.nl`
+   - 检查您的网络和防火墙设置
+   - 验证互联网连接
 
-2. **API service status**: Essent's API may be temporarily unavailable
-   - Check {% my logs title="Settings → System → Logs" %} for error messages
-   - Wait and check if data returns within an hour
+2. **API 服务状态**：Essent 的 API 可能暂时不可用
+   - 检查 {% my logs title="Settings → System → Logs" %} 中的错误信息
+   - 等待并检查数据是否在一小时内恢复
 
-### Prices don't match my Essent account
+### 价格与我的 Essent 账户不符
 
-The integration displays base prices from Essent's public API. Your actual billing may differ due to:
+该集成显示的是来自 Essent 公开 API 的基础价格。您的实际账单可能因以下原因而有所不同：
 
-- Individual contract adjustments
-- Additional fees specific to your account
-- Rounding differences
+- 个人合同调整
+- 您账户特有的额外费用
+- 舍入差异
 
-For billing-accurate prices, refer to your Essent customer portal.
+如需与账单一致的价格，请参考您的 Essent 客户门户。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

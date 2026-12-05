@@ -1,48 +1,48 @@
 ---
-description: Instructions on how to integrate BAF devices into Home Assistant.
+description: 将 BAF 设备集成到 Home Assistant 的说明。
 ha_release: 2022.6
 ha_domain: baf
 ---
 
-Integrates [Big Ass Fans](https://www.bigassfans.com/) devices into Home Assistant.
+将 [Big Ass Fans](https://www.bigassfans.com/) 设备集成到 Home Assistant 中。
 
-## Supported devices
+## 支持的设备
 
-- Haiku Fans with 3.0 firmware and later (Legacy SenseME firmware not supported)
-- Discontinued Haiku Lights with 3.0 firmware and later (Legacy SenseME firmware not supported)
-- i6 Fans
+- 固件为 3.0 及更高版本的 Haiku 风扇（不支持旧版 SenseME 固件）
+- 固件为 3.0 及更高版本的已停产的 Haiku 灯具（不支持旧版 SenseME 固件）
+- i6 风扇
 
-## Platforms
+## 平台
 
-### Binary sensor
+### 二进制传感器
 
-For devices that support Auto Comfort and are running firmware 3.1 or later, an occupancy sensor {% term entity %} is available. The sensor has a hold time of about 5 minutes and pushes state updates.
+对于支持 Auto Comfort 且运行固件 3.1 或更高版本的设备，可以使用占用传感器 {% term entity %}（实体）。该传感器的保持时间约为 5 分钟，并推送状态更新。
 
-### Climate
+### 气候
 
-For devices that support Auto Comfort, a climate {% term entity %} allows adjusting the target temperature.
+对于支持 Auto Comfort 的设备，气候 {% term entity %}（实体）允许调整目标温度。
 
 {% note %}
-**Climate and Climate Sensors Become Unavailable:** Climate and some sensors like temperature are provided by the remote, not the fan itself on certain models. When the fan loses connection to the remote, these entities may become unavailable while the fan remains available. Consult vendor documentation on how to re-establish connectivity between the fan and remote and reload the integration to restore entities availability.
+**气候和气候传感器变为不可用：** 在某些型号上，气候以及温度等一些传感器由遥控器提供，而非风扇本身。当风扇与遥控器失去连接时，这些实体可能会变为不可用，而风扇本身仍然可用。请查阅厂商文档，了解如何在风扇与遥控器之间重新建立连接，并重新加载集成以恢复实体的可用性。
 {% endnote %}
 
-### Number
+### 数字
 
-Adjusting the minimum and maximum speed for devices that support Auto Comfort is available.
+可以调整支持 Auto Comfort 的设备的最小和最大风速。
 
-Timeouts for returning to auto mode or turning back off after motion use a unit of seconds.
+运动检测后返回自动模式或重新关闭的超时时间以秒为单位。
 
-### Sensor
+### 传感器
 
-If the device supports it, the integration creates the following sensors, which receive push updates:
+如果设备支持，该集成会创建以下传感器，它们通过推送接收更新：
 
-- Temperature 
-- Humidity
+- 温度 
+- 湿度
  
-Additional diagnostic sensors are available, which generally do not receive push updates that need to be enabled in the UI if desired.
+此外还提供一些诊断传感器，它们通常不接收推送更新，如需要可在 UI 中启用。
 
-### Switch
+### 开关
 
-The integration represents Whoosh mode as a switch for fans. When Whoosh is enabled, the fan will latch to the current speed and vary the speed from the latch point.
+该集成将 Whoosh 模式表示为风扇的开关。启用 Whoosh 后，风扇将锁定当前风速，并在锁定点附近变化风速。
 
 {% include integrations/config_flow.md %}

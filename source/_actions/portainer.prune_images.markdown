@@ -1,49 +1,49 @@
 ---
-title: Prune unused images
+title: 清理未使用的镜像
 action: portainer.prune_images
 domain: portainer
-description: "Removes unused images from a Portainer endpoint."
+description: "从 Portainer 端点中移除未使用的镜像。"
 related_actions:
   - portainer.prune_build_cache
   - portainer.recreate_container
 ---
 
-The **Portainer: Prune unused images** action removes unused images from a Portainer endpoint to free up disk space. You can limit the cleanup to images that have been unused for at least a certain time, or to dangling images only.
+**Portainer: 清理未使用的镜像**动作会从 Portainer 端点中移除未使用的镜像，以释放磁盘空间。您可以将清理范围限制为至少在一段时间内未使用的镜像，或仅清理悬空（dangling）镜像。
 
-Only administrators can run this action.
+只有管理员才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To prune images from an automation or a script:
+要在自动化或脚本中清理镜像：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Portainer: Prune unused images**.
-6. Select the **Endpoint** to prune images on.
-7. Optionally, set how far back to keep images and whether to limit the cleanup to dangling images.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 如果您正在设置新的自动化，请在**当（When）**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行（Then do）**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Portainer: 清理未使用的镜像**。
+6. 选择要清理镜像的**端点（Endpoint）**。
+7. 可选：设置保留多久之前的镜像，以及是否仅清理悬空镜像。
+8. 选择**保存**。
 
-This action does not support targets. In the UI, you select the endpoint through the **Endpoint** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在 UI 中，您通过**端点（Endpoint）**字段选择端点，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Endpoint:
-  description: The endpoint to prune images on.
+  description: 要清理镜像的端点。
   required: true
 Until:
-  description: Only prune images that have been unused for at least this time duration in the past. If not provided, all unused images are pruned.
+  description: 仅清理至少在此时间长度内未使用的镜像。如果未提供，则清理所有未使用的镜像。
   required: false
 Dangling:
-  description: Only prune dangling images. When not set, all unused images are pruned.
+  description: 仅清理悬空镜像。未设置时，将清理所有未使用的镜像。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `portainer.prune_images`:
+在 YAML 中，此动作写作 `portainer.prune_images`：
 
 {% example %}
 action: |
@@ -55,19 +55,19 @@ action: |
     dangling: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the endpoint device to prune images on.
+  description: 要清理镜像的端点设备的 ID。
   required: true
   type: string
 until:
-  description: "Only prune images that have been unused for at least this time duration in the past, such as `hours: 24`. If not provided, all unused images are pruned."
+  description: "仅清理至少在此时间长度内未使用的镜像，例如 `hours: 24`。如果未提供，则清理所有未使用的镜像。"
   required: false
   type: map
 dangling:
-  description: If true, only prune dangling images. When not set, all unused images are pruned.
+  description: 如果为 true，则仅清理悬空镜像。未设置时，将清理所有未使用的镜像。
   required: false
   default: false
   type: boolean
@@ -77,17 +77,17 @@ dangling:
 
 {% include actions/more_examples.md %}
 
-### Automation: clean up images every week
+### 自动化：每周清理镜像
 
-This automation prunes images that have been unused for more than a week, keeping the Docker host tidy without removing images you still rely on.
+此自动化会清理超过一周未使用的镜像，保持 Docker 主机整洁，同时不会删除您仍在使用的镜像。
 
-- **Trigger**: Time
-  - **At time**: `03:00`
-- **Condition**: Time
-  - **Days of the week**: Sunday
-- **Action**: Portainer: Prune unused images
+- **触发器**：时间
+  - **时间**：`03:00`
+- **条件**：时间
+  - **星期几**：星期日
+- **动作**：Portainer: 清理未使用的镜像
 
-{% details "YAML example for weekly image cleanup" %}
+{% details "每周镜像清理的 YAML 示例" %}
 
 {% example %}
 automation: |

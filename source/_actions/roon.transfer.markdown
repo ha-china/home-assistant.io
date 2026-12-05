@@ -1,38 +1,38 @@
 ---
-title: "Transfer"
+title: "传输"
 action: roon.transfer
 domain: roon
-description: "Transfers playback from one Roon player to another."
+description: "将播放从一个 Roon 播放器传输到另一个。"
 ---
 
-Use this action to move playback from one Roon player to another. The player you target is the source, and the transfer ID you provide is the destination.
+使用此操作可以将播放从一个 Roon 播放器移动到另一个。你所指定的播放器是源，而你所提供的传输 ID 是目标。
 
-This is handy in automations, for example to follow you around the house by moving the music to the player in whichever room you walk into.
+这在自动化中非常实用，例如让音乐跟随你在家里移动，将音乐传输到你走进的房间里的播放器。
 
 {% include actions/ui_header.md %}
 
-To transfer playback from an automation or a script:
+要通过自动化或脚本传输播放：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the source player you want to transfer playback from.
-6. From the actions shown for that target, under **RoonLabs music player**, select **Transfer**.
-7. Set the **Transfer ID** to the destination player.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择你想要从中传输播放的源播放器。
+6. 在该目标显示的操作中，在 **RoonLabs music player** 下，选择 **Transfer**。
+7. 将 **Transfer ID** 设置为目标播放器。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Transfer ID:
-  description: The destination player to transfer playback to.
+  description: 要将播放传输到的目标播放器。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `roon.transfer`. A basic example looks like this:
+在 YAML 中，此操作写作 `roon.transfer`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,38 +43,38 @@ action: |
     transfer_id: media_player.kitchen
 {% endexample %}
 
-This transfers playback from `media_player.living_room` to `media_player.kitchen`.
+这会将播放从 `media_player.living_room` 传输到 `media_player.kitchen`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 transfer_id:
   description: >
-    The destination player to transfer playback to.
+    要将播放传输到的目标播放器。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- The target is the source player, and the transfer ID is the destination player.
-- Both players must be Roon media players.
+- 目标是源播放器，而传输 ID 是目标播放器。
+- 两个播放器都必须是 Roon 媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: move music to the kitchen in the evening
+### 自动化：晚上将音乐移动到厨房
 
-In the evening, move whatever is playing in the living room to the kitchen player.
+在晚上，将客厅中正在播放的内容移动到厨房播放器。
 
-- **Trigger**: Time
-  - **At time**: `18:00`
-- **Action**: RoonLabs music player: Transfer
-  - **Target**: Living room player
-  - **Transfer ID**: Kitchen media player
+- **触发器**：时间
+  - **时间**：`18:00`
+- **动作**：RoonLabs music player: Transfer
+  - **目标**：客厅播放器
+  - **传输 ID**：厨房媒体播放器
 
 {% details "YAML example for moving music in the evening" %}
 

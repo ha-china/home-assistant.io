@@ -1,45 +1,45 @@
 ---
-title: "Enable Pure Boost"
+title: "启用 Pure Boost"
 action: sensibo.enable_pure_boost
 domain: sensibo
-description: "Enables and configures Pure Boost on a Sensibo Pure air purifier."
+description: "在 Sensibo Pure 空气净化器上启用并配置 Pure Boost。"
 related_actions:
   - sensibo.enable_climate_react
 ---
 
-Use this action to enable and configure Pure Boost on a Sensibo Pure air purifier. Pure Boost automatically manages the purifier based on the integrations you turn on, such as presence or air quality.
+使用此动作在 Sensibo Pure 空气净化器上启用并配置 Pure Boost。Pure Boost 会根据您开启的集成（integration）自动管理净化器，例如人体感应或空气质量。
 
 {% include actions/ui_header.md %}
 
-To enable Pure Boost from an automation or a script:
+要从自动化（automation）或脚本（script）中启用 Pure Boost：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sensibo climate device.
-6. From the actions shown for that target, under **Sensibo**, select **Enable Pure Boost**.
-7. Set the integrations you want and the sensitivity.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的内容。在 **按目标** 下（参见[目标](#targets)），选择 Sensibo 空调设备。
+6. 在该目标显示的动作中，在 **Sensibo** 下，选择 **启用 Pure Boost**。
+7. 设置您想要的集成以及灵敏度。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 AC integration:
-  description: Link Pure Boost with an air conditioner.
+  description: 将 Pure Boost 与空调关联。
 Geo integration:
-  description: Link Pure Boost with presence.
+  description: 将 Pure Boost 与人体感应关联。
 Indoor air quality:
-  description: Link Pure Boost with indoor air quality.
+  description: 将 Pure Boost 与室内空气质量关联。
 Outdoor air quality:
-  description: Link Pure Boost with outdoor air quality.
+  description: 将 Pure Boost 与室外空气质量关联。
 Sensitivity:
-  description: The sensitivity for Pure Boost, either normal or sensitive.
+  description: Pure Boost 的灵敏度，可选择普通或敏感。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sensibo.enable_pure_boost`. A basic example looks like this:
+在 YAML 中，此动作引用为 `sensibo.enable_pure_boost`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,40 +54,40 @@ action: |
     sensitivity: normal
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 ac_integration:
-  description: Link Pure Boost with an air conditioner.
+  description: 将 Pure Boost 与空调关联。
   required: true
   type: boolean
   default: false
 geo_integration:
-  description: Link Pure Boost with presence.
+  description: 将 Pure Boost 与人体感应关联。
   required: true
   type: boolean
   default: false
 indoor_integration:
-  description: Link Pure Boost with indoor air quality.
+  description: 将 Pure Boost 与室内空气质量关联。
   required: true
   type: boolean
   default: false
 outdoor_integration:
-  description: Link Pure Boost with outdoor air quality.
+  description: 将 Pure Boost 与室外空气质量关联。
   required: true
   type: boolean
   default: false
 sensitivity:
-  description: The sensitivity for Pure Boost. Choose from normal or sensitive.
+  description: Pure Boost 的灵敏度。可选择 normal 或 sensitive。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Good to know
+## 了解更多
 
-- The AC integration and Geo integration need to be set up in the Sensibo app before you use them for the first time.
+- 在首次使用 AC 集成和 Geo 集成之前，需要先在 Sensibo 应用中进行设置。
 
 {% include actions/try_it.md %}
 

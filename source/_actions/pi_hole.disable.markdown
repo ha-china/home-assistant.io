@@ -1,35 +1,35 @@
 ---
-title: "Disable"
+title: "禁用"
 action: pi_hole.disable
 domain: pi_hole
-description: "Temporarily disables ad-blocking on your Pi-hole for a set amount of time."
+description: "在设定的时间内临时禁用 Pi-hole 上的广告拦截。"
 ---
 
-Use this action to pause ad-blocking on one or more Pi-holes for a set amount of time. This is handy when a site or app misbehaves because something is being blocked, and you want to switch blocking off briefly without leaving it off for good.
+使用此操作可以在设定的时间内暂停一个或多个 Pi-hole 上的广告拦截。当某个网站或应用因某些内容被拦截而无法正常工作时，此操作非常实用，你可以短暂关闭拦截，而不会永久关闭。
 
 {% include actions/ui_header.md %}
 
-To disable a Pi-hole from an automation or a script:
+要从自动化或脚本中禁用 Pi-hole：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Pi-hole switch entity you want to disable.
-6. From the actions shown for that target, under **Pi-hole**, select **Disable**.
-7. Set the **Duration** for which the Pi-hole should stay disabled.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要禁用的 Pi-hole 开关实体。
+6. 在该目标显示的动作中，在 **Pi-hole** 下，选择 **禁用**。
+7. 设置 Pi-hole 应保持禁用状态的 **持续时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the Pi-hole stays disabled, given as a duration. Set it to `0` to keep the Pi-hole disabled until you turn it back on.
+  description: Pi-hole 保持禁用状态的时长，以持续时间表示。将其设置为 `0` 可让 Pi-hole 保持禁用，直到你重新开启它。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `pi_hole.disable`. A basic example looks like this:
+在 YAML 中，此操作写作 `pi_hole.disable`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,41 +40,41 @@ action: |
     duration: "00:30:00"
 {% endexample %}
 
-This disables `switch.pi_hole` for 30 minutes.
+这会将 `switch.pi_hole` 禁用 30 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
   description: >
-    How long the Pi-hole stays disabled, given as a duration such as `"00:30:00"` for 30 minutes. Set it to `0` to keep the Pi-hole disabled until you turn it back on.
+    Pi-hole 保持禁用状态的时长，以持续时间表示，例如 `"00:30:00"` 表示 30 分钟。将其设置为 `0` 可让 Pi-hole 保持禁用，直到你重新开启它。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="switch" %}
 
-## Good to know
+## 须知
 
-- This action only works with Pi-hole switch entities.
-- To disable every Pi-hole at once, target all Pi-hole switch entities, or use `entity_id: all`.
-- You can re-enable ad-blocking at any time by turning the Pi-hole switch back on.
+- 此操作仅适用于 Pi-hole 开关实体。
+- 要一次性禁用所有 Pi-hole，请将所有 Pi-hole 开关实体作为目标，或使用 `entity_id: all`。
+- 你可以随时重新开启 Pi-hole 开关来恢复广告拦截。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: pause ad-blocking for all Pi-holes
+### 自动化：暂停所有 Pi-hole 的广告拦截
 
-Disable every Pi-hole for five minutes when you press an input button, for example to quickly troubleshoot a blocked site.
+例如，当你按下输入按钮时，将所有 Pi-hole 禁用五分钟，以便快速排查被拦截的网站。
 
-- **Trigger**: State changed
-  - **Entity**: Pause pi hole helper
-- **Action**: Pi-hole: Disable
-  - **Target**: All Pi-hole switches
-  - **Duration**: `00:05:00`
+- **触发器**：状态改变
+  - **实体**：Pause pi hole helper
+- **动作**：Pi-hole：禁用
+  - **目标**：所有 Pi-hole 开关
+  - **持续时间**：`00:05:00`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

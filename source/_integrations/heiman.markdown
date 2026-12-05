@@ -1,6 +1,6 @@
 ---
 title: Heiman
-description: Connect and control your Heiman Matter devices using the Matter integration
+description: 使用 Matter 集成连接并控制您的 Heiman Matter 设备
 ha_release: '2026.2'
 ha_iot_class: Local Push
 ha_categories:
@@ -20,6 +20,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://www.heimantech.com/" %}
 
-## Works with Home Assistant certified devices
+## 经“与 Home Assistant 兼容”（Works with Home Assistant）认证的设备
 
 {% include integrations/device_list.html brand="heiman" %}

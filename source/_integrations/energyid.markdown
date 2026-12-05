@@ -1,80 +1,80 @@
 ---
-description: Instructions on how to integrate EnergyID into Home Assistant to send your sensor data to the EnergyID platform.
+description: 将 EnergyID 集成到 Home Assistant 以将传感器数据发送到 EnergyID 平台的说明。
 ha_domain: energyid
 ha_release: 2025.12
 ---
 
-The **EnergyID** {% term integration %} connects your Home Assistant to [EnergyID](https://www.energyid.eu/)—a cloud platform for energy monitoring and optimization. This integration uploads your Home Assistant sensor data and provides advanced analytics and performance tracking for solar, battery, energy consumption, and more.
+**EnergyID** {% term integration %} 将你的 Home Assistant 连接到 [EnergyID](https://www.energyid.eu/)——一个用于能源监测和优化的云平台。此集成会上传你的 Home Assistant 传感器数据，并为太阳能、电池、能耗等提供高级分析和性能跟踪。
 
-## Prerequisites
+## 先决条件
 
-1. An active account on [EnergyID](https://www.energyid.eu/).
+1. 一个有效的 [EnergyID](https://www.energyid.eu/) 账户。
 
-2. A **Provisioning Key** and **Provisioning Secret** generated from your EnergyID portal. These credentials allow Home Assistant to securely connect to your account.
+2. 从你的 EnergyID 门户生成的 **Provisioning Key**（预配密钥）和 **Provisioning Secret**（预配密钥密码）。这些凭据允许 Home Assistant 安全地连接到你的账户。
 
-- For detailed instructions, refer to the [official EnergyID Home Assistant documentation](https://help.energyid.eu/en/apps/home-assistant/).
+- 有关详细说明，请参阅[官方 EnergyID Home Assistant 文档](https://help.energyid.eu/en/apps/home-assistant/)。
 
 
 {% include integrations/config_flow.md %}
 
-During the setup, you will be prompted for the following information:
+在设置过程中，系统会提示你输入以下信息：
 
 {% configuration_basic %}
 Provisioning Key:
-  description: The Provisioning Key obtained from your EnergyID portal.
+  description: 从你的 EnergyID 门户获取的 Provisioning Key。
 
 Provisioning Secret:
-  description: The Provisioning Secret associated with your key, obtained from your EnergyID portal.
+  description: 与你的密钥关联的 Provisioning Secret，从你的 EnergyID 门户获取。
 {% endconfiguration_basic %}
 
-### Initial setup steps
+### 初始设置步骤
 
-1. After adding the integration, you will first be asked to enter your **Provisioning Key** and **Secret**.
-    <p class='img'><img src='/images/integrations/energyid/image-2.png' alt="Screenshot of the EnergyID connection screen in Home Assistant, asking for Provisioning Key and Secret."/></p>
-2. If this is the first time you are connecting this Home Assistant instance, you will be directed to the EnergyID website to **claim** your device. This step links your Home Assistant instance to a specific record (e.g., your house) in your EnergyID account.
-3. Once claimed, the setup will automatically complete.
+1. 添加集成后，系统会首先要求你输入 **Provisioning Key** 和 **Secret**。
+    <p class='img'><img src='/images/integrations/energyid/image-2.png' alt="Home Assistant 中 EnergyID 连接界面的截图，要求输入 Provisioning Key 和 Secret。"/></p>
+2. 如果这是你首次连接此 Home Assistant 实例，你将被引导至 EnergyID 网站来**认领**你的设备。此步骤会将你的 Home Assistant 实例链接到你 EnergyID 账户中的特定记录（例如，你的房屋）。
+3. 认领后，设置将自动完成。
 
-## Managing sensor mappings
+## 管理传感器映射
 
-After the initial setup, you can manage which Home Assistant sensors send data to EnergyID.
+初始设置完成后，你可以管理哪些 Home Assistant 传感器向 EnergyID 发送数据。
 
-1. Go to {% my integrations title="**Settings > Devices & services**" %}.
-2. Find the EnergyID integration and select **Configure**.
+1. 前往 {% my integrations title="**Settings > Devices & services**" %}。
+2. 找到 EnergyID 集成并选择 **Configure**。
 
-From here, you can add new sensor mappings. When adding a mapping, you will be asked for the following:
+在这里，你可以添加新的传感器映射。添加映射时，系统会要求你提供以下信息：
 
 {% configuration_basic %}
 Home Assistant sensor:
-  description: Select the sensor entity from your Home Assistant instance whose data you want to send. The list is automatically filtered to suggest suitable numeric sensors.
+  description: 从你的 Home Assistant 实例中选择要发送其数据的传感器实体。列表会自动筛选以建议合适的数值传感器。
 {% endconfiguration_basic %}
 
-<p class='img'><img src='/images/integrations/energyid/image-1.png' alt="Screenshot of the EnergyID configuration screen in Home Assistant, showing options to add and manage sensor mappings."/></p>
+<p class='img'><img src='/images/integrations/energyid/image-1.png' alt="Home Assistant 中 EnergyID 配置界面的截图，显示添加和管理传感器映射的选项。"/></p>
 
-When you select a sensor, its `object_id` (the part of the entity ID after the dot) will be used as the **EnergyID Metric Key**. For example, mapping `sensor.total_active_power` will send data to EnergyID with the key `total_active_power`.
+当你选择一个传感器时，其 `object_id`（实体 ID 中点之后的部分）将用作 **EnergyID Metric Key**（指标键）。例如，映射 `sensor.total_active_power` 将以键 `total_active_power` 向 EnergyID 发送数据。
 
-## Data updates
+## 数据更新
 
-The EnergyID integration uses a push-based mechanism with batching:
+EnergyID 集成使用带批处理机制的推送式机制：
 
-- It listens for {% term state %} changes on your mapped sensors.
-- When a sensor's value changes, the new value and timestamp are queued.
-- The queued data is automatically sent to EnergyID in batches. The upload interval is determined by the policy received from EnergyID (typically every 60 seconds).
+- 它监听已映射传感器上的 {% term state %} 变化。
+- 当传感器的值发生变化时，新值和时​​间戳会被排队。
+- 排队的数据会自动分批发送到 EnergyID。上传间隔由从 EnergyID 接收的策略决定（通常每 60 秒一次）。
 
-This is more efficient than traditional {% term polling %}, as it only sends data when there are new updates.
+这比传统的 {% term polling %} 更高效，因为它仅在出现新更新时才发送数据。
 
-## Use cases
+## 使用场景
 
-1. Send anything in Home Assistant to EnergyID for long term storage/graphing and detailed analysis.
-2. Use EnergyID's features to compare your energy usage against anonymized data from similar households and generate detailed reports.
-3. Many more [advantages of EnergyID](https://help.energyid.eu/en/using-energyid/getting-started-with-energyid/) and a brief intro can be found.
+1. 将 Home Assistant 中的任何数据发送到 EnergyID，用于长期存储/绘图和详细分析。
+2. 使用 EnergyID 的功能将你的能源使用情况与来自相似家庭的匿名数据进行比较，并生成详细报告。
+3. 可找到更多 [EnergyID 的优势](https://help.energyid.eu/en/using-energyid/getting-started-with-energyid/)以及简要介绍。
 
-## Troubleshooting
+## 故障排除
 
-If you're experiencing issues with your EnergyID integration, please try these general troubleshooting steps:
+如果你在使用 EnergyID 集成时遇到问题，请尝试以下常规故障排除步骤：
 
-### Data not appearing in EnergyID
+### 数据未出现在 EnergyID 中
 
-1. Verify that the linked entities from your Home Assistant are actually being updated and are not just stationary or stale. Not all entities send out changes frequently.
-2. Make sure that your entities are correctly mapped in the integration settings.
-3. Try reloading the EnergyID integration or even try reloading the integration of the entity which is not updating data in EnergyID
-4. Be sure to check Home Assistant logs for any errors or issues, or turn on debugging for the integration to receive more info on its workings.{% my logs title="**Settings > System > Logs**" %}
+1. 验证你 Home Assistant 中关联的实体是否确实在更新，而不仅仅是静止或陈旧的。并非所有实体都会频繁发送变化。
+2. 确保你的实体在集成设置中正确映射。
+3. 尝试重新加载 EnergyID 集成，甚至尝试重新加载未在 EnergyID 中更新数据的实体所属的集成。
+4. 务必检查 Home Assistant 日志以了解任何错误或问题，或为集成开启调试以获取有关其工作情况的更多信息。{% my logs title="**Settings > System > Logs**" %}

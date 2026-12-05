@@ -1,31 +1,31 @@
 ---
-description: Instructions for how to use Geofency to track devices in Home Assistant.
+description: 关于如何在 Home Assistant 中使用 Geofency 追踪设备的说明。
 ha_release: 0.53
 ha_domain: geofency
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-This {% term integration %} sets up integration with [Geofency](https://www.geofency.com/). Geofency is a paid app for iOS that lets users to configure a request that will be sent when a geofence or iBeacon region is entered or exited. This can be configured with Home Assistant to update your location.
+此{% term integration %}用于设置与 [Geofency](https://www.geofency.com/) 的集成。Geofency 是一款付费的 iOS 应用，允许用户配置在进入或离开地理围栏（geofence）或 iBeacon 区域时发送请求。可以将其与 Home Assistant 配置，以更新您的位置。
 
-## Configuration
+## 配置
 
-To configure Geofency, you must set it up via the integrations panel in the configuration screen. You must then configure the iOS app (via the Webhook feature) to send a POST request to your Home Assistant instance at the webhook URL provided by the integration during setup. Use the default POST format. Make sure to enable the 'Update Geo-Position' functionality for mobile beacons.
+要配置 Geofency，您必须通过配置界面中的集成面板进行设置。然后，您必须配置 iOS 应用（通过 Webhook 功能），向集成在设置过程中提供的 webhook URL 发送 POST 请求到您的 Home Assistant 实例。使用默认的 POST 格式。请确保为移动信标启用“Update Geo-Position”功能。
 
-Geofency will automatically generate the device tracker name used for geofences, and you will find it in the integrations section after the first request. For beacons, the device name will be `beacon_<name from Geofency>`, e.g., `device_tracker.beacon_car`.
+Geofency 会自动生成用于地理围栏的设备追踪器名称，您可以在第一次请求后在集成部分找到它。对于信标，设备名称将为 `beacon_<name from Geofency>`，例如 `device_tracker.beacon_car`。
 
-When using mobile beacons (optional) an entry in {% term "`configuration.yaml`" %} file is still needed as this can't be added via the integrations panel.
+使用移动信标（可选）时，仍需要在{% term "`configuration.yaml`" %}文件中添加条目，因为无法通过集成面板添加。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 {% configuration %}
 mobile_beacons:
-  description: List of beacon names that are to be treated as *mobile*. The name must match the name you configure in Geofency. By default, beacons will be treated as *stationary*.
+  description: 要被视为*移动*的信标名称列表。该名称必须与您在 Geofency 中配置的名称一致。默认情况下，信标将被视为*固定*。
   required: false
   type: list
 {% endconfiguration %}
 
-A sample configuration for the `geofency` integration when using mobile beacons is shown below:
+使用移动信标时，`geofency` 集成的配置示例如下所示：
 
 ```yaml
 # Example configuration.yaml entry
@@ -35,8 +35,8 @@ geofency:
     - keys
 ```
 
-### Zones
+### 地理位置区域
 
-When you enter a geofence or stationary beacon, your location name in Home Assistant will be set to the name of the geofence or beacon location in Geofency. When you exit a geofence or stationary beacon, your location name in Home Assistant will be set to `not home`. For mobile beacons, the location name will be `not_home` whenever the beacon is entered or exited outside of a [zone](/integrations/zone/), otherwise, it will be set to the name of the zone.
+当您进入地理围栏或固定信标时，您在 Home Assistant 中的位置名称将被设置为 Geofency 中地理围栏或信标位置的名称。当您离开地理围栏或固定信标时，您在 Home Assistant 中的位置名称将被设置为 `not home`。对于移动信标，只要在[地理位置区域](/integrations/zone/)之外进入或离开信标，位置名称就会是 `not_home`，否则将被设置为该地理位置区域的名称。
 
-To make Geofency work better with the [proximity](/integrations/proximity/) integration, you should enable the 'Send Current Location' feature in the Webhook configuration screen. This ensures that the _current_ GPS coordinates are included in exit events instead of the coordinates of the (center of) the zone that was exited.
+为了让 Geofency 与[距离](/integrations/proximity/)集成更好地配合使用，您应该在 Webhook 配置界面中启用“Send Current Location”功能。这可以确保离开事件中包含的是_当前_的 GPS 坐标，而不是所离开地理位置区域（中心）的坐标。

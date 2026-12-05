@@ -1,107 +1,107 @@
 ---
-description: Instructions on how to integrate air-Q into Home Assistant
+description: 如何将 air-Q 集成到 Home Assistant 的说明
 ha_release: '2022.12'
 ha_domain: airq
 ---
 
-The **air-Q** {% term integration %} allows integrating the sensors, provided by your [air-Q](https://www.air-q.com/) device, into Home Assistant.
+**air-Q** {% term integration %} 允许将您的 [air-Q](https://www.air-q.com/) 设备提供的传感器集成到 Home Assistant 中。
 
 {% include integrations/config_flow.md %}
 
-Your air-Q device can be automatically discovered on your network. When Home Assistant discovers a new air-Q device, it appears as a notification in the UI. Select the notification and enter your device password to complete the setup.
+您的 air-Q 设备可以在网络上被自动发现。当 Home Assistant 发现新的 air-Q 设备时，它会在界面中显示为一条通知。选择该通知并输入您的设备密码即可完成设置。
 
-If your device is not discovered automatically, you can set it up manually. During the manual configuration, you are prompted for the IP address of the {% term device %} or the first 5 characters of the serial number, as well as the device password.
+如果您的设备未被自动发现，您可以手动进行设置。在手动配置过程中，系统会提示您输入 {% term device %} 的 IP 地址或序列号的前 5 个字符，以及设备密码。
 
-For this integration to communicate with the device, both must be connected to the same Wi-Fi network.
+为了使此集成能够与设备通信，两者必须连接到同一个 Wi-Fi 网络。
 
-After the setup, separate {% term entities %} will be created for each of the {% term sensors %}, found in your {% term device %}.
+设置完成后，将为您 {% term device %} 中发现的每个 {% term sensors %} 创建单独的 {% term entities %}。
 
-## Sensors
+## 传感器
 
-Currently, the integration supports the following sensors:
+目前，此集成支持以下传感器：
 
-| Sensor name          | Unit of measurement |
+| 传感器名称           | 测量单位            |
 |----------------------|---------------------|
-| Acetaldehyde         | µg/m³               |
-| Ammonia              | µg/m³               |
-| Arsine               | µg/m³               |
-| Bromine              | µg/m³               |
+| 乙醛                 | µg/m³               |
+| 氨                   | µg/m³               |
+| 砷化氢               | µg/m³               |
+| 溴                   | µg/m³               |
 | CH4S                 | µg/m³               |
-| Chlorine             | µg/m³               |
+| 氯                   | µg/m³               |
 | ClO2                 | µg/m³               |
-| CO                   | mg/m³               |
-| CO2                  | ppm                 |
-| CS2                  | µg/m³               |
-| Dew Point            | °C                  |
-| Ethanol              | µg/m³               |
-| Ethylene             | µg/m³               |
-| Formaldehyde         | µg/m³               |
+| 一氧化碳             | mg/m³               |
+| 二氧化碳             | ppm                 |
+| 二硫化碳             | µg/m³               |
+| 露点                 | °C                  |
+| 乙醇                 | µg/m³               |
+| 乙烯                 | µg/m³               |
+| 甲醛                 | µg/m³               |
 | F2                   | µg/m³               |
-| H2S                  | µg/m³               |
-| HCl                  | µg/m³               |
-| HCN                  | µg/m³               |
-| HF                   | µg/m³               |
-| Health Index         | %                   |
-| Humidity (relative)  | %                   |
-| Absolute Humidity    | g/m³                |
-| Hydrogen             | µg/m³               |
-| Hydrogen Peroxide    | µg/m³               |
-| Methane              | %                   |
-| Mold Index           | %                   |
+| 硫化氢               | µg/m³               |
+| 氯化氢               | µg/m³               |
+| 氰化氢               | µg/m³               |
+| 氟化氢               | µg/m³               |
+| 健康指数             | %                   |
+| 湿度（相对）         | %                   |
+| 绝对湿度             | g/m³                |
+| 氢气                 | µg/m³               |
+| 过氧化氢             | µg/m³               |
+| 甲烷                 | %                   |
+| 霉菌指数             | %                   |
 | N2O                  | µg/m³               |
-| NO                   | µg/m³               |
-| NO2                  | µg/m³               |
-| Organic Acid         | ppb                 |
-| Oxygen               | µg/m³               |
-| Ozone                | µg/m³               |
-| Performance Index    | %                   |
+| 一氧化氮             | µg/m³               |
+| 二氧化氮             | µg/m³               |
+| 有机酸               | ppb                 |
+| 氧气                 | µg/m³               |
+| 臭氧                 | µg/m³               |
+| 性能指数             | %                   |
 | PH3                  | µg/m³               |
-| PM1, PM25, PM10      | µg/m³               |
-| Pressure             | hPa                 |
-| Relative Pressure    | hPa                 |
-| Propane              | %                   |
-| Refrigerant R-32     | %                   |
-| Refrigerant R-454B   | %                   |
-| Refrigerant R-454C   | %                   |
+| PM1、PM25、PM10      | µg/m³               |
+| 压力                 | hPa                 |
+| 相对压力             | hPa                 |
+| 丙烷                 | %                   |
+| 制冷剂 R-32          | %                   |
+| 制冷剂 R-454B        | %                   |
+| 制冷剂 R-454C        | %                   |
 | SiH4                 | µg/m³               |
-| SO2                  | µg/m³               |
-| Noise                | dBa                 |
-| Noise (Maximum)      | dBa                 |
-| Radon                | Bq/m³               |
-| Temperature          | °C                  |
-| Virus Index          | %                   |
+| 二氧化硫             | µg/m³               |
+| 噪音                 | dBa                 |
+| 噪音（最大值）       | dBa                 |
+| 氡                   | Bq/m³               |
+| 温度                 | °C                  |
+| 病毒指数             | %                   |
 | VOC                  | ppb                 |
-| VOC (Industrial)     | ppb                 |
+| VOC（工业）          | ppb                 |
 
-PM1, PM25, and PM10 correspond to concentrations of particulates with diameter less than 1µm, 2.5µm, and 10µm respectively
+PM1、PM25 和 PM10 分别对应直径小于 1µm、2.5µm 和 10µm 的颗粒物浓度
 
-### Virtual sensors and indices
+### 虚拟传感器和指数
 
-All four supported indices—Health, Performance, Mold, and Virus—operate on a consistent scale: **0% (High Risk)** to **100% (No Risk/Optimal).**
+所有四种受支持的指数——健康、性能、霉菌和病毒——均采用一致的刻度：**0%（高风险）** 至 **100%（无风险/最佳）。**
 
-- **Virus Index:** Uses CO2 as a proxy for aerosol load. It evaluates the sufficiency of room ventilation to minimize the risk of airborne pathogen transmission.
-- **Mold Index:** Assesses the long-term risk of mold formation by analyzing temperature and relative humidity trends.
-- **Activation:** Virtual sensors such as "Relative Pressure," "Virus Index," and "Mold Index" are deactivated by default. You can enable them in the air-Q mobile app under **Settings** > **Sensors**.
+- **病毒指数：** 使用 CO2 作为气溶胶负荷的替代指标。它评估房间通风是否充足，以最大程度降低空气传播病原体的风险。
+- **霉菌指数：** 通过分析温度和相对湿度的变化趋势，评估长期形成霉菌的风险。
+- **启用：** 诸如“相对压力”、“病毒指数”和“霉菌指数”之类的虚拟传感器默认处于停用状态。您可以在 air-Q 移动应用的 **设置** > **传感器** 中启用它们。
 
-## Additional configuration
+## 附加配置
 
-After the integration has been initialized, the user can configure any of the following two parameters:
+集成初始化完成后，用户可以配置以下两个参数中的任意一个：
 
-- **Show values averaged by the device**. Default: `on`. In its default configuration, air-Q averages the stream of sensor values. The strength of this averaging can be configured on the device side (not exposed through the HA). However, this integration allows you to switch between polling the averaged and the raw data from the device. To poll noisy sensor readings from the device, set **Show values averaged by the device** to `off`.
+- **显示由设备平均后的值**。默认值：`on`。在默认配置下，air-Q 会对传感器值的数据流进行平均处理。此平均处理的强度可以在设备端进行配置（不通过 HA 提供）。但此集成允许您在轮询设备的平均值和原始数据之间进行切换。要轮询设备中噪声较大的传感器读数，请将 **显示由设备平均后的值** 设置为 `off`。
 
-- **Clip negative values**. Default: `on`. For baseline calibration purposes, certain sensor values may briefly become negative. The default behavior is to clip such values to 0.
+- **裁剪负值**。默认值：`on`。出于基线校准的目的，某些传感器值可能会短暂变为负值。默认行为是将此类值裁剪为 0。
 
-## LED Control
+## LED 控制
 
-In addition to sensor readings, this integration exposes the brightness of the device’s LED strips as a `number` entity named `number.<device_name>_led_brightness`. You can set the brightness (0–100) manually from the Overview panel or in automations. Setting it to 0 will turn the LEDs off.
+除了传感器读数之外，此集成还会将设备 LED 灯条的亮度作为名为 `number.<device_name>_led_brightness` 的 `number` 实体公开。您可以在“概览”面板或自动化中手动设置亮度（0–100）。将其设置为 0 将关闭 LED。
 
-## Troubleshooting
+## 故障排查
 
-For troubleshooting or when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) and restart the integration. As soon as the issue reoccurs stop the debug logging, which will trigger the download of the debug log file.
-Enabling debug logging has a slight performance impact on the system and is not recommended for long-term use.
+如需进行故障排查或报告问题，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启集成。一旦问题再次出现，请停止调试日志记录，这将触发调试日志文件的下载。
+启用调试日志会对系统性能产生轻微影响，不建议长期使用。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

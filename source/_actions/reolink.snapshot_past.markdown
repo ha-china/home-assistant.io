@@ -1,43 +1,43 @@
 ---
-title: "Take camera snapshot from past"
+title: "从过去拍摄摄像头快照"
 action: reolink.snapshot_past
 domain: reolink
-description: "Takes a snapshot from a past moment in time out of the recordings of a camera and stores it in a file."
+description: "从摄像头录像中截取过去某一时刻的快照并保存到文件中。"
 related_actions:
   - reolink.ptz_move
   - reolink.play_chime
   - camera.snapshot
 ---
 
-Use this action to take a still image out of the recordings of a Reolink camera and save it to a file, for example to capture what happened a few seconds before motion was detected. A regular snapshot always shows the current moment.
+使用此动作从 Reolink 摄像头的录像中截取一张静态图像并保存到文件，例如在检测到移动前几秒发生了什么。普通快照始终显示当前时刻。
 
 {% include actions/ui_header.md %}
 
-To take a snapshot from the past from an automation or a script:
+要在自动化或脚本中从过去拍摄快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Reolink camera entity you want to capture, for example **Fluent**.
-6. From the actions shown for that target, select **Take camera snapshot from past**.
-7. Set the **Timestamp** you want the snapshot from and the **Filename** where the snapshot is saved.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要截取的 Reolink 摄像头实体，例如 **Fluent**。
+6. 在该目标显示的动作中，选择 **从过去拍摄摄像头快照**。
+7. 设置您想要快照的 **时间戳** 以及保存快照的 **文件名**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Timestamp:
-  description: The moment in time to take the snapshot from, in the local time of Home Assistant.
+  description: 要截取快照的时间点，使用 Home Assistant 的本地时间。
   required: true
 Filename:
-  description: The full path to the file where the snapshot is saved.
+  description: 保存快照文件的完整路径。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `reolink.snapshot_past`. A basic example looks like this:
+在 YAML 中，此动作引用为 `reolink.snapshot_past`。基本示例如下：
 
 {% example %}
 action: |
@@ -49,47 +49,47 @@ action: |
     filename: "/config/www/front_door.jpg"
 {% endexample %}
 
-This saves the image recorded by `camera.front_door_fluent` at 14:30:00 on 29 September 2025 to `/config/www/front_door.jpg`.
+这会将 `camera.front_door_fluent` 在 2025 年 9 月 29 日 14:30:00 录制的图像保存到 `/config/www/front_door.jpg`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 timestamp:
-  description: The moment in time to take the snapshot from, in the local time of Home Assistant, such as 2025-09-29 14:30:00.
+  description: 要截取快照的时间点，使用 Home Assistant 的本地时间，例如 2025-09-29 14:30:00。
   required: true
   type: string
 filename:
-  description: The full path to the file where the snapshot is saved.
+  description: 保存快照文件的完整路径。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 了解更多
 
-- The camera needs to record to an SD card or to an NVR/Home Hub, and a recording has to exist for the moment you ask for. If the camera was not recording at that moment, the action fails.
-- The snapshot is taken from the first video frame in the 10 seconds following the **Timestamp**, so the image can be slightly later than the moment you ask for.
-- The resolution follows the camera entity you target: the **Fluent** camera entity gives a low-resolution image, the **Clear** camera entity a high-resolution one.
-- The path in **Filename** must be inside a directory that Home Assistant is allowed to write to. By default, the `www` folder in your configuration directory and each configured [media directory](/integrations/homeassistant/#media_dirs) are allowed, so a path like `/config/www/front_door.jpg` or `/media/front_door.jpg` works without extra setup. To save somewhere else, such as `/tmp`, add that directory to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in the [`homeassistant:`](/integrations/homeassistant/) section of your {% term "`configuration.yaml`" %} file.
-- Folders in the path that do not exist yet are created for you.
-- The **Timestamp** is entered in the local time of Home Assistant and converted to the time zone of the camera automatically.
+- 摄像头需要录制到 SD 卡或 NVR/Home Hub，并且您请求的时刻必须存在录像。如果摄像头在该时刻没有录制，动作将失败。
+- 快照取自 **时间戳** 之后 10 秒内的第一帧视频，因此图像可能比您请求的时刻稍晚。
+- 分辨率取决于您所针对的摄像头实体：**Fluent** 摄像头实体提供低分辨率图像，**Clear** 摄像头实体提供高分辨率图像。
+- **文件名** 中的路径必须位于 Home Assistant 有写入权限的目录内。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/front_door.jpg` 或 `/media/front_door.jpg` 这样的路径无需额外设置即可使用。要保存到其他位置（例如 `/tmp`），请在 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分将该目录添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
+- 路径中尚不存在的文件夹会自动为您创建。
+- **时间戳** 以 Home Assistant 的本地时间输入，并自动转换为摄像头的时区。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: save the moment just before a person was detected
+### 自动化：保存检测到人员之前的瞬间
 
-Take a snapshot of the situation five seconds before a person was detected, so the image shows the person approaching instead of the situation after the event was reported.
+在检测到人员前五秒拍摄快照，使图像显示正在接近的人员，而不是事件被报告后的情况。
 
-- **Trigger**: A person is detected
-- **Action**: Take camera snapshot from past
-  - **Target**: Front door camera, Fluent stream
-  - **Timestamp**: five seconds ago
-  - **Filename**: a path that includes the current date and time
+- **触发器**：检测到人员
+- **动作**：从过去拍摄摄像头快照
+  - **目标**：前门摄像头，Fluent 流
+  - **时间戳**：五秒前
+  - **文件名**：包含当前日期和时间的路径
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

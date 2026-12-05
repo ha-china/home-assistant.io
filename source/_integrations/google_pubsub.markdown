@@ -1,30 +1,30 @@
 ---
-description: Setup for Google Pub/Sub integration
+description: Google Pub/Sub 集成的设置
 ha_release: 0.88
 ha_domain: google_pubsub
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Google Pub/Sub** {% term integration %} allows you to hook into the Home Assistant event bus and send events to [Google Cloud Pub/Sub](https://cloud.google.com/pubsub/docs/overview). The current [free tier](https://cloud.google.com/free/) of GCP should allow you to sync about 1 event every 2 seconds on average (2 million invocations per month).
+**Google Pub/Sub** {% term integration %} 允许您接入 Home Assistant 事件总线，并将事件发送到 [Google Cloud Pub/Sub](https://cloud.google.com/pubsub/docs/overview)。GCP 当前的[免费层](https://cloud.google.com/free/)应该允许您平均每 2 秒同步约 1 个事件（每月 200 万次调用）。
 
-## First time setup
+## 首次设置
 
-This assumes you already have a Google Cloud project. If you don't, please create one in the [Google Cloud Console](https://console.cloud.google.com/projectcreate)
+这里假设您已经拥有一个 Google Cloud 项目。如果没有，请在 [Google Cloud Console](https://console.cloud.google.com/projectcreate) 中创建一个。
 
-Create a Google Pub/Sub topic in the [Google Cloud API Console](https://console.cloud.google.com/cloudpubsub/topicList). The topic name will become something like `projects/project-198373/topics/topic-name`. Note the last part only (the name you chose): `topic-name`.
+在 [Google Cloud API Console](https://console.cloud.google.com/cloudpubsub/topicList) 中创建一个 Google Pub/Sub 主题。主题名称将类似于 `projects/project-198373/topics/topic-name`。只需记下最后一部分（您选择的名称）：`topic-name`。
 
-Next, you need to create a Service Account key in the [Google Cloud API Console](https://console.cloud.google.com/apis/credentials/serviceaccountkey)
+接下来，您需要在 [Google Cloud API Console](https://console.cloud.google.com/apis/credentials/serviceaccountkey) 中创建一个服务账号（Service Account）密钥。
 
-- Choose a new "New Service Account", give it a name and leave the key type as JSON
-- Select the role: Pub/Sub Publisher 
+- 选择新建 "New Service Account"，为其命名，并将密钥类型保留为 JSON
+- 选择角色：Pub/Sub Publisher 
 
-This will download the Service Account JSON key to your machine. Do NOT share this with anyone. Place this file in your Home Assistant configuration folder.
+这会将服务账号 JSON 密钥下载到您的计算机上。请勿与任何人分享此文件。将该文件放在您的 Home Assistant 配置文件夹中。
 
-## Configuration
+## 配置
 
-Add the following lines to your {% term "`configuration.yaml`" %} file.
+将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -37,55 +37,55 @@ google_pubsub:
 
 {% configuration %}
 project_id:
-  description: Project ID from the Google console (looks like `words-2ab12`).
+  description: 来自 Google 控制台的项目 ID（类似于 `words-2ab12`）。
   required: true
   type: string
 topic_name:
-  description: The Pub/Sub [relative](https://cloud.google.com/pubsub/docs/admin#resource_names) topic name (looks like `hass`).
+  description: Pub/Sub [相对](https://cloud.google.com/pubsub/docs/admin#resource_names)主题名称（类似于 `hass`）。
   required: true
   type: string
 credentials_json:
-  description: The filename of the Google Service Account JSON file.
+  description: Google 服务账号 JSON 文件的文件名。
   required: true
   type: string
 filter:
-  description: Filter domains and entities for Google Cloud Pub/Sub. ([Configure Filter](#configure-filter))
+  description: 为 Google Cloud Pub/Sub 过滤域和实体。（[配置过滤器](#configure-filter)）
   required: true
   type: map
   keys:
     include_domains:
-      description: List of domains to include (e.g., `light`).
+      description: 要包含的域列表（例如，`light`）。
       required: false
       type: list
     exclude_domains:
-      description: List of domains to exclude (e.g., `light`).
+      description: 要排除的域列表（例如，`light`）。
       required: false
       type: list
     include_entity_globs:
-      description: Include all entities matching a listed pattern (e.g., `sensor.weather_*`).
+      description: 包含所有匹配所列模式的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     exclude_entity_globs:
-      description: Exclude all entities matching a listed pattern (e.g., `sensor.weather_*`).
+      description: 排除所有匹配所列模式的实体（例如，`sensor.weather_*`）。
       required: false
       type: list
     include_entities:
-      description: List of entities to include (e.g., `light.attic`).
+      description: 要包含的实体列表（例如，`light.attic`）。
       required: false
       type: list
     exclude_entities:
-      description: List of entities to include (e.g., `light.attic`).
+      description: 要包含的实体列表（例如，`light.attic`）。
       required: false
       type: list
 {% endconfiguration %}
 
 {% important %}
-Not filtering domains or entities will send every event to Google PubSub, thus hitting the free tier limit very fast. Be sure to fill in this configuration parameter or have a paid subscription for Google Cloud.
+如果不过滤域或实体，每个事件都会被发送到 Google PubSub，从而很快达到免费层的限制。请务必填写此配置参数，或者订阅 Google Cloud 付费服务。
 {% endimportant %}
 
-### Configure filter
+### 配置过滤器
 
-By default, no entity will be excluded. To limit which entities are being exposed to `Google Pub/Sub`, you can use the `filter` parameter.
+默认情况下，不会排除任何实体。要限制哪些实体暴露给 `Google Pub/Sub`，您可以使用 `filter` 参数。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -105,6 +105,6 @@ google_pubsub:
 
 {% include common-tasks/filters.md %}
 
-### Saving the data using a Google Cloud Function
+### 使用 Google Cloud Function 保存数据
 
-To save your data automatically to BigQuery, follow the [instructions here](https://github.com/timvancann/home-assistant-pubsub-cloud-function). The current [free tier](https://cloud.google.com/free/) of GCP should allow you to store up to 10GB of data.
+要将您的数据自动保存到 BigQuery，请按照[此处的说明](https://github.com/timvancann/home-assistant-pubsub-cloud-function)操作。GCP 当前的[免费层](https://cloud.google.com/free/)应该允许您存储最多 10GB 的数据。

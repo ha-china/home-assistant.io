@@ -1,1289 +1,1266 @@
 ---
-description: Instructions on how to integrate BleBox devices with Home Assistant.
+description: 如何将 BleBox 设备与 Home Assistant 集成的说明。
 ha_release: '0.110'
 ha_domain: blebox
 ---
 
-[BleBox](https://blebox.eu/) produces compact, low-power, feature-rich Wi-Fi devices for home automation. You can find the full product range on the [BleBox products page](https://blebox.eu/en/products/) and in the [BleBox product catalog](https://blebox.eu/en/products/katalog/).
+[BleBox](https://blebox.eu/) 生产用于家庭自动化的紧凑型、低功耗、功能丰富的 Wi-Fi 设备。您可以在 [BleBox 产品页面](https://blebox.eu/en/products/) 和 [BleBox 产品目录](https://blebox.eu/en/products/katalog/) 中查看完整的产品系列。
 
-## Use cases
+## 使用场景
 
-- Control your blinds, shutters, and garage or gate automatically. For example, close them at sunset or when wind speed exceeds a set threshold.
-- Manage your lights and dimmers from a single dashboard, and create automations that adjust brightness based on time of day or occupancy.
-- Monitor energy consumption with a smartMeter DIN device and use the data in the Home Assistant energy dashboard.
-- Automate your sauna or heating with a saunaBox or thermoBox by setting a target temperature so it is ready when you get home.
-- Trigger automations from wall buttons and remotes by using an actionBox as a bridge, without replacing your existing switches.
-- Get notified when a floodSensor detects water, or when air quality reported by an airSensor drops below an acceptable level.
+- 自动控制您的卷帘、百叶窗以及车库门或大门。例如，在日落时或风速超过设定阈值时关闭它们。
+- 通过单一仪表盘管理您的灯具和调光器，并创建根据一天中的时间或人员占用情况调节亮度的自动化。
+- 使用 smartMeter DIN 设备监测能耗，并将数据用于 Home Assistant 能源仪表盘。
+- 使用 saunaBox 或 thermoBox 自动化您的桑拿房或供暖系统，设置目标温度，让您到家时即可使用。
+- 通过 actionBox 作为桥接，从墙壁按钮和遥控器触发自动化，无需更换您现有的开关。
+- 当 floodSensor 检测到水，或 airSensor 报告的空气质量降至可接受水平以下时，接收通知。
 
-## Prerequisites
+## 前提条件
 
-Before Home Assistant can discover your BleBox device, it must be connected to your Wi-Fi network.
+在 Home Assistant 能够发现您的 BleBox 设备之前，该设备必须已连接到您的 Wi-Fi 网络。
 
-1. Follow the [BleBox getting started guide](https://blebox.eu/start) to connect your device to your Wi-Fi network using the wBox app.
-2. Once connected, Home Assistant will discover the device automatically.
+1. 按照 [BleBox 入门指南](https://blebox.eu/start)，使用 wBox 应用将您的设备连接到 Wi-Fi 网络。
+2. 连接后，Home Assistant 将自动发现该设备。
 
 {% note %}
-For the best experience, make sure your BleBox devices have the most recent available firmware installed.
+为获得最佳体验，请确保您的 BleBox 设备已安装最新的可用固件。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your BleBox device, for example `192.168.1.100` or `blebox-device.local`. Hostnames only work if they resolve on your local network. You can find the address in your router or in the wBox app."
+  description: "您的 BleBox 设备的 IP 地址或主机名，例如 `192.168.1.100` 或 `blebox-device.local`。主机名只有在您的本地网络中能够解析时才有效。您可以在路由器或 wBox 应用中找到该地址。"
 Port:
-  description: "The port used to communicate with your BleBox device. The default port is `80`."
+  description: "用于与您的 BleBox 设备通信的端口。默认端口为 `80`。"
 Username:
-  description: "The username for your BleBox device, if you have set up access credentials. This is optional."
+  description: "您的 BleBox 设备的用户名（如果您已设置访问凭据）。此项为可选。"
 Password:
-  description: "The password for your BleBox device, if you have set up access credentials. This is optional."
+  description: "您的 BleBox 设备的密码（如果您已设置访问凭据）。此项为可选。"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-This integration uses local polling to fetch the current state of your BleBox devices. The polling interval depends on the entity type:
+此集成使用本地轮询来获取 BleBox 设备的当前状态。轮询间隔取决于实体类型：
 
-- Lights, sensors, switches, and climate entities are polled every 5 seconds.
-- Binary sensors, buttons, and covers are polled every 30 seconds (the Home Assistant default).
+- 灯光、传感器、开关和气候实体每 5 秒轮询一次。
+- 二进制传感器、按钮和卷帘每 30 秒轮询一次（Home Assistant 默认值）。
 
-## BleBox controllers
+## BleBox 控制器
 
 ### rollerGate
 
-This integration adds the Blebox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Position
-- Stop
+- 打开
+- 关闭
+- 位置
+- 停止
 
 ### gateBox
 
-This integration adds the BleBox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open (trigger primary output)
-- Close (trigger primary output)
-- Gate state (open, close, unknown)
+- 打开（触发主输出）
+- 关闭（触发主输出）
+- 大门状态（打开、关闭、未知）
 
-#### Additional features
+#### 附加功能
 
-The secondary output is exposed differently depending on how you configure it in the wBox app or on the device's website:
+辅助输出的呈现方式取决于您在 wBox 应用或设备网页上的配置方式：
 
-- If it is set to stop, the cover entity supports **Stop**.
-- If it is set to walk-in gate or another function, a button entity is added to trigger that output.
+- 如果设置为停止，则卷帘实体支持**停止**。
+- 如果设置为行人门或其他功能，则会添加一个按钮实体来触发该输出。
 
 ### gateBox Pro
 
-This integration adds the BleBox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open (trigger primary output)
-- Close (trigger primary output)
-- Gate state (open, close, unknown)
+- 打开（触发主输出）
+- 关闭（触发主输出）
+- 大门状态（打开、关闭、未知）
 
-#### Additional features
+#### 附加功能
 
-The secondary output is exposed differently depending on how you configure it in the wBox app or on the device's website:
+辅助输出的呈现方式取决于您在 wBox 应用或设备网页上的配置方式：
 
-- If it is set to stop, the cover entity supports **Stop**.
-- If it is set to walk-in gate or another function, a button entity is added to trigger that output.
+- 如果设置为停止，则卷帘实体支持**停止**。
+- 如果设置为行人门或其他功能，则会添加一个按钮实体来触发该输出。
 
 ### doorBox
 
-This integration adds the Blebox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Door state (open, close, unknown)
+- 打开
+- 门状态（打开、关闭、未知）
 
 ### doorBox PRO
 
-This integration adds the Blebox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Door state (open, close, unknown)
+- 打开
+- 门状态（打开、关闭、未知）
 
 ### saunaBox
 
-This integration adds the Blebox device as a climate entity to Home Assistant.
+此集成将 BleBox 设备作为气候（climate）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Setting target temperature
-- Read current temperature
+- 开
+- 关
+- 设置目标温度
+- 读取当前温度
 
 ### thermoBox
 
-This integration adds the Blebox device as a climate entity and 2 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 1 个气候（climate）实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Set target temperature
-- Read current temperature
+- 开
+- 关
+- 设置目标温度
+- 读取当前温度
 
-#### Additional features
+#### 附加功能
 
-- Changing operation mode (cooling/heating) requires direct access to device or from wBox app
+- 更改运行模式（制冷/制热）需要直接访问设备或通过 wBox 应用进行
 
 ### shutterBox
 
-This integration adds the Blebox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Stop
-- Position
-- Tilt regulation (90-degree and 180-degree modes)
+- 打开
+- 关闭
+- 停止
+- 位置
+- 角度调节（90 度和 180 度模式）
 
 ### shutterBoxDC
 
-This integration adds the Blebox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Stop
-- Position
-- Tilt regulation
+- 打开
+- 关闭
+- 停止
+- 位置
+- 角度调节
 
 ### shutterBox DIN
 
-This integration adds the Blebox device as a cover entity to Home Assistant.
+此集成将 BleBox 设备作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Stop
-- Position
-- Tilt regulation (90-degree and 180-degree modes)
+- 打开
+- 关闭
+- 停止
+- 位置
+- 角度调节（90 度和 180 度模式）
 
 ### switchBox
 
-This integration adds the Blebox device as a switch entity and 3 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 1 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
-- Voltage measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
+- 电压测量
 
 ### switchBox DIN
 
-This integration adds the Blebox device as a switch entity and 3 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 1 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
-- Voltage measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
+- 电压测量
 
 ### switchBoxD
 
-This integration adds the Blebox device as 2 switch entities and 3 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 2 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
-- Voltage measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
+- 电压测量
 
 ### switchBoxD DIN
 
-This integration adds the Blebox device as 2 switch entities and 3 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 2 个开关（switch）实体和 3 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
-- Voltage measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
+- 电压测量
 
 ### switchBoxDC
 
-This integration adds the Blebox device as a switch entity to Home Assistant.
+此集成将 BleBox 设备作为 1 个开关（switch）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### switchBoxD DC DIN
 
-This integration adds the Blebox device as 2 switch entities to Home Assistant.
+此集成将 BleBox 设备作为 2 个开关（switch）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### switchBox LIGHT
 
-This integration adds the Blebox device as a switch entity to Home Assistant.
+此集成将 BleBox 设备作为 1 个开关（switch）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### switchBoxT PRO
 
-This integration adds the Blebox device as 3 switch entities to Home Assistant.
+此集成将 BleBox 设备作为 3 个开关（switch）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### dimmerBox
 
-This integration adds the Blebox device as a light entity to Home Assistant.
+此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Brightness
+- 开
+- 关
+- 亮度
 
 ### wLightBox
 
-This integration adds the Blebox device to Home Assistant as:
+此集成将 BleBox 设备添加到 Home Assistant，作为：
 
-- multiple MONO lights entities,
-- 1 or 2 lights CCT entities,
-- 1 light RGB or RGBW or RGBCCT entity.
+- 多个 MONO 灯光实体，
+- 1 或 2 个 CCT 灯光实体，
+- 1 个 RGB、RGBW 或 RGBCCT 灯光实体。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
-- Color (RGB, RGBW, RGBCCT mode only)
-- White temperature control (RGBCCT & CCT mode only)
+- 开
+- 关
+- 效果
+- 亮度
+- 颜色（仅限 RGB、RGBW、RGBCCT 模式）
+- 白色色温控制（仅限 RGBCCT 和 CCT 模式）
 
-#### Additional features
+#### 附加功能
 
-- Option to change control mode (linear / gamma correction) is available in wBox app.
-- Option to change color mode (MONO/CCT) is available in wBox app.
-- You can create your own effects. Creator of effects is available in wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中更改控制模式（线性/伽马校正）。
+- 可在 wBox 应用中更改颜色模式（MONO/CCT）。
+- 您可以创建自己的效果。效果创建器可在 wBox 应用中使用。
+- 更改设置后，需要重新加载设备。
 
 ### wLightBox PRO
 
-This integration adds the Blebox device to Home Assistant as:
+此集成将 BleBox 设备添加到 Home Assistant，作为：
 
-- multiple MONO lights entities,
-- 1 or 2 lights CCT entities,
-- 1 light RGB or RGBW or RGBCCT entity.
+- 多个 MONO 灯光实体，
+- 1 或 2 个 CCT 灯光实体，
+- 1 个 RGB、RGBW 或 RGBCCT 灯光实体。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
-- Color (RGB, RGBW, RGBCCT mode only)
-- White temperature control (RGBCCT & CCT mode only)
+- 开
+- 关
+- 效果
+- 亮度
+- 颜色（仅限 RGB、RGBW、RGBCCT 模式）
+- 白色色温控制（仅限 RGBCCT 和 CCT 模式）
 
-#### Additional features
+#### 附加功能
 
-- Option to change control mode (linear / gamma correction) is available in wBox app.
-- Option to change color mode (MONO/CCT) is available in wBox app.
-- You can create your own effects. Creator of effects is available in wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中更改控制模式（线性/伽马校正）。
+- 可在 wBox 应用中更改颜色模式（MONO/CCT）。
+- 您可以创建自己的效果。效果创建器可在 wBox 应用中使用。
+- 更改设置后，需要重新加载设备。
 
 ### wLightBoxS
 
-This integration adds the Blebox device as a light entity to Home Assistant.
+此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### dacBoxD DC
 
-This integration adds the Blebox device as 2 lights MONO or 1 light CCT entity to Home Assistant.
+此集成将 BleBox 设备作为 2 个 MONO 灯光实体或 1 个 CCT 灯光实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Brightness / linear percentage control (depends on device's settings)
-- White temperature control (CCT mode only)
-- Effects
+- 开
+- 关
+- 亮度/线性百分比控制（取决于设备设置）
+- 白色色温控制（仅限 CCT 模式）
+- 效果
 
-#### Additional features
+#### 附加功能
 
-- Option to change control mode (linear / gamma correction) is available in wBox app.
-- Option to change color mode (MONO/CCT) is available in wBox app.
-- Own effects are possible to create. Creator of effects is available in wBox app.
-- After settings change, device needs to be reloaded.
+- 可在 wBox 应用中更改控制模式（线性/伽马校正）。
+- 可在 wBox 应用中更改颜色模式（MONO/CCT）。
+- 可以创建自定义效果。效果创建器可在 wBox 应用中使用。
+- 更改设置后，需要重新加载设备。
 
 ### wLightBoxS PRO
 
-This integration adds the Blebox device as a light entity to Home Assistant.
+此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### pixelBox
 
-This integration adds the Blebox device as a light entity to Home Assistant.
+此集成将 BleBox 设备作为灯光（light）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
-- Color
+- 开
+- 关
+- 效果
+- 亮度
+- 颜色
 
 ### tempSensor
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of temperature
+- 定期读取温度
 
 ### tempSensorAC
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of temperature for all probes
+- 定期读取所有探头的温度
 
 ### tempSensor PRO
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of temperature for all probes
+- 定期读取所有探头的温度
 
 ### tempSensor DIN
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of temperature for all probes
+- 定期读取所有探头的温度
 
 ### floodSensor
 
-This integration adds the Blebox device as a moisture binary sensor entity to Home Assistant.
+此集成将 BleBox 设备作为湿度二进制传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of moisture as either "detected" or "cleared".
+- 定期读取湿度状态，为“检测到”或“已清除”。
 
 ### humiditySensor
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of humidity
-- Periodic read of temperature
+- 定期读取湿度
+- 定期读取温度
 
 ### rainSensor
 
-This integration adds the Blebox device as a binary sensor entity to Home Assistant.
+此集成将 BleBox 设备作为二进制传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of state of rain detection
+- 定期读取降雨检测状态
 
 ### inputSensorD
 
-This integration adds the Blebox device as 2 binary sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 2 个二进制传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of state of 2 input sensors
+- 定期读取 2 个输入传感器的状态
 
 {% note %}
-If you need an immediate response (without local polling delay), the device can also be integrated using webhooks and automation, in the same way as [actionBox, actionBoxS, and proxiBox](#actionbox-actionboxs-and-proxibox).
+如果您需要即时响应（无本地轮询延迟），也可以像 [actionBox、actionBoxS 和 proxiBox](#actionbox-actionboxs-and-proxibox) 一样，使用 Webhook 和自动化来集成该设备。
 {% endnote %}
 
 ### inputSensorQ
 
-This integration adds the Blebox device as 4 binary sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 4 个二进制传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of state of 4 input sensors
+- 定期读取 4 个输入传感器的状态
 
 {% note %}
-If you need an immediate response (without local polling delay), the device can also be integrated using webhooks and automation, in the same way as [actionBox, actionBoxS, and proxiBox](#actionbox-actionboxs-and-proxibox).
+如果您需要即时响应（无本地轮询延迟），也可以像 [actionBox、actionBoxS 和 proxiBox](#actionbox-actionboxs-and-proxibox) 一样，使用 Webhook 和自动化来集成该设备。
 {% endnote %}
 
 ### airSensor
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of:
+- 定期读取：
   - pm1
   - pm2.5
   - pm10
 
 ### co2Sensor
 
-This integration adds the Blebox device as 2 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of CO2 concentration
-- Periodic read of CO2 level description
+- 定期读取 CO2 浓度
+- 定期读取 CO2 浓度等级描述
 
 ### windSensor PRO
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of current wind speed
+- 定期读取当前风速
 
 ### luxSensor
 
-This integration adds the Blebox device as a sensor entity to Home Assistant.
+此集成将 BleBox 设备作为传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of illuminance (unit: lx)
+- 定期读取照度（单位：lx）
 
 ### openSensor
 
-This integration adds the Blebox device as a sensor entity and a binary sensor entity to Home Assistant.
+此集成将 BleBox 设备作为 1 个传感器实体和 1 个二进制传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of open status (2 or 3 statuses depending on configuration)
-- Periodic read of open/closed state (binary sensor)
+- 定期读取打开状态（根据配置为 2 或 3 种状态）
+- 定期读取打开/关闭状态（二进制传感器）
 
-#### Additional features
+#### 附加功能
 
-- An option to change the detection mode is available in the wBox app.
-- After changing settings, the device needs to be reloaded.
+- 可在 wBox 应用中更改检测模式。
+- 更改设置后，需要重新加载设备。
 
 ### tankSensor PRO
 
-This integration adds the BleBox device as 3 sensor entities to Home Assistant.
+此集成将 BleBox 设备作为 3 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of tank fill level
-- Periodic read of liquid height
-- Periodic read of liquid volume
+- 定期读取水箱液位
+- 定期读取液体高度
+- 定期读取液体体积
 
 {% note %}
-Depending on the device configuration, some of the readings may be unavailable. If the probe is not configured, Home Assistant shows a repair. For details, see [tankSensor probe is not configured](#tanksensor-probe-is-not-configured).
+根据设备配置，某些读数可能不可用。如果探头未配置，Home Assistant 会显示修复提示。详情请参阅 [tankSensor 探头未配置](#tanksensor-probe-is-not-configured)。
 {% endnote %}
 
 ### energyMeter DIN
 
-This integration adds the Blebox device as multiple sensor entities to Home Assistant.
+此集成将 BleBox 设备作为多个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Periodic read of energy consumption (active and reactive, both forward and reverse)
-- Periodic read of power (active, reactive, and apparent)
-- Periodic read of voltage, current, and frequency
+- 定期读取能耗（有功和无功，正向和反向）
+- 定期读取功率（有功、无功和视在）
+- 定期读取电压、电流和频率
 
-#### Additional features
+#### 附加功能
 
-- Option to configure the number of phases (1 or 3) is available in the wBox app.
-- Option to enable/disable reverse energy measurement is available in the wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中配置相数（1 或 3）。
+- 可在 wBox 应用中启用/禁用反向电能测量。
+- 更改设置后，需要重新加载设备。
 
-### actionBox, actionBoxS, and proxiBox
+### actionBox、actionBoxS 和 proxiBox
+本集成不直接支持 actionBox、actionBoxS 和 proxiBox 设备。不过，可以通过 webhooks 和 wBox 手机应用，使用自动化将这些设备集成到 Home Assistant 中。
 
-This integration does not add direct support for actionBox, actionBoxS, and proxiBox
-devices. It is however possible to integrate these devices with Home Assistant using
-automations via webhooks and wBox mobile app.
+- 使用 actionBox 及其 4 个输入，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。
+- 使用各有一个输入的 actionBoxS 和 proxiBox，您可以在 Home Assistant 中配置最多 2 个自动化（短按和长按/触摸）。
 
-- With actionBox and its 4 inputs, you can configure up to 8 automations in Home Assistant (short and long press for each button).
-- With actionBoxS and proxiBox, each with a single input, you can configure up to 2 automations in Home Assistant (short and long press / touch)
+使用 webhooks 将 actionBox、actionBoxS 或 proxiBox 集成到 Home Assistant 包含两个步骤：
 
-Integrating actionBox, actionBoxS, or proxiBox with Home Assistant using webhooks consists of two steps:
+- [在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant)
+- [在 wBox 应用中配置设备](#configuring-the-device-in-the-wbox-app)
 
-- [Generating the compatible webhook in Home Assistant](#generating-the-compatible-webhook-in-home-assistant)
-- [Configuring the device in the wBox app](#configuring-the-device-in-the-wbox-app)
+#### 在 Home Assistant 中生成兼容的 webhook
 
-#### Generating the compatible webhook in Home Assistant
-
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and in the lower right corner, select the **Create automation** button.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}，在右下角选择 **Create automation** 按钮。
 
    ![Automations page with Create automation button](/images/integrations/blebox/automation_create_button.png)
-2. Select **Create new automation**.
+2. 选择 **Create new automation**。
 
    ![Create automation dialog](/images/integrations/blebox/automation_creation.png)
 
-3. Choose **Webhook** as the trigger type. Note the webhook ID. You will need it later.
+3. 选择 **Webhook** 作为触发器类型。记下 webhook ID，稍后会用到。
 
    ![New automation with webhook trigger](/images/integrations/blebox/webhook_trigger.png)
 
-4. Next to the webhook ID, select the {% icon "mdi:cog" %} cog icon and make sure the **GET** method is enabled.
+4. 在 webhook ID 旁边，选择 {% icon "mdi:cog" %} 齿轮图标，并确保已启用 **GET** 方法。
 
    ![Webhook settings with GET method enabled](/images/integrations/blebox/webhook_get_method.png)
 
-5. Copy the webhook URL to the clipboard by selecting the copy icon next to the webhook ID. Save it for later.
-6. If applicable, add any desired conditions (the **And if** section) and actions (the **Then do** section).
+5. 通过选择 webhook ID 旁边的复制图标，将 webhook URL 复制到剪贴板。保存以备后用。
+6. 如有需要，添加所需的条件（**And if** 部分）和动作（**Then do** 部分）。
 
    ![Automation with action configured](/images/integrations/blebox/automation_action.png)
 
 {% note %}
-The webhook ID will be later needed in phase two and will have to be entered
-into the wBox mobile app. You may decide to use a more convenient text value. However, remember
-that this is the only thing that authenticates webhooks within your network. Treat
-this ID like a password.
+webhook ID 稍后在第二阶段会用到，需要输入到 wBox 手机应用中。您可以选择使用更方便的文本值。但请记住，这是您网络中验证 webhook 的唯一凭据。请像对待密码一样对待此 ID。
 {% endnote %}
 
-#### Configuring the device in the wBox app
+#### 在 wBox 应用中配置设备
 
-1. Configure the device by adding the action of
-   type "send URL".
+1. 通过添加类型为 "send URL" 的动作来配置设备。
 
    ![wBox app Actions screen with Add action button](/images/integrations/blebox/wbox_add_action.jpg)
 
-2. Enter the webhook URL that you copied when generating the webhook. It is the URL address for the action.
+2. 输入您在生成 webhook 时复制的 webhook URL。这就是该动作的 URL 地址。
 
    ![wBox app steps: setting trigger, entering webhook URL, summary, and actions list](/images/integrations/blebox/wbox_webhook_action_steps.jpg)
 
 {% note %}
-In order for this integration flow to work, the webhook URL host must be
-resolvable and accessible within the device network. If in doubt, please refer to the
-general [documentation of automations with webhook triggers](/triggers/webhook/).
+要使此集成流程正常工作，webhook URL 的主机必须能够在设备网络中被解析并访问。如有疑问，请参阅[使用 webhook 触发器的自动化的一般文档](/triggers/webhook/)。
 {% endnote %}
 
-### Remotes with an actionBox or Simon GO Control hub
+### 配有 actionBox 或 Simon GO Control 中枢的遥控器
 
-This integration does not add direct support for BleBox μWiFi remotes or for Simon GO Control B.
-You can still use them to trigger automations in Home Assistant by pairing each remote with a hub.
-The hub receives the button press from the remote and calls a webhook in Home Assistant.
+本集成不直接支持 BleBox μWiFi 遥控器或 Simon GO Control B。您仍然可以将每个遥控器与一个中枢配对，用它们在 Home Assistant 中触发自动化。中枢接收来自遥控器的按钮按下操作，并调用 Home Assistant 中的 webhook。
 
-You can use the following remotes:
+您可以使用以下遥控器：
 
-- μRemote (4 channels, 3 buttons per channel = 12 automations)
-- sRemote (1 channel, 4 buttons = 4 automations)
-- inBox (4 channels, each supporting short and long press = 8 automations)
-- Simon GO Control B from the Simon 24 GO, Simon 54 GO, or Simon 55 GO series
+- μRemote（4 个通道，每个通道 3 个按钮 = 12 个自动化）
+- sRemote（1 个通道，4 个按钮 = 4 个自动化）
+- inBox（4 个通道，每个支持短按和长按 = 8 个自动化）
+- Simon 24 GO、Simon 54 GO 或 Simon 55 GO 系列的 Simon GO Control B
 
-You can use the following devices as a hub:
+您可以使用以下设备作为中枢：
 
 - actionBox
-- Simon GO Control from the Simon 24 GO, Simon 54 GO, or Simon 55 GO series
+- Simon 24 GO、Simon 54 GO 或 Simon 55 GO 系列的 Simon GO Control
 
-You can pair any of these remotes with any of these hubs, so BleBox and Simon GO devices work together.
-For example, you can pair a μRemote with a Simon GO Control, or a Simon GO Control B with an actionBox.
+您可以将任何这些遥控器与任何这些中枢配对，因此 BleBox 和 Simon GO 设备可以协同工作。例如，您可以将 μRemote 与 Simon GO Control 配对，或将 Simon GO Control B 与 actionBox 配对。
 
-When you press a button on a paired remote, the hub reacts as if a trigger happened on one of its inputs.
-For example, pressing button 1 on a μRemote paired with an actionBox fires all actions configured with the trigger "short press on input 1" on that actionBox.
+当您按下已配对遥控器上的按钮时，中枢的反应就像其某个输入上发生了触发器一样。例如，按下与 actionBox 配对的 μRemote 上的按钮 1，会触发该 actionBox 上配置了“输入 1 短按”触发器的所有动作。
 
-A remote button activates only the one trigger you assign to it.
-This is different from a physical button connected to a hub input, where a short press also activates other matching triggers, such as "rising edge".
-Because of this, a hub can handle more separate actions from remotes than from physical buttons.
+遥控器按钮只激活您分配给它的那一个触发器。这不同于连接到中枢输入的物理按钮，后者的短按还会激活其他匹配的触发器，例如“上升沿”。因此，中枢通过遥控器可以处理比物理按钮更多的独立动作。
 
-An actionBox supports up to 20 paired remotes.
-It provides 4 inputs and 5 trigger types, so you can set up to 20 automations through a single actionBox.
+一个 actionBox 最多支持 20 个已配对的遥控器。它提供 4 个输入和 5 种触发器类型，因此您可以通过单个 actionBox 设置最多 20 个自动化。
 
-Integrating a remote consists of three steps:
+集成遥控器包含三个步骤：
 
-- [Generating the compatible webhook in Home Assistant](#generating-the-compatible-webhook-in-home-assistant)
-- [Configuring the device in the wBox app](#configuring-the-device-in-the-wbox-app) for the hub
-- [Configuring the remote in the wBox app](#configuring-the-remote-in-the-wbox-app)
+- [在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant)
+- 为中枢[在 wBox 应用中配置设备](#configuring-the-device-in-the-wbox-app)
+- [在 wBox 应用中配置遥控器](#configuring-the-remote-in-the-wbox-app)
 
-#### Configuring the remote in the wBox app
+#### 在 wBox 应用中配置遥控器
 
-1. Pair the remote with the hub according to the remote's pairing instructions available on the [BleBox manuals page](https://blebox.eu/en/manuals/).
-2. In the wBox app, go to the hub settings and select the **Remote controls** tab.
+1. 按照 [BleBox 手册页面](https://blebox.eu/en/manuals/)上提供的遥控器配对说明，将遥控器与中枢配对。
+2. 在 wBox 应用中，前往中枢设置并选择 **Remote controls** 选项卡。
 
    ![wBox app Remote controls tab showing paired remote](/images/integrations/blebox/wbox_remote_controls.jpg)
 
-3. Select the paired remote and then select **Actions**.
+3. 选择已配对的遥控器，然后选择 **Actions**。
 
    ![wBox app paired remote detail with Actions option](/images/integrations/blebox/wbox_remote.jpg)
 
-4. Edit the remote actions:
-   - Select the trigger the remote button should simulate, for example "short press".
-   - Select the hub input the remote button should simulate, for example input 1.
+4. 编辑遥控器动作：
+   - 选择遥控器按钮应模拟的触发器，例如“短按”。
+   - 选择遥控器按钮应模拟的中枢输入，例如输入 1。
 
    ![wBox app remote actions editor showing button gesture and input number](/images/integrations/blebox/wbox_remote_actions.jpg)
 
-5. Once configured, pressing a button on the remote triggers the hub, which calls the webhook URL you set up in the [Generating the compatible webhook in Home Assistant](#generating-the-compatible-webhook-in-home-assistant) section.
+5. 配置完成后，按下遥控器上的按钮会触发中枢，中枢会调用您在[在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant) 部分中设置的 webhook URL。
 
 ------
 
 ## "BleBox inside" - Simon 24 GO
 
-Simon 24 GO is a range of wall switches and accessories with integrated BleBox Wi-Fi modules. The full product range is available in the [Simon 24 GO catalog](https://www.kontakt-simon.com.pl/pl/Katalog/1426/).
+Simon 24 GO 是一系列集成了 BleBox Wi-Fi 模块的墙壁开关和配件。完整产品系列可在 [Simon 24 GO 目录](https://www.kontakt-simon.com.pl/pl/Katalog/1426/)中查看。
 
 ### Simon 24 GO SHUTTER (NEZ1W.01)
 
-This integration adds the Simon 24 GO device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Stop
-- Position
-- Tilt regulation (90-degree and 180-degree modes)
+- 打开
+- 关闭
+- 停止
+- 位置
+- 百叶调节（90 度和 180 度模式）
 
 ### Simon 24 GO SWITCHSHUTT
 
-This integration adds the Simon 24 GO device ("blebox inside") as a switch entity to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为开关（switch）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### Simon 24 GO SWITCH (NEW1W.01)
 
-This integration adds the Simon 24 GO device ("blebox inside") as a switch entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
 
 ### Simon 24 GO SWITCH D (NEW2W.01)
 
-This integration adds the Simon 24 GO device ("blebox inside") as a switch entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
 
 ### Simon 24 GO SWITCH Q (NEW4W.01)
 
-This integration adds the Simon 24 GO device ("blebox inside") as a switch entity to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为开关实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### Simon 24 GO DIMMER 230V (NESL1W.01)
 
-This integration adds the Simon 24 GO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为灯（light）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Brightness
+- 开
+- 关
+- 亮度
 
 ### Simon 24 GO LED MONO
 
-This integration adds the Simon 24 GO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Simon 24 GO 设备（"blebox inside"）作为灯实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### Simon 24 GO RGBW (NESRGB1W.01)
 
-This integration adds the Simon 24 GO device ("blebox inside") to Home Assistant as:
+本集成将 Simon 24 GO 设备（"blebox inside"）添加到 Home Assistant，作为：
 
-- multiple MONO lights entities,
-- 1 or 2 lights CCT entities,
-- 1 light RGB or RGBW entity.
+- 多个 MONO 灯实体，
+- 1 或 2 个 CCT 灯实体，
+- 1 个 RGB 或 RGBW 灯实体。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
-- Color (RGB, RGBW mode only)
-- White temperature control (CCT mode only)
+- 开
+- 关
+- 效果
+- 亮度
+- 颜色（仅限 RGB、RGBW 模式）
+- 白色色温控制（仅限 CCT 模式）
 
-#### Additional features
+#### 附加功能
 
-- Option to change control mode (linear / gamma correction) is available in wBox app.
-- Option to change color mode (MONO/CCT) is available in wBox app.
-- You can create your own effects. Creator of effects is available in wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中更改控制模式（线性 / 伽马校正）。
+- 可在 wBox 应用中更改颜色模式（MONO/CCT）。
+- 您可以创建自己的效果。效果创建器可在 wBox 应用中使用。
+- 更改设置后，需要重新加载设备。
 
-### Simon 24 GO CONTROL (NEK1W.01) and Simon 24 GO GROUPSHUTT
+### Simon 24 GO CONTROL (NEK1W.01) 和 Simon 24 GO GROUPSHUTT
 
-This integration does not add direct support for Simon 24 GO Control and Simon 24 GO groupShutt devices. It is, however, possible to integrate these devices with Home Assistant using automations via webhooks and the wBox mobile app.
+本集成不直接支持 Simon 24 GO Control 和 Simon 24 GO groupShutt 设备。不过，可以通过 webhooks 和 wBox 手机应用，使用自动化将这些设备集成到 Home Assistant 中。
 
-- With Simon 24 GO Control and its 4 buttons, you can configure up to 8 automations in Home Assistant (short and long press for each button).
+- 使用 Simon 24 GO Control 及其 4 个按钮，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。
 
-The configuration consists of two steps:
+配置包含两个步骤：
 
-- [Generating the compatible webhook in Home Assistant](#generating-the-compatible-webhook-in-home-assistant)
-- [Configuring the device in the wBox app](#configuring-the-device-in-the-wbox-app)
+- [在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant)
+- [在 wBox 应用中配置设备](#configuring-the-device-in-the-wbox-app)
 
-Simon 24 GO Control can also work as a hub for remotes, such as μRemote or Simon GO Control B.
-For details, see [Remotes with an actionBox or Simon GO Control hub](#remotes-with-an-actionbox-or-simon-go-control-hub).
+Simon 24 GO Control 也可以作为遥控器（如 μRemote 或 Simon GO Control B）的中枢使用。详情请参阅[配有 actionBox 或 Simon GO Control 中枢的遥控器](#remotes-with-an-actionbox-or-simon-go-control-hub)。
 
 ### Simon 24 GO CONTROL B (NENB1W.01)
 
-This integration does not add direct support for the Simon 24 GO Control B device.
-You can use it as a remote paired with an actionBox or a Simon GO Control hub.
-For details, see [Remotes with an actionBox or Simon GO Control hub](#remotes-with-an-actionbox-or-simon-go-control-hub).
+本集成不直接支持 Simon 24 GO Control B 设备。您可以将其作为遥控器与 actionBox 或 Simon GO Control 中枢配对使用。详情请参阅[配有 actionBox 或 Simon GO Control 中枢的遥控器](#remotes-with-an-actionbox-or-simon-go-control-hub)。
 
 ## "BleBox inside" - Simon 54 GO
 
-Simon 54 GO is a range of wall switches and accessories with integrated BleBox Wi-Fi modules. The full product range is available in the [Simon 54 GO catalog](https://www.kontakt-simon.com.pl/pl/Katalog/1252/).
+Simon 54 GO 是一系列集成了 BleBox Wi-Fi 模块的墙壁开关和配件。完整产品系列可在 [Simon 54 GO 目录](https://www.kontakt-simon.com.pl/pl/Katalog/1252/)中查看。
 
 ### Simon 54 GO SHUTTER (DEZ1W.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Stop
-- Position
-- Tilt regulation (90-degree and 180-degree modes)
+- 打开
+- 关闭
+- 停止
+- 位置
+- 百叶调节（90 度和 180 度模式）
 
 ### Simon 54 GO SWITCHSHUTT
 
-This integration adds the Simon 54 GO device ("blebox inside") as a switch entity to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为开关实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### Simon 54 GO SWITCH (DEW1WA.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") as a switch entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
 
 ### Simon 54 GO SWITCH D (DEW2W.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") as a switch entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为 1 个开关实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
 
 ### Simon 54 GO SWITCH Q (DEW4W.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") as a switch entity to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为开关实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
+- 开
+- 关
 
 ### Simon 54 GO DIMMER 230V (DESL1W.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为灯实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Brightness
+- 开
+- 关
+- 亮度
 
 ### Simon 54 GO LED MONO (DESW1W.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Simon 54 GO 设备（"blebox inside"）作为灯实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### Simon 54 GO RGBW (DESRGB1W.01)
 
-This integration adds the Simon 54 GO device ("blebox inside") to Home Assistant as:
+本集成将 Simon 54 GO 设备（"blebox inside"）添加到 Home Assistant，作为：
 
-- multiple MONO lights entities,
-- 1 or 2 lights CCT entities,
-- 1 light RGB or RGBW entity.
+- 多个 MONO 灯实体，
+- 1 或 2 个 CCT 灯实体，
+- 1 个 RGB 或 RGBW 灯实体。
 
-#### Key supported features
+#### 主要支持的功能
 
-- On
-- Off
-- Effects
-- Brightness
-- Color (RGB, RGBW mode only)
-- White temperature control (CCT mode only)
+- 开
+- 关
+- 效果
+- 亮度
+- 颜色（仅限 RGB、RGBW 模式）
+- 白色色温控制（仅限 CCT 模式）
 
-#### Additional features
+#### 附加功能
 
-- Option to change control mode (linear / gamma correction) is available in wBox app.
-- Option to change color mode (MONO/CCT) is available in wBox app.
-- You can create your own effects. Creator of effects is available in wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中更改控制模式（线性 / 伽马校正）。
+- 可在 wBox 应用中更改颜色模式（MONO/CCT）。
+- 您可以创建自己的效果。效果创建器可在 wBox 应用中使用。
+- 更改设置后，需要重新加载设备。
 
-### Simon 54 GO CONTROL (DEK1W.01) and Simon 54 GO GROUPSHUTT
+### Simon 54 GO CONTROL (DEK1W.01) 和 Simon 54 GO GROUPSHUTT
 
-This integration does not add direct support for Simon 54 GO Control and Simon 54 GO groupShutt devices. It is, however, possible to integrate these devices with Home Assistant using automations via webhooks and the wBox mobile app.
+本集成不直接支持 Simon 54 GO Control 和 Simon 54 GO groupShutt 设备。不过，可以通过 webhooks 和 wBox 手机应用，使用自动化将这些设备集成到 Home Assistant 中。
 
-- With Simon 54 GO Control and its 4 buttons, you can configure up to 8 automations in Home Assistant (short and long press for each button).
+- 使用 Simon 54 GO Control 及其 4 个按钮，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。
 
-The configuration consists of two steps:
+配置包含两个步骤：
 
-- [Generating the compatible webhook in Home Assistant](#generating-the-compatible-webhook-in-home-assistant)
-- [Configuring the device in the wBox app](#configuring-the-device-in-the-wbox-app)
+- [在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant)
+- [在 wBox 应用中配置设备](#configuring-the-device-in-the-wbox-app)
 
-Simon 54 GO Control can also work as a hub for remotes, such as μRemote or Simon GO Control B.
-For details, see [Remotes with an actionBox or Simon GO Control hub](#remotes-with-an-actionbox-or-simon-go-control-hub).
+Simon 54 GO Control 也可以作为遥控器（如 μRemote 或 Simon GO Control B）的中枢使用。详情请参阅[配有 actionBox 或 Simon GO Control 中枢的遥控器](#remotes-with-an-actionbox-or-simon-go-control-hub)。
 
 ### Simon 54 GO CONTROL B (DENB1W.01)
 
-This integration does not add direct support for the Simon 54 GO Control B device.
-You can use it as a remote paired with an actionBox or a Simon GO Control hub.
-For details, see [Remotes with an actionBox or Simon GO Control hub](#remotes-with-an-actionbox-or-simon-go-control-hub).
+本集成不直接支持 Simon 54 GO Control B 设备。您可以将其作为遥控器与 actionBox 或 Simon GO Control 中枢配对使用。详情请参阅[配有 actionBox 或 Simon GO Control 中枢的遥控器](#remotes-with-an-actionbox-or-simon-go-control-hub)。
 
 ## "BleBox inside" - Simon 55 GO
 
-Simon 55 GO is a range of wall switches and accessories with integrated BleBox Wi-Fi modules. The full product range is available in the [Simon 55 GO catalog](https://www.kontakt-simon.com.pl/pl/Katalog/1257/).
+Simon 55 GO 是一系列集成了 BleBox Wi-Fi 模块的墙壁开关和配件。完整产品系列可在 [Simon 55 GO 目录](https://www.kontakt-simon.com.pl/pl/Katalog/1257/)中查看。
 
 ### Simon 55 GO SHUTTER (TEZ1W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 主要支持的功能
 
-- Open
-- Close
-- Stop
-- Position
-- Tilt regulation (90-degree and 180-degree modes)
+- 打开
+- 关闭
+- 停止
+- 位置
+- 百叶调节（90 度和 180 度模式）
 
 ### Simon 55 GO SOCKET (TEGZ1W.02)
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个开关实体和 3 个传感器实体添加到 Home Assistant。
 
-This integration adds the Simon 55 GO device ("blebox inside") as a switch entity and 3 sensor entities to Home Assistant.
+#### 支持的主要功能
 
-#### Key supported features
-
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
-- Voltage measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
+- 电压测量
 
 ### Simon 55 GO SWITCHSHUTT
 
-This integration adds the Simon 55 GO device ("blebox inside") as a switch entity to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个开关实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
+- 开
+- 关
 
 ### Simon 55 GO SWITCH (TEW1W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a switch entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个开关实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
 
 ### Simon 55 GO SWITCH D (TEW2W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a switch entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个开关实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Active power measurement
-- Last hour energy consumption measurement
+- 开
+- 关
+- 有功功率测量
+- 上一小时能耗测量
 
 ### Simon 55 GO SWITCH Q (TEW4W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a switch entity to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个开关实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
+- 开
+- 关
 
 ### Simon 55 GO DIMMER 230V (TESL1W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个灯光实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Brightness
+- 开
+- 关
+- 亮度
 
 ### Simon 55 GO LED MONO (TESW1W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个灯光实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### Simon 55 GO RGBW (TESRGB1W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") to Home Assistant as:
+本集成将 Simon 55 GO 设备（"blebox inside"）添加到 Home Assistant，作为：
 
-- multiple MONO lights entities,
-- 1 or 2 lights CCT entities,
-- 1 light RGB or RGBW entity.
+- 多个 MONO 灯光实体，
+- 1 或 2 个 CCT 灯光实体，
+- 1 个 RGB 或 RGBW 灯光实体。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Effects
-- Brightness
-- Color (RGB, RGBW mode only)
-- White temperature control (CCT mode only)
+- 开
+- 关
+- 效果
+- 亮度
+- 颜色（仅 RGB、RGBW 模式）
+- 白色色温控制（仅 CCT 模式）
 
-#### Additional features
+#### 附加功能
 
-- Option to change control mode (linear / gamma correction) is available in wBox app.
-- Option to change color mode (MONO/CCT) is available in wBox app.
-- You can create your own effects. Creator of effects is available in wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中更改控制模式（线性 / 伽马校正）。
+- 可在 wBox 应用中更改颜色模式（MONO/CCT）。
+- 您可以创建自己的效果。效果创建器可在 wBox 应用中使用。
+- 设置更改后，需要重新加载设备。
 
 ### Simon 55 GO THERMO (TETD2W.01)
 
-This integration adds the Simon 55 GO device ("blebox inside") as a climate entity and 2 sensor entities to Home Assistant.
+本集成将 Simon 55 GO 设备（"blebox inside"）作为一个气候实体和 2 个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Set target temperature
-- Read current temperature
+- 开
+- 关
+- 设置目标温度
+- 读取当前温度
 
-### Simon 55 GO CONTROL (TEK1W.01) and Simon 55 GO GROUPSHUTT
+### Simon 55 GO CONTROL (TEK1W.01) 和 Simon 55 GO GROUPSHUTT
 
-This integration does not add direct support for Simon 55 GO Control and Simon 55 GO groupShutt devices. It is however possible to integrate these devices with Home Assistant using automations via webhooks and wBox mobile app.
+本集成不直接支持 Simon 55 GO Control 和 Simon 55 GO groupShutt 设备。不过，可以通过 wBox 移动应用使用基于 webhook 的自动化（automation）来将这些设备集成到 Home Assistant。
 
-- With Simon 55 GO Control and its 4 buttons, you can configure up to 8 automations in Home Assistant (short and long press for each button).
+- 使用 Simon 55 GO Control 及其 4 个按钮，您可以在 Home Assistant 中配置最多 8 个自动化（每个按钮支持短按和长按）。
 
-The configuration consists of two steps:
+配置分为两个步骤：
 
-- [Generating the compatible webhook in Home Assistant](#generating-the-compatible-webhook-in-home-assistant)
-- [Configuring the device in the wBox app](#configuring-the-device-in-the-wbox-app)
+- [在 Home Assistant 中生成兼容的 webhook](#generating-the-compatible-webhook-in-home-assistant)
+- [在 wBox 应用中配置设备](#configuring-the-device-in-the-wbox-app)
 
-Simon 55 GO Control can also work as a hub for remotes, such as μRemote or Simon GO Control B.
-For details, see [Remotes with an actionBox or Simon GO Control hub](#remotes-with-an-actionbox-or-simon-go-control-hub).
+Simon 55 GO Control 还可以作为遥控器的集线器（hub）使用，例如 μRemote 或 Simon GO Control B。
+详情请参阅[带 actionBox 或 Simon GO Control 集线器的遥控器](#remotes-with-an-actionbox-or-simon-go-control-hub)。
 
 ### Simon 55 GO CONTROL B (TENB1W.01)
 
-This integration does not add direct support for the Simon 55 GO Control B device.
-You can use it as a remote paired with an actionBox or a Simon GO Control hub.
-For details, see [Remotes with an actionBox or Simon GO Control hub](#remotes-with-an-actionbox-or-simon-go-control-hub).
+本集成不直接支持 Simon 55 GO Control B 设备。
+您可以将其作为遥控器与 actionBox 或 Simon GO Control 集线器配对使用。
+详情请参阅[带 actionBox 或 Simon GO Control 集线器的遥控器](#remotes-with-an-actionbox-or-simon-go-control-hub)。
 
-## "BleBox inside" - other manufacturers
+## "BleBox inside" - 其他制造商
 
-The following devices use BleBox Wi-Fi modules embedded by other manufacturers. Each device is sold under its own brand.
+以下设备使用由其他制造商嵌入的 BleBox Wi-Fi 模块。每款设备均以自己的品牌销售。
 
 ### FAKRO FTP-V/FTU-V WiFi
 
-This integration adds the Fakro device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Fakro 设备（"blebox inside"）作为一个卷帘（cover）实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Position
+- 打开
+- 关闭
+- 位置
 
 ### FAKRO ARF/ARP WiFi
 
-This integration adds the Fakro device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Fakro 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Position
+- 打开
+- 关闭
+- 位置
 
 ### FAKRO ARZ/AMZ/VMZ WiFi
 
-This integration adds the Fakro device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Fakro 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Position
+- 打开
+- 关闭
+- 位置
 
 ### SABAJ TV K-SMRT-4 - WIFI RJ-45
 
-This integration adds the SABAJ device ("blebox inside") as a button entity to Home Assistant.
+本集成将 SABAJ 设备（"blebox inside"）作为一个按钮实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Up
-- Down
-- Fav
+- 打开
+- 关闭
+- 向上
+- 向下
+- 收藏（Fav）
 
 ### Wiśniowski RiCo
 
-This integration adds the Wiśniowski device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Wiśniowski 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-- Open (trigger primary output)
-- Close (trigger primary output)
-- Stop (trigger secondary output)
-- Gate state (open, close, unknown) - only Pro version
+- 打开（触发主输出）
+- 关闭（触发主输出）
+- 停止（触发次输出）
+- 门状态（打开、关闭、未知）- 仅 Pro 版本
 
-#### Additional features
+#### 附加功能
 
-- "stop" requires setting your device's secondary trigger as stop (via website or phone app)
+- "停止"需要将设备的次触发设置为停止（通过网站或手机应用）
 
 ### Polfendo smartGateControl
 
-This integration adds the Polfendo device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Polfendo 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Position
-- Stop
+- 打开
+- 关闭
+- 位置
+- 停止
 
 ### Plast-met SMART LIGHT BOSSPIO
 
-This integration adds the Plast-met device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Plast-met 设备（"blebox inside"）作为一个灯光实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### Plast-met SMART LIGHT SIMPIO
 
-This integration adds the Plast-met device ("blebox inside") as a light entity to Home Assistant.
+本集成将 Plast-met 设备（"blebox inside"）作为一个灯光实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### Tedee relay module
 
-This integration adds the Tedee device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Tedee 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Door state (open, close, unknown)
+- 打开
+- 门状态（打开、关闭、未知）
 
 ### DARCO ERO-32WS-0
 
-This integration adds the DARCO device ("blebox inside") as a light entity to Home Assistant.
+本集成将 DARCO 设备（"blebox inside"）作为一个灯光实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- On
-- Off
-- Effects
-- Brightness
+- 开
+- 关
+- 效果
+- 亮度
 
 ### SELT pergola DC
 
-This integration adds the SELT device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 SELT 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Position
-- Tilt regulation
+- 打开
+- 关闭
+- 位置
+- 倾斜角度调节
 
 ### SELT smartScreen
 
-This integration adds the SELT device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 SELT 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Close
-- Position
-- Tilt regulation
+- 打开
+- 关闭
+- 位置
+- 倾斜角度调节
 
 ### Wikęd doorUnit
 
-This integration adds the Wikęd device ("blebox inside") as a cover entity to Home Assistant.
+本集成将 Wikęd 设备（"blebox inside"）作为一个卷帘实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Open
-- Door state (open, close, unknown)
+- 打开
+- 门状态（打开、关闭、未知）
 
 ### Pstryk smartEnergyMeter
 
-This integration adds the Pstryk device ("blebox inside") as multiple sensor entities to Home Assistant.
+本集成将 Pstryk 设备（"blebox inside"）作为多个传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Periodic read of energy consumption (active and reactive, both forward and reverse)
-- Periodic read of power (active, reactive, and apparent)
-- Periodic read of voltage, current, and frequency
+- 周期性读取能耗（有功和无功，正向和反向）
+- 周期性读取功率（有功、无功和视在）
+- 周期性读取电压、电流和频率
 
-#### Additional features
+#### 附加功能
 
-- Option to configure the number of phases (1 or 3) is available in the wBox app.
-- Option to enable/disable reverse energy measurement is available in the wBox app.
-- After a settings change, the device needs to be reloaded.
+- 可在 wBox 应用中配置相数（1 或 3）。
+- 可在 wBox 应用中启用/禁用反向电能测量。
+- 设置更改后，需要重新加载设备。
 
 ### Drutex SmartWindow
 
-This integration adds the Drutex device ("blebox inside") as a sensor entity and a binary sensor entity to Home Assistant.
+本集成将 Drutex 设备（"blebox inside"）作为一个传感器实体和一个二进制传感器实体添加到 Home Assistant。
 
-#### Key supported features
+#### 支持的主要功能
 
-- Periodic read of open status (from 2 to 5 statuses depending on configuration)
-- Periodic read of open/closed state (binary sensor)
+- 周期性读取打开状态（根据配置为 2 到 5 种状态）
+- 周期性读取打开/关闭状态（二进制传感器）
 
-#### Additional features
+#### 附加功能
 
-- An option to change the detection mode is available in the wBox app.
-- After changing settings, the device needs to be reloaded.
+- 可在 wBox 应用中更改检测模式。
+- 更改设置后，需要重新加载设备。
 
-## Examples
+## 示例
 
-### Close shutters at sunset
+### 日落时关闭卷帘
 
-Leaving shutters open after dark can affect your privacy and home security. You can use this blueprint to automatically close your shutterBox blinds every day at sunset.
+天黑后卷帘保持打开会影响您的隐私和家居安全。您可以使用此蓝图（blueprint）在每天日落时自动关闭您的 shutterBox 百叶窗。
 
 {% blueprint_example blueprint="blebox/close_shutters_at_sunset.yaml" %}
 
-### Close the gate when leaving home
+### 离家时关闭大门
 
-It is easy to forget to close the gate when leaving in a hurry. You can use this blueprint to automatically close your gateBox or rollerGate when the last person leaves home.
+匆忙出门时很容易忘记关闭大门。您可以使用此蓝图在最后一个人离开家时自动关闭您的 gateBox 或 rollerGate。
 
 {% blueprint_example blueprint="blebox/close_gate_on_leave.yaml" %}
 
-### Close covers when wind speed is too high
+### 风速过高时关闭卷帘
 
-Strong winds can damage blinds and awnings left open outside. You can use this blueprint to automatically close your covers when the windSensor PRO detects wind speed above a safe threshold.
+强风可能会损坏留在室外打开的百叶窗和遮阳篷。您可以使用此蓝图在 windSensor PRO 检测到风速超过安全阈值时自动关闭您的卷帘。
 
 {% blueprint_example blueprint="blebox/close_covers_on_high_wind.yaml" %}
 
-## Troubleshooting
+## 故障排除
 
-### Device is not discovered automatically
+### 设备未被自动发现
 
-#### Symptom
+#### 症状
 
-The device does not appear in Home Assistant after being connected to the network.
+设备连接到网络后未出现在 Home Assistant 中。
 
-#### Description
+#### 描述
 
-Home Assistant can only discover BleBox devices that are on the same network segment.
+Home Assistant 只能发现位于同一网段的 BleBox 设备。
 
-#### Resolution
+#### 解决方法
 
-1. Confirm that the device is connected to your Wi-Fi network using the wBox app.
-2. Confirm that the device is on the same network segment as your Home Assistant instance. If it is on a different subnet, add it manually by going to {% my integrations title="**Settings** > **Devices & services**" %}, selecting **Add integration**, searching for **BleBox**, and entering the device's IP address.
-3. If the device is on the same network segment but still not discovered, restart Home Assistant.
+1. 使用 wBox 应用确认设备已连接到您的 Wi-Fi 网络。
+2. 确认设备与您的 Home Assistant 实例位于同一网段。如果设备位于不同的子网，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Add integration**，搜索 **BleBox**，并输入设备的 IP 地址来手动添加。
+3. 如果设备位于同一网段但仍未被发现，请重启 Home Assistant。
 
-### Integration shows as unavailable
+### 集成显示为不可用
 
-#### Symptom
+#### 症状
 
-A previously working device shows as unavailable in Home Assistant.
+之前正常工作的设备在 Home Assistant 中显示为不可用。
 
-#### Description
+#### 描述
 
-The device's IP address has likely changed due to a DHCP lease renewal.
+设备的 IP 地址可能因 DHCP 租约续期而发生了变化。
 
-#### Resolution
+#### 解决方法
 
-1. Check the current IP address of the device in your router's DHCP client list or in the wBox app.
-2. To prevent this from happening again, assign a static IP address or a DHCP reservation to the device in your router settings.
-3. If the IP address has changed, remove the existing integration entry and add it again with the new IP address.
+1. 在路由器的 DHCP 客户端列表或 wBox 应用中查看设备当前的 IP 地址。
+2. 为防止再次发生，请在路由器设置中为设备分配静态 IP 地址或 DHCP 保留地址。
+3. 如果 IP 地址已更改，请删除现有的集成条目，并使用新的 IP 地址重新添加。
 
-### tankSensor probe is not configured
+### tankSensor 探头未配置
 
-#### Symptom
+#### 症状
 
-A tankSensor entity shows as unavailable, and a repair named **_Device_: _Sensor_ probe not configured** appears in {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+一个 tankSensor 实体显示为不可用，并且 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中出现名为 **_Device_: _Sensor_ probe not configured** 的修复项。
 
-#### Description
+#### 描述
 
-The device reports that the probe for this sensor is not configured, so it cannot provide a reading. Home Assistant raises one repair for each affected sensor.
+设备报告该传感器的探头未配置，因此无法提供读数。Home Assistant 会为每个受影响的传感器生成一个修复项。
 
-#### Resolution
+#### 解决方法
 
-1. Open the wBox app and go to the settings of your tankSensor.
-2. Configure the probe.
+1. 打开 wBox 应用并进入您的 tankSensor 设置。
+2. 配置探头。
 
-When the probe is configured, the sensor starts reporting readings again and the repair disappears on its own. You don't need to change anything in Home Assistant.
+探头配置完成后，传感器将重新开始报告读数，修复项会自动消失。您无需在 Home Assistant 中进行任何更改。
 
-## Known limitations
+## 已知限制
 
-- Some device settings can only be changed using the wBox app. After changing these settings, reload the affected device by going to {% my integrations title="**Settings** > **Devices & services**" %}, selecting the device, and selecting **Reload**.
-- Some devices are not directly supported as Home Assistant entities and can be integrated using [webhook automations](#generating-the-compatible-webhook-in-home-assistant) instead.
+- 某些设备设置只能通过 wBox 应用更改。更改这些设置后，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择相应设备并选择 **Reload** 来重新加载受影响的设备。
+- 某些设备不能直接作为 Home Assistant 实体支持，可以改用 [webhook 自动化](#generating-the-compatible-webhook-in-home-assistant)进行集成。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required within Home Assistant or on your BleBox devices.
+此集成遵循标准的集成移除流程。在 Home Assistant 或您的 BleBox 设备上无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

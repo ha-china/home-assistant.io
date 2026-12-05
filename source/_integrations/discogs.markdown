@@ -1,45 +1,45 @@
 ---
-description: Instructions on how to set up Discogs sensors within Home Assistant.
+description: 在 Home Assistant 中设置 Discogs 传感器的说明。
 ha_release: 0.61
 ha_domain: discogs
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Discogs** {% term integration %} allows you to see the current amount of records in your [Discogs](https://www.discogs.com) collection.
+**Discogs** {% term integration %} 集成允许您查看 [Discogs](https://www.discogs.com) 收藏中当前唱片数量。
 
-## Prerequisites
+## 前提条件
 
-You need a personal access token from your Discogs account. You can generate one from your profile's [Developer settings](https://www.discogs.com/settings/developers).
+您需要一个来自 Discogs 账户的个人访问令牌。您可以在个人资料的 [开发者设置](https://www.discogs.com/settings/developers) 中生成一个。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Token:
-  description: Your personal access token from the Discogs developer settings.
+  description: 您在 Discogs 开发者设置中的个人访问令牌。
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-This integration creates the following sensors:
+此集成会创建以下传感器：
 
-- **Collection**: The number of records in your collection.
-- **Wantlist**: The number of records in your wantlist.
-- **Random record**: A randomly selected record from your collection, including details such as artist, title, label, catalog number, format, cover image, and release year. A new record is picked on each update.
+- **Collection（收藏）**：您收藏中的唱片数量。
+- **Wantlist（想要列表）**：您想要列表中的唱片数量。
+- **Random record（随机唱片）**：从您的收藏中随机选择的一张唱片，包括艺术家、标题、厂牌、目录编号、格式、封面图片和发行年份等详细信息。每次更新时都会随机挑选一张新唱片。
 
-Every sensor exposes your Discogs username as the `identity` state attribute.
+每个传感器都会将您的 Discogs 用户名作为 `identity` 状态属性公开。
 
-## Data updates
+## 数据更新
 
-The **Discogs** integration {% term polling polls %} the Discogs API every 10 minutes.
+**Discogs** 集成每 10 分钟{% term polling polls %}一次 Discogs API。
 
-## YAML configuration
+## YAML 配置
 
-Configuring Discogs through YAML is deprecated. If you have an existing `discogs` entry in your {% term "`configuration.yaml`" %} file, Home Assistant imports it into a config entry automatically, using its `token` and `name` values. `monitored_conditions` isn't used during import, and the import always creates all three sensors listed above. The `name` value becomes the title of the imported config entry rather than an entity name prefix. YAML support for this integration is removed in a future Home Assistant release, so after the import, remove the `discogs` block from your `configuration.yaml` file.
+不推荐再通过 YAML 配置 Discogs。如果您的 {% term "`configuration.yaml`" %} 文件中已有 `discogs` 条目，Home Assistant 会使用其 `token` 和 `name` 值自动将其导入为配置条目。导入过程中不会使用 `monitored_conditions`，并且导入始终会创建上述列出的全部三个传感器。`name` 值将成为导入的配置条目的标题，而不是实体名称前缀。此集成的 YAML 支持将在未来的 Home Assistant 版本中移除，因此在导入后，请从您的 `configuration.yaml` 文件中删除 `discogs` 配置块。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

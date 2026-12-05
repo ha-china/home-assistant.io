@@ -1,122 +1,122 @@
 ---
-description: Ubiquiti UISP airOS integration.
+description: Ubiquiti UISP airOS 集成。
 ha_release: 2025.8
 ha_domain: airos
 ---
 
-Ubiquiti <abbr title="Ubiquity Internet Service Provider">UISP</abbr>-range of [wireless](https://techspecs.ui.com/uisp/wireless) products offer a comprehensive suite of devices specifically designed for interconnecting various locations. As long as these airOS devices can 'see' each other without any (or limited) obstructions like buildings or trees, a stable and high-bandwidth "beam" can be established. Even their most cost-effective devices can achieve up to 450 Mbps real TCP/IP throughput and maintain reliable links up 10km range!
+Ubiquiti <abbr title="Ubiquity Internet Service Provider">UISP</abbr> 系列的[无线](https://techspecs.ui.com/uisp/wireless)产品提供了一套全面的设备，专门用于互连不同的地点。只要这些 airOS 设备之间能够相互“看到”，且中间没有（或仅有少量）建筑物或树木等障碍物，就可以建立稳定、高带宽的“波束”。即使是他们最具性价比的设备，也能实现高达 450 Mbps 的真实 TCP/IP 吞吐量，并在长达 10 公里的范围内保持可靠的链路！
 
-A common use-case is establishing wireless <abbr title="Point-to-Point">PtP</abbr> or <abbr title="Point-to-Multi-Point">PtMP</abbr> links between buildings, remote sites, neighbours or even your shed. This is highly advantageous when traditional fiber-optic or copper network cabling is either impractical or the distance is too far for copper cabling. With <abbr title="Line-of-sight">LoS</abbr> between airOS devices, a stable and high-bandwidth "beam" can be established, eliminating any need for additional infrastructure. This can be an improvement over extending your WiFi coverage using meshing of Access Points, as meshing potentially reduces the capacity and performance of your WiFi network.
+一个常见的用例是在建筑物、远程站点、邻居之间，甚至您的小屋之间建立无线 <abbr title="Point-to-Point">PtP</abbr>（点对点）或 <abbr title="Point-to-Multi-Point">PtMP</abbr>（点对多点）链路。当传统的光纤或铜缆网络布线不切实际，或者距离对铜缆来说太远时，这具有极大的优势。只要 airOS 设备之间存在<abbr title="Line-of-sight">LoS</abbr>（视距），就可以建立稳定、高带宽的“波束”，无需任何额外的基础设施。相比通过接入点（Access Point）网状组网来扩展 WiFi 覆盖范围，这可能是一种改进，因为网状组网可能会降低您 WiFi 网络的容量和性能。
 
-There is currently support for the following platforms within Home Assistant:
+Home Assistant 目前支持以下平台：
 
-- [Binary sensor](#binary-sensor)
-- [Button](#button)
-- [Sensor](#sensor)
-- [Update](#update)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [传感器](#sensor)
+- [更新](#update)
 
-This integration allows users to pull network metrics and statuses directly into their Home Assistant dashboards, enabling advanced automation, notifications, and comprehensive network oversight within their smart home ecosystem.
+此集成允许用户将网络指标和状态直接拉取到他们的 Home Assistant 仪表盘中，从而在智能家居生态系统中实现高级自动化、通知以及全面的网络监控。
 
 {% note %}
-Ubiquiti UISP products cannot be managed from their popular [UniFi](/integrations/unifi/) software. They are typically configured using a web browser, the UISP Mobile App, or the UISP platform (either Cloud or [Self-Hosted](https://help.uisp.com/hc/en-us/articles/22591008678039-UISP-First-Time-Setup-Installation).
+Ubiquiti UISP 产品无法通过其广受欢迎的 [UniFi](/integrations/unifi/) 软件进行管理。它们通常使用网页浏览器、UISP 移动应用或 UISP 平台（云端或[自托管](https://help.uisp.com/hc/en-us/articles/22591008678039-UISP-First-Time-Setup-Installation)）进行配置。
 {% endnote %}
 
-## Prerequisites
+## 前提条件
 
-This integration only supports devices running airOS 6 or 8 and already configured using your browser or the UISP app.
+此集成仅支持运行 airOS 6 或 8，并且已经使用浏览器或 UISP 应用配置过的设备。
 
 {% include integrations/config_flow.md %}
 
-## Supported devices
+## 支持的设备
 
-While there is no known limitation to which devices running airOS firmware versions 6 or 8 are supported, success has been reported on the devices listed below.
+虽然对于支持哪些运行 airOS 固件版本 6 或 8 的设备没有已知限制，但以下列出的设备已有成功使用的报告。
 
-Do you have a device that works? We’d love to hear [your experience](#feedback_section) so we can add it to this list!
+您有可以正常使用的设备吗？我们非常乐意听取[您的使用体验](#feedback_section)，以便将其添加到此列表中！
 
-### airOS firmware 6
+### airOS 固件 6
 
 - NanoStation M5 (NSM5)
 - NanoStation M5 loco (LocoM5)
 
-### airOS firmware 8
+### airOS 固件 8
 
 - LiteAP GPS (LAP-GPS)
 - LiteBeam 5AC (LBE-5AC-GEN2)
 - NanoBeam 5AC (NBE-5AC-Gen2)
 - NanoStation 5AC Loco (Loco5AC)
-- PowerBeam 5AC: 620 (PBE-5AC-620) and Gen2 (PBE-5AC-Gen2)
+- PowerBeam 5AC：620 (PBE-5AC-620) 和 Gen2 (PBE-5AC-Gen2)
 
 
-## Operating roles
+## 运行角色
 
-Depending on the device's placement, it will be configured as either an 'Access Point' (AP) acting as the central device or a 'Station' connecting as a client. An AP can have multiple stations connected to it, whereas a station typically connects to only a single AP.
+根据设备的放置位置，它将被配置为作为中心设备的“接入点”（AP），或作为客户端连接的“工作站”（Station）。一个 AP 可以连接多个工作站，而一个工作站通常只连接到一个 AP。
 
-For stations in particular, they can operate in either a 'Bridge' or 'Router' role:
+特别是对于工作站，它们可以以“桥接”（Bridge）或“路由”（Router）角色运行：
 
-- In 'Bridge' mode, the default and most common configuration
+- 在“桥接”模式下，这是默认且最常见的配置
 
-  - The airOS device simply bridges the wireless and wired connections. In simplistic terms, it functions as a transparent network cable, making it invisible to the devices on both the station and <abbr title="Access Point">AP</abbr> sides.
-  - This mode is ideal for extending a network's reach without introducing new subnets or managing additional routing.
+  - airOS 设备只是桥接无线和有线连接。简单来说，它就像一根透明的网线，对工作站和 <abbr title="Access Point">AP</abbr> 两侧的设备都是不可见的。
+  - 此模式非常适合扩展网络的覆盖范围，而无需引入新的子网或管理额外的路由。
 
-- In 'Router' mode, the airOS device
+- 在“路由”模式下，airOS 设备
 
-  - Acts as a small router, performing <abbr title="Network Address Translation">NAT</abbr> as well as providing <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> services for devices connected to its <abbr title="Local Area Network">LAN</abbr> port.
-  - Can also be configured as a <abbr title="Point-to-Point Protocol over Ethernet">PPPoE</abbr> client, authenticating with a central <abbr title="Point-to-Point Protocol over Ethernet">PPPoE</abbr> server to receive its IP address, gateway, and other network settings.
+  - 充当一个小型路由器，执行 <abbr title="Network Address Translation">NAT</abbr>（网络地址转换），并为连接到其 <abbr title="Local Area Network">LAN</abbr>（局域网）端口的设备提供 <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> 服务。
+  - 还可以配置为 <abbr title="Point-to-Point Protocol over Ethernet">PPPoE</abbr> 客户端，通过中央 <abbr title="Point-to-Point Protocol over Ethernet">PPPoE</abbr> 服务器进行身份验证，以获取其 IP 地址、网关和其他网络设置。
 
-The choice between Bridge and Router mode depends on the network architecture and whether the device is intended to extend an existing network (Bridge) or create a new subnet (Router).
+在桥接模式和路由模式之间进行选择取决于网络架构，以及该设备是用于扩展现有网络（桥接）还是创建新的子网（路由）。
 
-## Button
+## 按钮
 
-### Reboot
+### 重启
 
-[Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity), can be enabled to provide a button to reboot the device.
+[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以启用以提供一个重启设备的按钮。
 
-## Sensor
+## 传感器
 
-### Network Role
+### 网络角色
 
-Indicates the role of the device in your network, either 'bridge' or 'router' (see [operating roles](#operating-roles) for more information.
+指示设备在您网络中的角色，即“bridge”（桥接）或“router”（路由）（更多信息请参阅[运行角色](#operating-roles)）。
 
-### Wireless Frequency
+### 无线频率
 
-The base frequency set for this device.
+为此设备设置的基础频率。
 
-### Wireless SSID
+### 无线 SSID
 
-The <abbr title="Service Set Identifier">SSID</abbr> (that is, the wireless network name) used by this device.
+此设备使用的 <abbr title="Service Set Identifier">SSID</abbr>（即无线网络名称）。
 
-### Download capacity & Upload capacity
+### 下载容量与上传容量
 
-Indicates the estimated maximum link capacity (bandwidth) for download and upload between devices.
+指示设备之间下载和上传的估计最大链路容量（带宽）。
 
-### Throughput receive and throughput transmit.
+### 接收吞吐量与发送吞吐量。
 
-These sensors show the actual data transfer rate (receive and transmit) for this device.
+这些传感器显示此设备的实际数据传输速率（接收和发送）。
 
-### Antenna gain
+### 天线增益
 
-Performance in <abbr title="decibels">dB</abbr> for the device antenna. See [Gain](https://en.wikipedia.org/wiki/Gain_(antenna)) on Wikipedia.
+设备天线的性能，单位为 <abbr title="decibels">dB</abbr>（分贝）。请参阅 Wikipedia 上的 [Gain](https://en.wikipedia.org/wiki/Gain_(antenna))。
 
-## Update
+## 更新
 
-Firmware updates are supported for devices running firmware v8. A link to the release notes is provided, and we strongly recommend reviewing them to avoid unforeseen consequences. Starting an update from Home Assistant will download the available firmware and begin installation on the device.
+支持为运行固件 v8 的设备进行固件更新。会提供指向发行说明的链接，我们强烈建议您查阅这些说明，以避免出现不可预见的后果。从 Home Assistant 启动更新将下载可用的固件并开始在设备上安装。
 
 {% important %}
-Updating firmware will interrupt connectivity. Always review the release notes to confirm compatibility and follow any upgrade order that Ubiquiti recommends for your local and remote devices.
-Update the correct side first to avoid losing access to a remote device, especially when it is physically far away or difficult to troubleshoot on-site.
+更新固件会中断连接。请务必查阅发行说明以确认兼容性，并遵循 Ubiquiti 为您的本地和远程设备推荐的任何升级顺序。
+请先更新正确的一侧，以避免失去对远程设备的访问权限，尤其是当它在物理上距离很远或难以现场排查时。
 {% endimportant %}
 
-## Data updates
+## 数据更新
 
-Device data is polled every 60 seconds. Firmware availability is checked once per day.
+设备数据每 60 秒轮询一次。固件可用性每天检查一次。
 
-## Examples
+## 示例
 
-### Detect link degradation
+### 检测链路劣化
 
-As both stations need to maintain <abbr title="Line-of-Sight">LoS</abbr> between each other, the greater their distance, the more likely something will occasionally obstruct the path. A construction site crane might be in the way, or your local window cleaners might have slightly tapped your Access Point, causing its antenna to become misaligned. While the link might still be operational, it will definitely not be providing the capacity it had before. This automation example will notify you of an unexpected change in your link's capacity bandwidth.
+由于两个工作站之间需要保持<abbr title="Line-of-Sight">LoS</abbr>（视距），它们之间的距离越远，路径偶尔被遮挡的可能性就越大。建筑工地的起重机可能会挡住路径，或者您当地的窗户清洁工可能轻微碰到了您的接入点，导致其天线错位。虽然链路可能仍在运行，但它肯定无法提供之前的容量。此自动化示例将在您链路的容量带宽发生意外变化时通知您。
 
-This automation triggers when either the download or upload capacity reported by your NanoStation drops significantly below its expected performance level.
+当您的 NanoStation 报告的下载或上传容量显著低于其预期性能水平时，此自动化将被触发。
 
 ```yaml
 automation:
@@ -141,35 +141,35 @@ automation:
         entity_id: notify.notifier
 ```
 
-The above currently caters for a 25% degradation of 450 Mbit/s. If you want to consider your actual capacity in a dynamic approach, we suggest looking into the [Statistics](/integrations/statistics/) integration.
+上面的示例目前针对的是 450 Mbit/s 的 25% 劣化。如果您想以动态方式考虑实际容量，我们建议研究 [Statistics](/integrations/statistics/) 集成。
 
-## Troubleshooting
+## 故障排除
 
-### Accessing the local device
+### 访问本地设备
 
-If you need to configure the device directly, you can find the link to your device by:
+如果您需要直接配置设备，可以通过以下方式找到您设备的链接：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration and device.
-2. On the device entry, select the link provided for the configuration URL (usually found next to the {% icon "mdi:dots-vertical" %} icon).
-3. Follow the instructions on your device's web interface or consult the [airOS 8 Manual (PDF)](https://dl.ubnt.com/guides/airOS/airOS_UG_V80.pdf).
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择您的集成和设备。
+2. 在设备条目上，选择为配置 URL 提供的链接（通常位于 {% icon "mdi:dots-vertical" %} 图标旁边）。
+3. 按照设备网页界面上的说明操作，或查阅 [airOS 8 手册 (PDF)](https://dl.ubnt.com/guides/airOS/airOS_UG_V80.pdf)。
 
-### Adjusting the update interval
+### 调整更新间隔
 
-The [default interval](#data-updates) is considered best practice. Updating too frequently may induce considerable load on your bridge(s) resulting in unexpected results or missing data.
+[默认间隔](#data-updates)被认为是最佳实践。更新过于频繁可能会给您的桥接设备带来相当大的负载，导致意外结果或数据缺失。
 
 {% include common-tasks/define_custom_polling.md %}
 
-### Diagnostic data
+### 诊断数据
 
-If you need to create an issue to report a bug or want to inspect diagnostic data, use the below method to retrieve diagnostics:
+如果您需要创建 issue 来报告错误，或者想要检查诊断数据，请使用以下方法检索诊断信息：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, and select your integration and device.
-2. On the integration entry, select the {% icon "mdi:dots-vertical" %}.
-   - Then, select **Download diagnostics** and a JSON file will be downloaded.
-3. You can inspect the downloaded file or, when requested, upload it to your issue report.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择您的集成和设备。
+2. 在集成条目上，选择 {% icon "mdi:dots-vertical" %}。
+   - 然后，选择 **Download diagnostics**（下载诊断数据），将会下载一个 JSON 文件。
+3. 您可以检查下载的文件，或者在需要时将其上传到您的 issue 报告中。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required within Home Assistant or on your devices running airOS.
+此集成遵循标准的集成移除流程。在 Home Assistant 或运行 airOS 的设备上无需任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

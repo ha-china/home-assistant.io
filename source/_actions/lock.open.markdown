@@ -1,40 +1,40 @@
 ---
-title: "Open lock"
+title: "打开锁"
 action: lock.open
 domain: lock
-description: "Unlatches one or more locks that support opening."
+description: "打开一个或多个支持开门的锁的锁舌。"
 related_actions:
   - lock.unlock
 ---
 
-The **Open lock** action lets you unlatch a supported lock from an automation or script. Use it when you want Home Assistant to open a door for a short, specific moment, like letting someone in after you verify who is there.
+**打开锁**（Open lock）动作可让您在自动化或脚本中打开受支持的锁的锁舌。当您希望 Home Assistant 在短暂、特定的时刻打开门时可以使用它，例如在确认来访者身份后放行。
 
-The difference between **Open lock** and [Unlock lock](/actions/lock.unlock/) is that **Open lock** unlatches the door on locks that support that feature, while **Unlock lock** only changes the lock to the unlocked state. If you want the door ready to push open right away, use **Open lock**. If you only want to unlock the door, use [Unlock lock](/actions/lock.unlock/).
+**打开锁**与[解锁锁](/actions/lock.unlock/)的区别在于：**打开锁**会在支持该功能的锁上打开门锁舌，而**解锁锁**只是将锁切换到已解锁状态。如果您希望门立即可推开，请使用**打开锁**。如果您只想解锁门，请使用[解锁锁](/actions/lock.unlock/)。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your lock is in, like your front door or garage entry. You can also select a floor, a device, a specific entity, or a label.
-6. From the actions shown for that target, select **Open lock**.
-7. _Optional_: Enter **Code** if your lock requires one.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择您的锁所在的区域，例如您的前门或车库入口。您也可以选择楼层、设备、特定实体或标签。
+6. 从该目标显示的动作中，选择**打开锁**。
+7. _可选_：如果您的锁需要密码，请输入**密码**。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Code:
-  description: The code to use when opening the lock, if your lock requires one.
+  description: 打开锁时使用的密码（如果您的锁需要密码）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lock.open`. A basic example looks like this:
+在 YAML 中，此动作写作 `lock.open`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,9 +43,9 @@ action: |
     entity_id: lock.front_door
 {% endexample %}
 
-This unlatches `lock.front_door`.
+这会打开 `lock.front_door` 的锁舌。
 
-If your lock requires a code, include it in the `data` section:
+如果您的锁需要密码，请将其包含在 `data` 部分：
 
 {% example %}
 action: |
@@ -56,39 +56,39 @@ action: |
     code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The code to use when opening the lock, if your lock requires one.
+    打开锁时使用的密码（如果您的锁需要密码）。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action is available only for locks that support opening or unlatching.
-- Some locks require a code, and others do not.
-- A lock may already have a default code configured by its integration.
+- 此动作仅适用于支持开门或打开锁舌的锁。
+- 有些锁需要密码，有些则不需要。
+- 锁可能已由其集成配置了默认密码。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: open the front gate when you arrive home
+### 自动化：到家时打开前门
 
-If you have a lockable gate that supports opening, Home Assistant can unlatch it when you arrive. This automation opens the front gate when your person entity changes to home.
+如果您有一个支持开门的可上锁大门，Home Assistant 可以在您到达时打开它。此自动化会在您的人员实体变为“在家”时打开前门。
 
-- **Trigger**: State changed
-  - **Entity**: Alex person
-  - **To**: Home
-- **Action**: Open lock
-  - **Target**: Front gate lock
+- **触发器**：状态改变
+  - **实体**：Alex person
+  - **变为**：Home
+- **动作**：打开锁
+  - **目标**：前门锁
 
-{% details "YAML example for opening the front gate on arrival" %}
+{% details "到家时打开前门的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -105,17 +105,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: open the building door after a button press
+### 自动化：按下按钮后打开楼门
 
-If you use a user-created {% term helper %} to expose a dashboard button, you can use that helper to open a supported door. This automation opens the building door when the helper is turned on. Create the helper separately before using this example.
+如果您使用用户创建的 {% term helper %} 来提供仪表盘按钮，则可以使用该辅助元素（helper）打开受支持的门。此自动化会在该辅助元素被打开时打开楼门。使用此示例前，请先单独创建该辅助元素。
 
-- **Trigger**: State changed
-  - **Entity**: Open building door helper
-  - **To**: On
-- **Action**: Open lock
-  - **Target**: Building door lock
+- **触发器**：状态改变
+  - **实体**：Open building door helper
+  - **变为**：On
+- **动作**：打开锁
+  - **目标**：楼门锁
 
-{% details "YAML example for opening a door from a helper" %}
+{% details "通过辅助元素开门的 YAML 示例" %}
 
 {% example %}
 automation: |

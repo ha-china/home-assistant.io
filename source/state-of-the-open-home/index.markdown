@@ -2,19 +2,19 @@
 title: State of the Open Home 2021
 show_title: false
 feedback: false
-description: December 11, 2021 we will host the State of the Open Home.
+description: 2021 年 12 月 11 日，我们将举办 State of the Open Home。
 og_image: /images/state-of-the-open-home/social.png
 ---
 
 <lite-youtube videoid="6ZMXE5PXPqU" videotitle="State of the Open Home 2021" videoStartAt="290" posterquality="maxresdefault"></lite-youtube>
 
-The State of the Open Home took place on December 11, 2021. Watch the recording of the event above. The following blog posts have been published based on State of the Open Home presentations:
+State of the Open Home 已于 2021 年 12 月 11 日举行。请在上方观看活动录像。以下博客文章基于 State of the Open Home 的演讲内容发布：
 
-- [Energy management research using Home Assistant](/blog/2021/12/28/northeastern-university-home-energy-management/)
-- [Multi-server support in iOS 2021.12](/blog/2021/12/18/ios-multi-server/)
-- [Android 2021.12: Wear OS Beta!](/blog/2021/12/20/android-december-2021-release/)
-- [Demo: Genie, privacy-preserving virtual assistant by Stanford](/blog/2021/12/21/stanford-genie/)
-- [The Open Home](/blog/2021/12/23/the-open-home/)
+- [使用 Home Assistant 进行的能源管理研究](/blog/2021/12/28/northeastern-university-home-energy-management/)
+- [iOS 2021.12 中的多服务器支持](/blog/2021/12/18/ios-multi-server/)
+- [Android 2021.12：Wear OS Beta！](/blog/2021/12/20/android-december-2021-release/)
+- [演示：Genie，斯坦福大学推出的隐私保护虚拟助手](/blog/2021/12/21/stanford-genie/)
+- [开放之家（The Open Home）](/blog/2021/12/23/the-open-home/)
 
 <!--
 ![Banner State of the Open Home](/images/state-of-the-open-home/promo.png)
@@ -22,6 +22,6 @@ The State of the Open Home took place on December 11, 2021. Watch the recording 
 
 ---
 
-For over 8 years we've been working on the open home. We envision the open home as one where you are in control of the technology, your data and who can access it. At the State of the Open Home 2021 we will present on the progress we made this year in making the Open Home a viable choice for everyone.
+八年多来，我们一直致力于打造开放之家（open home）。我们设想的开放之家是：由你掌控技术、你的数据以及谁可以访问它们。在 State of the Open Home 2021 上，我们将介绍今年在让开放之家成为每个人的可行选择方面所取得的进展。
 
-The event is hosted by Nabu Casa, Home Assistant & ESPHome and we'll be joined by our friends from WLED, Z-Wave JS, Stanford's OVAL lab and Northeastern University to talk about our work on making this vision a reality.
+本次活动由 Nabu Casa、Home Assistant 和 ESPHome 主办，WLED、Z-Wave JS、斯坦福大学 OVAL 实验室和东北大学的朋友们也将加入我们，共同探讨我们为实现这一愿景所做的工作。

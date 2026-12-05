@@ -1,42 +1,42 @@
 ---
-title: "Submit movie request"
+title: "提交电影请求"
 action: ombi.submit_movie_request
 domain: ombi
-description: "Searches for a movie and requests the first result in Ombi."
+description: "在 Ombi 中搜索电影并请求第一个结果。"
 related_actions:
   - ombi.submit_music_request
   - ombi.submit_tv_request
 ---
 
-The **Ombi: Submit movie request** action searches your Ombi instance for a movie by name and submits a request for the first matching result.
+**Ombi: 提交电影请求**动作会按名称在您的 Ombi 实例中搜索电影，并为第一个匹配结果提交请求。
 
-This is handy when you want to request a film without opening the Ombi interface, for example from a voice assistant or a dashboard button.
+当您想在不打开 Ombi 界面的情况下请求一部电影时，这非常方便，例如通过语音助手或仪表盘按钮。
 
 {% include actions/ui_header.md %}
 
-To submit a movie request from an automation or a script:
+要从自动化或脚本中提交电影请求：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Ombi: Submit movie request**.
-6. Enter the **Name** of the movie to search for.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Ombi: 提交电影请求**。
+6. 输入要搜索的电影 **名称**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Name:
-  description: The movie to search for.
+  description: 要搜索的电影。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ombi.submit_movie_request`. A basic example looks like this:
+在 YAML 中，此动作写作 `ombi.submit_movie_request`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,14 +45,14 @@ action: |
     name: "Beverly Hills Cop"
 {% endexample %}
 
-This searches Ombi for the movie and requests the first matching result.
+这会在 Ombi 中搜索该电影并请求第一个匹配结果。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
   description: >
-    The movie to search for.
+    要搜索的电影。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -61,13 +61,13 @@ name:
 
 {% include actions/more_examples.md %}
 
-### Automation: request a movie when you tap a button
+### 自动化：点击按钮时请求一部电影
 
-When you press a dashboard button, request a specific movie in Ombi.
+当您按下仪表盘按钮时，在 Ombi 中请求一部特定的电影。
 
-- **Trigger**: State changed
-  - **Entity**: Movie request helper
-- **Action**: Ombi: Submit movie request
+- **触发器**：状态改变
+  - **实体**：电影请求辅助元素
+- **动作**：Ombi: 提交电影请求
 
 {% details "YAML example for requesting a movie from a button" %}
 

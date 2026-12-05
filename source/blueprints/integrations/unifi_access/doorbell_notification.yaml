@@ -1,8 +1,7 @@
 blueprint:
-  name: UniFi Access doorbell notification
+  name: UniFi Access 门铃通知
   description: >
-    Send a notification to your phone when someone rings
-    a UniFi Access doorbell.
+    当有人按响 UniFi Access 门铃时，向你的手机发送通知。
   domain: automation
   author: RaHehl
   homeassistant:
@@ -10,9 +9,9 @@ blueprint:
 
   input:
     doorbell_entity:
-      name: Doorbell
+      name: 门铃
       description: >
-        The UniFi Access doorbell event entity to monitor.
+        要监控的 UniFi Access 门铃事件实体。
       selector:
         entity:
           filter:
@@ -21,10 +20,9 @@ blueprint:
               device_class: doorbell
 
     actions:
-      name: Actions
+      name: 动作
       description: >
-        The actions to run when the doorbell rings (for
-        example, send a notification or turn on a light).
+        门铃响时要执行的动作（例如，发送通知或打开灯）。
       default: []
       selector:
         action:

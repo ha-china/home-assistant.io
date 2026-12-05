@@ -1,43 +1,43 @@
 ---
-title: "Get process by ID"
+title: "按 ID 获取进程"
 action: system_bridge.get_process_by_id
 domain: system_bridge
 response: required
-description: "Gets a running process from a System Bridge server by its process ID."
+description: "按进程 ID 从 System Bridge 服务器获取正在运行的进程。"
 related_actions:
   - system_bridge.get_processes_by_name
 ---
 
-The **System Bridge: Get process by ID** action returns a single running process from a System Bridge server, looked up by its process ID (PID).
+**System Bridge: 按 ID 获取进程** 动作会按进程 ID (PID) 查找，从 System Bridge 服务器返回单个正在运行的进程。
 
 {% include actions/ui_header.md %}
 
-To get a process by its ID from an automation or a script:
+要从自动化或脚本中按 ID 获取进程：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **System Bridge: Get process by ID**.
-6. Select the **Bridge** server and enter the process **ID**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create** 以开始创建新的自动化或脚本。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **System Bridge: 按 ID 获取进程**。
+6. 选择 **Bridge** 服务器并输入进程 **ID**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you select the System Bridge server through the **Bridge** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在界面中，你通过 **Bridge** 字段选择 System Bridge 服务器，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Bridge:
-  description: The System Bridge server to talk to.
+  description: 要与之通信的 System Bridge 服务器。
   required: true
 ID:
-  description: The ID of the process to get.
+  description: 要获取的进程的 ID。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_bridge.get_process_by_id`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作称为 `system_bridge.get_process_by_id`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -48,36 +48,36 @@ action: |
   response_variable: process
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 bridge:
-  description: The device ID of the System Bridge server to talk to.
+  description: 要与之通信的 System Bridge 服务器的设备 ID。
   required: true
   type: string
 id:
-  description: The ID of the process to get.
+  description: 要获取的进程的 ID。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response describes the matching process and includes the following fields:
+响应描述匹配的进程，并包含以下字段：
 
-- `id`: The process ID (PID).
-- `name`: The name of the process.
-- `cpu_usage`: The percentage of CPU the process is using.
-- `memory_usage`: The percentage of memory the process is using.
-- `created`: The time the process was created, as a Unix timestamp.
-- `path`: The path to the executable on the server.
-- `status`: The current status of the process, such as `running`.
-- `username`: The user the process is running as.
-- `working_directory`: The working directory of the process, if available.
+- `id`：进程 ID (PID)。
+- `name`：进程的名称。
+- `cpu_usage`：进程正在使用的 CPU 百分比。
+- `memory_usage`：进程正在使用的内存百分比。
+- `created`：进程创建的时间，以 Unix 时间戳表示。
+- `path`：服务器上可执行文件的路径。
+- `status`：进程的当前状态，例如 `running`。
+- `username`：运行该进程的用户。
+- `working_directory`：进程的工作目录（如果可用）。
 
-An example of the response looks like this:
+响应示例如下：
 
 ```yaml
 id: 17752

@@ -1,39 +1,39 @@
 ---
-title: "Update primary filtration settings"
+title: "更新主过滤设置"
 action: smarttub.set_primary_filtration
 domain: smarttub
-description: "Updates the primary filtration cycle settings on a hot tub."
+description: "更新按摩浴缸上的主过滤循环设置。"
 ---
 
-Use this action to update the primary filtration cycle settings on your hot tub. You can set how long the cycle runs and when it starts.
+使用此动作更新按摩浴缸上的主过滤循环设置。您可以设置循环运行的时长以及开始时间。
 
 {% include actions/ui_header.md %}
 
-To update the primary filtration settings from an automation or a script:
+要从自动化或脚本中更新主过滤设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SmartTub: Update primary filtration settings**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your hot tub's primary filtration cycle sensor.
-7. Optionally, set a **Duration** and a **Start hour**.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **SmartTub: Update primary filtration settings**。
+6. 选择您要控制的内容。在 **By target** 下（参见[目标（Targets）](#targets)），选择您按摩浴缸的主过滤循环传感器。
+7. 可选：设置 **Duration** 和 **Start hour**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the primary filtration cycle runs, in hours. Must be between 1 and 24. Defaults to 8.
+  description: 主过滤循环运行的时长，以小时为单位。必须在 1 到 24 之间。默认为 8。
   required: false
 Start hour:
-  description: The hour of the day at which the primary filtration cycle begins, from 0 (midnight) to 23. Defaults to 0.
+  description: 主过滤循环开始的时间（一天中的小时），从 0（午夜）到 23。默认为 0。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `smarttub.set_primary_filtration`. A basic example looks like this:
+在 YAML 中，此动作引用为 `smarttub.set_primary_filtration`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,22 +45,20 @@ action: |
     start_hour: 2
 {% endexample %}
 
-This sets the primary filtration cycle to run for four hours, starting at 02:00.
+这会将主过滤循环设置为运行四小时，从 02:00 开始。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
   description: >
-    How long the primary filtration cycle runs, in hours. Must be between 1
-    and 24.
+    主过滤循环运行的时长，以小时为单位。必须在 1 到 24 之间。
   required: false
   type: integer
   default: 8
 start_hour:
   description: >
-    The hour of the day at which the primary filtration cycle begins, from 0
-    (midnight) to 23.
+    主过滤循环开始的时间（一天中的小时），从 0（午夜）到 23。
   required: false
   type: integer
   default: 0
@@ -72,9 +70,9 @@ start_hour:
 
 {% include actions/more_examples.md %}
 
-### Script: schedule filtration for off-peak hours
+### 脚本：在非高峰时段安排过滤
 
-Run this script to set the primary filtration cycle to run overnight, when electricity is often cheaper.
+运行此脚本可将主过滤循环设置为在夜间运行，此时电费通常更便宜。
 
 {% details "YAML example for scheduling filtration overnight" %}
 

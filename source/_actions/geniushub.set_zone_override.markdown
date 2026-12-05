@@ -1,46 +1,46 @@
 ---
-title: "Set zone override"
+title: "设置区域覆盖"
 action: geniushub.set_zone_override
 domain: geniushub
-description: "Overrides the setpoint of a Genius Hub zone for a set duration."
+description: "在设定的时长内覆盖 Genius Hub 区域的设定点。"
 related_actions:
   - geniushub.set_zone_mode
   - geniushub.set_switch_override
 ---
 
-Use this action to override the setpoint of a Genius Hub zone for a set duration, up to 24 hours. After the duration passes, the zone returns to its scheduled behavior.
+使用此动作可以在设定的时长内（最长 24 小时）覆盖 Genius Hub 区域的设定点。时长结束后，区域将恢复其计划的行为。
 
 {% include actions/ui_header.md %}
 
-To override a zone setpoint from an automation or a script:
+要在自动化或脚本中覆盖区域设定点：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Genius Hub: Set zone override**.
-6. Select the **Entity** for the zone, set the **Temperature**, and optionally set a **Duration**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Genius Hub: Set zone override**。
+6. 选择该区域的 **Entity**，设置 **Temperature**，并可选择设置 **Duration**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. The zone is selected through the **Entity** option instead.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。区域改为通过 **Entity** 选项进行选择。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The climate entity of the zone you want to override.
+  description: 您想要覆盖的区域的气候（climate）实体。
   required: true
 Temperature:
-  description: The setpoint temperature to override the zone to.
+  description: 要将区域覆盖到的设定点温度。
   required: true
 Duration:
-  description: How long the override stays active, between 5 minutes and 24 hours. If you leave this empty, the override lasts 1 hour.
+  description: 覆盖保持生效的时长，介于 5 分钟到 24 小时之间。如果留空，覆盖将持续 1 小时。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `geniushub.set_zone_override`. A basic example looks like this:
+在 YAML 中，此动作写作 `geniushub.set_zone_override`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,26 +52,26 @@ action: |
       minutes: 135
 {% endexample %}
 
-This overrides the `climate.kitchen` zone to 20° for 2 hours and 15 minutes.
+这会将 `climate.kitchen` 区域覆盖为 20°，持续 2 小时 15 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The climate entity of the zone you want to override.
+  description: 您想要覆盖的区域的气候（climate）实体。
   required: true
   type: string
 temperature:
-  description: The setpoint temperature to override the zone to, between 4 and 28.
+  description: 要将区域覆盖到的设定点温度，介于 4 到 28 之间。
   required: true
   type: float
 duration:
-  description: "How long the override stays active, given as a time mapping such as `minutes: 135`. The value must be between 5 minutes and 24 hours. If you omit it, the override lasts 1 hour."
+  description: "覆盖保持生效的时长，以时间映射的形式给出，例如 `minutes: 135`。该值必须介于 5 分钟到 24 小时之间。如果省略，覆盖将持续 1 小时。"
   required: false
   type: map
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标。
 
 {% include actions/try_it.md %}
 

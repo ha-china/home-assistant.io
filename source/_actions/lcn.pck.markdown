@@ -2,43 +2,43 @@
 title: "PCK"
 action: lcn.pck
 domain: lcn
-description: "Sends an arbitrary PCK command."
+description: "发送任意 PCK 命令。"
 related_actions:
   - lcn.output_abs
   - lcn.relays
   - lcn.send_keys
 ---
 
-This action sends an arbitrary PCK command to an LCN module. Use it to send commands that are not covered by the other LCN actions. You only specify the command part of the PCK command, without the address header.
+此动作（action）向 LCN 模块发送任意 PCK 命令。使用它来发送其他 LCN 动作未涵盖的命令。您只需指定 PCK 命令的命令部分，无需包含地址头。
 
 {% include actions/ui_header.md %}
 
-To send a PCK command from an automation or a script:
+要从自动化（automation）或脚本（script）发送 PCK 命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: PCK**.
-6. Select the LCN module or group in the **Device** field and enter the command in the **PCK** field.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LCN: PCK**。
+6. 在 **Device** 字段中选择 LCN 模块或组，并在 **PCK** 字段中输入命令。
+7. 选择 **Save**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标。您需要通过 **Device** 字段来选择 LCN 模块或组。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 接收命令的 LCN 模块或组。
   required: true
 PCK:
-  description: The PCK command, without the address header.
+  description: PCK 命令，不含地址头。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.pck`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lcn.pck`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,19 +48,19 @@ action: |
     pck: PIN4
 {% endexample %}
 
-This sends the PCK command `PIN4` to the selected module.
+这会向所选模块发送 PCK 命令 `PIN4`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或组的设备（device）ID。
   required: true
   type: string
 pck:
   description: >
-    The PCK command, without the address header.
+    PCK 命令，不含地址头。
   required: true
   type: string
 {% endoptions_yaml %}

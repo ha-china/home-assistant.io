@@ -1,37 +1,37 @@
 ---
-title: "Turn on script"
+title: "打开脚本"
 action: script.turn_on
 domain: script
-description: "Runs the sequence of actions defined in a script."
+description: "运行脚本中定义的一系列动作。"
 related_actions:
   - script.turn_off
   - script.toggle
   - script.reload
 ---
 
-Use this action to start a script. The script runs the sequence of actions you defined for it.
+使用此动作来启动脚本。脚本会运行为其定义的一系列动作。
 
-Whatever starts the script does not wait for it to finish. The script is started in the background, and the automation or script that started it continues right away. If you want to wait for the script to finish, call the script directly as `script.your_script_name` instead. For a full comparison, see [waiting for a script to complete](/docs/script/#waiting-for-a-script-to-complete).
+启动脚本的一方不会等待脚本运行完成。脚本在后台启动，启动它的自动化或脚本会立即继续执行。如果您想等待脚本运行完成，请改为直接以 `script.your_script_name` 的形式调用脚本。完整对比请参阅[等待脚本完成](/docs/script/#waiting-for-a-script-to-complete)。
 
 {% include actions/ui_header.md %}
 
-To run a script from an automation or a script:
+要从自动化或脚本中运行脚本：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the script you want to run.
-6. From the actions shown for that target, under **Script**, select **Turn on script**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择您想要运行的脚本。
+6. 在该目标显示的动作中，在**脚本**下，选择**打开脚本**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target. To pass values to the script from the UI, add the script itself as an action instead. Its [fields](/docs/script/#fields) then appear as inputs. In YAML, you can pass values with `variables`, as shown below.
+此动作除了目标之外没有其他附加选项。若要从 UI 向脚本传递值，请改为将脚本本身添加为动作。其[字段](/docs/script/#fields)随后会显示为输入项。在 YAML 中，您可以使用 `variables` 传递值，如下所示。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `script.turn_on`. A basic example looks like this:
+在 YAML 中，此动作写作 `script.turn_on`。基本示例如下：
 
 {% example %}
 action: |
@@ -40,9 +40,9 @@ action: |
     entity_id: script.notify_pushover
 {% endexample %}
 
-This starts the `script.notify_pushover` script.
+这会启动 `script.notify_pushover` 脚本。
 
-If the script expects variables, pass them in the `variables` option:
+如果脚本需要变量，请在 `variables` 选项中传递它们：
 
 {% example %}
 action: |
@@ -55,7 +55,7 @@ action: |
       message: "The light is on!"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 variables:
@@ -66,26 +66,26 @@ variables:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- If the script is already running, what happens next depends on its [script mode](/docs/script/#script-modes). For example, a script in single mode logs a warning and does not start a second run.
-- Errors in the script do not stop the automation or script that started it, because the two run separately.
-- If you target several scripts at once, they start one after the other. They start in the order Home Assistant loaded them, not in the order you list them. If the order matters, use a separate **Turn on script** action for each script.
+- 如果脚本已经在运行，接下来会发生什么取决于其[脚本模式](/docs/script/#script-modes)。例如，处于单一（single）模式的脚本会记录警告，并且不会启动第二次运行。
+- 脚本中的错误不会阻止启动它的自动化或脚本，因为两者是分开运行的。
+- 如果您同时指定多个脚本，它们会依次启动。启动顺序是 Home Assistant 加载它们的顺序，而不是您列出的顺序。如果顺序很重要，请为每个脚本使用单独的**打开脚本**动作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: send a notification through a script when a light turns on
+### 自动化：当灯打开时通过脚本发送通知
 
-Reuse a notification script and pass the message to it, without holding up the rest of the automation.
+复用通知脚本并向其传递消息，同时不阻塞自动化的其余部分。
 
-- **Trigger**: Light turned on
-  - **Target**: Bedroom light
-- **Action**: Script: Turn on script
-  - **Target**: Notify Pushover
+- **触发器**：灯已打开
+  - **目标**：卧室灯
+- **动作**：脚本：打开脚本
+  - **目标**：Notify Pushover
 
-To pass the title and message with this action, edit the action in YAML as shown below.
+要通过此动作传递标题和消息，请按如下所示在 YAML 中编辑该动作。
 
 {% details "Show example YAML" %}
 

@@ -1,38 +1,38 @@
 ---
-title: "Set treble dB"
+title: "设置高音 dB"
 action: kef.set_treble_db
 domain: kef
-description: "Sets the treble trim slider of a KEF speaker, in decibels."
+description: "以分贝为单位设置 KEF 音箱的高音调节滑块。"
 related_actions:
   - kef.set_mode
   - kef.set_sub_db
 ---
 
-Use this action to set the treble trim slider of a KEF speaker, in decibels (dB). This is the same slider you find in the KEF Control app.
+使用此动作以分贝（dB）为单位设置 KEF 音箱的高音调节滑块。这与你在 KEF Control 应用中看到的滑块相同。
 
 {% include actions/ui_header.md %}
 
-To set the treble dB from an automation or a script:
+要从自动化或脚本中设置高音 dB：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the KEF speaker.
-6. From the actions shown for that target, under **KEF**, select **Set treble dB**.
-7. Set the **dB value**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择 KEF 音箱。
+6. 从该目标显示的动作中，在 **KEF** 下，选择 **设置高音 dB**。
+7. 设置 **dB 值**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-dB value:
-  description: The slider value in decibels, between -2 and 2 in steps of 0.5.
+dB 值:
+  description: 滑块值，以分贝为单位，介于 -2 和 2 之间，步长为 0.5。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `kef.set_treble_db`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `kef.set_treble_db`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,11 +43,11 @@ action: |
     db_value: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 db_value:
-  description: The slider value in decibels, between -2 and 2 in steps of 0.5.
+  description: 滑块值，以分贝为单位，介于 -2 和 2 之间，步长为 0.5。
   required: true
   type: float
 {% endoptions_yaml %}

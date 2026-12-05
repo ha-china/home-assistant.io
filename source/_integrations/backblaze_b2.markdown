@@ -1,45 +1,45 @@
 ---
-description: Instructions on how to set up a Backblaze B2 bucket to be used as a backup location.
+description: 有关如何设置 Backblaze B2 存储桶以用作备份位置的说明。
 ha_release: 2025.12
 ha_domain: backblaze_b2
 ---
 
-The **Backblaze** {% term integration %} enables you to use a [Backblaze B2](https://www.backblaze.com/cloud-storage) bucket as a backup location in Home Assistant.
+**Backblaze** {% term integration %} 集成（integration）使您可以在 Home Assistant 中使用 [Backblaze B2](https://www.backblaze.com/cloud-storage) 存储桶作为备份位置。
 
-## Prerequisites
+## 前提条件
 
-This integration requires an existing B2 bucket and an application key that has access to that bucket. It is recommended to create a key that only has access to the required bucket and prefix (if desired).
+此集成需要一个已存在的 B2 存储桶以及一个有权访问该存储桶的应用程序密钥（application key）。建议创建一个仅能访问所需存储桶和前缀（如需要）的密钥。
 
-{% details "Create a new B2 bucket" %}
+{% details "创建一个新的 B2 存储桶" %}
 
-1. Log in to the [Backblaze Console](https://secure.backblaze.com/b2_buckets.htm).
-2. [Create a bucket](https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets).
-   - Choose a unique **bucket name** (such as, `home-assistant-backups-123456`).
-   - Make a note of the bucket name — you’ll need it later.
-3. Adjust the settings:
-   - **Set bucket to private**: Enabled by default, recommended.
-   - **Encryption**: This enables Backblaze's server-side encryption. This is separate from the Home Assistant backup encryption. This is optional. If Home Assistant backups are configured to use encryption, you can disable this.
+1. 登录 [Backblaze 控制台](https://secure.backblaze.com/b2_buckets.htm)。
+2. [创建一个存储桶](https://www.backblaze.com/docs/cloud-storage-create-and-manage-buckets)。
+   - 选择一个唯一的**存储桶名称**（例如 `home-assistant-backups-123456`）。
+   - 记下存储桶名称——稍后需要用到。
+3. 调整设置：
+   - **将存储桶设为私有**：默认启用，建议保持。
+   - **加密**：这会启用 Backblaze 的服务器端加密。它与 Home Assistant 的备份加密是相互独立的。此项为可选。如果 Home Assistant 备份已配置为使用加密，则可以禁用此选项。
 
 {% enddetails %}
 
-{% details "Create an application key" %}
+{% details "创建应用程序密钥" %}
 
-To create an application key that can access the bucket:
+要创建一个可以访问该存储桶的应用程序密钥：
 
-1. Go to [**Application Keys**](https://secure.backblaze.com/app_keys.htm) in the sidebar.
-2. [Create a new application key](https://www.backblaze.com/docs/cloud-storage-create-and-manage-app-keys).
-   - Use a name like `home-assistant-backup`.
-   - Limit access to the bucket by selecting it from the **Choose a bucket** dropdown.
-   - The type of access should be **Read and Write**.
-   - **Allow List All Bucket Names** can be left unchecked.
-   - Optionally, you can limit the key to a specific prefix (such as `home-assistant-backups`) if you want to save backups in a specific folder within the bucket.
-3. Save the **Key ID** and **Application Key**. You'll need these when setting up the Backblaze integration in Home Assistant.
+1. 在侧边栏中转到 [**Application Keys**](https://secure.backblaze.com/app_keys.htm)。
+2. [创建一个新的应用程序密钥](https://www.backblaze.com/docs/cloud-storage-create-and-manage-app-keys)。
+   - 使用类似 `home-assistant-backup` 的名称。
+   - 通过在 **Choose a bucket** 下拉菜单中选择存储桶来限制访问范围。
+   - 访问类型应为 **Read and Write**。
+   - **Allow List All Bucket Names** 可以不勾选。
+   - 或者，如果您想将备份保存到存储桶内的特定文件夹中，可以将密钥限制为特定前缀（例如 `home-assistant-backups`）。
+3. 保存 **Key ID** 和 **Application Key**。在 Home Assistant 中设置 Backblaze 集成时需要用到它们。
 
 {% enddetails %}
 
 {% note %}
 
-By limiting credentials to a specific bucket, you reduce risk and help keep your Backblaze account secure.
+通过将凭据限制为特定存储桶，您可以降低风险，并有助于保障 Backblaze 账户的安全。
 
 {% endnote %}
 
@@ -47,33 +47,33 @@ By limiting credentials to a specific bucket, you reduce risk and help keep your
 
 {% configuration_basic %}
 Key ID:
-   description: "The access key ID for your Backblaze account."
+   description: "您的 Backblaze 账户的访问密钥 ID。"
 Application Key:
-   description: "The application key for your Backblaze account."
+   description: "您的 Backblaze 账户的应用程序密钥。"
 Bucket Name:
-   description: "Bucket name to store the backups. Bucket must already exist and be writable by the provided credentials."
+   description: "用于存储备份的存储桶名称。该存储桶必须已存在，并且所提供的凭据对其具有写入权限。"
 Prefix:
-   description: "Optional prefix for the backups. This is useful if you want to store backups in a specific folder within the bucket."
+   description: "备份的可选前缀。如果您想将备份存储在存储桶内的特定文件夹中，这会很有用。"
 {% endconfiguration_basic %}
 
-## Backup schedule
+## 备份计划
 
-The integration does not back up on its own schedule. Home Assistant uploads a backup to your bucket each time it creates a backup with the bucket as a location. The location is listed under your bucket name.
+此集成不会按照自己的计划进行备份。Home Assistant 每次在创建备份并将该存储桶作为位置时，都会将备份上传到您的存储桶。该位置会列在您的存储桶名称下方。
 
-To back up on a schedule, [set up automatic backups](/common-tasks/general/backups/#setting-up-an-automatic-backup-process) and [enable the bucket as a location for automatic backups](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups). You can also select it when you [create a manual backup](/common-tasks/general/backups/#creating-a-manual-backup).
+要按计划进行备份，请[设置自动备份](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)并[启用该存储桶作为自动备份的位置](/common-tasks/general/backups/#to-define-the-backup-location-for-automatic-backups)。您也可以在[创建手动备份](/common-tasks/general/backups/#creating-a-manual-backup)时选择它。
 
-## Troubleshooting
+## 故障排除
 
-### Expired keys
+### 密钥过期
 
-If the application key expires, you will need to create a new one and update the integration in Home Assistant.
+如果应用程序密钥过期，您需要创建一个新密钥并更新 Home Assistant 中的集成。
 
-### Files are being overwritten due to non-unique bucket prefix
+### 由于存储桶前缀不唯一导致文件被覆盖
 
-If you set a prefix, all backups will be stored under that prefix in the bucket. Ensure that the prefix is unique to avoid overwriting other files. Changing the prefix will not move existing backups.
+如果您设置了前缀，所有备份都将存储在存储桶中该前缀之下。请确保该前缀是唯一的，以避免覆盖其他文件。更改前缀不会移动已有的备份。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外的步骤。
 
 {% include integrations/remove_device_service.md %}

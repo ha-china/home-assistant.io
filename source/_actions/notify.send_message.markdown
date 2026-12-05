@@ -1,45 +1,45 @@
 ---
-title: "Send a notification message"
+title: "发送通知消息"
 action: notify.send_message
 domain: notify
-description: "Sends a notification message to one or more notify entities."
+description: "向一个或多个 notify 实体发送通知消息。"
 related_actions:
   - notify.persistent_notification
   - notify.notify
 ---
 
-The **Send a notification message** action sends a message to one or more notify {% term entities %}. Use it when you want an automation or script to send a message to a phone, browser, speaker, or another notification target that provides a notify entity.
+**发送通知消息**动作会向一个或多个 notify {% term entities %} 发送消息。当你希望自动化或脚本向手机、浏览器、扬声器或其他提供 notify 实体的通知目标发送消息时，可以使用它。
 
-This is the recommended action for notify entities. It lets you choose targets the same way you choose other Home Assistant entities: by entity, device, area, floor, or label.
+这是 notify 实体的推荐动作。它让你可以像选择其他 Home Assistant 实体一样选择目标：按实体、设备、区域（area）、楼层或标签。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the notify entity, device, area, floor, or label that should receive the message.
-6. From the actions shown for that target, select **Send a notification message**.
-7. In **Message**, enter the notification text.
-8. _Optional_: In **Title**, enter a title for the notification if the selected notify entity supports titles.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果你正在设置新的自动化，请在**当…时**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择你想要控制的对象。在**按目标**下（参见[目标](#targets)），选择应接收消息的 notify 实体、设备、区域、楼层或标签。
+6. 在该目标显示的动作中，选择**发送通知消息**。
+7. 在**消息**中，输入通知文本。
+8. _可选_：在**标题**中，如果所选的 notify 实体支持标题，则输入通知的标题。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Message:
-  description: Your notification message.
+  description: 你的通知消息。
   required: true
 Title:
-  description: Title for your notification message. This field is shown only for notify entities that support notification titles.
+  description: 通知消息的标题。此字段仅对支持通知标题的 notify 实体显示。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `notify.send_message`. A basic example looks like this:
+在 YAML 中，此动作写作 `notify.send_message`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,9 +50,9 @@ action: |
     message: "The garage door has been open for 10 minutes."
 {% endexample %}
 
-This sends the message to `notify.my_device`.
+这会将消息发送到 `notify.my_device`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 message:
@@ -69,30 +69,30 @@ title:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The action targets notify entities. If an integration still provides only a legacy notify action, use that integration's action instead.
-- The **Title** field is available only for notify entities that support titles. If the target does not support titles, Home Assistant sends the message without a title.
-- After a message is sent, the notify entity state is updated to the date and time when the message was last sent.
-- To show a notification in the Home Assistant interface instead, use [Send a persistent notification](/actions/notify.persistent_notification/).
+- 此动作以 notify 实体为目标。如果某个集成仍然只提供旧版 notify 动作，请改用该集成的动作。
+- **标题**字段仅对支持标题的 notify 实体可用。如果目标不支持标题，Home Assistant 将发送不带标题的消息。
+- 消息发送后，notify 实体的状态会更新为消息最后一次发送的日期和时间。
+- 如果想在 Home Assistant 界面中显示通知，请使用[发送持久通知](/actions/notify.persistent_notification/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: send a notification when the garage door stays open
+### 自动化：车库门保持打开时发送通知
 
-If the garage door stays open for 10 minutes, send a message to your phone.
+如果车库门保持打开 10 分钟，则向你的手机发送一条消息。
 
-- **Trigger**: State changed
-  - **Entity**: Garage door (`binary_sensor.garage_door`)
-  - **To**: On
-  - **For at least**: 00:10:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: The garage door has been open for 10 minutes.
+- **触发器**：状态改变
+  - **实体**：车库门（`binary_sensor.garage_door`）
+  - **到**：On
+  - **持续至少**：00:10:00
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：车库门已打开 10 分钟。
 
-{% details "YAML example for a garage door notification" %}
+{% details "车库门通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -113,19 +113,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: send a notification when someone arrives home
+### 自动化：有人到家时发送通知
 
-When a person arrives home after dark, send a short message to your device.
+当天黑后有人到家时，向你的设备发送一条简短消息。
 
-- **Trigger**: State changed
-  - **Entity**: Paulus (`person.paulus`)
-  - **To**: Home
-- **Condition**: Sun is set
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Message**: Paulus arrived home.
+- **触发器**：状态改变
+  - **实体**：Paulus（`person.paulus`）
+  - **到**：Home
+- **条件**：太阳已落山
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
+  - **消息**：Paulus 到家了。
 
-{% details "YAML example for an arrival notification" %}
+{% details "到家通知的 YAML 示例" %}
 
 {% example %}
 automation: |

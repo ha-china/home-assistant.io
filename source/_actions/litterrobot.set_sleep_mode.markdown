@@ -1,43 +1,43 @@
 ---
-title: "Set sleep mode"
+title: "设置睡眠模式"
 action: litterrobot.set_sleep_mode
 domain: litterrobot
-description: "Sets the sleep mode and start time on a Litter-Robot."
+description: "设置 Litter-Robot 的睡眠模式和开始时间。"
 ---
 
-The **Whisker: Set sleep mode** action turns sleep mode on or off for a Litter-Robot. When sleep mode is enabled, the Litter-Robot does not run an automatic clean cycle for 8 hours starting from the time you choose.
+**Whisker: 设置睡眠模式** 动作可为 Litter-Robot 开启或关闭睡眠模式。当睡眠模式启用后，Litter-Robot 会从你选择的时间开始，在 8 小时内不执行自动清洁循环。
 
-This is handy for keeping the unit quiet overnight or while you are nearby, without changing settings in the Whisker app.
+这便于在夜间或你在附近时让设备保持安静，而无需在 Whisker 应用中更改设置。
 
 {% include actions/ui_header.md %}
 
-To set sleep mode from an automation or a script:
+要从自动化或脚本中设置睡眠模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Whisker: Set sleep mode**.
-6. Under **Targets**, choose the Litter-Robot entities to control.
-7. Turn **Enabled** on or off, and optionally set a **Start time**.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他内容调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Whisker: 设置睡眠模式**。
+6. 在 **目标** 下，选择要控制的 Litter-Robot 实体。
+7. 开启或关闭 **启用**，并可选择设置 **开始时间**。
+8. 选择 **保存**。
 
 {% include actions/targets.md domain="vacuum" %}
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Enabled:
-  description: Whether sleep mode should be enabled.
+启用：
+  description: 是否应启用睡眠模式。
   required: true
-Start time:
-  description: The time at which the Litter-Robot enters sleep mode and prevents an automatic clean cycle for 8 hours.
+开始时间：
+  description: Litter-Robot 进入睡眠模式并阻止自动清洁循环 8 小时的时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `litterrobot.set_sleep_mode`. A basic example looks like this:
+在 YAML 中，将此动作称为 `litterrobot.set_sleep_mode`。基本示例如下：
 
 {% example %}
 action: |
@@ -49,30 +49,28 @@ action: |
     start_time: "22:30:00"
 {% endexample %}
 
-This enables sleep mode starting at 10:30 PM.
+这会在晚上 10:30 启用睡眠模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 enabled:
   description: >
-    Whether sleep mode should be enabled.
+    是否应启用睡眠模式。
   required: true
   default: true
   type: boolean
 start_time:
   description: >
-    The time at which the Litter-Robot enters sleep mode and prevents an
-    automatic clean cycle for 8 hours. Use the 24-hour format
-    `%H:%M:%S`, with seconds being optional, based on your Home Assistant
-    time zone. For example, `22:30:00` is 10:30 PM.
+    Litter-Robot 进入睡眠模式并阻止自动清洁循环 8 小时的时间。请根据你的 Home Assistant 时区，使用 24 小时格式
+    `%H:%M:%S`，其中秒是可选的。例如，`22:30:00` 表示晚上 10:30。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- Sleep mode scheduling through this action is currently limited to the Litter-Robot 3. To change the sleep schedule on a Litter-Robot 4, use the Whisker app.
+- 通过此动作进行睡眠模式调度目前仅限于 Litter-Robot 3。要更改 Litter-Robot 4 的睡眠时间表，请使用 Whisker 应用。
 
 {% include actions/try_it.md %}
 

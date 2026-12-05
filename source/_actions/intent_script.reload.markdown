@@ -1,62 +1,62 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: intent_script.reload
 domain: intent_script
-description: "Reloads the intent scripts from the YAML configuration."
+description: "从 YAML 配置中重新加载意图脚本（intent script）。"
 ---
 
-The **Intent Script: Reload** action reloads your intent scripts from the YAML configuration. Use it after you change your intent script configuration and want Home Assistant to apply those changes without a restart.
+**意图脚本：重新加载**（Intent Script: Reload）动作会从 YAML 配置中重新加载你的意图脚本。当你修改了意图脚本配置，并希望 Home Assistant 在不重启的情况下应用这些更改时，请使用它。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or a script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Intent Script: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开已有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **意图脚本：重新加载**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有额外的选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `intent_script.reload`:
+在 YAML 中，请将此动作引用为 `intent_script.reload`：
 
 {% example %}
 action: |
   action: intent_script.reload
 {% endexample %}
 
-This reloads your intent scripts from the YAML configuration.
+这会从 YAML 配置中重新加载你的意图脚本。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有额外的选项。
 
-## Good to know
+## 须知
 
-- Only an administrator account can run this action.
-- If you have not changed your intent script configuration, running this action does not make any visible changes.
+- 只有管理员账户才能运行此动作。
+- 如果你没有更改意图脚本配置，运行此动作不会产生任何可见的更改。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: reload intent scripts after a scheduled YAML sync
+### 自动化：在计划的 YAML 同步后重新加载意图脚本
 
-If another process updates your intent script YAML before a set time, you can schedule this action so Home Assistant picks up those changes automatically.
+如果另一个进程会在设定时间之前更新你的意图脚本 YAML，你可以安排此动作，让 Home Assistant 自动获取这些更改。
 
-- **Trigger**: Time
-  - **At time**: `03:05`
-- **Action**: Intent Script: Reload
+- **触发器**：时间
+  - **时间**：`03:05`
+- **动作**：意图脚本：重新加载
 
-{% details "YAML example for reloading intent scripts after a scheduled sync" %}
+{% details "在计划同步后重新加载意图脚本的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,175 +1,175 @@
 ---
-description: Instructions on how to set up EHEIM Digital with Home Assistant.
+description: 如何在 Home Assistant 中设置 EHEIM Digital 的说明。
 ha_release: 2025.1
 ha_domain: eheimdigital
 ---
 
-The **EHEIM Digital** {% term integration %} allows you to control your [EHEIM Digital](https://eheim.com/en_GB/aquatics/eheim-digital/) smart aquarium devices from Home Assistant.
+**EHEIM Digital** {% term integration %} 集成允许您从 Home Assistant 控制 [EHEIM Digital](https://eheim.com/en_GB/aquatics/eheim-digital/) 智能水族箱设备。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The IP address or hostname of your EHEIM Digital main device. Defaults to `eheimdigital.local`, an IP address should only be necessary if the hostname doesn't work."
+    description: "您的 EHEIM Digital 主设备的 IP 地址或主机名。默认为 `eheimdigital.local`，仅当主机名不起作用时才需要使用 IP 地址。"
     required: true
     type: string
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration connects locally via WebSocket to the EHEIM Digital main device and requests data updates for all devices every 15 seconds by default.
+该集成通过 WebSocket 在本地连接到 EHEIM Digital 主设备，默认每 15 秒请求一次所有设备的数据更新。
 
-## How you can use this integration
+## 如何使用此集成
 
-You can use this integration to control and monitor your EHEIM Digital aquarium devices directly from Home Assistant. This includes adjusting settings such as temperature, light brightness, and filter speed, as well as monitoring the status of your devices.
+您可以使用此集成直接从 Home Assistant 控制和监控您的 EHEIM Digital 水族箱设备。这包括调整温度、灯光亮度和过滤速度等设置，以及监控设备的状态。
 
-- **Receive notifications**: Get notified about important events, such as when the filter needs servicing or if there is an error with the device.
-- **More flexible day/night cycles**: Use Home Assistant's automation and scripting capabilities to create more complex day/night cycles for your aquarium devices than the native EHEIM Digital interface allows.
-- **Integrate with other devices**: While EHEIM Digital devices can interact with each other in a limited sense (for example, the EHEIM autofeeder can pause the filter pump after feeding), this integration allows you to automate and control your EHEIM Digital devices in conjunction with other smart home devices.
+- **接收通知**：收到重要事件的通知，例如过滤器需要维护或设备出现错误时。
+- **更灵活的昼夜循环**：利用 Home Assistant 的自动化和脚本功能，为您的设备创建比 EHEIM Digital 原生界面更复杂的昼夜循环。
+- **与其他设备集成**：虽然 EHEIM Digital 设备之间可以进行有限的互动（例如，EHEIM autofeeder 可以在喂食后暂停过滤泵），但此集成允许您将 EHEIM Digital 设备与其他智能家居设备结合进行自动化和控制。
 
-## Supported devices and entities
+## 支持的设备和实体
 
-Currently, the following devices and entities are supported:
+目前，支持以下设备和实体：
 
 ### [EHEIM classicLEDcontrol+e](https://eheim.com/en_GB/aquatics/technology/lighting-control/classicledcontrol-e/classicledcontrol-e)
 
-#### Lights
+#### 灯
 
-- **Brightness**: Controlling the brightness of both light channels
-- **Daycycle mode effect**: Automatically controls the brightness based on the daytime as configured on the device
+- **亮度**：控制两个灯光通道的亮度
+- **昼夜循环模式效果**：根据设备上配置的白天时间自动控制亮度
 
 ### [EHEIM thermocontrol+e](https://eheim.com/en_GB/aquatics/eheim-digital/aquarium-heaters/)
 
-#### Climate
+#### 气候
 
-- **Target temperature**: Controlling the target temperature of the heater (which corresponds to the day temperature in Bio and Smart mode)
-- **Presets / Operation mode**: Switching between Manual, Bio and Smart mode
+- **目标温度**：控制加热器的目标温度（对应 Bio 和 Smart 模式下的白天温度）
+- **预设/运行模式**：在 Manual、Bio 和 Smart 模式之间切换
 
-#### Number
+#### 数字（number）
 
-- **Temperature offset**: Setting an offset between the measured temperature and the real temperature
-- **Night temperature offset**: Setting the offset for the night temperature in Bio mode
+- **温度偏移**：设置测量温度与实际温度之间的偏移量
+- **夜间温度偏移**：设置 Bio 模式下夜间温度的偏移量
 
-#### Time
+#### 时间
 
-- **Day start time**: Setting the start time for the day temperature in Bio mode
-- **Night start time**: Setting the start time for the night temperature in Bio mode
+- **白天开始时间**：设置 Bio 模式下白天温度的开始时间
+- **夜间开始时间**：设置 Bio 模式下夜间温度的开始时间
 
 ### [EHEIM classicVARIO+e](https://eheim.com/en_GB/aquatics/technology/external-filters/classicvario-e-250/classicvario-e-250)
 
-#### Number
+#### 数字（number）
 
-- **Manual speed**: Setting the pump speed in Manual mode
-- **Day speed**: Setting the pump speed for the day in Bio mode
-- **Night speed**: Setting the pump speed for the night in Bio mode
+- **手动速度**：设置 Manual 模式下的泵速
+- **白天速度**：设置 Bio 模式下白天的泵速
+- **夜间速度**：设置 Bio 模式下夜间的泵速
 
-#### Select
+#### 选择（select）
 
-- **Filter mode**: Setting the filter mode
-  - **Manual mode**: The filter uses the **manual speed**.
-  - **Pulse mode**: The filter uses a high and low pulse. The speeds are configured via **high pulse speed** and **low pulse speed**. The durations are configured via **high pulse duration** and **low pulse duration**.
-  - **Bio mode**: The filter uses a day and night rhythm. The speeds are configured via **day speed** and **night speed**. The start times of day and night are configured via **day start time** and **night start time**.
+- **过滤模式**：设置过滤模式
+  - **Manual 模式**：过滤器使用**手动速度**。
+  - **Pulse 模式**：过滤器使用高脉冲和低脉冲。速度通过**高脉冲速度**和**低脉冲速度**配置。持续时间通过**高脉冲持续时间**和**低脉冲持续时间**配置。
+  - **Bio 模式**：过滤器使用昼夜节律。速度通过**白天速度**和**夜间速度**配置。白天和夜间的开始时间通过**白天开始时间**和**夜间开始时间**配置。
 
-#### Sensor
+#### 传感器
 
-- **Current pump speed**: Displays the current pump speed
-- **Remaining hours until service**: Displays the remaining time until the filter needs to be serviced
-- **Error code**: Displays the current error code of the device (No error, Rotor stuck, air in filter)
+- **当前泵速**：显示当前泵速
+- **距维护剩余小时数**：显示过滤器距维护的剩余时间
+- **错误代码**：显示设备当前的错误代码（无错误、转子卡住、过滤器中有空气）
 
-#### Switch
+#### 开关
 
-- **Pump**: Turning on and off the filter pump
+- **泵**：打开和关闭过滤泵
 
-#### Time
+#### 时间
 
-- **Day start time**: Setting the start time for the day pump speed in Bio mode
-- **Night start time**: Setting the start time for the night pump speed in Bio mode
+- **白天开始时间**：设置 Bio 模式下白天泵速的开始时间
+- **夜间开始时间**：设置 Bio 模式下夜间泵速的开始时间
 
 ### [EHEIM professionel5e](https://eheim.com/en_GB/aquatics/technology/external-filters/professionel-5e/)
 
-#### Number
+#### 数字（number）
 
-- **High pulse duration**: Setting the duration of the high pulse in Pulse mode
-- **Low pulse duration**: Setting the duration of the low pulse in Pulse mode
+- **高脉冲持续时间**：设置 Pulse 模式下高脉冲的持续时间
+- **低脉冲持续时间**：设置 Pulse 模式下低脉冲的持续时间
 
-#### Select
+#### 选择（select）
 
-- **Filter mode**: Setting the filter mode
-  - **Manual mode**: The filter uses the **manual speed**.
-  - **Constant flow mode**: The filter uses the **constant flow speed**.
-  - **Pulse mode**: The filter uses a high and low pulse. The speeds are configured via **high pulse speed** and **low pulse speed**. The durations are configured via **high pulse duration** and **low pulse duration**.
-  - **Bio mode**: The filter uses a day and night rhythm. The speeds are configured via **day speed** and **night speed**. The start times of day and night are configured via **day start time** and **night start time**.
-- **Manual speed**: Setting the pump speed in Manual mode
-- **Constant flow speed**: Setting the pump speed in Constant flow mode
-- **Day speed**: Setting the pump speed for the day in Bio mode
-- **Night speed**: Setting the pump speed for the night in Bio mode
-- **High pulse speed**: Setting the pump speed for the high pulse in Pulse mode
-- **Low pulse speed**: Setting the pump speed for the low pulse in Pulse mode
+- **过滤模式**：设置过滤模式
+  - **Manual 模式**：过滤器使用**手动速度**。
+  - **Constant flow 模式**：过滤器使用**恒定流量速度**。
+  - **Pulse 模式**：过滤器使用高脉冲和低脉冲。速度通过**高脉冲速度**和**低脉冲速度**配置。持续时间通过**高脉冲持续时间**和**低脉冲持续时间**配置。
+  - **Bio 模式**：过滤器使用昼夜节律。速度通过**白天速度**和**夜间速度**配置。白天和夜间的开始时间通过**白天开始时间**和**夜间开始时间**配置。
+- **手动速度**：设置 Manual 模式下的泵速
+- **恒定流量速度**：设置 Constant flow 模式下的泵速
+- **白天速度**：设置 Bio 模式下白天的泵速
+- **夜间速度**：设置 Bio 模式下夜间的泵速
+- **高脉冲速度**：设置 Pulse 模式下高脉冲的泵速
+- **低脉冲速度**：设置 Pulse 模式下低脉冲的泵速
 
-#### Sensor
+#### 传感器
 
-- **Current pump speed**: Displays the current pump speed
-- **Remaining hours until service**: Displays the remaining time until the filter needs to be serviced
-- **Operating time**: Displays the operating time
-- **Remaining off time**: Displays the remaining time before the pump turns on again after turning it off
-- **Remaining off time after feeding**: Displays the remaining time before the pump turns on again after receiving a signal from the autofeeder
+- **当前泵速**：显示当前泵速
+- **距维护剩余小时数**：显示过滤器距维护的剩余时间
+- **运行时间**：显示运行时间
+- **剩余关闭时间**：显示泵关闭后再次开启前的剩余时间
+- **喂食后剩余关闭时间**：显示收到 autofeeder 信号后泵再次开启前的剩余时间
 
-#### Switch
+#### 开关
 
-- **Pump**: Turning on and off the filter pump
+- **泵**：打开和关闭过滤泵
 
-#### Time
+#### 时间
 
-- **Day start time**: Setting the start time for the day pump speed in Bio mode
-- **Night start time**: Setting the start time for the night pump speed in Bio mode
+- **白天开始时间**：设置 Bio 模式下白天泵速的开始时间
+- **夜间开始时间**：设置 Bio 模式下夜间泵速的开始时间
 
 ### [EHEIM reeflexUV+e](https://eheim.com/en_GB/aquatics/eheim-digital/uv-sterilizer/)
 
-#### Binary sensor
+#### 二进制传感器
 
-- **Light**: Displays whether the UVC lamp is currently burning
-- **UVC lamp connected**: Displays whether a UVC lamp is connected
+- **灯**：显示 UVC 灯当前是否点亮
+- **UVC 灯已连接**：显示是否连接了 UVC 灯
 
-#### Number
+#### 数字（number）
 
-- **Daily burn duration**: Setting the daily burn duration of the UV lamp
-- **Booster duration**: Setting the duration of the booster
-- **Pause duration**: Setting the pause duration
+- **每日点亮时长**：设置 UV 灯的每日点亮时长
+- **增压器持续时间**：设置增压器的持续时间
+- **暂停持续时间**：设置暂停的持续时间
 
-#### Select
+#### 选择（select）
 
-- **Operation mode**: Setting the operation mode
-  - **Constant mode**: The UVC lamp is burning constantly
-  - **Daycycle mode**: The UVC lamp is burning on a day cycle
+- **运行模式**：设置运行模式
+  - **Constant 模式**：UVC 灯持续点亮
+  - **Daycycle 模式**：UVC 灯按昼夜循环点亮
 
-#### Sensor
+#### 传感器
 
-- **Remaining booster time**: Displays the remaining booster duration
-- **Remaining pause time**: Displays the remaining pause duration
-- **Time until next service**: Displays the time until the lamp needs to be serviced
+- **剩余增压时间**：显示剩余的增压持续时间
+- **剩余暂停时间**：显示剩余的暂停持续时间
+- **距下次维护时间**：显示灯距维护的剩余时间
 
-#### Switch
+#### 开关
 
-- Activating and deactivating the device
-- **Booster**: Turning on the booster for the **Booster duration**, and turning it off
-- **Pause**: Pausing the lamp for the **Pause duration**, and unpausing the lamp
-- **Expert mode**: Turning on and off expert mode
+- 激活和停用设备
+- **增压器**：按**增压器持续时间**打开增压器，然后将其关闭
+- **暂停**：按**暂停持续时间**暂停灯，然后取消暂停
+- **专家模式**：打开和关闭专家模式
 
-#### Time
+#### 时间
 
-- **Start time**: Setting the start time of the lamp in daycycle mode
+- **开始时间**：设置 daycycle 模式下灯的开始时间
 
-### All supported devices
+### 所有支持的设备
 
-#### Number
+#### 数字（number）
 
-- **System LED brightness**: Controlling the brightness of the system LED
+- **系统 LED 亮度**：控制系统 LED 的亮度
 
-## Automations
+## 自动化
 
-### Send a notification when the filter has an error
+### 过滤器出错时发送通知
 
-You can set up an automation to notify you when the filter has an error. This example uses the `notify.notify` service to send a notification:
+您可以设置一个自动化，在过滤器出错时通知您。此示例使用 `notify.notify` 服务发送通知：
 
 {% details "Example automation to notify about filter errors" %}
 
@@ -194,12 +194,12 @@ actions:
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-- The integration does not support other EHEIM Digital devices than those listed above. More devices will be added in future updates. It is, however, supported to have an unsupported device as the main device and supported devices as sub-devices, even though the unsupported device will not have any entities shown in Home Assistant.
+- 该集成不支持上述列表之外的 EHEIM Digital 设备。更多设备将在未来的更新中添加。不过，支持将不受支持的设备作为主设备、受支持的设备作为子设备，只是不受支持的设备不会在 Home Assistant 中显示任何实体。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,80 +1,80 @@
 ---
-description: Integrates igloohome smart access devices.
+description: 集成 igloohome 智能门禁设备。
 ha_release: 2025.2
 ha_domain: igloohome
 ---
 
-The **igloohome** {% term integration %} grants Home Assistant access to paired [smart access device\(s\)](https://www.igloohome.co/#products) via the [igloodeveloper API](https://igloocompany.stoplight.io/docs/igloohome-api/1w1cuv56ge5xq-overview). The features of this integration include:
+**igloohome** {% term integration %} 通过 [igloodeveloper API](https://igloocompany.stoplight.io/docs/igloohome-api/1w1cuv56ge5xq-overview) 让 Home Assistant 能够访问已配对的[智能门禁设备](https://www.igloohome.co/#products)。此集成的功能包括：
 
-- For [Bridge](https://www.igloohome.co/products/bridge) owners:
-  - Lock/Unlock/Open locks that are linked to a bridge.
-  - Regular updates of all linked devices' battery level.
+- 对于 [Bridge](https://www.igloohome.co/products/bridge) 拥有者：
+  - 上锁/解锁/打开已连接到 Bridge 的锁。
+  - 定期更新所有已连接设备的电池电量。
 
-- For non-bridge owners:
-  - Regular updates of devices' last-known battery level.
-    - Battery levels are updated by using the sync function on igloohome mobile app with the device.
+- 对于没有 Bridge 的用户：
+  - 定期更新设备最近已知的电池电量。
+    - 电池电量通过使用 igloohome 移动应用中的同步功能与设备进行更新。
 
-## Prerequisites
+## 前提条件
 
-- You own an igloohome device(s) and have paired them to an account.
-- Have an active subscription on [iglooaccess](https://access.igloocompany.co/register) with the same account.
+- 您拥有 igloohome 设备，并已将其配对到某个账户。
+- 在 [iglooaccess](https://access.igloocompany.co/register) 上使用同一账户拥有有效订阅。
 
-## Setup
+## 设置
 
-Once you have registered and activated your [iglooaccess](https://access.igloocompany.co/register) account:
+在您注册并激活 [iglooaccess](https://access.igloocompany.co/register) 账户后：
 
-- [Sign in](https://access.igloocompany.co/login).
-- Jump to [API access](https://access.igloocompany.co/api-access).
-- Create a set of credentials with the name `Home Assistant`.
-- Copy out the `Client ID` & `Client Secret`.
-- Keep these credentials secure and never share them with others.
-- Add this integration to your Home Assistant instance.
-- Copy the `Client ID` & `Client Secret` to the respective text fields when prompted by the integration.
-- The integration will retrieve the devices under your account and create entries for them in Home Assistant.
+- [登录](https://access.igloocompany.co/login)。
+- 跳转到 [API 访问](https://access.igloocompany.co/api-access)。
+- 创建一个名为 `Home Assistant` 的凭据。
+- 复制 `Client ID` 和 `Client Secret`。
+- 请妥善保管这些凭据，切勿与他人分享。
+- 将此集成添加到您的 Home Assistant 实例。
+- 当集成提示时，将 `Client ID` 和 `Client Secret` 复制到相应的文本字段中。
+- 该集成将检索您账户下的设备，并在 Home Assistant 中为其创建条目。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Client ID:
-  description: "Client ID provided by your iglooaccess account."
+  description: "由您的 iglooaccess 账户提供的 Client ID。"
   required: true
   type: string
 Client secret:
-  description: "Client Secret provided by your iglooaccess account."
+  description: "由您的 iglooaccess 账户提供的 Client Secret。"
   required: true
   type: string
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the igloohome cloud every hour for battery levels. The lock entity shows an assumed lock state.
+该集成每小时 {% term polling polls %} igloohome 云端以获取电池电量。锁实体会显示假定的锁定状态。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Troubleshooting
+## 故障排除
 
-Some generic troubleshooting steps:
+一些通用的故障排除步骤：
 
-- Ensure that your subscription is still active.
+- 确保您的订阅仍然有效。
 
-### Battery levels not updating
+### 电池电量未更新
 
-- If you are using a bridge, ensure that it is linked to the correct devices.
-- If you do not have a bridge. Sync the device with the igloohome mobile app, then reload the config entry associated to the device.
+- 如果您使用 Bridge，请确保它已连接到正确的设备。
+- 如果您没有 Bridge。请使用 igloohome 移动应用同步设备，然后重新加载与该设备关联的配置条目。
 
-### Authentication problems
+### 身份验证问题
 
-- Verify that your [API credentials](https://access.igloocompany.co/api-access) are correctly filled in.
-- Ensure your API credentials have not expired or been revoked.
+- 验证您的 [API 凭据](https://access.igloocompany.co/api-access) 是否填写正确。
+- 确保您的 API 凭据未过期或未被撤销。
 
-### Unable to lock/unlock/open lock
+### 无法上锁/解锁/打开锁
 
-- Verify that the bridge is:
-  - powered on
-  - has an active internet connection
-  - and is within Bluetooth range of the lock
-- If you've changed the link between the bridge and the lock, reload the config entry.
+- 验证 Bridge 是否：
+  - 已通电
+  - 具有有效的互联网连接
+  - 并且处于锁的蓝牙范围内
+- 如果您更改了 Bridge 与锁之间的连接，请重新加载配置条目。

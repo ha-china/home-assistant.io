@@ -1,66 +1,66 @@
 ---
-title: "Enable Home Assistant Link remote access"
+title: "启用 Home Assistant Link 远程访问"
 action: cloud.remote_connect
 domain: cloud
-description: "Turns on remote access to your Home Assistant through Home Assistant Link."
+description: "通过 Home Assistant Link 开启对 Home Assistant 的远程访问。"
 related_actions:
   - cloud.remote_disconnect
 ---
 
-Use this action to turn on remote access through Home Assistant Link. With remote access on, you can reach your Home Assistant from outside your home network, using your Nabu Casa URL.
+使用此动作通过 Home Assistant Link 开启远程访问。开启远程访问后，你可以使用 Nabu Casa URL 从家庭网络外部访问你的 Home Assistant。
 
-This does the same as the toggle on the **Remote connection** card under {% my link title="**Settings** > **Home Assistant Link**" %} > **Remote access**. The setting is kept, also after a restart.
+此动作与 {% my link title="**Settings** > **Home Assistant Link**" %} > **Remote access** 下 **Remote connection** 卡片上的开关功能相同。该设置会被保留，重启后也是如此。
 
 {% include actions/ui_header.md %}
 
-To enable remote access from an automation or a script:
+要从自动化或脚本中启用远程访问：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Home Assistant Link: Enable Home Assistant Link remote access**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在新建自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在别的对象调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Home Assistant Link: Enable Home Assistant Link remote access**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cloud.remote_connect`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `cloud.remote_connect`。一个基本示例如下：
 
 {% example %}
 action: |
   action: cloud.remote_connect
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 须知
 
-- You need to be signed in to [Home Assistant Link](/integrations/cloud/) for remote access to work.
-- Only administrators can run this action.
-- To turn remote access off again, use [Disable Home Assistant Link remote access](/actions/cloud.remote_disconnect/).
+- 你需要登录 [Home Assistant Link](/integrations/cloud/) 才能让远程访问正常工作。
+- 只有管理员才能运行此动作。
+- 要再次关闭远程访问，请使用[禁用 Home Assistant Link 远程访问](/actions/cloud.remote_disconnect/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn on remote access when you leave home
+### 自动化：离家时开启远程访问
 
-Only open up remote access when you actually need it. This automation turns it on when you leave home.
+仅在你真正需要时才开启远程访问。此自动化会在你离家时开启它。
 
-- **Trigger**: Zone left
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: Home Assistant Link: Enable Home Assistant Link remote access
+- **触发器**：离开区域（Zone left）
+  - **目标**：你
+  - **区域**：家
+- **动作**：Home Assistant Link: Enable Home Assistant Link remote access
 
-{% details "YAML example for turning on remote access when you leave" %}
+{% details "离家时开启远程访问的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -77,15 +77,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn on remote access every morning
+### 自动化：每天早上开启远程访问
 
-If you turn remote access off at night, this automation turns it back on at 07:00, so it's ready when you head out.
+如果你在夜间关闭远程访问，此自动化会在 07:00 将其重新开启，以便你出门时它已就绪。
 
-- **Trigger**: Time
-  - **At time**: 07:00
-- **Action**: Home Assistant Link: Enable Home Assistant Link remote access
+- **触发器**：时间
+  - **时间**：07:00
+- **动作**：Home Assistant Link: Enable Home Assistant Link remote access
 
-{% details "YAML example for turning on remote access every morning" %}
+{% details "每天早上开启远程访问的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,6 +1,6 @@
 ---
-title: "Amazon Alexa Smart Home Skill"
-description: "Instructions on how to build Smart Home skill to connect Amazon Alexa with Home Assistant."
+title: "Amazon Alexa 智能家居技能"
+description: "有关如何构建智能家居技能以将 Amazon Alexa 与 Home Assistant 连接的说明。"
 ha_release: "0.54"
 ha_codeowners:
   - '@home-assistant/cloud'
@@ -9,189 +9,189 @@ ha_codeowners:
 ha_domain: alexa
 ---
 
-Amazon Alexa provides a Smart Home API for richer home automation control without requiring the user to say the skill name, such as:
+Amazon Alexa 提供智能家居 API，可用于实现更丰富的家庭自动化控制，且无需用户说出技能名称，例如：
 
-- _"Alexa, turn off the light."_
-- _"Alexa, set the thermostat to cool."_
-- _"Alexa, is the garage door open?"_
+- _“Alexa，关灯。”_
+- _“Alexa，将恒温器设为制冷。”_
+- _“Alexa，车库门开着吗？”_
 
-It takes considerable effort to configure. Your Home Assistant instance must be accessible from the Internet, and you need to create an Amazon Developer account and an Amazon Web Services (AWS) account. An easier solution is to use [Home Assistant Link](/integrations/cloud/).
+配置起来需要花费相当多的精力。你的 Home Assistant 实例必须可从互联网访问，并且你需要创建 Amazon Developer 账户和 Amazon Web Services (AWS) 账户。更简单的解决方案是使用 [Home Assistant Link](/integrations/cloud/)。
 
-The [Emulated Hue integration][emulated-hue-integration] provides a simpler alternative to use utterances such as _"Alexa, turn on the kitchen light"_. However, it has some limitations since everything looks like a light bulb.
+[Emulated Hue 集成][emulated-hue-integration] 提供了一种更简单的替代方案，可使用诸如 _“Alexa，打开厨房灯”_ 这样的语音指令。不过，它有一些限制，因为所有内容看起来都像一个灯泡。
 
 {% note %}
 
-With [Home Assistant Link](/link/), you can connect your Home Assistant instance in a few simple clicks to Amazon Alexa. With Home Assistant Link you don't have to deal with dynamic DNS, SSL certificates or opening ports on your router. Just log in via the user interface and a secure connection with the cloud will be established. Home Assistant Link requires a paid subscription after a 30-day free trial.
+使用 [Home Assistant Link](/link/)，你可以通过几次简单点击将 Home Assistant 实例连接到 Amazon Alexa。使用 Home Assistant Link，你不必处理动态 DNS、SSL 证书或打开路由器端口。只需通过用户界面登录，即可建立与云的安全连接。Home Assistant Link 在 30 天免费试用后需要付费订阅。
 <br/>
 <br/>
-For Home Assistant Link Users, documentation can be found [here](https://www.nabucasa.com/config/amazon_alexa/).
+对于 Home Assistant Link 用户，可在[此处](https://www.nabucasa.com/config/amazon_alexa/)找到文档。
 
 {% endnote %}
 
-Steps to Integrate an Amazon Alexa Smart Home Skill with Home Assistant:
+将 Amazon Alexa 智能家居技能与 Home Assistant 集成的步骤：
 
-- [Requirements](#requirements)
-- [Create an Amazon Alexa Smart Home Skill](#create-an-amazon-alexa-smart-home-skill)
-- [Create an AWS Lambda Function](#create-an-aws-lambda-function)
-  - [Create an IAM Role for Lambda](#create-an-iam-role-for-lambda)
-  - [Add Code to the Lambda Function](#add-code-to-the-lambda-function)
-  - [Test the Lambda Function](#test-the-lambda-function)
-- [Configure the Smart Home Service Endpoint](#configure-the-smart-home-service-endpoint)
-- [Account linking](#account-linking)
-- [Alexa Smart Home Integration Configuration](#alexa-smart-home-integration-configuration)
-- [Supported platforms](#supported-platforms)
-  - [Alarm control panel](#alarm-control-panel)
-    - [Arming](#arming)
-    - [Disarming](#disarming)
-  - [Alert, Automation, Group](#alert-automation-group)
-  - [Binary sensor](#binary-sensor)
-    - [Routines](#routines)
-  - [Button, Input Button](#button-input-button)
-    - [Routines](#routines-1)
-    - [Doorbell announcement with binary\_sensor](#doorbell-announcement-with-binary_sensor)
-    - [Presence Detection with Binary Sensor](#presence-detection-with-binary-sensor)
-  - [Camera](#camera)
-    - [WebRTC live view](#webrtc-live-view)
-  - [Climate](#climate)
-    - [Set Thermostat Temperature](#set-thermostat-temperature)
-    - [Thermostat Mode](#thermostat-mode)
-  - [Cover](#cover)
-    - [Open/Close/Raise/Lower](#opencloseraiselower)
-    - [Set Cover Position](#set-cover-position)
-    - [Set Cover Tilt](#set-cover-tilt)
-    - [Stop the Covers operation](#stop-the-covers-operation)
-    - [Garage doors](#garage-doors)
-  - [Event entities](#event-entities)
-    - [Doorbell events](#doorbell-events)
-  - [Fan](#fan)
-    - [Fan speed](#fan-speed)
-    - [Fan Preset Mode](#fan-preset-mode)
-    - [Fan Direction](#fan-direction)
-    - [Fan Oscillation](#fan-oscillation)
-  - [Humidifier](#humidifier)
-    - [Humidifier target humidity](#humidifier-target-humidity)
-    - [Humidifier Mode](#humidifier-mode)
-  - [Image Processing](#image-processing)
-    - [Presence Detection Notification](#presence-detection-notification)
-  - [Input Number and Number](#input-number-and-number)
-  - [Light](#light)
-    - [Brightness](#brightness)
-    - [Color Temperature](#color-temperature)
-    - [Color](#color)
-  - [Lock](#lock)
-    - [Unlocking](#unlocking)
-  - [Media Player](#media-player)
-    - [Change Channel](#change-channel)
-    - [Speaker Volume](#speaker-volume)
-    - [Equalizer Mode](#equalizer-mode)
-    - [Inputs](#inputs)
-    - [Playback State](#playback-state)
-  - [Remote](#remote)
-  - [Scene](#scene)
-  - [Script](#script)
-  - [Sensor](#sensor)
-  - [Switch, Input Boolean](#switch-input-boolean)
-    - [Routines](#routines-2)
-  - [Timer](#timer)
-  - [Vacuum](#vacuum)
-  - [Valve](#valve)
-    - [Open/close](#openclose)
-    - [Set valve position](#set-valve-position)
-    - [Stop the valve](#stop-the-valve)
-  - [Water heater](#water-heater)
-    - [Set target temperature](#set-target-temperature)
-    - [Operation Mode](#operation-mode)
-- [Troubleshooting](#troubleshooting)
-- [Debugging](#debugging)
+- [需求](#requirements)
+- [创建 Amazon Alexa 智能家居技能](#create-an-amazon-alexa-smart-home-skill)
+- [创建 AWS Lambda 函数](#create-an-aws-lambda-function)
+  - [为 Lambda 创建 IAM 角色](#create-an-iam-role-for-lambda)
+  - [向 Lambda 函数添加代码](#add-code-to-the-lambda-function)
+  - [测试 Lambda 函数](#test-the-lambda-function)
+- [配置智能家居服务端点](#configure-the-smart-home-service-endpoint)
+- [账户关联](#account-linking)
+- [Alexa 智能家居集成配置](#alexa-smart-home-integration-configuration)
+- [支持的平台](#supported-platforms)
+  - [警报控制面板](#alarm-control-panel)
+    - [布防](#arming)
+    - [撤防](#disarming)
+  - [警报、自动化、组](#alert-automation-group)
+  - [二进制传感器](#binary-sensor)
+    - [例程](#routines)
+  - [按钮、输入按钮](#button-input-button)
+    - [例程](#routines-1)
+    - [使用 binary\_sensor 的门铃播报](#doorbell-announcement-with-binary_sensor)
+    - [使用二进制传感器进行存在检测](#presence-detection-with-binary-sensor)
+  - [摄像头](#camera)
+    - [WebRTC 实时查看](#webrtc-live-view)
+  - [气候](#climate)
+    - [设置恒温器温度](#set-thermostat-temperature)
+    - [恒温器模式](#thermostat-mode)
+  - [遮盖](#cover)
+    - [打开/关闭/升起/降下](#opencloseraiselower)
+    - [设置遮盖位置](#set-cover-position)
+    - [设置遮盖倾斜](#set-cover-tilt)
+    - [停止遮盖操作](#stop-the-covers-operation)
+    - [车库门](#garage-doors)
+  - [事件实体](#event-entities)
+    - [门铃事件](#doorbell-events)
+  - [风扇](#fan)
+    - [风扇速度](#fan-speed)
+    - [风扇预设模式](#fan-preset-mode)
+    - [风扇方向](#fan-direction)
+    - [风扇摆动](#fan-oscillation)
+  - [加湿器](#humidifier)
+    - [加湿器目标湿度](#humidifier-target-humidity)
+    - [加湿器模式](#humidifier-mode)
+  - [图像处理](#image-processing)
+    - [存在检测通知](#presence-detection-notification)
+  - [输入数字和数字](#input-number-and-number)
+  - [灯](#light)
+    - [亮度](#brightness)
+    - [色温](#color-temperature)
+    - [颜色](#color)
+  - [锁](#lock)
+    - [解锁](#unlocking)
+  - [媒体播放器](#media-player)
+    - [切换频道](#change-channel)
+    - [扬声器音量](#speaker-volume)
+    - [均衡器模式](#equalizer-mode)
+    - [输入源](#inputs)
+    - [播放状态](#playback-state)
+  - [遥控](#remote)
+  - [场景](#scene)
+  - [脚本](#script)
+  - [传感器](#sensor)
+  - [开关、输入布尔值](#switch-input-boolean)
+    - [例程](#routines-2)
+  - [计时器](#timer)
+  - [吸尘器](#vacuum)
+  - [阀门](#valve)
+    - [打开/关闭](#openclose)
+    - [设置阀门位置](#set-valve-position)
+    - [停止阀门](#stop-the-valve)
+  - [热水器](#water-heater)
+    - [设置目标温度](#set-target-temperature)
+    - [运行模式](#operation-mode)
+- [故障排除](#troubleshooting)
+- [调试](#debugging)
 
-## Requirements
+## 需求
 
-- The Alexa Smart Home API requires your Home Assistant instance to be accessible from the internet via HTTPS on port 443 using an SSL/TLS certificate. A self-signed certificate will not work, but a public trusted certificate or a certificate signed by [an Amazon approved certificate authority](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport) should work. Read more on [our blog](/blog/2015/12/13/setup-encryption-using-lets-encrypt/) about how to set up encryption for Home Assistant. When running Home Assistant, using the [Duck DNS](/addons/duckdns/) add-on is the easiest method.
-- An Amazon Developer Account. Sign up [here](https://developer.amazon.com).
-- An [Amazon Web Services (AWS)](https://aws.amazon.com/free/) account is required to host the Lambda function for your Alexa Smart Home Skill. [AWS Lambda](https://aws.amazon.com/lambda/pricing/) is free to use for up to 1-million requests and 1GB outbound data transfer per month.
+- Alexa 智能家居 API 要求你的 Home Assistant 实例可通过互联网使用 SSL/TLS 证书在端口 443 上通过 HTTPS 访问。自签名证书将无法使用，但公共受信任证书或由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport) 签名的证书应该可以使用。阅读 [我们的博客](/blog/2015/12/13/setup-encryption-using-lets-encrypt/) 了解更多关于如何为 Home Assistant 设置加密的信息。运行 Home Assistant 时，使用 [Duck DNS](/addons/duckdns/) 加载项是最简单的方法。
+- Amazon Developer 账户。在[此处](https://developer.amazon.com)注册。
+- 需要 [Amazon Web Services (AWS)](https://aws.amazon.com/free/) 账户来托管 Alexa 智能家居技能的 Lambda 函数。[AWS Lambda](https://aws.amazon.com/lambda/pricing/) 每月最多 100 万次请求和 1GB 出站数据传输可免费使用。
 
-## Create an Amazon Alexa Smart Home Skill
+## 创建 Amazon Alexa 智能家居技能
 
-- Sign into the [Alexa Developer Console][alexa-dev-console], you can create your free account on the sign-in page. Note this *must* be created with the same Amazon account you use on your Alexa devices and app.
-- Go to `Alexa Skills` page if you are not, then click the `Create Skill` button to start the process.
-- Input `Skill name` as you like, then select your skill's `Default language`.
-- Select `Smart Home` and `Provision your own`, then click `Create skill` button at top right corner.
+- 登录 [Alexa 开发者控制台][alexa-dev-console]，你可以在登录页面创建免费账户。请注意，此账户*必须*使用你在 Alexa 设备和应用上使用的同一 Amazon 账户创建。
+- 如果你还不在 `Alexa Skills` 页面，请转到该页面，然后单击 `Create Skill` 按钮开始此过程。
+- 按你的喜好输入 `Skill name`，然后选择技能的 `Default language`。
+- 选择 `Smart Home` 和 `Provision your own`，然后单击右上角的 `Create skill` 按钮。
 
 <p class='img'>
   <img src='/images/integrations/alexa/create_a_new_skill.png' alt='Screenshot: Create Smart Home skill'>
 </p>
 
-- In next screen, make sure *v3* is selected in `Payload version` and take note of your `Skill ID`
-- Now, you have created a skeleton of Smart Home skill. In the next step we will do some "real" developer work. Keep Alexa Developer Console open, we will need to change the skill configuration later.
+- 在下一个屏幕中，确保在 `Payload version` 中选择了 *v3*，并记下你的 `Skill ID`
+- 现在，你已经创建了一个智能家居技能骨架。在下一步中，我们将进行一些“真正的”开发工作。请保持 Alexa 开发者控制台打开，我们稍后需要更改技能配置。
 
-## Create an AWS Lambda Function
+## 创建 AWS Lambda 函数
 
-We will write a small piece of code hosted as an AWS Lambda function that will redirect requests from the Alexa Smart Home skill to your Home Assistant instance, then the Alexa integration in Home Assistant will process the request and send back the response. The Lambda function will then deliver the response back to the Alexa Smart Home skill.
+我们将编写一小段代码，作为 AWS Lambda 函数托管，用于将来自 Alexa 智能家居技能的请求重定向到你的 Home Assistant 实例，然后 Home Assistant 中的 Alexa 集成将处理该请求并发送回响应。随后，Lambda 函数会将响应送回 Alexa 智能家居技能。
 
-OK, let's go. You first need to sign in to your [AWS console](https://console.aws.amazon.com/), if you don't have an AWS account yet, you can create a new user [here](https://aws.amazon.com/free/) with 12-month free tier benefit. You don't need to worry about the cost if your account has already passed the first 12 months, as AWS provides up to 1 million Lambda requests, 1GB of outbound data and all inbound data for free, every month, for all users. See [Lambda pricing](https://aws.amazon.com/lambda/pricing/) for more details.
+好的，我们开始吧。你首先需要登录 [AWS 控制台](https://console.aws.amazon.com/)，如果你还没有 AWS 账户，可以在[此处](https://aws.amazon.com/free/)创建一个新用户，并享受 12 个月免费套餐权益。如果你的账户已经超过前 12 个月，也无需担心费用，因为 AWS 每月为所有用户免费提供最多 100 万次 Lambda 请求、1GB 出站数据以及所有入站数据。有关更多详细信息，请参阅 [Lambda 定价](https://aws.amazon.com/lambda/pricing/)。
 
-### Create an IAM Role for Lambda
+### 为 Lambda 创建 IAM 角色
 
-The first thing you need to do after signing into the [AWS console](https://console.aws.amazon.com/) is to create an IAM Role for Lambda execution. AWS has very strict access control, so you have to specifically define and assign the required permissions.
+登录 [AWS 控制台](https://console.aws.amazon.com/) 后，你需要做的第一件事是创建一个用于 Lambda 执行的 IAM 角色。AWS 有非常严格的访问控制，因此你必须专门定义并分配所需的权限。
 
-- Click `Services` in the top navigation bar, expand the menu to display all AWS services, then under the `Security, Identity, & Compliance` section click `IAM` to navigate to the IAM console. Or you may use this [link](https://console.aws.amazon.com/iam/home)
-- Click `Roles` in the left panel, then click `Create role`, select `AWS Service` -> `Lambda` in the first page of the wizard, then click `Next: Permissions`
-- Select `AWSLambdaBasicExecutionRole` policy, then click `Next: Tags`. (Tips: you can use the search box to filter the policy)
+- 单击顶部导航栏中的 `Services`，展开菜单以显示所有 AWS 服务，然后在 `Security, Identity, & Compliance` 部分下单击 `IAM` 以导航到 IAM 控制台。或者你可以使用此[链接](https://console.aws.amazon.com/iam/home)
+- 在左侧面板中单击 `Roles`，然后单击 `Create role`，在向导的第一页中选择 `AWS Service` -> `Lambda`，然后单击 `Next: Permissions`
+- 选择 `AWSLambdaBasicExecutionRole` 策略，然后单击 `Next: Tags`。（提示：你可以使用搜索框筛选策略）
 
 <p class='img'>
   <img src='/images/integrations/alexa/create_iam_role_attach_permission.png' alt='Screenshot: Attach permission policy to IAM role'>
 </p>
 
-- Give your new role a name, such as `AWSLambdaBasicExecutionRole-SmartHome`, then click the `Create role` button at the bottom of the page. You should be able to find your new role in the roles list now.
+- 为你的新角色指定一个名称，例如 `AWSLambdaBasicExecutionRole-SmartHome`，然后单击页面底部的 `Create role` 按钮。现在你应该能在角色列表中找到你的新角色。
 
-### Add Code to the Lambda Function
+### 向 Lambda 函数添加代码
 
-Next you need create a Lambda function.
+接下来，你需要创建一个 Lambda 函数。
 
-- Click `Services` in top navigation bar, expand the menu to display all AWS services, then under `Compute` section click `Lambda` to navigate to Lambda console. Or you may use this [link](https://console.aws.amazon.com/lambda/home)
-**IMPORTANT - Alexa Skills are only supported in specific AWS regions.** Your current server location will be displayed in the top-right corner (for example, Ohio). Select an available server from the list below ([reference](https://developer.amazon.com/en-US/docs/alexa/smarthome/develop-smart-home-skills-in-multiple-languages.html#deploy)) based on your Amazon account's locale, not your physical location. **Alexa Lambda functions created in other regions will not work properly and may prevent account linking! For example, if your locale is set to English (US) and you live in California, you must use US East (N.Virginia), not US West (Oregon). While the setup process will complete with an incorrect region, the skill will not function, and there will be no clear error messages indicating the cause.**
-  - **US East (N.Virginia)** region for English (US), English (CA) or Portuguese (BR) skills
-  - **EU (Ireland)** region for English (UK), English (IN), German (DE), Spanish (ES) or French (FR) skills
-  - **US West (Oregon)** region for Japanese and English (AU) skills.
+- 单击顶部导航栏中的 `Services`，展开菜单以显示所有 AWS 服务，然后在 `Compute` 部分下单击 `Lambda` 以导航到 Lambda 控制台。或者你可以使用此[链接](https://console.aws.amazon.com/lambda/home)
+**重要 - Alexa 技能仅在特定的 AWS 区域受支持。** 你当前的服务器位置将显示在右上角（例如，Ohio）。请根据你的 Amazon 账户的区域设置（而不是你的实际物理位置），从下面的列表中选择一个可用服务器（[参考](https://developer.amazon.com/en-US/docs/alexa/smarthome/develop-smart-home-skills-in-multiple-languages.html#deploy)）。**在其他区域创建的 Alexa Lambda 函数将无法正常工作，并可能阻止账户关联！例如，如果你的区域设置为英语（美国）且你住在加利福尼亚，则必须使用 US East (N.Virginia)，而不是 US West (Oregon)。虽然设置过程会在区域不正确的情况下完成，但技能将无法运行，并且不会有明确的错误消息说明原因。**
+  - **US East (N.Virginia)** 区域，用于英语（美国）、英语（加拿大）或葡萄牙语（巴西）技能
+  - **EU (Ireland)** 区域，用于英语（英国）、英语（印度）、德语（德国）、西班牙语（西班牙）或法语（法国）技能
+  - **US West (Oregon)** 区域，用于日语和英语（澳大利亚）技能。
 
-- Click `Functions` in the left navigation bar, to display the list of your Lambda functions.
-- Click `Create function`, select `Author from scratch`, then input a `Function name`.
-- Select `Python 3.x` as the `Runtime` (choose the latest available Python 3 version).
-- Optional: Choose `arm64` as `Architecture` (slightly better performance).
-- Expand the `Change default execution role` dropdown and make sure to select *Use an existing role* as `Execution role`, then select the role you just created from `Existing role` list.
-- Click `Create function`, then you can configure the details of Lambda function.
-- Expand the `Function overview` (if it isn't already expanded), then click `+ Add trigger` in the left part of the panel, then click `Alexa Smart Home` from the drop down list to add an Alexa Smart Home trigger to your Lambda function.
-- You will then be prompted to input the `Skill ID` from the skill you created in previous step. (Tip: you may need switch back to Alexa Developer Console to copy the `Skill ID`.) Then click `Add`.
-- Scroll down to `Code source`, then, if it isn't already open the `lambda_function.py`.
-- Clear the example code, and copy the Python script from: [https://gist.github.com/matt2005/744b5ef548cc13d88d0569eea65f5e5b](https://gist.github.com/matt2005/744b5ef548cc13d88d0569eea65f5e5b) (modified code to support Alexa's proactive mode, see details below)
-- Click the `Deploy` button to publish updated code.
-- Navigate to the `Configuration` tab, then select `Environment variables`. You need to add 1 environment variable and, if needed, 3 optional variables. This is done by selecting `Edit` then adding the following:
-  - *(required)* Key = BASE_URL, Value = your Home Assistant instance's Internet accessible URL. *Do not include the trailing `/`*.
-  - *(optional)* Key = NOT_VERIFY_SSL, Value = *True*. You can set this to *True* to ignore SSL issues, for example if you don't have a valid SSL certificate or you are using a self-signed certificate.
-  - *(optional)* Key = DEBUG, Value = *True*. Set this variable to log the debug message and to allow the LONG_LIVED_ACCESS_TOKEN
-  - *(optional, not recommend)* Key = LONG_LIVED_ACCESS_TOKEN, Value = your Home Assistant Long-Lived Access Token. To avoid the use of a long-lived access token you will connect your Alexa Smart Home skill with your Home Assistant user account in the later steps, meaning you don't need to add it here. However, the access token you got from login flow is only valid for 30 minutes. It will be hard for you to test lambda function with the access token in test data. So for your convenience, you can remove the access token from the test data, [generate a long-lived access token][generate-long-lived-access-token] put here, then the function will fall back to read token from environment variables. (tips: You did not enable the security storage for your environment variables, so your token saved here is not that safe. You should only use it for debugging and testing purpose. You should remove and delete the long-lived access token after you finish the debugging.)
+- 在左侧导航栏中单击 `Functions`，以显示你的 Lambda 函数列表。
+- 单击 `Create function`，选择 `Author from scratch`，然后输入 `Function name`。
+- 选择 `Python 3.x` 作为 `Runtime`（选择可用的最新 Python 3 版本）。
+- 可选：选择 `arm64` 作为 `Architecture`（性能略好）。
+- 展开 `Change default execution role` 下拉菜单，并确保选择 *Use an existing role* 作为 `Execution role`，然后从 `Existing role` 列表中选择你刚刚创建的角色。
+- 单击 `Create function`，然后你可以配置 Lambda 函数的详细信息。
+- 展开 `Function overview`（如果尚未展开），然后单击面板左侧的 `+ Add trigger`，接着从下拉列表中单击 `Alexa Smart Home`，为你的 Lambda 函数添加 Alexa 智能家居触发器。
+- 然后系统会提示你输入上一步创建的技能中的 `Skill ID`。（提示：你可能需要切换回 Alexa 开发者控制台来复制 `Skill ID`。）然后单击 `Add`。
+- 向下滚动到 `Code source`，然后，如果尚未打开 `lambda_function.py`，请打开它。
+- 清除示例代码，并复制以下位置的 Python 脚本：[https://gist.github.com/matt2005/744b5ef548cc13d88d0569eea65f5e5b](https://gist.github.com/matt2005/744b5ef548cc13d88d0569eea65f5e5b)（已修改代码以支持 Alexa 的主动模式，详情见下文）
+- 单击 `Deploy` 按钮以发布更新后的代码。
+- 导航到 `Configuration` 选项卡，然后选择 `Environment variables`。你需要添加 1 个环境变量，如有需要，还可添加 3 个可选变量。方法是选择 `Edit`，然后添加以下内容：
+  - *（必需）* Key = BASE_URL，Value = 你的 Home Assistant 实例的可通过互联网访问的 URL。*不要包含末尾的 `/`*。
+  - *（可选）* Key = NOT_VERIFY_SSL，Value = *True*。你可以将其设置为 *True* 以忽略 SSL 问题，例如，如果你没有有效的 SSL 证书或你正在使用自签名证书。
+  - *（可选）* Key = DEBUG，Value = *True*。设置此变量以记录调试消息并允许使用 LONG_LIVED_ACCESS_TOKEN
+  - *（可选，不推荐）* Key = LONG_LIVED_ACCESS_TOKEN，Value = 你的 Home Assistant 长期访问令牌。为避免使用长期访问令牌，你将在后续步骤中将 Alexa 智能家居技能与你的 Home Assistant 用户账户关联，这意味着你不需要在此处添加它。但是，你从登录流程获得的访问令牌仅有效 30 分钟。你将很难在测试数据中使用该访问令牌测试 Lambda 函数。因此，为了方便起见，你可以从测试数据中移除访问令牌，[生成长期访问令牌][generate-long-lived-access-token] 并放在此处，然后该函数将回退为从环境变量读取令牌。（提示：你未为环境变量启用安全存储，因此保存在此处的令牌并不那么安全。你只应将其用于调试和测试目的。完成调试后，应移除并删除长期访问令牌。）
 
 <p class='img'>
   <img src='/images/integrations/alexa/lambda_function_env_var.png' alt='Screenshot: Environment variables in Lambda function'>
 </p>
 
-- Now click the `Save` button in the bottom right hand corner.
-- Next you need to copy the ARN displayed in the top of the page, which is the identity of this Lambda function. You will need this ARN to continue Alexa Smart Home skill configuration later.
+- 现在单击右下角的 `Save` 按钮。
+- 接下来，你需要复制页面顶部显示的 ARN，它是此 Lambda 函数的标识。稍后继续配置 Alexa 智能家居技能时，你将需要此 ARN。
 
-### Test the Lambda Function
+### 测试 Lambda 函数
 
-Now, you have created the Lambda function, but before you can test it, you have to set up the necessary aspects of your Home Assistant configuration. Put the following minimal configuration into your {% term "`configuration.yaml`" %} file. It will expose all of your supported devices and automations to Alexa. It is strongly recommended to check the [configuration section](#alexa-smart-home-integration-configuration) and setup control of which devices and entities are exposed.
+现在，你已经创建了 Lambda 函数，但在测试它之前，你必须设置 Home Assistant 配置的必要部分。将以下最小配置放入你的 {% term "`configuration.yaml`" %} 文件中。它会将所有受支持的设备和自动化暴露给 Alexa。强烈建议查看[配置部分](#alexa-smart-home-integration-configuration)并设置对暴露哪些设备和实体的控制。
 
 ```yaml
 alexa:
   smart_home:
 ```
 
-After your Home Assistant has restarted, go back to the `AWS Lambda Console`, you are going to do some tests.
+Home Assistant 重启后，返回 `AWS Lambda Console`，你将进行一些测试。
 
-- Navigate to the `Test` tab, then select `Create new event`
-- Name your event, for example `Discovery`
-- Enter the following data into the code box named `Event JSON`:
+- 导航到 `Test` 选项卡，然后选择 `Create new event`
+- 为你的事件命名，例如 `Discovery`
+- 将以下数据输入名为 `Event JSON` 的代码框中：
 
 ```json
 {
@@ -211,80 +211,79 @@ After your Home Assistant has restarted, go back to the `AWS Lambda Console`, yo
 }
 ```
 
-- Click `Create` in the top right hand corner.
+- 单击右上角的 `Create`。
 
-This test event is a `Discovery` directive, your Home Assistant instance will respond with a list of devices Alexa can interact with. Since this test data is lacking a `token` in `payload.scope`, and your Lambda function will read the `LONG_LIVED_ACCESS_TOKEN` from environment variable.
+此测试事件是一个 `Discovery` 指令，你的 Home Assistant 实例将响应一个 Alexa 可与之交互的设备列表。由于此测试数据在 `payload.scope` 中缺少 `token`，并且你的 Lambda 函数将从环境变量中读取 `LONG_LIVED_ACCESS_TOKEN`。
 
-Click the `Test` button. If you don't have `LONG_LIVED_ACCESS_TOKEN` set, or you haven't enabled `DEBUG` you will get a `INVALID_AUTHORIZATION_CREDENTIAL` response as the execution result.
+单击 `Test` 按钮。如果你未设置 `LONG_LIVED_ACCESS_TOKEN`，或者未启用 `DEBUG`，你将获得 `INVALID_AUTHORIZATION_CREDENTIAL` 响应作为执行结果。
 
-You can log in to your Home Assistant and [generate a long-lived access token][generate-long-lived-access-token]. After you have entered your long-lived access token into the environment variable `LONG_LIVED_ACCESS_TOKEN` and set the `DEBUG` environment variable to `True`, do not forget to click the `Save` button before you `Test` again.
+你可以登录你的 Home Assistant，并[生成长期访问令牌][generate-long-lived-access-token]。在将长期访问令牌输入环境变量 `LONG_LIVED_ACCESS_TOKEN` 并将 `DEBUG` 环境变量设置为 `True` 后，别忘了在再次 `Test` 之前单击 `Save` 按钮。
 
-This time, you will get a list of your devices in the response. 🎉
+这一次，你将在响应中获得设备列表。🎉
 
-## Configure the Smart Home Service Endpoint
+## 配置智能家居服务端点
+现在删除长期访问令牌（如果需要），复制 Lambda 函数的 ARN，然后返回 [Alexa Developer Console][alexa-dev-console]。你将完成智能家居（Smart Home）技能的配置。
 
-Now remove the long-lived access token (if you want), copy the ARN of your Lambda function, then navigate back to the [Alexa Developer Console][alexa-dev-console]. You will finish the configuration of the Smart Home skill.
+- 返回 [Alexa Developer Console][alexa-dev-console]，如果不在 `Alexa Skills` 页面，请前往该页面。
+- 找到你刚创建的技能，点击 `Actions` 列中的 `Edit` 链接。
+- 在构建页面左侧导航栏中点击 `SMART HOME`。
+- 在 `2. Smart Home service endpoint` 下的 `Default endpoint` 中填入你从 Lambda 函数配置中复制的 `ARN`。
 
-- Return to the [Alexa Developer Console][alexa-dev-console], and go to `Alexa Skills` page if you are not.
-- Find the skill you just created, click `Edit` link in the `Actions` column.
-- Click `SMART HOME` in the left navigation bar of build page.
-- Fill in `Default endpoint` under `2. Smart Home service endpoint` using the `ARN` you copied from your Lambda function configuration.
+## 账户关联
 
-## Account linking
+Alexa 需要将你的 Amazon 账户与你的 Home Assistant 账户关联。这样 Home Assistant 才能确保只有经过身份验证的 Alexa 请求才能访问你家中的设备。要关联账户，你必须确保你的 Home Assistant 可以从互联网访问。
 
-Alexa needs to link your Amazon account to your Home Assistant account. Therefore Home Assistant can make sure only authenticated Alexa requests can access your home's devices. To link the account, you have to make sure your Home Assistant can be accessed from Internet.
+- 返回 [Alexa Developer Console][alexa-dev-console]，如果不在 `Alexa Skills` 页面，请前往该页面。
+- 找到你刚创建的技能，点击 `Actions` 列中的 `Edit` 链接。
+- 在构建页面左侧导航栏中点击 `ACCOUNT LINKING`
+- 不要打开"Allow users to link their account to your skill from within your application or website"开关。这会要求一个重定向 URI（Redirect URI），而这无法工作。
+- 输入所有要求的信息。假设你的 Home Assistant 可以通过 `https://[YOUR HOME ASSISTANT URL][:PORT]` 访问，其中 `PORT` 是 TCP 端口。如果端口是 `443`，则可以省略。对于 Alexa 账户关联，默认使用标准端口 443。如有需要，请使用防火墙进行转发：
+  - `Authorization URI`：`https://[YOUR HOME ASSISTANT URL][:PORT]/auth/authorize`
+  - `Access Token URI`：`https://[YOUR HOME ASSISTANT URL][:PORT]/auth/token`
 
-- Return to the [Alexa Developer Console][alexa-dev-console], go to `Alexa Skills` page if you are not.
-- Find the skill you just created, click `Edit` link in the `Actions` column.
-- Click `ACCOUNT LINKING` in the left navigation bar of build page
-- Do not turn on the "Allow users to link their account to your skill from within your application or website" switch. This will require a Redirect URI, which won't work.
-- Input all information required. Assuming your Home Assistant can be accessed by `https://[YOUR HOME ASSISTANT URL][:PORT]`, where `PORT` is the TCP port. The port can be omitted if it is `443`. For Alexa account linking, by default, the standard port 443 is used by default. Use your firewall to forward this, if needed:
-  - `Authorization URI`: `https://[YOUR HOME ASSISTANT URL][:PORT]/auth/authorize`
-  - `Access Token URI`: `https://[YOUR HOME ASSISTANT URL][:PORT]/auth/token`
+    虽然可以使用其他端口，但最好使用端口 443，在这种情况下请确保你的防火墙/代理通过端口 443 进行转发。
 
-    Although it is possible to assign a different port, it is preferable to use port 443, so in that case make sure your firewall/proxy is forwarding via port 443.
-
-    Read [more from the Alexa developer documentation](https://developer.amazon.com/en-US/docs/alexa/account-linking/requirements-account-linking.html) about requirements for account linking.
+    有关账户关联的要求，请阅读 [Alexa 开发者文档](https://developer.amazon.com/en-US/docs/alexa/account-linking/requirements-account-linking.html)中的更多内容。
 
     {% note %}
-    Despite the Alexa documentation's disclaimer, however, [Let's Encrypt](https://letsencrypt.org/) certificates are still accepted.
+    不过，尽管 Alexa 文档中有免责声明，[Let's Encrypt](https://letsencrypt.org/) 证书仍然是被接受的。
     {% endnote %}
 
 {% important %}
-You must use a valid/trusted SSL certificate for account linking to work.
-Self signed certificates will not work, but you can use a free Let's Encrypt certificate.
+你必须使用有效/受信任的 SSL 证书，账户关联才能正常工作。
+自签名证书无法使用，但你可以使用免费的 Let's Encrypt 证书。
 {% endimportant %}
 
-- `Client ID`:
-  - `https://pitangui.amazon.com/` if you are in US or BR
-  - `https://layla.amazon.com/` if you are in EU
-  - `https://alexa.amazon.co.jp/` if you are in JP and AU (not verified yet)
+- `Client ID`：
+  - 如果你位于美国或巴西，使用 `https://pitangui.amazon.com/`
+  - 如果你位于欧洲，使用 `https://layla.amazon.com/`
+  - 如果你位于日本和澳大利亚，使用 `https://alexa.amazon.co.jp/`（尚未验证）
 
-    The trailing slash is important here.
+    这里的末尾斜杠很重要。
 
-- `Client Secret`: input anything you like, Home Assistant does not check this field
-- `Your Authentication Scheme`: make sure you selected *Credentials in request body*. Home Assistant does not support *HTTP Basic*.
-- `Scope`: Click `+ Add scope` and input `smart_home`, Home Assistant is not using it yet, we may use it in the future when we allow more fine-grained access control.
-- You can leave `Domain List` and `Default Access Token Expiration Time` as empty.
+- `Client Secret`：随意输入任何内容，Home Assistant 不会检查此字段
+- `Your Authentication Scheme`：确保你选择了 *Credentials in request body*。Home Assistant 不支持 *HTTP Basic*。
+- `Scope`：点击 `+ Add scope` 并输入 `smart_home`，Home Assistant 目前尚未使用它，将来当我们允许更细粒度的访问控制时可能会使用。
+- 你可以将 `Domain List` 和 `Default Access Token Expiration Time` 留空。
 
 <p class='img'>
   <img src='/images/integrations/alexa/account_linking.png' alt='Screenshot: Account Linking'>
 </p>
 
-- Click `Save` button in the top right corner.
-- Next, you will use the Alexa Mobile App to link your account.
-  - In the Alexa app, navigate to `More` -> `Skills & Games` -> `Your Skills` -> `Dev`
-  - Click the Smart Home skill you just created.
-  - Click `Enable to use`.
-  - A new window will open to direct you to your Home Assistant's login screen.
-  - After you successfully login, you will be redirected back to the Alexa app.
-  - Alexa should automatically start discovering your devices now! This is indicated by a blue ring on your physical devices
-  - If not, ask Alexa to `Discover Devices`
-- Now, you can ask Alexa from your Echo or the Alexa App, _"Alexa, turn on bedroom light"_ 🎉
+- 点击右上角的 `Save` 按钮。
+- 接下来，你将使用 Alexa 手机应用来关联你的账户。
+  - 在 Alexa 应用中，前往 `More` -> `Skills & Games` -> `Your Skills` -> `Dev`
+  - 点击你刚创建的智能家居技能。
+  - 点击 `Enable to use`。
+  - 将打开一个新窗口，引导你进入 Home Assistant 的登录页面。
+  - 成功登录后，你将被重定向回 Alexa 应用。
+  - Alexa 现在应该会自动开始发现你的设备！这会通过实体设备上的蓝色圆环显示
+  - 如果没有，请让 Alexa `Discover Devices`
+- 现在，你可以通过 Echo 或 Alexa 应用向 Alexa 发出指令：_"Alexa, turn on bedroom light"_ 🎉
 
-## Alexa Smart Home Integration Configuration
+## Alexa Smart Home 集成配置
 
-Example configuration:
+配置示例：
 
 ```yaml
 alexa:
@@ -313,95 +312,95 @@ alexa:
 
 {% configuration %}
 alexa:
-  description: Alexa configuration
+  description: Alexa 配置
   required: true
   type: map
   keys:
     smart_home:
-      description: Alexa Smart Home configuration
+      description: Alexa Smart Home 配置
       required: true
       type: map
       keys:
         locale:
-          description: The locale of your Alexa devices. Supported locales are `de-DE`,  `en-AU`, `en-CA`, `en-GB`, `en-IN`, `en-US`, `es-ES`, `es-MX`, `es-US`,`fr-CA`, `fr-FR`, `hi-IN`, `it-IT`, `ja-JP`, `nl-NL`, and `pt-BR`. See [Alexa Locale](#alexa-locale) for additional information.
+          description: 你的 Alexa 设备所使用的区域设置。支持的区域设置有 `de-DE`、`en-AU`、`en-CA`、`en-GB`、`en-IN`、`en-US`、`es-ES`、`es-MX`、`es-US`、`fr-CA`、`fr-FR`、`hi-IN`、`it-IT`、`ja-JP`、`nl-NL` 和 `pt-BR`。更多信息请参见 [Alexa Locale](#alexa-locale)。
           required: false
           type: string
           default: en-US
         endpoint:
           description: >-
-            To enable proactive events, you send a message to the Alexa event gateway, send it to the event endpoint that aligns with the geographic availability of your smart home skill. Following is the list of endpoints and the regions they cover. See [Proactive Events](#proactive-events) for more information.
-             - North America: `https://api.amazonalexa.com/v3/events`
-             - Europe: `https://api.eu.amazonalexa.com/v3/events`
-             - Far East: `https://api.fe.amazonalexa.com/v3/events`
+            要启用主动事件（proactive events），你需要向 Alexa 事件网关发送消息，请将其发送到与你的智能家居技能地理可用区域相匹配的事件端点。以下是端点列表及其覆盖的区域。更多信息请参见 [Proactive Events](#proactive-events)。
+             - 北美：`https://api.amazonalexa.com/v3/events`
+             - 欧洲：`https://api.eu.amazonalexa.com/v3/events`
+             - 远东：`https://api.fe.amazonalexa.com/v3/events`
           required: false
           type: string
         client_id:
-          description: See [Proactive Events](#proactive-events) for more information.
+          description: 更多信息请参见 [Proactive Events](#proactive-events)。
           required: false
           type: string
         client_secret:
-          description: See [Proactive Events](#proactive-events) for more information.
+          description: 更多信息请参见 [Proactive Events](#proactive-events)。
           required: false
           type: string
         filter:
-          description: Filter domains and entities for Alexa. ([Configure Filter](#configure-filter))
+          description: 为 Alexa 过滤域和实体。（[配置过滤器](#configure-filter)）
           type: map
           keys:
             include_domains:
-              description: List of domains to include (e.g., `light`).
+              description: 要包含的域列表（例如 `light`）。
               required: false
               type: list
             exclude_domains:
-              description: List of domains to exclude (e.g., `light`).
+              description: 要排除的域列表（例如 `light`）。
               required: false
               type: list
             include_entity_globs:
-              description: Include all entities matching a listed pattern (e.g., `binary_sensor.*_motion`).
+              description: 包含所有匹配所列模式的实体（例如 `binary_sensor.*_motion`）。
               required: false
               type: list
             exclude_entity_globs:
-              description: Exclude all entities matching a listed pattern (e.g., `binary_sensor.*_motion`).
+              description: 排除所有匹配所列模式的实体（例如 `binary_sensor.*_motion`）。
               required: false
               type: list
             include_entities:
-              description: List of entities to include (e.g., `light.attic`).
+              description: 要包含的实体列表（例如 `light.attic`）。
               required: false
               type: list
             exclude_entities:
-              description: List of entities to exclude (e.g., `light.attic`).
+              description: 要排除的实体列表（例如 `light.attic`）。
               required: false
               type: list
         entity_config:
-          description: Configuration for specific entities. All subordinate keys are the corresponding entity ids or the domains, e.g., `alarm_control_panel.woowoo`.
+          description: 特定实体的配置。所有下级键为对应的实体 ID 或域，例如 `alarm_control_panel.woowoo`。
           required: false
           type: map
           keys:
             '`<ENTITY_ID>`':
-              description: Additional options for specific entities.
+              description: 特定实体的附加选项。
               required: false
               type: map
               keys:
                 name:
-                  description: Name of the entity to show in Amazon Alexa App.
+                  description: 在 Amazon Alexa 应用中显示的实体名称。
                   required: false
                   type: string
                 description:
-                  description: Description of the entity to show in Amazon Alexa App.
+                  description: 在 Amazon Alexa 应用中显示的实体描述。
                   required: false
                   type: string
                 display_categories:
                   description: >-
-                    Display category and iconography each entity is shown in the Alexa app. Separate each category with a comma. First category is primary. e.g., `MUSIC_SYSTEM,STREAMING_DEVICE,SPEAKER`. See [Alexa Display Categories](#alexa-display-categories) for a list of available categories.
+                    每个实体在 Alexa 应用中显示的类别和图标。每个类别之间用逗号分隔。第一个类别为主要类别。例如 `MUSIC_SYSTEM,STREAMING_DEVICE,SPEAKER`。可用类别列表请参见 [Alexa Display Categories](#alexa-display-categories)。
                   required: false
                   type: string
 {% endconfiguration %}
 
 <!-- omit in toc -->
-### Alexa locale
+### Alexa 区域设置
 
-The `locale` should match the location and language used for your Amazon echo devices.
+`locale` 应与你的 Amazon Echo 设备所使用的位置和语言相匹配。
 
-The supported locales are:
+支持的区域设置有：
 
 - `de-DE`
 - `en-AU`
@@ -420,21 +419,21 @@ The supported locales are:
 - `nl-NL`
 - `pt-BR`
 
-See [List of Capability Interfaces and Supported Locales][alexa-supported-locales].
+请参见[能力接口和支持的区域设置列表][alexa-supported-locales]。
 
 <!-- omit in toc -->
-### Proactive events
+### 主动事件
 
-The `endpoint`, `client_id` and `client_secret` are optional, and are only required if you want to enable Alexa's proactive mode (that is, "Send Alexa Events" enabled). Note the following if you want to enable proactive mode:
+`endpoint`、`client_id` 和 `client_secret` 是可选的，只有当你想启用 Alexa 的主动模式（即启用"Send Alexa Events"）时才需要。如果你想启用主动模式，请注意以下几点：
 
-- There are different endpoint URLs, depending on the region of your skill. Please check the available endpoints at <https://developer.amazon.com/docs/smarthome/send-events.html#endpoints>
-- The `client_id` and `client_secret` are not the ones used by the skill that have been set up using "Login with Amazon" (in the [Alexa Developer Console][alexa-dev-console]: Build > Account Linking), but rather from the "Alexa Skill Messaging" (in the Alexa Developer Console: Build > Permissions > Alexa Skill Messaging). To get them, you need to enable the "Send Alexa Events" permission.
-- If the "Send Alexa Events" permission was not enabled previously, you need to unlink and relink the skill using the Alexa App, or else Home Assistant will show the following error: "Token invalid and no refresh token available. Also, you need to restart your Home Assistant after each disabling/enabling the skill in Alexa."
+- 根据技能所在区域的不同，端点 URL 也不同。请在 <https://developer.amazon.com/docs/smarthome/send-events.html#endpoints> 查看可用的端点。
+- `client_id` 和 `client_secret` 不是通过"Login with Amazon"（在 [Alexa Developer Console][alexa-dev-console] 中：Build > Account Linking）设置的技能所使用的那些，而是来自"Alexa Skill Messaging"（在 Alexa Developer Console 中：Build > Permissions > Alexa Skill Messaging）。要获取它们，你需要启用"Send Alexa Events"权限。
+- 如果之前未启用"Send Alexa Events"权限，你需要使用 Alexa 应用取消关联并重新关联该技能，否则 Home Assistant 将显示以下错误："Token invalid and no refresh token available."。此外，每次在 Alexa 中禁用/启用该技能后，你都需要重启 Home Assistant。
 
 <!-- omit in toc -->
-### Configure filter
+### 配置过滤器
 
-By default, no entity will be excluded. To limit which entities are being exposed to Alexa, you can use the `filter` parameter. Keep in mind that only [supported platforms](#supported-platforms) can be added.
+默认情况下，不会排除任何实体。要限制哪些实体暴露给 Alexa，你可以使用 `filter` 参数。请记住，只有[受支持的平台](#supported-platforms)才能被添加。
 
 ```yaml
 # Example filter to include specified domains and exclude specified entities
@@ -452,12 +451,12 @@ alexa:
 
 {% include common-tasks/filters.md %}
 
-See the [troubleshooting](#troubleshooting) if you're experiencing issues setting up the integration.
+如果你在设置集成时遇到问题，请参见[故障排除](#troubleshooting)。
 
 <!-- omit in toc -->
-### Alexa Display Categories
+### Alexa 显示类别
 
-Configure a display category to override the display category and iconography each entity is shown in the Alexa app. This makes it easier to find and monitor devices.
+配置显示类别可以覆盖每个实体在 Alexa 应用中显示的类别和图标。这使查找和监控设备更加容易。
 
 ```yaml
 light.kitchen_light:
@@ -465,65 +464,65 @@ light.kitchen_light:
 ```
 
 {% note %}
-Devices such as cameras, garage doors, and alarm control panels require specific display categories to provide all available features from Amazon Alexa. Overriding the default display category will limit features provided by Amazon Alexa.
+摄像头、车库门和警报控制面板等设备需要特定的显示类别才能提供 Amazon Alexa 的所有可用功能。覆盖默认显示类别将限制 Amazon Alexa 提供的功能。
 {% endnote %}
 
-See [Alexa Display Categories][alexa-display-categories] for a complete list
+完整列表请参见 [Alexa Display Categories][alexa-display-categories]。
 
-## Supported platforms
+## 受支持的平台
 
-Home Assistant supports the following integrations through Alexa using a Smart Home Skill. For Home Assistant Link Users, documentation can be found [here](https://www.nabucasa.com/config/amazon_alexa/).
+Home Assistant 通过智能家居技能（Smart Home Skill）支持以下与 Alexa 配合使用的集成。对于 Home Assistant Link 用户，文档可以在[这里](https://www.nabucasa.com/config/amazon_alexa/)找到。
 
-The following paragraphs explain the features of the platforms that are currently supported.
+以下段落介绍了当前受支持平台的功能。
 
-### Alarm control panel
+### 警报控制面板
 
-Arm and disarm Alarm control panel entities. Ask Alexa for the state of the alarm control panel entity.
+布防和撤防警报控制面板实体。向 Alexa 询问警报控制面板实体的状态。
 
 - _"Alexa, arm my home in away mode."_
 - _"Alexa, arm my home."_
 - _"Alexa, disarm my home."_
 - _"Alexa, is my home armed?"_
 
-#### Arming
+#### 布防
 
-The alarm control panel state must be in the `disarmed` state before arming. Alexa does not support switching from an armed state without first disarming, e.g., switching from `armed_home` to `armed_night`.
+在布防之前，警报控制面板的状态必须处于 `disarmed` 状态。Alexa 不支持在不先撤防的情况下从已布防状态切换，例如从 `armed_home` 切换到 `armed_night`。
 
-The alarm control panel state `armed_custom_bypass` isn't supported by Alexa and is treated as `armed_home`.
+警报控制面板状态 `armed_custom_bypass` 不受 Alexa 支持，会被视为 `armed_home`。
 
 {% note %}
-Alexa does not support arming with voice PIN. Therefore if the alarm control panel requires a `code` for arming or the `code_arm_required` attribute is `true`, the entity will not be exposed during discovery.
-The alarm control panel may default the `code_arm_required` attribute to `true` even if the platform does not support or require it. To expose the alarm control panel during discovery, set `code_arm_required` to `false` in YAML. For the steps, refer to [Manual customization](/integrations/homeassistant/#manual-customization).
+Alexa 不支持使用语音 PIN 布防。因此，如果警报控制面板布防需要 `code`，或者 `code_arm_required` 属性为 `true`，则该实体在发现过程中不会被暴露。
+即使平台不支持或不要求，警报控制面板也可能默认将 `code_arm_required` 属性设为 `true`。要在发现过程中暴露警报控制面板，请在 YAML 中将 `code_arm_required` 设置为 `false`。具体步骤请参见[手动自定义](/integrations/homeassistant/#manual-customization)。
 {% endnote %}
 
-#### Disarming
+#### 撤防
 
-Users must opt-in to the disarm by voice feature in the Alexa App. Alexa will require a 4 digit voice personal identification number (PIN) for disarming. Configure a 4 digit PIN in the Alexa app, or use an existing 4 digit PIN code configured for the alarm control panel.
+用户必须在 Alexa 应用中选择启用语音撤防功能。Alexa 在撤防时会要求一个 4 位语音个人识别码（PIN）。在 Alexa 应用中配置一个 4 位 PIN，或使用为警报控制面板配置的现有 4 位 PIN 码。
 
 <p class='img'>
 <a href='/images/integrations/alexa/alexa_app_security_system_pin.png' target='_blank'>
   <img height='460' src='/images/integrations/alexa/alexa_app_security_system_pin.png' alt='Screenshot: Alexa App Security System PIN'/></a>
 </p>
 
-To use the existing code configured for the alarm control panel the `code` must be 4 digits and the `code_format` attribute must be `number`. After discovery, the Alexa app will offer the ability to use the existing `code`, or create an additional 4 digit PIN to use with Alexa.
+要使用为警报控制面板配置的现有代码，`code` 必须是 4 位数字，且 `code_format` 属性必须为 `number`。发现之后，Alexa 应用将提供使用现有 `code` 的选项，或创建一个额外的 4 位 PIN 供 Alexa 使用。
 
-The existing code is never communicated to Alexa from Home Assistant. During disarming, Alexa will ask for a PIN. The PIN spoken to Alexa is relayed to Home Assistant and passed to the `alarm_control_panel.alarm_disarm` action. If the `alarm_control_panel.alarm_disarm` action fails for any reason, it is assumed the PIN was incorrect and reported to Alexa as an invalid PIN.
+Home Assistant 绝不会将现有代码传送给 Alexa。在撤防期间，Alexa 会要求输入 PIN。对 Alexa 说出的 PIN 会被转发给 Home Assistant，并传递给 `alarm_control_panel.alarm_disarm` 动作。如果 `alarm_control_panel.alarm_disarm` 动作因任何原因失败，则假定 PIN 不正确，并向 Alexa 报告 PIN 无效。
 
-### Alert, Automation, Group
+### Alert、Automation、Group
 
-Turn on and off Alert, Automation, and Group entities as switches.
+像开关一样打开和关闭 Alert、Automation 和 Group 实体。
 
 - _"Alexa, turn on the front door alert."_
 - _"Alexa, turn off energy saving automations."_
 - _"Alexa, Downstairs to on."_
 
-### Binary sensor
+### 二进制传感器
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-Binary Sensors with a [`device_class`](/integrations/binary_sensor/#device-class) attribute of `door` `garage_door` `opening` `window` `motion` `presence` are supported.
+支持 [`device_class`](/integrations/binary_sensor/#device-class) 属性为 `door`、`garage_door`、`opening`、`window`、`motion`、`presence` 的二进制传感器。
 
-| `device_class` | Alexa Sensor Type |
+| `device_class` | Alexa 传感器类型 |
 | :------------: | :---------------: |
 |     `door`     |      Contact      |
 | `garage_door`  |      Contact      |
@@ -532,45 +531,44 @@ Binary Sensors with a [`device_class`](/integrations/binary_sensor/#device-class
 |    `motion`    |      Motion       |
 |   `presence`   |      Motion       |
 
-Ask Alexa for the state of a contact sensor.
+向 Alexa 询问接触传感器的状态。
 
 - _"Alexa, is the bedroom window open?"_
 
-#### Routines
+#### 例程
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-Alexa Routines can be triggered with Binary Sensors exposed as contact or motion sensors.
+以接触传感器或运动传感器形式暴露的二进制传感器可以触发 Alexa 例程（Routines）。
 
-Use the [Entity Customization Tool](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) to override the `device_class` attribute to expose a `binary_sensor` to Alexa.
+使用[实体自定义工具](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以将 `binary_sensor` 暴露给 Alexa。
 
-### Button, Input Button
-
-Activate Buttons and Input Buttons with the button name, or _"turn on"_ utterance. They will appear in the Alexa app as scenes.
+### Button、Input Button
+可以通过按钮名称或_"打开"_语音指令激活按钮和输入按钮。它们将在 Alexa 应用中显示为场景。
 
 - _"Alexa, Ring Phone."_
 - _"Alexa, turn on Ring Phone."_
 
-#### Routines
+#### 例程
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-Alexa Routines can be triggered when Buttons and Input Buttons are pressed.
+当按钮和输入按钮被按下时，可以触发 Alexa 例程。
 
-To enable this, buttons will appear to have "presence detection" capability. This is what allows this functionality since Alexa does not support button type devices. To trigger a routine when a button is pressed, select the button in the when menu and then select the "Person" capability.
+为了实现此功能，按钮将显示为具有"存在检测"（presence detection）功能。这正是实现此功能的原因，因为 Alexa 不支持按钮类型的设备。要在按下按钮时触发例程，请在"当……时"菜单中选择该按钮，然后选择"Person"功能。
 
 <p class='img'>
 <a href='/images/integrations/alexa/alexa_app_button_trigger.png' target='_blank'>
   <img height='460' src='/images/integrations/alexa/alexa_app_button_trigger.png' alt='Screenshot: Alexa App Button Routine Trigger'/></a>
 </p>
 
-#### Doorbell announcement with binary_sensor
+#### 使用 binary_sensor 进行门铃播报
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-Note that Home Assistant can support a doorbell natively with an `event` entity with `device_class` to `doorbell`
+请注意，Home Assistant 可以通过带有 `device_class` 为 `doorbell` 的 `event` 实体原生支持门铃。
 
-Configure a `binary_sensor` with `display_category` of `DOORBELL` in the [`entity_config`](#entity_config) to gain access to the doorbell notification settings in the Alexa App. Note that Home Assistant can support this natively with an `event` entity.
+在 [`entity_config`](#entity_config) 中为 `binary_sensor` 配置 `display_category` 为 `DOORBELL`，即可在 Alexa 应用中使用门铃通知设置。请注意，Home Assistant 可以通过 `event` 实体原生支持此功能。
 
 ```yaml
 alexa:
@@ -582,15 +580,15 @@ alexa:
         display_categories: DOORBELL
 ```
 
-Alexa will announce on all echo devices _"Someone is at the [entity name]"_ when a `binary_sensor` state changes from `off` to `on`.
+当 `binary_sensor` 的状态从 `off` 变为 `on` 时，Alexa 将在所有 Echo 设备上播报_"[实体名称]有人"_。
 
-See also [Event entities](#event-entities).
+另请参阅[事件实体](#event-entities)。
 
-#### Presence Detection with Binary Sensor
+#### 使用二进制传感器进行存在检测
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-Configure a `binary_sensor` that has a `device_class` attribute of `motion` or `presence` and configure `display_category` to `CAMERA` in the [`entity_config`](#entity_config) to gain access the presence detected notification settings in the Alexa App.
+配置一个 `device_class` 属性为 `motion` 或 `presence` 的 `binary_sensor`，并在 [`entity_config`](#entity_config) 中将 `display_category` 配置为 `CAMERA`，即可在 Alexa 应用中使用检测到人员的通知设置。
 
 ```yaml
 alexa:
@@ -602,10 +600,10 @@ alexa:
         display_categories: CAMERA
 ```
 
-Alexa will announce on all echo devices _"Person detected at [entity name]"_.
+Alexa 将在所有 Echo 设备上播报_"[实体名称]检测到人员"_。
 
 {% important %}
-Each Echo device will need the communication and Announcements setting enabled, and the Do Not Disturb feature turned off.
+每台 Echo 设备都需要启用通信和播报设置，并关闭勿扰模式功能。
 {% endimportant %}
 
  <p class='img'>
@@ -613,63 +611,63 @@ Each Echo device will need the communication and Announcements setting enabled, 
    <img height='460' src='/images/integrations/alexa/alexa_app_person_detection.png' alt='Screenshot: Alexa App Person Detection Notification'/></a>
  </p>
 
-[Image Processing](#image-processing) entities also support this notification.
+[图像处理](#image-processing)实体也支持此通知。
 
-### Camera
+### 摄像头
 
-View a camera stream on an Amazon echo device.
+在 Amazon Echo 设备上查看摄像头视频流。
 
 - _"Alexa, show the front door camera."_
 
-The [`stream`](/integrations/stream/) integration is required to stream cameras to Amazon echo devices.
+将摄像头视频流传输到 Amazon Echo 设备需要 [`stream`](/integrations/stream/) 集成。
 
-The Amazon echo device will request the camera stream from Home Assistant. The Home Assistant URL must be accessible from the network the Amazon echo device is connected to and must support HTTPS on port 443 with a certificate signed by [an Amazon approved certificate authority](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport). These requirements can be satisfied with Home Assistant Link, or LetsEncrypt/DuckDNS.
+Amazon Echo 设备将从 Home Assistant 请求摄像头视频流。Home Assistant 的 URL 必须可从 Amazon Echo 设备所连接的网络访问，并且必须支持端口 443 上的 HTTPS，并使用由 [Amazon 认可的证书颁发机构](https://ccadb-public.secure.force.com/mozilla/IncludedCACertificateReport)签名的证书。这些要求可以通过 Home Assistant Link 或 LetsEncrypt/DuckDNS 来满足。
 
-Enable preload stream option for cameras used with echo devices to reduce response time, and prevent timing out before the 6 second limit.
+为与 Echo 设备配合使用的摄像头启用预加载视频流选项，以减少响应时间，并防止在 6 秒限制之前超时。
 
-#### WebRTC live view
+#### WebRTC 实时画面
 
-Echo Show devices can also show your camera's live view using WebRTC. This works for cameras that support WebRTC, either directly or through the [go2rtc](/integrations/go2rtc/) integration. If your setup also meets the requirements for the stream above, that stream keeps working too.
+Echo Show 设备还可以使用 WebRTC 显示摄像头的实时画面。这适用于直接支持 WebRTC 或通过 [go2rtc](/integrations/go2rtc/) 集成支持 WebRTC 的摄像头。如果你的设置同时满足上述视频流的要求，该视频流也将继续工作。
 
-- The Echo Show only works with IPv4 addresses. If your camera stream is only available on an IPv6 address or a local network name (ending in `.local`), the live view won't work.
-- The video doesn't go straight over your local network. Instead, the Echo Show connects through your public internet address, or through a relay server (a TURN server). If you use Home Assistant Link, relay servers are set up for you. Without Home Assistant Link, your public internet address may work just fine with the default settings. If the live view doesn't start, add your own TURN server with the [WebRTC](/integrations/web_rtc/) integration.
-- If the live view doesn't work, turn on [debug logging](#debugging) for `homeassistant.components.alexa`. The log shows each live view session, the network addresses sent to the Echo Show, and how long Home Assistant took to respond.
+- Echo Show 仅支持 IPv4 地址。如果你的摄像头视频流仅在 IPv6 地址或本地网络名称（以 `.local` 结尾）上可用，实时画面将无法工作。
+- 视频不会直接通过你的本地网络传输。相反，Echo Show 会通过你的公共互联网地址或中继服务器（TURN 服务器）进行连接。如果你使用 Home Assistant Link，则会为你设置中继服务器。如果不使用 Home Assistant Link，在默认设置下，你的公共互联网地址可能也能正常工作。如果实时画面无法启动，请通过 [WebRTC](/integrations/web_rtc/) 集成添加你自己的 TURN 服务器。
+- 如果实时画面无法工作，请为 `homeassistant.components.alexa` 启用[调试日志](#debugging)。日志会显示每个实时画面会话、发送到 Echo Show 的网络地址，以及 Home Assistant 响应所需的时间。
 
 {% important %}
-Alexa only checks if a camera supports WebRTC when it discovers your devices. If WebRTC becomes available later, for example because go2rtc started after Alexa discovered your devices, the live view won't show up for that camera. To fix this, just say _"Alexa, discover devices"_, so Alexa picks up the change.
+Alexa 仅在发现你的设备时检查摄像头是否支持 WebRTC。如果 WebRTC 是后来才可用的，例如因为 go2rtc 在 Alexa 发现你的设备之后才启动，则该摄像头的实时画面将不会显示。要解决此问题，只需说_"Alexa, discover devices"_，让 Alexa 获取此更改。
 {% endimportant %}
 
-### Climate
+### 空调（Climate）
 
-Single, double, and triple set-point thermostats are supported. The temperature value from the thermostat will also be exposed at a separate [temperature sensor](#sensor).
+支持单设定点、双设定点和三设定点恒温器。恒温器的温度值还将作为单独的[温度传感器](#sensor)公开。
 
-#### Set Thermostat Temperature
+#### 设置恒温器温度
 
 - _"Alexa, set thermostat to 20."_
 - _"Alexa, set the AC to 75."_
 - _"Alexa, make it warmer in here."_
 - _"Alexa, make it cooler in here."_
 
-#### Thermostat Mode
+#### 恒温器模式
 
 - _"Alexa, set living room thermostat to automatic."_
 
-- `DRY` is shown in Alexa app as `DEHUMIDIFY`
-- `ECO` is handled as a `preset` in Home Assistant, and will not display in the Alexa app.
-- `FAN_ONLY` is not supported by the Alexa voice model and is shown as `OFF` in the Alexa App.
+- `DRY` 在 Alexa 应用中显示为 `DEHUMIDIFY`
+- `ECO` 在 Home Assistant 中作为 `preset` 处理，不会显示在 Alexa 应用中。
+- `FAN_ONLY` 不受 Alexa 语音模型支持，在 Alexa 应用中显示为 `OFF`。
 
-To change the thermostat mode, the exact utterance must be used:
+要更改恒温器模式，必须使用确切的语音指令：
 
 - _"Alexa, set [entity name] to [mode utterance]."_
 
-If the climate entity supports on/off, use _"turn on"_ and _"turn off"_ utterances with the entity name or the mode utterance.
+如果空调实体支持开/关，请将_"打开"_和_"关闭"_语音指令与实体名称或模式语音指令配合使用。
 
 - _"Alexa, turn on the [mode utterance]."_
 - _"Alexa, turn off the [entity name]."_
 
-Alexa supports the following utterances value for climate thermostat mode:
+Alexa 支持以下用于空调恒温器模式的语音指令值：
 
-| HA Climate Mode | Alexa Mode Utterances   |
+| HA 空调模式 | Alexa 模式语音指令        |
 | --------------- | ----------------------- |
 | `AUTO`          | _"auto"_, _"automatic"_ |
 | `COOL`          | _"cool"_, _"cooling"_   |
@@ -678,87 +676,87 @@ Alexa supports the following utterances value for climate thermostat mode:
 | `DRY`           | _"dry"_, _"dehumidify"_ |
 | `OFF`           | _"off"_                 |
 
-### Cover
+### 卷帘（Cover）
 
-Covers should be configured with the appropriate `device_class`.
+卷帘应配置相应的 `device_class`。
 
-Covers with a `device_class` of `blind`, `shade`, `curtin` are shown as an Interior Blind in the Alexa App and Covers with a `window`, `awning`, or `shutter` will show as an Exterior Blind.
+`device_class` 为 `blind`、`shade`、`curtin` 的卷帘在 Alexa 应用中显示为室内百叶窗（Interior Blind），而 `device_class` 为 `window`、`awning` 或 `shutter` 的卷帘将显示为室外百叶窗（Exterior Blind）。
 
-Covers with the `device_class` of `garage` are shown as a [Garage Door](#garage-doors) and support the Open by Voice PIN feature.
+`device_class` 为 `garage` 的卷帘显示为[车库门](#garage-doors)，并支持语音 PIN 开门功能。
 
-Use the [Entity Customization Tool](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) to override the `device_class` attribute to correctly expose a `cover` to Alexa.
+使用[实体自定义工具](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以正确地将 `cover` 公开给 Alexa。
 
-#### Open/Close/Raise/Lower
+#### 打开/关闭/升起/降下
 
-Home Assistant configures covers with semantics that provide _"raise"_, _"lower"_, _"open"_, _"close"_ utterances for covers. In addition to semantics _"turn on"_ / _"turn off"_ utterances will also work.
+Home Assistant 为卷帘配置了提供_"升起"_、_"降下"_、_"打开"_、_"关闭"_语音指令的语义。除了这些语义外，_"打开"_/_"关闭"_语音指令也可以使用。
 
 - _"Alexa, open the garage door."_
 - _"Alexa, close the curtain."_
 - _"Alexa, lower the shades."_
 - _"Alexa, raise the roof!"_
 
-Semantics are assigned based on the features supported by the cover. If the cover supports tilt functionality, the semantics _"open"_ and _"close"_ are assigned to the tilt functionality, and the semantics _"raise"_ and _"lower"_ are assigned to the position functionality.
+语义是根据卷帘支持的功能分配的。如果卷帘支持倾斜功能，则_"打开"_和_"关闭"_语义将分配给倾斜功能，而_"升起"_和_"降下"_语义将分配给位置功能。
 
-If the cover does not support tilt, all semantics _"raise"_, _"lower"_, _"open"_, _"close"_ are assigned to the position functionality.
+如果卷帘不支持倾斜，则所有语义_"升起"_、_"降下"_、_"打开"_、_"关闭"_都将分配给位置功能。
 
-#### Set Cover Position
+#### 设置卷帘位置
 
-Covers that support a set position can be controlled using percentages.
+支持设定位置的卷帘可以使用百分比进行控制。
 
 - _"Alexa, set the [entity name] position to thirty percent."_
 - _"Alexa, increase [entity name] position by ten percent."_
 - _"Alexa, decrease [entity name] position by twenty percent."_
 
-| Locale  | Friendly Name Synonyms    |
+| 区域    | 友好名称同义词            |
 | ------- | ------------------------- |
 | `en-US` | _"position"_, _"opening"_ |
 
-Currently, Alexa only supports friendly name synonyms for the `en-US` locale.
+目前，Alexa 仅支持 `en-US` 区域设置的友好名称同义词。
 
-#### Set Cover Tilt
+#### 设置卷帘倾斜
 
-Covers that support tilt position can be controlled using percentages.
+支持倾斜位置的卷帘可以使用百分比进行控制。
 
 - _"Alexa, set the [entity name] tilt to thirty percent."_
 - _"Alexa, increase [entity name] tilt by ten percent."_
 - _"Alexa, decrease [entity name] tilt by twenty percent."_
 
-| Locale  | Friendly Name Synonyms             |
+| 区域    | 友好名称同义词                     |
 | ------- | ---------------------------------- |
 | `en-US` | _"tilt"_, _"angle"_, _"direction"_ |
 
-Currently, Alexa only supports friendly name synonyms for the `en-US` locale.
+目前，Alexa 仅支持 `en-US` 区域设置的友好名称同义词。
 
-#### Stop the Covers operation
+#### 停止卷帘操作
 
-To stop the covers operation, say:
+要停止卷帘操作，请说：
 
 - _"Alexa, stop [entity name]."_
 
-If your cover supports the `STOP` feature, this will stop the cover operation.
-If your cover supports the `STOP_TILT` feature, this will stop the cover tilt operation.
-If both features are enabled, both the cover and the cover tilt will be stopped.
+如果你的卷帘支持 `STOP` 功能，这将停止卷帘操作。
+如果你的卷帘支持 `STOP_TILT` 功能，这将停止卷帘倾斜操作。
+如果两个功能都已启用，卷帘和卷帘倾斜都将被停止。
 
-#### Garage doors
+#### 车库门
 
-Covers with a `device_class` of `garage` support the Open by Voice PIN feature in the Alexa app. Configure a 4 digit PIN code to open the garage door in the Alexa app.
+`device_class` 为 `garage` 的卷帘支持 Alexa 应用中的语音 PIN 开门功能。在 Alexa 应用中配置一个 4 位 PIN 码以打开车库门。
 
 <p class='img'>
 <a href='/images/integrations/alexa/alexa_app_garage_door_pin.png' target='_blank'>
   <img height='460' src='/images/integrations/alexa/alexa_app_garage_door_pin.png' alt='Screenshot: Alexa App Garage Door Open by voice'/></a>
 </p>
 
-### Event entities
+### 事件实体
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-#### Doorbell events
+#### 门铃事件
 
-Home Assistant `event` entities can trigger a doorbell announcement in Alexa if the `device_class` of the `event` entity is set to `doorbell`.
-Alexa will announce on all echo devices _"Someone is at the [entity name]"_ when an `event` entity has received an updated.
+如果 `event` 实体的 `device_class` 设置为 `doorbell`，Home Assistant `event` 实体可以触发 Alexa 中的门铃播报。
+当 `event` 实体收到更新时，Alexa 将在所有 Echo 设备上播报_"[实体名称]有人"_。
 
 {% note %}
-Each Amazon Echo device will need the communication and announcements setting enabled and the Do Not Disturb feature turned off.
+每台 Amazon Echo 设备都需要启用通信和播报设置，并关闭勿扰模式功能。
 {% endnote %}
 
 <p class='img'>
@@ -766,13 +764,13 @@ Each Amazon Echo device will need the communication and announcements setting en
   <img height='460' src='/images/integrations/alexa/alexa_app_doorbell_announcement.png' alt='Screenshot: Alexa App Doorbell Notification'/></a>
 </p>
 
-### Fan
+### 风扇
 
-Control fan speed, direction, and oscillation.
+控制风扇速度、方向和摆动。
 
-#### Fan speed
+#### 风扇速度
 
-The fan device must support percentage based speeds with the `percentage` attribute.
+风扇设备必须支持基于百分比的转速，并带有 `percentage` 属性。
 
 - _"Alexa, set the fan speed to three."_
 - _"Alexa, set the fan speed to fifty percent."_
@@ -780,60 +778,60 @@ The fan device must support percentage based speeds with the `percentage` attrib
 - _"Alexa, turn up the speed on the tower fan."_
 - _"Alexa, set the air speed on the tower fan to maximum."_
 
-#### Fan Preset Mode
+#### 风扇预设模式
 
-The fan device must support the `preset_mode` attribute.
+风扇设备必须支持 `preset_mode` 属性。
 
 - _"Alexa, set the fan preset to eco."_
 - _"Alexa, set the fan preset to smart."_
 - _"Alexa, set the fan preset to auto."_
 
-Currently, Alexa only supports `en-US` locale for preset modes.
+目前，Alexa 仅支持 `en-US` 区域设置的预设模式。
 
-#### Fan Direction
+#### 风扇方向
 
-The fan device must support the `direction` attribute.
+风扇设备必须支持 `direction` 属性。
 
 - _"Alexa, set the fan direction to forward."_
 - _"Alexa, set the fan direction to reverse."_
 
-#### Fan Oscillation
+#### 风扇摆动
 
-The fan device must support the `oscillating` attribute.
+风扇设备必须支持 `oscillating` 属性。
 
 - _"Alexa, is oscillate on for the tower fan?"_
 - _"Alexa, turn on swivel for the tower fan."_
 - _"Alexa, turn on oscillation mode for the table fan."_
 
-| Locale  | Friendly Name Synonyms                                                   |
+| 区域    | 友好名称同义词                                                           |
 | ------- | ------------------------------------------------------------------------ |
 | `en-US` | _"oscillate"_, _"swivel"_, _"oscillation"_, _"spin"_, _"back and forth"_ |
 
-Currently, Alexa only supports friendly name synonyms for the `en-US` locale.
+目前，Alexa 仅支持 `en-US` 区域设置的友好名称同义词。
 
-### Humidifier
+### 加湿器
 
-Control power, target humidity and mode.
+控制电源、目标湿度和模式。
 
-#### Humidifier target humidity
+#### 加湿器目标湿度
 
 - _"Alexa, set the [entity name] humidity to fifty percent."_
 
-#### Humidifier Mode
+#### 加湿器模式
 
-The humidifier device must support the `mode` attribute.
+加湿器设备必须支持 `mode` 属性。
 
 - _"Alexa, set the [entity name] mode to eco."_
 
-### Image Processing
+### 图像处理
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件](#proactive-events)。
 
-#### Presence Detection Notification
+#### 存在检测通知
 
-All `image_processing` entities support the presence detected notification settings in the Alexa App. Any state change will trigger the notification.
+所有 `image_processing` 实体都支持 Alexa 应用中的检测到人员通知设置。任何状态变化都会触发通知。
 
-Alexa will announce on all echo devices _"Person detected at [entity name]"_.
+Alexa 将在所有 Echo 设备上播报_"[实体名称]检测到人员"_。
 
  <p class='img'>
    <a href='/images/integrations/alexa/alexa_app_person_detection.png' target='_blank'>
@@ -841,20 +839,20 @@ Alexa will announce on all echo devices _"Person detected at [entity name]"_.
  </p>
 
 {% note %}
-Display category will default to `CAMERA` to enable presence detected notification settings in the Alexa App. Each Echo device will need the communication and Announcements setting enabled, and the Do Not Disturbed feature turned off.
+显示类别将默认为 `CAMERA`，以启用 Alexa 应用中的检测到人员通知设置。每台 Echo 设备都需要启用通信和播报设置，并关闭勿扰模式功能。
 {% endnote %}
 
-### Input Number and Number
+### 输入数字和数字
 
-Control an `input_number` or `number` entity with Alexa. Configures Alexa with the `min`, `max`, `step`, and `unit_of_measurement` attributes for the entity.
+使用 Alexa 控制 `input_number` 或 `number` 实体。为 Alexa 配置该实体的 `min`、`max`、`step` 和 `unit_of_measurement` 属性。
 
 - _"Alexa, set [entity name] to forty five [unit of measurement]."_
 - _"Alexa, increase the [entity name] by two."_
 - _"Alexa, set the [entity name] to maximum."_
 
-The following table lists the possible friendly name synonyms available for a Input Number or Number with `min: -90, max: 90, step: 45, unit_of_measurement: degrees`.
+下表列出了 `min: -90, max: 90, step: 45, unit_of_measurement: degrees` 的输入数字或数字可用的友好名称同义词。
 
-| Fan Range | Friendly Name Synonyms                    |
+| 风扇范围  | 友好名称同义词                            |
 | --------- | ----------------------------------------- |
 | -90       | _"negative ninety"_, _"minimum"_, _"min"_ |
 | -45       | _"negative forty five"_                   |
@@ -862,31 +860,31 @@ The following table lists the possible friendly name synonyms available for a In
 | 45        | _"forty five"_                            |
 | 90        | _"ninety"_, _"maximum"_, _"max"_          |
 
-The `unit_of_measurement` will be used to select a supported unit label from the [Global Alexa catalog](https://developer.amazon.com/en-US/docs/alexa/device-apis/resources-and-assets.html#global-alexa-catalog). If there is no match it will be assigned a preset controller.
+`unit_of_measurement` 将用于从 [Global Alexa 目录](https://developer.amazon.com/en-US/docs/alexa/device-apis/resources-and-assets.html#global-alexa-catalog)中选择受支持的单位标签。如果没有匹配项，将为其分配一个预设控制器。
 
-The following units are supported: °C, °F, K, m, km, mi, yd, in, kg, g, oz, lb, L, ft³, m³, gal and %
+支持以下单位：°C、°F、K、m、km、mi、yd、in、kg、g、oz、lb、L、ft³、m³、gal 和 %
 
-### Light
+### 灯
 
-Control lights with _"turn on"_ and _"turn off"_ utterances, adjust brightness, color, and temperature.
+使用_"打开"_和_"关闭"_语音指令控制灯光，调节亮度、颜色和色温。
 
 - _"Alexa, turn on the bathroom light."_
 - _"Alexa, turn off the patio light."_
 
-#### Brightness
+#### 亮度
 
-Lights that support brightness can be adjusted with percentages ranging from 0 to 100 percent.
+支持亮度的灯可以使用 0 到 100 的百分比进行调节。
 
 - _"Alexa, set the bedroom light to fifty percent."_
 - _"Alexa, living room lights to one hundred percent."_
 
-The _"dim"_ utterance will decrease the brightness of a light 25 percentage points.
+_"调暗"_语音指令会将灯的亮度降低 25 个百分点。
 
 - _"Alexa, dim the bathroom light."_
 
-#### Color Temperature
+#### 色温
 
-Adjust lights that support color temperature using the following friendly names:
+使用以下友好名称调节支持色温的灯：
 
 - _"Alexa, set the dining room softer."_
 - _"Alexa, make the living room warmer."_
@@ -895,9 +893,9 @@ Adjust lights that support color temperature using the following friendly names:
 - _"Alexa, make the living room warm white."_
 - _"Alexa, set the kitchen to daylight."_
 
-The following table lists the possible friendly name synonyms available to lights that support color temperature.
+下表列出了支持色温的灯可用的友好名称同义词。
 
-| Color Temperature in Kelvin | Friendly Name Synonyms           |
+| 色温（开尔文）              | 友好名称同义词                   |
 | --------------------------- | -------------------------------- |
 | 2200                        | _"warm"_, _"warm white"_         |
 | 2700                        | _"incandescent"_, _"soft white"_ |
@@ -905,237 +903,236 @@ The following table lists the possible friendly name synonyms available to light
 | 5500                        | _"daylight"_, _"daylight white"_ |
 | 7000                        | _"cool"_, _"cool white"_         |
 
-Use _"warmer"_, _"softer"_, _"cooler_, _"whiter"_ utterances to adjust color temperature by 50 `mired` (approximately 300-500 degree kelvin change).
+使用_"更暖"_、_"更柔和"_、_"更冷"_、_"更白"_语音指令以 50 `mired`（约 300-500 开尔文的变化）调节色温。
 
 - _"Alexa, set the dining room softer."_
 - _"Alexa, make the living room warmer."_
 - _"Alexa, set the dining room cooler."_
 - _"Alexa, make the living room light whiter."_
 
-#### Color
+#### 颜色
 
-Set the light color using the CSS [basic color keywords](https://drafts.csswg.org/css-color-3/#html4) or [extended color keywords](https://drafts.csswg.org/css-color-3/#svg-color) as the friendly color name.
+使用 CSS [基本颜色关键字](https://drafts.csswg.org/css-color-3/#html4)或[扩展颜色关键字](https://drafts.csswg.org/css-color-3/#svg-color)作为友好的颜色名称来设置灯光颜色。
 
 - _"Alexa, set the front porch light to blue."_
 - _"Alexa, set the bedroom light to red."_
 - _"Alexa, change the kitchen to the color crimson."_
 
-### Lock
+### 锁
+- _"Alexa，锁上前门。"_
+- _"Alexa，解锁地牢。"_
 
-- _"Alexa, lock my front door."_
-- _"Alexa, unlock the dungeon."_
+#### 解锁
 
-#### Unlocking
+要解锁，Alexa 会要求一个 4 位数的语音个人识别码（PIN）。请在 Alexa 应用中配置一个 4 位数的 PIN 才能解锁锁具。
 
-To unlock, Alexa will require a 4 digit voice personal identification number (PIN) for unlocking. Configure a 4 digit PIN in the Alexa app to unlock locks.
+### 媒体播放器
 
-### Media Player
+#### 切换频道
 
-#### Change Channel
+- _"Alexa，把客厅电视的频道换到 200。"_
+- _"Alexa，把电视的频道换到 PBS。"_
+- _"Alexa，客厅电视下一个频道。"_
+- _"Alexa，电视频道向上。"_
+- _"Alexa，电视频道向下。"_
 
-- _"Alexa, change the channel to 200 on the Living Room TV."_
-- _"Alexa, change the channel to PBS on the TV."_
-- _"Alexa, next channel on the Living Room TV."_
-- _"Alexa, channel up on the TV."_
-- _"Alexa, channel down on the TV."_
+#### 扬声器音量
 
-#### Speaker Volume
+- _"Alexa，把扬声器的音量设为 50。"_
+- _"Alexa，把音响的音量调低 20。"_
+- _"Alexa，调低客厅电视的音量。"_
+- _"Alexa，静音扬声器。"_
+- _"Alexa，取消扬声器静音。"_
+- _"Alexa，调低音响的音量。"_
+- _"Alexa，把扬声器的音量调高 20。"_
 
-- _"Alexa, set the volume of the speakers to 50."_
-- _"Alexa, turn the volume down on the stereo by 20."_
-- _"Alexa, turn the volume down on Living Room TV."_
-- _"Alexa, mute speakers."_
-- _"Alexa, unmute speakers."_
-- _"Alexa, lower the volume on the stereo."_
-- _"Alexa, volume up 20 on the speakers."_
+#### 均衡器模式
 
-#### Equalizer Mode
+支持从预设的 `sound_mode_list` 中更改媒体播放器的 `sound_mode`。
 
-Supports changing the Media Player `sound_mode` from the preset `sound_mode_list`.
+- _"Alexa，把电视的模式设为电影。"_
 
-- _"Alexa, set mode to movie on the TV."_
+Alexa 仅支持以下模式：`movie`、`music`、`night`、`sport`、`tv`。
 
-Alexa only supports the following modes: `movie`, `music`, `night`, `sport`, `tv`.
+#### 输入源
 
-#### Inputs
+支持从预设的 `source_list` 中更改媒体播放器的 `source`。
 
-Supports changing the Media Player `source` from the preset `source_list`.
+- _"Alexa，把客厅电视的输入源切换到 DVD。"_
 
-- _"Alexa, change the input to DVD on the Living Room TV."_
-
-Home Assistant will attempt to translate the `media_player` `source_list` into a valid `source` name for Alexa. Alexa only supports the following input names:
+Home Assistant 会尝试将 `media_player` 的 `source_list` 转换为 Alexa 有效的 `source` 名称。Alexa 仅支持以下输入源名称：
 
 `AUX 1`, `AUX 2`, `AUX 3`, `AUX 4`, `AUX 5`, `AUX 6`, `AUX 7`, `BLURAY`, `CABLE`, `CD`, `COAX 1`, `COAX 2`, `COMPOSITE 1`, `DVD`, `GAME`, `HD RADIO`, `HDMI 1`, `HDMI 2`, `HDMI 3`, `HDMI 4`, `HDMI 5`, `HDMI 6`, `HDMI 7`, `HDMI 8`, `HDMI 9`, `HDMI 10`, `HDMI ARC`, `INPUT 1`, `INPUT 2`, `INPUT 3`, `INPUT 4`, `INPUT 5`, `INPUT 6`, `INPUT 7`, `INPUT 8`, `INPUT 9`, `INPUT 10`, `IPOD`, `LINE 1`, `LINE 2`, `LINE 3`, `LINE 4`, `LINE 5`, `LINE 6`, `LINE 7`, `MEDIA PLAYER`, `OPTICAL 1`, `OPTICAL 2`, `PHONO`, `PLAYSTATION`, `PLAYSTATION 3`, `PLAYSTATION 4`, `SATELLITE`, `SMARTCAST`, `TUNER`, `TV`, `USB DAC`, `VIDEO 1`, `VIDEO 2`, `VIDEO 3`, `XBOX`
 
-#### Playback State
+#### 播放状态
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件（Proactive Events）](#proactive-events)。
 
 {% note %}
-Intents to seek forwards (skip) or to rewind (go back) are not supported at the moment.
+目前不支持快进（跳过）或快退（返回）的意图。
 {% endnote %}
 
-### Remote
+### 遥控器
 
-Supports changing the Remote `activity` from the given `activity_list`
+支持从给定的 `activity_list` 中更改遥控器的 `activity`
 
-- _"Alexa, change the TV to PlayStation."_
-- _"Alexa, change the input on the TV to PlayStation."_
+- _"Alexa，把电视切换到 PlayStation。"_
+- _"Alexa，把电视的输入源切换到 PlayStation。"_
 
 {% note %}
-Alexa does not allow the following words to be used as activity names:
+Alexa 不允许以下词语用作活动名称：
 
 `alarm`, `alarms`, `all alarms`, `away mode`, `bass`, `camera`, `date`, `date today`, `day`, `do not disturb`, `drop in`, `music`, `night light`, `notification`, `playing`, `sleep sounds`, `time`, `timer`, `today in music`, `treble`, `volume`, `way f. m.`
 {% endnote %}
 
-### Scene
+### 场景
 
-Activate scenes with scene name, or _"turn on"_ utterance. Home Assistant does not support deactivate or _"turn off"_ for scenes.
+通过场景名称或 _"turn on"_ 语句激活场景。Home Assistant 不支持针对场景的停用或 _"turn off"_。
 
-- _"Alexa, Party Time."_
-- _"Alexa, turn on Party Time."_
+- _"Alexa，Party Time。"_
+- _"Alexa，打开 Party Time。"_
 
-### Script
+### 脚本
 
-Run script with script name, or _"turn on"_ utterance. Deactivate a running script with _"turn off"_ utterance.
+通过脚本名称或 _"turn on"_ 语句运行脚本。使用 _"turn off"_ 语句停止正在运行的脚本。
 
-- _"Alexa, Party Time."_
-- _"Alexa, turn on Party Time."_
-- _"Alexa, turn off Party Time."_
+- _"Alexa，Party Time。"_
+- _"Alexa，打开 Party Time。"_
+- _"Alexa，关闭 Party Time。"_
 
-### Sensor
+### 传感器
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件（Proactive Events）](#proactive-events)。
 
-Only temperature sensors are configured.
+仅支持配置温度传感器。
 
-- _"Alexa, what's the temperature in the kitchen?"_
-- _"Alexa, what's the upstairs temperature?"_
+- _"Alexa，厨房的温度是多少？"_
+- _"Alexa，楼上的温度是多少？"_
 
-### Switch, Input Boolean
+### 开关、输入布尔（Input Boolean）
 
-Support _"turn on"_ and _"turn off"_ utterances.
+支持 _"turn on"_ 和 _"turn off"_ 语句。
 
-- _"Alexa, turn on the vacuum."_
-- _"Alexa, turn off the lights."_
+- _"Alexa，打开吸尘器。"_
+- _"Alexa，关闭灯光。"_
 
-#### Routines
+#### 例程
 
-Requires [Proactive Events](#proactive-events) enabled.
+需要启用[主动事件（Proactive Events）](#proactive-events)。
 
-Alexa Routines can be triggered when Switches and Input Booleans change state.
+当开关和输入布尔（Input Boolean）改变状态时，可以触发 Alexa 例程。
 
-To enable this, Switches and Input Booleans will appear as contact sensors in the when menu of Alexa Routines. This is because Alexa does not support triggering routines from switch-type devices, only from contact and motion sensors. In this menu when you select a switch, `Open` corresponds to `on` and `Close` corresponds to `off`.
+要启用此功能，开关和输入布尔（Input Boolean）会作为门窗传感器出现在 Alexa 例程的"when"菜单中。这是因为 Alexa 不支持从开关类型的设备触发例程，只支持从门窗传感器和运动传感器触发。在此菜单中选择一个开关时，`Open` 对应 `on`，`Close` 对应 `off`。
 
 <p class='img'>
 <a href='/images/integrations/alexa/alexa_app_switch_trigger.png' target='_blank'>
   <img height='460' src='/images/integrations/alexa/alexa_app_switch_trigger.png' alt='Screenshot: Alexa App Switch Routine Trigger'/></a>
 </p>
 
-### Timer
+### 计时器
 
-Start a timer with using the _"turn on"_ utterance.
+使用 _"turn on"_ 语句启动计时器。
 
-- _"Alexa, turn on the laundry."_
+- _"Alexa，打开洗衣机。"_
 
-Cancel a timer using the _"turn off"_ utterance.
+使用 _"turn off"_ 语句取消计时器。
 
-- _"Alexa, turn off the laundry."_
+- _"Alexa，关闭洗衣机。"_
 
-Pause and Restart Timer entities in Home Assistant.
+暂停和重启 Home Assistant 中的计时器实体。
 
-- _"Alexa, pause the microwave."_
-- _"Alexa, hold the sous vide."_
-- _"Alexa, restart the microwave."_
+- _"Alexa，暂停微波炉。"_
+- _"Alexa，暂停低温慢煮机。"_
+- _"Alexa，重启微波炉。"_
 
 {% important %}
-To avoid issues with Alexa's built-in timer functionality, the timer entity should not include the word "timer" in its friendly name.
+为避免与 Alexa 内置的计时器功能产生冲突，计时器实体的友好名称中不应包含"timer"一词。
 {% endimportant %}
 
-### Vacuum
+### 吸尘器
 
-Support _"turn on"_ and _"turn off"_ utterances. Pause and Resume
+支持 _"turn on"_ 和 _"turn off"_ 语句。支持暂停和恢复。
 
-- _"Alexa, turn on the vacuum."_
-- _"Alexa, pause the vacuum."_
-- _"Alexa, restart the vacuum."_
+- _"Alexa，打开吸尘器。"_
+- _"Alexa，暂停吸尘器。"_
+- _"Alexa，重启吸尘器。"_
 
-### Valve
+### 阀门
 
-Valves are not supported natively within Alexa. So within Alexa, they are represented as a device of an unknown type. 
+Alexa 原生不支持阀门。因此在 Alexa 中，它们被表示为未知类型的设备。
 
-#### Open/close
+#### 打开/关闭
 
-Home Assistant configures valves with semantics that provide  _"open"_ and _"close"_ utterances.
+Home Assistant 为阀门配置了提供 _"open"_ 和 _"close"_ 语句的语义。
 
-- _"Alexa, open the water valve."_
-- _"Alexa, close the gas valve."_
+- _"Alexa，打开水阀。"_
+- _"Alexa，关闭燃气阀。"_
 
-#### Set valve position
+#### 设置阀门位置
 
-Valves that support a set position can be controlled using percentages.
+支持设置位置的阀门可以通过百分比进行控制。
 
-- _"Alexa, set the [entity name] position to thirty percent."_
-- _"Alexa, increase [entity name] position by ten percent."_
-- _"Alexa, decrease [entity name] position by twenty percent."_
+- _"Alexa，把 [实体名称] 的位置设为百分之三十。"_
+- _"Alexa，把 [实体名称] 的位置增加百分之十。"_
+- _"Alexa，把 [实体名称] 的位置减少百分之二十。"_
 
-| Locale  | Friendly Name Synonyms    |
+| 区域设置 | 友好名称同义词             |
 | ------- | ------------------------- |
 | `en-US` | _"position"_, _"opening"_ |
 
-Currently, Alexa only supports friendly name synonyms for the `en-US` locale.
+目前，Alexa 仅支持 `en-US` 区域设置的友好名称同义词。
 
-#### Stop the valve
+#### 停止阀门
 
-Valves that support `stop` closing or opening will have an extra toggle control that allows you to stop the valve closing or opening operation.
+支持 `stop` 关闭或打开的阀门会有一个额外的开关控件，允许你停止阀门的关闭或打开操作。
 
-### Water heater
+### 热水器
 
-Single, double, and triple set-point thermostats are supported. The temperature value from the thermostat will also be exposed at a separate [temperature sensor](#sensor).
+支持单、双和三设定点的恒温器。恒温器的温度值也会作为单独的[温度传感器](#sensor)公开。
 
-#### Set target temperature
+#### 设置目标温度
 
-- _"Alexa, set the boiler's target temperature to 50."_
+- _"Alexa，把锅炉的目标温度设为 50。"_
 
-You can ask Alexa about the current temperature and current target temperature.
+你可以询问 Alexa 当前温度和当前目标温度。
 
-- _"Alexa, what is the boiler's target temperature?"_
-- _"Alexa, what is the boiler's current temperature?"_
+- _"Alexa，锅炉的目标温度是多少？"_
+- _"Alexa，锅炉的当前温度是多少？"_
 
-#### Operation Mode
+#### 运行模式
 
-The operation mode can be set from the UI. All Home Assistant operation modes can be set (English only).
+运行模式可以在 UI 中设置。所有 Home Assistant 运行模式都可以设置（仅限英语）。
 
-- _"Alexa, set main boiler to eco."_
+- _"Alexa，把主锅炉设为 eco。"_
 
-To change the water heater's mode, the exact utterance must be used:
+要更改热水器的模式，必须使用确切的语句：
 
-- _"Alexa, set [entity name] to [mode utterance]."_
+- _"Alexa，把 [实体名称] 设为 [模式语句]。"_
 
-If the water heater entity supports on/off, use _"turn on"_ and _"turn off"_ utterances with the entity name or the mode utterance.
+如果热水器实体支持开/关，请将 _"turn on"_ 和 _"turn off"_ 语句与实体名称或模式语句一起使用。
 
-- _"Alexa, turn on the [mode utterance]."_
-- _"Alexa, turn off the [entity name]."_
+- _"Alexa，打开 [模式语句]。"_
+- _"Alexa，关闭 [实体名称]。"_
 
-## Troubleshooting
-
-<!-- omit in toc -->
-### Binary Sensor not available in Routine Trigger
-
-Binary Sensors with a [`device_class`](/integrations/binary_sensor/#device-class) attribute of `door` `garage_door` `opening` `window` `motion` `presence` are supported.
-
-Use the [Entity Customization Tool](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) to override the `device_class` attribute to expose a `binary_sensor` to Alexa.
+## 故障排除
 
 <!-- omit in toc -->
-### Token Invalid and no Refresh Token Available
+### 例程触发器中无法使用二进制传感器
 
-Disable and re-enable the skill using the Alexa App; then restart Home Assistant.
+支持 [`device_class`](/integrations/binary_sensor/#device-class) 属性为 `door`、`garage_door`、`opening`、`window`、`motion`、`presence` 的二进制传感器。
 
-## Debugging
+使用[实体自定义工具](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)覆盖 `device_class` 属性，以便将 `binary_sensor` 公开给 Alexa。
 
-The Alexa integration will log additional information about state updates and other messages when the log level is set to `debug`. Add the relevant line below to the {% term "`configuration.yaml`" %}:
+<!-- omit in toc -->
+### 令牌无效且没有可用的刷新令牌
 
-If using Alexa with an Alexa Smart Home Skill and Lambda function such as haaska:
+使用 Alexa 应用禁用并重新启用该技能；然后重启 Home Assistant。
+
+## 调试
+
+当日志级别设置为 `debug` 时，Alexa 集成将记录有关状态更新和其他消息的额外信息。将下面相关的行添加到 {% term "`configuration.yaml`" %} 中：
+
+如果通过 Alexa 智能家居技能（Alexa Smart Home Skill）和 Lambda 函数（例如 haaska）使用 Alexa：
 
 ```yaml
 logger:
@@ -1144,7 +1141,7 @@ logger:
     homeassistant.components.alexa: debug
 ```
 
-If using Home Assistant Link you also need to debug `hass_nubucasa.iot`:
+如果使用 Home Assistant Link，你还需要调试 `hass_nubucasa.iot`：
 
 ```yaml
 logger:

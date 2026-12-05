@@ -1,53 +1,53 @@
 ---
-title: "Relays"
+title: "继电器"
 action: lcn.relays
 domain: lcn
-description: "Sets the relay states."
+description: "设置继电器状态。"
 related_actions:
   - lcn.led
   - lcn.lock_keys
   - lcn.pck
 ---
 
-This action sets the state of the eight relays on an LCN module in one call. You provide the states as a string of eight characters, where each character controls one relay.
+此动作可一次性设置 LCN 模块上八个继电器的状态。您需要以一个由八个字符组成的字符串提供状态，其中每个字符控制一个继电器。
 
-Each character represents the state change of a relay:
+每个字符代表一个继电器的状态变化：
 
-- `1`: on
-- `0`: off
-- `T`: toggle
-- `-`: no change
+- `1`：打开
+- `0`：关闭
+- `T`：切换
+- `-`：不改变
 
-For example, `T---001-` toggles relay 1, leaves relays 2 to 4 unchanged, turns relays 5 and 6 off, turns relay 7 on, and leaves relay 8 unchanged.
+例如，`T---001-` 会切换继电器 1，保持继电器 2 到 4 不变，关闭继电器 5 和 6，打开继电器 7，并保持继电器 8 不变。
 
 {% include actions/ui_header.md %}
 
-To set the relay states from an automation or a script:
+要在自动化或脚本中设置继电器状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Relays**.
-6. Select the LCN module or group in the **Device** field and enter the relay **State** string.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **LCN: Relays**。
+6. 在 **设备** 字段中选择 LCN 模块或分组，并输入继电器 **状态** 字符串。
+7. 选择 **保存**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标。您需要通过 **设备** 字段来选择 LCN 模块或分组。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 要发送命令的 LCN 模块或分组。
   required: true
 State:
-  description: "The relay states as an eight-character string, using `1` (on), `0` (off), `T` (toggle), and `-` (no change)."
+  description: "以八个字符的字符串表示的继电器状态，使用 `1`（打开）、`0`（关闭）、`T`（切换）和 `-`（不改变）。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.relays`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lcn.relays`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -57,20 +57,20 @@ action: |
     state: "T---001-"
 {% endexample %}
 
-This applies the relay state changes described by the string to the selected module.
+这会将字符串所描述的继电器状态变化应用到所选模块。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 state:
   description: >
-    The relay states as an eight-character string, using `1` (on),
-    `0` (off), `T` (toggle), and `-` (no change).
+    以八个字符的字符串表示的继电器状态，使用 `1`（打开）、
+    `0`（关闭）、`T`（切换）和 `-`（不改变）。
   required: true
   type: string
 {% endoptions_yaml %}

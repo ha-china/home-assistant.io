@@ -1,35 +1,35 @@
 ---
-title: "Set date"
+title: "设置日期"
 action: date.set_value
 domain: date
-description: "Sets the value of a date entity."
+description: "设置日期实体的值。"
 ---
 
-Use this action to set a date entity to a specific date, for example a next-service date, a holiday start, or any other date you keep track of in Home Assistant.
+使用此操作将日期实体设置为特定日期，例如下次维护日期、假期开始日期，或您在 Home Assistant 中跟踪的任何其他日期。
 
 {% include actions/ui_header.md %}
 
-To set a date from an automation or a script:
+要从自动化或脚本中设置日期：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the date entity you want to set.
-6. From the actions shown for that target, select **Set date**.
-7. Set the **Date** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要设置的日期实体。
+6. 在该目标显示的操作中，选择 **Set date**。
+7. 设置您想要应用的 **Date**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Date:
-  description: The date to set on the entity, in `YYYY-MM-DD` format.
+  description: 要在实体上设置的日期，格式为 `YYYY-MM-DD`。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `date.set_value`. A basic example looks like this:
+在 YAML 中，此操作称为 `date.set_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,36 +40,36 @@ action: |
     date: "2024-11-01"
 {% endexample %}
 
-This sets `date.next_service` to November 1, 2024.
+这会将 `date.next_service` 设置为 2024 年 11 月 1 日。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 date:
-  description: The date to set on the entity, in `YYYY-MM-DD` format.
+  description: 要在实体上设置的日期，格式为 `YYYY-MM-DD`。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with date entities.
-- Provide the date in `YYYY-MM-DD` format, for example `2024-11-01`.
+- 此操作仅适用于日期实体。
+- 请以 `YYYY-MM-DD` 格式提供日期，例如 `2024-11-01`。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set a reminder date when a task completes
+### 自动化：任务完成时设置提醒日期
 
-Move a date entity forward whenever a maintenance task is marked done.
+每当维护任务被标记为完成时，将日期实体向前推移。
 
-- **Trigger**: State changed: Filter replaced changes to _on_
-- **Action**: Set date
-  - **Target**: Next filter change
-  - **Date**: A date of your choosing
+- **触发器**：状态改变：Filter replaced 变为 _on_
+- **动作**：设置日期
+  - **目标**：Next filter change
+  - **日期**：您选择的日期
 
 {% details "Show example YAML" %}
 

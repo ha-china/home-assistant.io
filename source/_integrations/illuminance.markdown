@@ -1,17 +1,17 @@
 ---
-description: This integration provides illuminance automation triggers and conditions.
+description: 此集成提供照度自动化触发器和条件。
 ha_release: 2026.4
 ha_domain: illuminance
 ---
 
-This {% term integration %} provides automation triggers and conditions for binary sensors with device class light and for sensor and number entities with device class illuminance. There are no configuration options for this integration.
+此 {% term integration %} 为设备类别为光线（light）的二进制传感器，以及设备类别为照度（illuminance）的传感器和数字实体提供自动化触发器和条件。此集成没有配置选项。
 
-## Illuminance and brightness
+## 照度与亮度
 
-- **Illuminance** is a measured input. It describes how much ambient light is reaching a sensor and is reported in lux (lx) by entities like a room or outdoor light sensor. You react to it with the triggers and conditions in this integration.
-- **Brightness** is a controllable output. It is a property of light entities in the [Light integration](/integrations/light/), expressed as a value between 0 and 255, or as a percentage in the UI. You set it when turning a lamp on, for example with the **Turn on light** action and setting **Brightness** to 40%.
+- **照度（Illuminance）** 是测量输入值。它描述有多少环境光到达传感器，并由房间或室外光线传感器等实体以勒克斯（lx）为单位报告。你可以使用此集成中的触发器和条件对其做出响应。
+- **亮度（Brightness）** 是可控制的输出值。它是 [Light 集成](/integrations/light/)中灯光实体的属性，以 0 到 255 之间的值表示，或在界面中以百分比表示。你可以在打开灯具时设置它，例如使用 **打开灯光** 动作并将 **亮度** 设置为 40%。
 
-A common pattern is to combine them: use an [Illuminance crossed threshold](/triggers/illuminance.crossed_threshold/) trigger to react when ambient light drops, then use the Light integration's **Turn on light** action to set the lamps to the brightness level you want.
+一种常见的组合方式是：使用 [照度跨过阈值](/triggers/illuminance.crossed_threshold/) 触发器在环境光下降时做出响应，然后使用 Light 集成的 **打开灯光** 动作将灯具设置为你想要的亮度级别。
 
 {% include integrations/triggers.md %}
 

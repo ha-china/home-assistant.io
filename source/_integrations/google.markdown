@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to use Google Calendar in Home Assistant.
+description: 在 Home Assistant 中使用 Google 日历的说明。
 ha_release: 0.33
 ha_domain: google
 api: Google Calendar API
 api_link: https://console.cloud.google.com/apis/library/calendar-json.googleapis.com
 ---
 
-The **Google Calendar** {% term integration %} allows you to connect your [Google Calendar](https://calendar.google.com) to Home Assistant. The integration adds {% term calendar %} entities that are shown on the *Calendar* dashboard, and can be used for automations based on any event, or limited to specific matching criteria.
+**Google 日历**（Google Calendar）{% term integration %} 允许您将 [Google 日历](https://calendar.google.com) 连接到 Home Assistant。该集成会添加 {% term calendar %} 实体（entity），显示在*日历*仪表盘上，并可用于基于任意事件的自动化，或仅限于特定匹配条件。
 
-## Prerequisites
+## 前提条件
 
-You need to configure developer credentials to allow Home Assistant to access your Google Account. The current recommended approach is to create *Web Auth* credentials for Google Calendar since
-the same credentials work for all Google integrations. Previously, this integration only supported
-*Device Auth* and those credentials are no longer recommended. You can continue to use *Device Auth*
-credentials but they will only work with Google Calendar.
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。目前推荐的做法是为 Google 日历创建 *Web Auth* 凭据，因为
+相同的凭据适用于所有 Google 集成。以前，此集成仅支持
+*Device Auth*，这些凭据已不再推荐。您可以继续使用 *Device Auth*
+凭据，但它们只能用于 Google 日历。
 
 {% include integrations/google_client_secret.md %}
 
@@ -25,106 +25,103 @@ credentials but they will only work with Google Calendar.
 
 {% configuration_basic %}
 Home Assistant access to Google Calendar:
-  description: "**Read/Write access (can create events)**, the default, lets Home Assistant create and delete events in the calendars you can edit. **Read-only access** only reads your calendars. After you change it, Home Assistant asks you to sign in to Google again, so that its access matches the new setting."
+  description: "**读/写访问权限（可创建事件）**是默认选项，允许 Home Assistant 在您可编辑的日历中创建和删除事件。**只读访问权限**仅读取您的日历。更改后，Home Assistant 会要求您重新登录 Google，以使其访问权限与新设置相匹配。"
 {% endconfiguration_basic %}
 
-## Troubleshooting
+## 故障排除
 
-If the setup process fails and you see an error message such as *Authentication code expired, please try again* you may want to try the flow again. You may also check the logs for additional error messages that may indicate a misconfiguration such as an invalid client id or secret.
+如果设置过程失败，并且您看到诸如*身份验证代码已过期，请重试*之类的错误消息，您可以尝试重新执行该流程。您还可以查看日志以获取其他错误消息，这些消息可能表明配置有误，例如无效的客户端 ID 或密钥。
 
-If you have an error with your credentials, you can delete them in the [application credentials](/integrations/application_credentials/) user interface.
+如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)用户界面中删除它们。
 
-### Video tutorial
-This video tutorial explains how to set up Google Calendar in Home Assistant and how you can trigger an automation based on a calendar event.
+### 视频教程
+本视频教程讲解了如何在 Home Assistant 中设置 Google 日历，以及如何基于日历事件触发自动化。
 
 <lite-youtube videoid="r2WbpxKDOD4" videotitle="How To Use Calendar Events in Home Assistant - Tutorial" posterquality="maxresdefault"></lite-youtube>
 
-## Calendar entities
+## 日历实体
 
-Each Google Calendar from *My Calendars* ([more info](https://support.google.com/calendar/answer/37095)) is represented as a [calendar](/integrations/calendar) entity in Home Assistant.
+*我的日历*（My Calendars）中的每个 Google 日历（[更多信息](https://support.google.com/calendar/answer/37095)）在 Home Assistant 中都表示为一个[日历](/integrations/calendar)实体。
 
-For example, your calendar named *Personal* is created as entity `calendar.personal`. You may rename an entity, or disable any entities which you don't need.
+例如，您名为 *Personal* 的日历会被创建为实体 `calendar.personal`。您可以重命名实体，或禁用任何不需要的实体。
 
-## Calendar event automations
+## 日历事件自动化
 
-Individual Calendar *Events* are what is powering automations such as:
+单个日历*事件*（Event）是以下自动化运行的基础，例如：
 
-- Turn on a light at the *start* of the event named *Front Yard Light*
-- Send a notification *5 minutes before the start of any event*
-- Stop the media player *30 minutes after* the *end* of the event named *Exercise*.
+- 在名为 *Front Yard Light* 的事件*开始*时打开灯
+- 在*任意事件开始前 5 分钟*发送通知
+- 在名为 *Exercise* 的事件*结束后 30 分钟*停止媒体播放器。
 
-See [calendar automations](/integrations/calendar#automation) for an overview, and read more about [calendar trigger variables](/docs/automation/trigger-data/#calendar-triggers) for the available information you can use in a condition or action such as the event `summary`, `description`, `location` and more.
+请参阅[日历自动化](/integrations/calendar#automation)了解概览，并阅读有关[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)的更多信息，以了解可在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
 
-## Calendar entity attributes
+## 日历实体属性
 
-The calendar entity has additional attributes related to a single next upcoming event.
+日历实体具有与下一个即将到来的单个事件相关的附加属性。
 
 {% tip %}
-Using the entity state and attributes is more error prone and less flexible than using Calendar Automations. The calendar entity itself may only track a single upcoming active event and can't handle multiple events with the same start time, or overlapping events.
+使用实体状态和属性比使用日历自动化更容易出错且不够灵活。日历实体本身可能只能跟踪一个即将到来的活动事件，无法处理具有相同开始时间的多个事件或重叠的事件。
 {% endtip %}
 
 
 {% details "Attributes" %}
 
-- **all_day**: `true`/`false` if this is an all day event. Will be `false` if there is no event found.
-- **message**: The event summary.
-- **description**: The event description.
-- **location**: The event location.
-- **start_time**: Start time of event.
-- **end_time**: End time of event.
+- **all_day**: 如果是全天事件，则为 `true`/`false`。如果未找到事件，则为 `false`。
+- **message**: 事件摘要。
+- **description**: 事件描述。
+- **location**: 事件地点。
+- **start_time**: 事件开始时间。
+- **end_time**: 事件结束时间。
 
 {% enddetails %}
 
 {% include integrations/actions.md %}
 
-## More configuration
+## 更多配置
 
 
 {% details "More Configuration" %}
 
 {% warning %}
-It is not recommended to new users to use these settings as they are not
-compatible with other Home Assistant features, but this documentation is available
-for existing users.
+不建议新用户使用这些设置，因为它们与其他 Home Assistant 功能不兼容，但本文档可供现有用户使用。
 {% endwarning %}
 
-The integration supports additional configuration from a file `google_calendars.yaml` which is available for existing users before version `2022.06`. This file is no longer automatically populated.
+该集成支持来自文件 `google_calendars.yaml` 的额外配置，该文件适用于 `2022.06` 版本之前的现有用户。此文件不再自动生成。
 
 {% configuration %}
 cal_id:
-  description: The Google *generated* unique id for this calendar.
+  description: Google 为此日历*生成*的唯一 ID。
   required: true
   type: string
   default: "**DO NOT CHANGE THE DEFAULT VALUE**"
 entities:
-  description: Yes, you can have multiple sensors for a calendar!
+  description: 是的，您可以为同一个日历设置多个传感器！
   required: true
   type: list
   keys:
     device_id:
       description: >
-        The name that all your automations/scripts
-        will use to reference this device.
+        您的所有自动化/脚本将用于引用此设备的名称。
       required: true
       type: string
     name:
-      description: What is the name of your sensor that you'll see in the frontend.
+      description: 您将在前端看到的传感器名称。
       required: true
       type: string
     search:
-      description: If set will only trigger for matched events.
+      description: 如果设置，将仅对匹配的事件触发。
       required: false
       type: string
     offset:
       description: >
-        A set of characters that precede a number in the event title
-        for designating a pre-trigger state change on the sensor.
-        This should be in the format of HH:MM or MM.
+        事件标题中位于数字之前的一组字符，用于指定传感器
+        的预触发状态变化。
+        其格式应为 HH:MM 或 MM。
       required: false
       type: string
       default: "!!"
     ignore_availability:
-      description: "Should we respect `free`/`busy` flags?"
+      description: "是否应遵守 `free`/`busy` 标志？"
       required: false
       type: boolean
       default: true

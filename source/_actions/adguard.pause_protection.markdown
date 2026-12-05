@@ -1,8 +1,8 @@
 ---
-title: "Pause protection"
+title: "暂停保护"
 action: adguard.pause_protection
 domain: adguard
-description: "Pauses protection in AdGuard Home for a duration, after which AdGuard Home enables it again."
+description: "在 AdGuard Home 中暂停保护一段指定的时间，之后 AdGuard Home 会重新启用保护。"
 related_actions:
   - adguard.refresh
   - adguard.add_url
@@ -11,35 +11,35 @@ related_actions:
   - adguard.disable_url
 ---
 
-The **AdGuard Home: Pause protection** action turns off AdGuard Home protection for a set amount of time. When that time is up, AdGuard Home turns protection back on by itself.
+**AdGuard Home: 暂停保护**动作会在设定的时间内关闭 AdGuard Home 保护。时间一到，AdGuard Home 会自动重新开启保护。
 
-This is useful when a website or app doesn't work correctly because AdGuard Home blocks something it needs. For example, a checkout page, a sign-in link in an email, or a streaming app might need a few minutes without blocking. Pausing protection means you don't have to remember to turn it back on afterward. To turn protection off or on without a time limit, use the **Protection** switch instead.
+当某个网站或应用无法正常工作是因为 AdGuard Home 拦截了它所需的内容时，这个功能就很有用。例如，结账页面、电子邮件中的登录链接，或流媒体应用可能需要几分钟不被拦截的时间。暂停保护意味着您无需记住之后要重新开启。如果想在无时间限制的情况下关闭或开启保护，请改用**保护**开关。
 
 {% include actions/ui_header.md %}
 
-To pause protection from an automation or a script:
+要在自动化或脚本中暂停保护：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AdGuard Home: Pause protection**.
-6. Enter the **Duration** for how long protection should stay paused.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **AdGuard Home: 暂停保护**。
+6. 输入保护应保持暂停的**持续时间**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。只有拥有管理员权限的用户才能运行此动作。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Duration:
-  description: How long to pause protection for. The duration must be at least 1 second.
+  description: 暂停保护的时长。持续时间必须至少为 1 秒。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `adguard.pause_protection`. A basic example looks like this:
+在 YAML 中，此动作写作 `adguard.pause_protection`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,41 +48,41 @@ action: |
     duration: "00:30:00"
 {% endexample %}
 
-This pauses AdGuard Home protection for 30 minutes.
+这会将 AdGuard Home 保护暂停 30 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
   description: >
-    How long to pause protection for. The duration must be at least 1 second.
-    For a list of all accepted formats, refer to
-    [Durations in automations and scripts](/docs/automation/durations/).
+    暂停保护的时长。持续时间必须至少为 1 秒。
+    有关所有可接受格式的列表，请参阅
+    [自动化和脚本中的持续时间](/docs/automation/durations/)。
   required: true
   type: [string, integer, map]
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- If you have more than one AdGuard Home instance set up in Home Assistant, this action pauses protection on all of them.
-- While protection is paused, the **Protection** switch shows as off. When AdGuard Home resumes protection, the switch turns back on within about 10 seconds.
-- To resume protection before the duration ends, turn on the **Protection** switch.
+- 只有管理员才能运行此动作。
+- 如果您在 Home Assistant 中设置了多个 AdGuard Home 实例，此动作会暂停所有实例上的保护。
+- 在保护暂停期间，**保护**开关显示为关闭状态。当 AdGuard Home 恢复保护时，开关会在大约 10 秒内重新开启。
+- 要在持续时间结束前恢复保护，请开启**保护**开关。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Pause protection from a dashboard button
+### 自动化：通过仪表盘按钮暂停保护
 
-Give everyone in your home a quick way to pause blocking for 10 minutes when a website doesn't load correctly. This example uses a button {% term helper %}, which you need to create separately and can add to your dashboard.
+当网站无法正常加载时，让家中的每个人都能快速暂停拦截 10 分钟。此示例使用按钮{% term helper %}，您需要单独创建它，然后可以将其添加到您的仪表盘中。
 
-- **Trigger**: State changed
-  - **Entity**: Pause ad blocking button
-- **Action**: AdGuard Home: Pause protection
-  - **Duration**: 00:10:00
+- **触发器**：状态改变
+  - **实体**：暂停广告拦截按钮
+- **动作**：AdGuard Home: 暂停保护
+  - **持续时间**：00:10:00
 
-{% details "YAML example for pausing protection from a button" %}
+{% details "通过按钮暂停保护的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -99,18 +99,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Pause protection and send a notification
+### 自动化：暂停保护并发送通知
 
-When protection is paused, send a notification to your phone so you know blocking is off and when it comes back on. This example uses the same user-created button helper.
+在保护暂停时，向您的手机发送通知，让您知道拦截已关闭以及何时恢复。此示例使用相同的用户创建的按钮辅助元素（helper）。
 
-- **Trigger**: State changed
-  - **Entity**: Pause ad blocking button
-- **Action**: AdGuard Home: Pause protection
-  - **Duration**: 00:15:00
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变
+  - **实体**：暂停广告拦截按钮
+- **动作**：AdGuard Home: 暂停保护
+  - **持续时间**：00:15:00
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
 
-{% details "YAML example for pausing protection with a notification" %}
+{% details "暂停保护并发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |

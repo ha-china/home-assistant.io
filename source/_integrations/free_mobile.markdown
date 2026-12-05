@@ -1,31 +1,31 @@
 ---
-description: Instructions on how to add Free Mobile SMS notifications to Home Assistant.
+description: 将 Free Mobile 短信通知添加到 Home Assistant 的说明。
 ha_release: 0.11
 ha_domain: free_mobile
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Free Mobile** {% term integration %} uses the French mobile operator [Free Mobile](http://mobile.free.fr/) to send SMS to your own cell phone.
+**Free Mobile** {% term integration %} 集成使用法国移动运营商 [Free Mobile](http://mobile.free.fr/) 向您自己的手机发送短信。
 
-## Prerequisites
+## 前提条件
 
-Before doing anything, you have to activate the SMS API option in your Free Mobile account (In "Gérer mon compte -> Mes Options"). Activating this option will automatically generate a token which is required in your configuration.
+在开始之前，您必须在 Free Mobile 账户中启用短信 API 选项（位于“Gérer mon compte -> Mes Options”）。启用此选项后会自动生成一个令牌（token），配置中需要用到它。
 
 <p class='img'>
 <img src='/images/integrations/free_mobile/token.png' />
 </p>
 
-This API only sends classic SMS messages and only to the cell phone of the account owner. So you only have to provide a text message in your payload.
+此 API 只发送普通短信，并且只能发送到账户所有者的手机。因此，您只需在负载（payload）中提供一条文本消息即可。
 
 {% note %}
-If you disable and re-enable the SMS API option, please be sure to update your token in your configuration.
+如果您禁用后又重新启用短信 API 选项，请务必更新配置中的令牌。
 {% endnote %}
 
-## Configuration
+## 配置
 
-To use this notification platform in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中使用此通知平台，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -39,16 +39,16 @@ notify:
 
 {% configuration %}
 name:
-  description: "The optional parameter name allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action."
+  description: "可选参数 name 允许创建多个通知器。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   type: string
   default: notify
 username:
-  description: This is the id given by FreeMobile to access your online account.
+  description: 这是 FreeMobile 提供的用于访问您在线账户的 id。
   required: true
   type: string
 access_token:
-  description: You can get this token by activating the SMS API in your online account.
+  description: 您可以通过在在线账户中启用短信 API 来获取此令牌。
   required: true
   type: string
 {% endconfiguration %}

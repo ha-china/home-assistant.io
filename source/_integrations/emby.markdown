@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate Emby into Home Assistant.
+description: 将 Emby 集成到 Home Assistant 的说明。
 ha_release: 0.32
 ha_domain: emby
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Emby** {% term integration %} allows you to control a [Emby](https://emby.media/) multimedia system from Home Assistant.
+**Emby** {% term integration %} 集成允许你从 Home Assistant 控制 [Emby](https://emby.media/) 多媒体系统。
 
-To add Emby to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Emby 添加到你的安装中，请在你的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,22 +22,22 @@ media_player:
 
 {% configuration %}
 host:
-  description: The host name or IP address of the device that is running Emby.
+  description: 运行 Emby 的设备的主机名或 IP 地址。
   required: false
   default: localhost
   type: string
 api_key:
-  description: The API key to use to authenticate.
+  description: 用于身份验证的 API 密钥。
   required: true
   type: string
 ssl:
-  description: Connect with HTTPS/WSS. Your SSL certificate must be valid.
+  description: 使用 HTTPS/WSS 连接。你的 SSL 证书必须是有效的。
   required: false
   default: false
   type: boolean
 port:
-  description: The port number of the device that is running Emby.
+  description: 运行 Emby 的设备的端口号。
   required: false
-  default: 8096 (No SSL),  8920 (SSL)
+  default: 8096（无 SSL），8920（SSL）
   type: integer
 {% endconfiguration %}

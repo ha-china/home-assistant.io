@@ -1,50 +1,50 @@
 ---
-title: Write coil
+title: 写入线圈
 action: modbus.write_coil
 domain: modbus
-description: "Writes a state to one or more Modbus coils."
+description: "将一个状态写入一个或多个 Modbus 线圈。"
 related_actions:
   - modbus.write_register
   - modbus.stop
   - modbus.reload
 ---
 
-The **Modbus: Write coil** action writes an on or off state to one or more Modbus coils on a connected device. Use it to switch outputs, relays, or other binary controls directly on your hardware.
+**Modbus：写入线圈** 动作会将开启或关闭状态写入已连接设备上的一个或多个 Modbus 线圈。可使用它直接在硬件上切换输出、继电器或其他二进制控制。
 
-You can write a single state or a list of states. A single state uses Modbus function code `0x05` (write single coil), while a list uses function code `0x0F` (write multiple coils).
+你可以写入单个状态或状态列表。单个状态使用 Modbus 功能码 `0x05`（写入单个线圈），而列表使用功能码 `0x0F`（写入多个线圈）。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Modbus: Write coil**.
-6. Fill in the address, the state to write, and optionally the device address and hub.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 以开始新建一个。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Modbus：写入线圈**。
+6. 填写地址、要写入的状态，以及可选的设备地址和集线器。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select the Modbus hub by name.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。相反，你按名称选择 Modbus 集线器。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Address:
-  description: The address of the coil to write to.
+  description: 要写入的线圈的地址。
 State:
-  description: A single state or a list of states to write.
+  description: 要写入的单个状态或状态列表。
 Slave:
-  description: The device (slave) address on the Modbus network. Defaults to 1.
+  description: Modbus 网络上的设备（从站）地址。默认为 1。
   required: false
 Hub:
-  description: The name of the Modbus hub to use. Defaults to `modbus_hub`.
+  description: 要使用的 Modbus 集线器的名称。默认为 `modbus_hub`。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `modbus.write_coil`. A basic example looks like this:
+在 YAML 中，将此动作称为 `modbus.write_coil`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -54,25 +54,25 @@ action: |
     state: true
 {% endexample %}
 
-This switches the coil at address `17` on, using the default hub.
+这会使用默认集线器开启地址 `17` 处的线圈。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
-  description: The address of the coil to write to.
+  description: 要写入的线圈的地址。
   required: true
   type: integer
 state:
-  description: A single state or a list of states. A single state calls Modbus function code `0x05`, a list calls function code `0x0F`.
+  description: 单个状态或状态列表。单个状态调用 Modbus 功能码 `0x05`，列表调用功能码 `0x0F`。
   required: true
   type: any
 slave:
-  description: The device (slave) address on the Modbus network, between 0 and 255. Defaults to 1.
+  description: Modbus 网络上的设备（从站）地址，介于 0 和 255 之间。默认为 1。
   required: false
   type: integer
 hub:
-  description: The name of the Modbus hub to use.
+  description: 要使用的 Modbus 集线器的名称。
   required: false
   type: string
   default: modbus_hub

@@ -1,63 +1,63 @@
 ---
-description: Instructions on how to integrate Glances sensors into Home Assistant.
+description: 将 Glances 传感器集成到 Home Assistant 的说明。
 ha_release: 0.7.3
 ha_domain: glances
 ---
 
-The **Glances** {% term integration %} allows you to monitor the system information provided by the [Glances](https://github.com/nicolargo/glances) API. This enables one to track remote host and display their stats in Home Assistant.
+**Glances** {% term integration %} 集成允许您监控由 [Glances](https://github.com/nicolargo/glances) API 提供的系统信息。这使您能够跟踪远程主机并在 Home Assistant 中显示其统计数据。
 
-## Setup
+## 设置
 
 {% important %}
-Support for Glances api version 2 is deprecated. It is recommended to upgrade your Glances server to version 3. Once upgraded, reload the integration to connect again.
+对 Glances API 版本 2 的支持已被弃用。建议将您的 Glances 服务器升级到版本 3。升级后，请重新加载集成以重新连接。
 {% endimportant %}
 
-These sensors needs a running instance of `glances` in [Web Server Mode](https://glances.readthedocs.io/en/latest/quickstart.html#web-server-mode) on the host. The minimal supported version of `glances` is 2.3.
+这些传感器需要在主机上以 [Web 服务器模式](https://glances.readthedocs.io/en/latest/quickstart.html#web-server-mode) 运行一个 `glances` 实例。支持的最低 `glances` 版本为 2.3。
 
-For details about auto-starting `glances`, please refer to [Start Glances through Systemd](https://github.com/nicolargo/glances/wiki/Start-Glances-through-Systemd).  
+有关自动启动 `glances` 的详细信息，请参阅 [通过 Systemd 启动 Glances](https://github.com/nicolargo/glances/wiki/Start-Glances-through-Systemd)。
 
 
 {% include integrations/config_flow.md %}
 
-## Integration entities
+## 集成实体
 
-Glances integration will add the following sensors if available in the platform:
+如果平台中可用，Glances 集成将添加以下传感器：
 
-- For each detected disk (or mount point) the following sensors will be created:
-  - disk_use_percent: The used disk space in percent.
-  - disk_use: The used disk space.
-  - disk_free: The free disk space.
-  - disk_size: The total size of the disk.
-- For each detected physical disk, the following sensors will be created:
-  - diskio_read: Average rate of data read from the device in megabytes per second.
-  - diskio_write: Average rate of data written to the device in megabytes per second.
-- memory_use_percent: The used memory in percent.
-- memory_use: The used memory.
-- memory_free: The free memory.
-- swap_use_percent: The used swap space in percent.
-- swap_use: The used swap space.
-- swap_free: The free swap space.
-- processor_load: The load.
-- process_running: The number of running processes.
-- process_total: The total number of processes.
-- process_thread: The number of threads.
-- process_sleeping: The number of sleeping processes.
-- cpu_use_percent: The used CPU in percent.
-- sensor_temp: A temperature sensor for each device that provides temperature (depends on platform).
-- docker_active: The count of active Docker containers.
-- docker_cpu_use: The total CPU usage in percent of Docker containers.
-- docker_memory_use: The total memory used by Docker containers.
-- For each detected raid the following sensors will be created:
-  - raid_available: The number of available devices for the raid.
-  - raid_used: The number of devices used by the raid.
-- For each detected network interface, the following sensors will be created:
-  - network_rx: Average rate of data received since last update in Megabits per second.
-  - network_tx: Average rate of data sent since last update in Megabits per second.
-- For each detected GPU (video card) the following sensors will be created:
-  - memory_use: The amount of available VRAM used in percent.
-  - processor_use: The load on the GPU processor in percent.
-  - temperature: The temperature that the GPU reports, in degrees Celsius.
-  - fan_speed: The speed of the GPU fan, in percent.
-- uptime: The server uptime.
+- 对于每个检测到的磁盘（或挂载点），将创建以下传感器：
+  - disk_use_percent：已用磁盘空间的百分比。
+  - disk_use：已用磁盘空间。
+  - disk_free：可用磁盘空间。
+  - disk_size：磁盘总大小。
+- 对于每个检测到的物理磁盘，将创建以下传感器：
+  - diskio_read：从设备读取数据的平均速率，单位为每秒兆字节。
+  - diskio_write：写入设备数据的平均速率，单位为每秒兆字节。
+- memory_use_percent：已用内存的百分比。
+- memory_use：已用内存。
+- memory_free：可用内存。
+- swap_use_percent：已用交换空间的百分比。
+- swap_use：已用交换空间。
+- swap_free：可用交换空间。
+- processor_load：负载。
+- process_running：正在运行的进程数。
+- process_total：进程总数。
+- process_thread：线程数。
+- process_sleeping：处于休眠状态的进程数。
+- cpu_use_percent：已用 CPU 的百分比。
+- sensor_temp：为每个提供温度的设备创建的温度传感器（取决于平台）。
+- docker_active：活跃 Docker 容器的数量。
+- docker_cpu_use：Docker 容器的总 CPU 使用率百分比。
+- docker_memory_use：Docker 容器使用的总内存。
+- 对于每个检测到的 RAID，将创建以下传感器：
+  - raid_available：RAID 可用设备的数量。
+  - raid_used：RAID 已使用设备的数量。
+- 对于每个检测到的网络接口，将创建以下传感器：
+  - network_rx：自上次更新以来接收数据的平均速率，单位为每秒兆比特。
+  - network_tx：自上次更新以来发送数据的平均速率，单位为每秒兆比特。
+- 对于每个检测到的 GPU（显卡），将创建以下传感器：
+  - memory_use：已用可用 VRAM 的百分比。
+  - processor_use：GPU 处理器的负载百分比。
+  - temperature：GPU 报告的温度，单位为摄氏度。
+  - fan_speed：GPU 风扇的转速百分比。
+- uptime：服务器运行时间。
 
-Not all platforms can provide all metrics. For instance the GPU sensors require installing the py3nvml Python package, and the cpu temp sensor requires installing and configuring `lmsensors` in Ubuntu, and may not be available at all in other platforms.
+并非所有平台都能提供所有指标。例如，GPU 传感器需要安装 py3nvml Python 包，CPU 温度传感器需要在 Ubuntu 中安装并配置 `lmsensors`，并且在其他平台上可能完全不可用。

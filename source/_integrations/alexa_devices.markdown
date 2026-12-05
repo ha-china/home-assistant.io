@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Alexa Devices into Home Assistant.
+description: 将 Alexa Devices 集成到 Home Assistant 的说明。
 ha_release: '2025.6'
 ha_domain: alexa_devices
 ---
 
-The **Alexa Devices** {% term integration %} lets you control Alexa-enabled devices connected to your Amazon account.
+**Alexa Devices** {% term integration %} 让您控制连接到 Amazon 账户的 Alexa 设备。
 
-The integration provides information on connected devices and enables control of the main features.
+该集成提供已连接设备的信息，并支持控制主要功能。
 
-## Supported devices
+## 支持的设备
 
-There is support for the following device families within Home Assistant:
+Home Assistant 中支持以下设备系列：
 
 - **Amazon Echo Auto**
 - **Amazon Echo Dot**
@@ -23,13 +23,13 @@ There is support for the following device families within Home Assistant:
 - **Amazon Air Quality Monitor**
 - **Amazon Smart Plug**
 - **Amazon Smart Thermostat**
-- **Third-party devices** with built-in Alexa capabilities.
+- 内置 Alexa 功能的**第三方设备**。
 
 {% warning %}
 
-This integration requires multi-factor authentication using an authentication app (such as Microsoft Authenticator, for example). To enable MFA, in your Amazon account settings select **Login & Security** > **2-step verification** > **Backup methods** > **Add new app**. See [Amazon's documentation](https://www.amazon.com/gp/help/customer/display.html?nodeId=G9MX9LXNWXFKMJYU) for more information.
+该集成需要使用身份验证应用（例如 Microsoft Authenticator）进行多因素身份验证。要启用 MFA，请在您的 Amazon 账户设置中选择 **Login & Security** > **2-step verification** > **Backup methods** > **Add new app**。有关更多信息，请参阅 [Amazon 的文档](https://www.amazon.com/gp/help/customer/display.html?nodeId=G9MX9LXNWXFKMJYU)。
 
-You must ensure the authenticator app is set up as your preferred method for 2FA.
+您必须确保已将身份验证器应用设置为 2FA 的首选方式。
 
 {% endwarning %}
 
@@ -37,75 +37,75 @@ You must ensure the authenticator app is set up as your preferred method for 2FA
 
 {% configuration_basic %}
   username:
-    description: The email address of your Amazon account.
+    description: 您 Amazon 账户的电子邮件地址。
   password:
-    description: The password of your Amazon account.
+    description: 您 Amazon 账户的密码。
   otp:
-    description: One-time password via Authenticator App.
+    description: 通过身份验证器应用获取的一次性密码。
 {% endconfiguration_basic %}
 
 {% include integrations/actions.md %}
 
-## Notifications
+## 通知
 
-This integration creates **Speak** and **Announce** notify entities for devices that support them. To make a device say something, use the generic [`notify.send_message`](/integrations/notify/) action and target one of these entities.
+该集成为支持通知的设备创建 **Speak** 和 **Announce** 通知实体。要让设备说出某些内容，请使用通用的 [`notify.send_message`](/integrations/notify/) 动作，并以其中一个实体为目标。
 
-The **Speak** entity reads your message out loud on the device. The **Announce** entity plays the Alexa notification chime first and then reads your message.
+**Speak** 实体在设备上大声朗读您的消息。**Announce** 实体先播放 Alexa 通知提示音，然后朗读您的消息。
 
-To send a message, target one of these notify entities and set the **Message** field to the text you want the device to say.
+要发送消息，请以其中一个通知实体为目标，并将 **Message** 字段设置为您希望设备朗读的文本。
 
 {% tip %}
-When sending notifications to multiple devices, you may experience delays due to rate limiting by Amazon. You can avoid this by sending notifications to speaker groups created in Alexa.
+向多个设备发送通知时，可能会因 Amazon 的速率限制而出现延迟。您可以通过向在 Alexa 中创建的扬声器组发送通知来避免此问题。
 {% endtip %}
 
-{% details "Advanced message markup" %}
+{% details "高级消息标记" %}
 
-Amazon provide markup to control not only what is said but how it is said and to add additional option such as pausing and playing certain audio clips. Details of this are covered in [Amazon's documentation](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html) where there are lots of examples (just pass everything between the `<speak>` and `</speak>` elements into the `message` parameter of the action).
+Amazon 提供了标记语言，不仅可以控制说什么，还可以控制如何说，以及添加暂停和播放某些音频片段等额外选项。相关详情参见 [Amazon 的文档](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html)，其中有大量示例（只需将 `<speak>` 和 `</speak>` 元素之间的所有内容传入动作的 `message` 参数即可）。
 
-Audio files must meet certain criteria on size, bit and sample rates and must be served over HTTPS (see [documentation](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#audio) for full details).  These restrictions make them fine for text and sound effects but you will not be able to play music this way.
+音频文件必须满足特定的大小、位速率和采样率标准，并且必须通过 HTTPS 提供（有关完整详情，请参阅[文档](https://developer.amazon.com/en-US/docs/alexa/custom-skills/speech-synthesis-markup-language-ssml-reference.html#audio)）。这些限制使其适用于文本和音效，但您无法通过这种方式播放音乐。
 
-Amazon provide a set of [sounds you can use](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html) which contains the markup you will need for that clip.
+Amazon 提供了一组[可使用的音效](https://developer.amazon.com/en-US/docs/alexa/custom-skills/ask-soundlibrary.html)，其中包含该片段所需的标记。
 
 {% enddetails %}
 
-## Sensors
+## 传感器
 
-The integration creates sensor entities when the connected device exposes that information. Not every device supports every sensor.
+当连接的设备公开相关信息时，该集成会创建传感器实体。并非每台设备都支持每种传感器。
 
-### Alarm, timer, and reminder sensors
+### 闹钟、定时器和提醒传感器
 
-All Alexa-enabled devices have timestamp sensors that show the next scheduled alarm, timer, and reminder along with their labels. These sensors will show as unavailable if there is no next scheduled event.
+所有支持 Alexa 的设备都有时间戳传感器，用于显示下一个计划闹钟、定时器和提醒及其标签。如果没有下一个计划事件，这些传感器将显示为不可用。
 
-### Environmental and device sensors
+### 环境与设备传感器
 
-- **Temperature**
-- **Illuminance**
-- **Wi-Fi and Bluetooth connectivity**
+- **温度**
+- **照度**
+- **Wi-Fi 和蓝牙连接**
 
-#### Air Quality Monitor sensors
+#### Air Quality Monitor 传感器
 
-- **Particulate Matter** - 10 μm & 2.5 μm
-- **Carbon Monoxide**
-- **Volatile Organic Compounds Index**
-- **Air Quality Index**
+- **颗粒物** - 10 μm 和 2.5 μm
+- **一氧化碳**
+- **挥发性有机化合物指数**
+- **空气质量指数**
 
-## Supported functionality
+## 支持的功能
 
-In addition to sensors, you can use the following entities:
+除了传感器之外，您还可以使用以下实体：
 
-- **Button** - Execute Alexa routines, restart the device
-- **Climate** - Amazon Smart Thermostat HVAC mode (heat, cool, heat/cool, and off), target temperature, target temperature range in heat/cool mode, and fan mode (on, auto, and circulate)
-- **Light** - Echo Glow on/off, brightness, color, and light modes such as **Campfire** or **Disco** as effects
-- **Media Player** - Play audio/video from several sources
-- **Notify** - Speak and Announce notifications
-- **Number** - Brightness controls on Amazon Smart Thermostat
-- **Select** - Select Drop In status
-- **Switch** - Do not disturb, Amazon Smart Plug, AQM LED
-- **To-do list** - Shopping, to-do, and custom lists.
+- **按钮** - 执行 Alexa 例程、重启设备
+- **气候** - Amazon Smart Thermostat 的 HVAC 模式（制热、制冷、制热/制冷和关闭）、目标温度、制热/制冷模式下的目标温度范围，以及风扇模式（开启、自动和循环）
+- **灯** - Echo Glow 的开/关、亮度、颜色以及作为效果的光效模式，例如 **Campfire** 或 **Disco**
+- **媒体播放器** - 从多个来源播放音频/视频
+- **通知** - Speak 和 Announce 通知
+- **数字** - Amazon Smart Thermostat 上的亮度控制
+- **选择** - 选择 Drop In 状态
+- **开关** - 勿扰模式、Amazon Smart Plug、AQM LED
+- **待办事项列表** - 购物、待办和自定义列表。
 
-## Examples
+## 示例
 
-### Send announcement when you arrive home
+### 到家时发送通知
 
 ```yaml
 automation:
@@ -123,7 +123,7 @@ automation:
         entity_id: notify.echo_dot_living_room_announce
 ```
 
-### Using advanced markup in a notification
+### 在通知中使用高级标记
 
 ```yaml
 action: notify.send_message
@@ -151,11 +151,11 @@ target:
   entity_id: notify.study_dot_speak
 ```
 
-### Create a "Last Called" sensor
+### 创建“Last Called”传感器
 
-The integration exposes an event entity for each Alexa device that records voice interactions. Each voice interaction updates the corresponding event entity with details such as the recognized intent, the spoken command, and Alexa's reply. When Alexa's Voice ID recognizes the speaker, the event also includes the person's first name and type (for example, `ADULT` or `CHILD`). The following state-based template sensor tracks the Alexa device that most recently received a voice command and exposes related entities and attributes for use in automations.
+该集成会为每台 Alexa 设备公开一个事件实体，用于记录语音交互。每次语音交互都会更新对应的事件实体，包含识别出的意图、所说的命令以及 Alexa 的回复等详细信息。当 Alexa 的 Voice ID 识别出说话者时，事件还会包含该人员的名字和类型（例如 `ADULT` 或 `CHILD`）。以下基于状态的模板传感器会跟踪最近接收到语音命令的 Alexa 设备，并公开相关实体和属性以供自动化使用。
 
-{% details "Template sensor" %}
+{% details "模板传感器" %}
 
 ```yaml
 # Example state-based configuration.yaml entry
@@ -259,13 +259,13 @@ template:
 ```
 {% enddetails %}
 
-This sensor automatically tracks all Alexa devices in the integration and does not require any changes when devices are added, removed, or renamed.
+此传感器会自动跟踪该集成中的所有 Alexa 设备，并且在添加、移除或重命名设备时无需任何更改。
 
-#### Attributes
+#### 属性
 
-The sensor exposes `media_player`, `notify_speak`, `notify_announce`, `voice_command`, `voice_reply`, `person_first_name`, `person_type`, and device metadata `device_id`, `serial_number`, and `event_entity` as attributes for use in automations. The `person_first_name` and `person_type` attributes are only populated when Alexa's Voice ID recognizes the speaker.
+该传感器将 `media_player`、`notify_speak`、`notify_announce`、`voice_command`、`voice_reply`、`person_first_name`、`person_type` 以及设备元数据 `device_id`、`serial_number` 和 `event_entity` 作为属性公开，以供自动化使用。只有当 Alexa 的 Voice ID 识别出说话者时，`person_first_name` 和 `person_type` 属性才会有值。
 
-{% details "Example: Reply to the last Alexa device used" %}
+{% details "示例：回复最近使用的 Alexa 设备" %}
 
 ```yaml
 automation:
@@ -284,78 +284,78 @@ automation:
 ```
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-This integration uses a mix of real-time push events and {% term polling polling %} Amazon for data. It checks for new devices at startup and then once every 24 hours.
+该集成结合使用实时推送事件和 {% term polling polling %} Amazon 来获取数据。它在启动时检查新设备，之后每 24 小时检查一次。
 
-Where possible updates are applied as soon as Amazon sends updates but the following entities are updated by {% term polling polling %} every five minutes by default:
+在可能的情况下，更新会在 Amazon 发送更新后立即应用，但以下实体默认通过 {% term polling polling %} 每五分钟更新一次：
 
-- Communication settings
-- Connectivity
-- HVAC primary heater, cooler and fan stages
-- Illuminance
-- Motion Sensor
+- 通信设置
+- 连接状态
+- HVAC 主加热、制冷和风扇阶段
+- 照度
+- 运动传感器
 
-## Known limitations
+## 已知限制
 
-- This integration requires multi-factor authentication using an authentication app (such as Microsoft Authenticator). To enable MFA, in your Amazon account settings, select **Login & Security** > **2-step verification** > **Backup methods** > **Add new app**. See [Amazon's documentation](https://www.amazon.com/gp/help/customer/display.html?nodeId=G9MX9LXNWXFKMJYU) for more information.
-- Media playback on speaker groups is inconsistent. If you swap between media playback on a speaker group and a device within the group this can result in the wrong media item being shown.
-- Reminders may not be added to the sensor if the configured account is linked to an Alexa Household.
-- The thermostat cannot change its HVAC mode and target temperature in the same action. To change both, use two actions: first set the HVAC mode, then set the temperature.
-- The thermostat does not report whether it is currently heating or cooling.
-- You might see `Failed to refresh communications settings` warnings in the logs. These are caused by Amazon rate limiting connections, and the cause is under investigation. When this happens, the communication, drop-in, and announcement settings might be out of date. These settings rarely change, so you can safely ignore these warnings.
+- 该集成需要使用身份验证应用（例如 Microsoft Authenticator）进行多因素身份验证。要启用 MFA，请在您的 Amazon 账户设置中选择 **Login & Security** > **2-step verification** > **Backup methods** > **Add new app**。有关更多信息，请参阅 [Amazon 的文档](https://www.amazon.com/gp/help/customer/display.html?nodeId=G9MX9LXNWXFKMJYU)。
+- 扬声器组上的媒体播放不一致。如果您在扬声器组和组内某台设备之间切换媒体播放，可能会导致显示错误的媒体项目。
+- 如果配置的账户关联到 Alexa Household，提醒可能不会添加到传感器。
+- 恒温器无法在同一个动作中同时更改其 HVAC 模式和目标温度。要同时更改两者，请使用两个动作：先设置 HVAC 模式，再设置温度。
+- 恒温器不会报告其当前是加热还是制冷。
+- 您可能会在日志中看到 `Failed to refresh communications settings` 警告。这些警告由 Amazon 的速率限制连接导致，原因正在调查中。发生这种情况时，通信、Drop In 和通知设置可能已过时。这些设置很少更改，因此您可以安全地忽略这些警告。
 
-## Troubleshooting
+## 故障排查
 
-### Unable to set up
+### 无法设置
 
-#### Symptom: "CannotAuthenticate"
+#### 症状：“CannotAuthenticate”
 
-##### Description
+##### 描述
 
-You will see `MFA OTP code not found on login page` or `Cannot find "auth-mfa-otpcode" in html source` in the logs when trying to set up the integration. This means the authentication details are incorrect.
+在尝试设置该集成时，您会在日志中看到 `MFA OTP code not found on login page` 或 `Cannot find "auth-mfa-otpcode" in html source`。这意味着身份验证详情不正确。
 
-##### Resolution
+##### 解决方法
 
-Make sure that:
+请确保：
 
-- You are using the right credentials. These are the ones you use to log in to the Alexa app and the Amazon shopping site.
-- Your account is set up to use app-based 2FA.
-- Your account is not set up to receive 2FA codes by SMS.
+- 您使用的是正确的凭据。这些是您用于登录 Alexa 应用和 Amazon 购物网站的凭据。
+- 您的账户已设置为使用基于应用的 2FA。
+- 您的账户未设置为通过短信接收 2FA 代码。
 
-To test this, open your local Amazon shopping site in a private browser window and log in. Check that you are prompted for the OTP code from your authenticator app and that you can log in successfully.
+要测试这一点，请在隐私浏览器窗口中打开您当地的 Amazon 购物网站并登录。检查是否提示您输入身份验证器应用中的 OTP 代码，以及您是否能成功登录。
 
-### Sensors not updating
+### 传感器未更新
 
-#### Symptom: Data is stale or not updated
+#### 症状：数据过时或未更新
 
-Some sensors, particularly illuminance and motion sensors, show stale data.
+某些传感器（尤其是照度和运动传感器）显示过时数据。
 
-##### Description
+##### 描述
 
-Amazon sometimes only sends sensor updates when it detects that the sensor is used in Alexa.
+Amazon 有时仅在检测到该传感器在 Alexa 中被使用时才发送传感器更新。
 
-##### Resolution
+##### 解决方法
 
-To fix this, in the Alexa app, create a routine that is triggered when occupancy is detected. The routine does not need any actions. This enables the feature and makes sure the sensors update. For more information, see [Amazon's documentation](https://www.amazon.com/gp/help/customer/display.html?nodeId=GSR22RYDWS3KBUYW).
+要解决此问题，请在 Alexa 应用中创建一个在检测到有人活动时触发的例程。该例程不需要任何动作。这会启用该功能并确保传感器更新。有关更多信息，请参阅 [Amazon 的文档](https://www.amazon.com/gp/help/customer/display.html?nodeId=GSR22RYDWS3KBUYW)。
 
-### Sensors unavailable
+### 传感器不可用
 
-#### Symptom: "Too many requests"
+#### 症状：“Too many requests”
 
-You see messages similar to the following in the logs:
+您会在日志中看到类似以下内容的消息：
 
 - `Error retrieving devices state: Too many requests for path ['listEndpoints']`
 - `Error retrieving data: CannotRetrieveData('Request failed: Bad Request')`
 - `Failed to obtain notification data. Timers and alarms have not been updated`
 - `Failed to refresh communications settings for device XXXXXX, used cached values.`
 
-##### Description
+##### 描述
 
-This happens because of rate limits applied by Amazon. We are working to reduce these errors.
+这是因为 Amazon 施加了速率限制。我们正在努力减少这些错误。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+该集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,44 +1,44 @@
 ---
-title: "Set current"
+title: "设置电流"
 action: keba.set_current
 domain: keba
-description: "Sets the maximum charging current on a Keba charging station."
+description: "设置 Keba 充电桩的最大充电电流。"
 related_actions:
   - keba.set_energy
   - keba.set_failsafe
 ---
 
-Use this action to set the maximum charging current of a Keba charging station, in amperes. This lets you limit how fast a connected car charges, for example to match the available solar power or to stay within the limits of your electrical installation.
+使用此动作设置 Keba 充电桩的最大充电电流，单位为安培。这可以限制连接车辆的充电速度，例如匹配可用的太阳能电力，或确保不超过您电气线路的承载能力。
 
 {% caution %}
-Using this action changes the state of your charging station. Use it with care.
+使用此动作会改变充电桩的状态。请谨慎使用。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To set the maximum current from an automation or a script:
+要在自动化或脚本中设置最大电流：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Keba Charging Station: Set current**.
-6. Enter the **Current** in amperes.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Keba Charging Station: Set current**。
+6. 输入以安培为单位的 **Current**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Current:
-  description: The maximum charging current in amperes. Allowed values are between 6 A and 63 A. A value of 0 stops the running charging process.
+  description: 最大充电电流，单位为安培。允许的取值范围为 6 A 到 63 A。值为 0 时将停止正在进行的充电过程。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `keba.set_current`. A basic example looks like this:
+在 YAML 中，此动作写作 `keba.set_current`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,13 +47,13 @@ action: |
     current: 16
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 current:
   description: >
-    The maximum charging current in amperes. Allowed values are between
-    6 A and 63 A. A value of 0 stops the running charging process.
+    最大充电电流，单位为安培。允许的取值范围为
+    6 A 到 63 A。值为 0 时将停止正在进行的充电过程。
   required: true
   type: float
 {% endoptions_yaml %}
@@ -62,12 +62,12 @@ current:
 
 {% include actions/more_examples.md %}
 
-### Automation: limit charging current at night
+### 自动化：夜间限制充电电流
 
-Lower the maximum charging current during off-peak hours so the car charges gently overnight.
+在非高峰时段降低最大充电电流，让车辆在夜间温和充电。
 
-- **Trigger**: Time, 23:00
-- **Action**: Keba Charging Station: Set current
+- **触发器**：时间，23:00
+- **动作**：Keba Charging Station: Set current
 
 {% details "YAML example for limiting the current at night" %}
 

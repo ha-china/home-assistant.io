@@ -1,45 +1,45 @@
 ---
-title: "Set color mode"
+title: "设置颜色模式"
 action: screenlogic.set_color_mode
 domain: screenlogic
-description: "Sets the color mode for all color-capable lights on a ScreenLogic gateway."
+description: "为 ScreenLogic 网关上所有支持颜色的灯光设置颜色模式。"
 related_actions:
   - screenlogic.start_super_chlorination
   - screenlogic.stop_super_chlorination
 ---
 
-The **Pentair ScreenLogic: Set color mode** action changes the color mode for every color-capable light attached to your ScreenLogic gateway, such as IntelliBrite lights. You can switch the lights to a fixed color, a dynamic show like party or romance, or a control mode such as saving and recalling colors.
+**Pentair ScreenLogic：设置颜色模式**动作会为连接到 ScreenLogic 网关的每一盏支持颜色的灯光（例如 IntelliBrite 灯）更改颜色模式。您可以将灯光切换为固定颜色、动态灯光秀（如派对或浪漫模式），或控制模式（如保存和恢复颜色）。
 
-This is handy for setting the mood automatically, for example switching to a calm color in the evening or a festive show when guests arrive.
+这非常适合自动营造氛围，例如在傍晚切换到宁静的颜色，或在客人到来时开启节日灯光秀。
 
 {% include actions/ui_header.md %}
 
-To set the light color mode from an automation or a script:
+要在自动化或脚本中设置灯光颜色模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Pentair ScreenLogic: Set color mode**.
-6. Choose the **Config entry** for your gateway and the **Color mode** to set.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Pentair ScreenLogic：设置颜色模式**。
+6. 选择您的网关对应的**配置条目**以及要设置的**颜色模式**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The ScreenLogic gateway to set the color mode on.
+  description: 要设置颜色模式的 ScreenLogic 网关。
   required: true
 Color mode:
-  description: The color mode to set. See the list of color modes below.
+  description: 要设置的颜色模式。请参阅下方的颜色模式列表。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `screenlogic.set_color_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `screenlogic.set_color_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,60 +49,60 @@ action: |
     color_mode: romance
 {% endexample %}
 
-This sets all color-capable lights to the `romance` color mode.
+这会将所有支持颜色的灯光设置为 `romance` 颜色模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The ScreenLogic gateway to set the color mode on.
+    要设置颜色模式的 ScreenLogic 网关。
   required: true
   type: string
 color_mode:
   description: >
-    The color mode to set. See the list of color modes below.
+    要设置的颜色模式。请参阅下方的颜色模式列表。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Color modes
+## 颜色模式
 
-The `color_mode` value accepts one of the following:
+`color_mode` 值接受以下选项之一：
 
-- `all_off`: Turns all light circuits off.
-- `all_on`: Turns all light circuits on to their last mode.
-- `color_set`: Sets light circuits to their preset colors as configured in the pool controller.
-- `color_sync`: Synchronizes all IntelliBrite, SAm, SAL, or FIBERworks color-changing lights and matches their colors.
-- `color_swim`: Cycles through white, magenta, blue, and green colors (emulates a Pentair SAm color-changing light).
-- `party`: Rapid color changing that builds energy and excitement.
-- `romance`: Slow color transitions for a calming effect.
-- `caribbean`: Transitions between a variety of blues and greens.
-- `american`: Patriotic red, white, and blue transitions.
-- `sunset`: Dramatic transitions of orange, red, and magenta tones.
-- `royal`: Richer, deeper color tones.
-- `save`: Saves the exact colors currently being displayed.
-- `recall`: Recalls the saved colors.
-- `blue`: Fixed color blue.
-- `green`: Fixed color green.
-- `red`: Fixed color red.
-- `white`: Fixed color white.
-- `magenta`: Fixed color magenta.
-- `thumper`: Toggles the solenoid thumper on MagicStream laminars.
-- `next_mode`: Cycles to the next color mode.
-- `reset`: Resets the light modes.
-- `hold`: Holds the light transitions.
+- `all_off`：关闭所有灯光回路。
+- `all_on`：以各自上次的模式打开所有灯光回路。
+- `color_set`：将灯光回路设置为泳池控制器中配置的预设颜色。
+- `color_sync`：同步所有 IntelliBrite、SAm、SAL 或 FIBERworks 变色灯，并使其颜色一致。
+- `color_swim`：循环切换白色、品红、蓝色和绿色（模拟 Pentair SAm 变色灯）。
+- `party`：快速变色，营造活力与兴奋感。
+- `romance`：缓慢的颜色过渡，带来宁静效果。
+- `caribbean`：在多种蓝色和绿色之间过渡。
+- `american`：富有爱国气息的红、白、蓝过渡。
+- `sunset`：橙色、红色和品红色调的戏剧性过渡。
+- `royal`：更浓郁、更深沉的色调。
+- `save`：保存当前显示的确切颜色。
+- `recall`：恢复已保存的颜色。
+- `blue`：固定颜色蓝色。
+- `green`：固定颜色绿色。
+- `red`：固定颜色红色。
+- `white`：固定颜色白色。
+- `magenta`：固定颜色品红。
+- `thumper`：切换 MagicStream 层流水柱上的电磁阀 thumper。
+- `next_mode`：循环切换到下一个颜色模式。
+- `reset`：重置灯光模式。
+- `hold`：保持当前的灯光过渡。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch to a calm color in the evening
+### 自动化：傍晚切换到宁静的颜色
 
-When the evening starts, set the pool lights to a slow, calming color show.
+当傍晚来临时，将泳池灯光设置为缓慢、宁静的灯光秀。
 
-- **Trigger**: Sunset
-- **Action**: Pentair ScreenLogic: Set color mode
+- **触发器**：日落
+- **动作**：Pentair ScreenLogic：设置颜色模式
 
 {% details "YAML example for an evening color mode" %}
 

@@ -1,39 +1,39 @@
 ---
-title: "Disable"
+title: "禁用"
 action: keba.disable
 domain: keba
-description: "Stops the charging process on an authorized Keba charging station."
+description: "停止已授权的 Keba 充电站上的充电过程。"
 related_actions:
   - keba.enable
   - keba.deauthorize
 ---
 
-Use this action to stop the charging process on a Keba charging station. The charging station must already be authorized.
+使用此操作可停止 Keba 充电站上的充电过程。该充电站必须已获得授权。
 
 {% caution %}
-Using this action changes the state of your charging station. Use it with care.
+使用此操作会更改充电站的状态。请谨慎使用。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To stop a charging process from an automation or a script:
+要从自动化或脚本中停止充电过程：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Keba Charging Station: Disable**.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Keba Charging Station: Disable**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此操作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `keba.disable`. A basic example looks like this:
+在 YAML 中，将此操作称为 `keba.disable`。基本示例如下：
 
 {% example %}
 action: |

@@ -1,8 +1,8 @@
 ---
-title: "Mute account"
+title: "屏蔽账号"
 action: mastodon.mute_account
 domain: mastodon
-description: "Mutes a Mastodon account."
+description: "屏蔽一个 Mastodon 账号。"
 related_actions:
   - mastodon.unmute_account
   - mastodon.get_account
@@ -10,44 +10,44 @@ related_actions:
   - mastodon.update_profile
 ---
 
-The **Mastodon: Mute account** action mutes an account you follow, so their posts no longer appear in your timeline.
+**Mastodon: Mute account** 动作会屏蔽（mute）你关注的一个账号，使其帖子不再出现在你的时间线中。
 
-This is handy when you want to quiet down your timeline temporarily, for example muting a busy news account while you are on vacation and unmuting it again when you return. You can mute indefinitely or for a set duration.
+当你想暂时让时间线安静下来时，这个功能非常实用，例如在度假期间屏蔽一个更新频繁的新闻账号，回来后再取消屏蔽。你可以无限期屏蔽，也可以设置一段时长。
 
 {% include actions/ui_header.md %}
 
-To mute an account from an automation or a script:
+要在自动化或脚本中屏蔽一个账号：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mastodon: Mute account**.
-6. Select the **Mastodon instance** to use and enter the **Account name** to mute. Optionally set a **Duration** and whether to **Hide notifications**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Mastodon: Mute account**。
+6. 选择要使用的 **Mastodon 实例**，并输入要屏蔽的 **账号名称**。可选设置 **时长** 以及是否 **隐藏通知**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mastodon instance:
-  description: The Mastodon instance to mute this account on.
+  description: 要在其上屏蔽此账号的 Mastodon 实例。
   required: true
 Account name:
-  description: The Mastodon account username to mute, in the format `@user@instance`.
+  description: 要屏蔽的 Mastodon 账号用户名，格式为 `@user@instance`。
   required: true
 Duration:
-  description: The duration to mute the account for. If omitted, the account is muted indefinitely.
+  description: 屏蔽该账号的时长。如果省略，则无限期屏蔽。
   required: false
 Hide notifications:
-  description: Hide notifications from this account while it is muted.
+  description: 在该账号被屏蔽期间隐藏来自它的通知。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mastodon.mute_account`. A basic example looks like this:
+在 YAML 中，此动作写作 `mastodon.mute_account`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -57,30 +57,29 @@ action: |
     account_name: "@account@instance.online"
 {% endexample %}
 
-To find the `config_entry_id`, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select this action, choose your Mastodon instance, and switch to YAML mode.
+要找到 `config_entry_id`，请前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}，选择此动作，选择你的 Mastodon 实例，然后切换到 YAML 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Mastodon config entry to use.
+    要使用的 Mastodon 配置条目的 ID。
   required: true
   type: string
 account_name:
   description: >
-    The Mastodon account username to mute, in the format `@user@instance`.
+    要屏蔽的 Mastodon 账号用户名，格式为 `@user@instance`。
   required: true
   type: string
 duration:
   description: >
-    The duration to mute the account for. If omitted, the account is muted
-    indefinitely.
+    屏蔽该账号的时长。如果省略，则无限期屏蔽。
   required: false
   type: time
 hide_notifications:
   description: >
-    Hide notifications from this account while it is muted.
+    在该账号被屏蔽期间隐藏来自它的通知。
   required: false
   type: boolean
   default: true
@@ -90,12 +89,12 @@ hide_notifications:
 
 {% include actions/more_examples.md %}
 
-### Automation: mute an account while you are away
+### 自动化：在你外出时屏蔽一个账号
 
-This automation looks for an event in your calendar and mutes the specified account while the event is active, then unmutes it when the event ends.
+此自动化会查找你日历中的事件，并在事件进行期间屏蔽指定账号，事件结束后再取消屏蔽。
 
-- **Trigger**: A calendar event starts or ends
-- **Action**: Mastodon: Mute account, or Mastodon: Unmute account
+- **触发器**：日历事件开始或结束
+- **动作**：Mastodon: Mute account，或 Mastodon: Unmute account
 
 {% details "YAML example for muting an account during a calendar event" %}
 

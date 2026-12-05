@@ -1,8 +1,8 @@
 blueprint:
-  name: WattWächter Plus - High power consumption alert
+  name: WattWächter Plus - 高功耗警报
   description: >
-    Run an action, such as sending a notification, when a WattWächter Plus
-    power sensor stays above a threshold for a chosen duration.
+    当 WattWächter Plus 功率传感器在所选持续时间内保持高于阈值时，
+    运行一个操作，例如发送通知。
   domain: automation
   author: SmartCircuits
   homeassistant:
@@ -10,8 +10,8 @@ blueprint:
 
   input:
     power_sensor:
-      name: Power sensor
-      description: Select the WattWächter Plus power sensor to monitor.
+      name: 功率传感器
+      description: 选择要监控的 WattWächter Plus 功率传感器。
       selector:
         entity:
           filter:
@@ -20,8 +20,8 @@ blueprint:
               device_class: power
 
     threshold:
-      name: Power threshold
-      description: Trigger when the power stays above this value (in watts).
+      name: 功率阈值
+      description: 当功率保持高于此值（单位：瓦）时触发。
       default: 4000
       selector:
         number:
@@ -32,19 +32,18 @@ blueprint:
           mode: box
 
     duration:
-      name: Duration
+      name: 持续时间
       description: >
-        How long the power must stay above the threshold before triggering.
+        触发前功率必须保持高于阈值的时长。
       default:
         minutes: 5
       selector:
         duration:
 
     actions:
-      name: Actions
+      name: 操作
       description: >
-        The actions to run when the threshold is exceeded (for example, send a
-        notification).
+        超过阈值时要运行的操作（例如，发送通知）。
       default: []
       selector:
         action:

@@ -1,37 +1,37 @@
 ---
-description: Documentation for the Elvia integration.
+description: Elvia 集成的文档。
 ha_release: 2024.2
 ha_domain: elvia
 ---
 
-The **Elvia** {% term integration %} will import your historical grid consumption.
-You can use the Elvia integration, regardless of which provider you are subscribed to, as long as Elvia operates the grid. If you are unsure if this works for you, log in to [Min side](https://www.elvia.no/logg-inn/) and check. If you see a meter there, you can use it.
+**Elvia** {% term integration %} 将导入您的历史电网用电数据。
+只要电网由 Elvia 运营，无论您订阅的是哪家供应商，都可以使用 Elvia 集成。如果您不确定这是否适用于您，请登录 [Min side](https://www.elvia.no/logg-inn/) 进行检查。如果您在那里能看到电表，就可以使用它。
 
-Unlike most other integrations, this integration provides no entities. The imported data can be used in the [Energy dashboard](/docs/energy/) and with the [statistics-graph card](/dashboards/statistics-graph/).
+与大多数其他集成不同，此集成不提供任何实体（entity）。导入的数据可以在[能源仪表盘](/docs/energy/)和 [statistics-graph 卡片](/dashboards/statistics-graph/)中使用。
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need to create an API token.
+要使用此集成，您需要创建一个 API 令牌（token）。
 
-1. Start by logging in to your [Min side](https://www.elvia.no/logg-inn/).
-2. Once logged in, select your main account (Usually the one with your name on it).
-3. Select the **Tilganger** tab.
-4. Under the **Tilgang til data** section, select the **Opprett token for målerverdier i API**.
-5. In the dialog, select the meter(s) ([see note below about multiple meters](#multiple-meters-for-a-single-api-token)) you want to import values for, give it a name (like "Home Assistant integrasjon") and use the **Opprett** button to create your token.
-6. Copy the token shown in the dialog and paste that into the integration configuration.
+1. 首先登录您的 [Min side](https://www.elvia.no/logg-inn/)。
+2. 登录后，选择您的主账户（通常是带有您名字的那个）。
+3. 选择 **Tilganger** 标签页。
+4. 在 **Tilgang til data** 部分下，选择 **Opprett token for målerverdier i API**。
+5. 在对话框中，选择您要为其导入数值的电表（[关于多个电表的说明见下文](#multiple-meters-for-a-single-api-token)），为其命名（例如 "Home Assistant integrasjon"），然后使用 **Opprett** 按钮创建您的令牌。
+6. 复制对话框中显示的令牌，并将其粘贴到集成配置中。
 
 {% include integrations/config_flow.md %}
 
-## Updates
+## 更新
 
-The integration will fetch new data every hour.
-The first time it runs, the data for the past three years will be imported.
+此集成每小时会获取一次新数据。
+首次运行时，将导入过去三年的数据。
 
-The integration is scheduled to be updated hourly, so there will be some delay when you see the updated data inside Home Assistant compared to [Min side](https://www.elvia.no/logg-inn/) and Elvia's mobile apps.
+此集成计划每小时更新一次，因此与 [Min side](https://www.elvia.no/logg-inn/) 和 Elvia 的移动应用相比，您在 Home Assistant 中看到更新数据时会有些延迟。
 
-If you are interested in real-time monitoring, this integration is not for you. In this case, you need to use a real-time metering integration like [Tibber](/integrations/tibber/).
+如果您对实时监控感兴趣，那么此集成不适合您。在这种情况下，您需要使用像 [Tibber](/integrations/tibber/) 这样的实时计量集成。
 
-## Multiple meters for a single API token
+## 单个 API 令牌对应多个电表
 
-While you can select multiple meters when you create your token, the integration will only allow 1 meter for each configuration.
-So, if you are using the same token for multiple meters, you must add the integration multiple times and select a different meter each time.
+虽然您在创建令牌时可以选择多个电表，但此集成每次配置只允许使用 1 个电表。
+因此，如果您将同一个令牌用于多个电表，则必须多次添加此集成，并在每次添加时选择不同的电表。

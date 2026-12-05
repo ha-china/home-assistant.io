@@ -1,45 +1,45 @@
 ---
-title: "Submit TV request"
+title: "提交电视剧请求"
 action: ombi.submit_tv_request
 domain: ombi
-description: "Searches for a TV show and requests the first result in Ombi."
+description: "在 Ombi 中搜索电视剧并请求第一个结果。"
 related_actions:
   - ombi.submit_movie_request
   - ombi.submit_music_request
 ---
 
-The **Ombi: Submit TV request** action searches your Ombi instance for a TV show by name and submits a request for the first matching result. You can choose which seasons to request.
+**Ombi: Submit TV request**（Ombi：提交电视剧请求）动作会按名称在您的 Ombi 实例中搜索电视剧，并为第一个匹配结果提交请求。您可以选择要请求哪些季。
 
-This is handy when you want to request a show without opening the Ombi interface, for example from a voice assistant or a dashboard button.
+当您想在不打开 Ombi 界面的情况下请求某部剧集时，这个功能非常方便，例如通过语音助手或仪表盘按钮。
 
 {% include actions/ui_header.md %}
 
-To submit a TV request from an automation or a script:
+要从自动化或脚本中提交电视剧请求：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Ombi: Submit TV request**.
-6. Enter the **Name** of the show to search for, and choose which **Season** to request.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Ombi: Submit TV request**。
+6. 输入要搜索的剧集 **名称**，并选择要请求的 **季**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Name:
-  description: The TV show to search for.
+  description: 要搜索的电视剧。
   required: true
 Season:
-  description: "Which seasons to request: the first season, the latest season, or all seasons. Defaults to the latest season."
+  description: "要请求哪些季：第一季、最新一季，或所有季。默认为最新一季。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ombi.submit_tv_request`. A basic example looks like this:
+在 YAML 中，此动作写作 `ombi.submit_tv_request`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,19 +49,19 @@ action: |
     season: all
 {% endexample %}
 
-This searches Ombi for the show and requests all of its seasons.
+这会在 Ombi 中搜索该剧集并请求其所有季。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
   description: >
-    The TV show to search for.
+    要搜索的电视剧。
   required: true
   type: string
 season:
   description: >
-    Which seasons to request. One of `first`, `latest`, or `all`.
+    要请求哪些季。可选值为 `first`、`latest` 或 `all`。
   required: false
   default: latest
   type: string
@@ -71,15 +71,15 @@ season:
 
 {% include actions/more_examples.md %}
 
-### Automation: request a show when you tap a button
+### 自动化：点击按钮时请求剧集
 
-When you press a dashboard button, request the latest season of a specific show in Ombi.
+当您按下仪表盘按钮时，在 Ombi 中请求特定剧集的最新一季。
 
-- **Trigger**: State changed
-  - **Entity**: Tv request helper
-- **Action**: Ombi: Submit TV request
+- **触发器**：状态改变
+  - **实体**：电视剧请求辅助元素
+- **动作**：Ombi: Submit TV request
 
-{% details "YAML example for requesting a show from a button" %}
+{% details "通过按钮请求剧集的 YAML 示例" %}
 
 {% example %}
 automation: |

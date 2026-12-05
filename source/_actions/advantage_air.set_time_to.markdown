@@ -1,38 +1,38 @@
 ---
-title: "Set time to"
+title: "设置定时时间"
 action: advantage_air.set_time_to
 domain: advantage_air
-description: "Sets the countdown timer that turns an Advantage Air system on or off."
+description: "设置用于开启或关闭 Advantage Air 系统的倒计时定时器。"
 ---
 
-Use this action to set the countdown timer that turns your Advantage Air system on or off after a set number of minutes. You target the relevant timer sensor entity, either the "time to on" or "time to off" sensor, and set how many minutes from now the system should switch.
+使用此动作设置倒计时定时器，让您的 Advantage Air 系统在设定的分钟数后开启或关闭。您需要指定相关的定时器传感器实体，即“定时开启”（time to on）或“定时关闭”（time to off）传感器，并设置系统从现在起多少分钟后进行切换。
 
-This is handy in an automation to turn the air conditioning off a set time after everyone has gone to bed, for example.
+这在自动化中非常实用，例如，可以在所有人上床睡觉后的设定时间自动关闭空调。
 
 {% include actions/ui_header.md %}
 
-To set the timer from an automation or a script:
+要从自动化或脚本中设置定时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select a "time to on" or "time to off" sensor.
-6. From the actions shown for that target, select **Set time to**.
-7. Set the number of **Minutes** until the system switches.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在创建新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择一个“定时开启”或“定时关闭”传感器。
+6. 在该目标显示的动作中，选择 **设置定时时间**。
+7. 设置系统切换前的 **分钟数**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Minutes:
-  description: The number of minutes from now until the system switches on or off.
+  description: 从现在起直到系统开启或关闭的分钟数。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `advantage_air.set_time_to`. A basic example looks like this:
+在 YAML 中，此动作写作 `advantage_air.set_time_to`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,45 +43,45 @@ action: |
     minutes: 30
 {% endexample %}
 
-This turns the system off 30 minutes from now.
+这将在 30 分钟后关闭系统。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 minutes:
   description: >
-    The number of minutes from now until the system switches on or off,
-    between 0 and 1440.
+    从现在起直到系统开启或关闭的分钟数，
+    取值范围为 0 到 1440。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="sensor" %}
 
-## Good to know
+## 了解更多
 
-- Target the "time to on" sensor to schedule the system turning on, or the "time to off" sensor to schedule it turning off.
+- 指定“定时开启”传感器以安排系统开启，或指定“定时关闭”传感器以安排系统关闭。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set the HVAC to turn off 30 minutes after everyone leaves home
+### 自动化：在所有人离开家 30 分钟后关闭 HVAC
 
-When the last person leaves the home zone, set the "time to off" timer to 30 minutes. This gives a short buffer in case someone returns quickly, while ensuring the system does not run indefinitely in an empty house.
+当最后一个人离开家的地理位置区域（zone）时，将“定时关闭”定时器设置为 30 分钟。这为可能很快返回的人留出了短暂的缓冲时间，同时确保系统不会在无人的房子里无限期运行。
 
-- **Trigger**: State changed
-  - **Entity**: Home
-  - **To**: 0
-- **Condition**: Not
-  - **Condition**: State
-    - **Entity**: My hvac thermostat
-    - **State**: Off
-- **Action**: Advantage Air: Set time to
-  - **Entity id**: `sensor.myair_time_to_off`
-  - **Minutes**: `30` minutes
+- **触发器**：状态改变
+  - **实体**：Home
+  - **到**：0
+- **条件**：非
+  - **条件**：状态
+    - **实体**：My hvac thermostat
+    - **状态**：Off
+- **动作**：Advantage Air：设置定时时间
+  - **实体 ID**：`sensor.myair_time_to_off`
+  - **分钟数**：`30` 分钟
 
-{% details "YAML example for turning off HVAC when no one is at home" %}
+{% details "家中无人时关闭 HVAC 的 YAML 示例" %}
 
 {% example %}
 automation: |

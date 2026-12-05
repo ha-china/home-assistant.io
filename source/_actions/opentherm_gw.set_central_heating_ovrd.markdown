@@ -1,49 +1,49 @@
 ---
-title: "Set central heating override"
+title: "设置中央供暖覆盖"
 action: opentherm_gw.set_central_heating_ovrd
 domain: opentherm_gw
-description: "Sets the central heating override option on the gateway."
+description: "在网关上设置中央供暖覆盖选项。"
 related_actions:
   - opentherm_gw.set_control_setpoint
   - opentherm_gw.set_max_modulation
 ---
 
-The **OpenTherm Gateway: Set central heating override** action sets the central heating override option on your OpenTherm Gateway. When you override the control setpoint (using the **Set control setpoint** action with a value other than 0), the gateway automatically enables the central heating override to start heating. You can then use this action to control the central heating override status. To return control of the central heating to the thermostat, use the **Set control setpoint** action with a temperature value of 0.
+**OpenTherm Gateway: Set central heating override**（设置中央供暖覆盖）动作会在您的 OpenTherm Gateway 上设置中央供暖覆盖选项。当您覆盖控制设定点（使用 **Set control setpoint** 动作并设置非 0 的值）时，网关会自动启用中央供暖覆盖以开始供暖。之后您可以使用此动作来控制中央供暖覆盖的状态。要将中央供暖的控制权交还给温控器，请使用 **Set control setpoint** 动作并将温度值设为 0。
 
-You only need this if you are writing your own software thermostat.
+只有当您在编写自己的软件温控器时才需要此功能。
 
 {% warning %}
-Read [this information](http://otgw.tclcode.com/standalone.html) from the designer of the OpenTherm Gateway before you consider writing your own software thermostat.
+在考虑编写自己的软件温控器之前，请先阅读 OpenTherm Gateway 设计者提供的[这些信息](http://otgw.tclcode.com/standalone.html)。
 {% endwarning %}
 
 {% include actions/ui_header.md %}
 
-To set the central heating override from an automation or a script:
+要在自动化或脚本中设置中央供暖覆盖：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Set central heating override**.
-6. Enter the **Gateway ID** and set the **Central heating override**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Set central heating override**。
+6. 输入 **Gateway ID** 并设置 **Central heating override**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
 Central heating override:
-  description: Whether to enable or disable the central heating override.
+  description: 是启用还是禁用中央供暖覆盖。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.set_central_heating_ovrd`. A basic example looks like this:
+在 YAML 中，此动作写作 `opentherm_gw.set_central_heating_ovrd`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,19 +53,19 @@ action: |
     ch_override: true
 {% endexample %}
 
-This enables the central heating override on the selected gateway.
+这将在所选网关上启用中央供暖覆盖。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
   type: string
 ch_override:
   description: >
-    Whether to enable or disable the central heating override.
+    是启用还是禁用中央供暖覆盖。
   required: true
   type: boolean
   default: false

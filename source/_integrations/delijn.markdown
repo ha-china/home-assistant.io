@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to integrate De Lijn (Flemish public transport company) departure times into Home Assistant.
+description: 将 De Lijn（法兰德斯公共交通公司）的发车时间集成到 Home Assistant 的说明。
 ha_release: 0.97
 ha_domain: delijn
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **De Lijn** {% term integration %} will give you the departure time of the next bus, tram or subway at a specific stop of the De Lijn public transport network in Flanders (Belgium).
+**De Lijn** {% term integration %} 将为您提供比利时法兰德斯地区 De Lijn 公共交通网络中特定站点的下一班公交车、有轨电车或地铁的发车时间。
 
-## Setup
+## 设置
 
-Create a developer account at [De Lijn Open Data portal](https://data.delijn.be/) to get a free API subscription key.
-For valid stop IDs check for the 6 digits at the physical stops or visit the [stops page](https://www.delijn.be/en/haltes/) of the De Lijn website.
+在 [De Lijn Open Data portal](https://data.delijn.be/) 创建开发者账户，以获取免费的 API 订阅密钥。
+要获取有效的站点 ID，请查看实体站牌上的 6 位数字，或访问 De Lijn 网站的[站点页面](https://www.delijn.be/en/haltes/)。
 
-## Configuration
+## 配置
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,30 +30,30 @@ sensor:
 
 {% configuration %}
 api_key:
-  description: "API Subscription key needed to access De Lijn APIs."
+  description: "访问 De Lijn API 所需的 API 订阅密钥。"
   required: true
   type: string
 next_departure:
-  description: One or multiple departure sensors.
+  description: 一个或多个发车传感器。
   required: true
   type: list
   keys:
     stop_id:
-      description: "ID of the stop, for example, `200552`."
+      description: "站点 ID，例如 `200552`。"
       required: true
       type: string
     number_of_departures:
-      description: "Specify the maximum number of departures/passages at a stop to retrieve"
+      description: "指定要获取的站点最大发车/经过班次数"
       required: false
       default: 5
       type: integer
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-### Full configuration
+### 完整配置
 
-The example below shows a full configuration with two sensors, only the abcdefg needs to be replaced with an actual API subscription key. The first stop_id will return the default next 5 passages, the second stop_id has been forced to return the next 20 passages.
+下面的示例展示了一个包含两个传感器的完整配置，只需将 abcdefg 替换为实际的 API 订阅密钥即可。第一个 stop_id 将返回默认的接下来 5 个班次，第二个 stop_id 已被强制设置为返回接下来 20 个班次。
 
 ```yaml
 # Example configuration.yaml entry
@@ -67,6 +67,6 @@ sensor:
       number_of_departures: 20
 ```
 
-## Custom dashboard card
+## 自定义仪表盘卡片
 
-Works best with the following custom dashboard card: [delijn-card](https://github.com/bollewolle/delijn-card)
+与以下自定义仪表盘卡片配合使用效果最佳：[delijn-card](https://github.com/bollewolle/delijn-card)

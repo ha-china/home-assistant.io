@@ -1,40 +1,40 @@
 ---
-title: "Set Shelly KVS value"
+title: "设置 Shelly KVS 值"
 action: shelly.set_kvs_value
 domain: shelly
-description: "Stores a value in a Shelly device's Key-Value Storage."
+description: "将一个值存储到 Shelly 设备的键值存储（Key-Value Storage）中。"
 related_actions:
   - shelly.get_kvs_value
 ---
 
-Use this action to store a value in a Shelly device's Key-Value Storage (KVS). KVS is a small store on the device where Shelly scripts keep values. A common use is to pass a value from Home Assistant to a device script, such as a setpoint the script reads on its next run. The value can be text, a number, a boolean, an empty value, a mapping, or a list.
+使用此操作将一个值存储到 Shelly 设备的键值存储（KVS）中。KVS 是设备上的一个小型存储空间，Shelly 脚本会在其中保存值。一个常见的用途是将值从 Home Assistant 传递给设备脚本，例如脚本在下一次运行时读取的设定值。该值可以是文本、数字、布尔值、空值、映射或列表。
 
 {% include actions/ui_header.md %}
 
-To set a KVS value from an automation or a script:
+要从自动化或脚本中设置 KVS 值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shelly: Set Shelly KVS value**.
-6. Set **Device** to the Shelly device, **Key** to the name to store the value under, and **Value** to the value you want to store.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Shelly: Set Shelly KVS value**。
+6. 将 **设备** 设置为 Shelly 设备，将 **键** 设置为存储该值所用的名称，并将 **值** 设置为要存储的值。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Shelly device to store the value on.
+  description: 要存储该值的 Shelly 设备。
 Key:
-  description: The name of the key to store the value under.
+  description: 存储该值所用的键的名称。
 Value:
-  description: The value to store. It can be text, a number, a boolean, an empty value, a mapping, or a list.
+  description: 要存储的值。可以是文本、数字、布尔值、空值、映射或列表。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shelly.set_kvs_value`. A basic example looks like this:
+在 YAML 中，此操作写作 `shelly.set_kvs_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,27 +45,27 @@ action: |
     value: 21
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Shelly device to store the value on.
+  description: 要存储该值的 Shelly 设备。
   required: true
   type: string
 key:
-  description: The name of the key to store the value under.
+  description: 存储该值所用的键的名称。
   required: true
   type: string
 value:
-  description: The value to store. It can be text, a number, a boolean, an empty value, a mapping, or a list.
+  description: 要存储的值。可以是文本、数字、布尔值、空值、映射或列表。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- KVS actions work only on non-sleeping Shelly generation 2 and later devices.
-- Setting a key that already exists overwrites its current value.
+- KVS 操作仅适用于非休眠的 Shelly 第二代及更新版本的设备。
+- 设置一个已存在的键会覆盖其当前值。
 
 {% include actions/stuck.md %}
 

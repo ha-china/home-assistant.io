@@ -1,45 +1,45 @@
 ---
-description: Instructions on how to set up the configuration panel for Home Assistant.
+description: 关于如何为 Home Assistant 设置配置面板的说明。
 ha_release: 0.39
 ha_domain: config
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Config** {% term integration %} is designed to display the **Settings** panels in the frontend to configure and manage parts of Home Assistant.
+**配置**（Config）{% term integration %} 用于在前端显示 **设置** 面板，以配置和管理 Home Assistant 的各个部分。
 
-This is an internal integration and is enabled by default.
+这是一个内部集成，默认启用。
 
-The **Settings** menu provides access to the following panels:
+**设置** 菜单提供以下面板：
 
 ### Home Assistant Link
 
-Enables you to connect to [Home Assistant Link](https://support.nabucasa.com/hc/articles/26260474250269) to use features such as secure remote access, voice assistants, or cloud storage for backups.
+使您能够连接到 [Home Assistant Link](https://support.nabucasa.com/hc/articles/26260474250269)，以使用安全远程访问、语音助手或用于备份的云存储等功能。
 
-### Devices & services
+### 设备与服务
 
-Enables you to manage integrations for devices such as Philips Hue and Sonos from within Home Assistant.
+使您能够在 Home Assistant 中管理 Philips Hue 和 Sonos 等设备的集成。
 
-### Automation & Scenes
+### 自动化与场景
 
-Enables you to create and modify automations, scenes, scripts, and blueprints from within Home Assistant.
+使您能够在 Home Assistant 中创建和修改自动化、场景、脚本和蓝图。
 
-### Areas, labels & zones
+### 区域、标签与地理位置区域
 
-Enables you to organize entities according to physical or conceptual areas of your home.
+使您能够根据家中物理或概念上的区域来整理实体。
 
-### Apps for Home Assistant (formerly known as add-ons)
+### Home Assistant 应用（以前称为加载项）
 
-Enables you to install and use additional standalone third-party software packages. Apps can only be installed on Home Assistant OS.
+使您能够安装和使用额外的独立第三方软件包。应用只能安装在 Home Assistant OS 上。
 
-### Dashboards
+### 仪表盘
 
-Enables you to add new [dashboards](/dashboards) and manage existing ones.
+使您能够添加新的[仪表盘](/dashboards)并管理现有仪表盘。
 
-### Connectivity
+### 连接
 
-Gives access to the panels for the communication protocols and radios your devices use. Depending on what you have set up, this includes:
+提供对设备所使用的通信协议和无线电面板的访问。根据您的设置，这包括：
 
 - **Matter**
 - **Zigbee**
@@ -52,20 +52,20 @@ Gives access to the panels for the communication protocols and radios your devic
 - **Infrared**
 - **Radio frequency**
 - **Insteon**
-- **Tags**, to set up NFC tags and QR codes
+- **标签**，用于设置 NFC 标签和二维码
 
-### Voice assistants
+### 语音助手
 
-Enables you to create and manage [voice assistants](/voice_control/).
+使您能够创建和管理[语音助手](/voice_control/)。
 
-### People
+### 人员
 
-Allows you to manage who can access Home Assistant and what rights they have to configure it.
+允许您管理谁可以访问 Home Assistant 以及他们拥有哪些配置权限。
 
-### System
+### 系统
 
-Allows you to define things like time zone and location of your system but also to view logs, create backups, or add external network storage.
+允许您定义系统的时区和位置等内容，还可以查看日志、创建备份或添加外部网络存储。
 
-### About
+### 关于
 
-Allows you to view the {% my info title="version information" %}.
+允许您查看 {% my info title="version information" %}。

@@ -1,31 +1,31 @@
 ---
-description: Integration to control Edifier speakers using an infrared transmitter.
+description: 通过红外发射器控制 Edifier 音箱的集成。
 ha_release: 2026.7
 ha_domain: edifier_infrared
 ---
 
-The **Edifier Infrared** {% term integration %} lets you control an Edifier speaker using any infrared transmitter previously configured in Home Assistant.
+**Edifier Infrared** {% term integration %} 集成允许您使用之前在 Home Assistant 中配置的任意红外发射器来控制 Edifier 音箱。
 
-Because the integration communicates over infrared, it operates in a one-way, fire-and-forget fashion: commands are sent to the speaker but there is no feedback channel to confirm the current state. The integration therefore uses assumed states.
+由于该集成通过红外通信，它以单向、“发送即忘”的方式工作：命令会发送到音箱，但没有反馈通道来确认当前状态。因此该集成使用假定状态。
 
-## Prerequisites
+## 前提条件
 
 {% include integrations/infrared_controlled.md %}
 
-For example, you can use an ESPHome device with an IR LED pointed at your Edifier speaker.
+例如，您可以使用一个 ESPHome 设备，将其红外 LED 对准您的 Edifier 音箱。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Speaker model or remote profile:
-  description: The Edifier speaker model or remote profile to control. Pick the option that best matches your hardware so the integration uses the right IR command set. Some options correspond to shared remote profiles rather than exact speaker model names.
+  description: 要控制的 Edifier 音箱型号或遥控器配置文件。请选择与您的硬件最匹配的选项，以便集成使用正确的红外命令集。某些选项对应的是共享的遥控器配置文件，而非确切的音箱型号名称。
 IR transmitter:
-  description: The infrared transmitter entity to use for sending commands. This must be an entity provided by a hardware integration (such as ESPHome) that has already been set up with an IR transmitter.
+  description: 用于发送命令的红外发射器实体。这必须是由硬件集成（如 ESPHome）提供的、且已配置红外发射器的实体。
 {% endconfiguration_basic %}
 
-## Supported devices
+## 支持的设备
 
-The integration supports the following Edifier speaker models and remote profiles:
+该集成支持以下 Edifier 音箱型号和遥控器配置文件：
 
 - R1280DB
 - R1280T
@@ -44,46 +44,46 @@ The integration supports the following Edifier speaker models and remote profile
 - S3000 Pro
 - S360DB
 
-Several of these models share the same IR command set, so other Edifier speakers that ship with the same remote may also work — try the closest model in the list. If your model is not listed and you want it supported, please [open an issue on the infrared-protocols repository](https://github.com/home-assistant-libs/infrared-protocols/issues) with captured IR signals from your remote.
+其中多个型号共享相同的红外命令集，因此随相同遥控器出货的其他 Edifier 音箱也可能适用——请尝试列表中最接近的型号。如果您的型号不在列表中且希望获得支持，请携带从您的遥控器捕获的红外信号[在 infrared-protocols 仓库中提交 issue](https://github.com/home-assistant-libs/infrared-protocols/issues)。
 
-## Supported functionality
+## 支持的功能
 
-The **Edifier Infrared** integration provides the following entities.
+**Edifier Infrared** 集成提供以下实体。
 
-### Media player
+### 媒体播放器
 
-- **Edifier speaker**
-  - **Description**: Represents the Edifier speaker and allows you to control it via IR commands.
-  - **Supported features**: Turn on, turn off, volume up, volume down, mute, play, pause, next track, and previous track. The exact set of supported features depends on the selected model, because not every Edifier remote exposes the same buttons.
+- **Edifier 音箱**
+  - **描述**：代表 Edifier 音箱，允许您通过红外命令控制它。
+  - **支持的功能**：打开、关闭、音量增大、音量减小、静音、播放、暂停、下一曲和上一曲。支持的具体功能取决于所选型号，因为并非每个 Edifier 遥控器都提供相同的按钮。
 
-### Buttons
+### 按钮
 
-Some models also provide button entities for functionality that is not exposed by the media player entity, such as selecting a specific input or toggling sound effects. The available buttons depend on the selected model, because not every Edifier remote exposes the same buttons. Possible buttons include:
+某些型号还提供按钮实体，用于媒体播放器实体未提供的功能，例如选择特定输入源或切换音效。可用的按钮取决于所选型号，因为并非每个 Edifier 遥控器都提供相同的按钮。可能的按钮包括：
 
-- **Bluetooth**: Switches the speaker to its Bluetooth input.
-- **USB**: Switches the speaker to its USB input.
-- **Line 1** and **Line 2**: Switch the speaker to the corresponding line input.
-- **Line / Balanced**: Toggles between the line and balanced inputs.
-- **AUX**: Switches the speaker to its auxiliary input.
-- **PC**: Switches the speaker to its PC input.
-- **Optical**: Switches the speaker to its optical input.
-- **Coaxial**: Switches the speaker to its coaxial input.
-- **Optical / Coaxial**: Toggles between the optical and coaxial inputs.
-- **Classic EQ**, **Dynamic EQ**, **Monitor EQ**, and **Vocal EQ**: Select the corresponding equalizer preset.
-- **FX on** and **FX off**: Turn the speaker's sound effects on or off.
+- **Bluetooth**：将音箱切换到其蓝牙输入。
+- **USB**：将音箱切换到其 USB 输入。
+- **Line 1** 和 **Line 2**：将音箱切换到对应的线路输入。
+- **Line / Balanced**：在线路输入和平衡输入之间切换。
+- **AUX**：将音箱切换到其辅助输入。
+- **PC**：将音箱切换到其 PC 输入。
+- **Optical**：将音箱切换到其光纤输入。
+- **Coaxial**：将音箱切换到其同轴输入。
+- **Optical / Coaxial**：在光纤输入和同轴输入之间切换。
+- **Classic EQ**、**Dynamic EQ**、**Monitor EQ** 和 **Vocal EQ**：选择对应的均衡器预设。
+- **FX on** 和 **FX off**：打开或关闭音箱的音效。
 
 
-## Known limitations
+## 已知限制
 
-- The integration uses assumed state, meaning Home Assistant cannot read the actual state of the speaker (for example, whether it is on or off, or what the current volume is).
-- Turning on and turning off the speaker both send the same IR power toggle command, as is standard with infrared remotes. The same applies to play and pause.
-- Volume control is step-based only; there is no way to set an absolute volume level.
-- Source selection is not exposed by the media player entity. For models that support it, dedicated buttons are provided to switch between inputs instead.
-- The **R1280T** model only supports volume up, volume down, and mute, because its remote does not include power or playback buttons.
-- The **S360DB** model does not support mute, because its remote does not include a mute button.
+- 该集成使用假定状态，这意味着 Home Assistant 无法读取音箱的实际状态（例如，它是开启还是关闭，或者当前音量是多少）。
+- 打开和关闭音箱发送的是同一个红外电源切换命令，这是红外遥控器的标准做法。播放和暂停也是如此。
+- 音量控制仅支持步进调节；无法设置绝对音量级别。
+- 媒体播放器实体不提供输入源选择功能。对于支持该功能的型号，提供了专用按钮来切换输入源。
+- **R1280T** 型号仅支持音量增大、音量减小和静音，因为其遥控器没有电源或播放按钮。
+- **S360DB** 型号不支持静音，因为其遥控器没有静音按钮。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+该集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

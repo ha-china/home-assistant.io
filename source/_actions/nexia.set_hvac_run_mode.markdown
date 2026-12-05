@@ -1,41 +1,41 @@
 ---
-title: "Set HVAC run mode"
+title: "设置 HVAC 运行模式"
 action: nexia.set_hvac_run_mode
 domain: nexia
-description: "Sets the run mode and HVAC mode on a Nexia thermostat."
+description: "设置 Nexia 温控器的运行模式和 HVAC 模式。"
 related_actions:
   - nexia.set_aircleaner_mode
   - nexia.set_humidify_setpoint
   - nexia.set_dehumidify_setpoint
 ---
 
-Use this action to set the run mode, the HVAC mode, or both on a Nexia, American Standard, or Trane thermostat. The run mode controls whether the thermostat follows its schedule or holds a setting. The HVAC mode controls whether it heats, cools, or both.
+使用此动作在 Nexia、American Standard 或 Trane 温控器上设置运行模式、HVAC 模式，或两者同时设置。运行模式控制温控器是遵循其日程计划还是保持当前设置。HVAC 模式控制其制热、制冷，或两者兼有。
 
 {% include actions/ui_header.md %}
-To set the run mode, the HVAC mode, or both from an automation or a script:
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the thermostat you want to control.
-6. From the actions shown for that target, under **Nexia/American Standard/Trane**, select **Set HVAC run mode**.
-7. Set the **Run mode**, the **HVAC mode**, or both.
-8. Select **Save**.
+要从自动化或脚本中设置运行模式、HVAC 模式，或两者同时设置：
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您要控制的温控器。
+6. 在该目标显示的动作中，在 **Nexia/American Standard/Trane** 下，选择 **Set HVAC run mode**。
+7. 设置 **Run mode**、**HVAC mode**，或两者同时设置。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Run mode:
-  description: "How the thermostat follows its schedule: `permanent_hold` to hold the current setting, or `run_schedule` to follow the schedule."
+  description: "温控器如何遵循其日程计划：`permanent_hold` 表示保持当前设置，`run_schedule` 表示遵循日程计划。"
   required: false
 HVAC mode:
-  description: "The HVAC mode to set: `auto`, `cool`, or `heat`."
+  description: "要设置的 HVAC 模式：`auto`、`cool` 或 `heat`。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nexia.set_hvac_run_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `nexia.set_hvac_run_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,26 +47,26 @@ action: |
     hvac_mode: cool
 {% endexample %}
 
-This holds `climate.downstairs` in cooling mode.
+这会将 `climate.downstairs` 保持为制冷模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 run_mode:
-  description: "How the thermostat follows its schedule: `permanent_hold` to hold the current setting, or `run_schedule` to follow the schedule."
+  description: "温控器如何遵循其日程计划：`permanent_hold` 表示保持当前设置，`run_schedule` 表示遵循日程计划。"
   required: false
   type: string
 hvac_mode:
-  description: "The HVAC mode to set: `auto`, `cool`, or `heat`."
+  description: "要设置的 HVAC 模式：`auto`、`cool` 或 `heat`。"
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Good to know
+## 了解更多
 
-- Both options are optional, but you must provide at least one of **Run mode** or **HVAC mode**.
+- 两个选项都是可选的，但您必须至少提供 **Run mode** 或 **HVAC mode** 中的一个。
 
 {% include actions/try_it.md %}
 

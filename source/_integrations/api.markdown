@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to set up the RESTful API within Home Assistant.
+description: 关于如何在 Home Assistant 中设置 RESTful API 的说明。
 ha_release: 0.7
 ha_domain: api
 ---
 
-The **Home Assistant API** {% term integration %} exposes a RESTful API and allows one to interact with a Home Assistant instance that is running headless. This integration depends on the [HTTP integration](/integrations/http/).
+**Home Assistant API** {% term integration %} 集成（integration）提供了一个 RESTful API，允许用户与无头（headless）运行的 Home Assistant 实例进行交互。此集成依赖于 [HTTP 集成](/integrations/http/)。
 
 ```yaml
 # Example configuration.yaml entry
 api:
 ```
 
-For details to use the API, please refer to the [REST API](/developers/rest_api/) in the "Developer" section.
+有关使用该 API 的详细信息，请参阅“开发者”部分中的 [REST API](/developers/rest_api/)。

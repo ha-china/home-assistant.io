@@ -1,49 +1,49 @@
 ---
-title: "Request channel level"
+title: "请求通道亮度"
 action: dynalite.request_channel_level
 domain: dynalite
-description: "Asks a Dynalite channel to report its current level."
+description: "让 Dynalite 通道报告其当前亮度。"
 related_actions:
   - dynalite.request_area_preset
 ---
 
-Use this action to send a command on the Dynalite network asking a channel in an area to report its current level.
+使用此动作在 Dynalite 网络上发送命令，请求某个区域中的通道报告其当前亮度。
 
 {% note %}
-This action does not return the level. It sends a network command asking the channel to report its level. When the channel reports back, the system catches and handles that report.
+此动作不会返回亮度。它发送网络命令请求通道报告其亮度。当通道回报时，系统会捕获并处理该报告。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To request a channel level from an automation or a script:
+要从自动化或脚本中请求通道亮度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Philips Dynalite: Request channel level**.
-6. Enter the **Area** and **Channel**, and optionally the **Host**.
-7. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Philips Dynalite: Request channel level**。
+6. 输入 **Area** 和 **Channel**，以及可选的 **Host**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you enter the Dynalite area and channel numbers instead of selecting an entity.
+此动作不支持目标。在用户界面中，您需要输入 Dynalite 区域和通道编号，而不是选择实体。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Host:
-  description: The IP address of the gateway to send the command to. When left empty, the command is sent to all configured gateways.
+  description: 要向其发送命令的网关的 IP 地址。留空时，命令将发送到所有已配置的网关。
   required: false
 Area:
-  description: The Dynalite area that contains the channel.
+  description: 包含该通道的 Dynalite 区域。
   required: true
 Channel:
-  description: The channel to request the level for.
+  description: 要请求其亮度的通道。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `dynalite.request_channel_level`. A basic example looks like this:
+在 YAML 中，此动作写作 `dynalite.request_channel_level`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,21 +53,20 @@ action: |
     channel: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 host:
   description: >
-    The IP address of the gateway to send the command to. When left empty, the
-    command is sent to all configured gateways.
+    要向其发送命令的网关的 IP 地址。留空时，命令将发送到所有已配置的网关。
   required: false
   type: string
 area:
-  description: The Dynalite area that contains the channel.
+  description: 包含该通道的 Dynalite 区域。
   required: true
   type: integer
 channel:
-  description: The channel to request the level for.
+  description: 要请求其亮度的通道。
   required: true
   type: integer
 {% endoptions_yaml %}

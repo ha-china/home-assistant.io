@@ -1,87 +1,87 @@
 ---
-description: Instructions on how to integrate an Enigma2 based box running OpenWebif into Home Assistant.
+description: 有关如何将运行 OpenWebif 的基于 Enigma2 的机顶盒集成到 Home Assistant 的说明。
 ha_release: '0.90'
 ha_domain: enigma2
 ---
 
-The **Enigma2** {% term integration %} allows you to control a Linux based set-top box which is running [Enigma2](https://github.com/oe-alliance/oe-alliance-enigma2) with the OpenWebif plugin installed.
+**Enigma2** {% term integration %} 允许您控制一台安装了 OpenWebif 插件的基于 Linux 的机顶盒，该机顶盒运行 [Enigma2](https://github.com/oe-alliance/oe-alliance-enigma2)。
 
-[OpenWebif](https://github.com/E2OpenPlugins/e2openplugin-OpenWebif) is an open-source web interface for Enigma2 based set-top boxes.
+[OpenWebif](https://github.com/E2OpenPlugins/e2openplugin-OpenWebif) 是一个面向基于 Enigma2 的机顶盒的开源 Web 界面。
 
-### Prerequisites
+### 前提条件
 
-Your device needs to have the OpenWebif plugin installed. On most devices it is installed by default, if not, it is available via the Plugins menu within your Enigma2 distribution.
+您的设备需要安装 OpenWebif 插件。在大多数设备上，该插件默认已安装；如果没有，可以通过 Enigma2 发行版中的插件菜单进行安装。
 
-Please beware that the OpenWebif setting "Require client cert for HTTPS" is not supported.
+请注意，不支持 OpenWebif 的“Require client cert for HTTPS”（HTTPS 需要客户端证书）设置。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The IP address or hostname of your device."
+    description: "您设备的 IP 地址或主机名。"
 Port:
-    description: "The port number of the OpenWebif service running. (default: 80)."
+    description: "正在运行的 OpenWebif 服务的端口号。（默认：80）。"
 Username:
-    description: "The username, if HTTP(S) authentication is enabled."
+    description: "用户名，在启用 HTTP(S) 身份验证时使用。"
 Password:
-    description: "The password, if HTTP(S) authentication is enabled."
+    description: "密码，在启用 HTTP(S) 身份验证时使用。"
 Uses an SSL certificate:
-    description: "Whether HTTPS is enabled."
+    description: "是否启用 HTTPS。"
 Verify SSL certificate:
-    description: "Whether the SSL certificate should be verified."
+    description: "是否应验证 SSL 证书。"
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 Turn off to deep standby:
-    description: "Shuts the device down (called Deep Standby) on turning off the device. **Important**: When the device is in *Deep Standby*, it can no longer be reached! Turning on the device is only possible via one of the following methods: Wake on LAN, Power button on the device, or the Remote control."
+    description: "关闭设备时使设备关机（称为深度待机）。**重要**：当设备处于*深度待机*状态时，将无法再访问它！开启设备只能通过以下方式之一：网络唤醒（Wake on LAN）、设备上的电源按钮或遥控器。"
 Bouquet to use as media source:
-    description: "Sets the bouquet to use for the source list."
+    description: "设置用于源列表的节目分组（bouquet）。"
 {% endconfiguration_basic %}
 
-## Entities
+## 实体
 
-Currently, the following entity is exposed:
+目前，公开以下实体：
 
-### Media player
+### 媒体播放器
 
-The following actions are supported:
+支持以下动作：
 
-- Play/Pause
-- Channel up and down (using the previous/next track buttons in the media player controls)
-- Volume control
-- Channel switching via source list
+- 播放/暂停
+- 频道加和频道减（使用媒体播放器控件中的上一曲/下一曲按钮）
+- 音量控制
+- 通过源列表切换频道
 
-The bouquet for the source list can be configured via the Configuration options.
+可以通过配置选项配置源列表所用的节目分组。
 
-## Data updates
+## 数据更新
 
-This integration fetches data from the device every 15 seconds by default.
+该集成默认每 15 秒从设备获取一次数据。
 
-## Troubleshooting
+## 故障排除
 
-### Getting a 403.6 IP address rejected error on setup
+### 设置时遇到 403.6 IP address rejected 错误
 
-#### Description
+#### 描述
 
-OpenWebif has a protection by default, so that only devices in the same subnet can connect to the device.
+OpenWebif 默认具有保护机制，只有同一子网中的设备才能连接到该设备。
 
-#### Resolution
+#### 解决方法
 
-There are two possible solutions to resolve this problem:
+有两种可能的解决方案可以解决此问题：
 
-- Enable HTTP(S) authentication (recommended for security)
-- Enable the OpenWebif setting "Enable access from VPNs"
+- 启用 HTTP(S) 身份验证（出于安全考虑推荐）
+- 启用 OpenWebif 的“Enable access from VPNs”（允许来自 VPN 的访问）设置
 
 {% note %}
-If you choose to enable VPN access without authentication, ensure your network is properly secured as OpenWebif is not designed for publicly facing the internet.
+如果您选择在未启用身份验证的情况下启用 VPN 访问，请确保您的网络已得到妥善保护，因为 OpenWebif 并非为面向公网而设计。
 {% endnote %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+该集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

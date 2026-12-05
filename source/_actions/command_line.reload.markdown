@@ -1,64 +1,64 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: command_line.reload
 domain: command_line
-description: "Reloads the Command Line configuration from your YAML configuration."
+description: "从您的 YAML 配置中重新加载命令行（Command Line）配置。"
 ---
 
-The **Command line: Reload** action reloads all Command Line entities from your YAML configuration. Use it after you change your Command Line setup in `configuration.yaml` and want Home Assistant to apply those changes without a restart.
+**命令行：重新加载**动作会从您的 YAML 配置中重新加载所有命令行实体（entity）。在您修改了 `configuration.yaml` 中的命令行设置并希望 Home Assistant 无需重启即可应用这些更改时，可以使用此动作。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化（automation）或脚本（script）中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Command line: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 来新建一个。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Command line: Reload**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标（target）。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体或标签（label）。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有额外选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `command_line.reload`:
+在 YAML 中，此动作写作 `command_line.reload`：
 
 {% example %}
 action: |
   action: command_line.reload
 {% endexample %}
 
-This reloads all Command Line entities defined in your YAML configuration.
+这会重新加载您 YAML 配置中定义的所有命令行实体。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有额外选项。
 
-## Good to know
+## 了解更多
 
-- This action reloads every Command Line sensor, binary sensor, cover, switch, and notify entity defined in your YAML configuration.
-- Because all Command Line entities are configured in YAML, there are no UI-managed entities to worry about.
-- If you have not changed your YAML, running this action does not make any visible changes.
+- 此动作会重新加载您 YAML 配置中定义的每一个命令行传感器（sensor）、二进制传感器（binary sensor）、卷帘（cover）、开关（switch）和通知（notify）实体。
+- 由于所有命令行实体都在 YAML 中配置，因此无需担心用户界面管理的实体。
+- 如果您没有修改 YAML，运行此动作不会产生任何可见的变化。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: reload after editing your YAML
+### 自动化：编辑 YAML 后重新加载
 
-If you edit your Command Line configuration and toggle a helper to apply the change, you can reload without restarting Home Assistant.
+如果您编辑了命令行配置并切换一个辅助元素（helper）来应用更改，则无需重启 Home Assistant 即可重新加载。
 
-- **Trigger**: State changed
-  - **Entity**: Reload command line helper
-  - **To**: On
-- **Action**: Command line: Reload
+- **触发器**：状态（state）改变
+  - **实体**：Reload command line 辅助元素
+  - **到**：On
+- **动作**：Command line: Reload
 
 {% details "YAML example for reloading Command Line from a helper" %}
 

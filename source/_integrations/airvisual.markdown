@@ -1,78 +1,78 @@
 ---
-description: Instructions on how to use AirVisual data within Home Assistant
+description: 在 Home Assistant 中使用 AirVisual 数据的说明
 ha_release: 0.53
 ha_domain: airvisual
 ---
 
-The **AirVisual Cloud** integration queries the [AirVisual](https://www.iqair.com) cloud API for air quality data. Data can be collected via latitude/longitude or city/state/country.
+**AirVisual Cloud** 集成会查询 [AirVisual](https://www.iqair.com) 云端 API 以获取空气质量数据。数据可以通过经纬度或城市/州/国家来收集。
 
-## Using the AirVisual Cloud API
+## 使用 AirVisual Cloud API
 
-AirVisual API keys can be obtained [here](https://dashboard.iqair.com/personal/api-keys). Note that the platform was designed using the "Community" package; the "Startup" and "Enterprise" package keys should continue to function, but actual results may vary (or not work at all).
+AirVisual API 密钥可以在[这里](https://dashboard.iqair.com/personal/api-keys)获取。请注意，该平台是使用"Community"（社区）套餐设计的；"Startup"（初创）和"Enterprise"（企业）套餐的密钥应该仍可正常使用，但实际结果可能有所不同（或完全无法使用）。
 
-The Community API key is valid for 12 months after which it will expire. You must then go back to the AirVisual website, delete your old key, create a new one following the same steps and update your configuration with the new key.
+Community API 密钥有效期为 12 个月，之后将会过期。届时您必须返回 AirVisual 网站，删除旧密钥，按照相同步骤创建新密钥，并使用新密钥更新您的配置。
 
 {% note %}
 
-The "Community" API key is limited to 10,000 calls per month. To accommodate using the same API key for multiple geographies, the `airvisual` integration will automatically "re-level" the time between API calls so as to not overrun the call limit.
+"Community" API 密钥每月限制 10,000 次调用。为了支持将同一个 API 密钥用于多个地理位置，`airvisual` 集成会自动"重新调整"API 调用之间的时间间隔，以避免超出调用限制。
 
-For example:
+例如：
 
-- One instance of the integration: API calls every 5 minutes
-- Two instances of the integration: API calls every 10 minutes
-- And so on.
+- 一个集成实例：每 5 分钟调用一次 API
+- 两个集成实例：每 10 分钟调用一次 API
+- 以此类推。
 
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
-## Determining the City/State/Country
+## 确定城市/州/国家
 
-In addition to using latitude and longitude, the AirVisual integration may be configured to use a city/state/country combination. To easily determine the proper values for a particular location, use the [AirVisual region directory](https://www.iqair.com/world-air-quality). Once you browse to the particular city you want, take note of the breadcrumb title, which is of the form `country > state/region > city`.
+除了使用经纬度之外，AirVisual 集成还可以配置为使用城市/州/国家组合。要轻松确定特定位置的正确值，请使用 [AirVisual 地区目录](https://www.iqair.com/world-air-quality)。当您浏览到想要查询的特定城市后，记下面包屑导航标题，其格式为 `country > state/region > city`。
 
-For example, Sao Paulo, Brazil shows a breadcrumb title of `Brazil > Sao Paulo > Sao Paulo`. Thus, the values to use in the UI would be:
+例如，巴西圣保罗（Sao Paulo, Brazil）显示的面包屑标题为 `Brazil > Sao Paulo > Sao Paulo`。因此，在 UI 中应使用的值为：
 
-- City: `Sao Paulo`
-- State: `Sao Paulo`
-- Country: `Brazil`
+- 城市：`Sao Paulo`
+- 州：`Sao Paulo`
+- 国家：`Brazil`
 
-## Sensor types
+## 传感器类型
 
-When configured, the platform will create three sensors for each air quality standard:
+配置完成后，该平台将为每种空气质量标准创建三个传感器：
 
-### Air quality index
+### 空气质量指数
 
-- **Description:** This sensor displays a numeric air quality index (AQI), a metric for the overall "health" of the air.
-- **Example Sensor Name:** `sensor.chinese_air_quality_index`
-- **Example Sensor Value:** `32`
-- **Explanation:**
+- **描述：** 该传感器显示数值形式的空气质量指数（AQI），这是衡量空气整体"健康"状况的指标。
+- **传感器名称示例：** `sensor.chinese_air_quality_index`
+- **传感器值示例：** `32`
+- **说明：**
 
-AQI | Status | Description
+AQI | 状态 | 描述
 ------- | :----------------: | ----------
-0 - 50  | **Good** | Air quality is considered satisfactory, and air pollution poses little or no risk
-51 - 100  | **Moderate** | Air quality is acceptable; however, for some pollutants there may be a moderate health concern for a very small number of people who are unusually sensitive to air pollution
-101 - 150 | **Unhealthy for Sensitive Groups** | Members of sensitive groups may experience health effects. The general public is not likely to be affected
-151 - 200 | **Unhealthy** | Everyone may begin to experience health effects; members of sensitive groups may experience more serious health effects
-201 - 300 | **Very unhealthy** | Health warnings of emergency conditions. The entire population is more likely to be affected
-301+ | **Hazardous** | Health alert: everyone may experience more serious health effects
+0 - 50  | **优（Good）** | 空气质量被认为令人满意，空气污染带来的风险很小或没有风险
+51 - 100  | **良（Moderate）** | 空气质量可以接受；但对于某些污染物，对空气污染异常敏感的极少数人可能存在中等程度的健康隐患
+101 - 150 | **对敏感人群不健康（Unhealthy for Sensitive Groups）** | 敏感人群的成员可能出现健康影响。一般公众不太可能受到影响
+151 - 200 | **不健康（Unhealthy）** | 所有人都可能开始出现健康影响；敏感人群的成员可能出现更严重的健康影响
+201 - 300 | **非常不健康（Very unhealthy）** | 紧急状况的健康警告。全体人群都更有可能受到影响
+301+ | **危险（Hazardous）** | 健康警报：所有人都可能出现更严重的健康影响
 
-### Air pollution level
+### 空气污染等级
 
-- **Description:** This sensor displays the associated `Status` (from the above table) for the current AQI.
-- **Sample Sensor Name:** `sensor.us_air_pollution_level`
-- **Example Sensor Value:** `Moderate`
+- **描述：** 该传感器显示当前 AQI 对应的`状态`（来自上表）。
+- **传感器名称示例：** `sensor.us_air_pollution_level`
+- **传感器值示例：** `Moderate`
 
-### Main pollutant
+### 主要污染物
 
-- **Description:** This sensor displays the pollutant whose value is currently highest.
-- **Sample Sensor Name:** `sensor.us_main_pollutant`
-- **Example Sensor Value:** `PM2.5`
-- **Explanation:**
+- **描述：** 该传感器显示当前数值最高的污染物。
+- **传感器名称示例：** `sensor.us_main_pollutant`
+- **传感器值示例：** `PM2.5`
+- **说明：**
 
-Pollutant | Symbol | More Info
+污染物 | 符号 | 更多信息
 ------- | :----------------: | ----------
-Particulate (<= 2.5 μm) | PM2.5 | [EPA: Particulate Matter (PM) Pollution](https://www.epa.gov/pm-pollution)
-Particulate (<= 10 μm) | PM10 | [EPA: Particulate Matter (PM) Pollution](https://www.epa.gov/pm-pollution)
-Ozone | O | [EPA: Ozone Pollution](https://www.epa.gov/ozone-pollution)
-Sulpher Dioxide | SO2 | [EPA: Sulfur Dioxide (SO2) Pollution](https://www.epa.gov/so2-pollution)
-Carbon Monoxide | CO | [EPA: Carbon Monoxide (CO) Pollution in Outdoor Air](https://www.epa.gov/co-pollution)
+颗粒物（<= 2.5 μm） | PM2.5 | [EPA：颗粒物（PM）污染](https://www.epa.gov/pm-pollution)
+颗粒物（<= 10 μm） | PM10 | [EPA：颗粒物（PM）污染](https://www.epa.gov/pm-pollution)
+臭氧 | O | [EPA：臭氧污染](https://www.epa.gov/ozone-pollution)
+二氧化硫 | SO2 | [EPA：二氧化硫（SO2）污染](https://www.epa.gov/so2-pollution)
+一氧化碳 | CO | [EPA：室外空气中的一氧化碳（CO）污染](https://www.epa.gov/co-pollution)

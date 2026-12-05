@@ -1,12 +1,12 @@
 ---
-description: Instructions on how to integrate Harmony Hub remotes into Home Assistant.
+description: 将 Harmony Hub 遥控器集成到 Home Assistant 的说明。
 ha_release: 0.34
 ha_domain: harmony
 ---
 
-The **Logitech Harmony Hub** {% term integration %} allows you to control the state of your [Harmony Hub Device](https://support.myharmony.com/hub).
+**Logitech Harmony Hub** {% term integration %} 集成允许您控制 [Harmony Hub 设备](https://support.myharmony.com/hub) 的状态。
 
-Supported units:
+支持的设备：
 
 - Harmony Hub
 - Harmony Companion
@@ -16,40 +16,40 @@ Supported units:
 
 {% include integrations/config_flow.md %}
 
-**Note:** Depending on the firmware, you may need to enable XMPP for this integration to work. From your Harmony app, go to: **Menu** > **Harmony Setup** > **Add/Edit Devices & Activities** > **Remote & Hub** > **Enable XMPP**.
+**注意：** 根据固件版本，您可能需要启用 XMPP 才能使此集成正常工作。在 Harmony 应用中，依次进入：**Menu** > **Harmony Setup** > **Add/Edit Devices & Activities** > **Remote & Hub** > **Enable XMPP**。
 
-Once the Logitech Harmony Hub has been configured, the default activity and duration in seconds between sending commands to a device can be adjusted in the settings via {% my integrations title="**Settings** > **Devices & services**" %} > **Your Logitech Harmony Hub**
+配置 Logitech Harmony Hub 后，可以在 {% my integrations title="**Settings** > **Devices & services**" %} > **Your Logitech Harmony Hub** 的设置中调整默认活动以及向设备发送命令之间的间隔秒数。
 
-### Configuration file
+### 配置文件
 
-Upon startup one file will be written to the `.storage/harmony` folder of your Home Assistant configuration directory per device in the following format: `harmony_UNIQUE_ID.conf`. The file will contain:
+启动时，会为每台设备在 Home Assistant 配置目录的 `.storage/harmony` 文件夹中写入一个文件，格式为：`harmony_UNIQUE_ID.conf`。该文件将包含：
 
-- List of all programmed activity names and ID numbers
-- List of all programmed device names and ID numbers
-- List of all available commands per programmed device
+- 所有已编程活动的名称和 ID 编号列表
+- 所有已编程设备的名称和 ID 编号列表
+- 每个已编程设备的所有可用命令列表
 
-This file will be overwritten whenever the Harmony HUB has a new configuration, there is no need to restart Home Assistant.
+每当 Harmony HUB 有新配置时，此文件都会被覆盖，无需重启 Home Assistant。
 
-### Action `remote.turn_off`
+### 动作 `remote.turn_off`
 
-Turn off all devices that were switched on from the start of the current activity.
+关闭自当前活动开始以来已开启的所有设备。
 
-| Data attribute | Optional | Description          |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | -------------------- |
-| `entity_id`            | no       | Entity ID to target. |
+| `entity_id`            | 否       | 要定位的实体 ID。 |
 
-### Action `remote.turn_on`
+### 动作 `remote.turn_on`
 
-Start an activity. Will start the default `activity` from {% term "`configuration.yaml`" %} if no activity is specified. The specified activity can either be the activity name or the activity ID from the configuration file written to your [Home Assistant configuration directory](/docs/configuration/).
+启动一个活动。如果未指定活动，将启动 {% term "`configuration.yaml`" %} 中的默认 `activity`。指定的活动可以是活动名称，也可以是写入 [Home Assistant 配置目录](/docs/configuration/) 的配置文件中的活动 ID。
 
-| Data attribute | Optional | Description                            |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | -------------------------------------- |
-| `entity_id`            | no       | Entity ID to target.                   |
-| `activity`             | yes      | Activity ID or Activity Name to start. |
+| `entity_id`            | 否       | 要定位的实体 ID。                   |
+| `activity`             | 是      | 要启动的活动 ID 或活动名称。 |
 
-#### Example
+#### 示例
 
-In the file 'harmony_REMOTENAME.conf' you can find the available activities, for example:
+在文件 'harmony_REMOTENAME.conf' 中可以找到可用的活动，例如：
 
 ```text
 {
@@ -62,7 +62,7 @@ In the file 'harmony_REMOTENAME.conf' you can find the available activities, for
 }
 ```
 
-Using the activity name 'Watch TV', you can perform an action via automation to switch this activity on:
+使用活动名称 'Watch TV'，您可以通过自动化执行动作来开启此活动：
 
 ```yaml
 actions:
@@ -73,20 +73,20 @@ actions:
        activity: "Watch TV"
 ```
 
-### Action `remote.send_command`
+### 动作 `remote.send_command`
 
-Send a single command or a set of commands to one device, device ID and available commands are written to the configuration file at startup. You can optionally specify the number of times you wish to repeat the command(s) and delay you want between repeated command(s).
+向一台设备发送单个命令或一组命令，设备 ID 和可用命令会在启动时写入配置文件。您可以选择指定希望重复命令的次数，以及重复命令之间所需的延迟。
 
-| Data attribute | Optional | Description                                         |
+| 数据属性 | 可选 | 描述 |
 | ---------------------- | -------- | --------------------------------------------------- |
-| `entity_id`            | no       | Entity ID to target.                                |
-| `device`               | no       | Device ID or Device Name to send the command to.    |
-| `command`              | no       | A single command or a list of commands to send.     |
-| `num_repeats`          | yes      | The number of times to repeat the command(s).       |
-| `delay_secs`           | yes      | The number of seconds between sending each command. |
-| `hold_secs`            | yes      | The number of seconds the button on the remote is held before the release is sent. |
+| `entity_id`            | 否       | 要定位的实体 ID。                                |
+| `device`               | 否       | 要向其发送命令的设备 ID 或设备名称。    |
+| `command`              | 否       | 要发送的单个命令或命令列表。     |
+| `num_repeats`          | 是      | 重复命令的次数。       |
+| `delay_secs`           | 是      | 每次发送命令之间的秒数。 |
+| `hold_secs`            | 是      | 遥控器按钮在发送释放信号之前被按住的秒数。 |
 
-In the file 'harmony_REMOTENAME.conf' you can find the available devices and commands, for example:
+在文件 'harmony_REMOTENAME.conf' 中可以找到可用的设备和命令，例如：
 
 ```text
 {
@@ -112,7 +112,7 @@ In the file 'harmony_REMOTENAME.conf' you can find the available devices and com
 }
 ```
 
-A typical action for sending several button presses looks like this:
+一个发送多次按键的典型动作如下所示：
 
 ```yaml
 action: remote.send_command
@@ -125,7 +125,7 @@ data:
   device: Receiver
   delay_secs: 0.6
 ```
-OR
+或
 ```yaml
 action: remote.send_command
 target:
@@ -140,9 +140,9 @@ data:
 
 {% include integrations/actions.md %}
 
-### Examples
+### 示例
 
-Template sensors can be utilized to display current activity in the frontend.
+可以使用模板传感器在前端显示当前活动。
 
 ```yaml
 template:
@@ -155,7 +155,7 @@ template:
         {{ state_attr('remote.bedroom', 'current_activity') }}
 ```
 
-The example below shows how to control an `input_boolean` switch using the Harmony remote's current activity. The switch will turn on when the remote's state changes and the Kodi activity is started and off when the remote's state changes and the current activity is "PowerOff".
+下面的示例展示了如何使用 Harmony 遥控器的当前活动来控制 `input_boolean` 开关。当遥控器状态发生变化且 Kodi 活动启动时，开关将开启；当遥控器状态发生变化且当前活动为 "PowerOff" 时，开关将关闭。
 
 ```yaml
 automation:

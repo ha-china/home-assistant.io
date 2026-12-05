@@ -1,36 +1,29 @@
 ---
-description: Instructions on how to use Google Tasks in Home Assistant.
+description: 在 Home Assistant 中使用 Google Tasks 的说明。
 ha_release: 2023.11
 ha_domain: google_tasks
 related:
   - docs: /integrations/todo
-    title: To-do list integration documentation
+    title: 待办事项列表集成文档
   - docs: /integrations/#to-do-list
-    title: List of to-do list integrations
+    title: 待办事项列表集成列表
   - docs: /dashboards/todo-list/
-    title: To-do list card
+    title: 待办事项列表卡片
   - url: https://support.google.com/tasks/answer/7675772
     title: Google Tasks
   - url: https://console.cloud.google.com/apis/library/tasks.googleapis.com
-    title: Google Cloud console
+    title: Google Cloud 控制台
 api: Google Tasks API
 api_link: https://console.cloud.google.com/apis/library/tasks.googleapis.com
 ---
 
-The **Google Tasks** {% term integration %} allows you to connect your [Google Tasks](https://support.google.com/tasks/answer/7675772)
-to Home Assistant. The integration adds a [to-do list entity](/integrations/todo) for
-each task list, allowing you to create, update, or delete items on the list
-from the **To-do list** dashboard.
+**Google Tasks** {% term integration %} 允许你将 [Google Tasks](https://support.google.com/tasks/answer/7675772) 连接到 Home Assistant。该集成会为每个任务列表添加一个[待办事项列表实体](/integrations/todo)（to-do list entity），让你可以从**待办事项列表**仪表盘创建、更新或删除列表中的项目。
 
-You can use to-do lists in automations, such as adding a new task when Home Assistant detects
-a device has low batteries. When you combine with a Home Assistant voice assistant, you can
-manage your Google Tasks by saying something like *Add clean out garage to personal task list*.
+你可以在自动化中使用待办事项列表，例如当 Home Assistant 检测到设备电池电量低时添加一个新任务。结合 Home Assistant 语音助手使用时，你可以通过说类似 *Add clean out garage to personal task list* 的话来管理你的 Google Tasks。
 
-## Prerequisites
+## 前提条件
 
-You need to configure developer credentials to allow Home Assistant to access your Google Account.
-These credentials are the same as the ones for [Nest](/integrations/nest), [Google Mail](/integrations/google_mail), and most other Google integrations.
-These are not the same as *Device Auth* credentials previously recommended for [Google Calendar](/integrations/google).
+你需要配置开发者凭据，以允许 Home Assistant 访问你的 Google 账户。这些凭据与 [Nest](/integrations/nest)、[Google Mail](/integrations/google_mail) 以及大多数其他 Google 集成所使用的凭据相同。它们与之前为 [Google 日历](/integrations/google)推荐的 *Device Auth* 凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
@@ -38,106 +31,87 @@ These are not the same as *Device Auth* credentials previously recommended for [
 
 {% include integrations/google_oauth.md %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The Google Tasks integration provides the following entities.
+Google Tasks 集成提供以下实体。
 
-#### To-do lists
+#### 待办事项列表
 
-The integration will create a [to-do list entity](/integrations/todo) for every task list.
-For example, a Google Tasks list named *My Tasks* then will have a Home Assistant
-to-do list entity named *My Tasks*.
+该集成会为每个任务列表创建一个[待办事项列表实体](/integrations/todo)。例如，一个名为 *My Tasks* 的 Google Tasks 列表将拥有一个名为 *My Tasks* 的 Home Assistant 待办事项列表实体。
 
-The Google Task integration can create, update, or delete items on a to-do list.
-The to-do list entities support creating, updating, and deleting items on the to-do
-list. A to-do list item supports the following fields:
+Google Tasks 集成可以创建、更新或删除待办事项列表中的项目。待办事项列表实体支持创建、更新和删除待办事项列表中的项目。待办事项列表项目支持以下字段：
 
-- **Item**: The item is the Google Task *Title* field.
-- **Due date**: The Google Tasks Date. The time field in Google Tasks is not supported
-  by the Google Tasks API.
-- **Description**: The Google Tasks *Details* field.
-- **Status**: The Google Tasks *Completed* check box corresponds to the to-do list
-  status `needs_action` when not checked and `completed` when checked.
+- **项目**：该字段对应 Google Task 的 *Title* 字段。
+- **截止日期**：Google Tasks 的日期。Google Tasks API 不支持 Google Tasks 中的时间字段。
+- **描述**：Google Tasks 的 *Details* 字段。
+- **状态**：Google Tasks 的 *Completed* 复选框对应待办事项列表状态，未勾选时为 `needs_action`，勾选时为 `completed`。
 
 
-## Actions
+## 动作
 
-The Google Tasks integration provides all actions supported by a to-do list entity
-including actions for retrieving, creating, updating, and deleting to-do list items and the fields
-described above. See the [To-do list: Actions](/integrations/todo#actions) documentation
-for more details.
+Google Tasks 集成提供待办事项列表实体支持的所有动作，包括检索、创建、更新和删除待办事项列表项目的动作，以及上述字段。详情请参阅[待办事项列表：动作](/integrations/todo#actions)文档。
 
-## Examples
+## 示例
 
-### Low Battery Maintenance
+### 低电量电池维护
 
-You can use Google Tasks to help you automate battery maintenance. To tackle this
-you can use this blueprint to send a notification with devices that have low
-low battery level. The notification includes a button that can add an item to your
-Google Tasks to-do list.
+你可以使用 Google Tasks 帮助你自动化电池维护。为此，你可以使用此蓝图，向电量低的设备发送通知。该通知包含一个按钮，可以将项目添加到你的 Google Tasks 待办事项列表中。
 
-[Low Battery Notifications & Actions](https://community.home-assistant.io/t/653754)
+[低电量电池通知与动作](https://community.home-assistant.io/t/653754)
 
 
-## Data updates
+## 数据更新
 
-The Google Tasks integration fetches task lists once initially, and creates a
-to-do list for each task list. Data for each to-do list is refreshed by
-{% term polling %} every 30 minutes.
+Google Tasks 集成初始时会获取一次任务列表，并为每个任务列表创建一个待办事项列表。每个待办事项列表的数据通过每 30 分钟{% term polling %}一次来刷新。
 
-Updates to the to-do list in Home Assistant use the Google Tasks API and changes
-are reflected immediately in Google Tasks. This will also refresh the to-do
-list contents, {% term polling %} again for any new changes.
+在 Home Assistant 中对待办事项列表的更新使用 Google Tasks API，更改会立即反映在 Google Tasks 中。这也会刷新待办事项列表的内容，再次{% term polling %}以获取任何新的更改。
 
-## Known limitations
+## 已知限制
 
-There are some known Google Tasks API limitations that affect this integration:
+存在一些已知的 Google Tasks API 限制会影响此集成：
 
-- Only supports {% term polling %}. Updates in Google Tasks are not reflected immediately in Home Assistant.
-- Only supports viewing or setting a task due date. A task due *time* is not supported.
+- 仅支持{% term polling %}。Google Tasks 中的更新不会立即反映在 Home Assistant 中。
+- 仅支持查看或设置任务截止日期。不支持任务截止*时间*。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the integration
+### 无法设置集成
 
-#### Symptom: “The OAuth client was not found.”
+#### 症状：“The OAuth client was not found.”
 
-When trying to configure the integration, the Google OAuth flows shows the message *The OAuth client was not found* and *Error 401: invalid_client*.
+在尝试配置集成时，Google OAuth 流程显示消息 *The OAuth client was not found* 和 *Error 401: invalid_client*。
 
-##### Description
+##### 描述
 
-This means that the application credentials in Home Assistant do not match the
-OAuth credentials in the Google Cloud console.
+这意味着 Home Assistant 中的应用程序凭据与 Google Cloud 控制台中的 OAuth 凭据不匹配。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue:
+要解决此问题：
 
-1. Follow the instructions in [Application Credentials](/integrations/application_credentials/#deleting-application-credentials) to remove any existing credentials.  
-1. Follow the steps above in the [Prerequisites](#prerequisites).
-1. Follow the steps above in the [Configuration](#configuration).
+1. 按照[应用程序凭据](/integrations/application_credentials/#deleting-application-credentials)中的说明删除任何现有的凭据。  
+1. 按照上面[前提条件](#prerequisites)中的步骤操作。
+1. 按照上面[配置](#configuration)中的步骤操作。
 
-#### Symptom: "Unable to access the Google API: Tasks API has not been used in project before or it is disabled"
+#### 症状："Unable to access the Google API: Tasks API has not been used in project before or it is disabled"
 
-Home Assistant fails to configure the integration with the error *Unable to access the
-Google API: Google Tasks API has not been used in project before or it is disabled*.
+Home Assistant 配置集成失败，错误为 *Unable to access the Google API: Google Tasks API has not been used in project before or it is disabled*。
 
-##### Description
+##### 描述
 
-This means that Home Assistant is unable to use the Google Tasks API because it was not
-enabled in the Google Cloud console.
+这意味着 Home Assistant 无法使用 Google Tasks API，因为它未在 Google Cloud 控制台中启用。
 
-##### Resolution
+##### 解决方法
 
-Follow the steps above in the [Prerequisites](#prerequisites) to enable the Google Tasks API.
+按照上面[前提条件](#prerequisites)中的步骤启用 Google Tasks API。
 
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-If no other integration uses the credentials that you created in the Google Cloud console under [Prerequisites](#prerequisites), you can also delete them there.
+如果没有其他集成使用你在[前提条件](#prerequisites)中在 Google Cloud 控制台创建的凭据，你也可以在那里删除它们。

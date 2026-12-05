@@ -1,55 +1,55 @@
 ---
-title: "Start conversation on satellite"
+title: "在卫星设备上开始对话"
 action: assist_satellite.start_conversation
 domain: assist_satellite
-description: "Starts a conversation from an Assist satellite."
+description: "从 Assist 卫星设备开始一段对话。"
 related_actions:
   - assist_satellite.announce
   - assist_satellite.ask_question
 ---
 
-Use this action to start a conversation from an Assist satellite. The satellite announces a message and then listens for one or more voice commands.
+使用此动作从 Assist 卫星设备开始一段对话。卫星设备会播报一条消息，然后监听一个或多个语音命令。
 
-The satellite's configured [pipeline](/voice_control/voice_remote_local_assistant/) must use a [conversation agent](/integrations/conversation/) that supports conversations, such as [OpenAI](/integrations/openai_conversation/) or [Google Generative AI](/integrations/google_generative_ai_conversation/). The built-in Assist conversation agent does not support conversations yet.
+卫星设备所配置的[流水线](/voice_control/voice_remote_local_assistant/)必须使用支持对话的[对话代理](/integrations/conversation/)，例如 [OpenAI](/integrations/openai_conversation/) 或 [Google Generative AI](/integrations/google_generative_ai_conversation/)。内置的 Assist 对话代理尚不支持对话。
 
-If you provide text, the satellite converts it to audio using the [text-to-speech](/integrations/tts/) system of its configured pipeline.
+如果您提供文本，卫星设备会使用其配置的流水线中的[文本转语音](/integrations/tts/)系统将其转换为音频。
 
 {% include actions/ui_header.md %}
 
-To start a conversation from an automation or a script:
+要从自动化或脚本中开始一段对话：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the satellite you want to start the conversation on.
-6. From the actions shown for that target, select **Start conversation on satellite**.
-7. Set the **Message** to start with, or a **Media ID**, and any other options.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要在其上开始对话的卫星设备。
+6. 在该目标显示的动作中，选择 **Start conversation on satellite**。
+7. 设置要开始的 **Message** 或 **Media ID**，以及其他任何选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Message:
-  description: The message to start the conversation with. The satellite reads it out using text-to-speech.
+  description: 用于开始对话的消息。卫星设备会通过文本转语音将其朗读出来。
   required: false
 Media ID:
-  description: A media ID to start with instead of using text-to-speech.
+  description: 用于开始的媒体 ID，代替使用文本转语音。
   required: false
 Extra system prompt:
-  description: Background information about the request, passed to the conversation agent. This helps the agent understand a short reply like yes or no.
+  description: 关于该请求的背景信息，会传递给对话代理。这有助于代理理解“是”或“否”之类的简短回复。
   required: false
 Preannounce:
-  description: Play a sound before the start message or media. Turned on by default.
+  description: 在开始消息或媒体之前播放提示音。默认开启。
   required: false
 Preannounce media ID:
-  description: A custom media ID to play before the start message or media instead of the default chime.
+  description: 在开始消息或媒体之前播放的自定义媒体 ID，代替默认的提示音。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `assist_satellite.start_conversation`. A basic example looks like this:
+在 YAML 中，此动作写作 `assist_satellite.start_conversation`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -63,57 +63,57 @@ action: |
       whether to turn them off.
 {% endexample %}
 
-This starts a conversation on `assist_satellite.living_room`.
+这会在 `assist_satellite.living_room` 上开始一段对话。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 start_message:
-  description: The message to start the conversation with. The satellite reads it out using text-to-speech.
+  description: 用于开始对话的消息。卫星设备会通过文本转语音将其朗读出来。
   required: false
   type: string
 start_media_id:
-  description: A media ID to start with instead of using text-to-speech.
+  description: 用于开始的媒体 ID，代替使用文本转语音。
   required: false
   type: string
 extra_system_prompt:
-  description: Background information about the request, passed to the conversation agent. This helps the agent understand a short reply like yes or no.
+  description: 关于该请求的背景信息，会传递给对话代理。这有助于代理理解“是”或“否”之类的简短回复。
   required: false
   type: string
 preannounce:
-  description: Play a sound before the start message or media.
+  description: 在开始消息或媒体之前播放提示音。
   required: false
   type: boolean
   default: true
 preannounce_media_id:
-  description: A custom media ID to play before the start message or media instead of the default chime.
+  description: 在开始消息或媒体之前播放的自定义媒体 ID，代替默认的提示音。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 温馨提示
 
-- Provide either a start message or a media ID. A message is read out with text-to-speech, while a media ID plays your own audio.
-- A chime plays before the start message by default. To use your own sound, set a preannounce media ID. To turn the chime off, set preannounce to `false`.
-- The extra system prompt gives the conversation agent context, so it can correctly interpret short replies like yes or no.
+- 请提供开始消息或媒体 ID 之一。消息会通过文本转语音朗读出来，而媒体 ID 则播放您自己的音频。
+- 默认情况下，在开始消息之前会播放提示音。要使用您自己的声音，请设置预播报媒体 ID。要关闭提示音，请将 preannounce 设置为 `false`。
+- 额外的系统提示词为对话代理提供上下文，使其能够正确理解“是”或“否”之类的简短回复。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: ask whether to turn off the lights at bedtime
+### 自动化：在就寝时间询问是否关灯
 
-At bedtime, if the living room lights are still on, start a conversation asking whether to turn them off.
+在就寝时间，如果客厅的灯仍然亮着，则开始一段对话，询问是否将其关闭。
 
-- **Trigger**: Time: 23:00
-- **Condition**: State
-  - **Entity**: Living room light
-  - **State**: On
-- **Action**: Start conversation on satellite
-  - **Target**: Living room satellite
-  - **Message**: You left the lights on in the living room. Turn them off?
+- **触发器**：时间：23:00
+- **条件**：状态
+  - **实体**：客厅灯
+  - **状态**：开
+- **动作**：Start conversation on satellite
+  - **目标**：客厅卫星设备
+  - **消息**：You left the lights on in the living room. Turn them off?
 
 {% details "Show example YAML" %}
 

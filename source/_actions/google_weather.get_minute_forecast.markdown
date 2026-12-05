@@ -1,45 +1,45 @@
 ---
-title: "Get minute forecast"
+title: "获取分钟级预报"
 action: google_weather.get_minute_forecast
 domain: google_weather
 response: required
-description: "Retrieves the precipitation forecast (nowcast) for up to 6 hours. Amounts are returned in the weather entity's precipitation unit; the snowfall amount is the liquid-water equivalent, not the snow depth. Unlike the cached forecasts, every call makes a live request to the Google Weather API and counts toward your quota."
+description: "获取最多 6 小时的降水预报（临近预报）。数值以天气实体的降水单位返回；降雪量是液态水当量，而非积雪深度。与缓存的预报不同，每次调用都会向 Google Weather API 发起实时请求，并计入您的配额。"
 related_actions:
   - weather.get_forecasts
 ---
 
-Use this action to get a short-term precipitation forecast, also called a nowcast, for one of your Google Weather entities. It covers up to the next 6 hours in short segments, so you can tell whether rain is about to start, how heavy it is likely to get, and when it is expected to stop.
+使用此动作可为您的某个 Google Weather 实体获取短期降水预报，也称为临近预报（nowcast）。它以短时间段覆盖未来最多 6 小时，因此您可以判断雨是否即将开始、可能下多大，以及预计何时停止。
 
-This is more detailed than the hourly forecast that the {% term entity %} itself provides. Use it when the timing matters, for example to send yourself a heads-up a few minutes before rain reaches your house, or to hold off the sprinklers when a shower is on the way.
+这比{% term entity %}本身提供的小时预报更详细。在时间点很重要时可以使用它，例如在雨到达您家前几分钟给自己发送提醒，或者在阵雨即将来临时暂缓浇灌。
 
 {% important %}
-Unlike the `weather.get_forecasts` action, every call to this action sends a new request to Google and counts toward your API quota.
+与 `weather.get_forecasts` 动作不同，每次调用此动作都会向 Google 发送一个新请求，并计入您的 API 配额。
 
-The Google Weather integration already uses about 4,464 requests per month for each location you have configured, out of the 10,000 requests per month that are free. That leaves roughly 5,500 calls per month for one location, which is about one call every 8 minutes. With two locations configured, there is far less room.
+Google Weather 集成本身每月已为每个已配置的位置使用约 4,464 次请求，而每月免费额度为 10,000 次请求。这为单个位置每月留下大约 5,500 次调用，即大约每 8 分钟一次。如果配置了两个位置，余量就少得多了。
 
-Call this action on a schedule you choose, such as a time pattern, or only when something else makes the forecast worth checking. Do not call it from a template that re-renders on its own, and check the [billing section in the Google developer documentation](https://developers.google.com/maps/documentation/weather/usage-and-billing) before going beyond the free usage cap.
+请按您自己选择的计划调用此动作，例如时间模式，或仅在其他情况使检查预报变得有价值时调用。不要从会自行重新渲染的模板中调用它，并在超出免费使用上限之前查阅 [Google 开发者文档中的计费部分](https://developers.google.com/maps/documentation/weather/usage-and-billing)。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To get a minute forecast from an automation or a script:
+要从自动化或脚本中获取分钟级预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the Google Weather weather entity you want the forecast for. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Google Weather: Get minute forecast**.
-7. In the **Response variable** field, enter a name to store the data in, such as `nowcast`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要获取预报的 Google Weather 天气实体。您也可以选择一个区域、设备或标签。
+6. 在为该目标显示的动作中，选择 **Google Weather: Get minute forecast**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `nowcast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `google_weather.get_minute_forecast`. Because it returns data, store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `google_weather.get_minute_forecast`。由于它会返回数据，请将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -49,37 +49,37 @@ action: |
   response_variable: nowcast
 {% endexample %}
 
-This stores the nowcast for `weather.home` in `nowcast`.
+这会将 `weather.home` 的临近预报存储在 `nowcast` 中。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/targets.md domain="weather" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is keyed by the entity ID of each targeted weather entity. For every entity, the response contains:
+响应以每个目标天气实体的实体 ID 为键。对于每个实体，响应包含：
 
-- `start_time`: when the whole forecast starts.
-- `end_time`: when the whole forecast ends.
-- `segments`: the list of forecast segments, in chronological order.
+- `start_time`：整个预报的开始时间。
+- `end_time`：整个预报的结束时间。
+- `segments`：按时间顺序排列的预报时间段列表。
 
-Each segment has these fields:
+每个时间段包含以下字段：
 
-- `start_time`: when the segment starts.
-- `end_time`: when the segment ends.
-- `precipitation_type`: the kind of precipitation expected. One of `none`, `rain`, `snow`, or `hail`. It is empty if Google doesn't specify a type.
-- `precipitation_probability`: how likely the precipitation is, from 0 to 100.
-- `precipitation`: the expected amount of liquid precipitation.
-- `snowfall_amount`: the expected amount of snow, as its liquid-water equivalent, not the snow depth.
-- `intensity`: how heavy the precipitation is expected to be. One of `none`, `light`, `mid_light`, `moderate`, `mid_moderate`, `heavy`, or `mid_heavy`. It is empty if Google doesn't specify an intensity.
+- `start_time`：时间段的开始时间。
+- `end_time`：时间段的结束时间。
+- `precipitation_type`：预期的降水类型。取值为 `none`、`rain`、`snow` 或 `hail` 之一。如果 Google 未指定类型，则为空。
+- `precipitation_probability`：降水的可能性，范围为 0 到 100。
+- `precipitation`：预期的液态降水量。
+- `snowfall_amount`：预期的降雪量，以其液态水当量表示，而非积雪深度。
+- `intensity`：预期的降水强度。取值为 `none`、`light`、`mid_light`、`moderate`、`mid_moderate`、`heavy` 或 `mid_heavy` 之一。如果 Google 未指定强度，则为空。
 
-The `precipitation` and `snowfall_amount` values use the precipitation unit of the weather entity, the same as `weather.get_forecasts`. They are not rounded, because the amounts in short segments can be very small. Both are empty when Google doesn't provide an amount, which is common for dry segments, so guard for this in templates.
+`precipitation` 和 `snowfall_amount` 值使用天气实体的降水单位，与 `weather.get_forecasts` 相同。它们不会四舍五入，因为短时间段内的量可能非常小。当 Google 未提供数值时，两者均为空，这在干燥时间段很常见，因此请在模板中对此进行防护。
 
-A shortened example response looks like this:
+一个简化的示例响应如下所示：
 
 ```yaml
 weather.home:
@@ -102,7 +102,7 @@ weather.home:
       intensity: none
 ```
 
-To keep the answer around as a {% term entity %}, store it in a trigger-based template sensor. This one counts down the minutes until precipitation is expected to start, and is `unknown` when nothing is expected in the next 6 hours:
+要将结果作为{% term entity %}保留，请将其存储在基于触发器的模板传感器中。下面这个传感器会倒计时距离预期降水开始的分钟数，并在未来 6 小时内没有预期降水时显示为 `unknown`：
 
 ```yaml
 template:
@@ -137,35 +137,35 @@ template:
           {% endraw %}
 ```
 
-The loop skips segments that have already ended, so the sensor never reports a negative countdown. A state of `0` means precipitation is falling now, and `unknown` means none is expected in the next 6 hours.
+循环会跳过已经结束的时间段，因此传感器永远不会报告负的倒计时。状态为 `0` 表示现在正在降水，`unknown` 表示未来 6 小时内没有预期降水。
 
-This example refreshes every 15 minutes, which adds about 2,900 calls per month. That fits alongside one configured location, but not two. Check the arithmetic above against your own setup before copying the cadence.
+此示例每 15 分钟刷新一次，每月增加约 2,900 次调用。这与一个已配置位置可以兼容，但与两个不行。在复制此频率之前，请根据您自己的设置核对上面的计算。
 
-## Good to know
+## 需要了解的信息
 
-- The forecast covers up to the next 6 hours. Segments are 2 or 15 minutes long depending on the location, so do not assume a fixed segment length or a fixed number of segments.
-- Google offers this forecast as an experimental, pre-general-availability feature. The data it returns, and its availability in your area, can change.
-- A segment with a `precipitation_type` of `none` means no precipitation is expected during that segment.
-- The Google Maps Platform terms require that these forecast values are not kept for longer than one hour, so do not archive them in long-term statistics.
-- The forecast is only as accurate as the data Google provides for your location.
+- 预报覆盖未来最多 6 小时。时间段长度为 2 或 15 分钟，取决于位置，因此不要假设时间段长度或时间段数量是固定的。
+- Google 将此预报作为一项实验性、正式发布前的功能提供。它返回的数据及其在您所在地区的可用性可能会发生变化。
+- `precipitation_type` 为 `none` 的时间段表示该时间段内没有预期降水。
+- Google Maps Platform 条款要求这些预报值的保存时间不得超过一小时，因此请勿将它们归档到长期统计中。
+- 预报的准确性取决于 Google 为您所在位置提供的数据。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: get a heads-up before rain starts
+### 自动化：在雨开始前获得提醒
 
-Check the nowcast every 15 minutes, and send a notification when precipitation is expected to begin within the next half hour. It stays quiet while precipitation is already falling, so you only hear about it before it starts. Because it checks every 15 minutes and looks 30 minutes ahead, it usually notifies you twice about the same rain: a first heads-up, then a second one closer to the start.
+每 15 分钟检查一次临近预报，并在预期未来半小时内开始降水时发送通知。当降水已经在下时它会保持安静，因此您只会在雨开始前收到通知。由于它每 15 分钟检查一次并前瞻 30 分钟，它通常会就同一场雨通知您两次：第一次提醒，然后在临近开始时再提醒一次。
 
-At this cadence the automation adds about 2,900 calls per month, which fits alongside one configured location but not two.
+按此频率，该自动化每月增加约 2,900 次调用，与一个已配置位置兼容，但与两个不行。
 
-- **Trigger**: Time pattern, every 15 minutes
-- **Action**: Google Weather: Get minute forecast
-  - **Target**: Home (`weather.home`)
-  - **Response variable**: `nowcast`
-- **Condition**: Template, no precipitation is falling now and the next precipitation starts within 30 minutes
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式，每 15 分钟
+- **动作**：Google Weather: Get minute forecast
+  - **目标**：Home（`weather.home`）
+  - **响应变量**：`nowcast`
+- **条件**：模板，现在没有降水且下一次降水将在 30 分钟内开始
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for a heads-up before rain starts" %}
 
@@ -209,17 +209,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: skip the sprinklers when rain is on the way
+### 自动化：雨要来时跳过洒水器
 
-Before the evening watering run, check the nowcast and only turn the sprinklers on when no meaningful rain is expected in the next 6 hours. The example adds up the forecast amounts, skipping the segments that have no amount. The threshold of `1` is in the precipitation unit of your weather entity, so this example assumes millimeters. If your entity uses inches, use a value such as `0.04` instead.
+在傍晚浇水运行之前，检查临近预报，仅在未来 6 小时内没有预期明显降雨时才打开洒水器。此示例会累加预报数值，跳过无数值的时间段。阈值 `1` 以您天气实体的降水单位表示，因此此示例假设为毫米。如果您的实体使用英寸，请改用诸如 `0.04` 的值。
 
-- **Trigger**: Time, 19:00:00
-- **Action**: Google Weather: Get minute forecast
-  - **Target**: Home (`weather.home`)
-  - **Response variable**: `nowcast`
-- **Condition**: Template, less than 1 mm of rain expected in total
-- **Action**: Turn on switch
-  - **Target**: Sprinklers
+- **触发器**：时间，19:00:00
+- **动作**：Google Weather: Get minute forecast
+  - **目标**：Home（`weather.home`）
+  - **响应变量**：`nowcast`
+- **条件**：模板，预期总降雨量少于 1 mm
+- **动作**：打开开关
+  - **目标**：Sprinklers
 
 {% details "YAML example for skipping the sprinklers when rain is coming" %}
 

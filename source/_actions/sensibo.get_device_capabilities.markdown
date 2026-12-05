@@ -1,41 +1,41 @@
 ---
-title: "Get device mode capabilities"
+title: "获取设备模式能力"
 action: sensibo.get_device_capabilities
 domain: sensibo
 response: required
-description: "Returns the supported settings of a Sensibo climate device for a chosen HVAC mode."
+description: "返回 Sensibo 气候设备在所选 HVAC 模式下支持的设置。"
 related_actions:
   - sensibo.full_state
   - sensibo.enable_climate_react
 ---
 
-Use this action to find out which settings a Sensibo climate device supports for a specific HVAC mode. The [Set full state](/actions/sensibo.full_state/) and [Enable Climate React](/actions/sensibo.enable_climate_react/) actions both expect their values to match what the Sensibo API allows exactly, and those values are case-sensitive. Run this action first to get the list of valid options, then copy the ones you need into the other actions, your automations, or your scripts.
+使用此动作可以了解 Sensibo 气候设备在特定 HVAC 模式下支持哪些设置。[设置完整状态](/actions/sensibo.full_state/)和[启用 Climate React](/actions/sensibo.enable_climate_react/)动作都要求其取值与 Sensibo API 允许的值完全一致，并且这些值区分大小写。请先运行此动作以获取有效选项列表，然后将所需的选项复制到其他动作、自动化或脚本中。
 
-This action returns its result as [response data](/docs/automation/action/#action-response-data) and does not change anything on the device.
+此动作以[响应数据](/docs/automation/action/#action-response-data)的形式返回结果，并且不会对设备进行任何更改。
 
 {% include actions/ui_header.md %}
 
-To get the device capabilities from an automation or a script:
+要从自动化或脚本中获取设备能力：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sensibo climate device.
-6. From the actions shown for that target, under **Sensibo**, select **Get device mode capabilities**.
-7. Select the **HVAC mode** you want the capabilities for.
-8. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择该 Sensibo 气候设备。
+6. 在该目标显示的动作中，在 **Sensibo** 下，选择**获取设备模式能力**。
+7. 选择您想要获取能力的 **HVAC 模式**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 HVAC mode:
-  description: The HVAC mode to get the capabilities for. Choose from cool, heat, dry, fan, or auto.
+  description: 要获取其能力的 HVAC 模式。可选择制冷、制热、除湿、送风或自动。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sensibo.get_device_capabilities`. A basic example looks like this:
+在 YAML 中，此动作写作 `sensibo.get_device_capabilities`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,24 +47,24 @@ action: |
   response_variable: capabilities
 {% endexample %}
 
-This stores the supported settings for cool mode in a variable named `capabilities`.
+这会将制冷模式支持的设置存储在名为 `capabilities` 的变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 hvac_mode:
-  description: The HVAC mode to get the capabilities for. Choose from cool, heat, dry, fan, or auto.
+  description: 要获取其能力的 HVAC 模式。可选择制冷、制热、除湿、送风或自动。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="climate" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a mapping of the settings the device supports in the chosen HVAC mode, with the allowed values for each. Depending on the device, this can include settings such as fan levels, swing modes, horizontal swing modes, target temperatures, and light options. The values are case-sensitive, so copy them exactly as returned.
+此动作返回所选 HVAC 模式下设备支持的设置的映射，以及每个设置的允许取值。根据设备的不同，这可能包括风扇档位、摆动模式、水平摆动模式、目标温度和灯光选项等设置。这些值区分大小写，因此请完全按照返回的内容进行复制。
 
 {% include actions/try_it.md %}
 

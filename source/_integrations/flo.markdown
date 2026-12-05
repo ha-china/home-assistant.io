@@ -1,17 +1,16 @@
 ---
-description: Instructions on how to integrate Flo by Moen into Home Assistant.
+description: 如何将 Flo by Moen 集成到 Home Assistant 的说明。
 ha_domain: flo
 ha_release: 0.115
 ---
 
-The **Flo** {% term integration %} integrates
-[Flo by Moen smart water shutoff valves](https://www.moen.com/flo) into Home Assistant.
+**Flo** {% term integration %} 将 [Flo by Moen 智能断水阀](https://www.moen.com/flo) 集成到 Home Assistant 中。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
-- **Binary sensor**: reports whether there are any alerts.
-- **Sensor**: reports on the device's system mode, water flow rate, temperature, water pressure, and daily water consumption.
-- **Switch**: allows you to open and close the valve on the water shutoff device.
+- **二进制传感器**：报告是否存在任何警报。
+- **传感器**：报告设备的系统模式、水流量、温度、水压和每日用水量。
+- **开关**：允许您打开和关闭断水设备上的阀门。
 
 {% include integrations/config_flow.md %}
 

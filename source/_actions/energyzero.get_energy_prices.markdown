@@ -1,60 +1,60 @@
 ---
-title: "Get energy prices"
+title: "获取能源价格"
 action: energyzero.get_energy_prices
 domain: energyzero
 response: required
-description: "Requests energy prices from EnergyZero."
+description: "从 EnergyZero 请求能源价格。"
 related_actions:
   - energyzero.get_gas_prices
 ---
 
-The **EnergyZero: Get energy prices** action fetches the dynamic energy prices from EnergyZero for a period you choose.
+**EnergyZero: Get energy prices** 动作会从 EnergyZero 获取您所选时段的动态能源价格。
 
-You can retrieve market or all-in electricity prices at hourly or quarter-hourly intervals. By default, the action returns hourly market prices, regardless of the **Electricity price interval** selected in the [integration options](/integrations/energyzero/#options). Choosing a price type or interval for this action does not change your integration options or sensors.
+您可以按小时或每 15 分钟的间隔获取市场电价或全包电价。默认情况下，无论您在[集成选项](/integrations/energyzero/#options)中选择了哪种**电价间隔**，该动作都会返回每小时的市场价格。为此动作选择价格类型或间隔不会更改您的集成选项或传感器。
 
-For example, you can use the result to show the prices in a template sensor.
+例如，您可以使用结果在模板传感器中显示价格。
 
 {% include actions/ui_header.md %}
 
-To get energy prices from an automation or a script:
+要在自动化或脚本中获取能源价格：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **EnergyZero: Get energy prices**.
-6. Select the **Config entry** to use, and choose whether to include VAT.
-7. Optionally, select a **Price type** and **Interval**, and set a **Start** and **End**. For example, select **All-in** and **Quarter-hourly** to retrieve all-in prices per 15 minutes.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **EnergyZero: Get energy prices**。
+6. 选择要使用的 **Config entry**，并选择是否包含增值税（VAT）。
+7. 可选：选择 **Price type** 和 **Interval**，并设置 **Start** 和 **End**。例如，选择 **All-in** 和 **Quarter-hourly** 以获取每 15 分钟的全包价格。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The EnergyZero config entry to use for this action.
+  description: 用于此动作的 EnergyZero 配置条目。
   required: true
 Including VAT:
-  description: Turn on to include VAT in the selected market or all-in prices. Enabled by default.
+  description: 打开以在所选的市场价格或全包价格中包含增值税。默认启用。
   required: true
 Price type:
-  description: Select **Market** (the default) for market prices or **All-in** for EnergyZero's all-in prices.
+  description: 选择 **Market**（默认）以获取市场价格，或选择 **All-in** 以获取 EnergyZero 的全包价格。
   required: false
 Interval:
-  description: Select **Hourly** (the default) for prices per hour or **Quarter-hourly** for prices per 15 minutes. This is independent of the interval configured for your sensors.
+  description: 选择 **Hourly**（默认）以获取每小时价格，或选择 **Quarter-hourly** 以获取每 15 分钟的价格。这与为您的传感器配置的间隔无关。
   required: false
 Start:
-  description: The date and time from which to retrieve prices. Defaults to today if omitted.
+  description: 获取价格的起始日期和时间。如果省略，默认为今天。
   required: false
 End:
-  description: The date and time until which to retrieve prices. Defaults to today if omitted.
+  description: 获取价格的截止日期和时间。如果省略，默认为今天。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `energyzero.get_energy_prices`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `energyzero.get_energy_prices`。请将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -65,58 +65,56 @@ action: |
   response_variable: energy_prices
 {% endexample %}
 
-This fetches today's hourly market prices, including VAT. To retrieve all-in prices per 15 minutes, add `price_type: all_in` and `interval: quarter` under `data`. Set `incl_vat: false` to exclude VAT from either price type.
+这会获取今天的每小时市场价格（包含增值税）。要获取每 15 分钟的全包价格，请在 `data` 下添加 `price_type: all_in` 和 `interval: quarter`。将 `incl_vat: false` 设置为在任一价格类型中排除增值税。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The EnergyZero config entry to use for this action.
+    用于此动作的 EnergyZero 配置条目。
   required: true
   type: string
 incl_vat:
   description: >
-    Set to true to include VAT in the selected market or all-in prices, or false to exclude VAT.
+    设置为 true 以在所选的市场价格或全包价格中包含增值税，设置为 false 以排除增值税。
   required: true
   default: true
   type: boolean
 price_type:
   description: >
-    The electricity price type to retrieve: `market` for market prices or `all_in` for EnergyZero's all-in prices.
+    要获取的电价类型：`market` 表示市场价格，`all_in` 表示 EnergyZero 的全包价格。
   required: false
   default: market
   type: string
 interval:
   description: >
-    The electricity price interval: `hour` for hourly prices or `quarter` for prices per 15 minutes. This is independent of the interval configured for your sensors.
+    电价间隔：`hour` 表示每小时价格，`quarter` 表示每 15 分钟的价格。这与为您的传感器配置的间隔无关。
   required: false
   default: hour
   type: string
 start:
   description: >
-    The date and time from which to retrieve prices. Defaults to today if
-    omitted.
+    获取价格的起始日期和时间。如果省略，默认为今天。
   required: false
   type: datetime
 end:
   description: >
-    The date and time until which to retrieve prices. Defaults to today if
-    omitted.
+    获取价格的截止日期和时间。如果省略，默认为今天。
   required: false
   type: datetime
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `prices` list for the selected price type and interval. Each entry includes the following fields:
+响应包含所选价格类型和间隔的 `prices` 列表。每个条目包含以下字段：
 
-- `timestamp`: The date and time the price applies to.
-- `price`: The energy price for that timestamp.
+- `timestamp`: 价格适用的日期和时间。
+- `price`: 该时间戳的能源价格。
 
-A shortened example of the response looks like this:
+响应的简短示例如下：
 
 ```yaml
 prices:

@@ -1,89 +1,89 @@
 ---
-description: Instructions on how to integrate IP cameras within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 IP 摄像头的说明。
 ha_release: pre 0.7
 ha_domain: generic
 ---
 
-The **Generic Camera** {% term integration %} allows you to integrate any IP camera or other URL into Home Assistant. Templates can be used to generate the URLs on the fly.
+**Generic Camera** {% term integration %}（集成）允许您将任何 IP 摄像头或其他 URL 集成到 Home Assistant 中。可以使用模板动态生成 URL。
 
-Home Assistant will serve the images via its server, making it possible to view your IP cameras while outside of your network. The endpoint is `/api/camera_proxy/camera.[name]`.
+Home Assistant 将通过其服务器提供图像，使您可以在网络外部查看 IP 摄像头。端点为 `/api/camera_proxy/camera.[name]`。
 
 {% include integrations/config_flow.md %}
 
-You must enter a URL in at least one of the fields **Still Image URL** or **Stream Source URL**, the others are optional.
+您必须在 **Still Image URL** 或 **Stream Source URL** 字段中的至少一个输入 URL，其余字段为可选。
 
-[Templates](/docs/templating/) are allowed in the URL fields, which can be used to select different images or parameterize the URL depending on the status of sensors. Template validity and network access are checked during the configuration steps.
+URL 字段中允许使用[模板](/docs/templating/)，可用于根据传感器的状态选择不同的图像或对 URL 进行参数化。模板的有效性和网络访问将在配置步骤中进行检查。
 
 {% configuration_basic %}
 Still Image URL:
-  description: "The URL your camera serves the image on, e.g., `http://192.168.1.21:2112/`. Can be a [template](/docs/templating/). Usernames and passwords are allowed in the URL, but if none are provided, the `Username` and `Password` settings will be used during authentication. At least one of still_image_url or stream_source must be provided."
+  description: "摄像头提供图像的 URL，例如 `http://192.168.1.21:2112/`。可以是[模板](/docs/templating/)。URL 中允许包含用户名和密码，但如果未提供，则在身份验证期间将使用 `Username` 和 `Password` 设置。必须提供 still_image_url 或 stream_source 中的至少一个。"
 Stream Source:
-  description: "The URL your camera serves the live stream on, e.g., `rtsp://192.168.1.21:554/`. Can be a [template](/docs/templating/). Usernames and passwords are allowed in the URL, but if none are provided, the `Username` and `Password` settings will be used during authentication. At least one of still_image_url or stream_source must be provided. Note that a stream_source without a still_image_url can only be used if the [stream integration](/integrations/stream/) is configured."
+  description: "摄像头提供实时视频流的 URL，例如 `rtsp://192.168.1.21:554/`。可以是[模板](/docs/templating/)。URL 中允许包含用户名和密码，但如果未提供，则在身份验证期间将使用 `Username` 和 `Password` 设置。必须提供 still_image_url 或 stream_source 中的至少一个。请注意，没有 still_image_url 的 stream_source 只有在配置了 [stream 集成](/integrations/stream/)的情况下才能使用。"
 Username:
-  description: The username for accessing your camera. Note that this applies to both still_image_url and stream_source.
+  description: 访问摄像头的用户名。请注意，这同时适用于 still_image_url 和 stream_source。
 Password:
-  description: The password for accessing your camera. Note that this applies to both still_image_url and stream_source.
+  description: 访问摄像头的密码。请注意，这同时适用于 still_image_url 和 stream_source。
 More options:
-  description: These options are only needed for special cases.
+  description: 这些选项仅在特殊情况下需要。
   keys:
     Frame Rate:
-      description: The number of frames-per-second (FPS) of the stream. Can cause heavy traffic on the network and/or heavy load on the camera.
+      description: 视频流的每秒帧数（FPS）。可能会对网络造成大量流量和/或对摄像头造成沉重负载。
     Verify SSL certificate:
-      description: Enable or disable SSL certificate verification. Set to false to use an http-only camera, or you have a self-signed SSL certificate and haven't installed the CA certificate to enable verification.
+      description: 启用或禁用 SSL 证书验证。设置为 false 以使用仅支持 http 的摄像头，或者您拥有自签名 SSL 证书且尚未安装 CA 证书以启用验证。
     RTSP transport protocol:
-      description: "Set the RTSP transport protocol to `tcp`, `udp`, `udp_multicast` or `http`."
+      description: "将 RTSP 传输协议设置为 `tcp`、`udp`、`udp_multicast` 或 `http`。"
     Authentication:
-      description: "Type for authenticating the requests `basic` or `digest`."
+      description: "验证请求的类型：`basic` 或 `digest`。"
     Limit refetch to URL change:
-      description: Limits re-fetching of the remote image to when the URL changes. Only relevant if using a template to fetch the remote image.
+      description: 将远程图像的重新获取限制为仅在 URL 更改时进行。仅在使用模板获取远程图像时相关。
     Use wallclock as timestamps:
-      description: Rewrite the camera timestamps. This may help with playback or crashing issues from Wi-Fi cameras or cameras of certain brands (for example, EZVIZ).
+      description: 重写摄像头的时间戳。这可能有助于解决来自 Wi-Fi 摄像头或某些品牌摄像头（例如 EZVIZ）的播放或崩溃问题。
 {% endconfiguration_basic %}
 
 <p class='img'>
   <a href='/examples/google_maps_card/'>
     <img src='/images/integrations/camera/generic-google-maps.png' alt='Screenshot showing Google Maps integration in Home Assistant front end.'>
-    Example showing the Generic camera platform pointing at a dynamic Google Map image.
+    示例：Generic 摄像头平台指向动态 Google 地图图像。
   <img src='/images/integrations/camera/generic-google-maps.png' alt='Screenshot showing Google Maps integration in Home Assistant front end.'>
-  Example showing the Generic camera platform pointing at a dynamic Google Map image.
+  示例：Generic 摄像头平台指向动态 Google 地图图像。
 </p>
 
-## Examples
+## 示例
 
-In this section, you find some real-life examples of how to use this camera platform.
+在本节中，您可以找到一些如何使用此摄像头平台的实际示例。
 
-### Weather graph from USA National Weather Service
+### 来自美国国家气象局的天气图
 
-You can display a GIF from the web as a still image.
+您可以将来自网络的 GIF 显示为静态图像。
 
 - Still Image URL: `https://radar.weather.gov/ridge/standard/CONUS_0.gif`
 
-### Local image
+### 本地图像
 
-You can show a static image with this platform. Just place the image here: `/config/www/your_image.png`
+您可以使用此平台显示静态图像。只需将图像放在此处：`/config/www/your_image.png`
 
 - Still Image URL: `https://127.0.0.1:8123/local/your_image.png`
 
-### Image from HTTP only camera
+### 来自仅支持 HTTP 的摄像头的图像
 
-To access a camera which is only available via HTTP, you must turn off SSL verification.
+要访问仅可通过 HTTP 使用的摄像头，您必须关闭 SSL 验证。
 
 - Still Image URL: `http://example.org/your_image.png`
 
-### Live stream
+### 实时视频流
 
-To access a camera that has both a snapshot and live stream URL, using the [stream](/integrations/stream/) integration.
+要使用 [stream](/integrations/stream/) 集成访问同时具有快照和实时视频流 URL 的摄像头。
 
 - Still Image URL: `http://194.218.96.92/jpg/image.jpg`
 - Stream Source: `rtsp://user:pass@194.218.96.92:554`
 
-If a camera only has a live stream URL and no snapshot URL, the [stream](/integrations/stream/) integration can also generate still images from the live stream URL.
+如果摄像头只有实时视频流 URL 而没有快照 URL，[stream](/integrations/stream/) 集成也可以从实时视频流 URL 生成静态图像。
 
 - Stream Source: `rtsp://user:pass@194.218.96.92:554`
 
-### Secured access to the camera
+### 摄像头的受保护访问
 
-To access a camera that requires secured access for still image or live stream (an HIK in my case).
+要访问需要受保护访问才能获取静态图像或实时视频流的摄像头（在我的情况下是 HIK）。
 
 - Still Image URL: `http://192.168.1.100/ISAPI/Streaming/Channels/101/picture`
 - Stream Source: `rtsp://USERNAME:PASSWORD@192.168.1.100:554/Streaming/Channels/102`

@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to set up the ComEd Hourly Pricing sensor in Home Assistant.
+description: 有关如何在 Home Assistant 中设置 ComEd Hourly Pricing 传感器的说明。
 ha_release: '0.40'
 ha_domain: comed_hourly_pricing
 ---
 
-The ComEd Hourly Pricing program is an optional program available to ComEd electric subscribers which charges customers a variable rate for electricity supply based on current demand rather than a traditional fixed rate. Live prices are published [here](https://hourlypricing.comed.com/live-prices/) and also via an [API](https://hourlypricing.comed.com/hp-api/) which we can integrate as a sensor in Home Assistant.
+ComEd Hourly Pricing 计划是 ComEd 电力用户可选的一项计划，它根据当前需求而非传统的固定费率，向客户收取可变的电力供应费率。实时价格发布在[此处](https://hourlypricing.comed.com/live-prices/)，也可通过 [API](https://hourlypricing.comed.com/hp-api/) 获取，我们可以将其作为 Home Assistant 中的传感器进行集成。
 
-There are two price feeds available: the 5-minute price and current hour average price.
+有两种价格数据源可用：5 分钟价格和当前小时平均价格。
 
-To use this sensor in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中使用此传感器，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -22,25 +22,25 @@ sensor:
 
 {% configuration %}
 monitored_feeds:
-  description: Feeds to monitor.
+  description: 要监控的数据源。
   required: true
   type: list
   keys:
     type:
-      description: Name of the feed.
+      description: 数据源名称。
       required: true
       type: list
       keys:
         five_minute:
-          description: The latest 5-minute price in cents.
+          description: 最新的 5 分钟价格（以美分为单位）。
         current_hour_average:
-          description: The latest current hour average price in cents.
+          description: 最新的当前小时平均价格（以美分为单位）。
     name:
-      description: Custom name for the sensor.
+      description: 传感器的自定义名称。
       required: false
       type: string
     offset:
-      description: The pricing feeds provide only the *supply* cost of the electricity. The offset parameter allows you to provide a fixed constant that will be added to the pricing data to provide a more accurate representation of the total electricity cost per kWh.
+      description: 价格数据源仅提供电力的*供应*成本。偏移参数允许你提供一个固定常数，该常数将被添加到价格数据中，以便更准确地表示每 kWh 的总电力成本。
       required: false
       default: 0.0
       type: float

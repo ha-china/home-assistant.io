@@ -1,43 +1,43 @@
 ---
-title: "Activate scene"
+title: "激活场景"
 action: hue.hue_activate_scene
 domain: hue
-description: "Activates a Hue scene by its group and scene name as stored in the Hue app."
+description: "通过 Hue 应用中存储的分组名称和场景名称来激活 Hue 场景。"
 related_actions:
   - hue.activate_scene
 ---
 
-Use this action to activate a Hue scene by typing its group (room) name and scene name exactly as they appear in the Hue app. This is mainly useful on legacy V1 Hue bridges (round shape), where scene entities are not created automatically, so you cannot use the standard [scene action](/integrations/scene/) or the [Activate Hue scene](/actions/hue.activate_scene/) action to activate Hue scenes.
+使用此动作（action）激活 Hue 场景时，需要输入其分组（房间）名称和场景名称，且必须与 Hue 应用中显示的完全一致。这主要用于旧版 V1 Hue 桥接器（圆形），因为此类桥接器不会自动创建场景实体（entity），所以无法使用标准的[场景动作](/integrations/scene/)或[激活 Hue 场景](/actions/hue.activate_scene/)动作来激活 Hue 场景。
 
-On a V2 bridge (square shape), use the [Activate Hue scene](/actions/hue.activate_scene/) action instead, as it targets scene entities directly and offers more options.
+在 V2 桥接器（方形）上，请改用[激活 Hue 场景](/actions/hue.activate_scene/)动作，因为它直接针对场景实体，并提供更多选项。
 
 {% include actions/ui_header.md %}
 
-To activate a scene by name from an automation or a script:
+要在自动化（automation）或脚本（script）中按名称激活场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Philips Hue: Activate scene**.
-6. Set **Group** to the room name and **Scene** to the scene name, both exactly as they appear in the Hue app.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Philips Hue: Activate scene**。
+6. 将 **Group** 设置为房间名称，将 **Scene** 设置为场景名称，两者都必须与 Hue 应用中显示的完全一致。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Group:
-  description: The name of the Hue group or room, exactly as it appears in the Hue app.
+  description: Hue 分组或房间的名称，与 Hue 应用中显示的完全一致。
 Scene:
-  description: The name of the Hue scene, exactly as it appears in the Hue app.
+  description: Hue 场景的名称，与 Hue 应用中显示的完全一致。
 Dynamic:
-  description: Start the scene's dynamic color palette. This works on V2 bridges with scenes that support it.
+  description: 启动场景的动态调色板。这适用于支持该功能的 V2 桥接器上的场景。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hue.hue_activate_scene`. A basic example looks like this:
+在 YAML 中，此动作引用为 `hue.hue_activate_scene`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,32 +47,32 @@ action: |
     scene_name: "Energize"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 group_name:
-  description: The name of the Hue group or room, exactly as it appears in the Hue app.
+  description: Hue 分组或房间的名称，与 Hue 应用中显示的完全一致。
   required: true
   type: string
 scene_name:
-  description: The name of the Hue scene, exactly as it appears in the Hue app.
+  description: Hue 场景的名称，与 Hue 应用中显示的完全一致。
   required: true
   type: string
 transition:
-  description: How long, in seconds, the lights take to reach the scene's state.
+  description: 灯光达到场景状态所需的时间（以秒为单位）。
   required: false
   type: integer
 dynamic:
-  description: Start the scene's dynamic color palette. This works on V2 bridges with scenes that support it.
+  description: 启动场景的动态调色板。这适用于支持该功能的 V2 桥接器上的场景。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 其他须知
 
-- The group and scene names must match the names in the Hue app exactly, including capitalization.
-- If no bridge can activate the scene, the action does nothing and a warning is logged. Double-check the names if a scene does not activate.
+- 分组和场景名称必须与 Hue 应用中的名称完全一致，包括大小写。
+- 如果没有桥接器能够激活该场景，此动作将不执行任何操作，并记录一条警告。如果场景未激活，请仔细检查名称。
 
 {% include actions/stuck.md %}
 

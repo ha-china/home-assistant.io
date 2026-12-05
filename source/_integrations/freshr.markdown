@@ -1,73 +1,73 @@
 ---
-description: Instructions on how to integrate Fresh-r ventilation solutions within Home Assistant.
+description: 如何在 Home Assistant 中集成 Fresh-r 通风解决方案的说明。
 ha_release: 2026.4
 ha_domain: freshr
 ---
 
-The **Fresh-r** {% term integration %} connects to the [fresh-r.me](https://www.fresh-r.me/) cloud dashboard, letting you monitor all Fresh-r ventilation devices linked to your account. It polls the Fresh-r cloud to keep your data up to date. Use it to keep an eye on your indoor air quality and ventilation performance, or to trigger automations when CO2 or humidity levels need attention.
+**Fresh-r** {% term integration %} 集成连接到 [fresh-r.me](https://www.fresh-r.me/) 云端仪表盘，让您可以监控与您的账户关联的所有 Fresh-r 通风设备。它会轮询 Fresh-r 云端以保持数据最新。您可以用它来关注室内空气质量和通风性能，或在 CO2 或湿度水平需要关注时触发自动化。
 
-## Supported devices
+## 支持的设备
 
-The following Fresh-r devices are supported:
+支持以下 Fresh-r 设备：
 
-- **Fresh-r**: The main heat recovery ventilation unit.
-- **Forward**: A Fresh-r ventilation unit that forwards air to the main heat recovery ventilation unit.
-- **Monitor**: A standalone indoor air quality monitor.
+- **Fresh-r**：主热回收通风机组。
+- **Forward**：一种将空气输送至主热回收通风机组的 Fresh-r 通风机组。
+- **Monitor**：独立的室内空气质量监测仪。
 
-## Prerequisites
+## 前提条件
 
-- A Fresh-r account on [fresh-r.me](https://www.fresh-r.me/).
-- At least one Fresh-r ventilation unit connected to your Fresh-r account.
+- 在 [fresh-r.me](https://www.fresh-r.me/) 上拥有 Fresh-r 账户。
+- 至少有一台 Fresh-r 通风机组已连接到您的 Fresh-r 账户。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: The email address you use to sign in to your Fresh-r account.
+  description: 您用于登录 Fresh-r 账户的电子邮件地址。
 Password:
-  description: The password for your Fresh-r account.
+  description: 您的 Fresh-r 账户密码。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The integration provides the following sensors:
+该集成提供以下传感器：
 
-- **Inside temperature**
-  - **Description**: Temperature of the air leaving the ventilation unit, in °C.
-  - **Available for**: Fresh-r, Forward
+- **Inside temperature（室内温度）**
+  - **描述**：离开通风机组的空气温度，单位为 °C。
+  - **适用于**：Fresh-r、Forward
 
-- **Outside temperature**
-  - **Description**: Temperature of the incoming fresh air, in °C.
-  - **Available for**: Fresh-r, Forward
+- **Outside temperature（室外温度）**
+  - **描述**：进入的新鲜空气温度，单位为 °C。
+  - **适用于**：Fresh-r、Forward
 
 - **CO2**
-  - **Description**: CO2 concentration of the indoor air, in ppm.
-  - **Available for**: All devices
+  - **描述**：室内空气的 CO2 浓度，单位为 ppm。
+  - **适用于**：所有设备
 
-- **Humidity**
-  - **Description**: Relative humidity of the indoor air, in %.
-  - **Available for**: All devices
+- **Humidity（湿度）**
+  - **描述**：室内空气的相对湿度，单位为 %。
+  - **适用于**：所有设备
 
-- **Air flow rate**
-  - **Description**: Air flow rate through the ventilation unit, in m³/h.
-  - **Available for**: Fresh-r, Forward
+- **Air flow rate（空气流量）**
+  - **描述**：通过通风机组的空气流量，单位为 m³/h。
+  - **适用于**：Fresh-r、Forward
 
-- **Dew point**
-  - **Description**: Dew point temperature of the indoor air, in °C.
-  - **Available for**: All devices
-  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **Dew point（露点）**
+  - **描述**：室内空气的露点温度，单位为 °C。
+  - **适用于**：所有设备
+  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-- **Temperature**
-  - **Description**: Indoor temperature, in °C.
-  - **Available for**: Forward, Monitor
+- **Temperature（温度）**
+  - **描述**：室内温度，单位为 °C。
+  - **适用于**：Forward、Monitor
 
-## Examples
+## 示例
 
-### Automation: Get notified when indoor CO₂ is high
+### 自动化：室内 CO₂ 过高时收到通知
 
-This example sends a notification when the Fresh-r CO₂ sensor rises above 1000 ppm.
+此示例在 Fresh-r CO₂ 传感器超过 1000 ppm 时发送通知。
 
 ```yaml
 alias: "Fresh-r high CO2 notification"
@@ -83,9 +83,9 @@ actions:
       message: "Fresh-r reports an indoor CO2 level above 1000 ppm."
 ```
 
-### Automation: Get notified when indoor humidity is high
+### 自动化：室内湿度过高时收到通知
 
-This example sends a notification when the Fresh-r humidity sensor rises above 70%.
+此示例在 Fresh-r 湿度传感器超过 70% 时发送通知。
 
 ```yaml
 alias: "Fresh-r high humidity notification"
@@ -101,35 +101,35 @@ actions:
       message: "Fresh-r reports indoor humidity above 70%."
 ```
 
-### Track ventilation performance
+### 跟踪通风性能
 
-Use the **Air flow rate** sensor to verify that your ventilation unit is delivering the expected amount of fresh air. A sudden drop can indicate a dirty filter or a blocked duct.
+使用 **Air flow rate（空气流量）** 传感器来验证您的通风机组是否输送了预期量的新鲜空气。流量突然下降可能表示滤网脏污或管道堵塞。
 
-## Data updates
+## 数据更新
 
-The **Fresh-r** integration {% term polling polls %} sensor readings from the Fresh-r cloud every 10 minutes. The list of connected devices is refreshed every hour.
+**Fresh-r** 集成每 10 分钟从 Fresh-r 云端{% term polling polls %}轮询一次传感器读数。已连接设备的列表每小时刷新一次。
 
-## Known limitations
+## 已知限制
 
-- The integration is read-only. It is not possible to control the ventilation unit — such as changing the fan speed or operating mode — from Home Assistant.
-- Some Fresh-r systems include an air quality sensor, which is not yet supported by this integration.
-- Because data is {% term polling polled %} every 10 minutes, sensor values may be slightly behind real-time readings.
-- The integration depends on the Fresh-r cloud service. If the service is unavailable, data will not update until the connection is restored.
+- 该集成为只读。无法从 Home Assistant 控制通风机组，例如更改风扇速度或运行模式。
+- 部分 Fresh-r 系统包含空气质量传感器，该集成尚不支持。
+- 由于数据每 10 分钟{% term polling polled %}轮询一次，传感器值可能略滞后于实时读数。
+- 该集成依赖 Fresh-r 云端服务。如果服务不可用，数据将不会更新，直到连接恢复。
 
-## Troubleshooting
+## 故障排除
 
-### Authentication failed
+### 身份验证失败
 
-If the integration shows an authentication error, make sure the username (email address) and password match what you use to sign in to [fresh-r.me](https://www.fresh-r.me/). If you recently changed your password, Home Assistant will prompt you to reauthenticate. Select the notification to re-enter your updated credentials without having to remove and re-add the integration.
+如果集成显示身份验证错误，请确保用户名（电子邮件地址）和密码与您登录 [fresh-r.me](https://www.fresh-r.me/) 时使用的凭据一致。如果您最近更改了密码，Home Assistant 会提示您重新进行身份验证。选择该通知即可重新输入更新后的凭据，无需移除并重新添加集成。
 
-### Cannot connect to Fresh-r
+### 无法连接到 Fresh-r
 
-If the integration cannot connect or sensor values stop updating, check that your Home Assistant instance has access to the internet. You can verify whether [fresh-r.me](https://www.fresh-r.me/) is reachable from a browser on the same network. If the Fresh-r cloud service is temporarily unavailable, the integration will resume updating automatically once the service is restored.
+如果集成无法连接或传感器值停止更新，请检查您的 Home Assistant 实例是否可以访问互联网。您可以在同一网络中的浏览器中验证 [fresh-r.me](https://www.fresh-r.me/) 是否可访问。如果 Fresh-r 云端服务暂时不可用，服务恢复后集成将自动恢复更新。
 
-### No devices appear after setup
+### 设置后未出现设备
 
-If the integration is set up successfully but no devices or sensors appear in Home Assistant, make sure at least one Fresh-r ventilation unit is connected and visible in your [fresh-r.me](https://www.fresh-r.me/) dashboard before setting up the integration. Devices added to or removed from your Fresh-r account are picked up automatically within an hour.
+如果集成已成功设置，但 Home Assistant 中没有出现设备或传感器，请在设置集成之前确保至少有一台 Fresh-r 通风机组已连接并在您的 [fresh-r.me](https://www.fresh-r.me/) 仪表盘中可见。添加到或从您的 Fresh-r 账户中移除的设备会在一小时内自动被识别。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

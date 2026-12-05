@@ -1,39 +1,39 @@
 ---
-title: "Decrease fan speed"
+title: "降低风扇转速"
 action: fan.decrease_speed
 domain: fan
-description: "Decrease the speed of a fan."
+description: "降低风扇的转速。"
 related_actions:
   - fan.increase_speed
   - fan.set_percentage
 ---
 
-The **Decrease fan speed** action is useful when you want a gentler airflow without picking an exact final value. Use it to lower the fan by one step or by a percentage you choose.
+当您想要更柔和的风量而不必指定确切的最终值时，**降低风扇转速**动作非常有用。您可以用它将风扇转速降低一档，或降低您选择的百分比。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Decrease fan speed**.
-7. Optional: under **Decrement**, set how much the speed should decrease.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在创建自动化，请在 **当** 部分添加触发器。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要控制的风扇。您也可以选择区域、楼层、设备或标签。
+6. 在该目标显示的动作中，选择 **降低风扇转速**。
+7. 可选：在 **递减量** 下，设置转速应降低多少。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Decrement:
-  description: How much the speed should decrease, in percent.
+  description: 转速应降低多少，以百分比表示。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.decrease_speed`. A basic example looks like this:
+在 YAML 中，此动作写作 `fan.decrease_speed`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     percentage_step: 15
 {% endexample %}
 
-This decreases `fan.bedroom` by 15 percent.
+这会将 `fan.bedroom` 的转速降低 15%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 percentage_step:
-  description: How much the speed should decrease, in percent.
+  description: 转速应降低多少，以百分比表示。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action is available only for fans that support speed control.
-- If you leave **Decrement** empty, the integration decides the step size.
-- To set an exact speed instead, use [Set fan speed](/actions/fan.set_percentage/).
+- 此动作仅适用于支持转速控制的风扇。
+- 如果将 **递减量** 留空，则由集成决定步长。
+- 若要设置确切的转速，请使用[设置风扇转速](/actions/fan.set_percentage/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: slow the bedroom fan before you fall asleep
+### 自动化：在入睡之前降低卧室风扇转速
 
-Reduce the airflow a little once the evening has settled down.
+在夜幕降临后稍微减小风量。
 
-- **Trigger**: Time: 23:00
-- **Action**: Decrease fan speed
-  - **Target**: Bedroom fan
-  - **Decrement**: `10`%
+- **触发器**：时间：23:00
+- **动作**：降低风扇转速
+  - **目标**：卧室风扇
+  - **递减量**：`10`%
 
-{% details "YAML example for a quieter bedtime fan" %}
+{% details "让睡前风扇更安静的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,18 +94,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: lower the living room fan after sunset
+### 自动化：日落后降低客厅风扇转速
 
-Once the day cools down, you may only need a softer airflow.
+当天色转凉后，您可能只需要更柔和的风量。
 
-- **Trigger**: State changed
-  - **Entity**: Sun
-  - **To**: Below horizon
-- **Action**: Decrease fan speed
-  - **Target**: Living room fan
-  - **Decrement**: `20`%
+- **触发器**：状态改变
+  - **实体**：太阳
+  - **变为**：地平线以下
+- **动作**：降低风扇转速
+  - **目标**：客厅风扇
+  - **递减量**：`20`%
 
-{% details "YAML example for a sunset fan slowdown" %}
+{% details "日落时降低风扇转速的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,80 +1,80 @@
 ---
-description: Instructions on how to integrate iBeacon devices into Home Assistant.
+description: 有关如何将 iBeacon 设备集成到 Home Assistant 的说明。
 ha_release: '2022.10'
 ha_domain: ibeacon
 ---
 
 {% include integrations/config_flow.md %}
 
-iBeacons are Bluetooth-enabled devices that advertise identifiers to announce their location. For example, an iBeacon attached to a trash can can be used to determine if the trash can is in the garage or on the street. Home Assistant can estimate the distance of an iBeacon device in proximity to the nearest Bluetooth adapter.
+iBeacon 是一种支持蓝牙的设备，通过广播标识符来宣告其位置。例如，附着在垃圾桶上的 iBeacon 可用于判断垃圾桶是在车库里还是在街上。Home Assistant 可以估算 iBeacon 设备与最近的蓝牙适配器之间的距离。
 
-iBeacon devices will be automatically detected and added as they are discovered once the integration has been added via the UI and the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦通过用户界面添加了该集成，并且 [Bluetooth](/integrations/bluetooth) 集成已启用且正常工作，iBeacon 设备就会在被发现时自动检测并添加。
 
-iBeacon Devices are tracked by a combination of the following data:
+iBeacon 设备通过以下数据的组合进行跟踪：
 
-- UUID (universally unique identifier) is a 128-bit identifier that is generally set the same for all iBeacons at the same physical location.
-- Major is an integer to differentiate between iBeacons with the same UUID.
-- Minor is an integer to differentiate between iBeacons with the same UUID and Major value.
-- MAC address (except for devices with a randomized MAC address)
+- UUID（通用唯一标识符）是一个 128 位的标识符，同一物理位置的所有 iBeacon 通常设置为相同的值。
+- Major 是一个整数，用于区分具有相同 UUID 的 iBeacon。
+- Minor 是一个整数，用于区分具有相同 UUID 和 Major 值的 iBeacon。
+- MAC 地址（具有随机化 MAC 地址的设备除外）
 
-Consider setting up your iBeacons with a schema similar to the following:
+建议按照类似以下的方案来设置您的 iBeacon：
 
-- uuid=UUID major=1000 minor=1000 Downstairs Front Room
-- uuid=UUID major=1000 minor=1001 Downstairs Bathroom
-- uuid=UUID major=2000 minor=1001 Upstairs Main Bedroom
-- uuid=UUID major=2000 minor=1002 Upstairs Guest Bedroom
-- uuid=UUID major=3000 minor=1000 Attic
+- uuid=UUID major=1000 minor=1000 楼下前厅
+- uuid=UUID major=1000 minor=1001 楼下浴室
+- uuid=UUID major=2000 minor=1001 楼上主卧
+- uuid=UUID major=2000 minor=1002 楼上客卧
+- uuid=UUID major=3000 minor=1000 阁楼
 
-iBeacon devices that do not have stable Major and Minor values are not supported. The system automatically removes iBeacon devices with unstable Major and Minor values once ten (10) or more Major and Minor values have been seen with the same UUID from an iBeacon device with a fixed MAC address.
+不支持 Major 和 Minor 值不稳定的 iBeacon 设备。当系统从具有固定 MAC 地址的 iBeacon 设备上，针对同一 UUID 观察到十（10）个或更多不同的 Major 和 Minor 值时，会自动移除这些 Major 和 Minor 值不稳定的 iBeacon 设备。
 
-The system will not automatically create iBeacon devices for beacons that do not broadcast their name to avoid inundating your system with transient devices.
+为避免大量临时设备涌入您的系统，系统不会为不广播其名称的信标自动创建 iBeacon 设备。
 
-To explicitly allow a list of UUIDs to be added even with an empty device name, add them via the integration options.
+要明确允许一组 UUID 即使设备名称为空也添加，请通过集成选项进行添加。
 
 {% include integrations/option_flow.md %}
 
-## Considering an iBeacon Away
+## 将 iBeacon 视为“离开”
 
-Due to various factors such as individual system settings and iBeacon firmware, iBeacons will not be marked as "Away" immediately. This could take several minutes.
+由于系统设置和 iBeacon 固件等各种因素的影响，iBeacon 不会立即被标记为“离开”。这可能需要几分钟时间。
 
-## Fixed MAC addresses
+## 固定 MAC 地址
 
-iBeacons with a fixed MAC address will get their own set of entities for each UUID, major, minor, and MAC address combination, enabling distance and presence detection per physical device basis. In this type of setup, it is permissible to have multiple iBeacons broadcasting the same UUID, Major, and Minor combination as long as you do not exceed five devices.
+具有固定 MAC 地址的 iBeacon 会为每个 UUID、Major、Minor 和 MAC 地址组合获得自己的一组实体，从而实现基于每个物理设备的距离和存在检测。在这种设置下，只要不超过五个设备，允许多个 iBeacon 广播相同的 UUID、Major 和 Minor 组合。
 
-## Randomized MAC addresses
+## 随机化 MAC 地址
 
-iBeacons with a randomized MAC address will be combined into a single set of entities once the integration discovers the same UUID, Major, and Minor combination has been seen coming from 10 or more MAC addresses. This allows distance and presence detection based on the last reporting data. When using randomized MAC addresses, only one device must broadcast the unique UUID, Major, and Minor combination.
+一旦集成发现相同的 UUID、Major 和 Minor 组合来自 10 个或更多 MAC 地址，具有随机化 MAC 地址的 iBeacon 将被合并为一组实体。这允许基于最后一次上报的数据进行距离和存在检测。使用随机化 MAC 地址时，只能有一个设备广播该唯一的 UUID、Major 和 Minor 组合。
 
-## Sensors
+## 传感器
 
-The integration will create an Estimated Distance sensor by default. This estimated distance assumes perfect RF conditions and line of sight between the iBeacon and the Bluetooth adapter. Estimated distance is generally only helpful to tell if the iBeacon is in the immediate vicinity, near, or far away from the adapter. If the system has multiple adapters, the adapter with the best RSSI value for the iBeacon will be the one reporting the distance. As this can change, checking the source attribute when considering the distance is essential.
+该集成默认会创建一个估算距离（Estimated Distance）传感器。此估算距离假设射频条件完美且 iBeacon 与蓝牙适配器之间有视线通路。估算距离通常仅有助于判断 iBeacon 是在适配器的紧邻范围、附近还是远处。如果系统有多个适配器，则由对 iBeacon 具有最佳 RSSI 值的适配器上报距离。由于这可能会变化，在考虑距离时务必检查 source 属性。
 
-To get the Estimated distance sensor to work, in most cases, it has to be calibrated in the supplier's app. Place the device at 1m in line of sight of the Bluetooth adapter, read the signal strength in dBm, and set it in the corresponding field of the device app.
+要让估算距离传感器正常工作，在大多数情况下，需要在供应商的应用程序中进行校准。将设备放置在距蓝牙适配器 1 米的视线范围内，读取以 dBm 为单位的信号强度，并将其填入设备应用程序的相应字段中。
 
-## Known working devices
+## 已知可正常工作的设备
 
 - [Blue Charm Beacons BC-U1-USB-Powered-MultiBeacon](https://bluecharmbeacons.com/product/bluetooth-ble-ibeacon-bc-u1-multibeacon-usb-powered/)
 - [Blue Charm Beacons BC011-MultiBeacon](https://bluecharmbeacons.com/product/bluetooth-ble-multi-beacon-bc011/)
 - [Blue Charm Beacons BC021-MultiBeacon](https://bluecharmbeacons.com/product/bluetooth-ble-ibeacon-bc021-multibeacon-with-button-trigger-and-motion-sensor/)
-- Blue Charm Beacons BC037G-GeoPattern-iBeacon (discontinued)
-- Blue Charm Beacons BC037S-SmoothPattern-iBeacon (discontinued)
-- Blue Charm Beacons BC08-MultiBeacon (discontinued)
-- Blue Charm Beacons BC037G-GeoPattern-iBeacon (discontinued)
-- Blue Charm Beacons BC037S-SmoothPattern-iBeacon (discontinued)
+- Blue Charm Beacons BC037G-GeoPattern-iBeacon（已停产）
+- Blue Charm Beacons BC037S-SmoothPattern-iBeacon（已停产）
+- Blue Charm Beacons BC08-MultiBeacon（已停产）
+- Blue Charm Beacons BC037G-GeoPattern-iBeacon（已停产）
+- Blue Charm Beacons BC037S-SmoothPattern-iBeacon（已停产）
 - [Blue SLIM ID](https://elainnovation.com/en/catalogue/blue-slim-id-en/)
-- DX-CP35: works out of the box. App allows additional configuration changes
+- DX-CP35：开箱即用。应用程序允许进行额外的配置更改
 - [Feasycom FSC-BP103B](https://www.feasycom.com/product/fsc-bp103b/)
 - [Feasycom FSC-BP104D](https://www.feasycom.com/product/fsc-bp104d/)
 - [Feasycom FSC-BP106](https://www.feasycom.com/fsc-bp106)
 - [Feasycom FSC-BP108](https://www.feasycom.com/product/fsc-bp108b/)
-- [MikroTik TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) (Additional sensors such as angle or impact are not compatible)
+- [MikroTik TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in)（不支持角度或冲击等附加传感器）
 - [NRF51822 iBeacon](https://www.aliexpress.com/item/32826502025.html)
 - [NRF52810 iBeacon](https://www.aliexpress.com/item/1005003211033416.html)
 - [Pawscout Tag](https://pawscout.com/shop/pawscout-tag/)
-- [SwiftFinder](https://www.amazon.com/dp/B089MD5NP7) (Requires being paired to a phone first before it starts transmitting once a minute, otherwise it stays asleep)
-- [Teltonika EYE Teltonika EYE Sensor](https://teltonika-gps.com/products/accessories/sensors-beacons/eye) (Additional sensors such as accelerometer, temperature, and humidity are not compatible)
+- [SwiftFinder](https://www.amazon.com/dp/B089MD5NP7)（需要先与手机配对，之后才会开始每分钟发送一次信号，否则它将保持休眠状态）
+- [Teltonika EYE Teltonika EYE Sensor](https://teltonika-gps.com/products/accessories/sensors-beacons/eye)（不支持加速度计、温度和湿度等附加传感器）
 
-## Example automation
+## 自动化示例
 
 ```yaml
 alias: "The black trash can has left the building"

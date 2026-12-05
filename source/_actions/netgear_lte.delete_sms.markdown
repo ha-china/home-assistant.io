@@ -1,46 +1,46 @@
 ---
-title: "Delete SMS"
+title: "删除短信"
 action: netgear_lte.delete_sms
 domain: netgear_lte
-description: "Deletes messages from the NETGEAR LTE modem inbox."
+description: "从 NETGEEAR LTE 调制解调器收件箱中删除消息。"
 related_actions:
   - netgear_lte.connect_lte
   - netgear_lte.disconnect_lte
   - netgear_lte.set_option
 ---
 
-The **NETGEAR LTE: Delete SMS** action removes one or more messages from your NETGEAR LTE modem inbox, using their inbox IDs.
+**NETGEAR LTE: Delete SMS** 动作会根据收件箱 ID，从 NETGEAR LTE 调制解调器的收件箱中删除一条或多条消息。
 
-This is handy when you want to keep the modem inbox tidy, for example by deleting an incoming message after an automation has processed it.
+当您想保持调制解调器收件箱整洁时，这个功能非常实用，例如在自动化处理完收到的消息后将其删除。
 
 {% include actions/ui_header.md %}
 
-To delete messages from an automation or a script:
+要在自动化或脚本中删除消息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NETGEAR LTE: Delete SMS**.
-6. Enter the **SMS ID** of the message, or a list of message IDs, to delete. If you have more than one modem, also enter the **Host**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **NETGEAR LTE: Delete SMS**。
+6. 输入要删除的消息的 **SMS ID**，或消息 ID 列表。如果您有多个调制解调器，还需输入 **主机**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you select the modem through the **Host** field instead of choosing an area, device, entity, or label. When you have only one modem configured, you can leave it empty.
+此动作不支持目标。在用户界面中，您通过 **主机** 字段选择调制解调器，而不是选择区域、设备、实体或标签。当您只配置了一个调制解调器时，可以将其留空。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Host:
-  description: The modem to delete messages from. Optional when only one modem is configured.
+  description: 要从中删除消息的调制解调器。仅配置了一个调制解调器时可选。
   required: false
 SMS ID:
-  description: A single inbox ID, or a list of inbox IDs, of the messages to delete.
+  description: 要删除的消息的单个收件箱 ID，或收件箱 ID 列表。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netgear_lte.delete_sms`. A basic example looks like this:
+在 YAML 中，此动作引用为 `netgear_lte.delete_sms`。基本示例如下：
 
 {% example %}
 action: |
@@ -52,20 +52,19 @@ action: |
       - 8
 {% endexample %}
 
-This deletes the messages with inbox IDs 7 and 8 from the modem.
+这将从调制解调器中删除收件箱 ID 为 7 和 8 的消息。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 host:
   description: >
-    The modem to delete messages from. Optional when only one modem is
-    configured.
+    要从中删除消息的调制解调器。仅配置了一个调制解调器时可选。
   required: false
   type: string
 sms_id:
   description: >
-    A single inbox ID, or a list of inbox IDs, of the messages to delete.
+    要删除的消息的单个收件箱 ID，或收件箱 ID 列表。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -74,13 +73,13 @@ sms_id:
 
 {% include actions/more_examples.md %}
 
-### Automation: delete an SMS after processing it
+### 自动化：处理短信后将其删除
 
-When a new SMS arrives, process it and then remove it from the modem inbox.
+当新短信到达时，先处理它，然后将其从调制解调器收件箱中移除。
 
-- **Trigger**: Manual event received
-  - **Event type**: `netgear_lte_sms`
-- **Action**: NETGEAR LTE: Delete SMS
+- **触发器**：收到手动事件
+  - **事件类型**：`netgear_lte_sms`
+- **动作**：NETGEAR LTE: Delete SMS
 
 {% details "YAML example for deleting an SMS after processing" %}
 

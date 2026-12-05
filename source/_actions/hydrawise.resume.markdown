@@ -1,34 +1,34 @@
 ---
-title: "Resume automatic watering"
+title: "恢复自动浇水"
 action: hydrawise.resume
 domain: hydrawise
-description: "Resumes an irrigation zone's automatic watering schedule."
+description: "恢复某个灌溉区域的自动浇水计划。"
 related_actions:
   - hydrawise.suspend
   - hydrawise.start_watering
 ---
 
-The **Hunter Hydrawise: Resume automatic watering** action restarts an irrigation zone's automatic watering schedule after it has been suspended.
+**Hunter Hydrawise：恢复自动浇水** 动作会在某个灌溉区域的自动浇水计划被暂停后重新启动该计划。
 
-This is handy when you want to bring a zone back to its normal schedule early, for example resuming watering once a dry spell returns instead of waiting for a suspension to expire.
+当你希望让某个区域提前恢复正常计划时，这会很方便。例如，在干旱期再次到来时立即恢复浇水，而不必等待暂停到期。
 
 {% include actions/ui_header.md %}
 
-To resume watering from an automation or a script:
+要从自动化或脚本中恢复浇水：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the irrigation zone's **Watering** binary sensor.
-6. From the actions shown for that target, under **Hunter Hydrawise**, select **Resume automatic watering**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择该灌溉区域的 **浇水** 二进制传感器。
+6. 从该目标显示的动作中，在 **Hunter Hydrawise** 下，选择 **恢复自动浇水**。
+7. 选择 **保存**。
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hydrawise.resume`. A basic example looks like this:
+在 YAML 中，将此动作称为 `hydrawise.resume`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -37,9 +37,9 @@ action: |
     entity_id: binary_sensor.front_lawn_watering
 {% endexample %}
 
-This resumes automatic watering on the front lawn zone.
+这会恢复前草坪区域的自动浇水。
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/targets.md entity_type="Hydrawise zone watering sensor" example="binary_sensor.front_lawn_watering" %}
 

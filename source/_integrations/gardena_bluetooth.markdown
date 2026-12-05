@@ -1,73 +1,73 @@
 ---
-description: Instructions on how to integrate Gardena Bluetooth devices within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Gardena Bluetooth 设备的说明。
 ha_release: '2023.8'
 ha_domain: gardena_bluetooth
 ---
 
-The **Gardena Bluetooth** {% term integration %} allows users to integrate their Gardena Bluetooth devices into Home Assistant.
+**Gardena Bluetooth** {% term integration %} 集成允许用户将其 Gardena Bluetooth 设备集成到 Home Assistant 中。
 
-See the device sections for support information: [water control](#water-control), [irrigation valves](#irrigation-valves), [lawn mowers](#lawn-mowers), [garden pumps](#gard-pumps), [pressure tank units](#pressure-tank-units), [aqua contours](#aqua-contours).
+请参阅设备章节了解支持信息：[水控](#water-control)、[灌溉阀](#irrigation-valves)、[割草机](#lawn-mowers)、[花园水泵](#gard-pumps)、[压力罐装置](#pressure-tank-units)、[Aqua Contours](#aqua-contours)。
 
 {% include integrations/config_flow.md %}
 
-## Pairing
+## 配对
 
-Gardena devices remember previously paired Bluetooth adapters, up to 10, and only allow connections from those adapters. If you replace your adapter or use multiple Bluetooth proxies, the device must be paired with that proxy or adapter before it will connect. Otherwise, the device silently ignores the connection attempt. In Home Assistant, this usually appears as timeout errors.
+Gardena 设备会记住之前配对过的蓝牙适配器，最多可记住 10 个，并且只允许来自这些适配器的连接。如果您更换了适配器，或使用多个蓝牙代理（proxy），则必须先将设备与该代理或适配器配对，设备才会连接。否则，设备会静默忽略连接尝试。在 Home Assistant 中，这通常表现为超时错误。
 
-If you have connection issues, put the device back into pairing mode so it can learn the new proxy or Bluetooth adapter. For some devices, such as the water control, a factory reset is required first.
+如果遇到连接问题，请将设备重新置于配对模式，以便其学习新的代理或蓝牙适配器。对于某些设备（例如水控），需要先进行恢复出厂设置。
 
-## Water control
+## 水控
 
-- Water Control Bluetooth ([01889-20](https://www.gardena.com/int/products/watering/water-controls/water-control-bluetooth/970481101.html))
-- Soil Moisture Sensors ([1867-20](https://www.gardena.com/int/products/watering/water-controls/soil-moisture-sensor/967926801.html))
+- Water Control Bluetooth（[01889-20](https://www.gardena.com/int/products/watering/water-controls/water-control-bluetooth/970481101.html)）
+- 土壤湿度传感器（[1867-20](https://www.gardena.com/int/products/watering/water-controls/soil-moisture-sensor/967926801.html)）
 
-The paring of the device may require a [factory reset](#factory-reset) before it allows a connection.
+设备配对前可能需要先[恢复出厂设置](#factory-reset)，否则不允许连接。
 
-### Limitations
+### 限制
 
-- Control of offline scheduling settings is not supported.
-- Use of the official Android application, sometimes locks out access to device until [factory reset](#factory-reset) is performed or Bluetooth is disabled in the Android device.
+- 不支持离线计划设置的控制。
+- 使用官方 Android 应用有时会锁定对设备的访问，直到执行[恢复出厂设置](#factory-reset)或在 Android 设备上禁用蓝牙。
 
-### Factory reset
+### 恢复出厂设置
 
-1. Remove the battery.
-2. Push and hold Man. button and reinsert the battery.
-3. Hold the button for approx. 10 seconds.
+1. 取出电池。
+2. 按住 Man. 按钮并重新装入电池。
+3. 按住按钮约 10 秒钟。
 
-## Irrigation valves
+## 灌溉阀
 
-- Irrigation Valve 9 V Bluetooth ([1285-20](https://www.gardena.com/int/products/watering/sprinklersystem/irrigation-valve-9-v-bluetooth/970480401/))
+- Irrigation Valve 9 V Bluetooth（[1285-20](https://www.gardena.com/int/products/watering/sprinklersystem/irrigation-valve-9-v-bluetooth/970480401/)）
 
-### Limitations
+### 限制
 
-- Irrigation valves are currently untested, but expected to work.
-- Irrigation Valve 9 V Bluetooth requires firmware version 1.7.23.29 or newer (update via Gardena Bluetooth App).
+- 灌溉阀目前尚未经过测试，但预计可以正常工作。
+- Irrigation Valve 9 V Bluetooth 需要固件版本 1.7.23.29 或更新版本（请通过 Gardena Bluetooth 应用更新）。
 
-## Lawn mowers
+## 割草机
 
-### Limitations
+### 限制
 
-Gardena Bluetooth lawn mowers are currently not supported due to custom protocol on top of Bluetooth.
+由于 Gardena Bluetooth 割草机在蓝牙之上使用了自定义协议，目前不受支持。
 
-## Gard Pumps
+## Gard 水泵
 
-- Garden Pump ([9058-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pump-6300-silentcomfort/970645301.html))
-- Garden Pump ([9059-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pump-6500-silentcomfort/970645501.html))
+- Garden Pump（[9058-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pump-6300-silentcomfort/970645301.html)）
+- Garden Pump（[9059-61](https://www.gardena.com/int/products/pumps/watering-pumps/garden-pump-6500-silentcomfort/970645501.html)）
 
-## Pressure tank units
+## 压力罐装置
 
-- Pressure Tank Unit 5600 SilentComfort ([9067-20](https://www.gardena.com/int/products/pumps/domestic-water-supply-pumps/pressure-tank-unit-5600-silentcomfort/970646301.html))
-- Pressure Tank Unit 6300 SilentComfort ([9068-20](https://www.gardena.com/int/products/pumps/domestic-water-supply-pumps/pressure-tank-unit-6300-silentcomfort/970646501.html))
+- Pressure Tank Unit 5600 SilentComfort（[9067-20](https://www.gardena.com/int/products/pumps/domestic-water-supply-pumps/pressure-tank-unit-5600-silentcomfort/970646301.html)）
+- Pressure Tank Unit 6300 SilentComfort（[9068-20](https://www.gardena.com/int/products/pumps/domestic-water-supply-pumps/pressure-tank-unit-6300-silentcomfort/970646501.html)）
 
-In addition to the pump controls, pressure tank units provide sensors for the current tank pressure and water temperature.
+除了水泵控制之外，压力罐装置还提供当前罐内压力和水温的传感器。
 
 ## Aqua Contours
 
-- Aqua Precise Overground ([16000-20](https://www.gardena.com/int/products/watering/sprinklersystem/aquaprecise-solar-powered-lawn-irrigation-system/970746801.html))
-- Aqua Precise Underground ([16001-20](https://www.gardena.com/int/products/watering/sprinklersystem/aquaprecise-solar-powered-lawn-pipeline-irrigation-system/970746901.html))
+- Aqua Precise Overground（[16000-20](https://www.gardena.com/int/products/watering/sprinklersystem/aquaprecise-solar-powered-lawn-irrigation-system/970746801.html)）
+- Aqua Precise Underground（[16001-20](https://www.gardena.com/int/products/watering/sprinklersystem/aquaprecise-solar-powered-lawn-pipeline-irrigation-system/970746901.html)）
 
-For these devices, the integration provides diagnostic sensors for flow and lets you configure positions and names. Watering contours are exposed as image entities.
+对于这些设备，该集成提供流量诊断传感器，并允许您配置位置和名称。浇水轮廓以图像实体（entity）的形式呈现。
 
-### Limitations
+### 限制
 
-Configuration of contours is not supported and must be set up using the official application.
+不支持轮廓的配置，必须使用官方应用程序进行设置。

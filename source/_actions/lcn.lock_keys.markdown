@@ -1,62 +1,62 @@
 ---
-title: "Lock keys"
+title: "锁定按键"
 action: lcn.lock_keys
 domain: lcn
-description: "Sets the key lock states."
+description: "设置按键锁定状态。"
 related_actions:
   - lcn.send_keys
   - lcn.relays
   - lcn.pck
 ---
 
-This action locks or unlocks the keys of a table on an LCN module. You provide the lock states as a string of eight characters, where each character controls one key lock.
+此动作可锁定或解锁 LCN 模块上某个表的按键。您需要以八个字符组成的字符串提供锁定状态，其中每个字符控制一个按键锁。
 
-Each character represents the state change of a key lock:
+每个字符代表一个按键锁的状态变化：
 
-- `1`: on
-- `0`: off
-- `T`: toggle
-- `-`: no change
+- `1`：开
+- `0`：关
+- `T`：切换
+- `-`：不改变
 
-You can lock keys indefinitely, or for a set time period. For a time period, set a **Time** and **Time unit**. A time period only works with table `a`.
+您可以无限期地锁定按键，也可以设定一个时间段。若要设定时间段，请设置 **Time**（时间）和 **Time unit**（时间单位）。时间段仅对表 `a` 有效。
 
 {% include actions/ui_header.md %}
 
-To lock keys from an automation or a script:
+要从自动化或脚本中锁定按键：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: Lock keys**.
-6. Select the LCN module or group in the **Device** field and enter the key lock **State** string.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation**（创建自动化）> **Create new automation**（创建新自动化）。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **LCN: Lock keys**（LCN：锁定按键）。
+6. 在 **Device**（设备）字段中选择 LCN 模块或分组，并输入按键锁 **State**（状态）字符串。
+7. 选择 **Save**（保存）。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标（target）。您需要通过 **Device**（设备）字段来选择 LCN 模块或分组。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 接收命令的 LCN 模块或分组。
   required: true
 Table:
-  description: "The table with the keys to lock. Defaults to `a`. A time period only works with table `a`."
+  description: "包含要锁定按键的表。默认为 `a`。时间段仅对表 `a` 有效。"
   required: false
 State:
-  description: "The key lock states as an eight-character string, using `1` (on), `0` (off), `T` (toggle), and `-` (no change)."
+  description: "以八个字符组成的字符串表示的按键锁定状态，使用 `1`（开）、`0`（关）、`T`（切换）和 `-`（不改变）。"
   required: true
 Time:
-  description: The time period to lock the keys. When set, the keys are locked for that period.
+  description: 锁定按键的时间段。设置后，按键将被锁定该段时间。
   required: false
 Time unit:
-  description: The time unit of the lock period. Defaults to seconds.
+  description: 锁定时间段的时间单位。默认为秒。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.lock_keys`. A basic example looks like this:
+在 YAML 中，此动作写作 `lcn.lock_keys`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -66,9 +66,9 @@ action: |
     state: "1---T0--"
 {% endexample %}
 
-This applies the key lock state changes to table `a` of the selected module.
+这会将按键锁定状态变化应用到所选模块的表 `a`。
 
-To lock the keys of table `a` for a period of time:
+要将表 `a` 的按键锁定一段时间：
 
 {% example %}
 action: |
@@ -80,41 +80,41 @@ action: |
     time_unit: s
 {% endexample %}
 
-This applies the key lock state changes to table `a` of the selected module for 10 seconds.
+这会将按键锁定状态变化应用到所选模块的表 `a`，持续 10 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 table:
   description: >
-    The table with the keys to lock. If not provided, it is assumed to be
-    table `a`. A time period only works with table `a`.
+    包含要锁定按键的表。如果未提供，则默认为
+    表 `a`。时间段仅对表 `a` 有效。
   required: false
   default: a
   type: string
 state:
   description: >
-    The key lock states as an eight-character string, using `1` (on),
-    `0` (off), `T` (toggle), and `-` (no change).
+    以八个字符组成的字符串表示的按键锁定状态，使用 `1`（开）、
+    `0`（关）、`T`（切换）和 `-`（不改变）。
   required: true
   type: string
 time:
   description: >
-    The time period to lock the keys. When set, the keys are locked for that
-    period. If not provided, it is assumed to be 0.
+    锁定按键的时间段。设置后，按键将被锁定该段时间。
+    如果未提供，则默认为 0。
   required: false
   default: 0
   type: integer
 time_unit:
   description: >
-    The time unit of the lock period. See
-    [Variables and units](/integrations/lcn/#variables-and-units). If not
-    provided, it is assumed to be seconds.
+    锁定时间段的时间单位。请参阅
+    [变量与单位](/integrations/lcn/#variables-and-units)。如果未提供，
+    则默认为秒。
   required: false
   default: s
   type: string

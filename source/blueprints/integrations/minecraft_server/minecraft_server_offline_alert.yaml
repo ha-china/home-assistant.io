@@ -1,18 +1,16 @@
 blueprint:
-  name: Minecraft Server Offline Alert
+  name: Minecraft 服务器离线警报
   description: |
-    Performs an action when your Minecraft server stays offline for a chosen 
-    duration.
-    Includes an editable default action that can be customized or deleted in 
-    the UI.
+    当你的 Minecraft 服务器在所选时长内保持离线时执行操作。
+    包含一个可编辑的默认操作，可以在 UI 中自定义或删除。
   domain: automation
   author: elmurato
 
   input:
     server_connection_sensor:
-      name: Connection status sensor
+      name: 连接状态传感器
       description: >
-        Select the Minecraft Server connection status sensor to monitor.
+        选择要监控的 Minecraft 服务器连接状态传感器。
       selector:
         entity:
           filter:
@@ -20,27 +18,26 @@ blueprint:
               domain: binary_sensor
 
     offline_duration:
-      name: Offline duration
+      name: 离线时长
       description: >
-        How long the Minecraft Server connection sensor must stay off before 
-        the action is performed.
+        Minecraft 服务器连接传感器必须保持关闭多长时间，才会执行操作。
       default:
         minutes: 3
       selector:
         duration:
 
     actions:
-      name: Actions
+      name: 操作
       description: >
-        The actions to run when the Minecraft server is offline.
-        The default example can be modified or removed in the UI.
+        当 Minecraft 服务器离线时要执行的操作。
+        默认示例可以在 UI 中修改或删除。
       selector:
         action: {}
       default:
         - action: persistent_notification.create
           data:
-            title: "Minecraft Server Offline Alert"
-            message: "The server is no longer responding."
+            title: "Minecraft 服务器离线警报"
+            message: "服务器已不再响应。"
             notification_id: "minecraft_server_offline_alert_{{ trigger.entity_id }}"
 
 mode: single

@@ -1,16 +1,16 @@
 ---
-description: Integration for monitoring the size of a file.
+description: 用于监控文件大小的集成。
 ha_release: 0.64
 ha_domain: filesize
 ---
 
-The **File size** {% term integration %} is for displaying the size in MB of a file.
+**File size** {% term integration %} 用于显示文件的大小（以 MB 为单位）。
 
 {% important %}
 
-File paths must also be added to [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs) in your `configuration.yaml`.
+文件路径还必须添加到 `configuration.yaml` 中的 [allowlist_external_dirs](/integrations/homeassistant/#allowlist_external_dirs)。
 
-Example `allowlist_external_dirs` configuration to monitor a file in your configuration folder.
+监控配置文件夹中文件的 `allowlist_external_dirs` 配置示例。
 
 ```yaml
 
@@ -20,7 +20,7 @@ homeassistant:
 
 ```
 
-File paths should be absolute paths. For example: `/config/home-assistant_v2.db` to monitor the size of the default database.
+文件路径应为绝对路径。例如：`/config/home-assistant_v2.db` 用于监控默认数据库的大小。
 
 {% endimportant %}
 

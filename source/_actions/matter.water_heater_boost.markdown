@@ -1,42 +1,42 @@
 ---
-title: "Boost water heater"
+title: "热水器增压"
 action: matter.water_heater_boost
 domain: matter
-description: "Enables boost mode on a Matter water heater for a set duration."
+description: "在 Matter 热水器上启用增压模式，持续指定时长。"
 ---
 
-Use this action to turn on boost mode on a Matter water heater for a set period. A common use is to heat extra water ahead of time, for example before everyone gets up for a morning shower.
+使用此动作在 Matter 热水器上开启增压模式，持续指定时长。一个常见用途是提前加热更多的水，例如在大家早上起床洗澡之前。
 
 {% include actions/ui_header.md %}
 
-To boost a water heater from an automation or a script:
+要从自动化或脚本中为热水器增压：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to boost.
-6. From the actions shown for that target, under **Matter**, select **Boost water heater**.
-7. Set the **Duration** of the boost.
-8. Optionally, turn on **Emergency boost** or set a **Temporary setpoint** for the boost period.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要增压的热水器。
+6. 在该目标显示的动作中，在 **Matter** 下，选择 **热水器增压**。
+7. 设置增压的 **时长**。
+8. 可选：开启 **紧急增压**，或为增压期间设置 **临时设定温度**。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the boost runs, in seconds. For example, enter 3600 for one hour.
+  description: 增压运行的时长，以秒为单位。例如，输入 3600 表示一小时。
 Emergency boost:
-  description: Heat the water as quickly as possible for the duration of the boost. Off by default.
+  description: 在增压期间尽快加热水。默认关闭。
   required: false
 Temporary setpoint:
-  description: The target temperature to use during the boost, in degrees Celsius. Must be between 30 and 65.
+  description: 增压期间使用的目标温度，单位为摄氏度。必须在 30 到 65 之间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `matter.water_heater_boost`. A basic example looks like this:
+在 YAML 中，此动作引用为 `matter.water_heater_boost`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,20 +47,20 @@ action: |
     duration: 3600
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
-  description: How long the boost runs, in seconds. For example, 3600 for one hour.
+  description: 增压运行的时长，以秒为单位。例如，3600 表示一小时。
   required: true
   type: integer
 emergency_boost:
-  description: Heat the water as quickly as possible for the duration of the boost.
+  description: 在增压期间尽快加热水。
   required: false
   type: boolean
   default: false
 temporary_setpoint:
-  description: The target temperature to use during the boost, in degrees Celsius. Must be between 30 and 65.
+  description: 增压期间使用的目标温度，单位为摄氏度。必须在 30 到 65 之间。
   required: false
   type: integer
 {% endoptions_yaml %}
@@ -69,15 +69,15 @@ temporary_setpoint:
 
 {% include actions/more_examples.md %}
 
-### Automation: boost hot water before the morning shower
+### 自动化：在早晨淋浴前加热热水
 
-Heat extra water shortly before your household gets up, so there is plenty of hot water ready.
+在家人起床前不久加热更多的水，以便有充足的热水备用。
 
-- **Trigger**: Time
-  - **At time**: `06:00`
-- **Action**: Matter: Boost water heater
-  - **Target**: Hot water
-  - **Duration**: `3600`
+- **触发器**：时间
+  - **在时间**：`06:00`
+- **动作**：Matter: 热水器增压
+  - **目标**：热水
+  - **时长**：`3600`
 
 {% details "Show example YAML" %}
 
@@ -97,9 +97,9 @@ automation: |
 
 {% enddetails %}
 
-## Good to know
+## 了解更多
 
-- Boost mode runs for the duration you set and then stops on its own. You do not need to turn it off manually.
+- 增压模式会运行您设定的时长，然后自动停止。您无需手动关闭它。
 
 {% include actions/stuck.md %}
 

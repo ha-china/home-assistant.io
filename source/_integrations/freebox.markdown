@@ -1,112 +1,106 @@
 ---
-description: Instructions on how to integrate Freebox routers into Home Assistant.
+description: 将 Freebox 路由器集成到 Home Assistant 的说明。
 ha_release: 0.85
 ha_domain: freebox
 ---
 
-The **Freebox** {% term integration %} allows you to observe and control [Freebox router](https://www.free.fr/freebox/).
+**Freebox** {% term integration %} 集成（integration）允许您观察和控制 [Freebox 路由器](https://www.free.fr/freebox/)。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Sensor](#sensor) with metrics for connection speed, internal temperature, free partition space, missed calls, and LAN ports
-- [Binary sensor](#binary-sensor) for monitoring RAID array health and LAN port links
-- [Device tracker](#presence-detection) for connected devices
-- [Switch](#switch) to control Wi-Fi
-- [Camera](#camera)
-- [Binary sensors](#binary)
-- [Alarm_control_panel](#alarm-control-panel)
+- [传感器（sensor）](#sensor)，提供连接速度、内部温度、可用分区空间、未接来电和 LAN 端口等指标
+- [二进制传感器（binary sensor）](#binary-sensor)，用于监控 RAID 阵列健康状况和 LAN 端口连接
+- [设备追踪器（device tracker）](#presence-detection)，用于追踪已连接的设备
+- [开关（switch）](#switch)，用于控制 Wi-Fi
+- [摄像头（camera）](#camera)
+- [二进制传感器](#binary)
+- [警报控制面板（alarm_control_panel）](#alarm-control-panel)
   
 {% include integrations/config_flow.md %}
 
-You can find out your Freebox host and port by opening this address <http://mafreebox.freebox.fr/api_version> in your browser.
-The returned JSON should contain an `api_domain` (`host`) and a `https_port` (`port`).
-Please consult the [API documentation](https://dev.freebox.fr/sdk/os/) for more information.
+您可以在浏览器中打开 <http://mafreebox.freebox.fr/api_version> 来查看您的 Freebox 主机和端口。
+返回的 JSON 应包含 `api_domain`（`host`）和 `https_port`（`port`）。
+更多信息请查阅 [API 文档](https://dev.freebox.fr/sdk/os/)。
 
 {% tip %}
 
-The `host` (ex: xxxxxxxx.fbxos.fr) and `port` given by <http://mafreebox.freebox.fr/api_version> refers to your Freebox public IP address and may not work if your Home Assistant server is located inside your local LAN. For local API access, you can alternatively use `host` = *mafreebox.freebox.fr* and `port` = *443*.
+<http://mafreebox.freebox.fr/api_version> 返回的 `host`（例如：xxxxxxxx.fbxos.fr）和 `port` 指向您的 Freebox 公网 IP 地址，如果您的 Home Assistant 服务器位于本地局域网内，则可能无法使用。对于本地 API 访问，您可以改用 `host` = *mafreebox.freebox.fr* 和 `port` = *443*。
 
 {% endtip %}
 
-### Initial setup
+### 初始设置
 
 {% important %}
 
-You must have set a password for your Freebox router web administration page. Enable the option "Permettre les nouvelles demandes d'associations" and check that the option "Accès à distance sécurisé à Freebox OS" is active in "Gestion des ports" > "Connexions entrantes".
+您必须已为 Freebox 路由器的网页管理页面设置密码。启用“Permettre les nouvelles demandes d'associations”选项，并在“Gestion des ports” > “Connexions entrantes”中确认“Accès à distance sécurisé à Freebox OS”选项已激活。
 
 {% endimportant %}
 
-The first time Home Assistant will connect to your Freebox, you will need to authorize it by pressing the right arrow on the facade of the Freebox when prompted to do so.
+Home Assistant 首次连接您的 Freebox 时，您需要在提示时按下 Freebox 正面的右箭头键进行授权。
 
-To make the Wi-Fi switch and the reboot button work, you need to add the "Modification des réglages de la Freebox" permission to the Home Assistant application in "Paramètres de la Freebox" > "Gestion des accès" > "Applications".
+要使 Wi-Fi 开关和重启按钮正常工作，您需要在“Paramètres de la Freebox” > “Gestion des accès” > “Applications”中为 Home Assistant 应用添加“Modification des réglages de la Freebox”权限。
 
-To use cameras from the Freebox Delta, you will have to add "Gestion de l'alarme et maison connectée" permission to Home Assistant application in "Paramètres de la Freebox" > "Gestion des accès" > "Applications".
+要使用 Freebox Delta 的摄像头，您需要在“Paramètres de la Freebox” > “Gestion des accès” > “Applications”中为 Home Assistant 应用添加“Gestion de l'alarme et maison connectée”权限。
 
-### Supported routers
+### 支持的路由器
 
-Only the routers with Freebox OS are supported:
+仅支持运行 Freebox OS 的路由器：
 
-- Freebox V9 also known as Freebox Ultra
-- Freebox V8 also known as Freebox Pop
-- Freebox V7 also known as Freebox Delta
-- Freebox V6 also known as Freebox Revolution
+- Freebox V9，也称为 Freebox Ultra
+- Freebox V8，也称为 Freebox Pop
+- Freebox V7，也称为 Freebox Delta
+- Freebox V6，也称为 Freebox Revolution
 - Freebox mini 4k
 
-## Presence detection
+## 在线状态检测
 
-This platform offers presence detection by keeping track of the devices connected to a [Freebox](https://www.free.fr/freebox/) router.
+此平台通过追踪连接到 [Freebox](https://www.free.fr/freebox/) 路由器的设备来提供在线状态检测。
 
-### Notes
+### 注意事项
 
-Note that the Freebox waits for some time before marking a device as
-inactive, meaning that there will be a small delay (1 or 2 minutes)
-between the time you disconnect a device and the time it will appear
-as "away" in Home Assistant. You should take this into account when specifying
-the `consider_home` parameter.
-On the contrary, the Freebox immediately reports devices newly connected, so
-they should appear as "home" almost instantly, as soon as Home Assistant
-refreshes the devices states.
+请注意，Freebox 会等待一段时间才将设备标记为不活跃，这意味着从您断开设备到它在 Home Assistant 中显示为“离开”之间会有短暂延迟（1 到 2 分钟）。在指定 `consider_home` 参数时应考虑这一点。
+相反，Freebox 会立即报告新连接的设备，因此只要 Home Assistant 刷新设备状态，它们几乎会立即显示为“在家”。
 
-## Buttons
+## 按钮
 
-- **Reboot**
-  - **Description**: Restarts your Freebox router.
+- **重启**
+  - **描述**：重启您的 Freebox 路由器。
 
-## Sensor
+## 传感器
 
-This platform offers you sensors to monitor a Freebox router.
-The monitored metrics are:
-- Internal temperature
-- Upload and download rates (in kB/s)
-- Free partition space of used disks
-- Number of missed calls
-- Link speed of each LAN port, in Mbit/s
-- Receive and transmit rates of each LAN port, in kB/s (disabled by default)
+此平台为您提供监控 Freebox 路由器的传感器。
+监控的指标包括：
+- 内部温度
+- 上传和下载速率（单位为 kB/s）
+- 已使用磁盘的可用分区空间
+- 未接来电数量
+- 每个 LAN 端口的链路速度，单位为 Mbit/s
+- 每个 LAN 端口的接收和发送速率，单位为 kB/s（默认禁用）
 
-## Binary sensor
+## 二进制传感器
 
-The health status of each RAID array can be monitored with a diagnostics binary sensor reflecting the `degraded` state (OK means not degraded, PROBLEM means degraded).
+每个 RAID 阵列的健康状态可以通过一个反映 `degraded` 状态的诊断二进制传感器进行监控（OK 表示未降级，PROBLEM 表示已降级）。
 
-Each LAN port also has a diagnostic link binary sensor. It is `on` when a device is plugged into the port and the link is up.
+每个 LAN 端口还有一个诊断链路二进制传感器。当有设备插入该端口且链路已建立时，它为 `on`。
 
-## Camera
+## 摄像头
 
-Cameras are only available in Freebox V7 (also known as Freebox Delta).
+摄像头仅在 Freebox V7（也称为 Freebox Delta）上可用。
 
-## Binary
-This platform offers you sensors to monitor:
-- motion sensor
-- door opener 
-- plastic cover
+## 二进制传感器
+此平台为您提供监控以下设备的传感器：
+- 运动传感器
+- 开门器
+- 塑料盖
 
-## Alarm control panel
+## 警报控制面板
 
-This integration allows you to view and control the Freebox alarm control panel.
+此集成允许您查看和控制 Freebox 警报控制面板。
 
-## Switch
+## 开关
 
-This platform offers you a switch to toggle the Wi-Fi on or off. This will toggle all Wi-Fi interfaces of the router (all SSID and all bands).
+此平台为您提供一个开关，用于打开或关闭 Wi-Fi。这将切换路由器的所有 Wi-Fi 接口（所有 SSID 和所有频段）。
 
-## Cover
+## 窗帘
 
-This platform allows you to observe and control roller shutters (Somfy RTS and io-homecontrol) paired with the Freebox Delta.
+此平台允许您观察和控制与 Freebox Delta 配对的卷帘（Somfy RTS 和 io-homecontrol）。

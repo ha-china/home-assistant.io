@@ -1,109 +1,109 @@
 ---
-description: Instructions on how to integrate FYTA sensors within Home Assistant.
+description: 如何在 Home Assistant 中集成 FYTA 传感器的说明。
 ha_release: 2024.4
 ha_domain: fyta
 ---
 
-The **FYTA** {% term integration %} uses the open API of [FYTA](https://www.fyta.de) to obtain the data from your plant sensors and integrate these into Home Assistant.
+**FYTA** {% term integration %} 使用 [FYTA](https://www.fyta.de) 的开放 API 获取您的植物传感器数据，并将其集成到 Home Assistant 中。
 
-## Supported devices
+## 支持的设备
 
-The integration should work with any [FYTA Sensor](https://fyta.de/en/pages/fyta-system).
+该集成应适用于任何 [FYTA 传感器](https://fyta.de/en/pages/fyta-system)。
 
-## Prerequisites
+## 前提条件
 
-For the integration to work, you need a [FYTA Sensor](https://fyta.de/en/pages/fyta-system) and a FYTA account.
+要使该集成正常工作，您需要一个 [FYTA 传感器](https://fyta.de/en/pages/fyta-system) 和一个 FYTA 账户。
 
 {% include integrations/config_flow.md %}
 
-To set up the integration you need the following information:
+要设置该集成，您需要以下信息：
 
 {% configuration_basic %}
 Email:
-  description: "The email address used to access the FYTA account."
+  description: "用于访问 FYTA 账户的电子邮箱地址。"
 Password:
-  description: "The password used to access the FYTA account."
+  description: "用于访问 FYTA 账户的密码。"
 {% endconfiguration_basic %}
 
-## Configuration
+## 配置
 
-The integration has no additional configuration options.
+该集成没有其他配置选项。
 
-## Supported functionality
+## 支持的功能
 
-### Binary sensors
+### 二进制传感器
 
-The following binary sensors are currently available per plant:
+目前每株植物提供以下二进制传感器：
 
-- Low battery
-- Light notification
-- Nutrition notification
-- Temperature notification
-- Water notification
-- Productive plant
-- Repotted
-- Sensor update available
+- 电池电量低
+- 光照通知
+- 养分通知
+- 温度通知
+- 水分通知
+- 可食用植物
+- 已换盆
+- 传感器有可用更新
 
-### Image
+### 图像
 
-An image entity for both the generic plant image and the user image is added. You may use those for your dashboard.
+会添加一个图像实体（entity），包含通用植物图片和用户图片。您可以在仪表盘中使用它们。
 
-### Sensors
+### 传感器
 
-The following sensors are currently available per plant:
+目前每株植物提供以下传感器：
 
-| name                  | Unit   | Description   |
+| name                  | 单位   | 描述   |
 |-----------------------|--------|:-------------------------------------------|
-| scientific_name       |        | Scientific name of the plant               |
-| plant_status          |        | FYTA-Status (cf. scale below)              |
-| temperature_status    |        | FYTA-Status (cf. scale below)              |
-| light_status          |        | FYTA-Status (cf. scale below)              |
-| moisture_status       |        | FYTA-Status (cf. scale below)              |
-| nutrients_status      |        | FYTA-Status (cf. scale below)              |
-| salinity_status       |        | FYTA-Status (cf. scale below)              |
-| temperature           | °C     | Temperature measured by sensor             |
-| last_update           | date   | Date when the sensor last sent an update to the FYTA hub |
-| light                 | μmol/h | Light measured by sensor (hourly photosynthetically active radiation PAR)|
-| moisture              | %      | Moisture measured by sensor                |
-| salinity              | mS/cm  | Salinity measured by sensor (measured as conductivity)|
-| fertilise_last        | date   | Date when plant has last been fertilized   |
-| fertilise_next        | date   | Date when plant should be fertilized       |
-| battery_level         | %      | Battery level of the sensor                |
+| scientific_name       |        | 植物的学名               |
+| plant_status          |        | FYTA 状态（参见下方量表）              |
+| temperature_status    |        | FYTA 状态（参见下方量表）              |
+| light_status          |        | FYTA 状态（参见下方量表）              |
+| moisture_status       |        | FYTA 状态（参见下方量表）              |
+| nutrients_status      |        | FYTA 状态（参见下方量表）              |
+| salinity_status       |        | FYTA 状态（参见下方量表）              |
+| temperature           | °C     | 传感器测量的温度             |
+| last_update           | 日期   | 传感器上次向 FYTA hub 发送更新的日期 |
+| light                 | μmol/h | 传感器测量的光照（每小时光合有效辐射 PAR）|
+| moisture              | %      | 传感器测量的湿度                |
+| salinity              | mS/cm  | 传感器测量的盐度（以电导率测量）|
+| fertilise_last        | 日期   | 植物上次施肥的日期   |
+| fertilise_next        | 日期   | 植物下次应施肥的日期       |
+| battery_level         | %      | 传感器的电池电量                |
 
-The plant status may have one of the following states:
+植物状态可能是以下状态之一：
 
-- Plant deleted
-- Plant good status
-- Plant bad status
-- Plant no sensor
+- 植物已删除
+- 植物状态良好
+- 植物状态不佳
+- 植物无传感器
 
-For plant measurements, the following status scale is applied:
+对于植物测量数据，采用以下状态量表：
 
-- No Data
-- Too Low
-- Low
-- Perfect
-- High
-- Too High
+- 无数据
+- 过低
+- 偏低
+- 完美
+- 偏高
+- 过高
 
-For the measurement sensors (light, moisture, salinity, and temperature), the maximal/minimal values that define the ranges of what is considered acceptable and good for the plant are saved as an extra attribute of the sensor. For example: Below 10 it's too cold, that could be the minimum acceptable. 15 could be the minimum of the good range. Between 15 and 30 is perfect. 30 would be maximum good and 35 would be the maximum acceptable. Above 35 it's too hot. These values can be used for automations or visualizations on the dashboard.
+对于测量传感器（光照、湿度、盐度和温度），定义植物可接受范围和良好范围的最大值/最小值会作为传感器的额外属性保存。例如：低于 10 则太冷，这可能是最低可接受值。15 可能是良好范围的下限。15 到 30 之间为完美。30 是良好范围的上限，35 是最高可接受值。高于 35 则太热。这些值可用于自动化或在仪表盘上进行可视化。
 
-## Data updates
+## 数据更新
 
-The integration fetches data from the device every 4 minutes.
+该集成每 4 分钟从设备获取一次数据。
 
-## Actions
+## 动作
 
-The integration provides no additional actions.
+该集成不提供其他动作。
 
-## Known limitations
+## 已知限制
 
-The integration provides the data exposed by means of the plant API. The light measurement as current daily light integral (DLI) is not yet available (currently only the PAR value is provided).
+该集成提供植物 API 公开的数据。目前尚无法以当前每日光照积分（DLI）的形式提供光照测量（目前仅提供 PAR 值）。
 
-To be able to access your plant data over the API, you need a [FYTA hub](https://fyta.de/collections/all/products/single-hub) that uploads the data from the Beam sensor to the FYTA server. Alternatively, the mobile app can serve as a gateway to upload the data from the Beam to the server. No direct connection to the FYTA Beam is supported (as the Beam only provides raw data, that needs to be processed on the FYTA server).
+要通过 API 访问您的植物数据，您需要一个 [FYTA hub](https://fyta.de/collections/all/products/single-hub)，将 Beam 传感器的数据上传到 FYTA 服务器。或者，移动应用也可以作为网关，将 Beam 的数据上传到服务器。不支持与 FYTA Beam 的直接连接（因为 Beam 仅提供原始数据，需要在 FYTA 服务器上进行处理）。
 
-## Removing the integration
+## 移除集成
 
-For this integration the general process to remove integrations applies:
+此集成适用移除集成的一般流程：
 
 {% include integrations/remove_device_service.md %}

@@ -1,34 +1,34 @@
 ---
-title: "Toggle input boolean"
+title: "切换输入布尔值"
 action: input_boolean.toggle
 domain: input_boolean
-description: "Toggles an input boolean between on and off."
+description: "在开和关之间切换输入布尔值。"
 related_actions:
   - input_boolean.turn_on
   - input_boolean.turn_off
 ---
 
-Use this action to toggle one or more input booleans. If the input boolean is on, it turns off, and if it is off, it turns on. An input boolean is a toggle helper you can use in automations and scripts.
+使用此动作切换一个或多个输入布尔值。如果输入布尔值处于开启状态，则会将其关闭；如果处于关闭状态，则会将其开启。输入布尔值是一种切换辅助元素（helper），可用于自动化和脚本中。
 
 {% include actions/ui_header.md %}
 
-To toggle an input boolean from an automation or a script:
+要从自动化或脚本中切换输入布尔值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input boolean you want to toggle.
-6. From the actions shown for that target, under **Input boolean**, select **Toggle input boolean**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要切换的输入布尔值。
+6. 在该目标显示的动作中，在 **Input boolean** 下，选择 **Toggle input boolean**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_boolean.toggle`. A basic example looks like this:
+在 YAML 中，此动作写作 `input_boolean.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,13 +37,13 @@ action: |
     entity_id: input_boolean.guest_mode
 {% endexample %}
 
-This toggles the `input_boolean.guest_mode` helper.
+这将切换 `input_boolean.guest_mode` 辅助元素。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- Toggling is handy for a single button or remote key that should switch a behavior on and off with each press.
+- 切换功能非常适合单个按钮或遥控器按键，每次按下时切换某种行为的开与关。
 
 {% include actions/try_it.md %}
 

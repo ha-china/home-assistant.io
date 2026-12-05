@@ -1,61 +1,61 @@
 ---
-title: "Create event in Google Calendar"
+title: "在 Google 日历中创建活动"
 action: google.create_event
 domain: google
-description: "Adds a new event to a calendar in Google Calendar."
+description: "向 Google 日历中的日历添加新活动。"
 related_actions:
   - calendar.create_event
   - calendar.get_events
 ---
 
-Use this action to add a new event to one of your calendars in Google Calendar, for example to block out time or record that something happened.
+使用此操作向您在 Google 日历中的某个日历添加新活动，例如用于预留时间或记录某件事已经发生。
 
-This action is only available when you have granted Home Assistant read-write access to your calendars in the integration options. With read-only access, you cannot create events.
+仅当您在集成选项中授予 Home Assistant 对日历的读写权限时，此操作才可用。如果只有只读权限，则无法创建活动。
 
 {% include actions/ui_header.md %}
 
-To create a Google Calendar event from an automation or a script:
+要从自动化或脚本中创建 Google 日历活动：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the calendar you want to add the event to.
-6. From the actions shown for that target, under **Google Calendar**, select **Create event in Google Calendar**.
-7. Set the **Summary** and the start and end of the event.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要添加活动的日历。
+6. 在该目标显示的动作中，在 **Google Calendar** 下，选择 **Create event in Google Calendar**。
+7. 设置 **Summary** 以及活动的开始和结束时间。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Summary:
-  description: The title of the event.
+  description: 活动的标题。
 Description:
-  description: A longer description of the event than the summary provides.
+  description: 比摘要更详细的活动描述。
   required: false
 Start time:
-  description: The date and time the event should start.
+  description: 活动应开始的日期和时间。
   required: false
 End time:
-  description: The date and time the event should end.
+  description: 活动应结束的日期和时间。
   required: false
 Start date:
-  description: The date an all-day event should start.
+  description: 全天活动应开始的日期。
   required: false
 End date:
-  description: The date an all-day event should end.
+  description: 全天活动应结束的日期。
   required: false
 In:
-  description: Create the event a number of days or weeks from now.
+  description: 从现在起若干天或若干周后创建活动。
   required: false
 Location:
-  description: The location of the event.
+  description: 活动的地点。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `google.create_event`. A basic example looks like this:
+在 YAML 中，此操作引用为 `google.create_event`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -69,68 +69,68 @@ action: |
     location: "Bowling center"
 {% endexample %}
 
-This adds a Bowling night event to `calendar.personal`.
+这会向 `calendar.personal` 添加一个 Bowling night 活动。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 summary:
-  description: The title of the event.
+  description: 活动的标题。
   required: true
   type: string
 description:
-  description: A longer description of the event than the summary provides.
+  description: 比摘要更详细的活动描述。
   required: false
   type: string
 start_date_time:
-  description: The date and time the event should start, such as 2024-03-10 20:00:00.
+  description: 活动应开始的日期和时间，例如 2024-03-10 20:00:00。
   required: false
   type: string
 end_date_time:
-  description: The date and time the event should end, such as 2024-03-10 23:00:00.
+  description: 活动应结束的日期和时间，例如 2024-03-10 23:00:00。
   required: false
   type: string
 start_date:
-  description: The date an all-day event should start, such as 2024-03-10.
+  description: 全天活动应开始的日期，例如 2024-03-10。
   required: false
   type: string
 end_date:
-  description: The date an all-day event should end, such as 2024-03-11.
+  description: 全天活动应结束的日期，例如 2024-03-11。
   required: false
   type: string
 in:
-  description: "Create the event a number of days or weeks from now, such as days: 2 or weeks: 2."
+  description: "从现在起若干天或若干周后创建活动，例如 days: 2 或 weeks: 2。"
   required: false
   type: map
 location:
-  description: The location of the event.
+  description: 活动的地点。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="calendar" %}
 
-## Good to know
+## 须知
 
-- This action only works when you have given Home Assistant read-write access to your calendars in the integration options.
-- Set the timing of the event in one of three ways: a start and end time, a start and end date for an all-day event, or `in` to create it a number of days or weeks from now.
+- 仅当您在集成选项中授予 Home Assistant 对日历的读写权限时，此操作才有效。
+- 通过以下三种方式之一设置活动的时间：开始和结束时间、全天活动的开始和结束日期，或使用 `in` 从现在起若干天或若干周后创建活动。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: log when the washing machine finishes
+### 自动化：记录洗衣机完成时间
 
-When the washing machine finishes, record it on a calendar so you have a history of when laundry was done.
+当洗衣机完成时，将其记录到日历上，以便您拥有洗衣时间的历史记录。
 
-- **Trigger**: State changed
-  - **Entity**: Washing machine status sensor
-  - **To**: Idle
-- **Action**: Google Calendar: Create event in Google Calendar
-  - **Target**: Home log
-  - **Summary**: `Laundry finished`
-  - **Start time**: `2024-03-10 18:00:00`
-  - **End time**: `2024-03-10 18:01:00`
+- **触发器**：状态改变
+  - **实体**：洗衣机状态传感器
+  - **到**：Idle
+- **动作**：Google Calendar: Create event in Google Calendar
+  - **目标**：Home log
+  - **Summary**：`Laundry finished`
+  - **开始时间**：`2024-03-10 18:00:00`
+  - **结束时间**：`2024-03-10 18:01:00`
 
 {% details "Show example YAML" %}
 

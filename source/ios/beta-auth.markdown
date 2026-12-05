@@ -1,6 +1,6 @@
 ---
-title: "Home Assistant iOS beta authentication"
-description: "Landing page for Home Assistant iOS beta app."
+title: "Home Assistant iOS beta 身份验证"
+description: "Home Assistant iOS beta 应用的落地页。"
 ---
 
 <link rel='redirect_uri' href='homeassistant-beta://auth-callback'>

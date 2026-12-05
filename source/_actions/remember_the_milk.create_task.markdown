@@ -1,28 +1,28 @@
 ---
-title: "Create task"
+title: "创建任务"
 action: remember_the_milk.my_rtm_username_create_task
 domain: remember_the_milk
-description: "Creates or updates a task in Remember The Milk."
+description: "在 Remember The Milk 中创建或更新任务。"
 ---
 
-Use this action to create a task in Remember The Milk. If you provide an ID and a task with that ID already exists, the existing task is updated instead.
+使用此动作在 Remember The Milk 中创建任务。如果您提供了 ID 且该 ID 的任务已存在，则会更新现有任务。
 
 {% include actions/ui_header.md %}
 
-To create a Remember The Milk task from an automation or a script:
+要从自动化或脚本中创建 Remember The Milk 任务：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Remember The Milk: `<your_rtm_username>_create_task`**.
-6. In the top right, select **Menu** ({% icon "mdi:dots-vertical" %}) > **Edit in YAML**.
-7. Enter this action's YAML, following [Using this action in YAML](/actions/remember_the_milk.create_task/#using-this-action-in-yaml).
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Remember The Milk: `<your_rtm_username>_create_task`**。
+6. 在右上角，选择 **菜单** ({% icon "mdi:dots-vertical" %}) > **在 YAML 中编辑**。
+7. 按照[在 YAML 中使用此动作](/actions/remember_the_milk.create_task/#using-this-action-in-yaml)输入此动作的 YAML。
+8. 选择 **保存**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, this action uses your Remember The Milk account name in the action name. If your username is `my_rtm_username`, refer to this action as `remember_the_milk.my_rtm_username_create_task`:
+在 YAML 中，此动作会在动作名称中使用您的 Remember The Milk 账户名。如果您的用户名是 `my_rtm_username`，则此动作应写为 `remember_the_milk.my_rtm_username_create_task`：
 
 {% example %}
 action: |
@@ -32,9 +32,9 @@ action: |
     id: water_plants
 {% endexample %}
 
-This creates or updates the task with the ID `water_plants`.
+这将创建或更新 ID 为 `water_plants` 的任务。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
@@ -47,14 +47,14 @@ id:
   type: string
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标。
 
-## Good to know
+## 了解更多
 
-- Replace `my_rtm_username` in the YAML example with the username you configured for Remember The Milk.
-- If you do not set an ID, each action run creates a new task.
-- Smart syntax is not supported when updating tasks. If the ID already exists, smart syntax commands are ignored and become normal text in the task name.
-- Use the same ID with [Complete task](/actions/remember_the_milk.complete_task/) to complete the task later.
+- 将 YAML 示例中的 `my_rtm_username` 替换为您为 Remember The Milk 配置的用户名。
+- 如果未设置 ID，则每次运行动作都会创建一个新任务。
+- 更新任务时不支持智能语法。如果 ID 已存在，智能语法命令将被忽略，并成为任务名称中的普通文本。
+- 稍后可使用相同 ID 配合[完成任务](/actions/remember_the_milk.complete_task/)来完成该任务。
 
 {% include actions/stuck.md %}
 

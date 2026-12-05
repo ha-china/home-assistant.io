@@ -1,19 +1,18 @@
 blueprint:
-  name: Turn off a Midea climate device when a window or door opens
+  name: 门窗打开时关闭 Midea 空调设备
   description: >
-    Turn off a Midea air conditioner or heat pump when a window or door is
-    opened, and turn it back on once everything is closed again. This avoids
-    heating or cooling a room that is being aired out.
+    当门窗打开时关闭 Midea 空调或热泵，待所有门窗关闭后再重新开启。
+    这样可以避免对正在通风的房间进行制热或制冷。
   domain: automation
   author: chemelli74
   homeassistant:
     min_version: 2026.8.0
   input:
     opening_sensor:
-      name: Window or door sensor
+      name: 门窗传感器
       description: >
-        The binary sensor that reports whether the window or door is open. You
-        can also select a binary sensor group that combines several openings.
+        用于报告门窗是否打开的二进制传感器。您也可以选择一个组合了多个门窗的
+        二进制传感器组。
       selector:
         entity:
           filter:
@@ -22,18 +21,17 @@ blueprint:
             - domain: binary_sensor
               device_class: door
     climate_target:
-      name: Midea climate device
-      description: The Midea climate entity to control.
+      name: Midea 空调设备
+      description: 要控制的 Midea 空调实体。
       selector:
         entity:
           filter:
             - integration: midea
               domain: climate
     open_delay:
-      name: Open delay
+      name: 打开延迟
       description: >
-        How long the window or door must stay open before the climate device
-        is turned off.
+        门窗保持打开多长时间后关闭空调设备。
       default: 30
       selector:
         number:
@@ -42,10 +40,9 @@ blueprint:
           unit_of_measurement: seconds
           mode: box
     close_delay:
-      name: Close delay
+      name: 关闭延迟
       description: >
-        How long the window or door must stay closed before the climate device
-        is turned back on.
+        门窗保持关闭多长时间后重新开启空调设备。
       default: 15
       selector:
         number:

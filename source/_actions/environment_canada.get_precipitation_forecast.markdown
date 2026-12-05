@@ -1,55 +1,55 @@
 ---
-title: "Get precipitation forecast"
+title: "获取降水预报"
 action: environment_canada.get_precipitation_forecast
 domain: environment_canada
 response: required
-description: "Retrieves the precipitation forecast series for an Environment Canada location."
+description: "检索某个 Environment Canada 位置的降水预报序列。"
 related_actions:
   - environment_canada.get_alerts
   - environment_canada.get_forecasts
   - environment_canada.set_radar_type
 ---
 
-Use this action to retrieve the precipitation forecast series for one of your Environment Canada locations: a short-interval series covering the recent past and the next hour or so, and an hourly series covering up to the next two days. The result is intended for building your own precipitation chart, for example with a template sensor or a custom card.
+使用此动作获取你的某个 Environment Canada 位置的降水预报序列：一个覆盖近期过去和未来一小时左右的短间隔序列，以及一个覆盖未来最多两天的逐小时序列。结果用于构建你自己的降水图表，例如通过模板传感器或自定义卡片。
 
 {% include actions/ui_header.md %}
 
-To get the precipitation forecast from an automation or a script:
+要从自动化或脚本获取降水预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Environment Canada: Get precipitation forecast**.
-6. Select the **Environment Canada service** to get the precipitation forecast for, and set any of the options you need.
-7. In the **Response variable** field, enter a name to store the data in, such as `precipitation`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Environment Canada：获取降水预报**。
+6. 选择要获取降水预报的 **Environment Canada 服务**，并设置你需要的任何选项。
+7. 在 **响应变量** 字段中，输入一个用于存储数据的名称，例如 `precipitation`。
+8. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Environment Canada service:
-  description: The Environment Canada location to get the precipitation forecast for.
+Environment Canada 服务：
+  description: 要获取降水预报的 Environment Canada 位置。
   required: true
-Precipitation type:
-  description: Which precipitation type to report. One of auto, rain, or snow. Defaults to auto, which detects the type from radar.
+降水类型：
+  description: 要报告的降水类型。为 auto、rain 或 snow 之一。默认为 auto，它会从雷达检测类型。
   required: false
-Past minutes:
-  description: How far back the short-interval series reaches, in minutes, from 0 to 180. Defaults to 60.
+过去分钟数：
+  description: 短间隔序列向前追溯多远（分钟），从 0 到 180。默认为 60。
   required: false
-Future minutes:
-  description: How far ahead the short-interval series reaches, in minutes, from 0 to 72. Defaults to 72.
+未来分钟数：
+  description: 短间隔序列向前延伸多远（分钟），从 0 到 72。默认为 72。
   required: false
-Hourly hours:
-  description: Length of the hourly series, in hours, from 0 to 48. Zero disables the hourly series. Defaults to 24.
+逐小时序列小时数：
+  description: 逐小时序列的长度（小时），从 0 到 48。零会禁用逐小时序列。默认为 24。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `environment_canada.get_precipitation_forecast`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作称为 `environment_canada.get_precipitation_forecast`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -59,53 +59,51 @@ action: |
   response_variable: precipitation
 {% endexample %}
 
-This stores the precipitation forecast series for the selected location in `precipitation`.
+这会将所选位置的降水预报序列存储在 `precipitation` 中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Environment Canada location to get the precipitation forecast for.
+    要获取降水预报的 Environment Canada 位置。
   required: true
   type: string
 precip_type:
   description: >
-    Which precipitation type to report. One of auto, rain, or snow. Defaults
-    to auto, which detects the type from radar.
+    要报告的降水类型。为 auto、rain 或 snow 之一。默认为 auto，
+    它会从雷达检测类型。
   required: false
   type: string
 past_minutes:
   description: >
-    How far back the short-interval series reaches, in minutes, from 0 to
-    180. Defaults to 60.
+    短间隔序列向前追溯多远（分钟），从 0 到 180。默认为 60。
   required: false
   type: integer
 future_minutes:
   description: >
-    How far ahead the short-interval series reaches, in minutes, from 0 to
-    72. Defaults to 72.
+    短间隔序列向前延伸多远（分钟），从 0 到 72。默认为 72。
   required: false
   type: integer
 hourly_hours:
   description: >
-    Length of the hourly series, in hours, from 0 to 48. Zero disables the
-    hourly series. Defaults to 24.
+    逐小时序列的长度（小时），从 0 到 48。零会禁用逐小时序列。
+    默认为 24。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response has three keys:
+响应包含三个键：
 
-- `nowcast`: A short-interval precipitation rate series, combining recent observed radar with roughly the next hour of radar extrapolation.
-- `hourly`: An hourly precipitation amount, probability, and type series, covering up to the next two days.
-- `metadata`: Attribution and reference information for the series, such as the timestamp of the most recent radar observation.
+- `nowcast`：一个短间隔降水率序列，将近期的雷达观测与接下来约一小时的雷达外推相结合。
+- `hourly`：一个逐小时降水量、概率和类型序列，覆盖未来最多两天。
+- `metadata`：该序列的归属和参考信息，例如最近一次雷达观测的时间戳。
 
-Each `nowcast` entry has a `timestamp` field along with fields such as `rate`, `unit`, `precip_type`, and `forecast`, which is `true` for an extrapolated entry and `false` for an observed one. Each `hourly` entry has a `timestamp` field along with fields such as `amount`, `probability`, `conditional_amount`, `expected_amount`, and `precip_type`.
+每个 `nowcast` 条目都有一个 `timestamp` 字段，以及诸如 `rate`、`unit`、`precip_type` 和 `forecast` 等字段；对于外推条目，`forecast` 为 `true`，对于观测条目则为 `false`。每个 `hourly` 条目都有一个 `timestamp` 字段，以及诸如 `amount`、`probability`、`conditional_amount`、`expected_amount` 和 `precip_type` 等字段。
 
 ```yaml
 nowcast:
@@ -126,27 +124,27 @@ metadata:
   timestamp: "2024-01-01T12:00:00+00:00"
 ```
 
-## Good to know
+## 注意事项
 
-- Unlike the weather and radar camera entities in this integration, this action is not backed by a coordinator: each call queries Environment Canada directly, so the response reflects the latest available radar and model data at the time of the call.
-- Repeated calls with the same location and options within a few minutes can reuse a very recent result instead of triggering a new query.
+- 与本集成中的天气和雷达摄像头实体不同，此动作没有协调器作为后端：每次调用都会直接查询 Environment Canada，因此响应反映调用时最新可用的雷达和模型数据。
+- 在几分钟内使用相同位置和选项重复调用时，可以复用非常近期的结果，而不会触发新的查询。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: notify about rain in the next hour
+### 自动化：通知未来一小时的降雨
 
-This automation checks the short-interval series every 10 minutes and, if any of the next hour's rates are above zero, notifies you with the upcoming rates so you know rain is about to start without checking the app.
+此自动化每 10 分钟检查一次短间隔序列，如果接下来一小时内有任何降水率大于零，就通过即将到来的降水率通知你，这样你无需查看应用就能知道即将开始下雨。
 
-- **Trigger**: Time pattern (every 10 minutes)
-- **Action**: Environment Canada: Get precipitation forecast
-  - **Precipitation type**: Rain
-  - **Past minutes**: 0
-  - **Future minutes**: 60
-- **Condition**: Template
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间模式（每 10 分钟）
+- **动作**：Environment Canada：获取降水预报
+  - **降水类型**：雨（rain）
+  - **过去分钟数**：0
+  - **未来分钟数**：60
+- **条件**：模板
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for notifying about rain in the next hour" %}
 
@@ -179,15 +177,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: notify about precipitation in the next 24 hours
+### 自动化：通知未来 24 小时内的降水
 
-This automation runs every evening, retrieves the hourly series, and notifies you with the total expected amount, so you can plan for the next day.
+此自动化每天晚上运行，获取逐小时序列，并通知你预期的总量，以便你为第二天做计划。
 
-- **Trigger**: Time (21:00)
-- **Action**: Environment Canada: Get precipitation forecast
-  - **Environment Canada service**: `YOUR_CONFIG_ENTRY_ID`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：时间（21:00）
+- **动作**：Environment Canada：获取降水预报
+  - **Environment Canada 服务**：`YOUR_CONFIG_ENTRY_ID`
+- **动作**：发送通知消息
+  - **目标**：我的设备（`notify.my_device`）
 
 {% details "YAML example for notifying about precipitation in the next 24 hours" %}
 

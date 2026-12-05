@@ -1,41 +1,41 @@
 ---
-title: "Remove group"
+title: "移除分组"
 action: group.remove
 domain: group
-description: "Removes an old-style group."
+description: "移除一个旧式分组。"
 related_actions:
   - group.set
   - group.reload
 ---
 
-Use this action to remove an old-style group you created with the [Set group](/actions/group.set/) action. You identify the group by its object ID.
+使用此动作可移除通过 [设置分组](/actions/group.set/) 动作创建的旧式分组。你需要通过其对象 ID 来指定该分组。
 
-This action only works with old-style groups. It cannot be used with the new-style groups you create in the UI.
+此动作仅适用于旧式分组。它不能用于你在界面中创建的新式分组。
 
 {% include actions/ui_header.md %}
 
-To remove a group from an automation or a script:
+要从自动化或脚本中移除分组：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Group: Remove group**.
-6. Enter the **Object ID** of the group you want to remove.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **分组：移除分组**。
+6. 输入你要移除的分组的 **对象 ID**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Object ID:
-  description: The object ID of the group to remove. It is used as part of the entity ID, in the format `group.object_id`.
+  description: 要移除的分组的对象 ID。它会作为实体 ID 的一部分使用，格式为 `group.object_id`。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `group.remove`. A basic example looks like this:
+在 YAML 中，将此动作称为 `group.remove`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -44,20 +44,20 @@ action: |
     object_id: my_group
 {% endexample %}
 
-This removes the group `group.my_group`.
+这会移除分组 `group.my_group`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 object_id:
-  description: The object ID of the group to remove. It is used as part of the entity ID, in the format `group.object_id`.
+  description: 要移除的分组的对象 ID。它会作为实体 ID 的一部分使用，格式为 `group.object_id`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- This action only removes groups created with the [Set group](/actions/group.set/) action. It does not remove groups defined in your YAML configuration.
+- 此动作仅移除通过 [设置分组](/actions/group.set/) 动作创建的分组。它不会移除你在 YAML 配置中定义的分组。
 
 {% include actions/try_it.md %}
 

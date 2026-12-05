@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Comelit SimpleHome home automation devices into Home Assistant.
+description: 关于如何将 Comelit SimpleHome 智能家居设备集成到 Home Assistant 的说明。
 ha_release: '2023.9'
 ha_domain: comelit
 ---
 
-The **Comelit SimpleHome** {% term integration %} allows you to control your [Comelit home automation devices](https://comelitgroup.it/installatore/offerta/home-building-automation/).
+**Comelit SimpleHome** {% term integration 集成 %} 允许您控制您的 [Comelit 智能家居设备](https://comelitgroup.it/installatore/offerta/home-building-automation/)。
 
-The integration provides information on connected devices and enables control of the alarm system.
+该集成提供已连接设备的信息，并支持控制报警系统。
 
-## Supported devices
+## 支持的设备
 
-There is support for the following devices within Home Assistant:
+Home Assistant 支持以下设备：
 
 - **Comelit Serial Bridge**
 - **Comelit VEDO System**
@@ -19,40 +19,40 @@ There is support for the following devices within Home Assistant:
 
 {% configuration_basic %}
   host:
-    description: The IP address of the Comelit SmartHome device.
+    description: Comelit SmartHome 设备的 IP 地址。
   port:
-    description: The TCP port of the Comelit SmartHome device. The default is port 80 (standard for HTTP).
+    description: Comelit SmartHome 设备的 TCP 端口。默认端口为 80（HTTP 标准端口）。
   pin:
-    description: The PIN of the Comelit SmartHome device.
+    description: Comelit SmartHome 设备的 PIN 码。
   type:
-    description: The type of Comelit SmartHome device.
+    description: Comelit SmartHome 设备的类型。
     keys:
       bridge:
-        description: Comelit Serial Bridge.
+        description: Comelit Serial Bridge。
       vedo:
-        description: Comelit VEDO System.
+        description: Comelit VEDO System。
 {% endconfiguration_basic %}
 
-## Configuration options
+## 配置选项
 
 {% include integrations/option_flow.md %}
 
-The device does not report how long a cover takes to fully open or close, so Home Assistant estimates its position based on the elapsed time since it started moving. You can set this travel time individually for each cover, since it depends on the type of cover, for example, a window opens and closes faster than a door-height shutter.
+设备不会报告卷帘（cover）完全打开或关闭所需的时间，因此 Home Assistant 会根据其开始移动后经过的时间来估算其位置。您可以为每个卷帘单独设置此运行时间，因为它取决于卷帘的类型，例如，窗户比门高的卷帘门开合得更快。
 
-1. Select the cover you want to configure.
-2. Enter the estimated time it takes for the cover to fully open or close.
-3. Select **Submit** to save the changes.
+1. 选择您要配置的卷帘。
+2. 输入卷帘完全打开或关闭所需的预计时间。
+3. 选择 **提交** 以保存更改。
 
 {% configuration_basic %}
 Cover:
-  description: The cover {% term entity %} to set the travel time for.
+  description: 要设置运行时间的卷帘 {% term entity 实体 %}。
 Travel time:
-  description: The estimated time, in seconds, for the cover to fully open or close. Enter a value between 1 and 120 seconds. The default is 25 seconds.
+  description: 卷帘完全打开或关闭所需的预计时间（以秒为单位）。请输入 1 到 120 秒之间的值。默认为 25 秒。
 {% endconfiguration_basic %}
 
-## Examples
+## 示例
 
-### Automation: Activate the alarm when you leave home
+### 自动化：离开家时启动报警
 
 ```yaml
 automation:
@@ -70,7 +70,7 @@ automation:
         code: "12345"
 ```
 
-### Automation: Close the covers at sunset if you are not at home
+### 自动化：日落时如果不在家则关闭卷帘
 
 ```yaml
 automation:
@@ -90,65 +90,65 @@ automation:
     action: cover.close_cover
 ```
 
-## Data updates
+## 数据更新
 
-This integration {% term polling polls %} data from the device every 5 seconds by default.
+此集成默认每 5 秒 {% term polling 轮询 %} 一次设备数据。
 
-## Supported functionality
+## 支持的功能
 
-The **Comelit SimpleHome** {% term integration %} provides the following entities:
+**Comelit SimpleHome** {% term integration 集成 %} 提供以下实体：
 
 ### Comelit Serial Bridge
 
-- Climate
-- Cover - open, close, stop, and set position
-- Dehumidifier
-- Humidifier
-- Light
-- Sensor - power consumption
-- Switch - irrigation and sockets (other)
+- 空调（Climate）
+- 卷帘（Cover）- 打开、关闭、停止和设置位置
+- 除湿器
+- 加湿器
+- 灯
+- 传感器 - 功耗
+- 开关 - 灌溉和插座（其他）
 
 ### Comelit VEDO System
 
-- Alarm control panel - per area
-- Binary sensor - per zone presence detection
-- Sensor - per zone status
+- 报警控制面板 - 按区域
+- 二进制传感器 - 按防区存在检测
+- 传感器 - 按防区状态
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the device
+### 无法设置设备
 
-#### Symptom: "Cannot connect"
+#### 症状：“无法连接”
 
-When trying to set up the integration, the form shows the message "Cannot connect".
+在尝试设置集成时，表单显示“无法连接”消息。
 
-##### Description
+##### 描述
 
-This means that the IP address or the port specified is wrong.
+这意味着指定的 IP 地址或端口有误。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, verify the device’s IP address and port by navigating to them in a web browser.
+要解决此问题，请在网页浏览器中访问设备的 IP 地址和端口进行验证。
 
-### Can’t update data
+### 无法更新数据
 
-#### Symptom: Device storage error
+#### 症状：设备存储错误
 
-During data refresh, the device may fail to provide the expected data and logs the error above.
-In most cases, the device web UI shows some or all pages as blank.
+在刷新数据期间，设备可能无法提供预期的数据，并记录上述错误。
+在大多数情况下，设备的 Web 界面会显示部分或全部页面为空白。
 
-##### Description
+##### 描述
 
-This usually indicates that the SD card is failing and can no longer be read reliably.
-One of the most commonly affected files is `DATA\BPAGES.BIN`.
+这通常表明 SD 卡出现故障，无法再可靠地读取。
+最常受影响的文件之一是 `DATA\BPAGES.BIN`。
 
-##### Resolution
+##### 解决方法
 
-To resolve this issue, replace the SD card.
-If a backup is not available, restore the configuration and firmware using [Comelit SimpleProg](https://pro.comelitgroup.com/it-it/downloads/domotica/software-3/simpleprog).
+要解决此问题，请更换 SD 卡。
+如果没有可用的备份，请使用 [Comelit SimpleProg](https://pro.comelitgroup.com/it-it/downloads/domotica/software-3/simpleprog) 恢复配置和固件。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

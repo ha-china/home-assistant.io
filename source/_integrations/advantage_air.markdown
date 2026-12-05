@@ -1,72 +1,72 @@
 ---
-description: Instructions on how to integrate Advantage Air A/C controller into Home Assistant.
+description: 将 Advantage Air 空调控制器集成到 Home Assistant 的说明。
 ha_release: 0.117
 ha_domain: advantage_air
 ---
 
-The **Advantage Air** {% term integration %} allows you to control [Advantage Air](https://www.advantageair.com.au/) Air Conditioning controllers into Home Assistant.
+**Advantage Air** {% term integration %} 允许您在 Home Assistant 中控制 [Advantage Air](https://www.advantageair.com.au/) 空调控制器。
 
-## Prerequisites
+## 先决条件
 
-The wall-mounted Android tablet running the [MyPlace](https://play.google.com/store/apps/details?id=com.air.advantage.myair5), [e-zone](https://play.google.com/store/apps/details?id=com.air.advantage.ezone), or [zone10e](https://play.google.com/store/apps/details?id=com.air.advantage.zone10) must have a static IP, which you will enter on the integrations page in Home Assistant.
+运行 [MyPlace](https://play.google.com/store/apps/details?id=com.air.advantage.myair5)、[e-zone](https://play.google.com/store/apps/details?id=com.air.advantage.ezone) 或 [zone10e](https://play.google.com/store/apps/details?id=com.air.advantage.zone10) 的墙挂式 Android 平板电脑必须具有静态 IP，您将在 Home Assistant 的集成页面中输入该 IP。
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
-### Climate
+### 温控
 
-The integration will create a climate entity for each air conditioning system found and for each zone that is temperature-controlled. The main climate entity will have a preset for each [MyComfort](https://www.advantageair.com.au/wp-content/uploads/2019/10/MyComfort.pdf) temperature mode it supports.
+该集成将为找到的每个空调系统以及每个受温度控制的区域创建温控实体。主温控实体将为其支持的每种 [MyComfort](https://www.advantageair.com.au/wp-content/uploads/2019/10/MyComfort.pdf) 温度模式提供一个预设。
 
-- MyZone (default) - Use the MyZone select platform to pick which zone will be used for temperature control. Setting this to "Inactive" will use the return air vent temperature. e-zone systems do not support any MyComfort temperature modes, so will always be in the MyZone preset with MyZone set as "Inactive".
-- MyTemp - Use the main climate entity to change between cool, heat, and off. Use the zone climate entities to set the desired temperature in each zone.
-- MyAuto - Uses the average temperature of all zones for temperature control. When set to the Heat/Cool mode, you can adjust the heating and cooling target temperatures separately, and the MyAir system will automatically switch between heating and cooling as required.
+- MyZone（默认）- 使用 MyZone 选择平台选择将用于温度控制的区域。将其设置为“Inactive”将使用回风口温度。e-zone 系统不支持任何 MyComfort 温度模式，因此将始终处于 MyZone 预设，且 MyZone 设置为“Inactive”。
+- MyTemp - 使用主温控实体在制冷、制热和关闭之间切换。使用区域温控实体设置每个区域的目标温度。
+- MyAuto - 使用所有区域的平均温度进行温度控制。设置为制热/制冷模式时，可以分别调整制热和制冷目标温度，MyAir 系统将根据需要自动在制热和制冷之间切换。
 
-### Cover
+### 遮盖
 
-The integration will create a cover entity for each air conditioning zone that is not temperature controlled, allowing you to adjust the opening level manually from 0% to 100% in 5% increments.
+该集成将为每个不受温度控制的空调区域创建遮盖实体（cover），允许您以 5% 的增量手动将开度从 0% 调整到 100%。
 
-With MyPlace, any blinds and/or garage doors will be created as cover entities.
+使用 MyPlace 时，任何百叶窗和/或车库门都将创建为遮盖实体。
 
-### Sensor
+### 传感器
 
-The integration will create sensor entities for a variety of aspects:
+该集成将为多个方面创建传感器实体：
 
-- The air filter sensor shows if it needs to be replaced.
-- Two sensor entities will be created for the 'time to on' and 'time to off' features. Use the `advantage_air.set_time_to` action to change these.
-- Each zone that is temperature-controlled will have a sensor to show the temperature ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)), and how open the damper is.
-- Each zone with a wireless temperature or motion sensor will have a sensor that reports its wireless RSSI.
+- 空气滤网传感器显示是否需要更换。
+- 将为“time to on”和“time to off”功能创建两个传感器实体。使用 `advantage_air.set_time_to` 动作更改这些设置。
+- 每个受温度控制的区域都将有一个传感器来显示温度（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)），以及风阀的开度。
+- 每个带有无线温度传感器或运动传感器的区域都将有一个报告其无线 RSSI 的传感器。
 
-### Binary sensor
+### 二进制传感器
 
-The integration will create a binary sensor for each zone that has a motion sensor.
+该集成将为每个带有运动传感器的区域创建二进制传感器。
 
-### Switch
+### 开关
 
-The integration will create switch entities to toggle the MyFan/ezFan setting, to toggle air conditioning fresh air mode, and to toggle MySleep$aver, if they are supported by your hardware.
+该集成将创建开关实体，用于切换 MyFan/ezFan 设置、切换空调新风模式，以及切换 MySleep$aver（如果您的硬件支持）。
 
-With MyPlace, any relays will be created as switch entities.
+使用 MyPlace 时，任何继电器都将创建为开关实体。
 
-### Select
+### 选择
 
-The MyZone select entity that allows you to change the zone used for the "MyZone" feature. Set this to "Inactive" to use the return air vent temperature.
+MyZone 选择实体，允许您更改用于“MyZone”功能的区域。将其设置为“Inactive”以使用回风口温度。
 
-### Update
+### 更新
 
-The update platform shows if the controller app requires an update.
+更新平台显示控制器应用是否需要更新。
 
-### Light
+### 灯光
 
-With MyLights or MyPlace, light entities will be created for each light.
+使用 MyLights 或 MyPlace 时，将为每个灯创建灯光实体。
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the wall-mounted tablet every 15 seconds.
+该集成每 15 秒 {% term polling polls %} 一次墙挂式平板电脑。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

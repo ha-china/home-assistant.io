@@ -1,9 +1,9 @@
 ---
-description: Instructions on how to set up the Hardware integration
+description: 如何设置硬件（Hardware）集成的说明
 ha_release: 2022.6
 ha_domain: hardware
 ---
 
-The **Hardware** {% term integration %} provides an API which offers information about certain board types, USB dongles, and resource usage.
+**Hardware** {% term integration %} 提供了一个 API，可提供有关特定板卡类型、USB 加密狗和资源使用情况的信息。
 
-This integration is enabled by default.
+此集成默认启用。

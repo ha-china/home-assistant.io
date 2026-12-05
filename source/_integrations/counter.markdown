@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate counters into Home Assistant.
+description: 如何将计数器集成到 Home Assistant 的说明。
 ha_release: 0.53
 ha_domain: counter
 ---
 
-The **Counter** {% term integration %} lets you track how many times something has happened in Home Assistant.
-Use it when you want to count events over time, like how often a door opens, how many reminders have been sent, or how many times a routine has run.
+**计数器** {% term integration %} 可让你跟踪某件事在 Home Assistant 中发生了多少次。
+当你需要统计一段时间内的事件次数时，例如门打开了多少次、发送了多少条提醒，或某个例程运行了多少次，就可以使用它。
 
-## Configuration
+## 配置
 
-The preferred way to configure counter {% term helpers %} is through the user interface.
-To add one, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} and select **Create helper**.
-Then, select **{% my config_flow_start domain=page.ha_domain title=page.title %}**.
+配置计数器 {% term helpers %} 的首选方式是通过用户界面。
+要添加一个计数器，请转到 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 并选择 **创建辅助元素**。
+然后选择 **{% my config_flow_start domain=page.ha_domain title=page.title %}**。
 
-To add helpers from the user interface, `default_config:` must be present in your {% term "`configuration.yaml`" %} file.
-It is included by default unless you removed it.
-If you removed `default_config:`, add `counter:` to your {% term "`configuration.yaml`" %} file first.
+要从用户界面添加辅助元素，你的 {% term "`configuration.yaml`" %} 文件中必须包含 `default_config:`。
+除非你将其删除，否则它默认已包含在内。
+如果你删除了 `default_config:`，请先在 {% term "`configuration.yaml`" %} 文件中添加 `counter:`。
 
-Counters can also be configured in {% term "`configuration.yaml`" %}:
+计数器也可以在 {% term "`configuration.yaml`" %} 中配置：
 
 ```yaml
 # Example configuration.yaml entry
@@ -29,52 +29,52 @@ counter:
 
 {% configuration %}
 "[alias]":
-  description: Alias for the counter. Multiple entries are allowed. `alias` should be replaced by the user for their actual value.
+  description: 计数器的别名。允许有多个条目。用户应将 `alias` 替换为他们的实际值。
   required: true
   type: map
   keys:
     name:
-      description: Friendly name of the counter.
+      description: 计数器的友好名称。
       required: false
       type: string
     initial:
-      description: Initial value when Home Assistant starts or the counter is reset.
+      description: Home Assistant 启动时或计数器重置时的初始值。
       required: false
       type: integer
       default: 0
     restore:
-      description: Try to restore the last known value when Home Assistant starts.
+      description: 尝试在 Home Assistant 启动时恢复最后已知的值。
       required: false
       type: boolean
       default: true
     step:
-      description: Incremental/step value for the counter.
+      description: 计数器的增量/步进值。
       required: false
       type: integer
       default: 1
     minimum:
-      description: Minimum value the counter will have.
+      description: 计数器将具有的最小值。
       required: false
       type: integer
     maximum:
-      description: Maximum value the counter will have.
+      description: 计数器将具有的最大值。
       required: false
       type: integer
     icon:
-      description: Icon to display for the counter.
+      description: 计数器显示的图标。
       required: false
       type: icon
 {% endconfiguration %}
 
-Pick an icon from [Material Design Icons](https://pictogrammers.com/library/mdi/) and prefix it with `mdi:`.
-For example, `mdi:car`, `mdi:ambulance`, or `mdi:motorbike`.
+从 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中选择一个图标，并加上 `mdi:` 前缀。
+例如 `mdi:car`、`mdi:ambulance` 或 `mdi:motorbike`。
 
-### Restore state
+### 恢复状态
 
-This integration restores the previous counter value when Home Assistant starts as long as `restore` is set to `true`, which is the default.
-To disable this behavior, set `restore` to `false`.
+只要 `restore` 设置为 `true`（这是默认值），此集成就会在 Home Assistant 启动时恢复先前的计数器值。
+要禁用此行为，请将 `restore` 设置为 `false`。
 
-If `restore` is set to `true`, the `initial` value is only used when no previous state is found or when the counter is reset.
+如果 `restore` 设置为 `true`，`initial` 值仅在找不到先前状态或计数器被重置时使用。
 
 {% include integrations/triggers.md %}
 
@@ -82,25 +82,25 @@ If `restore` is set to `true`, the `initial` value is only used when no previous
 
 {% include integrations/actions.md %}
 
-## Counter automation examples
+## 计数器自动化示例
 
-If you use a counter {% term helper %} in automations, create the helper separately before using these examples.
-Here are a few ways to use counter triggers, conditions, and actions together.
+如果你在自动化中使用计数器 {% term helper %}，请先单独创建该辅助元素，然后再使用这些示例。
+以下是几种将计数器触发器、条件和动作结合使用的方法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send a reminder when a counter reaches its limit
+### 自动化：当计数器达到上限时发送提醒
 
-If you have created a counter helper to track missed chores, you can send a reminder as soon as it reaches its maximum and then reset it for the next cycle.
+如果你创建了一个计数器辅助元素来跟踪遗漏的家务，可以在它达到最大值时立即发送提醒，然后将其重置以备下一个周期。
 
-- **Trigger**: Counter reached maximum
-  - **Target**: Chore reminder counter
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-- **Action**: Counter: Reset counter
-  - **Target**: Chore reminders counter
+- **触发器**：计数器达到最大值
+  - **目标**：家务提醒计数器
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+- **动作**：计数器：重置计数器
+  - **目标**：家务提醒计数器
 
-{% details "YAML example for a maximum reminder counter" %}
+{% details "最大提醒计数器的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -122,19 +122,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: stop counting after the daily target is met
+### 自动化：达到每日目标后停止计数
 
-If you use a counter helper to track short exercise breaks, you can stop incrementing it once the counter reaches your daily target.
+如果你使用计数器辅助元素来跟踪短暂的锻炼休息，可以在计数器达到每日目标后停止递增它。
 
-- **Trigger**: State changed
-  - **Entity**: Exercise break done helper
-- **Condition**: Counter value
-  - **Target**: Exercise break counter
-  - **Threshold type**: Below 5
-- **Action**: Counter: Increment counter
-  - **Target**: Exercise breaks counter
+- **触发器**：状态变化
+  - **实体**：锻炼休息完成辅助元素
+- **条件**：计数器值
+  - **目标**：锻炼休息计数器
+  - **阈值类型**：低于 5
+- **动作**：计数器：递增计数器
+  - **目标**：锻炼休息计数器
 
-{% details "YAML example for capping a daily counter" %}
+{% details "为每日计数器设置上限的 YAML 示例" %}
 
 {% example %}
 automation: |

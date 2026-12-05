@@ -1,48 +1,46 @@
 ---
-description: Instructions on how to integrate DROP into Home Assistant.
+description: 有关如何将 DROP 集成到 Home Assistant 的说明。
 ha_domain: drop_connect
 ha_release: '2024.1'
 ---
 
-The **DROP** {% term integration %} provides connectivity with
-[DROP smart water system](https://dropconnect.com) devices via a local MQTT API.
+**DROP** {% term integration %}（集成）通过本地 MQTT API 与 [DROP 智能水系统](https://dropconnect.com)设备建立连接。
 
-### Supported devices
+### 支持的设备
 
-There is currently support for the following DROP products within Home Assistant:
+目前 Home Assistant 支持以下 DROP 产品：
 
-- **DROP Hub**: centralized system status and control.
-- **Leak Detector**: reports detected leaks around the home.
-- **Softener**: improves water quality by decreasing water hardness with integral water shutoff.
-- **Filter**: improves water quality by removing contaminants with integral water shutoff.
-- **Protection Valve**: automatic water shutoff with slow leak detection.
-- **Pump Controller**: smart replacement for an FSG pressure switch.
-- **RO Filter**: reverse osmosis drinking water filtration.
-- **Salt Sensor**: alerts when the salt level in the softener brine tank is low.
-- **Alert**: monitors both the water level in a sump pit and electrical power to the sump pump.
+- **DROP Hub**：集中式的系统状态查看与控制。
+- **Leak Detector**（漏水检测器）：报告家中检测到的漏水情况。
+- **Softener**（软水机）：通过降低水的硬度来改善水质，并带有内置断水阀。
+- **Filter**（过滤器）：通过去除污染物来改善水质，并带有内置断水阀。
+- **Protection Valve**（保护阀）：自动断水并具备缓慢漏水检测功能。
+- **Pump Controller**（水泵控制器）：FSG 压力开关的智能替代品。
+- **RO Filter**（反渗透过滤器）：反渗透饮用水过滤。
+- **Salt Sensor**（盐量传感器）：当软水机盐水箱中的盐量过低时发出提醒。
+- **Alert**（警报器）：同时监测集水坑中的水位以及集水泵的电力供应。
 
-### Prerequisites
+### 前提条件
 
-To use DROP with Home Assistant, you must have already configured the [MQTT](/integrations/mqtt/) platform.
+要在 Home Assistant 中使用 DROP，您必须已经配置好 [MQTT](/integrations/mqtt/) 平台。
 
-To enable the DROP integration, use the DROP Connect app to connect your DROP Hub to your MQTT broker:
+要启用 DROP 集成，请使用 DROP Connect 应用将您的 DROP Hub 连接到您的 MQTT broker：
 
-- Start the DROP Connect app and connect to your DROP Hub.
-- In the **Hub Network Settings** section on the **System > Advanced** page, tap the **Configure MQTT** button.
-- Enter the MQTT broker address, port number, username, and password.
-- Click **Connect** and confirm that the DROP Hub has connected to the MQTT broker.
+- 启动 DROP Connect 应用并连接到您的 DROP Hub。
+- 在 **System > Advanced** 页面的 **Hub Network Settings** 部分，点击 **Configure MQTT** 按钮。
+- 输入 MQTT broker 的地址、端口号、用户名和密码。
+- 点击 **Connect**，并确认 DROP Hub 已连接到 MQTT broker。
 
-Once the DROP Hub is connected to your MQTT broker, the devices on your DROP system should be discovered by Home
-Assistant.
+一旦 DROP Hub 连接到您的 MQTT broker，DROP 系统中的设备就应该会被 Home Assistant 自动发现。
 
 {% details "Manual configuration steps" %}
 
-- Browse to your Home Assistant instance.
-- Go to **{% my integrations title="Settings > Devices & services" %}**.
-- Set up the new discovered devices.
+- 打开您的 Home Assistant 实例。
+- 前往 **{% my integrations title="Settings > Devices & services" %}**。
+- 设置新发现的设备。
 
 {% enddetails %}
 
 {% important %}
-The MQTT broker address and port used for the DROP Hub must be the same as configured for the Home Assistant MQTT integration.
+DROP Hub 所使用的 MQTT broker 地址和端口必须与 Home Assistant MQTT 集成中配置的相同。
 {% endimportant %}

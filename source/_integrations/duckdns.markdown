@@ -1,62 +1,62 @@
 ---
-description: Keep your public IP address in sync with your Duck DNS subdomain.
+description: 让您的公网 IP 地址与您的 Duck DNS 子域名保持同步。
 ha_release: 0.55
 ha_domain: duckdns
 ---
 
-The **Duck DNS** {% term integration %} keeps your Duck DNS subdomain in sync with your current public IP address.
+**Duck DNS** {% term integration %} 可让您的 Duck DNS 子域名与您当前的公网 IP 地址保持同步。
 
-## About Duck DNS
+## 关于 Duck DNS
 
-[Duck DNS](https://www.duckdns.org) is a free dynamic DNS service that lets you assign a custom subdomain under `duckdns.org` to the public IP address used by your router. This is especially useful when your internet service provider assigns IP addresses dynamically, causing them to change over time. Duck DNS ensures your chosen subdomain always points to the correct IP.
+[Duck DNS](https://www.duckdns.org) 是一项免费的动态 DNS 服务，可让您在 `duckdns.org` 下为路由器使用的公网 IP 地址分配一个自定义子域名。当您的互联网服务提供商动态分配 IP 地址、导致其随时间变化时，这尤其有用。Duck DNS 可确保您选择的子域名始终指向正确的 IP。
 
 {% note %}
 
-If you are running the Duck DNS app for Home Assistant (formerly known as Duck DNS add-on), this integration is not required. The app will keep your IP updated with Duck DNS.
+如果您正在运行适用于 Home Assistant 的 Duck DNS 应用（以前称为 Duck DNS 附加组件），则无需此集成。该应用会将您的 IP 更新到 Duck DNS。
 
 {% endnote %}
 
-## How You Can Use This Integration
+## 此集成的用途
 
-- Keep your Duck DNS subdomain automatically in sync with your public IP.  
-- Update ACME DNS-01 challenges for automated SSL certificate validation.
+- 让您的 Duck DNS 子域名自动与您的公网 IP 保持同步。
+- 更新 ACME DNS-01 挑战，以实现自动 SSL 证书验证。
 
-## Prerequisites
+## 前提条件
 
-To set up the integration, you need your Duck DNS subdomain and token. You can find these on the [Duck DNS homepage](https://www.duckdns.org) after signing in. If you don’t have an account, sign up using your preferred method (for example, GitHub or Google), then create a new subdomain.
+要设置此集成，您需要您的 Duck DNS 子域名和令牌。您可以在登录后的 [Duck DNS 主页](https://www.duckdns.org) 上找到这些信息。如果您还没有账户，请使用您偏好的方式（例如 GitHub 或 Google）注册，然后创建一个新的子域名。
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
   domain:
-    description: Your Duck DNS subdomain (without the `.duckdns.org` suffix).
+    description: 您的 Duck DNS 子域名（不含 `.duckdns.org` 后缀）。
     required: true
   access_token:
-    description: Your Duck DNS access token. Log in to the site to get one.
+    description: 您的 Duck DNS 访问令牌。登录网站即可获取。
     required: true
 {% endconfiguration_basic %}
 
 {% include integrations/actions.md %}
 
-## Data updates
+## 数据更新
 
-This integration syncs your public IP with your Duck DNS subdomain every 5 minutes.
+此集成每 5 分钟将您的公网 IP 与您的 Duck DNS 子域名同步一次。
 
-## Known limitations
+## 已知限制
 
-- Duck DNS errors do not clearly indicate authentication failures. If you have recreated your token, make sure to update your Duck DNS configuration entry with the new token.
-- The integration updates your Duck DNS subdomain periodically rather than continuously monitoring your public IP. After a long outage, the update interval is increased to reduce unnecessary requests. Once your internet connection is restored, it may take up to 30 minutes for your subdomain to reflect your current IP.
+- Duck DNS 的错误信息无法明确指示身份验证失败。如果您重新创建了令牌，请确保使用新令牌更新您的 Duck DNS 配置条目。
+- 此集成会定期更新您的 Duck DNS 子域名，而不是持续监控您的公网 IP。长时间断网后，更新间隔会增加以减少不必要的请求。一旦您的互联网连接恢复，您的子域名可能需要长达 30 分钟才能反映您当前的 IP。
 
-## Troubleshooting
+## 故障排除
 
-The **Duck DNS** integration relies on an active internet connection to update the DNS record of your subdomain. If you encounter issues, verify that your network connection is stable and the Duck DNS service is reachable. Additionally, the Duck DNS service itself may experience downtime, whether unexpected or due to scheduled maintenance.
+**Duck DNS** 集成依赖有效的互联网连接来更新您子域名的 DNS 记录。如果遇到问题，请确认您的网络连接稳定且 Duck DNS 服务可访问。此外，Duck DNS 服务本身也可能出现停机，无论是意外停机还是计划维护。
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs, stop the debug logging again (*download of debug log file will start automatically*).
+无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，一旦问题再次出现，立即停止调试日志（*调试日志文件将自动开始下载*）。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+此集成可以通过以下步骤移除：
 
 {% include integrations/remove_device_service.md %}

@@ -1,6 +1,6 @@
 ---
 title: Aqara
-description: Connect and control your Aqara Matter devices using the Matter integration
+description: 使用 Matter 集成连接并控制您的 Aqara Matter 设备
 ha_release: '2024.10'
 ha_iot_class: Local Push
 ha_categories:
@@ -22,6 +22,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://www.aqara.com/" %}
 
-## Works with Home Assistant certified devices
+## Works with Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="aqara" %}

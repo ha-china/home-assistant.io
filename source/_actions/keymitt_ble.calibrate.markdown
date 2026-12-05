@@ -1,42 +1,42 @@
 ---
-title: "Calibrate"
+title: "校准"
 action: keymitt_ble.calibrate
 domain: keymitt_ble
-description: "Sets the push depth, hold duration, and mode of a MicroBot Push."
+description: "设置 MicroBot Push 的推动深度、保持时长和模式。"
 ---
 
-Use this action to calibrate a MicroBot Push. You set how far the push arm extends, how long it stays extended, and the mode it operates in. The settings are stored on the device, so they apply to later presses as well.
+使用此动作可校准 MicroBot Push。您可以设置推动臂伸出的距离、保持伸出的时长以及其运行模式。这些设置会存储在设备上，因此也适用于之后的按压操作。
 
 {% include actions/ui_header.md %}
 
-To calibrate a MicroBot Push from an automation or a script:
+要从自动化或脚本中校准 MicroBot Push：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Keymitt MicroBot Push: Calibrate**.
-6. In **Entity**, select the MicroBot Push switch you want to calibrate.
-7. Set the **Depth**, **Duration**, and **Mode**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Keymitt MicroBot Push: 校准**。
+6. 在 **实体** 中，选择您要校准的 MicroBot Push 开关。
+7. 设置 **深度**、**时长** 和 **模式**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Depth:
-  description: How far the push arm extends, as a percentage from 0 to 100.
+  description: 推动臂伸出的距离，以 0 到 100 的百分比表示。
   required: true
 Duration:
-  description: How long, in seconds, the push arm stays extended, from 0 to 60.
+  description: 推动臂保持伸出的时长，以秒为单位，从 0 到 60。
   required: true
 Mode:
-  description: "The mode the arm operates in: `normal` extends and retracts the arm, `invert` retracts then extends it, and `toggle` switches between extend and retract."
+  description: "推动臂的运行模式：`normal` 伸出并收回推动臂，`invert` 先收回再伸出，`toggle` 在伸出和收回之间切换。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `keymitt_ble.calibrate`. A basic example looks like this:
+在 YAML 中，请将此动作称为 `keymitt_ble.calibrate`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,35 +49,35 @@ action: |
     mode: normal
 {% endexample %}
 
-This calibrates the `switch.microbot_push` entity to extend the arm halfway, hold for one second, and operate in normal mode.
+这会将 `switch.microbot_push` 实体校准为将推动臂伸出一半、保持一秒并以正常模式运行。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 depth:
-  description: How far the push arm extends, as a percentage from 0 to 100.
+  description: 推动臂伸出的距离，以 0 到 100 的百分比表示。
   required: true
   type: integer
 duration:
-  description: How long, in seconds, the push arm stays extended, from 0 to 60.
+  description: 推动臂保持伸出的时长，以秒为单位，从 0 到 60。
   required: true
   type: integer
 mode:
   description: >
-    The mode the arm operates in: `normal` extends and retracts the arm,
-    `invert` retracts then extends it, and `toggle` switches between extend
-    and retract.
+    推动臂的运行模式：`normal` 伸出并收回推动臂，
+    `invert` 先收回再伸出，`toggle` 在伸出
+    和收回之间切换。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="switch" entity_type="MicroBot Push switch" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one MicroBot Push switch. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在 UI 中，此动作有一个 **实体** 字段，而不是目标。在这里，您可以选择一个 MicroBot Push 开关。要将设备、区域、楼层或标签用作目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **在 YAML 中编辑**。
 
-## Good to know
+## 须知
 
-- After the action runs, the push arm extends or retracts depending on the mode you set. The mode and depth are demonstrated right away, but the duration is not. The setting is still stored and can be confirmed by manually operating the device.
+- 动作运行后，推动臂会根据您设置的模式伸出或收回。模式和深度会立即体现出来，但时长不会。该设置仍会被存储，可以通过手动操作设备来确认。
 
 {% include actions/try_it.md %}
 

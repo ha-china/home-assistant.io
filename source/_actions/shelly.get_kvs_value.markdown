@@ -1,39 +1,39 @@
 ---
-title: "Get Shelly KVS value"
+title: "获取 Shelly KVS 值"
 action: shelly.get_kvs_value
 domain: shelly
 response: required
-description: "Reads a value from a Shelly device's Key-Value Storage."
+description: "从 Shelly 设备的键值存储（Key-Value Storage）中读取一个值。"
 related_actions:
   - shelly.set_kvs_value
 ---
 
-Use this action to read a value from a Shelly device's Key-Value Storage (KVS). KVS is a small store on the device where Shelly scripts keep values. A common use is to pull a value that a device script calculated, such as a measurement, into Home Assistant. The value can be text, a number, a boolean, an empty value, a mapping, or a list.
+使用此动作从 Shelly 设备的键值存储（KVS）中读取一个值。KVS 是设备上的一个小型存储空间，Shelly 脚本在其中保存值。一个常见用途是将设备脚本计算出的值（例如某个测量值）提取到 Home Assistant 中。该值可以是文本、数字、布尔值、空值、映射或列表。
 
 {% include actions/ui_header.md %}
 
-To get a KVS value from an automation or a script:
+要在自动化或脚本中获取 KVS 值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shelly: Get Shelly KVS value**.
-6. Set **Device** to the Shelly device, and **Key** to the name of the value you want to read.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Shelly: Get Shelly KVS value**。
+6. 将 **Device** 设置为 Shelly 设备，将 **Key** 设置为要读取的值的名称。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The Shelly device to read the value from.
+  description: 要从中读取值的 Shelly 设备。
 Key:
-  description: The name of the key to read.
+  description: 要读取的键的名称。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shelly.get_kvs_value`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `shelly.get_kvs_value`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -44,28 +44,28 @@ action: |
   response_variable: kvs
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Shelly device to read the value from.
+  description: 要从中读取值的 Shelly 设备。
   required: true
   type: string
 key:
-  description: The name of the key to read.
+  description: 要读取的键的名称。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the stored value in a `value` field. The value can be text, a number, a boolean, an empty value, a mapping, or a list, depending on what the device script stored.
+此动作在 `value` 字段中返回存储的值。该值可以是文本、数字、布尔值、空值、映射或列表，具体取决于设备脚本存储的内容。
 
-## Example: create a sensor from a KVS value
+## 示例：从 KVS 值创建传感器
 
-This example creates a template sensor that reads a temperature value from the KVS key `my_temperature_value` every 10 minutes.
+此示例创建一个模板传感器，每 10 分钟从 KVS 键 `my_temperature_value` 读取一次温度值。
 
 ```yaml
 # Example configuration.yaml entry
@@ -86,9 +86,9 @@ template:
         device_class: temperature
 ```
 
-## Good to know
+## 小贴士
 
-- KVS actions work only on non-sleeping Shelly generation 2 and later devices.
+- KVS 动作仅适用于非休眠的 Shelly 第 2 代及更新设备。
 
 {% include actions/stuck.md %}
 

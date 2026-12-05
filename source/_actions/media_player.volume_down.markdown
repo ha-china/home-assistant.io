@@ -1,35 +1,35 @@
 ---
-title: "Turn down media player volume"
+title: "调低媒体播放器音量"
 action: media_player.volume_down
 domain: media_player
-description: "Turns down the volume of a media player."
+description: "调低媒体播放器的音量。"
 related_actions:
   - media_player.volume_up
   - media_player.volume_set
   - media_player.volume_mute
 ---
 
-Use this action to turn down the volume of a media player by one step.
+使用此动作将媒体播放器的音量调低一档。
 
 {% include actions/ui_header.md %}
 
-To turn down the volume from an automation or a script:
+要从自动化或脚本中调低音量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to control.
-6. From the actions shown for that target, select **Turn down media player volume**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的媒体播放器。
+6. 从该目标显示的动作中，选择 **Turn down media player volume**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.volume_down`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.volume_down`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,29 +38,29 @@ action: |
     entity_id: media_player.living_room
 {% endexample %}
 
-This turns down the volume of `media_player.living_room` by one step.
+这会将 `media_player.living_room` 的音量调低一档。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Each call lowers the volume by one step. To set a specific level instead, use [Set media player volume](/actions/media_player.volume_set/).
+- 每次调用会将音量调低一档。若要设置特定音量级别，请使用[设置媒体播放器音量](/actions/media_player.volume_set/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: lower the volume late in the evening
+### 自动化：在深夜调低音量
 
-Turn down the volume at a set time, for example to keep things quiet at night.
+在设定的时间调低音量，例如在夜间保持安静。
 
-- **Trigger**: Time: 23:00
-- **Action**: Turn down media player volume
-  - **Target**: Living room speaker
+- **触发器**：时间：23:00
+- **动作**：调低媒体播放器音量
+  - **目标**：客厅音箱
 
 {% details "Show example YAML" %}
 

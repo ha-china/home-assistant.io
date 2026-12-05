@@ -1,41 +1,41 @@
 ---
-title: "Arm alarm night"
+title: "夜间布防警报"
 action: alarm_control_panel.alarm_arm_night
 domain: alarm_control_panel
-description: "Arm an alarm control panel in night mode. Optionally provide a code if your alarm panel requires one."
+description: "以夜间模式布防警报控制面板。如果您的警报面板需要密码，可以选择提供密码。"
 related_actions:
   - alarm_control_panel.alarm_disarm
   - alarm_control_panel.alarm_arm_home
 ---
 
-The **Arm alarm night** action arms your alarm control panel in night mode. Bedtime security without lifting a finger. Night mode typically protects the perimeter and selected interior zones while you sleep, so you stay safe without triggering the alarm on a late-night trip to the kitchen.
+**夜间布防警报**操作会以夜间模式布防您的警报控制面板。无需动手即可实现睡前安防。夜间模式通常会在您睡觉时保护房屋外围和选定的内部区域，因此即使您深夜去厨房也不会触发警报，同时保持安全。
 
-This action works with any alarm control panel {% term entity %} in Home Assistant that supports night mode. If the alarm is already armed in night mode, calling the action does nothing.
+此操作适用于 Home Assistant 中任何支持夜间模式的警报控制面板{% term 实体 %}。如果警报已处于夜间布防状态，调用此操作不会有任何效果。
 
 {% include actions/ui_header.md %}
 
-To arm an alarm in night mode from an automation or a script:
+要从自动化或脚本中以夜间模式布防警报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-6. From the actions shown for that target, select **Arm alarm night**.
-7. _Optional_: enter the **Code** if your alarm panel requires one.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择您的警报面板所在的区域（例如走廊或玄关）。您也可以选择楼层、设备、特定实体或标签。
+6. 从该目标显示的动作中，选择**夜间布防警报**。
+7. _可选_：如果您的警报面板需要密码，请输入**密码**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Code:
-  description: The code to arm the alarm. Not every alarm panel requires a code for arming.
+  description: 布防警报所需的密码。并非所有警报面板布防时都需要密码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alarm_control_panel.alarm_arm_night`. A basic example looks like this:
+在 YAML 中，此操作写作 `alarm_control_panel.alarm_arm_night`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,9 +44,9 @@ action: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This arms `alarm_control_panel.home_alarm` in night mode without a code.
+这会以夜间模式布防 `alarm_control_panel.home_alarm`，无需密码。
 
-If your alarm panel requires a code, include it in the `data` section:
+如果您的警报面板需要密码，请将其包含在 `data` 部分中：
 
 {% example %}
 action: |
@@ -57,38 +57,38 @@ action: |
     code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The code to arm the alarm. Not every alarm panel requires a code for arming.
+    布防警报所需的密码。并非所有警报面板布防时都需要密码。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The **Arm alarm night** action works on any alarm control panel {% term entity %} in Home Assistant that supports night mode.
-- Night mode is similar to home mode but is designed for sleeping hours. Which zones it activates depends on your alarm panel's configuration.
-- Whether a code is required depends on your alarm panel and its configuration.
-- For broader protection while still at home, consider [Arm alarm home](/actions/alarm_control_panel.alarm_arm_home/). To disarm the alarm in the morning, use [Disarm alarm](/actions/alarm_control_panel.alarm_disarm/).
+- **夜间布防警报**操作适用于 Home Assistant 中任何支持夜间模式的警报控制面板{% term 实体 %}。
+- 夜间模式与在家模式类似，但专为睡眠时段设计。它激活哪些区域取决于您的警报面板配置。
+- 是否需要密码取决于您的警报面板及其配置。
+- 如果您仍在家但需要更全面的保护，请考虑[在家布防警报](/actions/alarm_control_panel.alarm_arm_home/)。早上要撤防警报，请使用[警报撤防](/actions/alarm_control_panel.alarm_disarm/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Action: switch to night mode from a dashboard
+### 动作：从仪表盘切换到夜间模式
 
-Add a dashboard tile that arms the alarm in night mode with a single tap. A quick way to lock down the house before you head upstairs.
+添加一个仪表盘磁贴，只需轻点一下即可以夜间模式布防警报。上楼前快速锁定全屋的好方法。
 
-- **Action**: Arm alarm night
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **动作**：夜间布防警报
+  - **目标**：Home alarm
+  - **密码**：`1234`
 
-{% details "YAML example for arming night with a code" %}
+{% details "带密码夜间布防的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -101,16 +101,16 @@ action: |
 
 {% enddetails %}
 
-### Automation: arm night mode at bedtime
+### 自动化：睡前布防夜间模式
 
-At 11 in the evening, switch the alarm to night mode automatically. You go to sleep knowing the house is protected without having to walk to the keypad.
+晚上 11 点，自动将警报切换到夜间模式。您无需走到键盘前，就可以在房屋受到保护的情况下安然入睡。
 
-- **Trigger**: Time: 23:00
-- **Action**: Arm alarm night
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **触发器**：时间：23:00
+- **动作**：夜间布防警报
+  - **目标**：Home alarm
+  - **密码**：`1234`
 
-{% details "YAML example for a bedtime night mode automation" %}
+{% details "睡前夜间模式自动化的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -128,18 +128,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: arm night mode when the bedroom lights go off
+### 自动化：卧室灯关闭时布防夜间模式
 
-When the last light in the bedroom turns off, arm the alarm in night mode. This ties your security to your actual routine instead of a fixed time.
+当卧室的最后一盏灯关闭时，以夜间模式布防警报。这将您的安防与您的实际作息绑定，而不是固定时间。
 
-- **Trigger**: State changed
-  - **Entity**: Bedroom light
-  - **To**: Off 
-- **Action**: Arm alarm night
-  - **Target**: Home alarm
-  - **Code**: `1234`
+- **触发器**：状态改变
+  - **实体**：Bedroom light
+  - **变为**：Off 
+- **动作**：夜间布防警报
+  - **目标**：Home alarm
+  - **密码**：`1234`
 
-{% details "YAML example for arming night when bedroom lights go off" %}
+{% details "卧室灯关闭时夜间布防的 YAML 示例" %}
 
 {% example %}
 automation: |

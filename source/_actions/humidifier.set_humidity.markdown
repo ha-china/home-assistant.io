@@ -1,8 +1,8 @@
 ---
-title: "Set humidifier target humidity"
+title: "设置加湿器目标湿度"
 action: humidifier.set_humidity
 domain: humidifier
-description: "Sets the target humidity of a humidifier."
+description: "设置加湿器的目标湿度。"
 related_actions:
   - humidifier.set_mode
   - humidifier.turn_on
@@ -10,31 +10,31 @@ related_actions:
   - humidifier.toggle
 ---
 
-Use this action to set the target humidity of a humidifier, for example to keep a room at a comfortable level.
+使用此操作设置加湿器的目标湿度，例如让房间保持在舒适的水平。
 
 {% include actions/ui_header.md %}
 
-To set the target humidity from an automation or a script:
+要从自动化或脚本中设置目标湿度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to set.
-6. From the actions shown for that target, select **Set humidifier target humidity**.
-7. Set the **Humidity** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你想要设置的加湿器。
+6. 从该目标显示的动作中，选择 **设置加湿器目标湿度**。
+7. 设置你想要应用的 **湿度**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Humidity:
-  description: The target humidity as a percentage, from 0 to 100.
+  description: 目标湿度，以百分比表示，范围为 0 到 100。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `humidifier.set_humidity`. A basic example looks like this:
+在 YAML 中，将此操作引用为 `humidifier.set_humidity`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -45,38 +45,38 @@ action: |
     humidity: 60
 {% endexample %}
 
-This sets the target humidity of `humidifier.bedroom` to 60%.
+这将 `humidifier.bedroom` 的目标湿度设置为 60%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 humidity:
-  description: The target humidity as a percentage, from 0 to 100.
+  description: 目标湿度，以百分比表示，范围为 0 到 100。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- This action only works with humidifier entities.
-- The accepted humidity range can be narrower than 0 to 100, depending on your humidifier. The action fails if the value is outside the range your device supports.
+- 此操作仅适用于加湿器实体。
+- 可接受的湿度范围可能比 0 到 100 更窄，具体取决于你的加湿器。如果数值超出设备支持的范围，该操作将失败。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: raise the target humidity in the morning
+### 自动化：早晨提高目标湿度
 
-Set a humidifier to a specific target humidity at a set time.
+在设定时间将加湿器设置为特定的目标湿度。
 
-- **Trigger**: Time: 07:15
-- **Action**: Set humidifier target humidity
-  - **Target**: Bedroom humidifier
-  - **Humidity**: 60
+- **触发器**：时间：07:15
+- **动作**：设置加湿器目标湿度
+  - **目标**：卧室加湿器
+  - **湿度**：60
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

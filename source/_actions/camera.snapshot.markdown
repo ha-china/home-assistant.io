@@ -1,8 +1,8 @@
 ---
-title: "Take camera snapshot"
+title: "拍摄摄像头快照"
 action: camera.snapshot
 domain: camera
-description: "Takes a snapshot from a camera."
+description: "从摄像头拍摄快照。"
 related_actions:
   - camera.record
   - camera.play_stream
@@ -12,32 +12,32 @@ related_actions:
   - camera.disable_motion_detection
 ---
 
-Use this action to take a still image from a camera and save it to a file, for example to capture who is at the front door when motion is detected.
+使用此动作可从摄像头拍摄一张静态图像并将其保存到文件，例如在检测到运动时拍下谁在前门。
 
 {% include actions/ui_header.md %}
 
-To take a snapshot from an automation or a script:
+要从自动化或脚本中拍摄快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the camera you want to capture.
-6. From the actions shown for that target, select **Take camera snapshot**.
-7. Set the **Filename** where the snapshot is saved.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你是在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。当其他对象调用它们时，它们就会运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择你要拍摄的摄像头。
+6. 从该目标显示的动作中，选择 **Take camera snapshot**。
+7. 设置快照保存位置的 **Filename**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Filename:
-  description: The full path to the file where the snapshot is saved.
+  description: 快照保存到的文件的完整路径。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `camera.snapshot`. A basic example looks like this:
+在 YAML 中，请将此动作称为 `camera.snapshot`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,41 +48,41 @@ action: |
     filename: "/config/www/snapshot.jpg"
 {% endexample %}
 
-This saves a snapshot from `camera.living_room_camera` to `/config/www/snapshot.jpg`.
+这会从 `camera.living_room_camera` 拍摄一张快照并将其保存到 `/config/www/snapshot.jpg`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 filename:
-  description: The full path to the file where the snapshot is saved.
+  description: 快照保存到的文件的完整路径。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- The target must be a camera entity.
-- The path in **Filename** must be inside a directory that Home Assistant is allowed to write to.
-- By default, the `www` folder in your configuration directory and each configured [media directory](/integrations/homeassistant/#media_dirs) are allowed, so a path like `/config/www/snapshot.jpg` or `/media/snapshot.jpg` works without extra setup. To save somewhere else, such as `/tmp`, add that directory to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in the [`homeassistant:`](/integrations/homeassistant/) section of your {% term "`configuration.yaml`" %} file.
+- 目标必须是摄像头实体。
+- **Filename** 中的路径必须位于 Home Assistant 有权写入的目录内。
+- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/snapshot.jpg` 或 `/media/snapshot.jpg` 这样的路径无需额外设置即可使用。若要保存到其他地方（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: save a snapshot with a timestamped filename
+### 自动化：使用带时间戳的文件名保存快照
 
-Take a snapshot when motion is detected and save it with the date and time in the filename, so each capture is kept as a separate file.
+在检测到运动时拍摄快照，并在文件名中保存日期和时间，以便每次拍摄都保留为单独的文件。
 
-- **Trigger**: State changed
-  - **Entity**: Front door motion sensor
-  - **To**: Detected
-- **Action**: Take camera snapshot
-  - **Target**: Front door camera
-  - **Filename**: a path that includes the current date and time
+- **触发器**：状态变化
+  - **实体**：前门运动传感器
+  - **变为**：检测到
+- **动作**：拍摄摄像头快照
+  - **目标**：前门摄像头
+  - **文件名**：包含当前日期和时间的路径
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

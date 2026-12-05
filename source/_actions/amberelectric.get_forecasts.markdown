@@ -1,43 +1,43 @@
 ---
-title: "Get price forecasts"
+title: "获取价格预测"
 action: amberelectric.get_forecasts
 domain: amberelectric
 response: required
-description: "Retrieves price forecasts from Amber Electric for a site and channel."
+description: "从 Amber Electric 获取某个站点和通道的价格预测。"
 ---
 
-Use this action to retrieve the price forecasts from Amber Electric for one of your channels, such as general usage, controlled load, or feed-in.
+使用此动作从 Amber Electric 获取您某个通道的价格预测，例如一般用电、受控负载或上网馈电。
 
-For example, you can use the result to start an appliance during the cheapest forecast hour.
+例如，您可以使用结果在最便宜的预测时段启动电器。
 
 {% include actions/ui_header.md %}
 
-To get price forecasts from an automation or a script:
+要在自动化或脚本中获取价格预测：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Amber Electric: Get price forecasts**.
-6. Select the **Config entry** for the site and the **Channel type** to fetch.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Amber Electric: Get price forecasts**。
+6. 选择站点的 **Config entry** 以及要获取的 **Channel type**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Amber Electric site to get forecasts for.
+  description: 要获取价格预测的 Amber Electric 站点。
   required: true
 Channel type:
-  description: The channel to get forecasts for. One of general, controlled load, or feed-in.
+  description: 要获取价格预测的通道。可选 general、controlled load 或 feed-in。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `amberelectric.get_forecasts`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `amberelectric.get_forecasts`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -48,42 +48,42 @@ action: |
   response_variable: forecasts
 {% endexample %}
 
-This fetches the price forecasts for the general channel.
+这将获取 general 通道的价格预测。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Amber Electric site to get forecasts for.
+    要获取价格预测的 Amber Electric 站点。
   required: true
   type: string
 channel_type:
   description: >
-    The channel to get forecasts for. One of general, controlled_load,
-    or feed_in.
+    要获取价格预测的通道。可选 general、controlled_load
+    或 feed_in。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `forecasts` list. Each forecast interval includes the following fields:
+响应包含一个 `forecasts` 列表。每个预测时段包含以下字段：
 
-- `duration`: The length of the interval in minutes.
-- `date`: The date of the interval.
-- `nem_date`: The interval end time in National Electricity Market (NEM) time.
-- `per_kwh`: The forecasted price in dollars per kWh.
-- `spot_per_kwh`: The wholesale spot price in dollars per kWh.
-- `start_time`: The start time of the interval.
-- `end_time`: The end time of the interval.
-- `renewables`: The percentage of renewable energy in the grid for the interval.
-- `spike_status`: Whether a price spike is forecast for the interval.
-- `descriptor`: A description of the price, such as `low`, `neutral`, or `high`.
+- `duration`：时段的长度（分钟）。
+- `date`：时段的日期。
+- `nem_date`：以国家电力市场（NEM）时间表示的时段结束时间。
+- `per_kwh`：预测价格（美元/千瓦时）。
+- `spot_per_kwh`：批发现货价格（美元/千瓦时）。
+- `start_time`：时段的开始时间。
+- `end_time`：时段的结束时间。
+- `renewables`：该时段电网中可再生能源的百分比。
+- `spike_status`：该时段是否预测到价格飙升。
+- `descriptor`：价格的描述，例如 `low`、`neutral` 或 `high`。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 forecasts:

@@ -1,60 +1,60 @@
 ---
-description: Instructions on how to set up climate control devices within Home Assistant.
+description: 如何在 Home Assistant 中设置温控设备的说明。
 ha_release: 0.19
 ha_domain: climate
 ---
 
-The **Climate** {% term integration %} allows you to control and monitor HVAC (heating, ventilating, and air conditioning) devices and thermostats.
+**Climate（气候）** {% term integration %} 允许您控制和监控 HVAC（供暖、通风和空调）设备及恒温器。
 
 {% include integrations/building_block_integration.md %}
 
-## Climate states
+## 气候状态
 
-A climate entity can have the following states, depending on the specific climate device and its capabilities. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+根据具体的气候设备及其功能，气候实体可以具有以下状态。每一项都会显示您在 Home Assistant 界面中看到的标签，后面是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **Off** (`off`): The device is turned off.
-- **Heat** (`heat`): The device is set to heat to a target temperature.
-- **Cool** (`cool`): The device is set to cool to a target temperature.
-- **Heat/Cool** (`heat_cool`): The device is set to heat/cool to a target temperature range.
-- **Auto** (`auto`): The device is set to a schedule, learned behavior, AI.
-- **Dry** (`dry`): The device is set to dry/humidity mode.
-- **Fan only** (`fan_only`): The device only has the fan on. No heating or cooling is taking place.
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **关闭**（`off`）：设备已关闭。
+- **制热**（`heat`）：设备已设置为加热至目标温度。
+- **制冷**（`cool`）：设备已设置为冷却至目标温度。
+- **制热/制冷**（`heat_cool`）：设备已设置为在目标温度范围内制热/制冷。
+- **自动**（`auto`）：设备已设置为按计划、学习行为或 AI 运行。
+- **干燥**（`dry`）：设备已设置为干燥/除湿模式。
+- **仅送风**（`fan_only`）：设备仅开启风扇。未进行加热或制冷。
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## Attributes
+## 属性
 
-A climate entity has the attributes below.
-Which ones appear depends on the features the device supports.
-State attributes show what the device is doing right now. Capability attributes describe what the device can do.
+气候实体具有以下属性。
+具体显示哪些属性取决于设备支持的功能。
+状态属性显示设备当前正在执行的操作。能力属性描述设备可以执行的操作。
 
-### State attributes
+### 状态属性
 
-- `hvac_action`: What the device is doing right now. One of `cooling`, `defrosting`, `drying`, `fan`, `heating`, `idle`, `off`, or `preheating`. Only shown when the integration reports it.
-- `current_temperature`: The current temperature reported by the entity. It may come from the device or a separate sensor.
-- `temperature`: The target temperature. Only available when the device supports a single target temperature.
-- `target_temp_low`: The lower target temperature. Only available when the device supports a target temperature range.
-- `target_temp_high`: The upper target temperature. Only available when the device supports a target temperature range.
-- `current_humidity`: The current humidity measured by the device. Only shown when the device reports it.
-- `humidity`: The target humidity. Only available when the device supports a target humidity.
-- `fan_mode`: The current fan setting. The built-in values are `on`, `off`, `auto`, `low`, `medium`, `high`, `top`, `middle`, `focus`, and `diffuse`, and integrations can add their own. Only available when the device supports fan modes.
-- `preset_mode`: The active preset. The built-in values are `none`, `eco`, `away`, `boost`, `comfort`, `home`, `sleep`, and `activity`, and integrations can add their own. Only available when the device supports presets.
-- `swing_mode`: The current swing setting. Only available when the device supports swing.
-- `swing_horizontal_mode`: The current horizontal swing setting. Only available when the device supports horizontal swing.
+- `hvac_action`：设备当前正在执行的操作。取值为 `cooling`、`defrosting`、`drying`、`fan`、`heating`、`idle`、`off` 或 `preheating` 之一。仅在集成报告时显示。
+- `current_temperature`：实体报告的当前温度。它可能来自设备或单独的传感器。
+- `temperature`：目标温度。仅在设备支持单一目标温度时可用。
+- `target_temp_low`：目标温度下限。仅在设备支持目标温度范围时可用。
+- `target_temp_high`：目标温度上限。仅在设备支持目标温度范围时可用。
+- `current_humidity`：设备测得的当前湿度。仅在设备报告时显示。
+- `humidity`：目标湿度。仅在设备支持目标湿度时可用。
+- `fan_mode`：当前风扇设置。内置值为 `on`、`off`、`auto`、`low`、`medium`、`high`、`top`、`middle`、`focus` 和 `diffuse`，集成也可以添加自己的值。仅在设备支持风扇模式时可用。
+- `preset_mode`：当前激活的预设。内置值为 `none`、`eco`、`away`、`boost`、`comfort`、`home`、`sleep` 和 `activity`，集成也可以添加自己的值。仅在设备支持预设时可用。
+- `swing_mode`：当前摆风设置。仅在设备支持摆风时可用。
+- `swing_horizontal_mode`：当前水平摆风设置。仅在设备支持水平摆风时可用。
 
-### Capability attributes
+### 能力属性
 
-- `temperature_unit`: The unit used by all temperature attributes, as set in your Home Assistant unit system.
-- `min_temp`: The lowest target temperature you can set.
-- `max_temp`: The highest target temperature you can set.
-- `target_temp_step`: The step size of the target temperature. Only shown when the integration provides it.
-- `min_humidity`: The lowest target humidity you can set. Only available when the device supports a target humidity.
-- `max_humidity`: The highest target humidity you can set. Only available when the device supports a target humidity.
-- `target_humidity_step`: The step size of the target humidity. Only available when the device supports a target humidity and the integration provides it.
-- `hvac_modes`: The modes the device supports. These are the states listed in [Climate states](#climate-states), except `unavailable` and `unknown`.
-- `fan_modes`: The fan settings the device supports. Only available when the device supports fan modes.
-- `preset_modes`: The presets the device supports. Only available when the device supports presets.
-- `swing_modes`: The swing settings the device supports. Only available when the device supports swing.
-- `swing_horizontal_modes`: The horizontal swing settings the device supports. Only available when the device supports horizontal swing.
+- `temperature_unit`：所有温度属性使用的单位，由您的 Home Assistant 单位系统设置。
+- `min_temp`：您可以设置的最低目标温度。
+- `max_temp`：您可以设置的最高目标温度。
+- `target_temp_step`：目标温度的步长。仅在集成提供时显示。
+- `min_humidity`：您可以设置的最低目标湿度。仅在设备支持目标湿度时可用。
+- `max_humidity`：您可以设置的最高目标湿度。仅在设备支持目标湿度时可用。
+- `target_humidity_step`：目标湿度的步长。仅在设备支持目标湿度且集成提供时可用。
+- `hvac_modes`：设备支持的模式。这些是 [气候状态](#climate-states) 中列出的状态，但不包括 `unavailable` 和 `unknown`。
+- `fan_modes`：设备支持的风扇设置。仅在设备支持风扇模式时可用。
+- `preset_modes`：设备支持的预设。仅在设备支持预设时可用。
+- `swing_modes`：设备支持的摆风设置。仅在设备支持摆风时可用。
+- `swing_horizontal_modes`：设备支持的水平摆风设置。仅在设备支持水平摆风时可用。
 
 {% include integrations/triggers_conditions_actions.md %}

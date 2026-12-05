@@ -1,64 +1,64 @@
 ---
-description: Control and monitor your APsystems EZ1 microinverters locally without the cloud
+description: 在本地控制和监测您的 APsystems EZ1 微型逆变器，无需云端
 ha_release: 2024.6
 ha_domain: apsystems
 ---
 
-The **APsystems** {% term integration %} allows you to read the data from your [APsystems EZ1](https://emea.apsystems.com/diy/ez1/) microinverter. It also allows you to set the output limit to anything above 30 watts.
+**APsystems** {% term integration %} 集成允许您读取 [APsystems EZ1](https://emea.apsystems.com/diy/ez1/) 微型逆变器的数据。它还允许您将输出限制设置为 30 瓦以上的任意数值。
 
-## Sensors
+## 传感器
 
-### Numerical sensors
+### 数值传感器
 
-| Sensor ID | Unit | Description
+| 传感器 ID | 单位 | 描述
 |---|---| ---|
-| total_power | W | Total current output of the inverter
-| lifetime_production_p1 | kWh | Lifetime production of first input
-| lifetime_production_p2 | kWh | Lifetime production of second input
-| lifetime_production | kWh | Lifetime production of both inputs combined
-| total_power_p1 | W | Current input on first input
-| total_power_p2 | W | Current input on second input
-| today_production | kWh | Today's production of both inputs combined
-| today_production_p1 | kWh | Today's production of first input
-| today_production_p2 | kWh | Today's production of second input
+| total_power | W | 逆变器的当前总输出
+| lifetime_production_p1 | kWh | 第一个输入的累计发电量
+| lifetime_production_p2 | kWh | 第二个输入的累计发电量
+| lifetime_production | kWh | 两个输入合计的累计发电量
+| total_power_p1 | W | 第一个输入的当前输入功率
+| total_power_p2 | W | 第二个输入的当前输入功率
+| today_production | kWh | 两个输入合计的今日发电量
+| today_production_p1 | kWh | 第一个输入的今日发电量
+| today_production_p2 | kWh | 第二个输入的今日发电量
 
-### Binary sensors
+### 二进制传感器
 
-| Sensor ID  | Description
+| 传感器 ID  | 描述
 |---|---|
-| off_grid_status | On when the inverter is not connected to the power grid
-| dc_1_short_circuit_error_status | Short circuit detected on first input
-| dc_2_short_circuit_error_status | Short circuit detected on second input
-| output_fault_status | Output because of any error deactivated
+| off_grid_status | 逆变器未连接到电网时开启
+| dc_1_short_circuit_error_status | 第一个输入检测到短路
+| dc_2_short_circuit_error_status | 第二个输入检测到短路
+| output_fault_status | 因任何错误而停用输出
 
-## Settings
+## 设置
 
-| Setting ID | Type | Description
+| 设置 ID | 类型 | 描述
 |---|---|---|
-| inverter_status | switch | Enables or disables the inverter's output
-| output_limit | number | Sets the max output of the inverter
+| inverter_status | switch | 启用或禁用逆变器的输出
+| output_limit | number | 设置逆变器的最大输出
 
 
-## Flash Endurance
+## 闪存耐久性
 
-There has been a discussion about the inverter's lifetime being shortened when using the `output_limit` setting excessively. APsystems officially confirmed this to me while also acknowledging that newer hardware versions don't have this issue, while older ones should be updated at most every 300 seconds. Newer inverters have a serial number starting with `Ex701` and thus aren't at risk of flash wear when setting the `output_limit` more frequently than every 300 seconds.
+有讨论指出，过度使用 `output_limit` 设置会缩短逆变器的使用寿命。APsystems 官方已向我确认了这一点，同时也表示较新的硬件版本不存在此问题，而较旧的版本最多应每 300 秒更新一次。较新的逆变器序列号以 `Ex701` 开头，因此即使比每 300 秒更频繁地设置 `output_limit` 也不会有闪存磨损的风险。
 
 
-## Prerequisites
+## 前提条件
 
-Make sure the local API is activated and set to **Continuously**. For that, connect to the inverter via Bluetooth using the app and go to **Settings** > **Local Mode**, set the switch **Enable Local Mode** to on, and make sure to set this to **Continuously**.
+请确保本地 API 已激活并设置为 **Continuously**（持续）。为此，请使用应用程序通过蓝牙连接到逆变器，然后前往 **Settings**（设置）> **Local Mode**（本地模式），将 **Enable Local Mode**（启用本地模式）开关打开，并确保将其设置为 **Continuously**（持续）。
 
 {% note %}
-If **Settings** > **Local Mode** is not visible in the APsystems app, the device is probably still connected to the APsystems cloud.
+如果 APsystems 应用程序中看不到 **Settings** > **Local Mode**，则设备可能仍连接到 APsystems 云端。
 
-To make **Settings** > **Local Mode** available:
+要使 **Settings** > **Local Mode** 可用：
 
-1. Open the APsystems app on your mobile device.
-2. Sign out of your APsystems cloud account in the app.
-3. If the app specifically asks you to remove the device from the cloud so that you can use it locally, follow the on-screen steps.
-4. After you are signed out, reconnect to the inverter directly via Bluetooth.
+1. 在移动设备上打开 APsystems 应用程序。
+2. 在应用程序中退出您的 APsystems 云端账户。
+3. 如果应用程序特别要求您从云端移除设备以便在本地使用，请按照屏幕上的步骤操作。
+4. 退出登录后，直接通过蓝牙重新连接到逆变器。
 
-When you are connected via Bluetooth only, **Settings** > **Local Mode** should be visible in the app.
+当您仅通过蓝牙连接时，应用程序中应该可以看到 **Settings** > **Local Mode**。
 {% endnote %}
 
 {% include integrations/config_flow.md %}

@@ -1,39 +1,39 @@
 ---
-title: "Set switch power tracked state"
+title: "设置开关电源跟踪状态"
 action: bond.set_switch_power_tracked_state
 domain: bond
-description: "Updates the power state Home Assistant believes a Bond switch is in."
+description: "更新 Home Assistant 所认为的 Bond 开关电源状态。"
 related_actions:
   - bond.set_fan_speed_tracked_state
   - bond.set_light_power_tracked_state
   - bond.set_light_brightness_tracked_state
 ---
 
-Use this action to tell Home Assistant whether a Bond switch is actually on or off, without sending any signal to the switch. Bond controls many devices over one-way radio, so it cannot always sense their real state. If the tracked power state drifts out of sync with the switch, this action corrects it.
+使用此动作告诉 Home Assistant 某个 Bond 开关实际是开还是关，而不会向开关发送任何信号。Bond 通过单向无线电控制许多设备，因此它无法总是感知设备的真实状态。如果跟踪的电源状态与开关不同步，此动作可以纠正它。
 
 {% include actions/ui_header.md %}
 
-To set the tracked switch power state from an automation or a script:
+要从自动化或脚本中设置跟踪的开关电源状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Bond: Set switch power tracked state**.
-6. In **Entity**, select the switch you want to control.
-7. Turn **Power state** on or off to match the switch's actual state.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Bond: Set switch power tracked state**。
+6. 在 **Entity** 中，选择您想要控制的开关。
+7. 将 **Power state** 打开或关闭，以匹配开关的实际状态。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Power state:
-  description: "Turn on if the switch is actually on, or off if it is actually off."
+  description: "如果开关实际处于开启状态则打开，如果实际处于关闭状态则关闭。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bond.set_switch_power_tracked_state`. A basic example looks like this:
+在 YAML 中，此动作引用为 `bond.set_switch_power_tracked_state`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,13 +44,13 @@ action: |
     power_state: true
 {% endexample %}
 
-This tells Home Assistant that `switch.patio_heater` is on.
+这告诉 Home Assistant `switch.patio_heater` 处于开启状态。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 power_state:
-  description: "Whether the switch is actually on (true) or off (false)."
+  description: "开关实际是开启（true）还是关闭（false）。"
   required: true
   type: boolean
   default: false
@@ -58,20 +58,20 @@ power_state:
 
 {% include actions/targets.md domain="switch" entity_type="Bond switch" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one switch. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在 UI 中，此动作使用 **Entity** 字段而不是目标。在那里，您可以选择一个开关。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Edit in YAML**。
 
-## Good to know
+## 了解更多
 
-- This action only updates the tracked state. It does not send a signal to the switch, so the device stays exactly as it is.
-- Use it to resync Home Assistant after the switch was changed with the original remote.
+- 此动作仅更新跟踪的状态。它不会向开关发送信号，因此设备保持原样。
+- 当开关被原装遥控器更改后，可以使用它来重新同步 Home Assistant。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: resync the switch state after using the remote
+### 自动化：使用遥控器后重新同步开关状态
 
-Use this automation when a physical remote tells Home Assistant the switch was turned on, so the tracked state matches reality.
+当物理遥控器告诉 Home Assistant 开关已被打开时，使用此自动化，使跟踪的状态与现实一致。
 
 - **Trigger**: State changed
   - **Entity**: Heater remote button sensor

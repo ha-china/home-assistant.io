@@ -1,10 +1,10 @@
 blueprint:
-  name: "Turn on Casper Glow and pause at nightlight level"
-  description: "Turns on the Casper Glow at a set time, then pauses the dimming sequence when a specified number of minutes remain, holding the light at a dim nightlight level. Requires the Dimming End Time sensor to be enabled."
+  name: "打开 Casper Glow 并在夜灯亮度处暂停"
+  description: "在设定时间打开 Casper Glow，当剩余指定分钟数时暂停调暗过程，使灯光保持在较暗的夜灯亮度。需要启用调光结束时间传感器。"
   domain: automation
   input:
     bedtime:
-      name: Turn-on time
+      name: 开启时间
       selector:
         time:
     glow_device:
@@ -14,7 +14,7 @@ blueprint:
           filter:
             - integration: casper_glow
     dimming_minutes:
-      name: Dimming duration
+      name: 调光时长
       default: "15"
       selector:
         select:
@@ -25,7 +25,7 @@ blueprint:
             - "60"
             - "90"
     pause_at_remaining:
-      name: Pause when this many minutes remain
+      name: 剩余多少分钟时暂停
       default: 10
       selector:
         number:

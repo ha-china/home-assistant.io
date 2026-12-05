@@ -1,39 +1,39 @@
 ---
-title: "Restart app"
+title: "重启应用"
 action: hassio.app_restart
 domain: hassio
-description: "Restarts a Home Assistant app."
+description: "重启一个 Home Assistant 应用。"
 related_actions:
   - hassio.app_start
   - hassio.app_stop
   - hassio.app_stdin
 ---
 
-Use this action to restart a running {% term app %}. A common use is to restart an app on a schedule, or to recover an app that has stopped responding, without restarting all of Home Assistant.
+使用此动作重启一个正在运行的 {% term app %}。常见用途是按计划重启应用，或在应用停止响应时将其恢复，而无需重启整个 Home Assistant。
 
 {% include actions/ui_header.md %}
 
-To restart an app from an automation or a script:
+要从自动化或脚本中重启应用：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Supervisor: Restart app**.
-6. Select the **App** to restart.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Supervisor: Restart app**。
+6. 选择要重启的 **App**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 App:
-  description: The app to restart.
+  description: 要重启的应用。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hassio.app_restart`. A basic example looks like this:
+在 YAML 中，此动作写作 `hassio.app_restart`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,31 +42,31 @@ action: |
     app: core_ssh
 {% endexample %}
 
-Use the slug of the app, which you can find on the app's page under **Settings** > **Add-ons**.
+使用应用的 slug，您可以在应用页面的 **Settings** > **Add-ons** 下找到它。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 app:
-  description: The slug of the app to restart.
+  description: 要重启的应用的 slug。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- This action is only available when you run {% term "Home Assistant Operating System" %} or the Supervised installation method. It is not available on {% term "Home Assistant Container" %} or {% term "Home Assistant Core" %}.
+- 只有管理员才能运行此动作。
+- 此动作仅在您运行 {% term "Home Assistant Operating System" %} 或 Supervised 安装方式时可用。在 {% term "Home Assistant Container" %} 或 {% term "Home Assistant Core" %} 上不可用。
 
 {% include actions/more_examples.md %}
 
-### Automation: restart an app every night
+### 自动化：每晚重启一个应用
 
-Restart an app once a day to keep it running smoothly.
+每天重启一次应用，以保持其平稳运行。
 
-- **Trigger**: Time, at 04:00
-- **Action**: Home Assistant Supervisor: Restart app
-  - **App**: `core_mosquitto`
+- **Trigger**：Time，时间为 04:00
+- **Action**：Home Assistant Supervisor: Restart app
+  - **App**：`core_mosquitto`
 
 {% details "Show example YAML" %}
 

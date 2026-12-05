@@ -1,8 +1,8 @@
 ---
-title: "Set device value"
+title: "设置设备值"
 action: homematic.set_device_value
 domain: homematic
-description: "Controls a Homematic device manually using its setValue method."
+description: "使用设备的 setValue 方法手动控制 Homematic 设备。"
 related_actions:
   - homematic.put_paramset
   - homematic.virtualkey
@@ -11,48 +11,48 @@ related_actions:
   - homematic.set_install_mode
 ---
 
-Use this action to control a device manually, even devices without built-in support in Home Assistant. It gives you direct access to the setValue method of the device, which can serve as a workaround when a device is not yet supported or only partially implemented.
+使用此动作可手动控制设备，即使是 Home Assistant 中没有内置支持的设备也可以。它让你可以直接访问设备的 setValue 方法，当设备尚未受支持或仅部分实现时，这可以作为变通方法。
 
-If you have multiple hosts, you can choose the one hosting a specific device by setting the **Interface** to the name you gave it in your configuration.
+如果你有多个主机，可以通过将**接口**设置为你为它在配置中指定的名称，来选择承载特定设备的主机。
 
 {% include actions/ui_header.md %}
 
-To set a device value from an automation or a script:
+要从自动化或脚本中设置设备值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Homematic: Set device value**.
-6. Enter the **Address**, **Channel**, **Param**, and **Value** and, optionally, a **Value type** and **Interface**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分中，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Homematic: 设置设备值**。
+6. 输入 **地址**、**通道**、**参数** 和 **值**，以及可选的 **值类型** 和 **接口**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Address:
-  description: "The address of the Homematic device, or BidCoS-RF for the virtual remote."
+地址:
+  description: "Homematic 设备的地址，或虚拟遥控器的 BidCoS-RF。"
   required: true
-Channel:
-  description: "The channel to send the value to."
+通道:
+  description: "要向其发送值的通道。"
   required: true
-Param:
-  description: "The parameter to set, such as STATE or SET_TEMPERATURE."
+参数:
+  description: "要设置的参数，例如 STATE 或 SET_TEMPERATURE。"
   required: true
-Value:
-  description: "The new value to set."
+值:
+  description: "要设置的新值。"
   required: true
-Value type:
-  description: "The type to convert the value to: boolean, dateTime.iso8601, double, int, or string."
-Interface:
-  description: "The name of the interface from your configuration. Only needed when you have more than one."
+值类型:
+  description: "要将值转换为的类型：boolean、dateTime.iso8601、double、int 或 string。"
+接口:
+  description: "配置中的接口名称。仅在你拥有多个接口时需要。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematic.set_device_value`:
+在 YAML 中，将此动作引用为 `homematic.set_device_value`：
 
 {% example %}
 action: |
@@ -64,7 +64,7 @@ action: |
     value: 23.0
 {% endexample %}
 
-To set the active profile on a thermostat, pass the value as an integer:
+要设置恒温器的活动配置文件，请将值作为整数传递：
 
 {% example %}
 action: |
@@ -77,31 +77,31 @@ action: |
     value_type: int
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
-  description: "The address of the Homematic device, or BidCoS-RF for the virtual remote."
+  description: "Homematic 设备的地址，或虚拟遥控器的 BidCoS-RF。"
   required: true
   type: string
 channel:
-  description: "The channel to send the value to."
+  description: "要向其发送值的通道。"
   required: true
   type: integer
 param:
-  description: "The parameter to set, such as STATE or SET_TEMPERATURE."
+  description: "要设置的参数，例如 STATE 或 SET_TEMPERATURE。"
   required: true
   type: string
 value:
-  description: "The new value to set."
+  description: "要设置的新值。"
   required: true
   type: any
 value_type:
-  description: "The type to convert the value to: boolean, dateTime.iso8601, double, int, or string."
+  description: "要将值转换为的类型：boolean、dateTime.iso8601、double、int 或 string。"
   required: false
   type: string
 interface:
-  description: "The name of the interface from your configuration. Only needed when you have more than one."
+  description: "配置中的接口名称。仅在你拥有多个接口时需要。"
   required: false
   type: string
 {% endoptions_yaml %}

@@ -1,5 +1,5 @@
 ---
-description: Connect and control your Casatelli pellet stoves using the Palazzetti integration
+description: 使用 Palazzetti 集成连接并控制您的 Casatelli 生物质颗粒炉
 ha_release: 2026.12
 ha_domain: casatelli
 ---

@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to set up image processing with Home Assistant.
+description: 有关如何使用 Home Assistant 设置图像处理的说明。
 ha_release: 0.36
 ha_domain: image_processing
 ---
 
-Image processing enables Home Assistant to process images from [cameras](/integrations/#camera). Only camera entities are supported as sources.
+图像处理使 Home Assistant 能够处理来自[摄像头](/integrations/#camera)的图像。仅支持摄像头实体作为来源。
 
 {% include integrations/building_block_integration.md %}
 
-## Image processing states
+## 图像处理状态
 
-The state of an image processing entity depends on the integration that provides it. For face recognition, the state is the name of the person detected with the highest confidence, or the motion that was detected. If the integration does not report a confidence level, the state is the number of detected faces.
+图像处理实体的状态取决于提供它的集成。对于人脸识别，状态是置信度最高的人物的名称，或检测到的动作。如果该集成不报告置信度，则状态是检测到的人脸数量。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可以具有以下状态。每一项先显示界面标签，随后是存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：该实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 ## ALPR
 
-ALPR entities have a vehicle counter attribute `vehicles` and all found plates are stored in the `plates` attribute.
+ALPR 实体具有车辆计数器属性 `vehicles`，所有找到的车牌都存储在 `plates` 属性中。
 
-The `found_plate` event is triggered after OpenALPR has found a new license plate.
+在 OpenALPR 找到新车牌后，会触发 `found_plate` 事件。
 
 ```yaml
 # Example configuration.yaml automation entry
@@ -36,13 +36,13 @@ automation:
 ...
 ```
 
-The following event attributes will be present (platform-dependent): `entity_id`, `plate`, `confidence`
+以下事件属性将会存在（取决于平台）：`entity_id`、`plate`、`confidence`
 
 ## Face
 
-Face entities have a face counter attribute `total_faces` and all face data is stored in the `faces` attribute.
+Face 实体具有人脸计数器属性 `total_faces`，所有人脸数据都存储在 `faces` 属性中。
 
-The `detect_face` event is triggered after a Face entity has found a face.
+在 Face 实体找到人脸后，会触发 `detect_face` 事件。
 
 ```yaml
 # Example configuration.yaml automation entry
@@ -57,11 +57,11 @@ automation:
 ...
 ```
 
-The following event attributes will be present (platform-dependent): `entity_id`, `name`, `confidence`, `age`, `gender`, `motion`, `glasses`
+以下事件属性将会存在（取决于平台）：`entity_id`、`name`、`confidence`、`age`、`gender`、`motion`、`glasses`
 
-## scan_interval and optimizing Resources
+## scan_interval 与优化资源
 
-Image processing integrations process the image from a camera at a fixed period given by the `scan_interval`. This leads to excessive processing if the image on the camera hasn't changed, as the default `scan_interval` is 10 seconds. You can override this by adding to your configuration `scan_interval: 10000` (setting the interval to 10,000 seconds), and then call the `image_processing.scan` action when you actually want to perform processing.
+图像处理集成会以 `scan_interval` 给定的固定周期处理来自摄像头的图像。如果摄像头上的图像没有变化，这会导致过度处理，因为默认的 `scan_interval` 是 10 秒。你可以通过在配置中添加 `scan_interval: 10000`（将间隔设置为 10,000 秒）来覆盖此设置，然后在你实际想要执行处理时调用 `image_processing.scan` 动作。
 
 ```yaml
 # Example configuration.yaml

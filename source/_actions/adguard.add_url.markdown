@@ -1,8 +1,8 @@
 ---
-title: "Add URL"
+title: "添加 URL"
 action: adguard.add_url
 domain: adguard
-description: "Adds a new filter subscription to AdGuard Home."
+description: "向 AdGuard Home 添加新的过滤器订阅。"
 related_actions:
   - adguard.remove_url
   - adguard.enable_url
@@ -11,38 +11,38 @@ related_actions:
   - adguard.pause_protection
 ---
 
-The **AdGuard Home: Add URL** action subscribes AdGuard Home to a new filter list. AdGuard Home downloads the rules from the URL you provide and starts blocking the domains on that list.
+**AdGuard Home: 添加 URL** 动作会让 AdGuard Home 订阅新的过滤器列表。AdGuard Home 会从你提供的 URL 下载规则，并开始屏蔽该列表中的域名。
 
-This is handy when you want to bring an extra blocklist online only when you need it, for example a stricter list during exam week or a seasonal list around the holidays, instead of adding it by hand in the AdGuard Home interface.
+当你只想在需要时才启用额外的屏蔽列表时，这会很方便。例如，在考试周使用更严格的列表，或在节假日前后使用季节性列表，而不必在 AdGuard Home 界面中手动添加。
 
 {% include actions/ui_header.md %}
 
-To add a filter subscription from an automation or a script:
+要从自动化或脚本添加过滤器订阅：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AdGuard Home: Add URL**.
-6. Enter a **Name** for the subscription and the **URL** of the filter list.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开已有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **AdGuard Home: 添加 URL**。
+6. 输入订阅的 **名称** 和过滤器列表的 **URL**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Name:
-  description: The name of the filter subscription.
+  description: 过滤器订阅的名称。
   required: true
 URL:
-  description: The filter URL to subscribe to, containing the filter rules.
+  description: 要订阅的过滤器 URL，其中包含过滤规则。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `adguard.add_url`. A basic example looks like this:
+在 YAML 中，此动作称为 `adguard.add_url`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,42 +52,42 @@ action: |
     url: "https://www.example.com/filter/1.txt"
 {% endexample %}
 
-This subscribes AdGuard Home to the filter list at the given URL.
+这会让 AdGuard Home 订阅给定 URL 处的过滤器列表。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
   description: >
-    The name of the filter subscription.
+    过滤器订阅的名称。
   required: true
   type: string
 url:
   description: >
-    The filter URL to subscribe to, containing the filter rules.
+    要订阅的过滤器 URL，其中包含过滤规则。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解事项
 
-- A newly added subscription is enabled right away.
-- AdGuard Home does not block on the new rules until it has downloaded the list. To apply them immediately, follow this action with [Refresh](/actions/adguard.refresh/).
+- 新添加的订阅会立即启用。
+- AdGuard Home 在下载完列表之前不会按新规则进行屏蔽。要立即应用这些规则，请在此动作之后执行 [刷新](/actions/adguard.refresh/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: add a stricter blocklist during study time
+### 自动化：在学习时间添加更严格的屏蔽列表
 
-When study time starts, subscribe to an extra blocklist and refresh AdGuard Home so the rules take effect right away.
+当学习时间开始时，订阅额外的屏蔽列表，并刷新 AdGuard Home，使规则立即生效。
 
-- **Trigger**: State changed
-  - **Entity**: Study time helper
-  - **To**: On
-- **Action**: AdGuard Home: Add URL, followed by AdGuard Home: Refresh
+- **触发器**：状态改变
+  - **实体**：学习时间辅助元素
+  - **变为**：开启
+- **动作**：AdGuard Home: 添加 URL，随后是 AdGuard Home: 刷新
 
-{% details "YAML example for adding a blocklist during study time" %}
+{% details "在学习时间添加屏蔽列表的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,82 +1,82 @@
 blueprint:
-  name: Ask a Yes/No question
+  name: 询问一个是/否问题
   description: |
-    Ask a simple Yes/No question. Supports 50 different ways of confirming or rejecting the question. Supports retries.
+    询问一个简单的“是/否”问题。支持 50 种不同的确认或拒绝该问题的方式。支持重试。
   domain: script
   author: JLo
   homeassistant:
     min_version: 2025.6.99
   input:
     question:
-      name: Question
-      description: The question that will be asked by the voice assistant.
+      name: 问题
+      description: 语音助手将要询问的问题。
       selector:
         text:
 
     yes_section:
-      name: Confirmation ('Yes', 'Of course', ...)
-      description: Define what should happen if you reply positively to the question asked.
+      name: 确认（“是”、“当然”、……）
+      description: 定义当你对所问的问题给出肯定回答时应该发生什么。
       icon: mdi:play
       input:
         yes_actions:
-          name: Actions
-          description: Actions to perform if you reply positively to the question asked.
+          name: 动作
+          description: 当你对所问的问题给出肯定回答时要执行的动作。
           default: []
           selector:
             action:
         yes_answer:
-          name: Answer
-          description: Answer of the voice assistant if you reply positively to the question asked.
+          name: 回答
+          description: 当你对所问的问题给出肯定回答时语音助手的回答。
           default: "Done"
           selector:
             text:
 
     no_section:
-      name: Rejection ('No', 'Negative', ...)
-      description: Define what should happen if you reply negatively to the question asked.
+      name: 拒绝（“否”、“不行”、……）
+      description: 定义当你对所问的问题给出否定回答时应该发生什么。
       icon: mdi:stop
       input:
         no_actions:
-          name: Actions
-          description: Actions to perform if you reply negatively to the question asked.
+          name: 动作
+          description: 当你对所问的问题给出否定回答时要执行的动作。
           default: []
           selector:
             action:
         no_answer:
-          name: Answer
-          description: Answer of the voice assistant if you reply negatively to the question asked.
+          name: 回答
+          description: 当你对所问的问题给出否定回答时语音助手的回答。
           default: "Action cancelled"
           selector:
             text:
 
     other_section:
-      name: Other responses
-      description: Define what should happen if the response is not understood.
+      name: 其他回答
+      description: 定义当回答无法被理解时应该发生什么。
       icon: mdi:help
       collapsed: true
       input:
         other_actions:
-          name: Actions
-          description: Actions to perform if the response is not understood.
+          name: 动作
+          description: 当回答无法被理解时要执行的动作。
           default: []
           selector:
             action:
         other_answer:
-          name: Answer
-          description: Answer of the voice assistant if the response is not understood.
+          name: 回答
+          description: 当回答无法被理解时语音助手的回答。
           default: "Sorry, I couldn't understand that"
           selector:
             text:
 
     repeat_section:
-      name: Advanced parameters (Retries)
-      description: Define how many times the question should be asked if the answer is not understood.
+      name: 高级参数（重试）
+      description: 定义当回答无法被理解时应该重复询问该问题多少次。
       icon: mdi:cog
       collapsed: true
       input:
         number_of_retries:
-          name: Number of retries
-          description: Number of times the question should be re-asked if the answer is not understood.
+          name: 重试次数
+          description: 当回答无法被理解时应该重新询问该问题的次数。
           default: 0
           selector:
             number:
@@ -86,8 +86,8 @@ blueprint:
 
 fields:
   voice_assistant:
-    name: Voice assistant
-    description: The voice assistant that will be used for that conversation.
+    name: 语音助手
+    description: 将用于该对话的语音助手。
     required: true
     selector:
       entity:
@@ -95,8 +95,8 @@ fields:
         filter:
           - domain: assist_satellite
   preannounce:
-    name: Preannounce
-    description: Play a sound before the question is asked.
+    name: 预告
+    description: 在询问问题之前播放提示音。
     required: true
     default: true
     selector:

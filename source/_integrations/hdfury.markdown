@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate HDFury devices within Home Assistant.
+description: 如何在 Home Assistant 中集成 HDFury 设备的说明。
 ha_release: 2026.2
 ha_domain: hdfury
 ---
 
-The **HDFury** {% term integration %} allows you to control and monitor your [HDFury](https://hdfury.com/) device.
+**HDFury** {% term integration %} 集成允许您控制和监测您的 [HDFury](https://hdfury.com/) 设备。
 
-## Use cases
+## 使用场景
 
-- Monitor current device state.
-- Control the HDMI port selectors and operation state.
-- Control audio muting, and display/relay configuration.
-- Monitor HDMI input, output, and audio signal status.
+- 监测设备当前状态。
+- 控制 HDMI 端口选择器和运行状态。
+- 控制音频静音以及显示/继电器配置。
+- 监测 HDMI 输入、输出和音频信号状态。
 
-## Supported devices
+## 支持的设备
 
 - [VRROOM](https://hdfury.com/product/8k-vrroom-40gbps/)
 - [Diva](https://hdfury.com/product/4k-diva-18gbps/)
@@ -23,85 +23,85 @@ The **HDFury** {% term integration %} allows you to control and monitor your [HD
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of the HDFury Device."
+  description: "HDFury 设备的主机名或 IP 地址。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration will fetch data from each device.
-Below is a complete overview of the entities this integration provides.
+该集成将从每台设备获取数据。
+以下是该集成提供的实体（entity）的完整概览。
 
-### Button
+### 按钮（Button）
 
-- Issue hotplug (Sends a command to hotplug TX & RX connected devices)
-- Restart (Reboot the device remotely)
+- 热插拔（发送命令以热插拔已连接的 TX 和 RX 设备）
+- 重启（远程重启设备）
 
-### Number
+### 数字（Number）
 
-- Unmute delay (Controls time offset before sending audio data to SINK0)
-- eARC unmute delay (Controls time offset before sending audio data to eARC TX)
-- OLED fade timer (Controls time before the front-panel OLED display fades out)
-- Restart timer (Controls interval for automatic device restarts)
-- IP interrupt port (Controls the TCP command server port number)
+- 取消静音延迟（控制向 SINK0 发送音频数据前的时间偏移）
+- eARC 取消静音延迟（控制向 eARC TX 发送音频数据前的时间偏移）
+- OLED 渐隐计时器（控制前面板 OLED 显示屏渐隐前的时间）
+- 重启计时器（控制设备自动重启的间隔）
+- IP 中断端口（控制 TCP 命令服务器的端口号）
 
-### Select
+### 选择（Select）
 
-- Operation Mode (Controls the device Operation Mode, such as Splitter or Matrix)
-- Port Select TX0 (Controls the HDMI source selection for output TX0)
-- Port Select TX1 (Controls the HDMI source selection for output TX1)
+- 运行模式（控制设备的运行模式，例如 Splitter 或 Matrix）
+- 端口选择 TX0（控制输出 TX0 的 HDMI 信号源选择）
+- 端口选择 TX1（控制输出 TX1 的 HDMI 信号源选择）
 
-### Sensors
+### 传感器（Sensor）
 
-- Audio TX0 (Current audio format/status on HDMI output TX0)
-- Audio TX1 (Current audio format/status on HDMI output TX1)
-- Audio output (Current audio format/status on HDMI output AUD)
-- eARC/ARC status (Current eARC or ARC connection state)
-- EDID TXA0 (EDID received from TX0 audio channel)
-- EDID TXA1 (EDID received from TX1 audio channel)
-- EDID AUDA (EDID received from AUD audio output)
-- Input RX0 (Status and signal information for HDMI input RX0)
-- Input RX1 (Status and signal information for HDMI input RX1)
-- EDID TX0 (EDID received from TX0 video channel)
-- EDID TX1 (EDID received from TX1 video channel)
-- EDID AUD (EDID received from AUD video channel)
-- Output TX0 (Status and signal information for HDMI output TX0)
-- Output TX1 (Status and signal information for HDMI output TX1)
+- 音频 TX0（HDMI 输出 TX0 当前的音频格式/状态）
+- 音频 TX1（HDMI 输出 TX1 当前的音频格式/状态）
+- 音频输出（HDMI 输出 AUD 当前的音频格式/状态）
+- eARC/ARC 状态（当前 eARC 或 ARC 的连接状态）
+- EDID TXA0（从 TX0 音频通道接收到的 EDID）
+- EDID TXA1（从 TX1 音频通道接收到的 EDID）
+- EDID AUDA（从 AUD 音频输出接收到的 EDID）
+- 输入 RX0（HDMI 输入 RX0 的状态和信号信息）
+- 输入 RX1（HDMI 输入 RX1 的状态和信号信息）
+- EDID TX0（从 TX0 视频通道接收到的 EDID）
+- EDID TX1（从 TX1 视频通道接收到的 EDID）
+- EDID AUD（从 AUD 视频通道接收到的 EDID）
+- 输出 TX0（HDMI 输出 TX0 的状态和信号信息）
+- 输出 TX1（HDMI 输出 TX1 的状态和信号信息）
 
-### Switches
+### 开关（Switch）
 
-- Auto switch inputs (Automatically switches to the active HDMI input)
-- CEC (Enables or disables HDMI-CEC on all inputs and outputs)
-- CEC RX0 (Enables or disables HDMI-CEC on input RX0)
-- CEC RX1 (Enables or disables HDMI-CEC on input RX1)
-- CEC RX2 (Enables or disables HDMI-CEC on input RX2)
-- CEC RX3 (Enables or disables HDMI-CEC on input RX3)
-- HTPC mode RX0 (Enables HTPC-optimized mode for HDMI input RX0)
-- HTPC mode RX1 (Enables HTPC-optimized mode for HDMI input RX1)
-- HTPC mode RX2 (Enables HTPC-optimized mode for HDMI input RX2)
-- HTPC mode RX3 (Enables HTPC-optimized mode for HDMI input RX3)
-- Infrared (Enables or disables the IR receiver)
-- Mute audio TX0 (Mutes audio output on HDMI output TX0)
-- Mute audio TX1 (Mutes audio output on HDMI output TX1)
-- OLED display (Turns the front-panel OLED display on or off)
-- Relay (Controls the onboard relay output)
-- TX0 force +5v (Forces the +5v line on the HDMI cable for TX0 to be active)
-- TX1 force +5v (Forces the +5v line on the HDMI cable for TX1 to be active)
-- IP interrupt (Enables or disables the TCP command server)
+- 自动切换输入（自动切换到活动的 HDMI 输入）
+- CEC（在所有输入和输出上启用或禁用 HDMI-CEC）
+- CEC RX0（在输入 RX0 上启用或禁用 HDMI-CEC）
+- CEC RX1（在输入 RX1 上启用或禁用 HDMI-CEC）
+- CEC RX2（在输入 RX2 上启用或禁用 HDMI-CEC）
+- CEC RX3（在输入 RX3 上启用或禁用 HDMI-CEC）
+- HTPC 模式 RX0（为 HDMI 输入 RX0 启用 HTPC 优化模式）
+- HTPC 模式 RX1（为 HDMI 输入 RX1 启用 HTPC 优化模式）
+- HTPC 模式 RX2（为 HDMI 输入 RX2 启用 HTPC 优化模式）
+- HTPC 模式 RX3（为 HDMI 输入 RX3 启用 HTPC 优化模式）
+- 红外（启用或禁用红外接收器）
+- 静音音频 TX0（静音 HDMI 输出 TX0 上的音频输出）
+- 静音音频 TX1（静音 HDMI 输出 TX1 上的音频输出）
+- OLED 显示屏（打开或关闭前面板 OLED 显示屏）
+- 继电器（控制板载继电器输出）
+- TX0 强制 +5v（强制 TX0 的 HDMI 线缆上的 +5v 线路保持活动）
+- TX1 强制 +5v（强制 TX1 的 HDMI 线缆上的 +5v 线路保持活动）
+- IP 中断（启用或禁用 TCP 命令服务器）
 
-## Data updates
+## 数据更新
 
-This integration uses local {% term polling %}, meaning it checks for changes to all entities by regularly communicating with the HDFury device.
+该集成使用本地 {% term polling %}，即通过与 HDFury 设备定期通信来检查所有实体的变化。
 
-The integration will retrieve data from the device every minute.
+该集成将每分钟从设备获取一次数据。
 
-## Examples
+## 示例
 
-The following examples show how to use the HDFury integration in Home Assistant automations.
-These examples are just a starting point, and you can use them as inspiration to create your own automations.
+以下示例展示了如何在 Home Assistant 自动化（automation）中使用 HDFury 集成。
+这些示例只是一个起点，您可以以此为灵感创建自己的自动化。
 
-### Switch HDMI input
+### 切换 HDMI 输入
 
-The following example switches the HDFury input to the correct source when the media player powers on.
+以下示例在媒体播放器开机时，将 HDFury 输入切换到正确的信号源。
 
 ```yaml
 automation:
@@ -123,20 +123,20 @@ automation:
           option: 1
 ```
 
-## Known limitations
+## 已知限制
 
-The HDFury integration currently has no known limitations.
+HDFury 集成目前没有已知的限制。
 
-## Troubleshooting
+## 故障排除
 
-If you're experiencing issues with your HDFury integration, try these general troubleshooting steps:
+如果您的 HDFury 集成出现问题，请尝试以下常规故障排除步骤：
 
-1. Make sure your HDFury device is powered on and properly connected to your home network.
-2. Verify that the OLED screen on the HDFury device shows an IP address.
-3. If the integration shows as unavailable, try restarting both your HDFury device and Home Assistant.
+1. 确保您的 HDFury 设备已通电并正确连接到家庭网络。
+2. 检查 HDFury 设备上的 OLED 屏幕是否显示了 IP 地址。
+3. 如果集成显示为不可用，请尝试同时重启您的 HDFury 设备和 Home Assistant。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+该集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

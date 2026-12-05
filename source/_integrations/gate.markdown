@@ -1,40 +1,40 @@
 ---
-description: Use gate triggers and conditions in Home Assistant automations.
+description: 在 Home Assistant 自动化中使用大门触发器和条件。
 ha_release: 2026.4
 ha_domain: gate
 ---
 
-The **Gate** {% term integration %} provides dedicated triggers and conditions for gates in Home Assistant. It works with `cover` entities that use the `gate` device class, so you can react when a gate opens or closes, or check whether one is open before running an automation.
+**Gate** {% term integration %}（大门集成）为 Home Assistant 中的大门提供专用的触发器和条件。它适用于使用 `gate` 设备类别的 `cover` 实体（entity），因此您可以在大门打开或关闭时做出反应，或在运行自动化之前检查大门是否处于打开状态。
 
-## Supported entities
+## 支持的实体
 
-The Gate integration works with the following entity type when it uses the `gate` device class:
+当使用 `gate` 设备类别时，Gate 集成适用于以下实体类型：
 
-- `cover`, like driveway or courtyard gates that report whether they are open or closed
+- `cover`，例如能够报告打开或关闭状态的车道大门或庭院大门
 
-## Configuration
+## 配置
 
-The Gate integration does not require any configuration. It becomes available automatically when another integration provides a supported gate entity.
+Gate 集成不需要任何配置。当其他集成提供受支持的大门实体时，它会自动可用。
 
 {% include integrations/triggers.md %}
 
 {% include integrations/conditions.md %}
 
-## Gate automation examples
+## 大门自动化示例
 
-You can use these triggers and conditions to light your way, confirm that your property is secure, and get reminders when a gate is left open.
+您可以使用这些触发器和条件来照亮您的道路、确认您的房产安全无虞，并在大门未关时收到提醒。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn on the driveway lights when the gate opens after dark
+### 自动化：天黑后大门打开时打开车道灯
 
-If you come home after sunset, this automation turns on the driveway lights as soon as the gate opens. That gives you light where you need it without leaving the lights on all evening.
+如果您在日落后回家，此自动化会在大门打开时立即打开车道灯。这样既能在需要的地方提供照明，又不会让灯整晚亮着。
 
-- **Trigger**: Gate opened
-   - **Target**: Driveway gate
-- **Action**: Turn on light
+- **触发器**：大门已打开
+   - **目标**：车道大门
+- **动作**：打开灯
 
-{% details "YAML example for driveway lights when the gate opens" %}
+{% details "天黑后大门打开时打开车道灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -53,18 +53,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: remind you at bedtime if the gate is still open
+### 自动化：就寝时如果大门仍然打开则提醒您
 
-At the end of the day, this automation checks whether the gate is still open before you settle in for the night. If it is, Home Assistant sends a reminder so you can close it.
+在一天结束时，此自动化会在您准备就寝之前检查大门是否仍然打开。如果是，Home Assistant 会发送提醒，以便您将其关闭。
 
-- **Trigger**: Time
-- **Condition**: Gate is open
-  - **Target**: Driveway gate
-  - **Condition passes if**: Any
-- **Action**: Send a notification message
-  - **Target**: Mobile app
+- **触发器**：时间
+- **条件**：大门处于打开状态
+  - **目标**：车道大门
+  - **条件满足方式**：任意
+- **动作**：发送通知消息
+  - **目标**：移动应用
 
-{% details "YAML example for a bedtime gate reminder" %}
+{% details "就寝大门提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -89,6 +89,6 @@ automation: |
 
 {% enddetails %}
 
-## Known limitations
+## 已知限制
 
-Only `cover` entities that use the `gate` device class appear in these triggers and conditions. If your device uses a different entity type or device class, it will not be available here.
+只有使用 `gate` 设备类别的 `cover` 实体才会出现在这些触发器和条件中。如果您的设备使用其他实体类型或设备类别，则此处无法使用。

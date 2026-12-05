@@ -1,11 +1,11 @@
 blueprint:
-  name: Flash LIFX lights when something happens
+  name: 当某事发生时闪烁 LIFX 灯
   description: >
-    Run the LIFX pulse effect on one or more lights when a sensor turns on,
-    such as a doorbell button, a door sensor, or a motion sensor.
+    当传感器打开时，在一个或多个灯上运行 LIFX 脉冲效果，
+    例如门铃按钮、门磁传感器或运动传感器。
 
-    Useful as a visual signal when you can't hear a sound, for example when
-    the doorbell rings or a door is left open.
+    当您听不到声音时，例如门铃响起或门未关上时，
+    可作为视觉信号使用。
   domain: automation
   author: Djelibeybi
   homeassistant:
@@ -13,20 +13,20 @@ blueprint:
 
   input:
     trigger_entity:
-      name: Sensor
+      name: 传感器
       description: >
-        The sensor that starts the effect. The effect runs when this sensor
-        turns on, for example when a doorbell button is pressed.
+        启动该效果的传感器。当此传感器打开时效果会运行，
+        例如按下门铃按钮时。
       selector:
         entity:
           filter:
             - domain: binary_sensor
 
     lifx_lights:
-      name: LIFX lights
+      name: LIFX 灯
       description: >
-        The LIFX lights that run the pulse effect. You can select an area, a
-        device, or individual light entities.
+        运行脉冲效果的 LIFX 灯。您可以选择一个区域、
+        一个设备或单个灯实体。
       selector:
         target:
           entity:
@@ -34,11 +34,10 @@ blueprint:
               domain: light
 
     effect_mode:
-      name: Mode
+      name: 模式
       description: >
-        How the color changes. Breathe fades to the color and back, blink
-        switches straight to it, and strobe turns the light off between
-        color changes.
+        颜色变化的方式。Breathe 会淡入颜色再淡出，blink 直接切换到该颜色，
+        而 strobe 会在颜色变化之间关闭灯。
       default: breathe
       selector:
         select:
@@ -50,10 +49,9 @@ blueprint:
             - solid
 
     color_name:
-      name: Color
+      name: 颜色
       description: >
-        The color to flash. Select one of the listed colors or enter another
-        color name.
+        要闪烁的颜色。从列出的颜色中选择一个，或输入其他颜色名称。
       default: white
       selector:
         select:
@@ -69,8 +67,8 @@ blueprint:
             - yellow
 
     cycles:
-      name: Cycles
-      description: How many times the effect runs.
+      name: 循环次数
+      description: 效果运行的次数。
       default: 3
       selector:
         number:

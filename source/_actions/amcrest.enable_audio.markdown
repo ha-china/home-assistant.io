@@ -1,31 +1,31 @@
 ---
-title: Enable audio
+title: 启用音频
 action: amcrest.enable_audio
 domain: amcrest
-description: "Enables the audio stream on an Amcrest or Dahua camera."
+description: "在 Amcrest 或 Dahua 摄像头上启用音频流。"
 related_actions:
   - amcrest.disable_audio
 ---
 
-With this action, you can enable the audio stream on your Amcrest or Dahua camera.
+使用此动作，你可以在 Amcrest 或 Dahua 摄像头上启用音频流。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Amcrest: Enable audio**.
-6. In **Entity**, select the camera you want to control.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 以开始一个新的。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Amcrest: 启用音频**。
+6. 在 **实体** 中，选择你要控制的摄像头。
+7. 选择 **保存**。
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `amcrest.enable_audio`. A basic example looks like this:
+在 YAML 中，将此动作称为 `amcrest.enable_audio`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -34,13 +34,13 @@ action: |
     entity_id: camera.driveway
 {% endexample %}
 
-This enables the audio stream for the `camera.driveway` camera.
+这会为 `camera.driveway` 摄像头启用音频流。
 
-This action has no additional options.
+此动作没有其他选项。
 
 {% include actions/targets.md domain="camera" entity_type="Amcrest camera" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one camera. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在 UI 中，此动作有一个 **实体** 字段，而不是目标。在那里，你可以选择一个摄像头。要将设备、区域、楼层或标签用作目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **在 YAML 中编辑**。
 
 {% include actions/try_it.md %}
 

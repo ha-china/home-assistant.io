@@ -1,35 +1,35 @@
 ---
-title: "Turn on media player"
+title: "打开媒体播放器"
 action: media_player.turn_on
 domain: media_player
-description: "Turns on a media player."
+description: "打开媒体播放器。"
 related_actions:
   - media_player.turn_off
   - media_player.toggle
   - media_player.media_play
 ---
 
-Use this action to turn on a media player, such as a TV, speaker, or receiver.
+使用此动作打开媒体播放器，例如电视、音箱或功放。
 
 {% include actions/ui_header.md %}
 
-To turn on a media player from an automation or a script:
+要从自动化或脚本中打开媒体播放器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to turn on.
-6. From the actions shown for that target, select **Turn on media player**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要打开的媒体播放器。
+6. 在该目标显示的动作中，选择 **打开媒体播放器**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.turn_on`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.turn_on`。基本示例如下：
 
 {% example %}
 action: |
@@ -38,33 +38,33 @@ action: |
     entity_id: media_player.living_room
 {% endexample %}
 
-This turns on `media_player.living_room`.
+这将打开 `media_player.living_room`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with media players that support being turned on.
+- 此动作仅适用于支持被打开的媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn on the TV when you get home
+### 自动化：到家时打开电视
 
-Turn on a media player when you arrive home, for example to bring up your TV.
+当您到家时打开媒体播放器，例如打开您的电视。
 
-- **Trigger**: State changed
-  - **Entity**: Home owner person
-  - **To**: Home
-- **Action**: Turn on media player
-  - **Target**: Living room TV
+- **触发器**：状态改变
+  - **实体**：Home owner person
+  - **到**：Home
+- **动作**：打开媒体播放器
+  - **目标**：客厅电视
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

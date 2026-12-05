@@ -1,38 +1,38 @@
 ---
-title: "Remove from queue"
+title: "从队列中移除"
 action: heos.remove_from_queue
 domain: heos
-description: "Removes one or more items from a HEOS media player's play queue."
+description: "从 HEOS 媒体播放器的播放队列中移除一个或多个项目。"
 related_actions:
   - heos.get_queue
   - heos.move_queue_item
 ---
 
-Use this action to remove one or more items from a HEOS media player's play queue. You identify the items by their queue IDs, which you can look up with the [Get queue](/actions/heos.get_queue/) action.
+使用此动作可从 HEOS 媒体播放器的播放队列中移除一个或多个项目。您可以通过项目的队列 ID 来指定要移除的项目，这些 ID 可以使用 [获取队列](/actions/heos.get_queue/) 动作查询。
 
 {% include actions/ui_header.md %}
 
-To remove items from the queue from an automation or a script:
+要从自动化或脚本中移除队列中的项目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the HEOS media player you want to control.
-6. From the actions shown for that target, under **Denon HEOS**, select **Remove from queue**.
-7. Enter the **Queue IDs** of the items you want to remove.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您要设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们在其它对象调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见 [目标](#targets)），选择您要控制的 HEOS 媒体播放器。
+6. 从该目标显示的动作中，在 **Denon HEOS** 下选择 **Remove from queue**。
+7. 输入您要移除的项目的 **Queue IDs**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Queue IDs:
-  description: The IDs (positions) of the items in the queue to remove. You can find these with the Get queue action.
+  description: 要移除的队列中项目的 ID（位置）。您可以使用获取队列动作找到这些 ID。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `heos.remove_from_queue`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `heos.remove_from_queue`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,22 +45,22 @@ action: |
       - 3
 {% endexample %}
 
-This removes the first and third items from the queue of `media_player.family_room`.
+这会从 `media_player.family_room` 的队列中移除第一个和第三个项目。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 queue_ids:
-  description: The IDs (positions) of the items in the queue to remove. You can find these with the Get queue action.
+  description: 要移除的队列中项目的 ID（位置）。您可以使用获取队列动作找到这些 ID。
   required: true
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- Queue IDs start at 1. Use [Get queue](/actions/heos.get_queue/) first to look up the current positions, since they shift as items are added or removed.
+- 队列 ID 从 1 开始。请先使用 [获取队列](/actions/heos.get_queue/) 查询当前位置，因为随着项目的添加或移除，这些位置会发生变化。
 
 {% include actions/try_it.md %}
 

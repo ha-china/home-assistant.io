@@ -1,83 +1,83 @@
 ---
-description: Instructions on how to integrate GIOŚ (Polish Chief Inspectorate Of Environmental Protection) air quality service into Home Assistant.
+description: 将 GIOŚ（波兰环境监察总署）空气质量服务集成到 Home Assistant 的说明。
 ha_release: 0.104
 ha_domain: gios
 ---
 
-The **GIOŚ** {% term integration %} uses the [GIOŚ](https://powietrze.gios.gov.pl/pjp/current) web service of the Polish Chief Inspectorate of Environmental Protection (Główny Inspektorat Ochrony Środowiska) as a source for air quality data for your location. The integration provides the current pollutant concentrations and air quality indices measured by a selected measuring station in Poland.
+**GIOŚ** {% term integration %} 集成使用波兰环境监察总署（Główny Inspektorat Ochrony Środowiska）的 [GIOŚ](https://powietrze.gios.gov.pl/pjp/current) 网络服务作为您所在位置空气质量数据的数据源。该集成提供波兰所选测量站测得的当前污染物浓度和空气质量指数。
 
-## Use cases
+## 使用场景
 
-- Monitor the outdoor air quality near your home.
-- Get a notification to close the windows when the air quality is poor.
-- Control your ventilation system or air purifier based on the air quality.
-- Show the current outdoor air quality on your dashboard.
+- 监测您家附近的室外空气质量。
+- 当空气质量较差时，收到关闭窗户的通知。
+- 根据空气质量控制您的通风系统或空气净化器。
+- 在您的仪表盘上显示当前的室外空气质量。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Measuring station:
-    description: "The measuring station where the environmental data is collected. Select the station closest to your location from the list. Each station is added as a separate integration entry, and you cannot add the same station twice."
+    description: "采集环境数据的测量站。从列表中选择距离您位置最近的测量站。每个测量站都会作为单独的集成条目添加，且不能重复添加同一个测量站。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **GIOŚ** integration provides the following entities. Which entities are created depends on the pollutants measured by the selected measuring station.
+**GIOŚ** 集成提供以下实体。具体创建哪些实体取决于所选测量站测量的污染物。
 
-### Sensors
+### 传感器
 
-- **Air quality index**
-  - **Description**: Shows the overall air quality index for the measuring station. The possible values are **Very good**, **Good**, **Moderate**, **Sufficient**, **Bad**, and **Very bad**.
-- **Benzene**
-  - **Description**: Shows the benzene (C6H6) concentration in micrograms per cubic meter.
-- **Carbon monoxide**
-  - **Description**: Shows the carbon monoxide (CO) concentration in micrograms per cubic meter.
-- **Nitrogen dioxide**
-  - **Description**: Shows the nitrogen dioxide (NO2) concentration in micrograms per cubic meter.
-- **Nitrogen dioxide index**
-  - **Description**: Shows the air quality index for nitrogen dioxide. The possible values are the same as for the **Air quality index** sensor.
-- **Nitrogen monoxide**
-  - **Description**: Shows the nitrogen monoxide (NO) concentration in micrograms per cubic meter.
-- **Nitrogen oxides**
-  - **Description**: Shows the nitrogen oxides (NOx) concentration in micrograms per cubic meter.
-- **Ozone**
-  - **Description**: Shows the ozone (O3) concentration in micrograms per cubic meter.
-- **Ozone index**
-  - **Description**: Shows the air quality index for ozone. The possible values are the same as for the **Air quality index** sensor.
+- **空气质量指数**
+  - **描述**：显示测量站的整体空气质量指数。可能的取值为 **非常好**、**良好**、**中等**、**及格**、**差** 和 **非常差**。
+- **苯**
+  - **描述**：显示苯（C6H6）的浓度，单位为微克/立方米。
+- **一氧化碳**
+  - **描述**：显示一氧化碳（CO）的浓度，单位为微克/立方米。
+- **二氧化氮**
+  - **描述**：显示二氧化氮（NO2）的浓度，单位为微克/立方米。
+- **二氧化氮指数**
+  - **描述**：显示二氧化氮的空气质量指数。可能的取值与 **空气质量指数** 传感器相同。
+- **一氧化氮**
+  - **描述**：显示一氧化氮（NO）的浓度，单位为微克/立方米。
+- **氮氧化物**
+  - **描述**：显示氮氧化物（NOx）的浓度，单位为微克/立方米。
+- **臭氧**
+  - **描述**：显示臭氧（O3）的浓度，单位为微克/立方米。
+- **臭氧指数**
+  - **描述**：显示臭氧的空气质量指数。可能的取值与 **空气质量指数** 传感器相同。
 - **PM10**
-  - **Description**: Shows the concentration of particulate matter smaller than 10 micrometers in micrograms per cubic meter.
-- **PM10 index**
-  - **Description**: Shows the air quality index for PM10. The possible values are the same as for the **Air quality index** sensor.
+  - **描述**：显示直径小于 10 微米的颗粒物浓度，单位为微克/立方米。
+- **PM10 指数**
+  - **描述**：显示 PM10 的空气质量指数。可能的取值与 **空气质量指数** 传感器相同。
 - **PM2.5**
-  - **Description**: Shows the concentration of particulate matter smaller than 2.5 micrometers in micrograms per cubic meter.
-- **PM2.5 index**
-  - **Description**: Shows the air quality index for PM2.5. The possible values are the same as for the **Air quality index** sensor.
-- **Sulphur dioxide**
-  - **Description**: Shows the sulphur dioxide (SO2) concentration in micrograms per cubic meter.
-- **Sulphur dioxide index**
-  - **Description**: Shows the air quality index for sulphur dioxide. The possible values are the same as for the **Air quality index** sensor.
+  - **描述**：显示直径小于 2.5 微米的颗粒物浓度，单位为微克/立方米。
+- **PM2.5 指数**
+  - **描述**：显示 PM2.5 的空气质量指数。可能的取值与 **空气质量指数** 传感器相同。
+- **二氧化硫**
+  - **描述**：显示二氧化硫（SO2）的浓度，单位为微克/立方米。
+- **二氧化硫指数**
+  - **描述**：显示二氧化硫的空气质量指数。可能的取值与 **空气质量指数** 传感器相同。
 
-The index sensors become unavailable when GIOŚ does not publish an index for the related pollutant.
+当 GIOŚ 未发布相关污染物的指数时，指数传感器将变为不可用。
 
-## GIOŚ automation examples
+## GIOŚ 自动化示例
 
-The following example shows how to use the integration in Home Assistant automations. It is just a starting point, and you can use it as inspiration to create your own automations.
+以下示例展示了如何在 Home Assistant 自动化中使用该集成。这只是一个起点，您可以以此为灵感创建自己的自动化。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the PM10 level is too high
+### 自动化：PM10 水平过高时通知
 
-This automation sends a notification to your mobile device when the PM10 level exceeds 100 µg/m³. Replace the entity ID in the example with the entity ID of your station's **PM10** sensor.
+当 PM10 水平超过 100 µg/m³ 时，此自动化会向您的移动设备发送通知。请将示例中的实体 ID 替换为您测量站的 **PM10** 传感器的实体 ID。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: PM10 (`sensor.czerniawa_pm10`)
-  - **Above**: `100`
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
-  - **Title**: `High PM10 level alert`
-  - **Message**: The current PM10 level and a reminder to stay inside
+- **触发器**：数值状态越过阈值
+  - **实体**：PM10 (`sensor.czerniawa_pm10`)
+  - **高于**：`100`
+- **动作**：发送通知消息
+  - **目标**：My Device (`notify.my_device`)
+  - **标题**：`High PM10 level alert`
+  - **消息**：当前的 PM10 水平以及待在室内的提醒
 
-{% details "YAML example for notifying when the PM10 level is too high" %}
+{% details "PM10 水平过高时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -100,68 +100,68 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **GIOŚ** integration {% term polling polls %} data from the GIOŚ web service every 30 minutes. The GIOŚ terms of service allow downloading data no more than twice an hour, so this interval cannot be changed.
+**GIOŚ** 集成每 30 分钟从 GIOŚ 网络服务{% term polling 轮询 %}一次数据。GIOŚ 的服务条款允许每小时下载数据不超过两次，因此无法更改此间隔。
 
-## Known limitations
+## 已知限制
 
-- The availability of sensors depends on the selected measuring station. Not all stations provide data for all pollutants or indices.
-- GIOŚ may publish new measurements less frequently than every 30 minutes, so consecutive {% term polling polls %} can return unchanged data.
+- 传感器的可用性取决于所选的测量站。并非所有测量站都提供所有污染物或指数的数据。
+- GIOŚ 发布新测量数据的频率可能低于每 30 分钟一次，因此连续的{% term polling 轮询 %}可能返回未变化的数据。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Can't set up the integration" %}
+{% details "无法设置集成" %}
 
-### Symptom: "Failed to connect"
+### 症状：“无法连接”
 
-When you try to set up the integration, Home Assistant shows the message "Failed to connect", or the list of measuring stations does not load.
+当您尝试设置集成时，Home Assistant 显示“无法连接”消息，或者测量站列表无法加载。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach the GIOŚ web service, or the web service does not respond in time.
+Home Assistant 无法访问 GIOŚ 网络服务，或者该网络服务未及时响应。
 
-#### Resolution
+#### 解决方法
 
-1. Check that Home Assistant has a working internet connection.
-2. Check whether the [GIOŚ website](https://powietrze.gios.gov.pl/pjp/current) is available. The web service may be temporarily down for maintenance.
-3. Try again later.
+1. 检查 Home Assistant 是否具有可用的互联网连接。
+2. 检查 [GIOŚ 网站](https://powietrze.gios.gov.pl/pjp/current)是否可用。该网络服务可能因维护而暂时停用。
+3. 稍后重试。
 
-### Symptom: "Invalid sensors' data for this measuring station."
+### 症状：“此测量站的传感器数据无效。”
 
-When you select a measuring station, Home Assistant shows the message "Invalid sensors' data for this measuring station."
+当您选择一个测量站时，Home Assistant 显示“此测量站的传感器数据无效。”消息。
 
-#### Description
+#### 描述
 
-The GIOŚ web service does not return any usable measurements for the selected measuring station. This can happen when a station is temporarily out of service.
+GIOŚ 网络服务未为所选测量站返回任何可用的测量数据。当测量站暂时停止服务时可能会发生这种情况。
 
-#### Resolution
+#### 解决方法
 
-1. Select a different measuring station near your location.
-2. If you need this specific station, try again later when the station publishes data again.
-
-{% enddetails %}
-
-{% details "The entities are unavailable" %}
-
-### Symptom: The entities of the measuring station become unavailable
-
-The entities of the measuring station show as unavailable, or {% my logs title="**Settings** > **System** > **Logs**" %} contains messages about connecting to the GIOŚ web service or retrieving data from it.
-
-#### Description
-
-Home Assistant cannot reach the GIOŚ web service, or the web service does not return data for the selected measuring station. Individual index sensors can also become unavailable when GIOŚ temporarily does not publish an index for a pollutant.
-
-#### Resolution
-
-1. Check that Home Assistant has a working internet connection.
-2. Wait for the next data update. The integration retries automatically every 30 minutes, and the entities become available again when the GIOŚ web service returns data.
-3. If the problem persists, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), download the {% term diagnostics %} data, and include both in your issue report.
+1. 选择您位置附近的其他测量站。
+2. 如果您需要这个特定的测量站，请稍后在该测量站重新发布数据时重试。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "实体不可用" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：测量站的实体变为不可用
+
+测量站的实体显示为不可用，或者 {% my logs title="**Settings** > **System** > **Logs**" %} 中包含有关连接 GIOŚ 网络服务或从中检索数据的消息。
+
+#### 描述
+
+Home Assistant 无法访问 GIOŚ 网络服务，或者该网络服务未为所选测量站返回数据。当 GIOŚ 暂时未发布某种污染物的指数时，单个指数传感器也可能变为不可用。
+
+#### 解决方法
+
+1. 检查 Home Assistant 是否具有可用的互联网连接。
+2. 等待下一次数据更新。集成每 30 分钟自动重试一次，当 GIOŚ 网络服务返回数据时，实体将重新变为可用。
+3. 如果问题仍然存在，请启用[调试日志记录](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，下载{% term diagnostics 诊断 %}数据，并将两者一并附在您的问题报告中。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需执行任何额外步骤。
 
 {% include integrations/remove_device_service.md %}

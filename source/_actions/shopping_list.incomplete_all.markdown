@@ -1,46 +1,46 @@
 ---
-title: "Incomplete all shopping list items"
+title: "将所有购物清单项标记为未完成"
 action: shopping_list.incomplete_all
 domain: shopping_list
-description: "Marks all items as incomplete in the shopping list."
+description: "将购物清单中的所有条目标记为未完成。"
 related_actions:
   - shopping_list.complete_all
   - shopping_list.incomplete_item
 ---
 
-Use this action to mark every item on your shopping list as incomplete at once. A common use is to reset a recurring list, for example a weekly groceries list, so all the items are active again.
+使用此动作可以一次性将购物清单上的所有条目标记为未完成。一个常见用途是重置一个循环使用的清单，例如每周购物清单，让所有条目重新变为待办状态。
 
 {% include actions/ui_header.md %}
 
-To mark all items as incomplete from an automation or a script:
+要在自动化或脚本中将所有条目标记为未完成：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shopping list: Incomplete all shopping list items**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **购物清单：将所有购物清单项标记为未完成**。
+6. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shopping_list.incomplete_all`. It takes no options:
+在 YAML 中，此动作写作 `shopping_list.incomplete_all`。它不接受任何选项：
 
 {% example %}
 action: |
   action: shopping_list.incomplete_all
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有任何选项。
 
-## Good to know
+## 了解更多
 
-- This is the counterpart of [Complete all shopping list items](/actions/shopping_list.complete_all/).
+- 这是[将所有购物清单项标记为已完成](/actions/shopping_list.complete_all/)的对应操作。
 
 {% include actions/stuck.md %}
 

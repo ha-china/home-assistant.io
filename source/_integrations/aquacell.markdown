@@ -1,67 +1,67 @@
 ---
-description: Instructions on how to integrate AquaCell with Home Assistant.
+description: 将 AquaCell 与 Home Assistant 集成的说明。
 ha_release: 2024.7
 ha_domain: aquacell
 ---
 
-AquaCell is a water-softening device made by [Culligan](https://culliganinternational.com). The [AquaCell](https://www.aquacell-waterontharder.nl/) {% term integration %} allows you to monitor your AquaCell device in Home Assistant.
-You will need your Aquacell account information as used in the **AquaCell** app.
+AquaCell 是由 [Culligan](https://culliganinternational.com) 制造的软水设备。[AquaCell](https://www.aquacell-waterontharder.nl/) {% term integration %} 允许您在 Home Assistant 中监控您的 AquaCell 设备。
+您需要使用在 **AquaCell** 应用中所使用的 Aquacell 账户信息。
 
-This integration also supports other [Culligan brands](https://culliganinternational.com/brands) of water softener, such as [Harvey](https://www.harveywatersofteners.co.uk/) and [TwinTec](https://www.twintec.com/) (made by Harvey) softeners.
+此集成还支持其他 [Culligan 品牌](https://culliganinternational.com/brands)的软水机，例如 [Harvey](https://www.harveywatersofteners.co.uk/) 和 [TwinTec](https://www.twintec.com/)（由 Harvey 制造）软水机。
 
-## Supported devices
+## 支持的设备
 
-This integration only works for softener models which have an **i-Lid** and are configured through the 'Mijn AquaCell' or 'myHarvey' mobile app.
-These models are also recognizable by the required curved salt blocks.
+此集成仅适用于配备 **i-Lid** 并通过 'Mijn AquaCell' 或 'myHarvey' 移动应用进行配置的软水机型号。
+这些型号也可以通过所需的弧形盐块来识别。
 
 - [AquaCell](https://www.aquacell-waterontharder.nl/aquacell)
 - [HarveyArc Water Softener](https://www.harveywatersofteners.co.uk/products/water-softeners/harveyarc-water-softener)
 - [TwinTec Cobalt](https://www.twintec.com/our-products/tt-cobalt/)
 
-The Mijn AquaCell app can be found on the [Apple App Store](https://apps.apple.com/app/id1632415201) or on [Google Play](https://play.google.com/store/apps/details?id=com.aquacell.sws).
+Mijn AquaCell 应用可以在 [Apple App Store](https://apps.apple.com/app/id1632415201) 或 [Google Play](https://play.google.com/store/apps/details?id=com.aquacell.sws) 上找到。
 
-The myHarvey app can be found on the [Apple App Store](https://apps.apple.com/app/id1551338436) or on [Google Play](https://play.google.com/store/apps/details?id=com.harvey.sws).
+myHarvey 应用可以在 [Apple App Store](https://apps.apple.com/app/id1551338436) 或 [Google Play](https://play.google.com/store/apps/details?id=com.harvey.sws) 上找到。
 
-## Prerequisites
+## 前提条件
 
-The softener needs to be set up with the official app before being able to integrate it in Home Assistant.
+在将软水机集成到 Home Assistant 之前，需要先使用官方应用对其进行设置。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email address:
-  description: The email address used to log in to the mobile app used to monitor the softener.
+  description: 用于登录监控软水机的移动应用的电子邮件地址。
   required: true
   type: string
 Password:
-  description: The password used to log in to the mobile app used to monitor the softener.
+  description: 用于登录监控软水机的移动应用的密码。
   required: true
   type: string
 {% endconfiguration_basic %}
 
-## Sensors
+## 传感器
 
-This integration provides {% term sensors %} for the following information from the softener device:
+此集成为软水机设备的以下信息提供 {% term sensors %}：
 
-- Percentage of salt remaining.
-- Time remaining until 0% salt level is reached.
-- i-Lid battery level.
-- Wi-Fi signal strength.
-- Last update time. The time the softener last reported data to the cloud.
+- 剩余盐量百分比。
+- 达到 0% 盐位前的剩余时间。
+- i-Lid 电池电量。
+- Wi-Fi 信号强度。
+- 上次更新时间。软水机上次向云端报告数据的时间。
 
-## Use cases
+## 使用场景
 
-The integration provides sensors to monitor the salt level of the softener. You can use this information to create automations, for example, to notify you when the salt level is low and a refill is needed.
+该集成提供用于监控软水机盐位的传感器。您可以使用这些信息创建自动化，例如，在盐位过低需要补充时通知您。
 
-You can also easily plot the history of the salt level sensors over time, which can give you more insight into usage.
+您还可以轻松绘制盐位传感器随时间变化的历史记录，从而更深入地了解使用情况。
 
-## Examples
+## 示例
 
-The following examples show how to use this integration in Home Assistant automations.
+以下示例展示了如何在 Home Assistant 自动化中使用此集成。
 
-### Send notification when salt is running out
+### 盐量即将耗尽时发送通知
 
-The following example sends a notification to your mobile device when the salt is running out on either side.
+以下示例在任一侧的盐量即将耗尽时向您的移动设备发送通知。
 
 ```yaml
 automation:
@@ -83,20 +83,20 @@ automation:
             Place new salt blocks in the softener.
 ```
 
-## Data updates
+## 数据更新
 
-The device does not update frequently, the integration is {% term polling %} new data every day from the cloud.
+该设备不会频繁更新，此集成每天从云端{% term polling %}一次新数据。
 
-## Known limitations
+## 已知限制
 
-There are no known limitations for this integration.
+此集成没有已知的限制。
 
-## Troubleshooting
+## 故障排除
 
-There are no commonly known issues with this integration.
+此集成没有常见问题。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

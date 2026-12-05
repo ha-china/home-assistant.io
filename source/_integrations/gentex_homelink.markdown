@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to set up your HomeLink devices with Home Assistant.
+description: 有关如何将 HomeLink 设备与 Home Assistant 配合使用的说明。
 ha_release: 2026.1
 ha_domain: gentex_homelink
 ---
 
-The **HomeLink** {% term integration %} allows you to integrate your [HomeLink](https://homelink.com) devices in Home Assistant. The HomeLink app allows [HomeLink](https://homelink.com) owners to trigger smart home routines in a variety of cloud-based home automation platforms from the comfort of their vehicle. When you arrive home, one HomeLink button press can adjust the thermostat, turn on lights, disarm the security system, unlock the door, and begin playing your favorite music.
+**HomeLink** {% term integration %} 集成允许您将 [HomeLink](https://homelink.com) 设备集成到 Home Assistant 中。HomeLink 应用让 [HomeLink](https://homelink.com) 用户能够舒适地在车内触发各种基于云的家居自动化平台中的智能家居例程。当您到家时，只需按一下 HomeLink 按钮，即可调节恒温器、打开灯光、撤防安防系统、解锁房门，并开始播放您喜爱的音乐。
 
-## Prerequisites
+## 前提条件
 
-HomeLink is only compatible with HomeLink devices accessible via the HomeLink App. To prepare for an integration with Home Assistant:
+HomeLink 仅兼容可通过 HomeLink 应用访问的 HomeLink 设备。要与 Home Assistant 集成，请先做好以下准备：
 
 {% include integrations/config_flow.md %}
 
-During setup, you will be redirected to the HomeLink sign-in page to sign in. After you authorize Home Assistant, your HomeLink devices will be added automatically. You can use their buttons as device triggers in automations.
+在设置过程中，您将被重定向到 HomeLink 登录页面进行登录。在您授权 Home Assistant 后，您的 HomeLink 设备将自动添加。您可以在自动化中将它们的按钮用作设备触发器（device trigger）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

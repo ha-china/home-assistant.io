@@ -1,9 +1,9 @@
 ---
-title: Get recipe
+title: 获取食谱
 action: mealie.get_recipe
 domain: mealie
 response: required
-description: "Get a Mealie recipe by its ID or slug."
+description: "通过 ID 或 slug 获取 Mealie 食谱。"
 related_actions:
   - mealie.get_recipes
   - mealie.import_recipe
@@ -11,35 +11,35 @@ related_actions:
   - mealie.add_ingredient
 ---
 
-Use this action to get a recipe from Mealie by its ID or slug. The response includes the full details and steps for the recipe.
+使用此动作通过 ID 或 slug 从 Mealie 获取食谱。响应中包含该食谱的完整详情和步骤。
 
 {% include actions/ui_header.md %}
 
-To get a recipe from an automation or a script:
+要从自动化或脚本中获取食谱：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mealie: Get recipe**.
-6. Select the **Mealie instance** you want to use, and set the recipe ID or slug.
-7. In the **Response variable** field, enter a name to store the data in, such as `recipe`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Mealie: 获取食谱**。
+6. 选择要使用的 **Mealie 实例**，并设置食谱的 ID 或 slug。
+7. 在 **响应变量** 字段中，输入一个用于存储数据的名称，例如 `recipe`。
+8. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You select the Mealie instance instead.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签，而是由您选择 Mealie 实例。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mealie instance:
-  description: The Mealie instance to get the recipe from.
+  description: 要从中获取食谱的 Mealie 实例。
 Recipe ID or slug:
-  description: The ID or the slug of the recipe to get.
+  description: 要获取的食谱的 ID 或 slug。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mealie.get_recipe`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `mealie.get_recipe`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -50,30 +50,30 @@ action: |
   response_variable: recipe
 {% endexample %}
 
-This gets the recipe with the slug `roasted-tomato-soup` and stores it in the `recipe` response variable.
+这会获取 slug 为 `roasted-tomato-soup` 的食谱，并将其存储在 `recipe` 响应变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The ID of the Mealie config entry to get the recipe from.
+  description: 要从中获取食谱的 Mealie 配置条目的 ID。
   required: true
   type: string
 recipe_id:
-  description: The ID or the slug of the recipe to get.
+  description: 要获取的食谱的 ID 或 slug。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the full details and steps of the requested recipe.
+此动作返回所请求食谱的完整详情和步骤。
 
-## Good to know
+## 其他须知
 
-- To find the ID or slug of a recipe, use the [`mealie.get_recipes`](/actions/mealie.get_recipes/) action.
+- 要查找食谱的 ID 或 slug，请使用 [`mealie.get_recipes`](/actions/mealie.get_recipes/) 动作。
 
 {% include actions/stuck.md %}
 

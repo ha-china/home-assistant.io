@@ -1,6 +1,6 @@
 ---
 title: Certikin
-description: Connect and control your Certikin pool controllers using the NeoPool integration
+description: 使用 NeoPool 集成连接并控制您的 Certikin 泳池控制器
 ha_domain: certikin_neopool
 ha_integration_type: virtual
 ha_supporting_domain: neopool

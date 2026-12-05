@@ -1,50 +1,50 @@
 ---
-title: Write register
+title: 写入寄存器
 action: modbus.write_register
 domain: modbus
-description: "Writes a value to one or more Modbus holding registers."
+description: "将一个值写入一个或多个 Modbus 保持寄存器。"
 related_actions:
   - modbus.write_coil
   - modbus.stop
   - modbus.reload
 ---
 
-The **Modbus: Write register** action writes a value to one or more Modbus holding registers on a connected device. Use it to send setpoints, commands, or other numeric values directly to your hardware.
+**Modbus：写入寄存器** 动作会将一个值写入已连接设备上的一个或多个 Modbus 保持寄存器。用于将设定值、命令或其他数值直接发送到您的硬件。
 
-You can write a single value or a list of values. A single value uses Modbus function code `0x06` (write single register), while a list uses function code `0x10` (write multiple registers).
+您可以写入单个值或值列表。单个值使用 Modbus 功能码 `0x06`（写入单个寄存器），而列表使用功能码 `0x10`（写入多个寄存器）。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Modbus: Write register**.
-6. Fill in the address, the value to write, and optionally the device address and hub.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建** 以开始新建一个。
+3. 如果要设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Modbus：写入寄存器**。
+6. 填写地址、要写入的值，并可选择填写设备地址和集线器。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select the Modbus hub by name.
+此动作不支持目标。在界面中，不会提示您选择区域、设备、实体或标签。您需要按名称选择 Modbus 集线器。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Address:
-  description: The address of the register to write to.
-Value:
-  description: "A single value or a list of 16-bit values. To set a value like `0x0004`, you may need to reverse the byte order, for example `[4, 0]`, depending on the byte order of your device."
-Slave:
-  description: The device (slave) address on the Modbus network. Defaults to 1.
+地址:
+  description: 要写入的寄存器地址。
+值:
+  description: "单个值或 16 位值列表。要设置像 `0x0004` 这样的值，您可能需要反转字节顺序，例如 `[4, 0]`，具体取决于设备的字节顺序。"
+从站:
+  description: Modbus 网络上的设备（从站）地址。默认为 1。
   required: false
-Hub:
-  description: The name of the Modbus hub to use. Defaults to `modbus_hub`.
+集线器:
+  description: 要使用的 Modbus 集线器名称。默认为 `modbus_hub`。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `modbus.write_register`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `modbus.write_register`。基本示例如下：
 
 {% example %}
 action: |
@@ -54,39 +54,39 @@ action: |
     value: 42
 {% endexample %}
 
-This writes the value `42` to register `138` on the default hub.
+这会将值 `42` 写入默认集线器上的寄存器 `138`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
-  description: The address of the register to write to.
+  description: 要写入的寄存器地址。
   required: true
   type: integer
 value:
-  description: "A single value or a list of 16-bit values. A single value calls Modbus function code `0x06`, a list calls function code `0x10`. To set a value like `0x0004`, you may need to reverse the byte order, for example `[4, 0]`, depending on the byte order of your device."
+  description: "单个值或 16 位值列表。单个值调用 Modbus 功能码 `0x06`，列表调用功能码 `0x10`。要设置像 `0x0004` 这样的值，您可能需要反转字节顺序，例如 `[4, 0]`，具体取决于设备的字节顺序。"
   required: true
   type: any
 slave:
-  description: The device (slave) address on the Modbus network, between 0 and 255. Defaults to 1.
+  description: Modbus 网络上的设备（从站）地址，介于 0 和 255 之间。默认为 1。
   required: false
   type: integer
 hub:
-  description: The name of the Modbus hub to use.
+  description: 要使用的 Modbus 集线器名称。
   required: false
   type: string
   default: modbus_hub
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- Whether you need to reverse the byte or word order depends on the device and the byte order of your CPU.
+- 是否需要反转字节顺序或字顺序取决于设备以及您 CPU 的字节顺序。
 
 {% include actions/more_examples.md %}
 
-### Write a float32 value
+### 写入 float32 值
 
-To write a `float32` value, use the network format. For example, `10.0` is `0x41200000` in network-order hexadecimal, which you write as two 16-bit registers.
+要写入 `float32` 值，请使用网络格式。例如，`10.0` 按网络顺序的十六进制表示为 `0x41200000`，将其写为两个 16 位寄存器。
 
 {% example %}
 action: |

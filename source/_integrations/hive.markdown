@@ -1,95 +1,94 @@
 ---
-description: Instructions on how to integrate Hive devices with Home Assistant.
+description: 将 Hive 设备与 Home Assistant 集成的说明。
 ha_release: 0.59
 ha_domain: hive
 ---
 
-The **Hive** {% term integration %} for Home Assistant allows you to interact with supported devices and services offered by
-[hivehome.com](https://www.hivehome.com)
+Home Assistant 的 **Hive** {% term integration %}（集成）允许您与 [hivehome.com](https://www.hivehome.com) 提供的受支持设备和服务进行交互。
 
-This Hive integration uses the same username and password you use on the [Hive website](https://sso.hivehome.com) to configure it within Home Assistant. 2FA authentication must be enabled to use this integration. Once configured, Home Assistant will detect and add all Hive devices, including support for multi-zone heating.
+此 Hive 集成使用您在 [Hive 网站](https://sso.hivehome.com)上使用的相同用户名和密码，在 Home Assistant 中进行配置。必须启用 2FA 身份验证才能使用此集成。配置完成后，Home Assistant 将检测并添加所有 Hive 设备，包括对多区域供暖的支持。
 
 {% note %}
-The credentials used must be for the Hive account owner. Shared accounts or secondary users will not work with this integration.
+所使用的凭据必须是 Hive 账户所有者的凭据。共享账户或次要用户无法与此集成一起使用。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
   
 {% include integrations/actions.md %}
 
-## Platforms
+## 平台
 
-### Binary sensor
+### 二进制传感器
 
-The `hive` binary sensor integration integrates your Hive sensors into Home Assistant.
+`hive` 二进制传感器集成将您的 Hive 传感器集成到 Home Assistant 中。
 
-The platform supports the following Hive devices and sensors:
+该平台支持以下 Hive 设备和传感器：
 
-- Devices
-  - Hive Window or Door Sensor
-  - Hive Motion Sensor
-- Sensors
-  - Hive Hub Online Status
-  - Hive Hub 360 Glass Break
-  - Hive Hub 360 Dog Bark
-  - Hive Hub 360 Smoke CO2
+- 设备
+  - Hive 门窗传感器
+  - Hive 运动传感器
+- 传感器
+  - Hive Hub 在线状态
+  - Hive Hub 360 玻璃破碎
+  - Hive Hub 360 狗吠
+  - Hive Hub 360 烟雾 CO2
 
-### Climate
+### 温控
 
-The `hive` climate platform integrates your Hive thermostat and Hive radiator valves into Home Assistant, enabling control of setting the **mode** and setting the **target temperature**.
+`hive` 温控平台将您的 Hive 温控器和 Hive 散热器阀门集成到 Home Assistant 中，支持设置**模式**和设置**目标温度**。
 
-A short boost for Hive Heating can be set by using the **Boost** preset, this will turn on the boost feature for 30 minutes at 0.5 degrees higher than the current temperature.
+可以通过使用**Boost**（升压）预设来为 Hive 供暖设置短暂升压，这将以比当前温度高 0.5 度的温度开启升压功能 30 分钟。
 
-The platform supports the following Hive products:
+该平台支持以下 Hive 产品：
 
 - Hive Active Heating
 - Hive Multi-zone
 - Hive Radiator Valve
 
-### Light
+### 灯光
 
-The `hive` light platform integrates your Hive lights into Home Assistant, enabling control of various settings, depending on the model light.
+`hive` 灯光平台将您的 Hive 灯具集成到 Home Assistant 中，根据灯具型号支持控制各种设置。
 
-The platform supports the following Hive products:
+该平台支持以下 Hive 产品：
 
 - Hive Active Light Dimmable
 - Hive Active Light Cool to Warm White
 - Hive Active Light Color Changing
 
-### Sensor
+### 传感器
 
-The `hive` sensor integration exposes Hive data as a sensor.
+`hive` 传感器集成将 Hive 数据作为传感器呈现。
 
-The platform exposes the following sensors:
+该平台呈现以下传感器：
 
-- Battery level for supported products
-- Boost for supported products
-- Mode for supported products
-- State for supported products
-- Current temperature for supported products
-- Target temperature for supported products
+- 受支持产品的电池电量
+- 受支持产品的升压状态
+- 受支持产品的模式
+- 受支持产品的状态
+- 受支持产品的当前温度
+- 受支持产品的目标温度
   
-### Switch
+### 开关
 
-The `hive` switch platform integrates your Hive plugs into Home Assistant, enabling control of your devices.
+`hive` 开关平台将您的 Hive 插座集成到 Home Assistant 中，支持控制您的设备。
 
-The platform supports the following Hive products:
+该平台支持以下 Hive 产品：
 
 - Hive Active Plug
 - Hive Heat on Demand
 
-### Water heater
+### 热水器
 
-The `hive` water heater platform integrates your Hive hot water into Home Assistant, enabling control of setting the **mode**.
+`hive` 热水器平台将您的 Hive 热水集成到 Home Assistant 中，支持设置**模式**。
 
-The platform supports the following Hive products:
+该平台支持以下 Hive 产品：
 
 - Hot Water Control
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
 {% note %}
-Removing the integration will also deregister this Home Assistant instance from your Hive account. If you set up the integration again, you will need to register a new device during the configuration process.
+移除集成还会将此 Home Assistant 实例从您的 Hive 账户中注销。如果您再次设置该集成，则需要在配置过程中注册一个新设备。
 {% endnote %}

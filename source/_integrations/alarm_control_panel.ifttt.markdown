@@ -1,6 +1,6 @@
 ---
-title: "IFTTT Alarm control panel"
-description: "Instructions on how to integrate IFTTT-controlled security systems into Home Assistant."
+title: "IFTTT 报警控制面板"
+description: "如何将 IFTTT 控制的安全系统集成到 Home Assistant 的说明。"
 ha_release: 0.66
 ha_domain: ifttt
 related:
@@ -8,17 +8,17 @@ related:
     title: Configuration file
 ---
 
-The **IFTTT** {% term integration %} allows you to integrate security systems that have no open API but can be controlled through [IFTTT](https://ifttt.com/explore).
+**IFTTT** {% term integration %} 允许你集成那些没有开放 API、但可以通过 [IFTTT](https://ifttt.com/explore) 控制的安全系统。
 
-This {% term integration %} depends on the [IFTTT](/integrations/ifttt/) Home Assistant integration. See the integrations documentation to set it up.
+此 {% term integration %} 依赖于 [IFTTT](/integrations/ifttt/) Home Assistant 集成。请参阅该集成文档进行设置。
 
 {% note %}
-It is important to note that this platform fully relies on IFTTT to receive updates when the security system's state changes. Therefore, this platform shows an assumed state.
+需要注意的是，此平台完全依赖 IFTTT 来接收安全系统状态变化的更新。因此，此平台显示的是假定状态。
 {% endnote %}
 
-## Configuration
+## 配置
 
-To enable this, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此功能，请将以下行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -38,40 +38,40 @@ alarm_control_panel:
 
 {% configuration %}
 name:
-  description: The name of your Home Assistant alarm control panel.
+  description: 你的 Home Assistant 报警控制面板的名称。
   required: false
   type: string
 code:
-  description: The code for the alarm control panel.
+  description: 报警控制面板的代码。
   required: false
   type: string
 code_arm_required:
-  description: If true, the code is required to arm the alarm.
+  description: 如果为 true，则布防报警时需要提供代码。
   required: false
   type: boolean
   default: true
 event_arm_away:
-  description: IFTTT webhook event to call when the state is set to armed away.
+  description: 当状态设置为外出布防时调用的 IFTTT Webhook 事件。
   required: false
   type: string
   default: alarm_arm_away
 event_arm_home:
-  description: IFTTT webhook event to call when the state is set to armed home.
+  description: 当状态设置为在家布防时调用的 IFTTT Webhook 事件。
   required: false
   type: string
   default: alarm_arm_home
 event_arm_night:
-  description: IFTTT webhook event to call when the state is set to armed night.
+  description: 当状态设置为夜间布防时调用的 IFTTT Webhook 事件。
   required: false
   type: string
   default: alarm_arm_night
 event_disarm:
-  description: IFTTT webhook event to call when the state is set to disarmed.
+  description: 当状态设置为撤防时调用的 IFTTT Webhook 事件。
   required: false
   type: string
   default: alarm_disarm
 optimistic:
-  description: Specify if the state will be updated by an ifttt.push_alarm_state call (false) or can be set immediately (true).
+  description: 指定状态是由 ifttt.push_alarm_state 调用更新（false），还是可以立即设置（true）。
   required: false
   type: boolean
   default: false
@@ -79,23 +79,23 @@ optimistic:
 
 {% warning %}
 
-It is strongly discouraged to use this platform when you don't use encryption; otherwise, your API password will be sent unprotected through the IFTTT Webhooks. It is advised to [set up encryption using Let's Encrypt](/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/).
+强烈不建议在未使用加密的情况下使用此平台；否则，你的 API 密码将通过 IFTTT Webhooks 以未加密的方式发送。建议[使用 Let's Encrypt 设置加密](/blog/2017/09/27/effortless-encryption-with-lets-encrypt-and-duckdns/)。
 
 {% endwarning %}
 
-### Required IFTTT applets
+### 必需的 IFTTT 小程序
 
-Next, you will need to set up the required IFTTT applets as listed below.
+接下来，你需要按下面列出的内容设置必需的 IFTTT 小程序。
 
-This platform supports the `alarm_disarm`, `alarm_arm_away`, `alarm_arm_home` and `alarm_arm_night` actions. For each of these actions, an IFTTT webhook will be triggered.
+此平台支持 `alarm_disarm`、`alarm_arm_away`、`alarm_arm_home` 和 `alarm_arm_night` 动作。对于这些动作中的每一个，都会触发一个 IFTTT Webhook。
 
-For this system to operate correctly, the following IFTTT applets have to be set up. Obviously, if your alarm device does not support some states, no applets have to be provided for those.
+为使此系统正常运行，必须设置以下 IFTTT 小程序。显然，如果你的报警设备不支持某些状态，则无需为这些状态提供小程序。
 
-- **IF** Webhook event `YOUR_DISARM_EVENT` is called, **THEN** disarm the alarm system.
-- **IF** Webhook event `YOUR_ARM_HOME_EVENT` is called, **THEN** set the alarm system to armed home.
-- **IF** Webhook event `YOUR_ARM_NIGHT_EVENT` is called, **THEN** set the alarm system to armed away.
-- **IF** Webhook event `YOUR_DISARM_EVENT` is called, **THEN** set the alarm system to armed night.
-- **IF** the alarm system was disarmed, **THEN** perform a Webhook `POST` web request to URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` with content type `application/json` and body `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "disarmed"}`.
-- **IF** the alarm system state changed to armed home, **THEN** perform a Webhook `POST` web request to URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` with content type `application/json` and body `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "armed_home"}`.
-- **IF** the alarm system state changed to armed away, **THEN** perform a Webhook `POST` web request to URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` with content type `application/json` and body `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "armed_away"}`.
-- **IF** the alarm system state changed to armed night, **THEN** perform a Webhook `POST` web request to URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` with content type `application/json` and body `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "armed_night"}`.
+- **如果** Webhook 事件 `YOUR_DISARM_EVENT` 被调用，**则** 对报警系统撤防。
+- **如果** Webhook 事件 `YOUR_ARM_HOME_EVENT` 被调用，**则** 将报警系统设置为在家布防。
+- **如果** Webhook 事件 `YOUR_ARM_NIGHT_EVENT` 被调用，**则** 将报警系统设置为外出布防。
+- **如果** Webhook 事件 `YOUR_DISARM_EVENT` 被调用，**则** 将报警系统设置为夜间布防。
+- **如果** 报警系统已撤防，**则** 向 URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` 执行 Webhook `POST` Web 请求，内容类型为 `application/json`，请求体为 `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "disarmed"}`。
+- **如果** 报警系统状态变为在家布防，**则** 向 URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` 执行 Webhook `POST` Web 请求，内容类型为 `application/json`，请求体为 `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "armed_home"}`。
+- **如果** 报警系统状态变为外出布防，**则** 向 URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` 执行 Webhook `POST` Web 请求，内容类型为 `application/json`，请求体为 `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "armed_away"}`。
+- **如果** 报警系统状态变为夜间布防，**则** 向 URL `https://HASS_URL/api/services/ifttt/push_alarm_state?api_password=API_PASSWORD` 执行 Webhook `POST` Web 请求，内容类型为 `application/json`，请求体为 `{"entity_id": "alarm_control_panel.DEVICE_NAME", "state": "armed_night"}`。

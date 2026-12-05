@@ -1,24 +1,20 @@
 blueprint:
-  name: easyEnergy turn on a device at a low price
+  name: easyEnergy 在低价时打开设备
   description: >
-    Turn on a switch when the current electricity usage price drops below
-    your chosen threshold. For example, start a dishwasher whose program can
-    be started by a switch. It runs once when the price crosses below the
-    threshold and leaves the switch on when prices rise. Enabling the
-    automation while the price is already below the threshold does not
-    turn on the switch.
-    It can also run when price data becomes available again with a value
-    below the threshold.
+    当当前用电价格低于您选择的阈值时打开开关。例如，启动一台可以通过
+    开关启动程序的洗碗机。当价格跌破阈值时运行一次，并在价格上涨时
+    保持开关开启。在价格已低于阈值时启用自动化不会打开开关。
+    当价格数据重新可用且数值低于阈值时，它也可以运行。
   domain: automation
   author: klaasnicolaas
 
   input:
     price_sensor:
-      name: Current electricity usage price
+      name: 当前用电价格
       description: >
-        Select the Current hour sensor on the easyEnergy
-        Energy market price - Usage device. Its unit is EUR/kWh.
-        Do not select a return, gas, next-hour, or daily summary sensor.
+        选择 easyEnergy 的 Energy market price - Usage 设备上的
+        当前小时传感器。其单位为 EUR/kWh。
+        不要选择回馈、燃气、下一小时或每日汇总传感器。
       selector:
         entity:
           filter:
@@ -26,11 +22,11 @@ blueprint:
               domain: sensor
 
     price_threshold:
-      name: Price threshold
+      name: 价格阈值
       description: >
-        Run when the price drops below this value in EUR/kWh.
-        The sensor price includes VAT but excludes energy tax and purchase
-        costs. Negative thresholds are supported.
+        当价格低于此值（EUR/kWh）时运行。
+        传感器价格包含增值税，但不包含能源税和采购成本。
+        支持负阈值。
       default: 0.15
       selector:
         number:
@@ -39,10 +35,10 @@ blueprint:
           unit_of_measurement: EUR/kWh
 
     switch_entity:
-      name: Device switch
+      name: 设备开关
       description: >
-        The switch to turn on at a low price. For a dishwasher, select a
-        switch that starts its program, not just its power supply.
+        在低价时要打开的开关。对于洗碗机，请选择能启动其程序的
+        开关，而不仅仅是电源开关。
       selector:
         entity:
           filter:

@@ -1,145 +1,145 @@
 ---
-description: Weather data from Environment Canada.
+description: 来自加拿大环境部的天气数据。
 ha_release: 0.95
 ha_domain: environment_canada
 ---
 
-The **Environment Canada** {% term integration %} provides meteorological data for Canadian locations from [Environment and Climate Change Canada](https://weather.gc.ca/index_e.html).
+**Environment Canada** {% term integration %} 集成为加拿大地区提供来自[加拿大环境与气候变化部](https://weather.gc.ca/index_e.html)的气象数据。
 
 {% include integrations/config_flow.md %}
 
-## Location selection
+## 位置选择
 
-Choose your weather location using either:
+使用以下任一方式选择您的天气位置：
 
-- Station selector: Select a station location from a dropdown of all Environment Canada weather stations.
-- Coordinates: Provide latitude and longitude to automatically find the nearest station (defaults to your Home Assistant location).
+- 站点选择器：从所有 Environment Canada 气象站的下拉列表中选择一个站点位置。
+- 坐标：提供纬度和经度以自动查找最近的站点（默认为您的 Home Assistant 位置）。
 
-## Entities
+## 实体
 
-The integration will create the entities listed below.
+该集成将创建下面列出的实体。
 
-### Weather
+### 天气
 
-- Current conditions, daily forecast, and hourly forecast
+- 当前状况、每日预报和每小时预报
 
-### Radar map (Camera)
+### 雷达地图（摄像头）
 
-- Loop of radar imagery from the last 3 hours.
-- This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) and can be enabled in the entry's settings dialog.
-- Radar display settings can be customized through the integration options. See [Radar camera options](#radar-camera-options) below.
+- 过去 3 小时的雷达图像循环。
+- 此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)，可以在条目的设置对话框中启用。
+- 雷达显示设置可以通过集成选项进行自定义。请参阅下方的[雷达摄像头选项](#radar-camera-options)。
 
-### Sensors
+### 传感器
 
-#### Conditions and forecasts
+#### 状况和预报
 
-- Current condition
-- Forecast summary
-- [Icon code](https://dd.weather.gc.ca/today/citypage_weather/docs/Current_Conditions_Icons-Icones_conditions_actuelles.pdf) of current condition
-- Barometric pressure
-- Pressure tendency
-- Humidity
-- Visibility
-- UV index
-- Air quality health index (AQHI)
+- 当前状况
+- 预报摘要
+- 当前状况的[图标代码](https://dd.weather.gc.ca/today/citypage_weather/docs/Current_Conditions_Icons-Icones_conditions_actuelles.pdf)
+- 气压
+- 气压趋势
+- 湿度
+- 能见度
+- 紫外线指数
+- 空气质量健康指数（AQHI）
 
-#### Temperature
+#### 温度
 
-- Temperature
-- Forecast high temperature
-- Forecast low temperature
-- Dewpoint
-- Wind chill (only at temperatures below 0ºC)
-- Humidex (only at temperatures above 19ºC)
+- 温度
+- 预报最高温度
+- 预报最低温度
+- 露点
+- 风寒指数（仅在温度低于 0ºC 时）
+- 湿热指数（Humidex，仅在温度高于 19ºC 时）
 
-#### Wind
+#### 风
 
-- Wind speed
-- Wind gust
-- Wind direction
-- Wind bearing
+- 风速
+- 阵风
+- 风向
+- 风的方位角
 
-#### Precipitation
+#### 降水
 
-- Probability of precipitation
+- 降水概率
 
-#### Alerts
+#### 警报
 
-- Warnings
-- Watches
-- Advisories
-- Statements
-- Endings
+- 警告（Warnings）
+- 监视（Watches）
+- 咨询（Advisories）
+- 声明（Statements）
+- 结束（Endings）
 
-The alert sensors use the number of current alerts as their state, with an attribute containing the title of each alert.
+警报传感器使用当前警报的数量作为其状态，并带有一个包含每条警报标题的属性。
 
-## Radar camera options
+## 雷达摄像头选项
 
-You can customize the radar display settings, grouped into four sections.
+您可以自定义雷达显示设置，这些设置分为四个部分。
 
-### Map
+### 地图
 
-- **Map radius**: Radius of the radar map in kilometers, from 10 to 2,000 km (default: 200 km).
+- **地图半径**：雷达地图的半径（以公里为单位），范围为 10 到 2,000 公里（默认：200 公里）。
 
-### Radar
+### 雷达
 
-- **Radar type**: The radar layer to display: **Rain**, **Snow**, or **Precipitation type** (a composite layer showing the type of precipitation). The default is **Precipitation type**.
-- **Color scale**: Number of colors in the **Rain** and **Snow** radar images, either **8 colors** or **14 colors** (default: **14 colors**). This setting does not apply to the **Precipitation type** radar type, which always uses its own color scale.
-- **Radar opacity**: Opacity of the radar overlay, from 0 to 100 (default: 65).
-- **Show legend**: Whether to show the color legend on the radar image (default: off).
+- **雷达类型**：要显示的雷达图层：**雨**、**雪**或**降水类型**（显示降水类型的复合图层）。默认为**降水类型**。
+- **色标**：**雨**和**雪**雷达图像中的颜色数量，可以是 **8 色**或 **14 色**（默认：**14 色**）。此设置不适用于**降水类型**雷达类型，后者始终使用自己的色标。
+- **雷达不透明度**：雷达叠加层的不透明度，范围为 0 到 100（默认：65）。
+- **显示图例**：是否在雷达图像上显示颜色图例（默认：关闭）。
 
-### Time
+### 时间
 
-- **Past minutes**: How far back the radar animation goes, in minutes, from 0 to 180 (default: 0, which uses the full history available from Environment Canada).
-- **Future minutes**: Extends the radar loop past now using Environment Canada's short-term forecast (nowcast) data, in minutes, from 0 to 72 (default: 0, no extrapolation frames). This setting only applies to the **Rain** and **Snow** radar types; it has no effect on **Precipitation type**.
-- **Show timestamp**: Whether to show the timestamp on the radar image (default: on).
+- **过去分钟数**：雷达动画回溯的时间长度（以分钟为单位），范围为 0 到 180（默认：0，即使用 Environment Canada 提供的全部可用历史记录）。
+- **未来分钟数**：使用 Environment Canada 的短期预报（临近预报）数据将雷达循环延伸到当前时间之后，以分钟为单位，范围为 0 到 72（默认：0，无外推帧）。此设置仅适用于**雨**和**雪**雷达类型；对**降水类型**无效。
+- **显示时间戳**：是否在雷达图像上显示时间戳（默认：开启）。
 
-### Image
+### 图像
 
-This section is collapsed by default.
+此部分默认折叠。
 
-- **Smooth radar image**: Whether to smooth the radar image instead of leaving it pixelated. Turning this on uses more bandwidth (default: off).
-- **Loop frame rate**: Frame rate of the radar animation, from 1 to 30 frames per second (FPS) (default: 5 FPS).
+- **平滑雷达图像**：是否平滑雷达图像而不是保留其像素化效果。开启此选项会使用更多带宽（默认：关闭）。
+- **循环帧率**：雷达动画的帧率，范围为每秒 1 到 30 帧（FPS）（默认：5 FPS）。
 
-### Configuring radar camera display
+### 配置雷达摄像头显示
 
-To configure the radar camera display:
+要配置雷达摄像头显示：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Environment Canada** integration.
-3. Select **Configure** (the cogwheel icon).
-4. Change the options you want.
-5. Select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Environment Canada** 集成。
+3. 选择 **Configure**（齿轮图标）。
+4. 更改您想要的选项。
+5. 选择 **Submit**。
 
-Changing these settings reloads the integration, so the new radar settings take effect immediately. The radar camera entity is briefly unavailable during the reload.
+更改这些设置会重新加载集成，因此新的雷达设置会立即生效。在重新加载期间，雷达摄像头实体会短暂不可用。
 
-## Solving problems
+## 解决问题
 
-The Environment Canada service is very stable and provides high-quality data. Here are some steps that you can take before opening a problem report or posting on the forum.
+Environment Canada 服务非常稳定，并提供高质量的数据。在提交问题报告或在论坛发帖之前，您可以采取以下一些步骤。
 
-### Service interruptions
+### 服务中断
 
-Although infrequent, there have been some outages and instabilities of the Environment Canada service. If you see error messages in your logs similar to the one below, it is very unlikely to be a problem with this integration and is likely a problem with the Environment Canada service.
+虽然不常见，但 Environment Canada 服务曾出现过一些中断和不稳定的情况。如果您在日志中看到类似下面的错误消息，这极不可能是此集成的问题，而很可能是 Environment Canada 服务的问题。
 
 ```txt
 2022-10-05 12:25:08.619 ERROR (MainThread) [homeassistant.components.environment_canada] Timeout fetching environment_canada weather data
 ```
 
-The first course of action should be to check if there are known problems with the service. Look for recent messages on the [Environment Canada mailing list](https://comm.collab.science.gc.ca/mailman3/hyperkitty/list/dd_info@comm.collab.science.gc.ca/) ([example message](https://comm.collab.science.gc.ca/mailman3/hyperkitty/list/dd_info@comm.collab.science.gc.ca/thread/QJHBU7C5MWICGFHETGQ5752MUWR6OZ6G/)). The next course of action is to post on the forum. The answers are usually already known by someone.
+首先应该检查该服务是否存在已知问题。在 [Environment Canada 邮件列表](https://comm.collab.science.gc.ca/mailman3/hyperkitty/list/dd_info@comm.collab.science.gc.ca/)上查找最近的消息（[示例消息](https://comm.collab.science.gc.ca/mailman3/hyperkitty/list/dd_info@comm.collab.science.gc.ca/thread/QJHBU7C5MWICGFHETGQ5752MUWR6OZ6G/)）。下一步是在论坛上发帖。答案通常已经有人知道了。
 
-### Sensor `unavailable` or `unknown`
+### 传感器 `unavailable` 或 `unknown`
 
-Not all weather stations provide a complete set of weather/sensor data. The data that is retrieved by this integration can be found [here](https://dd.weather.gc.ca/today/citypage_weather/). Browsing the XML data for your station will help you to understand what data is (un)available.
+并非所有气象站都提供完整的天气/传感器数据集。此集成获取的数据可以在[这里](https://dd.weather.gc.ca/today/citypage_weather/)找到。浏览您所在站点的 XML 数据将帮助您了解哪些数据（不）可用。
 
-## Template sensors
+## 模板传感器
 
-The configuration snippets below add [template sensors](/integrations/template/). See the [weather integration](/integrations/weather/) for additional examples.
+下面的配置片段添加了[模板传感器](/integrations/template/)。更多示例请参阅[天气集成](/integrations/weather/)。
 
-Replace `NAME` with the weather entity used in your configuration.
+将 `NAME` 替换为您配置中使用的天气实体。
 
-### Feels Like
+### 体感温度
 
-A sensor that takes into account the humidex or wind chill for what the temperature feels like.
+一个考虑了湿热指数或风寒指数的传感器，用于表示温度的体感。
 
 ```yaml
 template:
@@ -157,9 +157,9 @@ template:
         {% endif %}
 ```
 
-### Additional Forecast Data
+### 附加预报数据
 
-The configuration snippet below adds a template sensor containing the current forecast information as attributes and the text summary of the forecast for the current day.
+下面的配置片段添加了一个模板传感器，其中包含作为属性的当前预报信息以及当天的预报文本摘要。
 
 ```yaml
 - trigger:
@@ -185,9 +185,9 @@ The configuration snippet below adds a template sensor containing the current fo
         temperature_unit: "{{ state_attr('weather.NAME', 'temperature_unit') }}"
 ```
 
-### Alerts
+### 警报
 
-To get the alerts in a sensor with all the alert data, use the following, replacing `CONFIG_ENTRY_ID` with an actual `config_entry_id`. Note, this updates the sensor every minute, adjust to your needs. The Environment Canada integration updates forecast data, which includes alerts, every 5 minutes.
+要在一个包含所有警报数据的传感器中获取警报，请使用以下配置，并将 `CONFIG_ENTRY_ID` 替换为实际的 `config_entry_id`。注意，这会每分钟更新一次传感器，请根据您的需要进行调整。Environment Canada 集成每 5 分钟更新一次预报数据，其中包括警报。
 
 ```yaml
 - trigger:

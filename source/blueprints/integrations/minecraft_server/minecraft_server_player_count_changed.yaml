@@ -1,19 +1,16 @@
 blueprint:
   name: Minecraft Server Player Count Changed
   description: |
-    Performs an action when the number of players online changes on your
-    Minecraft server.
-    Includes an editable default action that can be customized or deleted in
-    the UI.
+    当你的 Minecraft 服务器上在线玩家数量发生变化时执行操作。
+    包含一个可编辑的默认操作，可以在 UI 中自定义或删除。
   domain: automation
   author: elmurato
 
   input:
     players_sensor:
-      name: Players online sensor
+      name: 在线玩家传感器
       description: >
-        Select the Minecraft Server sensor that tracks the number of online
-        players.
+        选择用于跟踪在线玩家数量的 Minecraft Server 传感器。
       selector:
         entity:
           filter:
@@ -22,10 +19,9 @@ blueprint:
               unit_of_measurement: players
 
     actions:
-      name: Actions
+      name: 操作
       description: >
-        The actions to run when the player count changes. The default example
-        can be modified or removed in the UI.
+        当玩家数量变化时要执行的操作。默认示例可以在 UI 中修改或删除。
       selector:
         action: {}
       default:

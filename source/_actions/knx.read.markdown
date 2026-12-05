@@ -1,49 +1,49 @@
 ---
-title: "Read from KNX bus"
+title: "从 KNX 总线读取"
 action: knx.read
 domain: knx
 response: optional
-description: "Sends GroupValueRead requests to the KNX bus."
+description: "向 KNX 总线发送 GroupValueRead 请求。"
 related_actions:
   - knx.send
   - knx.event_register
   - knx.exposure_register
 ---
 
-The **KNX: Read from KNX bus** action sends a GroupValueRead request to one or more KNX group addresses. The response can be used in automations through the [KNX telegram](/integrations/knx/#telegram-trigger) trigger, and it is processed in KNX entities.
+**KNX: 从 KNX 总线读取**动作会向一个或多个 KNX 组地址发送 GroupValueRead 请求。响应可以通过 [KNX telegram](/integrations/knx/#telegram-trigger) 触发器在自动化中使用，并在 KNX 实体中进行处理。
 
-This is useful when you want to actively ask a KNX device for its current value, for example to refresh a cover position after it has been moving for a while, instead of waiting for the device to report on its own.
+当你想主动向 KNX 设备询问其当前值时，这非常有用，例如在窗帘移动一段时间后刷新其位置，而不是等待设备自行上报。
 
-The action can also return the answer directly as [response data](#response-data). Store it in a response variable to use the value in later steps of the same automation or script, without setting up an entity or a trigger for the group address.
+该动作还可以将答案直接作为[响应数据](#response-data)返回。将其存储在响应变量中，即可在同一自动化或脚本的后续步骤中使用该值，而无需为该组地址设置实体或触发器。
 
-To issue GroupValueRead requests for all state addresses of an entity at once, you can use the [Home Assistant: Update entity](/integrations/homeassistant/#action-update-entity) action instead.
+要一次性为实体的所有状态地址发出 GroupValueRead 请求，可以改用 [Home Assistant: 更新实体](/integrations/homeassistant/#action-update-entity)动作。
 
 {% include actions/ui_header.md %}
 
-To read from the KNX bus in an automation or a script:
+要在自动化或脚本中从 KNX 总线读取：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **KNX: Read from KNX bus**.
-6. Enter the **Group address** to read from.
-7. Optionally, in the **Response variable** field, enter a name to store the answer in, such as `knx_response`. Response data is only available when you read a single group address.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **KNX: 从 KNX 总线读取**。
+6. 输入要读取的 **Group address**。
+7. 可选地，在 **Response variable** 字段中输入一个用于存储答案的名称，例如 `knx_response`。响应数据仅在你读取单个组地址时可用。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Group address:
-  description: The group address(es) to send the read request to. Provide a list to read multiple group addresses. When a response variable is set, only a single group address is allowed.
+  description: 要向其发送读取请求的组地址。提供列表可读取多个组地址。设置响应变量时，仅允许单个组地址。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `knx.read`. A basic example looks like this:
+在 YAML 中，此动作引用为 `knx.read`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,9 +52,9 @@ action: |
     address: "1/0/15"
 {% endexample %}
 
-This sends a GroupValueRead request to group address `1/0/15`.
+这会向组地址 `1/0/15` 发送一个 GroupValueRead 请求。
 
-To get the answer back, add a response variable:
+要获取答案，请添加一个响应变量：
 
 {% example %}
 action: |
@@ -64,38 +64,37 @@ action: |
   response_variable: knx_response
 {% endexample %}
 
-This waits for the answer to the read request and stores it in `knx_response`.
+这会等待读取请求的答案并将其存储在 `knx_response` 中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 address:
   description: >
-    The group address(es) to send the read request to. A list reads multiple
-    group addresses. When `response_variable` is set, only a single group
-    address is allowed.
+    要向其发送读取请求的组地址。列表可读取多个组地址。设置
+    `response_variable` 时，仅允许单个组地址。
   required: true
   type: [string, list]
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-When you set a `response_variable`, the action waits up to 2 seconds for the GroupValueResponse or GroupValueWrite telegram that answers the read request and returns it. Response data is only available for a single group address. If you provide a list of group addresses, the action fails with a validation error. If no answer arrives within the timeout, the action fails with the error `No response received for {address}`.
+当你设置了 `response_variable` 时，该动作最多等待 2 秒以获取回答读取请求的 GroupValueResponse 或 GroupValueWrite 报文并返回它。响应数据仅适用于单个组地址。如果你提供组地址列表，该动作将因验证错误而失败。如果在超时时间内没有收到答案，该动作将失败并报错 `No response received for {address}`。
 
-The response contains the following fields:
+响应包含以下字段：
 
-- `value`: The decoded value. It is decoded with the datapoint type (DPT) that the ETS project file uploaded in the KNX panel assigns to the group address. If the project does not define a DPT for the address, or no project file is uploaded, this is `null`.
-- `unit`: The unit of the value according to the DPT, if any.
-- `dpt_main`: The main datapoint type number.
-- `dpt_sub`: The sub datapoint type number.
-- `dpt_name`: The DPT value type name. See the [KNX value types](/integrations/knx/#value-types).
-- `payload`: The raw telegram payload. DPT 1, 2, and 3 yield an integer. Other DPTs yield a list of integers 0-255, one per byte.
-- `source`: The individual address of the device that answered.
-- `source_name`: The name of that device in your ETS project. Empty if unknown.
+- `value`：解码后的值。它使用 KNX 面板中上传的 ETS 项目文件分配给该组地址的数据点类型（DPT）进行解码。如果项目未为该地址定义 DPT，或未上传项目文件，则此值为 `null`。
+- `unit`：根据 DPT 得出的值的单位（如有）。
+- `dpt_main`：主数据点类型编号。
+- `dpt_sub`：子数据点类型编号。
+- `dpt_name`：DPT 值类型名称。参见 [KNX 值类型](/integrations/knx/#value-types)。
+- `payload`：原始报文有效载荷。DPT 1、2 和 3 产生一个整数。其他 DPT 产生一个 0-255 的整数列表，每个字节一个。
+- `source`：应答设备的物理地址。
+- `source_name`：该设备在你的 ETS 项目中的名称。未知时为空。
 
-An example of the response looks like this:
+响应示例如下：
 
 ```yaml
 value: 21.5
@@ -112,11 +111,11 @@ source_name: "MDT Thermostat"
 
 {% include actions/more_examples.md %}
 
-### Script: read a temperature and send a notification
+### 脚本：读取温度并发送通知
 
-This script reads the current temperature from a KNX group address and sends the decoded value in a notification. The value is decoded using the DPT from the uploaded ETS project file.
+此脚本从 KNX 组地址读取当前温度，并在通知中发送解码后的值。该值使用上传的 ETS 项目文件中的 DPT 进行解码。
 
-{% details "YAML example for using the response data" %}
+{% details "使用响应数据的 YAML 示例" %}
 
 {% example %}
 script: |
@@ -138,11 +137,11 @@ script: |
 
 {% enddetails %}
 
-### Automation: update a cover position after movement
+### 自动化：移动后更新窗帘位置
 
-This automation reacts to a cover-move telegram and, after a short delay, reads the cover position address so Home Assistant stays in sync.
+此自动化响应窗帘移动报文，并在短暂延迟后读取窗帘位置地址，以保持 Home Assistant 同步。
 
-{% details "YAML example for reading a cover position" %}
+{% details "读取窗帘位置的 YAML 示例" %}
 
 {% example %}
 automation: |

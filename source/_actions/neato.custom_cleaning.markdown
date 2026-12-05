@@ -1,45 +1,45 @@
 ---
-title: "Custom cleaning"
+title: "自定义清扫"
 action: neato.custom_cleaning
 domain: neato
-description: "Starts a custom cleaning run on a Neato Botvac."
+description: "在 Neato Botvac 上启动一次自定义清扫。"
 ---
 
-Use this action to start a custom cleaning run on your Neato Botvac from an automation or a script. You can set the same options as in the Neato app, such as the cleaning mode, navigation mode, map usage, and a specific zone to clean.
+使用此动作（action）可以在自动化或脚本中启动 Neato Botvac 的自定义清扫。您可以设置与 Neato 应用中相同的选项，例如清扫模式、导航模式、地图使用以及要清扫的特定区域。
 
 {% include actions/ui_header.md %}
 
-To start a custom cleaning run from an automation or a script:
+要从自动化或脚本启动自定义清扫：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Neato Botvac you want to start.
-6. From the actions shown for that target, under **Neato Botvac**, select **Custom cleaning**.
-7. Optionally, set the **Mode**, **Navigation**, **Category**, and **Zone** options.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要启动的 Neato Botvac。
+6. 在该目标显示的动作中，在 **Neato Botvac** 下，选择 **Custom cleaning**。
+7. 可选：设置 **Mode**、**Navigation**、**Category** 和 **Zone** 选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Mode:
-  description: "The cleaning mode: `1` for eco or `2` for turbo. Defaults to turbo."
+  description: "清扫模式：`1` 为节能（eco），`2` 为强力（turbo）。默认为强力。"
   required: false
 Navigation:
-  description: "The navigation mode: `1` for normal, `2` for extra care, or `3` for deep. Defaults to normal. Deep cleaning is only supported on the Botvac D7."
+  description: "导航模式：`1` 为正常（normal），`2` 为额外呵护（extra care），`3` 为深度（deep）。默认为正常。深度清扫仅在 Botvac D7 上受支持。"
   required: false
 Category:
-  description: "Whether to use a persistent map for cleaning (the No-Go lines): `2` for no map or `4` for map. Defaults to using a map, and falls back to no map when none is found."
+  description: "是否使用持久化地图进行清扫（即禁行线）：`2` 为不使用地图，`4` 为使用地图。默认使用地图，如果未找到地图则回退为不使用地图。"
   required: false
 Zone:
-  description: The name of the zone to clean, as set in the Neato app. Defaults to cleaning the whole house. Only supported on the Botvac D7.
+  description: 要清扫的区域的名称，与 Neato 应用中设置的名称一致。默认清扫整个房屋。仅在 Botvac D7 上受支持。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `neato.custom_cleaning`. A basic example looks like this:
+在 YAML 中，此动作引用为 `neato.custom_cleaning`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,38 +51,38 @@ action: |
     navigation: 1
 {% endexample %}
 
-This starts a turbo cleaning run with normal navigation.
+这将以正常导航启动一次强力清扫。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 mode:
-  description: "The cleaning mode: `1` for eco or `2` for turbo."
+  description: "清扫模式：`1` 为节能（eco），`2` 为强力（turbo）。"
   required: false
   type: integer
   default: 2
 navigation:
-  description: "The navigation mode: `1` for normal, `2` for extra care, or `3` for deep. Deep cleaning is only supported on the Botvac D7."
+  description: "导航模式：`1` 为正常（normal），`2` 为额外呵护（extra care），`3` 为深度（deep）。深度清扫仅在 Botvac D7 上受支持。"
   required: false
   type: integer
   default: 1
 category:
-  description: "Whether to use a persistent map for cleaning (the No-Go lines): `2` for no map or `4` for map. Falls back to no map when none is found."
+  description: "是否使用持久化地图进行清扫（即禁行线）：`2` 为不使用地图，`4` 为使用地图。如果未找到地图则回退为不使用地图。"
   required: false
   type: integer
   default: 4
 zone:
-  description: The name of the zone to clean, as set in the Neato app. Defaults to cleaning the whole house. Only supported on the Botvac D7.
+  description: 要清扫的区域的名称，与 Neato 应用中设置的名称一致。默认清扫整个房屋。仅在 Botvac D7 上受支持。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="vacuum" %}
 
-## Good to know
+## 须知
 
-- Not all Botvac models support every option. Only the Neato Botvac D7 supports the `zone` option and deep navigation.
-- Use unique names for your zones in the Neato app to avoid starting the wrong zone.
+- 并非所有 Botvac 型号都支持所有选项。只有 Neato Botvac D7 支持 `zone` 选项和深度导航。
+- 在 Neato 应用中为您的区域使用唯一的名称，以避免启动错误的区域。
 
 {% include actions/try_it.md %}
 

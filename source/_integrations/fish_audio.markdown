@@ -1,66 +1,66 @@
 ---
-description: Instructions on how to set up Fish Audio integration with Home Assistant.
+description: 有关如何在 Home Assistant 中设置 Fish Audio 集成的说明。
 ha_release: 2026.1
 ha_domain: fish_audio
 ---
 
-The **Fish Audio** {% term integration %} brings high-quality voice cloning and a wide variety of public voices to Home Assistant. It provides a text-to-speech (<abbr title="text-to-speech">TTS</abbr>) service, allowing you to create expressive, human-like speech.
+**Fish Audio** {% term integration %} 为 Home Assistant 带来高质量的声音克隆和丰富多样的公共语音。它提供文本转语音（<abbr title="text-to-speech">TTS</abbr>）服务，让你能够创建富有表现力、类人的语音。
 
-Fish Audio supports the `s2-pro` and `s2.1-pro` models, which support emotional and tone markers for more natural-sounding speech.
+Fish Audio 支持 `s2-pro` 和 `s2.1-pro` 模型，这些模型支持情感和语气标记，可让语音听起来更自然。
 
-## Prerequisites
+## 先决条件
 
-- A [Fish Audio](https://fish.audio) account is required.
-- You will need an API key, which you can create from your [Fish Audio API keys dashboard](https://fish.audio/app/api-keys).
-- Your Home Assistant instance must have internet access to reach the Fish Audio API.
+- 需要一个 [Fish Audio](https://fish.audio) 账户。
+- 你需要一个 API 密钥，可在你的 [Fish Audio API 密钥仪表板](https://fish.audio/app/api-keys) 中创建。
+- 你的 Home Assistant 实例必须能够访问互联网，以连接到 Fish Audio API。
 
 {% include integrations/config_flow.md %}
 
-The setup is a two-step process. First, you configure the integration with your API key, and then you can add one or more voices.
+设置过程分为两步。首先，使用你的 API 密钥配置集成，然后你可以添加一个或多个语音。
 
-### Initial setup
+### 初始设置
 
-You will be asked for your [Fish Audio](https://fish.audio) API key. After you provide it, the integration will be added.
+系统会要求你提供 [Fish Audio](https://fish.audio) API 密钥。提供后，集成将被添加。
 
-### Adding a voice
+### 添加语音
 
-To add a text-to-speech (TTS) voice, select the **Add TTS voice** button on the integration card. You can repeat this process to add multiple voices.
+要添加文本转语音（TTS）语音，请选择集成卡片上的 **添加 TTS 语音** 按钮。你可以重复此过程以添加多个语音。
 
-The process for adding a voice involves two steps:
+添加语音的过程包括两步：
 
-1. Voice filtering:
-   - First, you'll choose whether to see only your private, cloned voices or also the recommended public voices from Fish Audio.
-2. Voice configuration:
-   - Based on your filter selection, you will then be presented with the following options on the next screen:
-     - **Voice**: Select a voice from the dropdown list of available voices. You can also enter a custom voice ID from the Fish Audio website.
-     - **AI voice model**: Choose a default backend model. `s2-pro` is the latest and most advanced model. Both `s2-pro` and `s1` models support [emotional markers](#using-with-large-language-models-llms).
-     - **Latency mode**: Choose between `normal` (better quality) and `balanced` (lower latency).
-     - **Speech speed**: Set how fast the voice speaks, from `0.5` (slower) to `2.0` (faster). The default is `1.0`. This setting is stored per voice, so it also applies when you use that voice in Assist pipelines.
-     - **Name**: Set the name for the TTS entity that will be created.
+1. 语音筛选：
+   - 首先，你将选择是仅查看你的私有克隆语音，还是也查看 Fish Audio 推荐的公共语音。
+2. 语音配置：
+   - 根据你的筛选选择，你将在下一个屏幕上看到以下选项：
+     - **语音**：从可用语音的下拉列表中选择一个语音。你也可以输入来自 Fish Audio 网站的自定义语音 ID。
+     - **AI 语音模型**：选择默认后端模型。`s2-pro` 是最新且最先进的模型。`s2-pro` 和 `s1` 模型都支持[情感标记](#using-with-large-language-models-llms)。
+     - **延迟模式**：在 `normal`（质量更好）和 `balanced`（延迟更低）之间选择。
+     - **语速**：设置语音说话的速度，从 `0.5`（较慢）到 `2.0`（较快）。默认值为 `1.0`。此设置按语音存储，因此当你在 Assist 管道中使用该语音时也会应用。
+     - **名称**：设置将要创建的 TTS 实体的名称。
 
-Each voice you add creates a new TTS entity.
+你添加的每个语音都会创建一个新的 TTS 实体。
 
-### Language and accents
+### 语言和口音
 
-Fish Audio determines the spoken language based on the input text, not a fixed language setting for the voice. This means you can give English text to a Spanish voice, and it will speak English with a Spanish accent. Similarly, providing Spanish text to an English voice will result in Spanish spoken with an English accent.
+Fish Audio 根据输入文本确定口语语言，而不是为语音设置固定语言。这意味着你可以将英文文本提供给西班牙语语音，它会用西班牙语口音说英语。同样，将西班牙语文本提供给英语语音，会用英语口音说西班牙语。
 
-Currently supported languages include:
+当前支持的语言包括：
 
-- Arabic
-- Chinese
-- English
-- French
-- German
-- Japanese
-- Korean
-- Spanish
-- Any: Selecting **Any** allows Fish Audio to automatically determine the spoken language based on the input text, enabling the cross-language accent behavior described above.
+- 阿拉伯语
+- 中文
+- 英语
+- 法语
+- 德语
+- 日语
+- 韩语
+- 西班牙语
+- 任意：选择 **任意** 可让 Fish Audio 根据输入文本自动确定口语语言，从而实现上述跨语言口音行为。
 
-## Text-to-speech (TTS)
+## 文本转语音（TTS）
 
-The `tts.speak` service allows you to use Fish Audio voices in your automations and scripts. Select the `tts.fish_audio` entity, choose a media player, and enter your message.
+`tts.speak` 服务允许你在自动化和脚本中使用 Fish Audio 语音。选择 `tts.fish_audio` 实体，选择一个媒体播放器，然后输入你的消息。
 
-Example of a `tts.speak` action in YAML:
+YAML 中 `tts.speak` 动作的示例：
 
 ```yaml
 actions:
@@ -77,29 +77,29 @@ actions:
         speed: 1.15
 ```
 
-### Using in Assist pipelines
+### 在 Assist 管道中使用
 
-The TTS entities you create can be set as the voice for your Assist pipelines. This allows your voice assistant to respond using the high-quality Fish Audio voices.
+你创建的 TTS 实体可以设置为 Assist 管道的语音。这允许你的语音助手使用高质量的 Fish Audio 语音进行回复。
 
-To configure this:
+要进行配置：
 
-1. Go to {% my voice_assistants title="**Settings** > **Voice assistants**" %}.
-2. Select the assistant you want to configure.
-3. In the **Text-to-speech** section, choose one of your created voices from the dropdown menu.
+1. 转到 {% my voice_assistants title="**Settings** > **Voice assistants**" %}。
+2. 选择你要配置的助手。
+3. 在 **文本转语音** 部分，从下拉菜单中选择你创建的语音之一。
 
-Your assistant will now use the default voice and model you configured for the Fish Audio integration for its spoken responses.
+你的助手现在将使用你为 Fish Audio 集成配置的默认语音和模型来进行语音回复。
 
-### Using with Large Language Models (LLMs)
+### 与大型语言模型（LLM）配合使用
 
-The `s2-pro`, `s1`, and `v1.6` models are capable of highly expressive speech by using special markers for emotion and tone. To leverage this with a Large Language Model (LLM), you can add instructions to your prompt that guide the LLM to generate these markers in its response. For a complete list of available markers and more advanced examples, you can refer to the [emotion control documentation](https://docs.fish.audio/developer-guide/core-features/emotions) to help you craft the perfect prompt for your needs.
+`s2-pro`、`s1` 和 `v1.6` 模型能够通过使用特殊的情感和语气标记来进行高度富有表现力的语音表达。要与大型语言模型（LLM）配合使用此功能，你可以在提示词中添加指令，引导 LLM 在其响应中生成这些标记。有关可用标记的完整列表和更高级的示例，你可以参考[情感控制文档](https://docs.fish.audio/developer-guide/core-features/emotions)，以帮助你根据自己的需求编写完美的提示词。
 
-For example, you could combine your main request with a set of instructions for the LLM like this:
+例如，你可以将主要请求与一组给 LLM 的指令组合起来，如下所示：
 
-**Prompt:**
+**提示词：**
 
-> Announce that the house is now in movie mode. The lights are dimmed and the blinds are closed.
+> 宣布房子现在处于电影模式。灯光已调暗，百叶窗已关闭。
 
-**Instructions for the LLM:**
+**给 LLM 的指令：**
 
 ```text
 Apply emotion control by inserting markers before text.
@@ -112,36 +112,36 @@ Apply emotion control by inserting markers before text.
 - Default to neutral if no marker is specified.
 ```
 
-The LLM might then generate a response like this:
+然后，LLM 可能会生成如下响应：
 
 `(soft tone) Movie mode has been activated. The lights are dimmed, and the blinds are closed. (empathetic) Enjoy the show.`
 
-## Troubleshooting
+## 故障排除
 
-### No private voices appear
+### 不显示私有语音
 
-#### Symptom: "No private voices available"
+#### 症状：“没有可用的私有语音”
 
-When trying to add a voice with the "Private models only" option enabled, your cloned voices do not appear in the voice selection list.
+当尝试在启用“仅私有模型”选项的情况下添加语音时，你的克隆语音不会出现在语音选择列表中。
 
-#### Description
+#### 描述
 
-This means the private voices you created in your Fish Audio account are not yet available via the API, or they haven't been created yet.
+这意味着你在 Fish Audio 账户中创建的私有语音尚未通过 API 提供，或者尚未创建。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Make sure you have created cloned voices in your [Fish Audio account](https://fish.audio/app/my-voices/).
-2. Make sure the voices are fully processed and ready to use.
-3. Wait a few minutes for new voices to become available via the API after creation.
+1. 确保你已在你的 [Fish Audio 账户](https://fish.audio/app/my-voices/) 中创建克隆语音。
+2. 确保语音已完全处理并可供使用。
+3. 创建后，请等待几分钟，让新语音通过 API 可用。
 
-### TTS entity shows up as double named
+### TTS 实体显示为重复名称
 
-If a TTS entity is named "Adam", it might show up as "Adam Adam" in the interface. This is currently a known issue.
+如果某个 TTS 实体名为“Adam”，它在界面中可能会显示为“Adam Adam”。这是一个已知问题。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

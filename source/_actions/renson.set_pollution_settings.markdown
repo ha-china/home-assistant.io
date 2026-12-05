@@ -1,61 +1,61 @@
 ---
-title: "Set pollution settings"
+title: "设置污染设置"
 action: renson.set_pollution_settings
 domain: renson
-description: "Configures the pollution settings of the Renson ventilation unit."
+description: "配置 Renson 新风设备的污染设置。"
 related_actions:
   - renson.set_timer_level
   - renson.set_breeze
 ---
 
-The **Renson: Set pollution settings** action configures how your Renson ventilation unit responds to pollution. You set the ventilation levels used during the day and night, choose which sensors trigger extra ventilation, and tune the CO2 thresholds.
+**Renson: 设置污染设置** 动作用于配置您的 Renson 新风设备如何响应污染。您可以设置白天和夜间使用的通风级别，选择哪些传感器触发额外通风，并调整 CO2 阈值。
 
-This is useful when you want an automation to change how aggressively the unit ventilates, for example a quieter program at night.
+当您希望自动化改变设备的通风强度时，这会很有用，例如在夜间使用更安静的程序。
 
 {% include actions/targets.md domain="fan" %}
 
 {% include actions/ui_header.md %}
 
-To configure the pollution settings from an automation or a script:
+要在自动化或脚本中配置污染设置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Renson ventilation unit.
-6. From the actions shown for that target, under **Renson**, select **Set pollution settings**.
-7. Set the **Day pollution level** and **Night pollution level**, then adjust the control and CO2 options as needed.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择 Renson 新风设备。
+6. 在该目标显示的动作中，在 **Renson** 下，选择 **设置污染设置**。
+7. 设置 **白天污染级别** 和 **夜间污染级别**，然后根据需要调整控制和 CO2 选项。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Day pollution level:
-  description: "The ventilation level used when pollution is detected during the day. One of: Level 1, Level 2, Level 3, or Level 4."
+  description: "白天检测到污染时使用的通风级别。可选值：Level 1、Level 2、Level 3 或 Level 4。"
   required: true
 Night pollution level:
-  description: "The ventilation level used when pollution is detected during the night. One of: Level 1, Level 2, Level 3, or Level 4."
+  description: "夜间检测到污染时使用的通风级别。可选值：Level 1、Level 2、Level 3 或 Level 4。"
   required: true
 Enable humidity control:
-  description: Whether the unit increases ventilation when it detects high humidity.
+  description: 设备检测到高湿度时是否增加通风。
   required: false
 Enable air quality control:
-  description: Whether the unit increases ventilation when it detects poor air quality.
+  description: 设备检测到空气质量差时是否增加通风。
   required: false
 Enable CO2 control:
-  description: Whether the unit increases ventilation when it detects high CO2 levels.
+  description: 设备检测到高 CO2 水平时是否增加通风。
   required: false
 CO2 threshold:
-  description: The CO2 level, in parts per million, above which the unit increases ventilation, between 400 and 2000.
+  description: CO2 水平（以百万分率计）超过该值时设备增加通风，取值范围为 400 到 2000。
   required: false
 CO2 hysteresis:
-  description: How far the CO2 level, in parts per million, must drop below the threshold before ventilation returns to normal, between 50 and 400.
+  description: CO2 水平（以百万分率计）需要低于阈值多少，通风才会恢复正常，取值范围为 50 到 400。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `renson.set_pollution_settings`. A basic example looks like this:
+在 YAML 中，此动作写作 `renson.set_pollution_settings`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -67,52 +67,52 @@ action: |
     night_pollution_level: level2
 {% endexample %}
 
-This sets the day ventilation level to level 3 and the night ventilation level to level 2.
+这会将白天通风级别设置为 level 3，夜间通风级别设置为 level 2。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 day_pollution_level:
   description: >
-    The ventilation level used when pollution is detected during the day.
-    One of `level1`, `level2`, `level3`, or `level4`.
+    白天检测到污染时使用的通风级别。
+    可选值为 `level1`、`level2`、`level3` 或 `level4`。
   required: true
   type: string
 night_pollution_level:
   description: >
-    The ventilation level used when pollution is detected during the night.
-    One of `level1`, `level2`, `level3`, or `level4`.
+    夜间检测到污染时使用的通风级别。
+    可选值为 `level1`、`level2`、`level3` 或 `level4`。
   required: true
   type: string
 humidity_control:
   description: >
-    Whether the unit increases ventilation when it detects high humidity.
+    设备检测到高湿度时是否增加通风。
   required: false
   type: boolean
   default: true
 airquality_control:
   description: >
-    Whether the unit increases ventilation when it detects poor air quality.
+    设备检测到空气质量差时是否增加通风。
   required: false
   type: boolean
   default: true
 co2_control:
   description: >
-    Whether the unit increases ventilation when it detects high CO2 levels.
+    设备检测到高 CO2 水平时是否增加通风。
   required: false
   type: boolean
   default: true
 co2_threshold:
   description: >
-    The CO2 level, in parts per million, above which the unit increases
-    ventilation, between 400 and 2000.
+    CO2 水平（以百万分率计）超过该值时设备增加通风，
+    取值范围为 400 到 2000。
   required: false
   type: integer
   default: 600
 co2_hysteresis:
   description: >
-    How far the CO2 level, in parts per million, must drop below the threshold
-    before ventilation returns to normal, between 50 and 400.
+    CO2 水平（以百万分率计）需要低于阈值多少，
+    通风才会恢复正常，取值范围为 50 到 400。
   required: false
   type: integer
   default: 100
@@ -122,18 +122,18 @@ co2_hysteresis:
 
 {% include actions/more_examples.md %}
 
-### Automation: Use a quieter program at night
+### 自动化：夜间使用更安静的程序
 
-This automation lowers the night pollution ventilation level every evening so the unit runs more quietly while you sleep.
+此自动化每天晚上降低夜间污染通风级别，使设备在您睡觉时运行得更安静。
 
-- **Trigger**: Time
-  - **At time**: `22:00`
-- **Action**: Renson: Set pollution settings
-  - **Target**: the ventilation unit
-  - **Day pollution level**: `level3`
-  - **Night pollution level**: `level1`
+- **触发器**：时间
+  - **时间**：`22:00`
+- **动作**：Renson: 设置污染设置
+  - **目标**：新风设备
+  - **白天污染级别**：`level3`
+  - **夜间污染级别**：`level1`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

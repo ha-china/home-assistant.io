@@ -1,57 +1,57 @@
 ---
-description: Share system analytics and diagnostics
+description: 共享系统分析和诊断数据
 ha_release: 2021.4
 ha_domain: analytics
 ---
 
 {% assign current_version = site.current_major_version | append: "." | append: site.current_minor_version | append: "." | append: site.current_patch_version  %}
 
-The **Analytics** {% term integration %} lets you voluntarily share usage information from your Home Assistant installation with the Home Assistant project. The aggregated results are published at [analytics.home-assistant.io](https://analytics.home-assistant.io). This data helps the project decide where to focus development effort and gives manufacturers concrete numbers when advocating for local control and privacy-focused features in their products.
+**Analytics** {% term integration %} 允许你自愿将 Home Assistant 安装的使用信息与 Home Assistant 项目共享。汇总结果发布在 [analytics.home-assistant.io](https://analytics.home-assistant.io)。这些数据有助于项目决定将开发精力集中在哪些方面，并且在倡导产品中的本地控制和注重隐私的功能时，为制造商提供具体的数字。
 
 {% important %}
-Sharing analytics is completely optional. Nothing is sent from your installation unless you explicitly opt in, and you can change what is shared or turn it off at any time. Only aggregated, anonymized totals are published publicly. Your individual installation is never identifiable from the public data.
+共享分析数据完全是可选的。除非你明确选择加入，否则不会从你的安装发送任何内容，并且你可以随时更改共享的内容或将其关闭。只有汇总的匿名总计数据会公开发布。你个人的安装永远不会从公开数据中被识别出来。
 {% endimportant %}
 
-## Why share?
+## 为什么要共享？
 
-- Shape the roadmap: integration usage numbers help the Home Assistant team prioritize which integrations to improve, rewrite, or expand.
-- Advocate for the open home: when the team talks to manufacturers, concrete numbers such as "X thousand Home Assistant users have device Y" are far more convincing than anecdotes. This has directly contributed to manufacturers adding local APIs, local control, and privacy-respecting features.
-- Help other users discover integrations: the public dashboard at [analytics.home-assistant.io](https://analytics.home-assistant.io) lets anyone see which integrations and devices are popular, which can help new users decide what to try.
+- 塑造路线图：集成使用数量有助于 Home Assistant 团队确定优先改进、重写或扩展哪些集成。
+- 为开放家居发声：当团队与制造商沟通时，像“有 X 千名 Home Assistant 用户拥有设备 Y”这样的具体数字比轶事更有说服力。这直接促成了制造商添加本地 API、本地控制和尊重隐私的功能。
+- 帮助其他用户发现集成：[analytics.home-assistant.io](https://analytics.home-assistant.io) 上的公开仪表盘让任何人都能看到哪些集成和设备受欢迎，这可以帮助新用户决定尝试什么。
 
-## Enabling analytics
+## 启用分析
 
-You can opt in during onboarding or at any time afterward by going to {% my analytics title="**Settings** > **System** > **Analytics**" %}.
+你可以在初始设置期间选择加入，也可以在之后随时通过前往 {% my analytics title="**设置** > **系统** > **分析**" %} 来选择加入。
 
 {% my analytics badge %}
 
-When enabled, data is sent 15 minutes after Home Assistant starts, and then every 24 hours while it runs. The exact data that is sent is also printed to your log so you can always see what was shared.
+启用后，数据会在 Home Assistant 启动 15 分钟后发送，之后在运行期间每 24 小时发送一次。发送的确切数据也会打印到你的日志中，因此你可以随时查看共享了什么。
 
-## What can be shared
+## 可以共享的内容
 
-Analytics is split into several independent options so you can choose exactly what you are comfortable sharing. Each option is described below.
+分析分为几个独立的选项，以便你可以准确选择你愿意共享的内容。下面描述了每个选项。
 
-### Basic analytics
+### 基本分析
 
-Basic analytics includes:
+基本分析包括：
 
-- A unique identifier for your installation, so each installation is only counted once.
-- The Home Assistant version you are running.
-- The Home Assistant installation type.
-- Your country code, derived server-side from your IP address. For example, `"NO"` for Norway.
-  - If you are in the United States, this also includes the region (state) code, for example, `"CO"` for Colorado.
+- 你安装的唯一标识符，以便每个安装只被计数一次。
+- 你正在运行的 Home Assistant 版本。
+- Home Assistant 安装类型。
+- 你的国家代码，在服务器端从你的 IP 地址推导得出。例如，挪威为 `"NO"`。
+  - 如果你位于美国，这还会包括地区（州）代码，例如，科罗拉多为 `"CO"`。
 
-If your system includes the Supervisor, this will also contain:
+如果你的系统包含 Supervisor，这还会包含：
 
-- If your installation is supported
-- If your installation is healthy
-- The architecture of your installation
+- 你的安装是否受支持
+- 你的安装是否健康
+- 你的安装架构
 
-If you are running Home Assistant Operating System, this will also contain:
+如果你运行的是 Home Assistant Operating System，这还会包含：
 
-- The board type you are using
-- The version of the Operating System
+- 你正在使用的板卡类型
+- 操作系统的版本
 
-{% details "Example payload" %}
+{% details "示例负载" %}
 
 ```json
 {
@@ -72,29 +72,29 @@ If you are running Home Assistant Operating System, this will also contain:
 
 {% enddetails %}
 
-### Usage analytics
+### 使用情况分析
 
-_Requires basic analytics to be enabled._
+_需要启用基本分析。_
 
-Usage analytics includes:
+使用情况分析包括：
 
-- The names of all your core integrations.
-- The names and versions of all your custom integrations, if you have any.
-- The name and version of the database engine used by the [recorder integration](/integrations/recorder).
-- Whether the [energy integration](/integrations/energy) is configured.
-- Whether an [HTTP certificate](/integrations/http/#ssl_certificate) is configured.
+- 你所有核心集成的名称。
+- 你所有自定义集成的名称和版本（如果你有的话）。
+- [recorder 集成](/integrations/recorder)使用的数据库引擎的名称和版本。
+- 是否配置了[能源集成](/integrations/energy)。
+- 是否配置了 [HTTP 证书](/integrations/http/#ssl_certificate)。
 
-If your system includes the Supervisor, this will also contain:
+如果你的系统包含 Supervisor，这还会包含：
 
-- For each app in Home Assistant (formerly known as add-ons)
-  - Name
-  - Version
-  - If protection mode is enabled
-  - If auto update is enabled
+- Home Assistant 中的每个应用（以前称为加载项）
+  - 名称
+  - 版本
+  - 是否启用了保护模式
+  - 是否启用了自动更新
 
-For what protection mode and auto update do, refer to [App options](/common-tasks/os/apps/#app-options).
+关于保护模式和自动更新的作用，请参阅[应用选项](/common-tasks/os/apps/#app-options)。
 
-{% details "Example payload" %}
+{% details "示例负载" %}
 
 ```json
 {
@@ -132,22 +132,22 @@ For what protection mode and auto update do, refer to [App options](/common-task
 
 {% enddetails %}
 
-### Statistics
+### 统计
 
-_Requires basic analytics to be enabled._
+_需要启用基本分析。_
 
-Statistics includes counts only, not names. Specifically:
+统计仅包括计数，不包括名称。具体包括：
 
-- The number of integrations.
-- The number of users.
-- The number of entities.
-- The number of automations.
+- 集成数量。
+- 用户数量。
+- 实体数量。
+- 自动化数量。
 
-If your system includes the Supervisor, this also contains:
+如果你的系统包含 Supervisor，这还会包含：
 
-- The number of apps installed in Home Assistant.
+- Home Assistant 中安装的应用数量。
 
-{% details "Example payload" %}
+{% details "示例负载" %}
 
 ```json
 {
@@ -173,29 +173,29 @@ If your system includes the Supervisor, this also contains:
 
 {% enddetails %}
 
-### Diagnostics
+### 诊断
 
-If enabled, a crash report is collected when an unexpected error occurs and uploaded to [Sentry](https://sentry.io). These reports help the developers fix bugs and improve performance and stability.
+如果启用，当发生意外错误时会收集崩溃报告并上传到 [Sentry](https://sentry.io)。这些报告有助于开发者修复错误并提高性能和稳定性。
 
-Crash reports are only visible to the Home Assistant Core developers. This option is currently limited to the {% term "Home Assistant Supervisor" %} and [OS-Agent](https://github.com/home-assistant/os-agent).
+崩溃报告仅对 Home Assistant Core 开发者可见。此选项目前仅限于 {% term "Home Assistant Supervisor" %} 和 [OS-Agent](https://github.com/home-assistant/os-agent)。
 
-## Data storage and processing
+## 数据存储和处理
 
-All data is received and processed by the Home Assistant Analytics Receiver. The source code is available at [analytics.home-assistant.io on GitHub](https://github.com/home-assistant/analytics.home-assistant.io).
+所有数据由 Home Assistant Analytics Receiver 接收和处理。源代码可在 [GitHub 上的 analytics.home-assistant.io](https://github.com/home-assistant/analytics.home-assistant.io) 获取。
 
-When your installation sends a payload, that payload includes a unique identifier. This identifier is used only to make sure that your installation is counted once and that repeat submissions do not inflate the totals.
+当你的安装发送负载时，该负载包含一个唯一标识符。此标识符仅用于确保你的安装只被计数一次，并确保重复提交不会使总计数据虚增。
 
-Your data is stored in [Cloudflare's Key-Value store](https://www.cloudflare.com/products/kv/) for a maximum of 60 days since the last update. If your installation stops sending data, the entry is automatically removed after this period.
+你的数据存储在 [Cloudflare 的 Key-Value 存储](https://www.cloudflare.com/products/kv/)中，自上次更新起最长保留 60 天。如果你的安装停止发送数据，该条目将在此期限后自动移除。
 
-Only aggregated and anonymized totals are made publicly available at [analytics.home-assistant.io](https://analytics.home-assistant.io). The raw per-installation payloads are never published.
+只有汇总和匿名的总计数据会在 [analytics.home-assistant.io](https://analytics.home-assistant.io) 上公开。每个安装的原始负载永远不会被发布。
 
-This is an example of how the information is stored on the server:
+以下是一个示例，说明信息在服务器上如何存储：
 
 {% configuration_basic %}
 "uuid:12a3456bc78d90123ef4567g789012h3":
   description: "{'version': '{{current_version}}', 'installation_type': 'Home Assistant OS', 'country': 'NO'}"
 {% endconfiguration_basic %}
 
-## Changing or disabling analytics
+## 更改或禁用分析
 
-You can change which options you share at any time by going to {% my analytics title="**Settings** > **System** > **Analytics**" %}. Disabling an option takes effect immediately. Any data related to your installation is removed from the receiver after 60 days without an update.
+你可以随时通过前往 {% my analytics title="**设置** > **系统** > **分析**" %} 来更改你要共享的选项。禁用某个选项会立即生效。与你的安装相关的任何数据将在 60 天无更新后从接收器中移除。

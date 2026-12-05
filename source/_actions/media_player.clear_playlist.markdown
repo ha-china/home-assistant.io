@@ -1,34 +1,34 @@
 ---
-title: "Clear media player playlist"
+title: "清空媒体播放器播放列表"
 action: media_player.clear_playlist
 domain: media_player
-description: "Removes all items from a media player's playlist."
+description: "移除媒体播放器播放列表中的所有项目。"
 related_actions:
   - media_player.media_stop
   - media_player.play_media
 ---
 
-Use this action to remove all items from a media player's playlist or queue.
+使用此动作移除媒体播放器播放列表或队列中的所有项目。
 
 {% include actions/ui_header.md %}
 
-To clear the playlist from an automation or a script:
+要在自动化或脚本中清空播放列表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player you want to control.
-6. From the actions shown for that target, select **Clear media player playlist**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的媒体播放器。
+6. 在该目标显示的动作中，选择 **Clear media player playlist**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.clear_playlist`. A basic example looks like this:
+在 YAML 中，此动作写作 `media_player.clear_playlist`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,29 +37,29 @@ action: |
     entity_id: media_player.living_room
 {% endexample %}
 
-This clears the playlist on `media_player.living_room`.
+这将清空 `media_player.living_room` 上的播放列表。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with media players that support clearing the playlist.
+- 此动作仅适用于支持清空播放列表的媒体播放器。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: clear the queue at the end of the night
+### 自动化：在深夜结束时清空队列
 
-Clear a media player's playlist at a set time, for example to start fresh the next day.
+在设定的时间清空媒体播放器的播放列表，例如在第二天重新开始。
 
-- **Trigger**: Time: 02:00
-- **Action**: Clear media player playlist
-  - **Target**: Living room speaker
+- **触发器**：时间：02:00
+- **动作**：清空媒体播放器播放列表
+  - **目标**：客厅音箱
 
 {% details "Show example YAML" %}
 

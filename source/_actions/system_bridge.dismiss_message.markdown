@@ -1,38 +1,38 @@
 ---
-title: "Dismiss message"
+title: "关闭消息"
 action: system_bridge.dismiss_message
 domain: system_bridge
-description: "Closes a notification sent to a System Bridge computer."
+description: "关闭发送到 System Bridge 计算机的通知。"
 related_actions:
   - system_bridge.send_message
 ---
 
-The **System Bridge: Dismiss message** action closes an open notification on a computer running Linux. Use it with the `id` returned by [Send message](/actions/system_bridge.send_message/).
+**System Bridge：关闭消息** 动作会关闭运行 Linux 的计算机上打开的通知。请配合 [发送消息](/actions/system_bridge.send_message/) 返回的 `id` 使用。
 
 {% include actions/ui_header.md %}
 
-To close a notification from an automation or a script:
+要从自动化或脚本关闭通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the System Bridge notify entity that sent the notification.
-6. From the actions shown for that target, select **Dismiss message**.
-7. Enter the notification ID.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 以开始新的自动化或脚本。
+3. 如果正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择要控制的对象。在 **按目标** 下（见 [目标](#targets)），选择发送该通知的 System Bridge 通知实体。
+6. 从该目标显示的动作中，选择 **关闭消息**。
+7. 输入通知 ID。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 ID:
-  description: The ID returned by the **Send message** action.
+  description: **发送消息** 动作返回的 ID。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_bridge.dismiss_message`. Use the response from `system_bridge.send_message` to identify the notification to close:
+在 YAML 中，将此动作引用为 `system_bridge.dismiss_message`。使用 `system_bridge.send_message` 的响应来标识要关闭的通知：
 
 {% example %}
 action: |
@@ -43,21 +43,21 @@ action: |
     id: "{{ notification['notify.my_computer'].id }}"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 id:
-  description: The ID returned by the `system_bridge.send_message` action.
+  description: `system_bridge.send_message` 动作返回的 ID。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="notify" %}
 
-## Good to know
+## 须知
 
-- This action works on Linux only.
-- The action fails on Windows and macOS, or if the notification is no longer open.
+- 此动作仅适用于 Linux。
+- 该动作在 Windows 和 macOS 上会失败，或者在通知已不再打开时也会失败。
 
 {% include actions/try_it.md %}
 

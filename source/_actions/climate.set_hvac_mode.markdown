@@ -1,8 +1,8 @@
 ---
-title: "Set thermostat HVAC mode"
+title: "设置恒温器 HVAC 模式"
 action: climate.set_hvac_mode
 domain: climate
-description: "Sets the HVAC mode of a climate device."
+description: "设置气候设备的 HVAC 模式。"
 related_actions:
   - climate.set_temperature
   - climate.set_preset_mode
@@ -10,31 +10,31 @@ related_actions:
   - climate.turn_off
 ---
 
-Use this action to set the HVAC mode of a climate device, for example to switch a thermostat between heating, cooling, or off.
+使用此动作设置气候设备（climate device）的 HVAC 模式，例如在制热、制冷或关闭之间切换恒温器。
 
 {% include actions/ui_header.md %}
 
-To set the HVAC mode from an automation or a script:
+要在自动化或脚本中设置 HVAC 模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the climate device you want to control.
-6. From the actions shown for that target, select **Set thermostat HVAC mode**.
-7. Set the **HVAC mode** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要控制的气候设备。
+6. 在该目标显示的动作中，选择 **Set thermostat HVAC mode**。
+7. 设置您想要应用的 **HVAC mode**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 HVAC mode:
-  description: The HVAC mode to set, such as heat, cool, or off. The available modes depend on the climate device.
+  description: 要设置的 HVAC 模式，例如 heat、cool 或 off。可用模式取决于气候设备。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `climate.set_hvac_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `climate.set_hvac_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,37 +45,37 @@ action: |
     hvac_mode: heat
 {% endexample %}
 
-This sets `climate.living_room` to heat mode.
+这会将 `climate.living_room` 设置为制热模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 hvac_mode:
-  description: The HVAC mode to set, such as heat, cool, or off. The available modes depend on the climate device.
+  description: 要设置的 HVAC 模式，例如 heat、cool 或 off。可用模式取决于气候设备。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The available HVAC modes depend on the climate device. Common modes are `off`, `heat`, `cool`, `heat_cool`, `auto`, `dry`, and `fan_only`.
+- 可用的 HVAC 模式取决于气候设备。常见模式有 `off`、`heat`、`cool`、`heat_cool`、`auto`、`dry` 和 `fan_only`。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: switch to cooling on a hot afternoon
+### 自动化：炎热午后切换到制冷
 
-Set a climate device to cool when the indoor temperature rises above a threshold.
+当室内温度超过阈值时，将气候设备设置为制冷。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Living room temperature
-  - **Above**: `26`
-- **Action**: Set thermostat HVAC mode
-  - **Target**: Living room thermostat
-  - **HVAC mode**: cool
+- **触发器**：数值状态超过阈值
+  - **实体**：客厅温度
+  - **Above**：`26`
+- **动作**：Set thermostat HVAC mode
+  - **目标**：客厅恒温器
+  - **HVAC mode**：cool
 
 {% details "Show example YAML" %}
 

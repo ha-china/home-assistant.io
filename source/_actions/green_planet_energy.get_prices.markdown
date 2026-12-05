@@ -1,48 +1,48 @@
 ---
-title: "Get energy prices"
+title: "获取电价"
 action: green_planet_energy.get_prices
 domain: green_planet_energy
 response: required
-description: "Fetches upcoming 15-minute electricity price slots from Green Planet Energy."
+description: "从 Green Planet Energy 获取即将到来的 15 分钟电价时段。"
 related_actions:
   - green_planet_energy.get_cheapest_duration
 ---
 
-Use this action to fetch the upcoming 15-minute electricity price slots. It hands the prices back in a response variable, so you can use them in later steps of the same automation or script.
+使用此动作获取即将到来的 15 分钟电价时段。它通过响应变量返回价格，因此你可以在同一自动化或脚本的后续步骤中使用这些价格。
 
 {% include actions/ui_header.md %}
 
-This action returns data instead of changing something in your home, so it needs somewhere to put its result. Pair it with a template sensor, like in the [Show upcoming prices as a chart](/integrations/green_planet_energy/#show-upcoming-prices-as-a-chart) example.
+此动作返回数据，而不会更改你家中的任何内容，因此需要有个地方存放其结果。请将其与模板传感器配合使用，就像[将即将到来的价格显示为图表](/integrations/green_planet_energy/#show-upcoming-prices-as-a-chart)示例中那样。
 
-To get prices from an automation or a script:
+要从自动化或脚本获取价格：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Green Planet Energy: Get energy prices**.
-6. Under **Config entry**, select your Green Planet Energy integration.
-7. Set **Hours** to the number of hours you want to fetch.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新自动化，请在 **When** 部分添加触发器。脚本不需要触发器。它们会在其他内容调用它们时运行。
+4. 在 **Then do** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Green Planet Energy: 获取电价**。
+6. 在 **配置条目** 下，选择你的 Green Planet Energy 集成。
+7. 将 **小时数** 设置为要获取的小时数。
+8. 选择 **保存**。
 
-The prices then land in the template sensor you set up, ready to use on a dashboard.
+随后，价格会存入你设置的模板传感器中，可直接在仪表盘上使用。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Config entry:
-  description: The Green Planet Energy integration to fetch prices from.
+配置条目:
+  description: 要从中获取价格的 Green Planet Energy 集成。
   required: true
-Hours:
-  description: The number of hours to return, starting from the current 15-minute slot. Accepts 0.25 to 24, in steps of 0.25.
+小时数:
+  description: 要返回的小时数，从当前 15 分钟时段开始。接受 0.25 到 24，以 0.25 为步长。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `green_planet_energy.get_prices`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作称为 `green_planet_energy.get_prices`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -53,39 +53,38 @@ action: |
   response_variable: result
 {% endexample %}
 
-This fetches the next 6 hours of prices and stores the response in `result`.
+这会获取接下来 6 小时的价格，并将响应存储到 `result` 中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Green Planet Energy configuration entry to fetch prices from.
-    Build the action in the UI once and switch to YAML to see the ID of your
-    entry.
+    要从中获取价格的 Green Planet Energy 配置条目的 ID。
+    先在 UI 中构建一次此动作，然后切换到 YAML 以查看你的配置条目的 ID。
   required: true
   type: string
 hours:
   description: >
-    The number of hours to return, starting from the current 15-minute slot.
-    Accepts 0.25 to 24, in steps of 0.25.
+    要返回的小时数，从当前 15 分钟时段开始。
+    接受 0.25 到 24，以 0.25 为步长。
   required: true
   type: float
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response is a mapping with the number of hours requested and a list of price slots. Slots beyond the available data horizon (today and tomorrow) are omitted.
+响应是一个映射，包含请求的小时数和价格时段列表。超出可用数据范围（今天和明天）的时段会被省略。
 
-- `hours_requested`: The number of hours requested.
-- `prices`: A list of the returned 15-minute price slots. Each slot includes:
-  - `start`: The slot start timestamp in ISO 8601 format.
-  - `end`: The slot end timestamp in ISO 8601 format.
-  - `price`: The electricity price in EUR/kWh.
+- `hours_requested`：请求的小时数。
+- `prices`：返回的 15 分钟价格时段列表。每个时段包括：
+  - `start`：时段开始时间戳，采用 ISO 8601 格式。
+  - `end`：时段结束时间戳，采用 ISO 8601 格式。
+  - `price`：电价，单位为 EUR/kWh。
 
-Example shortened response:
+缩短后的响应示例：
 
 ```yaml
 hours_requested: 2.0
@@ -98,10 +97,10 @@ prices:
     price: 0.28125
 ```
 
-## Good to know
+## 须知
 
-- Prices are published for today and tomorrow. If you ask for more hours than that, the slots without data are left out of the response instead of returned as zero.
-- Tomorrow's prices are not available all day. Until they are published, a request that reaches into tomorrow returns fewer slots than you asked for.
+- 价格会发布今天和明天的数据。如果你请求的小时数超过这个范围，没有数据的时段会从响应中剔除，而不是以零返回。
+- 明天的价格并非全天都可用。在它们发布之前，如果请求范围延伸到明天，返回的时段数会少于你请求的数量。
 
 {% include actions/try_it.md %}
 

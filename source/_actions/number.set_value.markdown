@@ -1,35 +1,35 @@
 ---
-title: "Set number value"
+title: "设置数字值"
 action: number.set_value
 domain: number
-description: "Sets the value of a number entity."
+description: "设置数字实体（number entity）的值。"
 ---
 
-Use this action to set a number entity to a specific value, for example a target temperature, a brightness limit, or any other adjustable number a device exposes.
+使用此动作将数字实体设置为特定值，例如目标温度、亮度限制，或设备公开的任何其他可调节数字。
 
 {% include actions/ui_header.md %}
 
-To set a number value from an automation or a script:
+要从自动化或脚本中设置数字值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the number entity you want to set.
-6. From the actions shown for that target, select **Set number value**.
-7. Set the **Value** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要设置的数字实体。
+6. 在该目标显示的动作中，选择 **Set number value**。
+7. 设置您想要应用的 **Value**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Value:
-  description: The value to set on the number entity. It must be within the entity's allowed minimum, maximum, and step.
+  description: 要为数字实体设置的值。它必须在该实体允许的最小值、最大值和步长范围内。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `number.set_value`. A basic example looks like this:
+在 YAML 中，此动作写作 `number.set_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,36 +40,36 @@ action: |
     value: 21
 {% endexample %}
 
-This sets `number.thermostat_target` to 21.
+这会将 `number.thermostat_target` 设置为 21。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 value:
-  description: The value to set on the number entity. It must be within the entity's allowed minimum, maximum, and step.
+  description: 要为数字实体设置的值。它必须在该实体允许的最小值、最大值和步长范围内。
   required: true
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with number entities.
-- The value must respect the entity's minimum, maximum, and step. A value outside the allowed range is rejected.
+- 此动作仅适用于数字实体。
+- 该值必须遵守实体的最小值、最大值和步长。超出允许范围的值将被拒绝。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: lower a target value at night
+### 自动化：在夜间降低目标值
 
-Set a number entity to a lower value every evening, for example to reduce a charging limit overnight.
+每天晚上将数字实体设置为较低的值，例如在夜间降低充电限制。
 
-- **Trigger**: Time: 23:00
-- **Action**: Set number value
-  - **Target**: Charger current limit
-  - **Value**: 6
+- **触发器**：时间：23:00
+- **动作**：Set number value
+  - **目标**：充电器电流限制
+  - **值**：6
 
 {% details "Show example YAML" %}
 

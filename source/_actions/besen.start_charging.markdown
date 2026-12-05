@@ -1,42 +1,42 @@
 ---
-title: "Start charging"
+title: "开始充电"
 action: besen.start_charging
 domain: besen
-description: "Starts charging at a later time, for a limited time, or both."
+description: "在稍后的时间开始充电、限时充电，或两者兼有。"
 related_actions:
   - switch.turn_on
   - switch.turn_off
 ---
 
-The **Start charging** action starts charging at a later time, for a limited time, or both. The **Charge** switch of the charger always starts charging right away and without a time limit. With this action, the charger starts by itself at the time you choose, for example when an off-peak tariff begins, and stops by itself when the time is up.
+**开始充电**动作可以在稍后的时间开始充电、限时充电，或两者兼有。充电桩的**充电**开关总是立即开始充电且没有时间限制。使用此动作，充电桩会在您选择的时间自动开始充电，例如在低谷电价开始时，并在时间到后自动停止。
 
 {% include actions/ui_header.md %}
 
-To schedule charging from an automation or a script:
+要从自动化或脚本中安排充电：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Besen: Start charging**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the **Charge** switch of your charger.
-7. Optionally, set a **Start** time and a **Duration**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Besen: Start charging**。
+6. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择充电桩的**充电**开关。
+7. 可选：设置**开始**时间和**持续时间**。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Start:
-  description: When the charger starts charging, at most 24 hours ahead. Leave empty to start now.
+  description: 充电桩何时开始充电，最多可提前 24 小时。留空则立即开始。
   required: false
 Duration:
-  description: How long the charger charges before it ends the session, in hours and minutes. Leave empty for no time limit.
+  description: 充电桩在结束本次充电会话之前充电多长时间，以小时和分钟计。留空则不限制时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `besen.start_charging`. A basic example looks like this:
+在 YAML 中，此动作引用为 `besen.start_charging`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,55 +49,54 @@ action: |
       hours: 3
 {% endexample %}
 
-This makes the charger start charging two hours from now and stop three hours after that.
+这会使充电桩从现在起两小时后开始充电，并在那之后三小时停止。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 start:
   description: >
-    When the charger starts charging, at most 24 hours ahead. Accepts a date and
-    time in the format `YYYY-MM-DD HH:MM:SS`, or a template that returns one. A
-    time without a UTC offset is in the time zone of Home Assistant. Leave it
-    out to start now.
+    充电桩何时开始充电，最多可提前 24 小时。接受 `YYYY-MM-DD HH:MM:SS`
+    格式的日期和时间，或返回该格式的模板。不带 UTC 偏移量的时间
+    采用 Home Assistant 的时区。省略此项则立即开始。
   required: false
   type: datetime
 duration:
   description: >
-    How long the charger charges before it ends the session. Accepts a duration
-    object with `hours` and `minutes` keys. The duration must be a whole number
-    of minutes, and at least 1 minute. Leave it out for no time limit.
+    充电桩在结束本次充电会话之前充电多长时间。接受带有 `hours` 和
+    `minutes` 键的时长对象。时长必须是整分钟数，且至少为 1 分钟。
+    省略此项则不限制时间。
   required: false
   type: time
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="switch" %}
 
-## Good to know
+## 了解更多
 
-- The schedule is stored on the charger. The charger holds one schedule at a time, and you can schedule charging before the vehicle is plugged in.
-- While a start is scheduled, the **Charge** switch stays off and the **Charging message** sensor shows **Charging reservation**. The **Scheduled start** and **Charging time limit** sensors show what the charger accepted.
-- To cancel a scheduled start, use the [**Turn off switch**](/actions/switch.turn_off/) action on the **Charge** switch. The switch is already off while a start is scheduled, so its toggle on a dashboard cannot send that command.
-- The charger rejects a new start while a start is scheduled or a session is charging. Cancel the schedule or stop the session first.
-- With only a **Duration**, charging starts now, so the vehicle must be plugged in.
-- The session uses the current set by the **Charging current** number.
-- The action fails with an error when the start time is not in the future, is more than 24 hours ahead, or the charger rejects the request.
+- 充电计划存储在充电桩上。充电桩一次只保存一个计划，您可以在车辆插入之前就安排充电。
+- 在安排了开始时间的情况下，**充电**开关保持关闭，**充电消息**传感器显示**充电预约**。**计划开始**和**充电时间限制**传感器显示充电桩接受的内容。
+- 要取消已安排的开始时间，请对**充电**开关使用[**关闭开关**](/actions/switch.turn_off/)动作。在安排了开始时间的情况下开关已经是关闭状态，因此仪表盘上的开关无法发送该命令。
+- 在已安排开始时间或充电会话正在进行时，充电桩会拒绝新的开始请求。请先取消计划或停止会话。
+- 仅设置**持续时间**时，充电会立即开始，因此车辆必须已插入。
+- 充电会话使用**充电电流**数字实体设置的电流。
+- 当开始时间不在未来、超过 24 小时之后，或充电桩拒绝请求时，该动作会失败并报错。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: charge during the off-peak tariff
+### 自动化：在低谷电价期间充电
 
-Every evening, schedule charging for the start of the off-peak tariff and let the charger stop when the tariff ends.
+每天晚上，安排在低谷电价开始时充电，并让充电桩在电价结束时停止。
 
-- **Trigger**: Time: 20:00
-- **Action**: Besen: Start charging
-  - **Target**: Charge switch of the charger (`switch.besen_charge`)
-  - **Start**: 23:30 today
-  - **Duration**: 6 hours
+- **触发器**：时间：20:00
+- **动作**：Besen: Start charging
+  - **目标**：充电桩的充电开关（`switch.besen_charge`）
+  - **开始**：今天 23:30
+  - **持续时间**：6 小时
 
-{% details "YAML example for charging during the off-peak tariff" %}
+{% details "低谷电价期间充电的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -117,16 +116,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: charge for two hours around midday
+### 自动化：中午前后充电两小时
 
-Use the hours when your solar panels produce the most. Every day at noon, start charging and let the charger stop two hours later.
+利用太阳能电池板发电最多的时段。每天中午开始充电，并让充电桩在两小时后停止。
 
-- **Trigger**: Time: 12:00
-- **Action**: Besen: Start charging
-  - **Target**: Charge switch of the charger (`switch.besen_charge`)
-  - **Duration**: 2 hours
+- **触发器**：时间：12:00
+- **动作**：Besen: Start charging
+  - **目标**：充电桩的充电开关（`switch.besen_charge`）
+  - **持续时间**：2 小时
 
-{% details "YAML example for charging for two hours around midday" %}
+{% details "中午前后充电两小时的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to integrate Bouygues Bbox routers into Home Assistant.
+description: 将 Bouygues Bbox 路由器集成到 Home Assistant 的说明。
 ha_release: 0.31
 ha_domain: bbox
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Bbox** {% term integration %} uses the [Bbox Modem Router](https://www.bouyguestelecom.fr/offres-internet/bbox-fit) from the French Internet provider Bouygues Telecom. Sensors are mainly bandwidth measures.
+**Bbox** {% term integration %} 使用法国互联网服务提供商 Bouygues Telecom 的 [Bbox 调制解调路由器](https://www.bouyguestelecom.fr/offres-internet/bbox-fit)。传感器主要是带宽测量。
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- [Presence Detection](#presence-detection)
-- [Sensor](#sensor)
+- [存在检测](#presence-detection)
+- [传感器](#sensor)
 
 {% note %}
-Due to third party limitation, the sensors will only be available if Home Assistant and the Bbox are on the same local area network. You can check this by going to 192.168.1.254 with your web browser.
+由于第三方限制，只有当 Home Assistant 和 Bbox 位于同一局域网时，传感器才可用。你可以使用网页浏览器访问 192.168.1.254 来检查这一点。
 {% endnote %}
 
-## Presence detection
+## 存在检测
 
-The `bbox` {% term integration %} offers presence detection by looking at connected devices to a [Bbox](https://www.bouyguestelecom.fr/offres-internet/bbox-fit) based router from [Bouygues](https://www.bouyguestelecom.fr/), which is one of the main Internet provider in France.
+`bbox` {% term integration %} 通过查看连接到 [Bouygues](https://www.bouyguestelecom.fr/) 提供的 [Bbox](https://www.bouyguestelecom.fr/offres-internet/bbox-fit) 路由器的设备来提供存在检测。Bouygues 是法国主要的互联网服务提供商之一。
 
-Bbox is a generic name for different hardware routers. The {% term integration %} has been tested with the following devices:
+Bbox 是不同硬件路由器的通用名称。该 {% term integration %} 已使用以下设备进行测试：
 
 - Sagem F@st 5330b
 
-### Configuration
+### 配置
 
-To use an Bbox router in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中使用 Bbox 路由器，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -39,21 +39,21 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: IP address of your Bbox device.
+  description: 你的 Bbox 设备的 IP 地址。
   required: false
   type: string
   default: 192.168.1.254
 {% endconfiguration %}
 
 {% important %}
-For now and due to third party limitation, the Bbox must be on the same local network as the Home Assistant installation.
+目前由于第三方限制，Bbox 必须与 Home Assistant 安装位于同一本地网络。
 {% endimportant %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions how to configure the people to be tracked.
+请参阅[设备跟踪器集成页面](/integrations/device_tracker/)，了解如何配置要跟踪的人员。
 
-## Sensor
+## 传感器
 
-To add Bbox sensors to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Bbox 传感器添加到你的安装中，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -71,25 +71,25 @@ sensor:
 
 {% configuration %}
 name:
-  description: Name to display in the frontend.
+  description: 在前端中显示的名称。
   required: false
   default: Bbox
   type: string
 monitored_variables:
-  description: Sensors to display in the frontend.
+  description: 在前端中显示的传感器。
   required: true
   type: list
   keys:
     down_max_bandwidth:
-      description: Maximum bandwidth available for download.
+      description: 可用于下载的最大带宽。
     up_max_bandwidth:
-      description: Maximum bandwidth available for upload.
+      description: 可用于上传的最大带宽。
     current_down_bandwidth:
-      description: Instant measure of the current used bandwidth for download.
+      description: 当前用于下载的带宽的即时测量值。
     current_up_bandwidth:
-      description: Instant measure of the current used bandwidth for upload.
+      description: 当前用于上传的带宽的即时测量值。
     uptime:
-      description: Uptime since the last boot.
+      description: 自上次启动以来的运行时间。
     number_of_reboots:
-      description: Number of reboot since the initial configuration of the router.
+      description: 自路由器初始配置以来的重启次数。
 {% endconfiguration %}

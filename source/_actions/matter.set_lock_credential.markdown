@@ -1,64 +1,64 @@
 ---
-title: "Set lock credential"
+title: "设置门锁凭据"
 action: matter.set_lock_credential
 domain: matter
 response: required
-description: "Adds or updates a credential, such as a PIN, on a Matter lock."
+description: "在 Matter 门锁上添加或更新凭据，例如 PIN 码。"
 related_actions:
   - matter.clear_lock_credential
   - matter.get_lock_credential_status
   - matter.set_lock_user
 ---
 
-Use this action to add or update a credential on a Matter lock. A credential is what a user presents to unlock the lock, such as a PIN code or an RFID tag. A common use is to give a houseguest their own PIN code.
+使用此动作在 Matter 门锁上添加或更新凭据。凭据是用户用来解锁门锁的东西，例如 PIN 码或 RFID 标签。一个常见的用途是为来访的客人提供他们自己的 PIN 码。
 
-If you leave the credential index empty, the lock automatically assigns the next available slot. If you leave the user index empty, the lock creates a new user for the credential.
+如果将凭据索引留空，门锁会自动分配下一个可用的槽位。如果将用户索引留空，门锁会为该凭据创建一个新用户。
 
 {% include actions/ui_header.md %}
 
-To set a lock credential from an automation or a script:
+要从自动化或脚本中设置门锁凭据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock you want to manage.
-6. From the actions shown for that target, under **Matter**, select **Set lock credential**.
-7. Set the **Credential type** and **Credential data**, and any other details you want.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要管理的门锁。
+6. 在该目标显示的动作中，在 **Matter** 下，选择 **Set lock credential**。
+7. 设置 **Credential type** 和 **Credential data**，以及您想要的任何其他详细信息。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Credential type:
-  description: The type of credential to set, such as a PIN or an RFID tag. See the list of credential types below.
+  description: 要设置的凭据类型，例如 PIN 或 RFID 标签。请参见下方的凭据类型列表。
 Credential data:
-  description: "The credential value to store. For a PIN, use digits only, such as 1234. For RFID, use a hexadecimal string, such as AABBCCDD."
+  description: "要存储的凭据值。对于 PIN，仅使用数字，例如 1234。对于 RFID，使用十六进制字符串，例如 AABBCCDD。"
 Credential index:
-  description: The credential slot index (0-based). Leave empty to let the lock find an available slot.
+  description: 凭据槽位索引（从 0 开始）。留空可让门锁查找可用槽位。
   required: false
 User index:
-  description: The user (1-based) to link the credential to. Leave empty to have the lock create a new user.
+  description: 要将凭据关联到的用户（从 1 开始）。留空可让门锁创建一个新用户。
   required: false
 User status:
-  description: The status to set when creating a new user for this credential, either occupied and enabled or occupied and disabled.
+  description: 为此凭据创建新用户时要设置的状态，可以是占用并启用，或占用并禁用。
   required: false
 User type:
-  description: The type of user to set when creating a new user for this credential. See the user types on the Set a Matter lock user action.
+  description: 为此凭据创建新用户时要设置的用户类型。请参见“设置 Matter 门锁用户”动作中的用户类型。
   required: false
 {% endoptions_ui %}
 
-The available credential types are:
+可用的凭据类型有：
 
-- `pin`: A numeric PIN code entered on the lock's keypad.
-- `rfid`: An RFID tag or card tapped against the lock's reader.
-- `fingerprint`: A fingerprint registered on the lock's biometric sensor.
-- `finger_vein`: A finger-vein pattern registered on the lock's biometric sensor.
-- `face`: A facial recognition profile registered on the lock.
+- `pin`：在门锁键盘上输入的数字 PIN 码。
+- `rfid`：在门锁读卡器上轻触的 RFID 标签或卡片。
+- `fingerprint`：在门锁生物识别传感器上注册的指纹。
+- `finger_vein`：在门锁生物识别传感器上注册的指静脉纹路。
+- `face`：在门锁上注册的面部识别档案。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `matter.set_lock_credential`. To add a PIN to an existing user, store the result in a response variable:
+在 YAML 中，此动作称为 `matter.set_lock_credential`。要为现有用户添加 PIN 码，请将结果存储在响应变量中：
 
 {% example %}
 action: |
@@ -72,7 +72,7 @@ action: |
   response_variable: result
 {% endexample %}
 
-To add an RFID tag and let the lock create a new user:
+要添加 RFID 标签并让门锁创建一个新用户：
 
 {% example %}
 action: |
@@ -85,51 +85,51 @@ action: |
   response_variable: result
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 credential_type:
-  description: "The type of credential to set: `pin`, `rfid`, `fingerprint`, `finger_vein`, or `face`."
+  description: "要设置的凭据类型：`pin`、`rfid`、`fingerprint`、`finger_vein` 或 `face`。"
   required: true
   type: string
 credential_data:
-  description: "The credential value to store. For `pin`, use digits only, such as `1234`. For `rfid`, use a hexadecimal string, such as `AABBCCDD`."
+  description: "要存储的凭据值。对于 `pin`，仅使用数字，例如 `1234`。对于 `rfid`，使用十六进制字符串，例如 `AABBCCDD`。"
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based). Omit this field to let the lock find an available slot.
+  description: 凭据槽位索引（从 0 开始）。省略此字段可让门锁查找可用槽位。
   required: false
   type: integer
 user_index:
-  description: The user index (1-based) to link the credential to. Omit this field to have the lock create a new user.
+  description: 要将凭据关联到的用户索引（从 1 开始）。省略此字段可让门锁创建一个新用户。
   required: false
   type: integer
 user_status:
-  description: "The status to set when creating a new user for this credential: `occupied_enabled` or `occupied_disabled`."
+  description: "为此凭据创建新用户时要设置的状态：`occupied_enabled` 或 `occupied_disabled`。"
   required: false
   type: string
 user_type:
-  description: The type of user to set when creating a new user for this credential. See the user types on the [Set lock user](/actions/matter.set_lock_user/) action.
+  description: 为此凭据创建新用户时要设置的用户类型。请参见[设置门锁用户](/actions/matter.set_lock_user/)动作中的用户类型。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns where the credential was stored. The response includes the following fields:
+该动作返回凭据存储的位置。响应包含以下字段：
 
-- `credential_index`: The slot index where the credential was stored.
-- `user_index`: The user the credential is linked to.
-- `next_credential_index`: The next available credential slot, if the lock reports one.
+- `credential_index`：凭据存储所在的槽位索引。
+- `user_index`：凭据关联到的用户。
+- `next_credential_index`：下一个可用的凭据槽位（如果门锁有报告）。
 
-## Good to know
+## 注意事项
 
-- A credential is always linked to a user. If you do not provide a user index, the lock creates a new user for the credential.
-- The lock never returns the credential value you stored. Keep a record of PIN codes somewhere safe if you need them later.
+- 凭据始终与一个用户关联。如果您未提供用户索引，门锁会为该凭据创建一个新用户。
+- 门锁绝不会返回您存储的凭据值。如果以后需要使用 PIN 码，请将其记录在安全的地方。
 
 {% include actions/stuck.md %}
 

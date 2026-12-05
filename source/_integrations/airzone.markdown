@@ -1,124 +1,124 @@
 ---
-description: Instructions on how to integrate Airzone within Home Assistant.
+description: 在 Home Assistant 中集成 Airzone 的说明。
 ha_release: 2022.4
 ha_domain: airzone
 ---
 
-This {% term integration %} interacts with the Local API of [Airzone HVAC zoning systems](https://www.airzone.es/en/).
+此{% term integration %}与 [Airzone HVAC 分区系统](https://www.airzone.es/en/)的本地 API 进行交互。
 
-A typical Airzone device has a *parent zone* (Master Thermostat) per HVAC system, which is the only zone where the HVAC mode can be changed. The rest are *child zones* which can only enable or disable the HVAC and adjust the desired temperature on that specific zone.
+典型的 Airzone 设备每个 HVAC 系统都有一个*父区域*（主温控器），这是唯一可以更改 HVAC 模式的区域。其余的是*子区域*，它们只能启用或禁用 HVAC，并调整该特定区域的目标温度。
 
-Note that multiple HVAC systems can be connected to the same Airzone WebServer. In this case, there will be a *parent zone* per HVAC system and there may also be *child zones* for each HVAC system.
+请注意，多个 HVAC 系统可以连接到同一个 Airzone WebServer。在这种情况下，每个 HVAC 系统都会有一个*父区域*，并且每个 HVAC 系统也可能有*子区域*。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "Network IP address"
+  description: "网络 IP 地址"
 Port:
-  description: "Network port"
+  description: "网络端口"
 ID:
-  description: "Airzone System ID (only needed if System ID 0 is not supported on your device)"
+  description: "Airzone 系统 ID（仅当您的设备不支持系统 ID 0 时才需要）"
 {% endconfiguration_basic %}
 
-## MQTT updates
+## MQTT 更新
 
-Airzone supports optional MQTT updates on compatible Airzone WebServers. To enable them, configure the Airzone WebServer to connect to an MQTT broker and set up the [MQTT integration](/integrations/mqtt/) in Home Assistant to use the same broker.
+Airzone 在兼容的 Airzone WebServer 上支持可选的 MQTT 更新。要启用它们，请将 Airzone WebServer 配置为连接到 MQTT 代理，并在 Home Assistant 中设置 [MQTT 集成](/integrations/mqtt/) 以使用相同的代理。
 
-To configure MQTT updates for an existing Airzone integration, go to **Settings** > **Devices & services**, select **Airzone**, and open the integration's options. Enter the **MQTT topic prefix** configured on the Airzone WebServer.
+要为现有的 Airzone 集成配置 MQTT 更新，请转到 **设置** > **设备与服务**，选择 **Airzone**，然后打开该集成的选项。输入在 Airzone WebServer 上配置的 **MQTT 主题前缀**。
 
-Leave the MQTT topic prefix empty to disable MQTT updates. The integration continues to poll the Airzone HTTP API even when MQTT is enabled, since the MQTT API only provides updates for a subset of devices and attributes.
+将 MQTT 主题前缀留空以禁用 MQTT 更新。即使启用了 MQTT，该集成也会继续轮询 Airzone HTTP API，因为 MQTT API 仅提供部分设备和属性的更新。
 
-## Binary sensors
+## 二进制传感器
 
-For each Airzone system (HVAC machine), the following *binary sensors* are created:
+对于每个 Airzone 系统（HVAC 设备），会创建以下*二进制传感器*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| problems            | System has errors or warnings.     |
+| problems            | 系统有错误或警告。                 |
 
-For the Airzone WebServer, the following *binary sensors* are created:
+对于 Airzone WebServer，会创建以下*二进制传感器*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| cloud_connected     | WebServer is connected to Airzone Cloud. Diagnostic sensor. |
+| cloud_connected     | WebServer 已连接到 Airzone Cloud。诊断传感器。 |
 
-For each Airzone zone (thermostat), the following *binary sensors* are created:
+对于每个 Airzone 区域（温控器），会创建以下*二进制传感器*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| air_demand          | HVAC is running.                   |
-| battery_low         | Thermostat battery warning.        |
-| cold_demand         | Cooling is running.                |
-| floor_demand        | Radiating floor is running.        |
-| heat_demand         | Heating is running.                |
-| problems            | Zone has errors or warnings.       |
+| air_demand          | HVAC 正在运行。                    |
+| battery_low         | 温控器电池警告。                   |
+| cold_demand         | 制冷正在运行。                     |
+| floor_demand        | 地暖正在运行。                     |
+| heat_demand         | 制热正在运行。                     |
+| problems            | 区域有错误或警告。                 |
 
-## Climate
+## 气候
 
-For each Airzone zone (thermostat) a *climate entity* is created.
+对于每个 Airzone 区域（温控器），会创建一个*气候实体*。
 
-**HVAC mode can only be changed on a *parent zone*.**
+**HVAC 模式只能在*父区域*上更改。**
 
-*Child zones* can only enable/disable the current HVAC mode selected on the corresponding *parent zone*. Attempting to change the HVAC mode on a *child zone* will result on a Home Assistant error.
+*子区域*只能启用/禁用相应*父区域*上当前选定的 HVAC 模式。尝试在*子区域*上更改 HVAC 模式将导致 Home Assistant 错误。
 
-## Select
+## 选择
 
-For each Airzone system (HVAC machine), the following *selects* are created:
+对于每个 Airzone 系统（HVAC 设备），会创建以下*选择*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| Q-Adapt             | Airflow control algorithm.         |
+| Q-Adapt             | 气流控制算法。                     |
 
-For each Airzone zone (thermostat), the following *selects* are created:
+对于每个 Airzone 区域（温控器），会创建以下*选择*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| Cold Angle          | Grille angle for cooling.          |
-| Heat Angle          | Grille angle for heating.          |
-| Heat Stage          | Heating stage used by the zone: air, radiant, or combined. Only created for zones that support more than one stage. |
-| Sleep               | Minutes for auto sleep.            |
+| Cold Angle          | 制冷时的格栅角度。                 |
+| Heat Angle          | 制热时的格栅角度。                 |
+| Heat Stage          | 区域使用的制热阶段：空气、辐射或组合。仅为支持多个阶段的区域创建。 |
+| Sleep               | 自动睡眠的分钟数。                 |
 
-## Sensors
+## 传感器
 
-For the Airzone DHW, the following *sensors* are created:
+对于 Airzone DHW，会创建以下*传感器*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| temperature         | Current DHW temperature.           |
+| temperature         | 当前 DHW 温度。                    |
 
-For the Airzone WebServer, the following *sensors* are created:
+对于 Airzone WebServer，会创建以下*传感器*：
 
-| Condition           | Description                        |
+| 条件                | 描述                               |
 | :------------------ | :--------------------------------- |
-| interface           | Network interface in use: Ethernet or Wi-Fi. Diagnostic sensor. |
-| rssi                | WiFi RSSI.                         |
+| interface           | 正在使用的网络接口：以太网或 Wi-Fi。诊断传感器。 |
+| rssi                | WiFi RSSI。                        |
 
-For each Airzone zone (thermostat), the following *sensors* are created:
+对于每个 Airzone 区域（温控器），会创建以下*传感器*：
 
-| Condition           | Description                              |
+| 条件                | 描述                                     |
 | :------------------ | :--------------------------------------- |
-| battery             | Current zone thermostat battery.         |
-| eco_adapt           | Eco-Adapt mode: off, manual, A, A+, or A++. Diagnostic sensor. |
-| humidity            | Current zone relative humidity.          |
-| temperature         | Current zone temperature.                |
-| signal_strength     | Current zone thermostat signal strength. |
+| battery             | 当前区域温控器电池。                     |
+| eco_adapt           | Eco-Adapt 模式：关闭、手动、A、A+ 或 A++。诊断传感器。 |
+| humidity            | 当前区域相对湿度。                       |
+| temperature         | 当前区域温度。                           |
+| signal_strength     | 当前区域温控器信号强度。                 |
 
-## Switch
+## 开关
 
-For each Airzone zone (thermostat), the following *switch entities* are created:
+对于每个 Airzone 区域（温控器），会创建以下*开关实体*：
 
-| Condition           | Description                                                  |
+| 条件                | 描述                                                         |
 | :------------------ | :----------------------------------------------------------- |
-| power               | Turns the zone on or off.                                    |
-| anti_freeze         | Anti-freeze protection. Only created for zones that support it. |
+| power               | 开启或关闭该区域。                                           |
+| anti_freeze         | 防冻保护。仅为支持该功能的区域创建。                         |
 
-## Water heater
+## 热水器
 
-For each Airzone device a *water heater entity* is created if supported.
+如果支持，每个 Airzone 设备都会创建一个*热水器实体*。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

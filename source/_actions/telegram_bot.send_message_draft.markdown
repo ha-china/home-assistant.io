@@ -1,54 +1,54 @@
 ---
-title: "Send message draft"
+title: "发送消息草稿"
 action: telegram_bot.send_message_draft
 domain: telegram_bot
-description: "Shows a temporary draft message in a Telegram chat."
+description: "在 Telegram 聊天中显示一条临时草稿消息。"
 ---
 
-Use this action to show a temporary message in a chat that disappears after a few seconds. You can use it to show partial messages while a full message is still being generated, or to signal an ongoing process. Sending another draft with the same draft ID animates the change.
+使用此动作可在聊天中显示一条几秒后就会消失的临时消息。你可以用它来在完整消息仍在生成时显示部分消息，或用于表示某个过程正在进行中。使用相同的草稿 ID 发送另一条草稿时，变化会以动画形式呈现。
 
 {% include actions/ui_header.md %}
 
-To send a message draft from an automation or a script:
+要从自动化或脚本中发送消息草稿：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Send message draft**.
-6. Enter the **Message** and a **Draft ID** and, optionally, other options.
-7. Choose where to send it, then select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们会在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Telegram bot: 发送消息草稿**。
+6. 输入 **消息** 和 **草稿 ID**，并可选填写其他选项。
+7. 选择要发送到的位置，然后选择 **保存**。
 
-This action does not use a standard target. Instead, you choose where it sends in one of these ways:
+此动作不使用标准目标。取而代之的是，你可以通过以下方式之一选择发送位置：
 
-- Select one or more **Notify target** entities. Each one already points at a specific Telegram bot and chat.
-- Provide a **Config entry ID** together with one or more **Chat IDs**.
-- If you have a single bot and provide neither, the bot's first chat is used by default.
+- 选择一个或多个 **通知目标** 实体。每个实体都已指向特定的 Telegram 机器人和聊天。
+- 提供一个 **配置条目 ID** 以及一个或多个 **聊天 ID**。
+- 如果你只有一个机器人且两者都不提供，则默认使用该机器人的第一个聊天。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Notify target:
-  description: "One or more Telegram notify entities to send the draft to. Each entity points at a specific bot and chat."
+  description: "要向其发送草稿的一个或多个 Telegram 通知实体。每个实体都指向特定的机器人和聊天。"
 Draft ID:
-  description: "A unique identifier for the draft. Drafts that share the same identifier are animated as they change. Must be a positive whole number."
+  description: "草稿的唯一标识符。共享同一标识符的草稿在变化时会以动画形式呈现。必须是正整数。"
   required: true
 Message:
-  description: "The available part of the message to show as a temporary draft."
+  description: "要作为临时草稿显示的消息中当前可用的部分。"
   required: true
 Parse mode:
-  description: "How to interpret formatting in the message text. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解析消息文本中的格式。取值为 html、markdown、markdownv2 或 plain_text 之一。"
 Message thread ID:
-  description: "Send the draft to a specific topic or thread in a forum supergroup."
+  description: "将草稿发送到论坛超级群组中的特定主题或话题串。"
 Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
 Chat ID:
-  description: "One or more pre-authorized chat IDs to send to. Defaults to the bot's first allowed chat."
+  description: "要发送到的一个或多个预先授权的聊天 ID。默认为该机器人第一个允许的聊天。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.send_message_draft`:
+在 YAML 中，请将此动作称为 `telegram_bot.send_message_draft`：
 
 {% example %}
 action: |
@@ -58,35 +58,35 @@ action: |
     message: The garage door has been o
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: "One or more Telegram notify entities to send the draft to. Each entity points at a specific bot and chat."
+  description: "要向其发送草稿的一个或多个 Telegram 通知实体。每个实体都指向特定的机器人和聊天。"
   required: false
   type: [string, list]
 draft_id:
-  description: "A unique identifier for the draft. Drafts that share the same identifier are animated as they change. Must be a positive whole number."
+  description: "草稿的唯一标识符。共享同一标识符的草稿在变化时会以动画形式呈现。必须是正整数。"
   required: true
   type: integer
 message:
-  description: "The available part of the message to show as a temporary draft."
+  description: "要作为临时草稿显示的消息中当前可用的部分。"
   required: true
   type: string
 parse_mode:
-  description: "How to interpret formatting in the message text. One of html, markdown, markdownv2, or plain_text."
+  description: "如何解析消息文本中的格式。取值为 html、markdown、markdownv2 或 plain_text 之一。"
   required: false
   type: string
 message_thread_id:
-  description: "Send the draft to a specific topic or thread in a forum supergroup."
+  description: "将草稿发送到论坛超级群组中的特定主题或话题串。"
   required: false
   type: integer
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
   required: false
   type: string
 chat_id:
-  description: "One or more pre-authorized chat IDs to send to. Defaults to the bot's first allowed chat."
+  description: "要发送到的一个或多个预先授权的聊天 ID。默认为该机器人第一个允许的聊天。"
   required: false
   type: [integer, list]
 {% endoptions_yaml %}

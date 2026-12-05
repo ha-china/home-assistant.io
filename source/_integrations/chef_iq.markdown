@@ -1,62 +1,62 @@
 ---
-description: Instructions on how to integrate Chef iQ wireless probes with Home Assistant.
+description: 有关如何将 Chef iQ 无线探针与 Home Assistant 集成的说明。
 ha_release: 2026.7
 ha_domain: chef_iq
 ---
 
-The **Chef iQ** {% term integration %} lets you read the temperatures from Chef iQ wireless cooking probes directly over Bluetooth Low Energy. No cloud account, base station, or hub is required: the probe broadcasts its readings and Home Assistant listens passively.
+**Chef iQ** {% term integration %} 可让你直接通过低功耗蓝牙读取 Chef iQ 无线烹饪探针的温度。无需云账户、基站或集线器：探针会广播其读数，Home Assistant 则被动监听。
 
-## Supported devices
+## 支持的设备
 
-The following Chef iQ wireless probe is supported:
+支持以下 Chef iQ 无线探针：
 
 - Chef iQ Smart Wireless Meat Thermometer (CQ60)
 
-The **iQ Sense** base station broadcasts under the same Bluetooth identifier, but it is a Wi-Fi appliance rather than a passive probe and is not supported by this integration.
+**iQ Sense** 基站使用相同的蓝牙标识符进行广播，但它是 Wi-Fi 设备，而不是被动探针，因此本集成不支持它。
 
-## Prerequisites
+## 先决条件
 
-This integration requires a working [Bluetooth](/integrations/bluetooth/) setup, either a local Bluetooth adapter or an [ESPHome Bluetooth proxy](/integrations/esphome/). The probe is battery-powered and only broadcasts while it is awake, so make sure it is awake (for example, by taking it off its charging dock) before adding it.
+此集成需要可用的 [Bluetooth](/integrations/bluetooth/) 设置，可以是本地蓝牙适配器或 [ESPHome Bluetooth proxy](/integrations/esphome/)。探针由电池供电，并且仅在唤醒时广播，因此在添加它之前，请确保它处于唤醒状态（例如，将其从充电底座上取下）。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-The **Chef iQ** {% term integration %} provides the following {% term entities %}.
+**Chef iQ** {% term integration %} 提供以下 {% term entities %}。
 
-### Sensors
+### 传感器
 
-A probe exposes the following sensors:
+探针提供以下传感器：
 
-- **Food temperature**: the food (internal) temperature at the probe tip.
-- **Ambient temperature**: the ambient (cooking environment) temperature.
-- **Probe tip 1 through 4 temperatures**: the temperatures measured along the probe shaft ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)).
-- **Battery**: the probe battery percentage.
-- **SoC temperature**: the temperature of the probe's system-on-chip (SoC), its internal electronics (diagnostic, disabled by default).
-- **Signal strength**: the Bluetooth signal strength (diagnostic, disabled by default).
+- **食物温度**：探针尖端的食物（内部）温度。
+- **环境温度**：环境（烹饪环境）温度。
+- **探针尖端 1 至 4 温度**：沿探针杆测量的温度（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）。
+- **电池**：探针电池百分比。
+- **SoC 温度**：探针片上系统（SoC）的温度，即其内部电子元件的温度（诊断，默认禁用）。
+- **信号强度**：蓝牙信号强度（诊断，默认禁用）。
 
-## Use cases
+## 使用场景
 
-- Follow a long cook from anywhere in the house: put the food and ambient temperatures on a dashboard and let Home Assistant tell you when the roast reaches its target, instead of walking back to the grill or keeping your phone awake.
-- Catch a dying fire or a runaway smoker: get a notification when the ambient temperature drifts out of the range you want, even when you are nowhere near the probe.
-- Keep a record of your cooks: the temperature history shows how the food and the cooking environment progressed, which helps to repeat a good cook or fix a bad one.
-- Know when to charge: get a reminder when the probe battery runs low, so it is ready for the next cook.
+- 在家中任何地方跟踪长时间烹饪：将食物温度和环境温度放到仪表盘上，让 Home Assistant 在烤肉达到目标温度时通知你，而不必走回烤架旁或让手机一直亮着。
+- 及时发现将要熄灭的火或温度失控的烟熏炉：当环境温度偏离你期望的范围时收到通知，即使你离探针很远。
+- 记录你的烹饪过程：温度历史记录会显示食物和烹饪环境的变化情况，有助于重现一次成功的烹饪或修正一次失败的烹饪。
+- 知道何时充电：当探针电池电量低时收到提醒，以便为下一次烹饪做好准备。
 
-## Examples
+## 示例
 
 {% include docs/paste_yaml_tip.md %}
 
-The entity IDs below belong to a probe named `CQ60 079A`; replace them with the ones of your probe. The thresholds are in °C. If your Home Assistant uses °F, the sensors report °F as well, so use 145 for the roast and 212 to 275 for the smoker range. The notifications go to a phone running the [Home Assistant Companion app](/integrations/mobile_app/) through its `notify.mobile_app_<device>` action; replace `notify.mobile_app_phone` with the action for your phone. If your destination is a notify entity instead, use the `notify.send_message` action with that entity as its target, since the action alone does not pick a destination.
+下面的实体 ID 属于名为 `CQ60 079A` 的探针；请将它们替换为你探针的实体 ID。阈值以 °C 为单位。如果你的 Home Assistant 使用 °F，传感器也会以 °F 报告，因此烤肉使用 145，烟熏炉范围使用 212 到 275。通知通过 `notify.mobile_app_<device>` 动作发送到运行 [Home Assistant Companion app](/integrations/mobile_app/) 的手机；请将 `notify.mobile_app_phone` 替换为你手机对应的动作。如果你的目标改为 notify 实体，请使用 `notify.send_message` 动作并将该实体作为目标，因为仅使用该动作不会选择目标。
 
-### Automation: Notify when the food is done
+### 自动化：食物完成时通知
 
-Waiting next to the grill is no fun. Send a notification when the food core temperature reaches the target, 63 °C for a roast in this example.
+在烤架旁等待并不有趣。当食物核心温度达到目标时发送通知，本示例中烤肉的目标温度为 63 °C。
 
-- **Trigger**: Numeric state
-  - **Entity**: Food temperature (`sensor.cq60_079a_food_temperature`)
-  - **Above**: `63`
-- **Action**: Notifications: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
-  - **Message**: `Roast is at {% raw %}{{ states('sensor.cq60_079a_food_temperature') }}{% endraw %}°. Time to take it out.`
+- **触发器**：数值状态
+  - **实体**：食物温度（`sensor.cq60_079a_food_temperature`）
+  - **高于**：`63`
+- **动作**：通知：通过 mobile_app_phone 发送通知（`notify.mobile_app_phone`）
+  - **消息**：`Roast is at {% raw %}{{ states('sensor.cq60_079a_food_temperature') }}{% endraw %}°. Time to take it out.`
 
 {% details "YAML example for notifying when the food is done" %}
 
@@ -77,20 +77,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Warn when the smoker drifts out of range
+### 自动化：烟熏炉温度超出范围时警告
 
-A fire that dies down or runs away ruins a long cook. Send a notification when the ambient temperature stays below or above your smoking range for five minutes.
+火势减弱或失控会毁掉一次长时间烹饪。当环境温度持续五分钟低于或高于你的烟熏范围时发送通知。
 
-- **Trigger**: Numeric state
-  - **Entity**: Ambient temperature (`sensor.cq60_079a_ambient_temperature`)
-  - **Below**: `100`
-  - **For**: 5 minutes
-- **Trigger**: Numeric state
-  - **Entity**: Ambient temperature (`sensor.cq60_079a_ambient_temperature`)
-  - **Above**: `135`
-  - **For**: 5 minutes
-- **Action**: Notifications: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
-  - **Message**: `The smoker is out of range. Check the fire.`
+- **触发器**：数值状态
+  - **实体**：环境温度（`sensor.cq60_079a_ambient_temperature`）
+  - **低于**：`100`
+  - **持续**：5 分钟
+- **触发器**：数值状态
+  - **实体**：环境温度（`sensor.cq60_079a_ambient_temperature`）
+  - **高于**：`135`
+  - **持续**：5 分钟
+- **动作**：通知：通过 mobile_app_phone 发送通知（`notify.mobile_app_phone`）
+  - **消息**：`The smoker is out of range. Check the fire.`
 
 {% details "YAML example for warning when the smoker drifts out of range" %}
 
@@ -114,15 +114,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Remind yourself to charge the probe
+### 自动化：提醒你给探针充电
 
-A flat probe on cook day is annoying. Send a notification when the battery drops below 20%.
+烹饪当天探针没电很烦人。当电池电量低于 20% 时发送通知。
 
-- **Trigger**: Numeric state
-  - **Entity**: Battery (`sensor.cq60_079a_battery`)
-  - **Below**: `20`
-- **Action**: Notifications: Send a notification via mobile_app_phone (`notify.mobile_app_phone`)
-  - **Message**: `The meat probe battery is below 20%. Put it back on its dock.`
+- **触发器**：数值状态
+  - **实体**：电池（`sensor.cq60_079a_battery`）
+  - **低于**：`20`
+- **动作**：通知：通过 mobile_app_phone 发送通知（`notify.mobile_app_phone`）
+  - **消息**：`The meat probe battery is below 20%. Put it back on its dock.`
 
 {% details "YAML example for reminding yourself to charge the probe" %}
 
@@ -142,30 +142,30 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration is passive: it never polls or connects to the probe. Entities update whenever Home Assistant receives one of the probe's Bluetooth advertisements, which the probe broadcasts while it is awake. The battery level and <abbr title="system-on-chip">SoC</abbr> temperature are sent in a separate advertisement from the cooking temperatures (food, ambient, and probe tip), so they may appear a few seconds later after setup. When the probe stops broadcasting, for example once it is docked and asleep, no new readings arrive until it is seen again.
+此集成是被动的：它从不轮询或连接到探针。每当 Home Assistant 收到探针的蓝牙广播时，实体就会更新；探针在唤醒时进行广播。电池电量和 <abbr title="system-on-chip">SoC</abbr> 温度在与烹饪温度（食物、环境和探针尖端）不同的广播中发送，因此它们在设置后可能会晚几秒出现。当探针停止广播时，例如一旦它被放回底座并进入睡眠状态，在再次检测到它之前不会收到新的读数。
 
-## Known limitations
+## 已知限制
 
-The integration is passive and read-only. It reports the probe's broadcast readings, but cannot start cooks, set target temperatures, or change probe settings. Those features require the Chef iQ app.
+此集成是被动的且只读的。它会报告探针广播的读数，但无法开始烹饪、设置目标温度或更改探针设置。这些功能需要 Chef iQ 应用。
 
-## Troubleshooting
+## 故障排除
 
-### The probe is not discovered
+### 未发现探针
 
-If the device is not discovered, try the following:
+如果未发现设备，请尝试以下操作：
 
-1. Make sure that the probe is awake and broadcasting (take it off its dock).
-2. Make sure your Bluetooth adapter or proxy is in range of the probe.
-3. Make sure the [Bluetooth](/integrations/bluetooth/) integration is set up and working.
+1. 确保探针处于唤醒状态并正在广播（将其从底座上取下）。
+2. 确保你的蓝牙适配器或代理在探针的范围内。
+3. 确保已设置 [Bluetooth](/integrations/bluetooth/) 集成并且其正常工作。
 
-### The sensors are unavailable
+### 传感器不可用
 
-The probe only broadcasts while it is awake. Once it has stopped broadcasting for a few minutes, for example because it is back on its dock, its sensors become unavailable. They recover on their own with the probe's next advertisement, so wake the probe or bring it back into range of a Bluetooth adapter or proxy.
+探针仅在唤醒时广播。一旦它停止广播几分钟，例如因为它回到底座上，其传感器就会变为不可用。它们会在探针下一次广播时自行恢复，因此请唤醒探针或将其带回蓝牙适配器或代理的范围内。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

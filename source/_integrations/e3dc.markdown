@@ -1,6 +1,6 @@
 ---
 title: E3/DC
-description: Instructions on how to integrate an E3/DC home power station with Home Assistant over Modbus TCP.
+description: 有关如何通过 Modbus TCP 将 E3/DC 家庭电站与 Home Assistant 集成的说明。
 ha_categories:
   - energy.solar_batteries
 ha_release: "2026.12"
@@ -18,166 +18,166 @@ ha_quality_scale: bronze
 ha_zeroconf: true
 ---
 
-The **E3/DC** {% term integration %} connects Home Assistant to an E3/DC home power station from HagerEnergy over Modbus TCP. It reads the power flows between solar, battery, house, grid and wallboxes.
+**E3/DC** {% term integration %} 通过 Modbus TCP 将 Home Assistant 连接到 HagerEnergy 的 E3/DC 家庭电站。它会读取太阳能、电池、家庭、电网和壁挂式充电桩之间的功率流。
 
-## Use cases
+## 使用场景
 
-- Seeing where your power goes. Solar production, battery charging and discharging, house consumption and grid import and export are all live sensors.
-- Running appliances on surplus solar. Start a heavy load once the solar power exceeds what the house uses.
-- Knowing when the house runs on backup power. The emergency power sensor shows when the power station supplies the house during a grid failure.
-- Noticing when backup power is not ready. The **Emergency power ready** binary sensor shows whether the power station can switch to emergency power. How long it can then supply the house depends on the battery's charge, which the **Battery** sensor shows.
+- 查看电能流向。太阳能发电、电池充电和放电、家庭用电以及电网取电和馈电都是实时传感器。
+- 利用多余太阳能运行电器。当太阳能功率超过家庭用电量时，启动大功率负载。
+- 了解家庭何时使用备用电源。应急电源传感器显示电站何时在电网故障期间为家庭供电。
+- 注意备用电源何时未就绪。**应急电源就绪**二进制传感器显示电站能否切换到应急电源。切换后能为家庭供电多久取决于电池的荷电状态，这由**电池**传感器显示。
 
-## Supported devices
+## 支持的设备
 
-The integration supports E3/DC home power stations whose Modbus interface uses the E3/DC protocol ("Simple Mode"), such as the S10 E, S10 E PRO, S10 X, S20 X PRO and E3/DC one, and the systems running the Q10 and P10 firmware lines.
+该集成支持 Modbus 接口使用 E3/DC 协议（“Simple Mode”）的 E3/DC 家庭电站，例如 S10 E、S10 E PRO、S10 X、S20 X PRO 和 E3/DC one，以及运行 Q10 和 P10 固件系列的系统。
 
-Newer firmware releases add registers: the failsafe timeouts from release 2025_06, the inverter mode from release 2025_43, and the battery's limits and stored energy from release 2026_04. The SG Ready status comes with the 32-bit power meter values. The integration checks which of these your firmware serves during setup and adds only the matching entities. After a firmware update, reload the integration.
+较新的固件版本会增加寄存器：版本 2025_06 引入的故障安全超时，版本 2025_43 引入的逆变器模式，以及版本 2026_04 引入的电池限制和储能电量。SG Ready 状态随 32 位功率表数值提供。集成会在设置期间检查你的固件提供其中哪些寄存器，并只添加匹配的实体。固件更新后，请重新加载集成。
 
-## Unsupported devices
+## 不支持的设备
 
-The SunSpec protocol mode of the Modbus interface is not supported. E3/DC systems reached only over the RSCP protocol are not supported either.
+不支持 Modbus 接口的 SunSpec 协议模式。仅能通过 RSCP 协议访问的 E3/DC 系统也不受支持。
 
-## Prerequisites
+## 先决条件
 
-1. On the power station, go to **Main menu** > **Smart Functions** > **Smart Home** > **Modbus**.
-2. Turn **Modbus** on, and set **Protocol** to **E3DC**.
-3. Note the port. The default is `502`.
+1. 在电站上，转到 **主菜单** > **智能功能** > **智能家居** > **Modbus**。
+2. 开启 **Modbus**，并将 **协议** 设置为 **E3DC**。
+3. 记下端口。默认值为 `502`。
 
-The power station answers Modbus requests only from devices in its own subnet.
+电站只应答来自其自身子网内设备的 Modbus 请求。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
-Host:
-  description: "The hostname or IP address of the power station."
-Port:
-  description: "The Modbus TCP port set in the power station's Smart Home menu. The default is `502`."
+主机:
+  description: "电站的主机名或 IP 地址。"
+端口:
+  description: "在电站的智能家居菜单中设置的 Modbus TCP 端口。默认值为 `502`。"
 {% endconfiguration_basic %}
 
-A discovered power station is set up on the default port `502`. If you set a different port, add the integration manually.
+发现的电站会在默认端口 `502` 上设置。如果你设置了其他端口，请手动添加集成。
 
 {% note %}
-Home Assistant can share a Modbus connection between integrations. Another integration that already talks to the same power station shares the connection instead of opening a second one.
+Home Assistant 可以在多个集成之间共享 Modbus 连接。如果另一个集成已经与同一电站通信，则会共享该连接，而不是再打开第二个连接。
 {% endnote %}
 
-## Reconfiguration
+## 重新配置
 
-If the power station gets a new IP address or you change its Modbus port, you can update the entry without removing the integration:
+如果电站获得新的 IP 地址，或你更改了它的 Modbus 端口，你可以在不移除集成的情况下更新条目：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **E3/DC** integration.
-2. Next to the power station entry, select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Reconfigure**.
-3. Update the **Host** and **Port**, then select **Submit**.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}，然后选择 **E3/DC** 集成。
+2. 在电站条目旁边，选择三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **重新配置**。
+3. 更新 **主机** 和 **端口**，然后选择 **提交**。
 
-The integration reads the serial number again and accepts the new settings only if they lead to the same power station.
+集成会再次读取序列号，并且仅当这些设置指向同一电站时才接受新设置。
 
-When Home Assistant discovers the power station at a new IP address, it updates the host by itself.
+当 Home Assistant 在新的 IP 地址发现该电站时，它会自行更新主机。
 
-## Supported functionality
+## 支持的功能
 
-### Sensors
+### 传感器
 
-The power station device has these sensors:
+电站设备具有以下传感器：
 
-- **PV power**, **Battery power**, **House power** and **Grid power**, in watts. Battery power is positive while discharging and negative while charging. Grid power is positive while importing and negative while feeding in.
-- **Battery**: the battery's state of charge.
-- **Self-sufficiency** and **Self-consumption**, in percent.
+- **光伏功率**、**电池功率**、**家庭用电功率**和**电网功率**，单位为瓦特。电池功率在放电时为正，在充电时为负。电网功率在从电网取电时为正，在向电网馈电时为负。
+- **电池**：电池的荷电状态。
+- **自给自足率**和**自用电率**，单位为百分比。
 
-These sensors depend on the installed hardware:
+这些传感器取决于已安装的硬件：
 
-- **Wallbox power** and **Wallbox solar power**, in watts, if a wallbox is configured.
-- **Additional feeder power**, in watts, if a power meter measures an additional feeder, such as a second PV inverter.
-- **Emergency power**, if the power station supports emergency power. It shows whether emergency power is active, inactive or not available. On the S10 E and S10 E PRO, **Motor switch off** means the emergency power motor switch is not in its on position.
+- **壁挂式充电桩功率**和**壁挂式充电桩太阳能功率**，单位为瓦特，前提是配置了壁挂式充电桩。
+- **附加馈线功率**，单位为瓦特，前提是功率表测量附加馈线，例如第二个光伏逆变器。
+- **应急电源**，前提是电站支持应急电源。它显示应急电源是活动、非活动还是不可用。在 S10 E 和 S10 E PRO 上，**电机开关关闭**表示应急电源电机开关未处于开启位置。
 
-The integration checks the wallboxes and power meters when it starts. After you add a wallbox or a power meter, reload the integration.
+集成在启动时会检查壁挂式充电桩和功率表。添加壁挂式充电桩或功率表后，请重新加载集成。
 
-These sensors depend on the firmware:
+这些传感器取决于固件：
 
-- **Stored energy**, **Battery capacity**, **Maximum charge power** and **Maximum discharge power**, if the power station reports its battery capacity. Maximum discharge power is negative. All but stored energy are diagnostic sensors.
-- **Inverter mode**, a diagnostic sensor. It shows normal operation, or the idle, off-grid power save mode.
-- **Active power failsafe timeout** and **Reactive power failsafe timeout**, diagnostic sensors that are disabled by default. They show how long an active or reactive power setpoint holds. A timeout of 0 turns the failsafe off.
-- **SG Ready status**, a diagnostic sensor that is disabled by default. It shows the SG Ready operating state: **Blocked**, **Normal operation**, **Switch-on recommended** or **Forced on**. Any other value shows as unknown.
+- **储能电量**、**电池容量**、**最大充电功率**和**最大放电功率**，前提是电站报告其电池容量。最大放电功率为负值。除储能电量外，其余都是诊断传感器。
+- **逆变器模式**，一个诊断传感器。它显示正常运行，或空闲、离网节能模式。
+- **有功功率故障安全超时**和**无功功率故障安全超时**，默认禁用的诊断传感器。它们显示有功功率或无功功率设定值保持多长时间。超时为 0 会关闭故障安全功能。
+- **SG Ready 状态**，默认禁用的诊断传感器。它显示 SG Ready 运行状态：**阻断**、**正常运行**、**建议开启**或**强制开启**。任何其他值都显示为未知。
 
-### Binary sensors
+### 二进制传感器
 
-The power station device has these binary sensors:
+电站设备具有以下二进制传感器：
 
-- **Charging locked** and **Discharging locked**: the energy management system has blocked the battery.
-- **Emergency power ready**: emergency power is available once the battery is charged.
-- **Charging limited by forecast**: the weather forecast holds back charging capacity for the expected sunshine. This shows whether that is happening right now, not whether the forecast setting is on.
-- **Feed-in limited**: output is throttled because the maximum feed-in was reached.
-- **Charging lockout period** and **Discharging lockout period**: a lockout time from **Smart Charge** is active. Disabled by default.
+- **充电已锁定**和**放电已锁定**：能量管理系统已阻止电池工作。
+- **应急电源就绪**：电池充电后即可使用应急电源。
+- **充电受预测限制**：天气预报会根据预期日照限制充电容量。这显示当前是否正在发生这种情况，并不表示预测设置是否已开启。
+- **馈入受限**：由于达到最大馈入量，输出受到限制。
+- **充电锁定时间段**和**放电锁定时间段**：来自 **Smart Charge** 的锁定时间处于活动状态。默认禁用。
 
-## Data updates
+## 数据更新
 
-The integration polls the power station every 5 seconds.
+集成每 5 秒轮询一次电站。
 
-## Known limitations
+## 已知限制
 
-- The integration only reads from the power station. It can't change its settings or control the battery.
-- The power station reports no energy counters. To track energy, for example in the Energy dashboard, create an [Integral](/integrations/integration/) helper from a power sensor.
-- **Wallbox power** and **Wallbox solar power** are the totals of all wallboxes. The power station reports no power per wallbox.
-- The power station only reports E3/DC's own wallboxes. A wallbox from another manufacturer doesn't show up.
-- Some firmware, such as H20_2026_44 on the E3/DC One, reports a battery capacity of 0. The integration then creates no **Stored energy**, **Battery capacity**, **Maximum charge power**, or **Maximum discharge power** sensors.
+- 该集成只从电站读取数据。它无法更改电站的设置，也无法控制电池。
+- 电站不报告电能计数器。要跟踪电能，例如在能源仪表盘中，请基于功率传感器创建一个 [Integral](/integrations/integration/) 辅助元素。
+- **壁挂式充电桩功率**和**壁挂式充电桩太阳能功率**是所有壁挂式充电桩的总和。电站不报告每个壁挂式充电桩的功率。
+- 电站只报告 E3/DC 自家的壁挂式充电桩。其他制造商的壁挂式充电桩不会显示。
+- 某些固件（例如 E3/DC One 上的 H20_2026_44）报告的电池容量为 0。此时集成不会创建 **储能电量**、**电池容量**、**最大充电功率**或**最大放电功率**传感器。
 
-## Troubleshooting
+## 故障排查
 
 {% details "Setup reports that the device is not an E3/DC power station" %}
 
-### Symptom: "The device answered, but it is not an E3/DC power station in E3/DC protocol mode"
+### 症状：“设备已应答，但它不是处于 E3/DC 协议模式的 E3/DC 电站”
 
-When you add the integration, the form shows this error. An integration that was already set up stops with "The device is not an E3/DC power station in E3/DC protocol mode."
+添加集成时，表单会显示此错误。已设置的集成会停止，并显示“设备不是处于 E3/DC 协议模式的 E3/DC 电站”。
 
-#### Description
+#### 描述
 
-The integration checks register 40001 for the E3/DC identifier. The power station reports it only while its Modbus interface uses the E3/DC protocol.
+集成会检查寄存器 40001 中的 E3/DC 标识符。只有当电站的 Modbus 接口使用 E3/DC 协议时，电站才会报告该标识符。
 
-#### Resolution
+#### 解决方法
 
-1. On the power station, go to **Main menu** > **Smart Functions** > **Smart Home** > **Modbus**.
-2. Set **Protocol** to **E3DC**, not **SUN_SPEC**.
-3. Add the integration again, or reload it.
+1. 在电站上，转到 **主菜单** > **智能功能** > **智能家居** > **Modbus**。
+2. 将 **协议** 设置为 **E3DC**，而不是 **SUN_SPEC**。
+3. 再次添加集成，或重新加载它。
 
 {% enddetails %}
 
 {% details "Setup fails to connect" %}
 
-### Symptom: "Failed to connect"
+### 症状：“连接失败”
 
-When you add the integration, the form shows this error. An integration that was already set up keeps retrying, and its sensors are unavailable.
+添加集成时，表单会显示此错误。已设置的集成会持续重试，并且其传感器不可用。
 
-#### Description
+#### 描述
 
-Home Assistant got no answer from the power station at the host and port you entered.
+Home Assistant 在输入的主机和端口上未收到电站的应答。
 
-#### Resolution
+#### 解决方法
 
-1. Check that Modbus is turned on in the power station's **Smart Home** menu, and that the port matches.
-2. Check that Home Assistant is in the same subnet as the power station. The power station answers Modbus requests only from devices in its own subnet.
-3. Check that the host is the power station's current IP address. If it changed, [reconfigure](#reconfiguration) the entry with the new address. To keep it from changing, give the power station a fixed IP address in your router.
+1. 检查电站的**智能家居**菜单中是否已开启 Modbus，以及端口是否匹配。
+2. 检查 Home Assistant 是否与电站处于同一子网。电站只应答来自其自身子网内设备的 Modbus 请求。
+3. 检查主机是否为电站当前的 IP 地址。如果已更改，请用新地址[重新配置](#reconfiguration)该条目。为防止地址再次变化，请在路由器中为电站分配固定 IP 地址。
 
 {% enddetails %}
 
 {% details "Setup reports a different serial number" %}
 
-### Symptom: "The device at this address has serial number …, not …"
+### 症状：“此地址上的设备序列号为 …，而不是 …”
 
-An integration that worked before stops with this error.
+之前正常工作的集成会因该错误而停止。
 
-#### Description
+#### 描述
 
-Home Assistant recognizes your power station by the serial number it read when you added the integration. A different power station now answers at the host and port of this entry. For example, your router gave the IP address to another E3/DC power station.
+Home Assistant 通过添加集成时读取的序列号来识别你的电站。现在，此条目的主机和端口上有另一台电站应答。例如，你的路由器将该 IP 地址分配给了另一台 E3/DC 电站。
 
-#### Resolution
+#### 解决方法
 
-1. If the power station of this entry moved to a new IP address, [reconfigure](#reconfiguration) the entry with that address. A fixed IP address in your router keeps it from moving again.
-2. To use the power station that answers now instead, add it as a new entry and delete this one.
+1. 如果此条目的电站已移至新的 IP 地址，请用该地址[重新配置](#reconfiguration)该条目。在路由器中设置固定 IP 地址可防止它再次移动。
+2. 如果要改用现在应答的电站，请将其添加为新条目，并删除此条目。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After removing the integration, turn Modbus off in the power station's **Smart Home** menu if nothing else uses it.
+移除集成后，如果没有其他用途，请在电站的**智能家居**菜单中关闭 Modbus。

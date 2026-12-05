@@ -1,42 +1,42 @@
 ---
-title: "Snapshot"
+title: "快照"
 action: sonos.snapshot
 domain: sonos
-description: "Saves what is currently playing on one or more Sonos speakers so you can restore it later."
+description: "保存一台或多台 Sonos 音箱当前正在播放的内容，以便稍后恢复。"
 related_actions:
   - sonos.restore
 ---
 
-Use this action to save what is currently playing on one or more Sonos speakers. You can restore it later with the [Restore](/actions/sonos.restore/) action. This is handy when you want to interrupt playback to play a doorbell sound or a notification, then pick up right where you left off.
+使用此动作保存一台或多台 Sonos 音箱当前正在播放的内容。稍后可以使用[恢复](/actions/sonos.restore/)动作将其恢复。当你想中断播放以播放门铃声音或通知，然后从上次中断的地方继续时，这非常实用。
 
 {% note %}
-The queue is not part of the snapshot and must be left untouched until you restore. Playing a notification sound with the [Play media](/actions/media_player.play_media/) action, including [text-to-speech](/integrations/tts/) announcements, is safe.
+播放队列不属于快照的一部分，在恢复之前必须保持不变。使用[播放媒体](/actions/media_player.play_media/)动作播放通知声音（包括[文本转语音](/integrations/tts/)播报）是安全的。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To take a Sonos snapshot from an automation or a script:
+要在自动化或脚本中创建 Sonos 快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sonos speakers you want to snapshot. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Sonos**, select **Snapshot**.
-7. Optionally, turn off **With group** if you only want to snapshot the selected speakers.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择你想要创建快照的 Sonos 音箱。你也可以选择一个区域、设备或标签。
+6. 在该目标显示的动作中，在 **Sonos** 下，选择 **Snapshot**。
+7. 可选：如果你只想对所选音箱创建快照，请关闭 **With group**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 With group:
-  description: Also snapshot the group layout and the state of other speakers in the group. Enabled by default.
+  description: 同时对群组布局以及群组中其他音箱的状态创建快照。默认启用。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sonos.snapshot`. A basic example looks like this:
+在 YAML 中，此动作引用为 `sonos.snapshot`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,11 +45,11 @@ action: |
     entity_id: media_player.living_room
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 with_group:
-  description: Also snapshot the group layout and the state of other speakers in the group.
+  description: 同时对群组布局以及群组中其他音箱的状态创建快照。
   required: false
   type: boolean
   default: true
@@ -57,9 +57,9 @@ with_group:
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- A cloud queue cannot be restarted from a snapshot. This includes queues started from within Spotify and queues controlled by Amazon Alexa.
+- 云端队列无法从快照中恢复。这包括从 Spotify 内部启动的队列以及由 Amazon Alexa 控制的队列。
 
 {% include actions/stuck.md %}
 

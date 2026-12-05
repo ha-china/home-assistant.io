@@ -1,50 +1,50 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: mqtt.reload
 domain: mqtt
-description: "Reloads MQTT entities from your YAML configuration."
+description: "从您的 YAML 配置中重新加载 MQTT 实体。"
 related_actions:
   - mqtt.publish
   - mqtt.dump
 ---
 
-Use this action to reload the MQTT entities you configured manually in YAML, without restarting Home Assistant. A common use is to apply your changes right after you edit MQTT entities in your {% term "`configuration.yaml`" %} file.
+使用此操作可重新加载您在 YAML 中手动配置的 MQTT 实体，而无需重启 Home Assistant。一个常见用法是：在 {% term "`configuration.yaml`" %} 文件中编辑完 MQTT 实体后，立即应用您的更改。
 
-This action only reloads entities you set up through YAML. Entities that are added automatically through MQTT discovery are not affected.
+此操作仅重新加载您通过 YAML 设置的实体。通过 MQTT 发现自动添加的实体不受影响。
 
 {% include actions/ui_header.md %}
 
-To reload MQTT entities from an automation or a script:
+要从自动化或脚本中重新加载 MQTT 实体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **MQTT: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您要设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **MQTT: 重新加载**。
+6. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此操作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mqtt.reload`. It takes no options:
+在 YAML 中，将此操作称为 `mqtt.reload`。它不接受任何选项：
 
 {% example %}
 action: |
   action: mqtt.reload
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此操作没有选项。
 
-## Good to know
+## 须知
 
-- You usually run this action straight from {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} right after editing your MQTT entities, so you can see the result without a restart.
-- When the reload finishes, Home Assistant fires an `event_mqtt_reloaded` event. You can use this event as an automation trigger.
-- Only administrators can run this action.
+- 您通常会在编辑完 MQTT 实体后直接从 {% my tools_actions title="**设置** > **工具** > **操作**" %} 运行此操作，这样无需重启即可看到结果。
+- 重新加载完成后，Home Assistant 会触发 `event_mqtt_reloaded` 事件。您可以将此事件用作自动化触发器。
+- 只有管理员可以运行此操作。
 
 {% include actions/stuck.md %}
 

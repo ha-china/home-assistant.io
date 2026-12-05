@@ -1,43 +1,43 @@
 ---
-title: "Set energy"
+title: "设置电量"
 action: keba.set_energy
 domain: keba
-description: "Sets the target energy for the current charging session on a Keba charging station."
+description: "设置 Keba 充电站当前充电会话的目标电量。"
 related_actions:
   - keba.set_current
 ---
 
-Use this action to set the target energy for the current charging session on a Keba charging station, in kilowatt-hours. Once the session reaches this amount, the charging station stops charging. This is useful when you want to add a fixed amount of energy to a car rather than charging it fully.
+使用此动作可以设置 Keba 充电站当前充电会话的目标电量，单位为千瓦时。一旦会话达到该电量，充电站就会停止充电。当你希望为汽车补充固定电量而不是将其充满时，这很有用。
 
 {% caution %}
-Using this action changes the state of your charging station. Use it with care.
+使用此动作会改变充电站的状态。请谨慎使用。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To set the target energy from an automation or a script:
+要从自动化或脚本中设置目标电量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Keba Charging Station: Set energy**.
-6. Enter the **Energy** in kilowatt-hours.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他内容调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Keba Charging Station: Set energy**。
+6. 输入 **电量**，单位为千瓦时。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Energy:
-  description: The target energy for the current charging session in kilowatt-hours. Allowed values are between 0 kWh and 100 kWh. A value of 0 disables the energy limit.
+  description: 当前充电会话的目标电量，单位为千瓦时。允许的值在 0 kWh 到 100 kWh 之间。值为 0 会禁用能量限制。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `keba.set_energy`. A basic example looks like this:
+在 YAML 中，请将此动作引用为 `keba.set_energy`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -46,14 +46,14 @@ action: |
     energy: 10
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 energy:
   description: >
-    The target energy for the current charging session in kilowatt-hours.
-    Allowed values are between 0 kWh and 100 kWh. A value of 0 disables the
-    energy limit.
+    当前充电会话的目标电量，单位为千瓦时。
+    允许的值在 0 kWh 到 100 kWh 之间。值为 0 会禁用
+    能量限制。
   required: true
   type: float
 {% endoptions_yaml %}
@@ -62,14 +62,14 @@ energy:
 
 {% include actions/more_examples.md %}
 
-### Automation: add a fixed amount of energy when plugged in
+### 自动化：插入时添加固定电量
 
-Top up the car with a set amount of energy whenever it is plugged in.
+每当汽车插入时，为其补充设定的电量。
 
-- **Trigger**: State changed, the plug sensor changes to plugged in
-- **Action**: Keba Charging Station: Set energy
+- **触发器**：状态改变，插头传感器变为已插入
+- **动作**：Keba Charging Station: Set energy
 
-{% details "YAML example for adding a fixed amount of energy" %}
+{% details "添加固定电量的 YAML 示例" %}
 
 {% example %}
 automation: |

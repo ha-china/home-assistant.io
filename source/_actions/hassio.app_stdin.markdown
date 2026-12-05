@@ -1,42 +1,42 @@
 ---
-title: "Write data to app stdin"
+title: "向应用的标准输入写入数据"
 action: hassio.app_stdin
 domain: hassio
-description: "Writes data to the standard input of a Home Assistant app."
+description: "向 Home Assistant 应用的标准输入写入数据。"
 related_actions:
   - hassio.app_start
   - hassio.app_stop
   - hassio.app_restart
 ---
 
-Use this action to send data to the standard input (stdin) of an {% term app %}. This only works for apps that are built to read commands from stdin, so check the app's documentation before you use it.
+使用此操作向{% term app %}的标准输入（stdin）发送数据。这仅适用于设计为从 stdin 读取命令的应用，因此在使用前请先查阅该应用的文档。
 
 {% include actions/ui_header.md %}
 
-To write to an app's stdin from an automation or a script:
+要从自动化或脚本向应用的标准输入写入数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Supervisor: Write data to app stdin**.
-6. Select the **App** to write to, and enter the **Input** to send.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Supervisor: Write data to app stdin**。
+6. 选择要写入的 **App**，并输入要发送的 **Input**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 App:
-  description: The app to write to.
+  description: 要写入的应用。
   required: true
 Input:
-  description: The data to write to the app's standard input.
+  description: 要写入应用标准输入的数据。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hassio.app_stdin`. A basic example looks like this:
+在 YAML 中，此操作引用为 `hassio.app_stdin`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,26 +47,26 @@ action: |
       command: "restart"
 {% endexample %}
 
-Use the slug of the app, which you can find on the app's page under **Settings** > **Add-ons**.
+使用应用的 slug，您可以在应用页面的 **Settings** > **Add-ons** 下找到它。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 app:
-  description: The slug of the app to write to.
+  description: 要写入的应用的 slug。
   required: true
   type: string
 input:
-  description: The data to write to the app's standard input.
+  description: 要写入应用标准输入的数据。
   required: true
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- This action is only available when you run {% term "Home Assistant Operating System" %} or the Supervised installation method. It is not available on {% term "Home Assistant Container" %} or {% term "Home Assistant Core" %}.
-- The app has to be running and built to read from stdin. Check the app's documentation for the data it expects.
+- 只有管理员才能运行此操作。
+- 此操作仅在您运行 {% term "Home Assistant Operating System" %} 或 Supervised 安装方式时可用。在 {% term "Home Assistant Container" %} 或 {% term "Home Assistant Core" %} 上不可用。
+- 应用必须正在运行，并且设计为从 stdin 读取数据。请查阅应用的文档以了解其期望的数据。
 
 {% include actions/stuck.md %}
 

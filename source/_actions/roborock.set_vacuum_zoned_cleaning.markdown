@@ -1,50 +1,50 @@
 ---
-title: "Clean zone"
+title: "区域清扫"
 action: roborock.set_vacuum_zoned_cleaning
 domain: roborock
-description: "Starts cleaning a rectangular zone with a Roborock vacuum."
+description: "使用 Roborock 扫地机器人清扫一个矩形区域。"
 related_actions:
   - roborock.get_vacuum_current_position
   - roborock.set_vacuum_goto_position
   - roborock.get_maps
 ---
 
-Use this action to clean one rectangular zone instead of the whole floor. You define the zone with two opposite corners, each given as an X and Y coordinate on the vacuum's map.
+使用此动作清扫一个矩形区域，而不是整个楼层。您通过两个相对的角来定义区域，每个角以扫地机器人地图上的 X 和 Y 坐标给出。
 
-Use it to clean the spot under the dining table after dinner, or the hallway after someone walked in with muddy shoes.
+可以用它来在晚餐后清扫餐桌下方的区域，或者在有人穿着沾满泥的鞋子进来后清扫走廊。
 
 {% include actions/ui_header.md %}
 
-To clean a zone from an automation or a script:
+要从自动化或脚本中清扫一个区域：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Roborock vacuum you want to clean with.
-6. From the actions shown for that target, under **Roborock**, select **Clean zone**.
-7. Enter the **X1-coordinate** and **Y1-coordinate** of one corner of the zone, and the **X2-coordinate** and **Y2-coordinate** of the opposite corner.
-8. Set **Repeats** to how many extra passes you want. `0` cleans the zone once.
-9. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要用来清扫的 Roborock 扫地机器人。
+6. 在该目标显示的动作中，在 **Roborock** 下，选择 **Clean zone**。
+7. 输入区域一个角的 **X1-coordinate** 和 **Y1-coordinate**，以及相对角的 **X2-coordinate** 和 **Y2-coordinate**。
+8. 将 **Repeats** 设置为您想要的额外清扫次数。`0` 表示清扫该区域一次。
+9. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 X1-coordinate:
-  description: "The X-coordinate of the first corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域第一个角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
 Y1-coordinate:
-  description: "The Y-coordinate of the first corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域第一个角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
 X2-coordinate:
-  description: "The X-coordinate of the opposite corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域相对角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
 Y2-coordinate:
-  description: "The Y-coordinate of the opposite corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域相对角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
 Repeats:
-  description: "How many extra passes the vacuum makes over the zone. `0` cleans the zone once, `1` cleans it twice, and `2` cleans it three times."
+  description: "扫地机器人在该区域上额外清扫的次数。`0` 清扫一次，`1` 清扫两次，`2` 清扫三次。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `roborock.set_vacuum_zoned_cleaning`. A basic example looks like this:
+在 YAML 中，此动作写作 `roborock.set_vacuum_zoned_cleaning`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -60,39 +60,38 @@ action: |
     repeats: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 x1:
-  description: "The X-coordinate of the first corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域第一个角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
   required: true
   type: integer
 y1:
-  description: "The Y-coordinate of the first corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域第一个角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
   required: true
   type: integer
 x2:
-  description: "The X-coordinate of the opposite corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域相对角的 X 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
   required: true
   type: integer
 y2:
-  description: "The Y-coordinate of the opposite corner of the zone. Coordinates are relative to the dock: x=25500, y=25500 is the dock position."
+  description: "区域相对角的 Y 坐标。坐标相对于充电座：x=25500, y=25500 是充电座的位置。"
   required: true
   type: integer
 repeats:
   description: >
-    How many extra passes the vacuum makes over the zone. `0` cleans the zone
-    once, `1` cleans it twice, and `2` cleans it three times.
+    扫地机器人在该区域上额外清扫的次数。`0` 清扫一次，`1` 清扫两次，`2` 清扫三次。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="vacuum" %}
 
-## Good to know
+## 了解更多
 
-- The coordinates use the vacuum's own map, the same one used by [Get current position](/actions/roborock.get_vacuum_current_position/) and [Go to position](/actions/roborock.set_vacuum_goto_position/). The dock sits at around x=25500, y=25500.
-- To find the coordinates of a spot, drive the vacuum there and then use [Get current position](/actions/roborock.get_vacuum_current_position/).
+- 这些坐标使用扫地机器人自己的地图，与[获取当前位置](/actions/roborock.get_vacuum_current_position/)和[前往位置](/actions/roborock.set_vacuum_goto_position/)使用的地图相同。充电座位于大约 x=25500, y=25500 处。
+- 要找到某个位置的坐标，可以让扫地机器人开到那里，然后使用[获取当前位置](/actions/roborock.get_vacuum_current_position/)。
 
 {% include actions/try_it.md %}
 

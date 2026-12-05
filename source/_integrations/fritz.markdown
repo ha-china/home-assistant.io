@@ -1,153 +1,153 @@
 ---
-description: Instructions on how to integrate FRITZ!Box routers into Home Assistant.
+description: 将 FRITZ!Box 路由器集成到 Home Assistant 的说明。
 ha_release: '0.10'
 ha_domain: fritz
 related:
   - docs: /docs/configuration/customizing-entities/#disabling-or-enabling-an-entity
-    title: Enabling or disabling entities
+    title: 启用或禁用实体
 ---
 
-The **FRITZ!Box Tools** {% term integration %} allows you to control your [FRITZ!Box](https://en.fritz.com/products/fritzbox/) router (by FRITZ!, formerly AVM) and have presence detection for connected network devices.
+**FRITZ!Box Tools** {% term integration %} 集成允许您控制 [FRITZ!Box](https://en.fritz.com/products/fritzbox/) 路由器（由 FRITZ!，原 AVM 出品），并对已连接的网络设备进行在场检测。
 
-## Supported devices
+## 支持的设备
 
-There is support for the following device families within Home Assistant:
+Home Assistant 支持以下设备系列：
 
-- **FRITZ!Box routers** (4xx0, 5xx0, 6xx0, 7xx0)
-- **FRITZ!Repeater** (600, 1200/AX, 2400, 3000/AX)
+- **FRITZ!Box 路由器**（4xx0、5xx0、6xx0、7xx0）
+- **FRITZ!Repeater**（600、1200/AX、2400、3000/AX）
 
-## Prerequisites
+## 前提条件
 
 {% important %}
-Both the TR-064 (_Permit access for apps_) and UPnP (_Transmit status information over UPnP_) protocol needs to be enabled in the FRITZ!Box under **Home Network** > **Network** > **Network settings** > **Access Settings in the Home Network** for Home Assistant to log in and read device info.
+FRITZ!Box 需要在 **Home Network** > **Network** > **Network settings** > **Access Settings in the Home Network** 下同时启用 TR-064（_Permit access for apps_）和 UPnP（_Transmit status information over UPnP_）协议，Home Assistant 才能登录并读取设备信息。
 
-To use the [dial](/actions/fritz.dial/) action, the click to dial service of the FRITZ!Box must also be enabled under **Telephony** > **Calls** > **Click to Dial**.
+要使用 [dial](/actions/fritz.dial/) 动作，还必须在 **Telephony** > **Calls** > **Click to Dial** 下启用 FRITZ!Box 的点击拨号服务。
 {% endimportant %}
 
-### Credentials
+### 凭据
 
 #### FRITZ!Box
 
-It is recommended to create a separate user to connect Home Assistant to your FRITZ!Box. To create a user, in the FRITZ!Box go to **System** > **FRITZ!Box Users** > **Users** > **Add User**. Make sure the user has the **FRITZ!Box Settings** permission.
+建议创建一个单独的用户来将 Home Assistant 连接到您的 FRITZ!Box。要创建用户，请在 FRITZ!Box 中前往 **System** > **FRITZ!Box Users** > **Users** > **Add User**。请确保该用户拥有 **FRITZ!Box Settings** 权限。
 
 {% note %}
-If you still want to use the predefined user, as of FRITZ!OS 7.24, the FRITZ!Box creates a random username for the admin user if you didn't set one yourself. This can be found after logging into the FRITZ!Box and visiting **System** > **FRITZ!Box Users** > **Users**. The username starts with `fritz` followed by four random numbers. Under properties on the right it says `created automatically`. Before FRITZ!OS 7.24, the default username was `admin`.
+如果您仍想使用预定义用户，从 FRITZ!OS 7.24 开始，如果您没有自行设置用户名，FRITZ!Box 会为管理员用户创建一个随机用户名。登录 FRITZ!Box 后，可在 **System** > **FRITZ!Box Users** > **Users** 中找到。该用户名以 `fritz` 开头，后跟四个随机数字。右侧属性中会显示 `created automatically`。在 FRITZ!OS 7.24 之前，默认用户名为 `admin`。
 
-FRITZ!Powerline devices do not validate the **Username** value. Only the **Password** value is checked, so you can enter any value in **Username**.
+FRITZ!Powerline 设备不会验证 **Username** 值。只检查 **Password** 值，因此您可以在 **Username** 中输入任意值。
 {% endnote %}
 
 #### FRITZ!Repeater
 
-It is recommended to set a password for the FRITZ!Repeater. Go to **System** > **Password**, select **Login with the FRITZ!Repeater password**, and set a password. The FRITZ!Repeater does not use a username with this setting, so you can enter any value in **Username**.
+建议为 FRITZ!Repeater 设置密码。前往 **System** > **Password**，选择 **Login with the FRITZ!Repeater password**，并设置密码。使用此设置时 FRITZ!Repeater 不使用用户名，因此您可以在 **Username** 中输入任意值。
 
 {% note %}
-Before FRITZ!OS 8.50, the FRITZ!Repeater accepted any credentials for API calls when **Login without password (not recommended, unprotected)** was selected under **System** > **Password**. This was true even when the FRITZ!Repeater's web interface was protected by the mesh master's credentials. Starting with FRITZ!OS 8.50, the FRITZ!Repeater blocks API access when this option is selected. We recommend using **Login with the FRITZ!Repeater password** instead.
+在 FRITZ!OS 8.50 之前，当在 **System** > **Password** 下选择了 **Login without password (not recommended, unprotected)** 时，FRITZ!Repeater 会接受任何凭据进行 API 调用。即使 FRITZ!Repeater 的网页界面受 mesh 主设备的凭据保护，情况也是如此。从 FRITZ!OS 8.50 开始，选择此选项时 FRITZ!Repeater 会阻止 API 访问。我们建议改用 **Login with the FRITZ!Repeater password**。
 {% endnote %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: The hostname or IP address of your FRITZ!Box router.
+    description: 您的 FRITZ!Box 路由器的主机名或 IP 地址。
 Port:
-    description: The port used to connect to your FRITZ!Box router. Leave it empty to use the default port.
+    description: 用于连接 FRITZ!Box 路由器的端口。留空以使用默认端口。
 Username:
-    description: Username Home Assistant uses to connect to the FRITZ!Box (_see [credentials](#credentials)_)
+    description: Home Assistant 用于连接 FRITZ!Box 的用户名（_参见[凭据](#credentials)_）
 Password:
-    description: Password for the user to connect Home Assistant to your FRITZ!Box (_see [credentials](#credentials)_)
+    description: 用于将 Home Assistant 连接到 FRITZ!Box 的用户密码（_参见[凭据](#credentials)_）
 Uses an SSL certificate:
-    description: Whether to use SSL encryption for connecting to your FRITZ!Box router.
+    description: 连接 FRITZ!Box 路由器时是否使用 SSL 加密。
 Enable network device tracking:
-    description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Device tracker and WoL buttons_) will also be removed or not created.
+    description: 是否启用或禁用网络设备跟踪功能。禁用时，所有与网络设备相关的实体（_家长控制开关、设备跟踪器和 WoL 按钮_）也将被移除或不创建。
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Consider home:
-    description: Number of seconds that must elapse before considering a disconnected device "not at home".
+    description: 将已断开连接的设备视为“不在家”之前所需经过的秒数。
 Enable old discovery method:
-    description: Required in scenarios such as networks without mesh support (_FritzOS <= 6.x_) or mixed brands network devices or LAN switches.
+    description: 在某些场景下需要启用，例如不支持 mesh 的网络（_FritzOS <= 6.x_）、混合品牌的网络设备或 LAN 交换机。
 Enable network device tracking:
-    description: Whether to enable or disable the network device tracking feature. When disabled, all network device related entities (_Parental control switches, Device tracker and WoL buttons_) will also be removed or not created.
+    description: 是否启用或禁用网络设备跟踪功能。禁用时，所有与网络设备相关的实体（_家长控制开关、设备跟踪器和 WoL 按钮_）也将被移除或不创建。
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The FRITZ!Box Tools integration provides the following main features:
+FRITZ!Box Tools 集成提供以下主要功能：
 
-- **{% term "Device tracker" %}** - presence detection by looking at connected devices.
-- **{% term "Binary sensor" %}** - connectivity status.
-- **{% term Image %}** - QR code for Guest Wi-Fi.
-- **{% term Button %}** - reboot, reconnect, firmware update.
-- **{% term Sensor %}** - external IP address, uptime, CPU temperature, network monitors, and link sensors.
-- **{% term Switch %}** - call deflection, port forward, parental control and Wi-Fi networks.
-- **{% term Update %}** - firmware status of the device.
+- **{% term "Device tracker" %}** - 通过查看已连接的设备进行在场检测。
+- **{% term "Binary sensor" %}** - 连接状态。
+- **{% term Image %}** - 访客 Wi-Fi 的二维码。
+- **{% term Button %}** - 重启、重新连接、固件更新。
+- **{% term Sensor %}** - 外部 IP 地址、运行时间、CPU 温度、网络监控器和链路传感器。
+- **{% term Switch %}** - 呼叫转移、端口转发、家长控制和 Wi-Fi 网络。
+- **{% term Update %}** - 设备的固件状态。
 
-## Data updates
+## 数据更新
 
-This integration fetches the data every 30 seconds from the FRITZ!Box router.
+此集成每 30 秒从 FRITZ!Box 路由器获取一次数据。
 
 {% include integrations/actions.md %}
 
-## Additional information
+## 附加信息
 
 {% note %}
-Network devices removed from the FRITZ!Box's list of known devices are also removed from Home Assistant, including their [device tracker](#device-tracker) and [parental control switch](#parental-control-switches) entities. In the home network, this only happens when you remove a device manually in the FRITZ!Box. In the guest network, the FRITZ!Box removes devices as soon as they disconnect. To keep a guest device, customize it in the FRITZ!Box under **Home Network** > **Network** > **Network Connections**, for example, by giving it a custom name.
+从 FRITZ!Box 已知设备列表中移除的网络设备也会从 Home Assistant 中移除，包括其[设备跟踪器](#device-tracker)和[家长控制开关](#parental-control-switches)实体。在家庭网络中，只有当您在 FRITZ!Box 中手动移除设备时才会发生这种情况。在访客网络中，FRITZ!Box 会在设备断开连接时立即将其移除。要保留访客设备，请在 FRITZ!Box 中的 **Home Network** > **Network** > **Network Connections** 下对其进行自定义，例如为其指定一个自定义名称。
 {% endnote %}
 
-### Parental control switches
+### 家长控制开关
 
-Parental control {% term switches %} can be used to enable and disable internet access of individual devices. You can also find the current blocking state of the individual devices in the UI of the FRITZ!Box under **Internet** > **Filters** > **Parental Controls** > **Device Block**.
+家长控制 {% term switches %} 开关可用于启用和禁用单个设备的互联网访问。您还可以在 FRITZ!Box 的界面中，在 **Internet** > **Filters** > **Parental Controls** > **Device Block** 下查看各设备当前的阻止状态。
 
-### Device tracker
+### 设备跟踪器
 
-**Note**: If you don't want to automatically track newly detected devices, disable the {% term integration %} system option `Enable new added entities`.
+**注意**：如果您不想自动跟踪新检测到的设备，请禁用 {% term integration %} 集成系统选项 `Enable new added entities`。
 
-### Link sensors
+### 链路传感器
 
-For each connected device, the integration can create {% term sensors %} that show how the device is connected to your network:
+对于每个已连接的设备，该集成可以创建显示设备如何连接到您的网络的 {% term sensors %} 传感器：
 
-- **Signal strength**: The Wi-Fi signal strength of the device in dBm, as received by the FRITZ!Box or mesh repeater it's connected to. Wi-Fi devices only.
-- **Download link rate** and **Upload link rate**: The current link speed between the device and the FRITZ!Box, in Mbit/s by default. Wi-Fi devices only.
-- **Max download link rate** and **Max upload link rate**: The highest link speed the connection supports, in Mbit/s by default. Wi-Fi and LAN devices.
+- **Signal strength**：设备连接到的 FRITZ!Box 或 mesh 中继器所接收到的 Wi-Fi 信号强度（单位为 dBm）。仅适用于 Wi-Fi 设备。
+- **Download link rate** 和 **Upload link rate**：设备与 FRITZ!Box 之间的当前链路速度，默认单位为 Mbit/s。仅适用于 Wi-Fi 设备。
+- **Max download link rate** 和 **Max upload link rate**：连接所支持的最高链路速度，默认单位为 Mbit/s。适用于 Wi-Fi 和 LAN 设备。
 
-These are diagnostic sensors and are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). They are only created when your FRITZ!Box provides mesh information. If your FRITZ!Box doesn't support mesh, or if you use the [old discovery method](#enable-old-discovery-method), these sensors are not created. When a device is disconnected, its link sensors show as unknown.
+这些是诊断类传感器，[默认处于禁用状态](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。只有当您的 FRITZ!Box 提供 mesh 信息时才会创建它们。如果您的 FRITZ!Box 不支持 mesh，或者您使用[旧发现方法](#enable-old-discovery-method)，则不会创建这些传感器。当设备断开连接时，其链路传感器将显示为未知。
 
-### Port forward switches
+### 端口转发开关
 
-Due to security reasons, FRITZ! implemented the ability to enable/disable a port forward rule only from the host involved in the rule. As a result, this integration will create entities only for rules that have your Home Assistant host as a destination.
+出于安全原因，FRITZ! 实现了仅允许从规则所涉及的主机启用/禁用端口转发规则的功能。因此，此集成只会为以您的 Home Assistant 主机为目标地址的规则创建实体。
 
-**Note 1**: On your FRITZ!Box under **Internet** > **Permit Access**, enable the setting `Permit independent port sharing for this device` for the device which runs HA.
+**注意 1**：在您的 FRITZ!Box 中的 **Internet** > **Permit Access** 下，为运行 HA 的设备启用 `Permit independent port sharing for this device` 设置。
 
-**Note 2**: Only works if you have a dedicated IPv4 address (_it won't work with DS-Lite_)
+**注意 2**：仅当您拥有独立的 IPv4 地址时才有效（_DS-Lite 下无法使用_）
 
-### WiFi switches
+### WiFi 开关
 
-WiFi {% term switches %} are created for each SSID the FRITZ!Box is serving. With these switches, one can activate and deactivate each single SSID.
+会为 FRITZ!Box 提供服务的每个 SSID 创建 WiFi {% term switches %} 开关。借助这些开关，可以启用和停用每个单独的 SSID。
 
-**Note 1**: In a mesh setup, the WiFi settings are adopted by each mesh repeater (_**Home Network > Mesh > Mesh Settings > Automatically Adopting Settings from the Mesh**_)
+**注意 1**：在 mesh 设置中，WiFi 设置会被每个 mesh 中继器采用（_**Home Network > Mesh > Mesh Settings > Automatically Adopting Settings from the Mesh**_）
 
-**Note 2**: For mesh repeaters, these switches are disabled by default, but can be enabled. When your mesh is based on a WiFi connection between the mesh master and the mesh repeater, the WiFi switches won't be created for the mesh repeater either.
+**注意 2**：对于 mesh 中继器，这些开关默认处于禁用状态，但可以启用。当您的 mesh 基于 mesh 主设备与 mesh 中继器之间的 WiFi 连接时，也不会为 mesh 中继器创建 WiFi 开关。
 
-## Example Automations and Scripts
+## 自动化和脚本示例
 
-## Use cases
+## 使用场景
 
-You can use the FRITZ!Box Tools integration for a variety of smart home scenarios, such as:
+您可以将 FRITZ!Box Tools 集成用于各种智能家居场景，例如：
 
-- _Automatically reconnect your internet connection at night_: Schedule a reconnect or reboot of your FRITZ!Box to refresh your external IP address or resolve connectivity issues.
-- _Send Wi-Fi credentials to your phone when guest Wi-Fi is enabled_: Automate notifications with the guest Wi-Fi password when you turn on the guest network.
-- _Control internet access for your kids' devices_: Use parental control switches to enable or disable internet access for specific devices at set times.
-- _Monitor who is home_: Track presence based on connected devices, and trigger automations when people arrive or leave.
-- _Monitor your network health_: Get alerts if your FRITZ!Box goes offline, or monitor network statistics and device status.
-- _Automate port forwarding_: Enable or disable port forwarding rules for your Home Assistant host as needed for remote access or security.
+- _夜间自动重新连接互联网_：安排 FRITZ!Box 的重新连接或重启，以刷新您的外部 IP 地址或解决连接问题。
+- _启用访客 Wi-Fi 时将 Wi-Fi 凭据发送到您的手机_：在开启访客网络时，自动发送包含访客 Wi-Fi 密码的通知。
+- _控制孩子设备的互联网访问_：使用家长控制开关在设定的时间启用或禁用特定设备的互联网访问。
+- _监控谁在家_：基于已连接的设备跟踪在场情况，并在人们到达或离开时触发自动化。
+- _监控网络健康状况_：在 FRITZ!Box 离线时收到警报，或监控网络统计信息和设备状态。
+- _自动化端口转发_：根据远程访问或安全需要，启用或禁用 Home Assistant 主机的端口转发规则。
 
-Below are some example automations and scripts to help you get started:
+以下是一些帮助您入门的自动化和脚本示例：
 
-### Script: Reconnect / get new IP
+### 脚本：重新连接 / 获取新 IP
 
-The following {% term script %} can be used to easily add a reconnect button to your UI. If you want to reboot your FRITZ!Box, you can use `fritz.reboot` instead.
+以下 {% term script %} 脚本可用于轻松向您的界面添加一个重新连接按钮。如果您想重启 FRITZ!Box，可以改用 `fritz.reboot`。
 
 ```yaml
 fritz_box_reconnect:
@@ -159,7 +159,7 @@ fritz_box_reconnect:
 
 ```
 
-### Automation: Reconnect / get new IP every night
+### 自动化：每晚重新连接 / 获取新 IP
 
 ```yaml
 automation:
@@ -174,7 +174,7 @@ automation:
 
 ```
 
-### Automation: Phone notification with Wi-Fi credentials when guest Wi-Fi is created
+### 自动化：创建访客 Wi-Fi 时向手机发送包含 Wi-Fi 凭据的通知
 
 ```yaml
 automation:
@@ -191,27 +191,27 @@ automation:
 
 ```
 
-## Troubleshooting
+## 故障排除
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging), restart the integration, and as soon as the issue re-occurs stop the debug logging again (_download of debug log file will start automatically_). Further _if still possible_, please also download the [diagnostics data](/docs/configuration/troubleshooting/#download-diagnostics). If you have collected the debug log and the diagnostics data, provide them with the issue report.
+无论如何，在报告问题时，请启用[调试日志记录](/docs/configuration/troubleshooting/#enabling-debug-logging)，重启集成，一旦问题再次出现，立即停止调试日志记录（_调试日志文件将自动开始下载_）。此外，_如果仍然可能_，请同时下载[诊断数据](/docs/configuration/troubleshooting/#download-diagnostics)。如果您已收集了调试日志和诊断数据，请在问题报告中一并提供。
 
-### Authentication fails for a FRITZ!Repeater
+### FRITZ!Repeater 的身份验证失败
 
-Some FRITZ!Repeater models with newer FRITZ!OS versions use their own users for app access. If Home Assistant reports an authentication error after a repeater firmware update, sign in to the repeater web interface and go to **System** > **FRITZ!Box Users** > **Users**.
+某些搭载较新 FRITZ!OS 版本的 FRITZ!Repeater 型号使用其自己的用户进行应用访问。如果在中继器固件更新后 Home Assistant 报告身份验证错误，请登录中继器的网页界面，并前往 **System** > **FRITZ!Box Users** > **Users**。
 
-Create a dedicated user for Home Assistant on the repeater, or use an existing local repeater user in the integration (_see [credentials](#credentials) section above for details_). In a mesh setup, do not assume that a user from the main FRITZ!Box is also available on the repeater.
+在中继器上为 Home Assistant 创建一个专用用户，或在集成中使用现有的本地中继器用户（_详情请参见上文[凭据](#credentials)部分_）。在 mesh 设置中，不要假定主 FRITZ!Box 上的用户在中继器上也可用。
 
-### Device presence detection is not working as expected
+### 设备在场检测未按预期工作
 
-Check if one of the following cases applies:
+检查是否属于以下情况之一：
 
-- You see a device as still present, even if it is offline or disconnected for more than the configured [consider home](#consider-home) seconds.
-- You're using additional network equipment like a network switch or Wi-Fi access point other than a Fritz!Repeater or other FRITZ! components, but not configured as a [mesh](https://en.fritz.com/service/knowledge-base/dok/FRITZ-Box-7590/3329_Mesh-with-FRITZ/) in your home network.
+- 您看到某个设备仍显示为在场，即使它已离线或断开连接的时间超过了配置的 [consider home](#consider-home) 秒数。
+- 您使用了除 Fritz!Repeater 或其他 FRITZ! 组件之外的其他网络设备（如网络交换机或 Wi-Fi 接入点），但未在家庭网络中配置为 [mesh](https://en.fritz.com/service/knowledge-base/dok/FRITZ-Box-7590/3329_Mesh-with-FRITZ/)。
 
-If one of the above cases applies to your setup, try [enabling the old discovery method](#enable-old-discovery-method) in the [integration options](#integration-options). This might resolve the issue.
+如果上述情况之一适用于您的设置，请尝试在[集成选项](#integration-options)中[启用旧发现方法](#enable-old-discovery-method)。这可能会解决该问题。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-If you don't use the separately created FRITZ!Box user anymore, then remove it from the FRITZ!Box under **System** > **FRITZ!Box Users** > **Users**.
+如果您不再使用单独创建的 FRITZ!Box 用户，请在 FRITZ!Box 中的 **System** > **FRITZ!Box Users** > **Users** 下将其移除。

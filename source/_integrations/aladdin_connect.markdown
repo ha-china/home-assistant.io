@@ -1,56 +1,56 @@
 ---
-description: Instructions on how to integrate Genie Aladdin Connect garage door openers with Home Assistant for monitoring and control.
+description: 有关如何将 Genie Aladdin Connect 车库门开启器集成到 Home Assistant 以进行监控和控制的说明。
 ha_release: 0.75
 ha_domain: aladdin_connect
 ---
 
-The **Aladdin Connect** {% term integration %} lets you open, close, and check the status of Genie Aladdin Connect garage doors through Home Assistant. It also reports the battery level of your opener's backup battery.
+**Aladdin Connect** {% term integration %} 让你可以通过 Home Assistant 打开、关闭 Genie Aladdin Connect 车库门并检查其状态。它还会报告开启器备用电池的电量。
 
-With this integration, you could get a notification when the garage door has been left open, or have it close automatically at a set time each night.
+借助此集成，你可以在车库门一直未关时收到通知，或让它在每晚的设定时间自动关闭。
 
-## Supported devices
+## 支持的设备
 
-Any garage door opener that works with the **AladdinConnect** app should work with this integration. Aladdin Connect devices on your network can also be discovered automatically using <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> discovery.
+任何可与 **AladdinConnect** 应用配合使用的车库门开启器都应能与此集成配合使用。网络上的 Aladdin Connect 设备也可以通过 <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> 发现功能自动被发现。
 
-## Prerequisites
+## 前提条件
 
-You need the following before you start:
+开始之前，你需要满足以下条件：
 
-1. An active [Home Assistant Link](https://www.nabucasa.com/) subscription, since the integration authenticates through it.
-2. Install the **AladdinConnect** app on your phone and create an account.
-3. Add your garage door opener to the app and confirm you can open and close it.
+1. 有效的 [Home Assistant Link](https://www.nabucasa.com/) 订阅，因为此集成通过它进行身份验证。
+2. 在手机上安装 **AladdinConnect** 应用并创建账户。
+3. 将你的车库门开启器添加到应用中，并确认你可以打开和关闭它。
 
 {% include integrations/config_flow.md %}
 
-During setup, you will be redirected to sign in with your Aladdin Connect account. After you authorize Home Assistant, your garage doors will be added automatically. There are no additional parameters to configure.
+在设置过程中，你将被重定向以使用你的 Aladdin Connect 账户登录。在你授权 Home Assistant 后，你的车库门将被自动添加。无需配置其他参数。
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Aladdin Connect** integration provides the following entities.
+**Aladdin Connect** 集成提供以下实体。
 
-#### Covers
+#### 遮盖
 
-- **Garage door**
-  - **Description**: Your garage door. You can open and close it, and it reports its current status: open, opening, closed, or closing.
-  - **Device class**: Garage
+- **车库门**
+  - **描述**：你的车库门。你可以打开和关闭它，它会报告其当前状态：打开、正在打开、关闭或正在关闭。
+  - **设备类别**：车库
 
-#### Sensors
+#### 传感器
 
-- **Battery level**
-  - **Description**: The battery level of your opener's backup battery, as a percentage. Useful for knowing when the battery needs replacing.
-  - **Entity category**: Diagnostic
-  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). To use this sensor, enable it manually from the entity's settings.
+- **电池电量**
+  - **描述**：开启器备用电池的电量，以百分比表示。可用于了解电池何时需要更换。
+  - **实体类别**：诊断
+  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。要使用此传感器，请从实体的设置中手动启用它。
 
 
-## Examples
+## 示例
 
-### Send a notification when the garage door is left open
+### 车库门未关时发送通知
 
-If someone leaves the garage door open for more than 10 minutes, this automation sends a notification to your phone.
+如果有人让车库门保持打开超过 10 分钟，此自动化会向你的手机发送通知。
 
-{% details "Example YAML configuration" %}
+{% details "示例 YAML 配置" %}
 
 
 ```yaml
@@ -75,11 +75,11 @@ actions:
 
 {% enddetails %}
 
-### Close the garage door at night
+### 夜间关闭车库门
 
-This automation closes the garage door automatically at 10 PM if it happens to be open.
+如果车库门恰好处于打开状态，此自动化会在晚上 10 点自动关闭车库门。
 
-{% details "Example YAML configuration" %}
+{% details "示例 YAML 配置" %}
 
 
 ```yaml
@@ -101,38 +101,38 @@ actions:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-Door status and battery level are updated by {% term polling %} the Aladdin Connect cloud service every 15 seconds. All communication goes through the cloud API. There is no local or push-based option.
+门状态和电池电量通过 {% term polling %} Aladdin Connect 云服务每 15 秒更新一次。所有通信均通过云 API 进行。没有本地或基于推送的选项。
 
-## Known limitations
+## 已知限制
 
-- Only doors that are owned by your Aladdin Connect account are available. Doors that your account has been granted shared access to are not supported.
-- There is no position control. You can open or close the door, but you cannot stop it at a specific position.
-- All communication goes through the cloud. There is no local or LAN-based control, so the integration stops working if your internet connection drops.
-- A Home Assistant Link subscription is required for authentication.
+- 只有你 Aladdin Connect 账户拥有的门才可用。不支持你的账户被授予共享访问权限的门。
+- 没有位置控制。你可以打开或关闭门，但无法将其停在特定位置。
+- 所有通信均通过云进行。没有本地或基于 LAN 的控制，因此如果你的互联网连接中断，集成将停止工作。
+- 身份验证需要 Home Assistant Link 订阅。
  
 
-## Troubleshooting
+## 故障排除
 
-### Setup fails with "cloud not enabled"
+### 设置失败并显示“cloud not enabled”
 
-This error means Home Assistant Link is not active. Go to {% my link title="**Settings** > **Home Assistant Link**" %} and verify you have an active [Home Assistant Link](https://www.nabucasa.com/) subscription.
+此错误表示 Home Assistant Link 未激活。前往 {% my link title="**设置** > **Home Assistant Link**" %} 并确认你拥有有效的 [Home Assistant Link](https://www.nabucasa.com/) 订阅。
 
-### OAuth sign-in fails or times out
+### OAuth 登录失败或超时
 
-Check your internet connection and try again. If it keeps happening, open the **AladdinConnect** app on your phone and sign out and back in to confirm your credentials still work.
+检查你的互联网连接并重试。如果问题持续出现，请打开手机上的 **AladdinConnect** 应用，退出登录后重新登录，以确认你的凭据仍然有效。
 
-### Doors are not showing up after setup
+### 设置后门未显示
 
-Only doors you own appear in Home Assistant. Shared doors are not supported. Open the **AladdinConnect** app and check that the missing door is listed under your own account, not under a shared section.
+只有你拥有的门才会出现在 Home Assistant 中。不支持共享的门。打开 **AladdinConnect** 应用，检查缺失的门是否列在你自己的账户下，而不是共享部分下。
 
-### Device becomes unavailable
+### 设备变为不可用
 
-The garage door entity shows as unavailable when it cannot reach the Aladdin Connect cloud service. Check your internet connection first. Then open the **AladdinConnect** app and see if you can still control the door from there. If the app also cannot connect, the Aladdin Connect service may be down.
+当车库门实体无法连接到 Aladdin Connect 云服务时，它会显示为不可用。请先检查你的互联网连接。然后打开 **AladdinConnect** 应用，看看是否仍能从那里控制门。如果应用也无法连接，则 Aladdin Connect 服务可能已宕机。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

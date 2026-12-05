@@ -1,33 +1,33 @@
 ---
-title: "Disable alerts"
+title: "禁用警报"
 action: agent_dvr.disable_alerts
 domain: agent_dvr
-description: "Disables alert events for an Agent DVR camera."
+description: "禁用 Agent DVR 摄像头的警报事件。"
 related_actions:
   - agent_dvr.enable_alerts
 ---
 
-Use this action to disable alert events for an Agent DVR camera. When alerts are disabled, Agent DVR stops generating alert events for that camera.
+使用此动作可禁用 Agent DVR 摄像头的警报事件。禁用警报后，Agent DVR 将停止为该摄像头生成警报事件。
 
 {% include actions/ui_header.md %}
 
-To disable alerts from an automation or a script:
+要从自动化或脚本中禁用警报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Agent DVR camera.
-6. From the actions shown for that target, select **Disable alerts**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你的 Agent DVR 摄像头。
+6. 从该目标显示的动作中，选择 **禁用警报**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有额外选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `agent_dvr.disable_alerts`. A basic example looks like this:
+在 YAML 中，请将此动作引用为 `agent_dvr.disable_alerts`。一个基本示例如下：
 
 {% example %}
 action: |

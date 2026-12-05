@@ -1,27 +1,26 @@
 ---
-description: Instructions on how to integrate Azure DevOps with Home Assistant.
+description: 将 Azure DevOps 与 Home Assistant 集成的说明。
 ha_release: 0.114
 ha_domain: azure_devops
 ---
 
-The **Azure DevOps** {% term integration %} allows you to control and monitor your
-Azure DevOps instance in Home Assistant.
+**Azure DevOps** {% term integration %}（集成）允许您在 Home Assistant 中控制和监控您的 Azure DevOps 实例。
 
 {% include integrations/config_flow.md %}
 
-## Sensors
+## 传感器
 
-This integration provides a sensor for Azure DevOps:
+此集成为 Azure DevOps 提供一个传感器：
 
-- Latest build - The build number of the latest build.
-- Latest build id - The ID of the latest build.
-- Latest build reason - The reason the build was triggered.
-- Latest build result - The build result.
-- Latest build source branch - The source git branch.
-- Latest build source version - This is the version, that is, the tag if set, or the commit.
-- Latest build status - The build status.
-- Latest build queue time - How long the latest build was queued.
-- Latest build start time - The time when the latest build actually started.
-- Latest build finish time - The time when the latest build finished.
-- Latest build URL - The URL to the latest build. 
-- Work item count - The number of work items for each work item type and state in the project.
+- 最新构建 - 最新构建的构建编号。
+- 最新构建 ID - 最新构建的 ID。
+- 最新构建原因 - 触发构建的原因。
+- 最新构建结果 - 构建结果。
+- 最新构建源分支 - 源 git 分支。
+- 最新构建源版本 - 这是版本，即如果设置了标签则为标签，否则为提交。
+- 最新构建状态 - 构建状态。
+- 最新构建排队时间 - 最新构建排队了多长时间。
+- 最新构建开始时间 - 最新构建实际开始的时间。
+- 最新构建完成时间 - 最新构建完成的时间。
+- 最新构建 URL - 指向最新构建的 URL。
+- 工作项数量 - 项目中每种工作项类型和状态的工作项数量。

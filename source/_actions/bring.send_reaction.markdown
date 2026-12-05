@@ -1,43 +1,43 @@
 ---
-title: "Send reaction"
+title: "发送表情回应"
 action: bring.send_reaction
 domain: bring
-description: "Sends an emoji reaction to a recent activity on a Bring! list."
+description: "向 Bring! 列表上的最近动态发送表情回应。"
 related_actions:
   - bring.send_message
 ---
 
-Use this action to send an emoji reaction, like 👍 or ❤️, to the most recent activity on a Bring! shopping list. Reactions let members of a shared list quickly acknowledge an update.
+使用此动作向 Bring! 购物列表上的最近动态发送表情回应，例如 👍 或 ❤️。表情回应让共享列表的成员可以快速确认更新。
 
-This is handy in automations, for example to automatically send a thumbs up when someone finishes the shopping.
+这在自动化中非常实用，例如在有人完成购物时自动发送点赞表情。
 
 {% include actions/ui_header.md %}
 
-To send a reaction from an automation or a script:
+要从自动化或脚本发送表情回应：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Bring!: Send reaction**.
-6. Select the Bring! **Activities** event entity to react to its most recent activity.
-7. Select the **Reaction** you want to send.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Bring!: Send reaction**。
+6. 选择 Bring! 的 **Activities** 事件实体，以对其最近的动态作出回应。
+7. 选择您要发送的 **表情回应**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Activities:
-  description: The Bring! activities event entity to react to its most recent activity.
+  description: 用于对其最近动态作出回应的 Bring! activities 事件实体。
   required: true
 Reaction:
-  description: The reaction to send. Choose from 👍 (thumbs up), 🧐 (monocle), 🤤 (drooling), or ❤️ (heart).
+  description: 要发送的表情回应。可选择 👍（点赞）、🧐（单片眼镜）、🤤（流口水）或 ❤️（爱心）。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bring.send_reaction`. A basic example looks like this:
+在 YAML 中，此动作写作 `bring.send_reaction`。基本示例如下：
 
 {% example %}
 action: |
@@ -47,39 +47,39 @@ action: |
     reaction: heart
 {% endexample %}
 
-This sends a heart reaction to the most recent activity on the selected list.
+这会向所选列表上的最近动态发送爱心回应。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The Bring! activities event entity to react to its most recent activity.
+    用于对其最近动态作出回应的 Bring! activities 事件实体。
   required: true
   type: string
 reaction:
   description: >
-    The reaction to send. One of `thumbs_up`, `monocle`, `drooling`, or
-    `heart`.
+    要发送的表情回应。可选 `thumbs_up`、`monocle`、`drooling` 或
+    `heart`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The reaction is sent to the most recent activity on the list, as reported by the activities event entity.
+- 表情回应会发送到列表上最近的动态，即 activities 事件实体所报告的动态。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: send a heart reaction when the shopping list is updated
+### 自动化：购物列表更新时发送爱心回应
 
-When the shopping list's activities event fires if someone adds or removes an item, automatically send a ❤️ reaction to acknowledge the update without opening the app.
+当购物列表的 activities 事件在有人添加或移除条目时触发，自动发送 ❤️ 回应以确认更新，无需打开应用。
 
-- **Trigger**: State changed: `event.shoppinglist_activities`
-- **Action**: Bring!: Send reaction
-  - **Reaction**: `heart`
+- **触发器**：状态改变：`event.shoppinglist_activities`
+- **动作**：Bring!: Send reaction
+  - **表情回应**：`heart`
 
 {% details "YAML example for reacting when shopping list is updated" %}
  

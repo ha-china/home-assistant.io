@@ -1,42 +1,42 @@
 ---
-description: Instructions on how to integrate Green Planet Energy dynamic electricity pricing into Home Assistant.
+description: 将 Green Planet Energy 动态电价集成到 Home Assistant 的说明。
 ha_release: 2026.2
 ha_domain: green_planet_energy
 ---
 
-The **Green Planet Energy** {% term integration %} provides real-time electricity pricing data from [Green Planet Energy](https://green-planet-energy.de/), a German renewable energy provider. It fetches 15-minute electricity prices and exposes various sensors for energy monitoring and optimization. Use it to shift your power consumption to cheaper hours and make the most of a dynamic electricity tariff.
+**Green Planet Energy** {% term integration %} 集成提供来自德国可再生能源供应商 [Green Planet Energy](https://green-planet-energy.de/) 的实时电价数据。它获取 15 分钟电价，并提供多种用于能源监控和优化的传感器。使用它可以将您的用电转移到更便宜的时段，充分利用动态电价。
 
-## Prerequisites
+## 前提条件
 
-You don't need an account with Green Planet Energy to set up this integration. However, it is most useful if you are a customer with a dynamic electricity tariff. No credentials are required during setup.
+设置此集成不需要 Green Planet Energy 的账户。但是，如果您是使用动态电价的客户，它将最为有用。设置过程中无需任何凭据。
 
 {% include integrations/config_flow.md %}
 
-## Supported functionality
+## 支持的功能
 
-### Entities
+### 实体
 
-The **Green Planet Energy** integration provides the following sensor entities.
+**Green Planet Energy** 集成提供以下传感器实体。
 
-#### Sensors
+#### 传感器
 
-- **Current price**: The current electricity price in EUR/kWh.
-- **Highest price today**: The highest electricity price for the current day in EUR/kWh.
-- **Highest price time**: The timestamp when today's highest price occurs.
-- **Lowest price day (06:00-18:00)**: The lowest electricity price during daytime hours in EUR/kWh.
-- **Lowest price day time (06:00-18:00)**: The timestamp when the lowest daytime price occurs.
-- **Lowest price night (18:00-06:00)**: The lowest electricity price during nighttime hours in EUR/kWh.
-- **Lowest price night time (18:00-06:00)**: The timestamp when the lowest nighttime price occurs.
+- **当前价格**：当前电价（EUR/kWh）。
+- **今日最高价格**：当天的最高电价（EUR/kWh）。
+- **最高价格时间**：当天最高价格出现的时间戳。
+- **白天最低价格（06:00-18:00）**：白天时段的最低电价（EUR/kWh）。
+- **白天最低价格时间（06:00-18:00）**：白天最低价格出现的时间戳。
+- **夜间最低价格（18:00-06:00）**：夜间时段的最低电价（EUR/kWh）。
+- **夜间最低价格时间（18:00-06:00）**：夜间最低价格出现的时间戳。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Show upcoming prices as a chart
+### 以图表形式显示即将到来的价格
 
-You can use the **Get energy prices** action together with a [template sensor](/integrations/template/) to create a sensor that holds the upcoming price data as an attribute. This makes it easy to display a price chart on your dashboard.
+您可以将 **Get energy prices** 动作与[模板传感器](/integrations/template/)结合使用，创建一个将即将到来的价格数据保存为属性的传感器。这样可以轻松在仪表盘上显示价格图表。
 
-Add the following to your {% term "`configuration.yaml`" %} file:
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 {% raw %}
@@ -63,11 +63,11 @@ template:
 
 {% endraw %}
 
-### Find the cheapest time for your dishwasher
+### 为您的洗碗机找到最便宜的时间
 
-Your dishwasher needs 3.5 hours to run. This example shows how to create sensors that display when the cheapest 3.5-hour window occurs during the night.
+您的洗碗机需要运行 3.5 小时。此示例展示如何创建传感器，以显示夜间最便宜的 3.5 小时时段何时出现。
 
-Add the following to your {% term "`configuration.yaml`" %} file:
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中：
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 {% raw %}
@@ -106,26 +106,26 @@ template:
 
 {% endraw %}
 
-This creates three sensors:
+这将创建三个传感器：
 
-- `sensor.cheapest_3_5_hour_start_time`: Shows when to start your dishwasher.
-- `sensor.cheapest_3_5_hour_time_until_start`: Shows how many hours until that moment.
-- `sensor.cheapest_3_5_hour_average_price`: Shows the average price during that window.
+- `sensor.cheapest_3_5_hour_start_time`：显示何时启动洗碗机。
+- `sensor.cheapest_3_5_hour_time_until_start`：显示距离该时刻还有多少小时。
+- `sensor.cheapest_3_5_hour_average_price`：显示该时段的平均价格。
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} Green Planet Energy for prices every hour.
+该集成每小时{% term polling 轮询 %}一次 Green Planet Energy 以获取价格。
 
-## Known limitations
+## 已知限制
 
-Prices are published for today and tomorrow only. If you ask for more hours than that, the slots without data are left out of the **Get energy prices** response instead of returned as zero.
+价格仅发布今天和明天的数据。如果您请求的时长超过此范围，没有数据的时段将从 **Get energy prices** 响应中省略，而不是返回为零。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-## Disclaimer
+## 免责声明
 
-This integration is a third-party community project and is not affiliated with or endorsed by Green Planet Energy eG.
+此集成是一个第三方社区项目，与 Green Planet Energy eG 无关联，也未获得其认可。

@@ -1,46 +1,46 @@
 ---
-title: "Save persistent states"
+title: "保存持久状态"
 action: homeassistant.save_persistent_states
 domain: homeassistant
-description: "Saves the persistent states of entities immediately."
+description: "立即保存实体的持久状态。"
 ---
 
-Use this action to save the persistent states of entities right away. Some entities restore their last value after a restart, and Home Assistant normally saves those values at startup, every 15 minutes, and at shutdown. A common use is to save them just before planned maintenance, so the most recent values are kept if you restart or power off.
+使用此动作可立即保存实体的持久状态。某些实体会在重启后恢复其最后的值，而 Home Assistant 通常会在启动时、每 15 分钟以及关机时保存这些值。一个常见用途是在计划维护之前保存它们，这样在重启或断电时就能保留最新的值。
 
-Calling this action does not change the normal saving schedule. It just adds an extra checkpoint at the moment you call it.
+调用此动作不会改变正常的保存计划。它只是在你调用它的那一刻额外增加一个检查点。
 
 {% include actions/ui_header.md %}
 
-To save persistent states from an automation or a script:
+要从自动化或脚本中保存持久状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Save persistent states**.
-6. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在其他对象调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Core 集成：保存持久状态**。
+6. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.save_persistent_states`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `homeassistant.save_persistent_states`。一个基本示例如下：
 
 {% example %}
 action: |
   action: homeassistant.save_persistent_states
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有选项。
 
-## Good to know
+## 须知
 
-- Persistent states apply to entities that restore their last value after a restart.
-- This action does not replace the normal saving schedule. Home Assistant still saves at startup, every 15 minutes, and at shutdown.
+- 持久状态适用于在重启后恢复其最后值的实体。
+- 此动作不会替代正常的保存计划。Home Assistant 仍会在启动时、每 15 分钟以及关机时保存。
 
 {% include actions/stuck.md %}
 

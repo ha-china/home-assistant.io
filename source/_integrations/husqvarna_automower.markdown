@@ -1,194 +1,192 @@
 ---
-description: Instructions on how to integrate Husqvarna Automower lawn mowers into Home Assistant.
+description: 将 Husqvarna Automower 割草机器人集成到 Home Assistant 的说明。
 ha_release: 2024.3
 ha_domain: husqvarna_automower
 ---
 
-The **Husqvarna Automower** {% term integration %} provides connectivity with Husqvarna Automowers lawn mowers through Husqvarna's cloud API. Only mowers with *Automower® Connect* or with the *Automower® Connect Module* are supported.
+**Husqvarna Automower** {% term integration %} 通过 Husqvarna 的云 API 提供 Husqvarna Automower 割草机器人的连接。仅支持带有 *Automower® Connect* 或 *Automower® Connect Module* 的割草机器人。
 
-To use this integration you must properly configure OAuth2 credentials using your Husqvarna account. Refer to [this guide](https://developer.husqvarnagroup.cloud/docs/get-started) for general overview of the process.
-Your Husqvarna account username/password used for the *Automower® Connect*  phone app is required. Most users probably created a Husqvarna account during initial mower setup.
+要使用此集成，您必须使用您的 Husqvarna 账户正确配置 OAuth2 凭据。有关该流程的总体概述，请参阅[此指南](https://developer.husqvarnagroup.cloud/docs/get-started)。
+需要使用您在 *Automower® Connect* 手机应用中使用的 Husqvarna 账户用户名/密码。大多数用户可能在割草机器人初始设置时已经创建了 Husqvarna 账户。
 
-1. Go to the [Husqvarna Developer Portal](https://developer.husqvarnagroup.cloud) and sign in with your Husqvarna account. Authorize *Developer Portal* to access Husqvarna account when prompted.
+1. 前往 [Husqvarna Developer Portal](https://developer.husqvarnagroup.cloud) 并使用您的 Husqvarna 账户登录。出现提示时，授权 *Developer Portal* 访问您的 Husqvarna 账户。
 
-2. After signing in you will be automatically redirected to "My applications". (Otherwise go to: [Applications](https://developer.husqvarnagroup.cloud/applications))
+2. 登录后，您将自动重定向到"My applications"。（否则请前往：[Applications](https://developer.husqvarnagroup.cloud/applications)）
 
-3. Create a new application:
-   - Name is required but can be anything, for example "My Home Assistant"
+3. 创建一个新应用：
+   - 名称（Name）为必填项，可以是任意内容，例如"My Home Assistant"
 
-   - Description is optional
+   - 描述（Description）为可选项
 
-   - Redirect URL: `https://my.home-assistant.io/redirect/oauth`
-     Make sure no extra spaces were appended at end of URL from copy and paste.
+   - 重定向 URL：`https://my.home-assistant.io/redirect/oauth`
+     请确保复制粘贴时 URL 末尾没有附加多余的空格。
 
     ![Create new Application](/images/integrations/husqvarna_automower/create_new_application.png)
 
-   - Click **CREATE**.  *Application Key* and *Application Secret* will be generated and shown. Protect these like a username and password.
+   - 点击 **CREATE**。系统将生成并显示 *Application Key* 和 *Application Secret*。请像保护用户名和密码一样保护这些信息。
 
-4. Click on **CONNECT NEW API** and connect the **Authentication API**.
+4. 点击 **CONNECT NEW API** 并连接 **Authentication API**。
    ![Authentication API*](/images/integrations/husqvarna_automower/connect_authentication_api.png)
 
-5. Click on **CONNECT NEW API** again and connect the **Automower Connect API**.
+5. 再次点击 **CONNECT NEW API** 并连接 **Automower Connect API**。
    ![Automower Connect API](/images/integrations/husqvarna_automower/connect_automower_api.png)
 
-6. Leave this tab open in browser and continue with Home Assistant configuration.
+6. 在浏览器中保持此标签页打开，并继续进行 Home Assistant 配置。
    ![Application Overview](/images/integrations/husqvarna_automower/application_overview.png)
 
 {% include integrations/config_flow.md %}
 
 {% details "I have manually disabled My Home Assistant" %}
 
-If you don't have [My Home Assistant](/integrations/my) on your installation,
-you can use `<HOME_ASSISTANT_URL>/auth/external/callback` as the redirect URI
-instead.
+如果您的安装中没有 [My Home Assistant](/integrations/my)，
+您可以改用 `<HOME_ASSISTANT_URL>/auth/external/callback` 作为重定向 URI。
 
-The `<HOME_ASSISTANT_URL>` must be the same as used during the configuration/
-authentication process.
+`<HOME_ASSISTANT_URL>` 必须与配置/身份验证过程中使用的地址相同。
 
-Internal examples: `http://192.168.0.2:8123/auth/external/callback`, `http://homeassistant.local:8123/auth/external/callback`."
+内部示例：`http://192.168.0.2:8123/auth/external/callback`、`http://homeassistant.local:8123/auth/external/callback`。"
 
 {% enddetails %}
 
 {% configuration_basic %}
 Name:
-  description: "Enter the name for the provided credentials. You can choose your favorite name."
+  description: "输入所提供凭据的名称。您可以选择自己喜欢的名称。"
 OAuth Client ID:
-  description: "Enter the Application key from your Husqvarna developer application."
+  description: "输入您的 Husqvarna 开发者应用中的 Application key。"
 OAuth Client Secret:
-  description: "Enter the Application secret from your Husqvarna developer application."
+  description: "输入您的 Husqvarna 开发者应用中的 Application secret。"
 {% endconfiguration_basic %}
 
-## Troubleshooting
+## 故障排除
 
-If you have an error with your credentials, you can delete them on the [application credentials](/integrations/application_credentials/) page.
+如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)页面上删除它们。
 
-## Entities
+## 实体
 
-Once you have enabled the Husqvarna Automower integration, you should see the following entities:
+启用 Husqvarna Automower 集成后，您应该会看到以下实体：
 
-### Binary sensor
+### 二进制传感器（Binary sensor）
 
-The integration will create the following binary sensors:
+该集成将创建以下二进制传感器：
 
-- Battery charging  
-  *The mower is currently charging. It reports this state if it autonomously returned to the dock due to low battery and if it leaves the dock for mowing after being fully charged.*
-- Leaving dock  
-  *The mower is currently leaving the charging station and heading out to a starting point.*
+- 电池充电  
+  *割草机器人当前正在充电。当它因电量低而自主返回充电座时，以及充满电后离开充电座去割草时，它会报告此状态。*
+- 离开充电座  
+  *割草机器人当前正在离开充电站并前往起始点。*
 
-### Button (if available)
+### 按钮（Button）（如果可用）
 
-The integration will create the following buttons:
+该集成将创建以下按钮：
 
-- **Confirm Error** (if available): For confirming minor mower errors.
-- **Reset cutting blade usage time** (if available): Resets the cutting blade usage time.
-- **Sync clock**: Syncs the clock of the mower with the time set in Home Assistant.
+- **Confirm Error**（如果可用）：用于确认割草机器人的轻微错误。
+- **Reset cutting blade usage time**（如果可用）：重置切割刀片的使用时间。
+- **Sync clock**：将割草机器人的时钟与 Home Assistant 中设置的时间同步。
 
-### Calendar
+### 日历（Calendar）
 
-The integration will create a {% term calendar %} entity for all mowers. The calendar shows all current and upcoming schedules.
+该集成将为所有割草机器人创建一个 {% term calendar %} 实体。该日历显示所有当前和即将到来的日程安排。
 
-### Device tracker (if available)
+### 设备追踪器（Device tracker）（如果可用）
 
-The integration will create a device tracker entity to show the position of the mower.
+该集成将创建一个设备追踪器实体，以显示割草机器人的位置。
 
-### Event (if available)
+### 事件（Event）（如果可用）
 
-- Shows the last error as event.
-- Includes additional context: `severity`, `latitude`, `longitude`, and `date_time`.
+- 以事件形式显示最近的错误。
+- 包含附加上下文信息：`severity`、`latitude`、`longitude` 和 `date_time`。
 
-#### Example attributes
+#### 示例属性
 
-| Attribute     | Description                            |
+| 属性          | 描述                                     |
 |---------------|----------------------------------------|
-| `event_type`  | Error code (for example, `tilt_error`)        |
-| `severity`    | Error severity (for example, `error`, `warning`) |
-| `latitude`    | Latitude where the error occurred      |
-| `longitude`   | Longitude where the error occurred     |
-| `date_time`   | Timestamp of the error                 |
+| `event_type`  | 错误代码（例如 `tilt_error`）           |
+| `severity`    | 错误严重程度（例如 `error`、`warning`） |
+| `latitude`    | 发生错误的纬度                          |
+| `longitude`   | 发生错误的经度                          |
+| `date_time`   | 错误的时间戳                            |
 
-#### Use cases
+#### 使用场景
 
-- Send a notification when the mower is lifted or stuck.
-- Show last error location on a map
+- 当割草机器人被抬起或卡住时发送通知。
+- 在地图上显示最近错误的位置
 
 {% note %}
-The entity will only be created when a new message is received. If a mower hasn’t reported any errors yet, the entity won't show up.
+只有当收到新消息时才会创建该实体。如果割草机器人尚未报告任何错误，该实体将不会显示。
 {% endnote %}
 
-### Lawn mower
+### 割草机（Lawn mower）
 
-The integration will create a lawn mower entity to control the mower. This entity can:
+该集成将创建一个割草机实体来控制割草机器人。此实体可以：
 
-- Resume the schedule
-- Pause mowing
-- Park until next schedule
+- 恢复日程安排
+- 暂停割草
+- 停放至下一个日程安排
 
-### Number (if available)
+### 数字（Number）（如果可用）
 
-#### Cutting height
+#### 切割高度
 
-The integration will create a number entity for changing the cutting height of the mower. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). You have to enable it manually. It can't be detected with the API if the mower has the capability to change the cutting height remotely. Before enabling this function, refer to the mower documentation. Depending on the mower, it is possible that you can use this entity only passively as a sensor and not actively to change the cutting height.
-Possible values are 1 (grass stays short) to 9 (grass stays high).
+该集成将创建一个数字实体，用于更改割草机器人的切割高度。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。您必须手动启用它。API 无法检测割草机器人是否具备远程更改切割高度的能力。在启用此功能之前，请参阅割草机器人的文档。根据割草机器人的不同，您可能只能将该实体作为传感器被动使用，而不能主动使用它来更改切割高度。
+可能的取值范围为 1（草保持较短）到 9（草保持较高）。
 
-#### Cutting height for work areas
+#### 工作区域的切割高度
 
-The integration will create a number entity for changing the cutting height for each work area of the mower if your mower supports work areas. Possible values for the cutting heights are 0% (grass stays short) to 100% (grass stays high) of the default cutting height. Note: It's not yet possible to change the default cutting height with Home Assistant.
+如果您的割草机器人支持工作区域，该集成将创建一个数字实体，用于更改割草机器人每个工作区域的切割高度。切割高度的可能取值为默认切割高度的 0%（草保持较短）到 100%（草保持较高）。注意：目前尚无法通过 Home Assistant 更改默认切割高度。
 
-### Select (if available)
+### 选择（Select）（如果可用）
 
-The integration will create a select entity for selecting the headlight mode of the mower.
+该集成将创建一个选择实体，用于选择割草机器人的前照灯模式。
 
-### Sensor
+### 传感器（Sensor）
 
-The integration will create the following sensors:
+该集成将创建以下传感器：
 
-- Battery level
-- Cutting blade usage time (if available)
-- Error. For example: *Mower tilted*, *outside geofence*.
-- Downtime (if available)
-- Inactive reason (if available). For example: *Searching for satellites* or *planning*.
-- Remaining charging time
-- Restricted reason. For example: *Week schedule*, *frost*, or *daily limit*.
-- Mode
-- Next start
-- Number of charging cycles
-- Number of collisions
-- Total charging time
-- Total cutting time
-- Total drive distance
-- Total running time
-- Total searching time
-- Uptime (if available)
-- Work area (if available). For example: *My lawn*, *Front lawn*, *Back lawn*
+- 电池电量
+- 切割刀片使用时间（如果可用）
+- 错误。例如：*割草机器人倾斜*、*超出地理围栏*。
+- 停机时间（如果可用）
+- 不活动原因（如果可用）。例如：*正在搜索卫星*或*规划中*。
+- 剩余充电时间
+- 受限原因。例如：*周计划*、*霜冻*或*每日限制*。
+- 模式
+- 下次启动
+- 充电循环次数
+- 碰撞次数
+- 总充电时间
+- 总切割时间
+- 总行驶距离
+- 总运行时间
+- 总搜索时间
+- 正常运行时间（如果可用）
+- 工作区域（如果可用）。例如：*My lawn*、*Front lawn*、*Back lawn*
 
-For each work area with activated systematic mowing these sensors are created:
+对于每个启用了系统化割草的工作区域，将创建以下传感器：
 
-- Progress (in percent)
-- Last time completed
+- 进度（百分比）
+- 上次完成时间
 
-### Switch
+### 开关（Switch）
 
-#### Avoid (if available)
+#### Avoid（如果可用）
 
-The integration will create a switch for each stay-out zone defined for your mower. When the switch is on, the mower avoids the corresponding zone. When the switch is off, the mower enters the corresponding zone.
+该集成将为您的割草机器人定义的每个禁行区域创建一个开关。当开关打开时，割草机器人会避开相应区域。当开关关闭时，割草机器人会进入相应区域。
 
 #### Enable schedule
 
-The integration will create a switch to enable or disable the schedule of the mower. If the switch is on, the mower will mow according to the schedule. If the switch is off the mower will return to the dock and park until further notice.
+该集成将创建一个开关，用于启用或禁用割草机器人的日程安排。如果开关打开，割草机器人将按照日程安排进行割草。如果开关关闭，割草机器人将返回充电座并停放，直至另行通知。
 
-#### Work area (if available)
+#### 工作区域（如果可用）
 
-The integration will create a switch for each work area defined for your mower. When the switch is on, the mower mows the corresponding area. When the switch is off, the mower doesn't mow the corresponding area.
+该集成将为您的割草机器人定义的每个工作区域创建一个开关。当开关打开时，割草机器人会在相应区域割草。当开关关闭时，割草机器人不会在相应区域割草。
 
 {% include integrations/actions.md %}
 
-## Known limitations
+## 已知限制
 
-- The mower can only be started using the `lawn_mower.start_mowing` action during the schedules configured in the Automower Connect App. To start the mower outside the scheduled times, use the `husqvarna_automower.override_schedule` action. In both cases, the battery must be fully charged beforehand.
-- Stay-out zone handling is not supported for mowers equipped with EPOS technology.
+- 只能在 Automower Connect 应用中配置的日程安排期间使用 `lawn_mower.start_mowing` 动作启动割草机器人。要在计划时间之外启动割草机器人，请使用 `husqvarna_automower.override_schedule` 动作。在这两种情况下，电池都必须事先充满电。
+- 搭载 EPOS 技术的割草机器人不支持禁行区域处理。
 
-## Removing the integration
+## 移除集成
 
-This integration can be removed by following these steps:
+可以按照以下步骤移除此集成：
 
 {% include integrations/remove_device_service.md %}

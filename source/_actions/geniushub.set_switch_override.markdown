@@ -1,39 +1,39 @@
 ---
-title: "Set switch override"
+title: "设置开关覆盖"
 action: geniushub.set_switch_override
 domain: geniushub
-description: "Turns on a Genius Hub switch for a set duration."
+description: "在设定的时长内打开 Genius Hub 开关。"
 related_actions:
   - geniushub.set_zone_mode
   - geniushub.set_zone_override
 ---
 
-Use this action to turn on a Genius Hub switch for a set duration, up to 24 hours. After the duration passes, the switch returns to its scheduled behavior.
+使用此动作在设定的时长内（最长 24 小时）打开 Genius Hub 开关。时长结束后，开关将恢复其计划的行为。
 
 {% include actions/ui_header.md %}
 
-To override a switch from an automation or a script:
+要在自动化或脚本中覆盖开关：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the switch you want to override.
-6. From the actions shown for that target, under **Genius Hub**, select **Set switch override**.
-7. Optionally set a **Duration**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标对象](#targets)），选择您要覆盖的开关。
+6. 在该目标显示的动作中，在 **Genius Hub** 下，选择 **Set switch override**。
+7. 可选：设置 **Duration**（时长）。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Duration:
-  description: How long the override stays active, between 5 minutes and 24 hours. If you leave this empty, the override lasts 1 hour.
+  description: 覆盖保持生效的时长，介于 5 分钟到 24 小时之间。如果留空，覆盖将持续 1 小时。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `geniushub.set_switch_override`. A basic example looks like this:
+在 YAML 中，此动作写作 `geniushub.set_switch_override`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,13 +45,13 @@ action: |
       minutes: 135
 {% endexample %}
 
-This turns on `switch.smart_plug` for 2 hours and 15 minutes.
+这会将 `switch.smart_plug` 打开 2 小时 15 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 duration:
-  description: "How long the override stays active, given as a time mapping such as `minutes: 135`. The value must be between 5 minutes and 24 hours. If you omit it, the override lasts 1 hour."
+  description: "覆盖保持生效的时长，以时间映射的形式给出，例如 `minutes: 135`。该值必须介于 5 分钟到 24 小时之间。如果省略，覆盖将持续 1 小时。"
   required: false
   type: map
 {% endoptions_yaml %}

@@ -1,42 +1,42 @@
 ---
-title: "Navigate to URL"
+title: "导航到 URL"
 action: kiosker.navigate_url
 domain: kiosker
-description: "Navigate your Kiosker device to a specific URL."
+description: "将您的 Kiosker 设备导航到指定的 URL。"
 since: "2026.5"
 related_actions:
   - kiosker.set_blackout
 ---
 
-The **Kiosker: Navigate to URL** action opens a specific web page on your Kiosker device. Use it in automations to display a page based on time, presence, sensor readings, or any other trigger.
+**Kiosker: Navigate to URL** 动作会在您的 Kiosker 设备上打开指定的网页。在自动化中使用它，可以根据时间、在家状态、传感器读数或任何其他触发器来显示页面。
 
 {% include actions/ui_header.md %}
 
-To navigate a Kiosker device to a URL from an automation or a script:
+要在自动化或脚本中将 Kiosker 设备导航到某个 URL：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Kiosker: Navigate to URL**.
-6. Under **Device**, select your Kiosker device.
-7. Enter the URL to navigate to.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Kiosker: Navigate to URL**。
+6. 在 **设备** 下，选择您的 Kiosker 设备。
+7. 输入要导航到的 URL。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Kiosker device to navigate.
+  description: 要导航的 Kiosker 设备。
   required: true
 URL:
-  description: The web address to open on the device.
+  description: 要在设备上打开的网址。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `kiosker.navigate_url`. A basic example looks like this:
+在 YAML 中，此动作引用为 `kiosker.navigate_url`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,42 +46,42 @@ action: |
     url: "https://www.home-assistant.io"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the Kiosker device to navigate.
+    要导航的 Kiosker 设备的 ID。
   required: true
   type: string
 url:
   description: >
-    The web address to navigate to.
+    要导航到的网址。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If the screensaver is active when this action fires, navigating to a URL does not dismiss it automatically.
-- You can navigate to any valid URL, including local pages on your Home Assistant instance.
+- 如果此动作触发时屏幕保护程序处于活动状态，导航到 URL 不会自动将其关闭。
+- 您可以导航到任何有效的 URL，包括 Home Assistant 实例上的本地页面。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: show a welcome screen when someone arrives home
+### 自动化：有人到家时显示欢迎屏幕
 
-When a household member arrives, navigate the hallway display to a personalized welcome page.
+当家庭成员到家时，将走廊显示屏导航到个性化的欢迎页面。
 
-- **Trigger**: State changed
-  - **Entity**: Jane person
-  - **To**: Home
-- **Action**: Kiosker: Navigate to URL
-  - **Device**: Hallway display
-  - **URL**: `https://homeassistant.local/lovelace/welcome`
+- **触发器**：状态改变
+  - **实体**：Jane person
+  - **到**：Home
+- **动作**：Kiosker: Navigate to URL
+  - **设备**：走廊显示屏
+  - **URL**：`https://homeassistant.local/lovelace/welcome`
 
-{% details "YAML example for showing a welcome screen on arrival" %}
+{% details "到家时显示欢迎屏幕的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -99,16 +99,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: return to home dashboard at night
+### 自动化：夜间返回主页仪表盘
 
-After 10 PM, navigate your kiosk back to the home dashboard so it always shows the right page in the morning.
+晚上 10 点后，将您的自助终端导航回主页仪表盘，以便它每天早上始终显示正确的页面。
 
-- **Trigger**: Time: 22:00
-- **Action**: Kiosker: Navigate to URL
-  - **Device**: Living room kiosk
-  - **URL**: `https://homeassistant.local/lovelace/home`
+- **触发器**：时间：22:00
+- **动作**：Kiosker: Navigate to URL
+  - **设备**：客厅自助终端
+  - **URL**：`https://homeassistant.local/lovelace/home`
 
-{% details "YAML example for returning to the home dashboard at night" %}
+{% details "夜间返回主页仪表盘的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,38 +1,38 @@
 ---
-title: "Turn on heating"
+title: "打开加热"
 action: osoenergy.turn_on
 domain: osoenergy
-description: "Turns on heating for an OSO Energy water heater."
+description: "打开 OSO Energy 热水器的加热。"
 related_actions:
   - osoenergy.turn_off
 ---
 
-Use this action to turn on the heating of a water heater. You can turn it on for one hour, or until the maximum temperature is reached.
+使用此动作打开热水器的加热。您可以将其打开一小时，或直到达到最高温度。
 
 {% include actions/ui_header.md %}
 
-To turn on the heating from an automation or a script:
+要从自动化或脚本中打开加热：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to turn on.
-6. From the actions shown for that target, under **OSO Energy**, select **Turn on heating**.
-7. Set **Until temp limit** to choose whether to turn on until the maximum temperature is reached, or for one hour.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您要打开的热水器。
+6. 在该目标显示的动作中，在 **OSO Energy** 下，选择 **Turn on heating**。
+7. 设置 **Until temp limit** 以选择是打开直到达到最高温度，还是打开一小时。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Until temp limit:
-  description: Turn the heating on until the maximum temperature is reached when enabled, or for one hour when disabled.
+  description: 启用时打开加热直到达到最高温度，禁用时打开一小时。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `osoenergy.turn_on`. A basic example looks like this:
+在 YAML 中，此动作写作 `osoenergy.turn_on`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,15 +43,14 @@ action: |
     until_temp_limit: true
 {% endexample %}
 
-This turns on the heating until the maximum temperature is reached.
+这将打开加热直到达到最高温度。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 until_temp_limit:
   description: >
-    Turn the heating on until the maximum temperature is reached when set
-    to true, or for one hour when set to false.
+    设置为 true 时打开加热直到达到最高温度，设置为 false 时打开一小时。
   required: true
   type: boolean
 {% endoptions_yaml %}

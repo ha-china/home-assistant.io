@@ -1,45 +1,45 @@
 ---
-title: "Log event loop scheduled"
+title: "记录事件循环调度"
 action: profiler.log_event_loop_scheduled
 domain: profiler
-description: "Logs what is scheduled in the event loop."
+description: "记录事件循环中调度的内容。"
 related_actions:
   - profiler.log_current_tasks
   - profiler.log_thread_frames
   - profiler.dump_sockets
 ---
 
-Use this action to log what is scheduled in the event loop. This helps you track down integrations that do not stop listeners when Home Assistant stops, or that do not have sufficient locking to avoid scheduling updates before the previous update is finished.
+使用此操作记录事件循环中调度的内容。这可以帮助您找出在 Home Assistant 停止时未停止监听器的集成，或者没有足够的锁定机制来避免在上一次更新完成之前调度更新的集成。
 
-This action requires an administrator account.
+此操作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To log the event loop schedule from an automation or a script:
+要从自动化或脚本中记录事件循环调度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Log event loop scheduled**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Log event loop scheduled**。
+6. 选择 **Save**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.log_event_loop_scheduled`. A basic example looks like this:
+在 YAML 中，此操作引用为 `profiler.log_event_loop_scheduled`。一个基本示例如下：
 
 {% example %}
 action: |
   action: profiler.log_event_loop_scheduled
 {% endexample %}
 
-This logs what is currently scheduled in the event loop.
+这将记录事件循环中当前调度的内容。
 
-This action does not support targets.
+此操作不支持目标。
 
-## Good to know
+## 相关信息
 
-Each upcoming scheduled item is logged, similar to this example:
+每个即将进行的调度项都会被记录，类似于此示例：
 
 ```txt
 [homeassistant.components.profiler] Scheduled: <TimerHandle when=1528307.1818668307 async_track_point_in_utc_time.<locals>.run_action(<Job HassJobType.Coroutinefunction <bound method DataUpdateCoordinator._handle_refresh_interval of <homeassistant.components.screenlogic.ScreenlogicDataUpdateCoordinator object at 0x7f985d896d30>>>) at /usr/src/homeassistant/homeassistant/helpers/event.py:1175>

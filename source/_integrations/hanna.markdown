@@ -1,62 +1,62 @@
 ---
-description: Instructions on how to integrate HannaCloud within Home Assistant.
+description: 在 Home Assistant 中集成 HannaCloud 的说明。
 ha_release: 2025.12
 ha_domain: hanna
 ---
 
-The **Hanna** {% term integration %} fetches data from your [Hanna Pool Controller](https://www.hannainstruments.be/en/Applicatons-measure-analyze/swimming-pool/ph-chlorine-control/systems/) device, by connecting to your [HannaCloud](https://www.hannacloud.com) account.
+**Hanna** {% term integration %} 集成通过连接您的 [HannaCloud](https://www.hannacloud.com) 账户，从您的 [Hanna Pool Controller](https://www.hannainstruments.be/en/Applicatons-measure-analyze/swimming-pool/ph-chlorine-control/systems/) 设备获取数据。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 -  Hanna Instruments BL122
 -  Hanna Instruments BL132
 
-## Prerequisites
+## 前提条件
 
-Before you can add the Hanna integration, you need:
+在添加 Hanna 集成之前，您需要：
 
-- A [HannaCloud](https://www.hannacloud.com) account.
-- Your HannaCloud login credentials (email and password).
-- A Hanna Pool Controller device that is connected to your HannaCloud account.
+- 一个 [HannaCloud](https://www.hannacloud.com) 账户。
+- 您的 HannaCloud 登录凭据（电子邮件和密码）。
+- 一台已连接到您 HannaCloud 账户的 Hanna Pool Controller 设备。
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
 email:
-  description: The email address of your HannaCloud account.
+  description: 您的 HannaCloud 账户的电子邮件地址。
 password:
-  description: The password associated with your HannaCloud account
+  description: 与您的 HannaCloud 账户关联的密码
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration will update its sensors by {% term polling %} the HannaCloud account for new values. 
-
-
-## Supported functionality
-
-### Entities
-
-The Hanna integration provides the following entities.
-
-#### Sensors
-- **Chlorine injection**: Volume of chlorine (mL) dosed in the current dosing cycle. It counts up from 0 and resets when the cycle ends; it is not a rate.
-- **Chlorine ORP value**: Measures oxidation-reduction potential with calibration data as attributes
-- **pH acid/base injection**: Volume of acid/base (mL) dosed in the current dosing cycle. It counts up from 0 and resets when the cycle ends; it is not a rate.
-- **pH value**: Measures pH level with calibration data as attributes
-- **Air temperature**: Air temperature reported by the device
-- **Water temperature**: Water temperature reported by the device
+该集成将通过 {% term polling %}（轮询）HannaCloud 账户获取新值来更新其传感器。
 
 
-## Troubleshooting
+## 支持的功能
 
-There are no commonly known issues with this integration.
+### 实体
 
-## Removing the integration
+Hanna 集成提供以下实体。
 
-This integration follows standard integration removal. No extra steps are required.
+#### 传感器
+- **氯注入**：当前投加周期内投加的氯（mL）体积。它从 0 开始递增，并在周期结束时重置；它不是速率。
+- **氯 ORP 值**：测量氧化还原电位，校准数据作为属性显示
+- **pH 酸/碱注入**：当前投加周期内投加的酸/碱（mL）体积。它从 0 开始递增，并在周期结束时重置；它不是速率。
+- **pH 值**：测量 pH 水平，校准数据作为属性显示
+- **空气温度**：设备报告的空气温度
+- **水温**：设备报告的水温
+
+
+## 故障排除
+
+此集成没有常见的已知问题。
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

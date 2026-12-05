@@ -1,14 +1,14 @@
 ---
-title: "MQTT climate (HVAC)"
-description: "Instructions on how to integrate MQTT climate into Home Assistant."
+title: "MQTT 气候（HVAC）"
+description: "如何将 MQTT 气候集成到 Home Assistant 的说明。"
 ha_release: 0.55
 ha_iot_class: Local Polling
 ha_domain: mqtt
 ---
 
-The **MQTT climate** {% term integration %} lets you control your MQTT enabled HVAC devices.
+**MQTT 气候** {% term integration %} 集成让您可以控制支持 MQTT 的 HVAC 设备。
 
-## Configuration
+## 配置
 
 {% include integrations/mqtt_config_methods.md item="climate" platform="climate" subentry=true %}
 
@@ -22,404 +22,404 @@ mqtt:
 
 {% configuration %}
 action_template:
-  description: A template to render the value received on the `action_topic` with.
+  description: 用于渲染在 `action_topic` 上接收到的值的模板。
   required: false
   type: template
 action_topic:
   description: >-
-    The MQTT topic to subscribe for changes of the current action. If this is set, the climate graph uses the value received as data source. A "None" payload resets the current action state. An empty payload is ignored.
-    Valid action values: `off`, `heating`, `cooling`, `drying`, `idle`, `fan`.
+    用于订阅当前动作（action）变化的 MQTT 主题。如果设置了此项，气候图表将使用接收到的值作为数据源。"None" 负载会重置当前动作状态。空负载将被忽略。
+    有效的动作值：`off`、`heating`、`cooling`、`drying`、`idle`、`fan`。
   required: false
   type: string
 availability:
-  description: A list of MQTT topics subscribed to receive availability (online/offline) updates. Must not be used together with `availability_topic`.
+  description: 用于订阅以接收可用性（在线/离线）更新的 MQTT 主题列表。不得与 `availability_topic` 一起使用。
   required: false
   type: list
   keys:
     payload_available:
-      description: The payload that represents the available state.
+      description: 表示可用状态的负载。
       required: false
       type: string
       default: online
     payload_not_available:
-      description: The payload that represents the unavailable state.
+      description: 表示不可用状态的负载。
       required: false
       type: string
       default: offline
     topic:
-      description: An MQTT topic subscribed to receive availability (online/offline) updates.
+      description: 用于订阅以接收可用性（在线/离线）更新的 MQTT 主题。
       required: true
       type: string
     value_template:
-      description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+      description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
       required: false
       type: template
 availability_mode:
-  description: When `availability` is configured, this controls the conditions needed to set the entity to `available`. Valid entries are `all`, `any`, and `latest`. If set to `all`, `payload_available` must be received on all configured availability topics before the entity is marked as online. If set to `any`, `payload_available` must be received on at least one configured availability topic before the entity is marked as online. If set to `latest`, the last `payload_available` or `payload_not_available` received on any configured availability topic controls the availability.
+  description: 当配置了 `availability` 时，此项控制将实体设置为 `available` 所需的条件。有效值为 `all`、`any` 和 `latest`。如果设置为 `all`，则必须在所有已配置的可用性主题上接收到 `payload_available` 后，实体才会被标记为在线。如果设置为 `any`，则只需在至少一个已配置的可用性主题上接收到 `payload_available`，实体就会被标记为在线。如果设置为 `latest`，则在任何已配置的可用性主题上最后接收到的 `payload_available` 或 `payload_not_available` 决定可用性。
   required: false
   type: string
   default: latest
 availability_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract device's availability from the `availability_topic`. To determine the devices's availability result of this template will be compared to `payload_available` and `payload_not_available`."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从 `availability_topic` 中提取设备的可用性。为了确定设备的可用性，此模板的结果将与 `payload_available` 和 `payload_not_available` 进行比较。"
   required: false
   type: template
 availability_topic:
-  description: The MQTT topic subscribed to receive availability (online/offline) updates. Must not be used together with `availability`.
+  description: 用于订阅以接收可用性（在线/离线）更新的 MQTT 主题。不得与 `availability` 一起使用。
   required: false
   type: string
 current_humidity_template:
-  description: A template with which the value received on `current_humidity_topic` will be rendered.
+  description: 用于渲染在 `current_humidity_topic` 上接收到的值的模板。
   required: false
   type: template
 current_humidity_topic:
-  description: The MQTT topic on which to listen for the current humidity. A `"None"` value received will reset the current humidity. Empty values (`'''`) will be ignored. 
+  description: 用于监听当前湿度的 MQTT 主题。接收到 `"None"` 值将重置当前湿度。空值（`'''`）将被忽略。
   required: false
   type: string
 current_temperature_template:
-  description: A template with which the value received on `current_temperature_topic` will be rendered.
+  description: 用于渲染在 `current_temperature_topic` 上接收到的值的模板。
   required: false
   type: template
 current_temperature_topic:
-  description: The MQTT topic on which to listen for the current temperature. A `"None"` value received will reset the current temperature. Empty values (`'''`) will be ignored.
+  description: 用于监听当前温度的 MQTT 主题。接收到 `"None"` 值将重置当前温度。空值（`'''`）将被忽略。
   required: false
   type: string
 default_entity_id:
-  description: Use `default_entity_id` instead of name for automatic generation of the entity ID. For example, `climate.foobar`. When used without a `unique_id`, the entity ID will update during restart or reload if the entity ID is available. If the entity ID already exists, the entity ID will be created with a number at the end. When used with a `unique_id`, the `default_entity_id` is only used when the entity is added for the first time. When set, this overrides a user-customized entity ID if the entity was deleted and added again.
+  description: 使用 `default_entity_id` 而不是名称来自动生成实体 ID。例如，`climate.foobar`。在不使用 `unique_id` 的情况下，如果该实体 ID 可用，实体 ID 将在重启或重新加载时更新。如果实体 ID 已存在，则会在末尾加上数字创建实体 ID。在与 `unique_id` 一起使用时，`default_entity_id` 仅在实体首次添加时使用。设置后，如果实体被删除并重新添加，这将覆盖用户自定义的实体 ID。
   required: false
   type: string
 {% include integrations/mqtt_device.md %}
 enabled_by_default:
-  description: Controls whether this entity is enabled by default. When set to `true`, the entity is enabled and usable immediately. When set to `false`, Home Assistant adds the entity as disabled. A disabled entity has no state, and you can't use it in automations or dashboards until you [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+  description: 控制此实体是否默认启用。设置为 `true` 时，实体立即启用并可用。设置为 `false` 时，Home Assistant 会将该实体添加为禁用状态。禁用的实体没有状态，在您[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)之前，无法在自动化或仪表盘中使用。
   required: false
   type: boolean
   default: true
 encoding:
-  description: The encoding of the payloads received and published messages. Set to `""` to disable decoding of incoming payload.
+  description: 接收和发布消息的负载的编码。设置为 `""` 可禁用对传入负载的解码。
   required: false
   type: string
   default: "utf-8"
 entity_category:
-  description: The [category](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties) of the entity.
+  description: 实体的[类别](https://contributors.home-assistant.io/core/entities/entity-class/#generic-properties)。
   required: false
   type: string
 entity_picture:
-  description: "Picture URL for the entity."
+  description: "实体的图片 URL。"
   required: false
   type: string
 fan_mode_command_template:
-  description: A template to render the value sent to the `fan_mode_command_topic` with.
+  description: 用于渲染发送到 `fan_mode_command_topic` 的值的模板。
   required: false
   type: template
 fan_mode_command_topic:
-  description: The MQTT topic to publish commands to change the fan mode.
+  description: 用于发布更改风扇模式命令的 MQTT 主题。
   required: false
   type: string
 fan_mode_state_template:
-  description: A template to render the value received on the `fan_mode_state_topic` with.
+  description: 用于渲染在 `fan_mode_state_topic` 上接收到的值的模板。
   required: false
   type: template
 fan_mode_state_topic:
-  description: The MQTT topic to subscribe for changes of the HVAC fan mode. If this is not set, the fan mode works in optimistic mode (see below). A "None" payload resets the fan mode state. An empty payload is ignored.
+  description: 用于订阅 HVAC 风扇模式变化的 MQTT 主题。如果未设置此项，风扇模式将以乐观模式工作（见下文）。"None" 负载会重置风扇模式状态。空负载将被忽略。
   required: false
   type: string
 fan_modes:
-  description: A list of supported fan modes.
+  description: 支持的风扇模式列表。
   required: false
   default: ['auto', 'low', 'medium', 'high']
   type: list
 group:
-  description: A list of unique IDs of the member climate entities. Set this if the climate entity represents a climate group.
+  description: 成员气候实体的唯一 ID 列表。如果该气候实体代表一个气候组，则设置此项。
   required: false
   type: list
 initial:
-  description: Set the initial target temperature. The default value depends on the temperature unit and will be 21° or 69.8°F.
+  description: 设置初始目标温度。默认值取决于温度单位，为 21° 或 69.8°F。
   required: false
   type: float
 icon:
-  description: "[Icon](/integrations/homeassistant/#icon) for the entity."
+  description: 实体的[图标](/integrations/homeassistant/#icon)。
   required: false
   type: icon
 json_attributes_template:
-  description: "Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the JSON dictionary from messages received on the `json_attributes_topic`. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-template-configuration) documentation."
+  description: "定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `json_attributes_topic` 上接收到的消息中提取 JSON 字典。用法示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-template-configuration)文档中找到。"
   required: false
   type: template
 json_attributes_topic:
-  description: The MQTT topic subscribed to receive a JSON dictionary payload and then set as sensor attributes. Usage example can be found in [MQTT sensor](/integrations/sensor.mqtt/#json-attributes-topic-configuration) documentation.
+  description: 用于订阅以接收 JSON 字典负载并将其设置为传感器属性的 MQTT 主题。用法示例可在 [MQTT 传感器](/integrations/sensor.mqtt/#json-attributes-topic-configuration)文档中找到。
   required: false
   type: string
 max_humidity:
-  description: The maximum target humidity percentage that can be set.
+  description: 可设置的最大目标湿度百分比。
   required: false
   type: float
   default: 99
 max_temp:
-  description: Maximum set point available. The default value depends on the temperature unit, and will be 35°C or 95°F.
+  description: 可用的最大设定点。默认值取决于温度单位，为 35°C 或 95°F。
   type: float
   required: false
 message_expiry_interval:
-  description: "Controls how long queued or retained messages sent from Home Assistant persist at the broker for offline subscribers. This option prevents the broker from retaining stale messages. The expected value for this option is a JSON mapping, for example, `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` or `{\"seconds\": 3600}`."
+  description: "控制从 Home Assistant 发送的排队或保留消息在代理（broker）上为离线订阅者保留的时间。此选项可防止代理保留过期的消息。此选项的期望值是一个 JSON 映射，例如 `{\"days\": 1, \"hours\": 2, \"minutes\": 20, \"seconds\": 30}` 或 `{\"seconds\": 3600}`。"
   required: false
   type: map
   keys:
     days:
-      description: "Number of days published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的天数。"
       required: false
       type: integer
     hours:
-      description: "Number of hours published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的小时数。"
       required: false
       type: integer
     minutes:
-      description: "Number of minutes published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的分钟数。"
       required: false
       type: integer
     seconds:
-      description: "Number of seconds published messages are queued or retained for offline subscribers."
+      description: "发布的消息为离线订阅者排队或保留的秒数。"
       required: false
       type: integer
 min_humidity:
-  description: The minimum target humidity percentage that can be set.
+  description: 可设置的最小目标湿度百分比。
   required: false
   type: float
   default: 30
 min_temp:
-  description: Minimum set point available. The default value depends on the temperature unit, and will be 7°C or 44.6°F.
+  description: 可用的最小设定点。默认值取决于温度单位，为 7°C 或 44.6°F。
   type: float
   required: false
 mode_command_template:
-  description: A template to render the value sent to the `mode_command_topic` with.
+  description: 用于渲染发送到 `mode_command_topic` 的值的模板。
   required: false
   type: template
 mode_command_topic:
-  description: The MQTT topic to publish commands to change the HVAC operation mode.
+  description: 用于发布更改 HVAC 运行模式命令的 MQTT 主题。
   required: false
   type: string
 mode_state_template:
-  description: A template to render the value received on the `mode_state_topic` with.
+  description: 用于渲染在 `mode_state_topic` 上接收到的值的模板。
   required: false
   type: template
 mode_state_topic:
-  description: The MQTT topic to subscribe for changes of the HVAC operation mode. If this is not set, the operation mode works in optimistic mode (see below). A "None" payload resets to an `unknown` state. An empty payload is ignored.
+  description: 用于订阅 HVAC 运行模式变化的 MQTT 主题。如果未设置此项，运行模式将以乐观模式工作（见下文）。"None" 负载会重置为 `unknown` 状态。空负载将被忽略。
   required: false
   type: string
 modes:
-  description: A list of supported modes. Needs to be a subset of the default values.
+  description: 支持的模式列表。必须是默认值的子集。
   required: false
   default: ['auto', 'off', 'cool', 'heat', 'dry', 'fan_only']
   type: list
 name:
-  description: The name of the HVAC. Can be set to `null` if only the device name is relevant.
+  description: HVAC 的名称。如果只有设备名称相关，可以设置为 `null`。
   required: false
   type: string
   default: MQTT HVAC
 optimistic:
-  description: Flag that defines if the climate works in optimistic mode
+  description: 定义气候是否以乐观模式工作的标志。
   required: false
   type: boolean
-  default: "`true` if no state topic defined, else `false`."
+  default: "如果未定义状态主题则为 `true`，否则为 `false`。"
 payload_available:
-  description: The payload that represents the available state.
+  description: 表示可用状态的负载。
   required: false
   type: string
   default: online
 payload_not_available:
-  description: The payload that represents the unavailable state.
+  description: 表示不可用状态的负载。
   required: false
   type: string
   default: offline
 payload_off:
-  description: The payload sent to turn off the device.
+  description: 发送以关闭设备的负载。
   required: false
   type: string
   default: "OFF"
 payload_on:
-  description: The payload sent to turn the device on.
+  description: 发送以打开设备的负载。
   required: false
   type: string
   default: "ON"
 power_command_template:
-  description: A template to render the value sent to the `power_command_topic` with. The `value` parameter is the payload set for `payload_on` or `payload_off`.
+  description: 用于渲染发送到 `power_command_topic` 的值的模板。`value` 参数是为 `payload_on` 或 `payload_off` 设置的负载。
   required: false
   type: template
 power_command_topic:
-  description: The MQTT topic to publish commands to change the HVAC power state. Sends the payload configured with `payload_on` if the climate is turned on via the `climate.turn_on`, or the payload configured with `payload_off` if the climate is turned off via the `climate.turn_off` action. Note that `optimistic` mode is not supported through `climate.turn_on` and `climate.turn_off` actions. When called, these actions will send a power command to the device but will not optimistically update the state of the climate entity. The climate device should report its state back via `mode_state_topic`.
+  description: 用于发布更改 HVAC 电源状态命令的 MQTT 主题。如果通过 `climate.turn_on` 动作打开气候，则发送使用 `payload_on` 配置的负载；如果通过 `climate.turn_off` 动作关闭气候，则发送使用 `payload_off` 配置的负载。请注意，`climate.turn_on` 和 `climate.turn_off` 动作不支持 `optimistic` 模式。调用这些动作时，它们会向设备发送电源命令，但不会以乐观方式更新气候实体的状态。气候设备应通过 `mode_state_topic` 报告其状态。
   required: false
   type: string
 precision:
-  description: The desired precision for this device. Can be used to match your actual thermostat's precision. Supported values are `0.1`, `0.5` and `1.0`.
+  description: 此设备所需的精度。可用于匹配您实际恒温器的精度。支持的值为 `0.1`、`0.5` 和 `1.0`。
   required: false
   type: float
-  default: 0.1 for Celsius and 1.0 for Fahrenheit.
+  default: 摄氏度为 0.1，华氏度为 1.0。
 preset_mode_command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `preset_mode_command_topic`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `preset_mode_command_topic` 的负载。
   required: false
   type: template
 preset_mode_command_topic:
-  description: The MQTT topic to publish commands to change the preset mode.
+  description: 用于发布更改预设模式命令的 MQTT 主题。
   required: false
   type: string
 preset_mode_state_topic:
-  description: The MQTT topic subscribed to receive climate speed based on presets. When preset 'none' is received or `None` the `preset_mode` will be reset.
+  description: 用于订阅以接收基于预设的气候速度的 MQTT 主题。当接收到预设 'none' 或 `None` 时，`preset_mode` 将被重置。
   required: false
   type: string
 preset_mode_value_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to extract the `preset_mode` value from the payload received on `preset_mode_state_topic`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于从在 `preset_mode_state_topic` 上接收到的负载中提取 `preset_mode` 值。
   required: false
   type: template
 preset_modes:
-  description: List of preset modes this climate is supporting. Common examples include `eco`, `away`, `boost`, `comfort`, `home`, `sleep` and `activity`.
+  description: 此气候支持的预设模式列表。常见示例包括 `eco`、`away`、`boost`、`comfort`、`home`、`sleep` 和 `activity`。
   required: false
   type: [list]
   default: []
 qos:
-  description: The maximum QoS level to be used when receiving and publishing messages.
+  description: 接收和发布消息时使用的最大 QoS 级别。
   required: false
   type: integer
   default: 0
 retain:
-  description: Defines if published messages should have the retain flag set.
+  description: 定义发布的消息是否应设置保留（retain）标志。
   required: false
   type: boolean
   default: false
 swing_horizontal_mode_command_template:
-  description: A template to render the value sent to the `swing_horizontal_mode_command_topic` with.
+  description: 用于渲染发送到 `swing_horizontal_mode_command_topic` 的值的模板。
   required: false
   type: template
 swing_horizontal_mode_command_topic:
-  description: The MQTT topic to publish commands to change the swing horizontal mode.
+  description: 用于发布更改水平摆动模式命令的 MQTT 主题。
   required: false
   type: string
 swing_horizontal_mode_state_template:
-  description: A template to render the value received on the `swing_horizontal_mode_state_topic` with.
+  description: 用于渲染在 `swing_horizontal_mode_state_topic` 上接收到的值的模板。
   required: false
   type: template
 swing_horizontal_mode_state_topic:
-  description: The MQTT topic to subscribe for changes of the HVAC swing horizontal mode. If this is not set, the swing horizontal mode works in optimistic mode (see below).
+  description: 用于订阅 HVAC 水平摆动模式变化的 MQTT 主题。如果未设置此项，水平摆动模式将以乐观模式工作（见下文）。
   required: false
   type: string
 swing_horizontal_modes:
-  description: A list of supported swing horizontal modes.
+  description: 支持的水平摆动模式列表。
   required: false
   default: ['on', 'off']
-  type: list  
+  type: list
 swing_mode_command_template:
-  description: A template to render the value sent to the `swing_mode_command_topic` with.
+  description: 用于渲染发送到 `swing_mode_command_topic` 的值的模板。
   required: false
   type: template
 swing_mode_command_topic:
-  description: The MQTT topic to publish commands to change the swing mode.
+  description: 用于发布更改摆动模式命令的 MQTT 主题。
   required: false
   type: string
 swing_mode_state_template:
-  description: A template to render the value received on the `swing_mode_state_topic` with.
+  description: 用于渲染在 `swing_mode_state_topic` 上接收到的值的模板。
   required: false
   type: template
 swing_mode_state_topic:
-  description: The MQTT topic to subscribe for changes of the HVAC swing mode. If this is not set, the swing mode works in optimistic mode (see below).
+  description: 用于订阅 HVAC 摆动模式变化的 MQTT 主题。如果未设置此项，摆动模式将以乐观模式工作（见下文）。
   required: false
   type: string
 swing_modes:
-  description: A list of supported swing modes.
+  description: 支持的摆动模式列表。
   required: false
   default: ['on', 'off']
   type: list
 target_humidity_command_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to generate the payload to send to `target_humidity_command_topic`.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于生成发送到 `target_humidity_command_topic` 的负载。
   required: false
   type: template
 target_humidity_command_topic:
-  description: The MQTT topic to publish commands to change the target humidity.
+  description: 用于发布更改目标湿度命令的 MQTT 主题。
   required: false
   type: string
 target_humidity_state_topic:
-  description: The MQTT topic subscribed to receive the target humidity. If this is not set, the target humidity works in optimistic mode (see below). A `"None"` value received will reset the target humidity. Empty values (`'''`) will be ignored.
+  description: 用于订阅以接收目标湿度的 MQTT 主题。如果未设置此项，目标湿度将以乐观模式工作（见下文）。接收到 `"None"` 值将重置目标湿度。空值（`'''`）将被忽略。
   required: false
   type: string
 target_humidity_state_template:
-  description: Defines a [template](/docs/templating/where-to-use/#mqtt) to extract a value for the climate `target_humidity` state.
+  description: 定义一个[模板](/docs/templating/where-to-use/#mqtt)，用于为气候 `target_humidity` 状态提取值。
   required: false
   type: template
 temperature_command_template:
-  description: A template to render the value sent to the `temperature_command_topic` with.
+  description: 用于渲染发送到 `temperature_command_topic` 的值的模板。
   required: false
   type: template
 temperature_command_topic:
-  description: The MQTT topic to publish commands to change the target temperature.
+  description: 用于发布更改目标温度命令的 MQTT 主题。
   required: false
   type: string
 temperature_high_command_template:
-  description: A template to render the value sent to the `temperature_high_command_topic` with.
+  description: 用于渲染发送到 `temperature_high_command_topic` 的值的模板。
   required: false
   type: template
 temperature_high_command_topic:
-  description: The MQTT topic to publish commands to change the upper target temperature.
+  description: 用于发布更改上限目标温度命令的 MQTT 主题。
   required: false
   type: string
 temperature_high_state_template:
-  description: A template to render the value received on the `temperature_high_state_topic` with. A `"None"` value received will reset the upper temperature setpoint. Empty values (`""'`) will be ignored.
+  description: 用于渲染在 `temperature_high_state_topic` 上接收到的值的模板。接收到 `"None"` 值将重置上限温度设定点。空值（`""'`）将被忽略。
   required: false
   type: template
 temperature_high_state_topic:
-  description: The MQTT topic to subscribe for changes in the upper target temperature. If this is not set, the upper target temperature works in optimistic mode (see below).
+  description: 用于订阅上限目标温度变化的 MQTT 主题。如果未设置此项，上限目标温度将以乐观模式工作（见下文）。
   required: false
   type: string
 temperature_low_command_template:
-  description: A template to render the value sent to the `temperature_low_command_topic` with.
+  description: 用于渲染发送到 `temperature_low_command_topic` 的值的模板。
   required: false
   type: template
 temperature_low_command_topic:
-  description: The MQTT topic to publish commands to change the lower target temperature.
+  description: 用于发布更改下限目标温度命令的 MQTT 主题。
   required: false
   type: string
 temperature_low_state_template:
-  description: A template to render the value received on the `temperature_low_state_topic` with. A `"None"` value received will reset the lower temperature setpoint. Empty values (`""`) will be ignored.
+  description: 用于渲染在 `temperature_low_state_topic` 上接收到的值的模板。接收到 `"None"` 值将重置下限温度设定点。空值（`""`）将被忽略。
   required: false
   type: template
 temperature_low_state_topic:
-  description: The MQTT topic to subscribe for changes in the lower target temperature. If this is not set, the lower target temperature works in optimistic mode (see below).
+  description: 用于订阅下限目标温度变化的 MQTT 主题。如果未设置此项，下限目标温度将以乐观模式工作（见下文）。
   required: false
   type: string
 temperature_state_template:
-  description: A template to render the value received on the `temperature_state_topic` with.
+  description: 用于渲染在 `temperature_state_topic` 上接收到的值的模板。
   required: false
   type: template
 temperature_state_topic:
-  description: The MQTT topic to subscribe for changes in the target temperature. If this is not set, the target temperature works in optimistic mode (see below). A `"None"` value received will reset the temperature set point. Empty values (`'''`) will be ignored.
+  description: 用于订阅目标温度变化的 MQTT 主题。如果未设置此项，目标温度将以乐观模式工作（见下文）。接收到 `"None"` 值将重置温度设定点。空值（`'''`）将被忽略。
   required: false
   type: string
 temperature_unit:
-  description: Defines the temperature unit of the device, `C` or `F`. If this is not set, the temperature unit is set to the system temperature unit.
+  description: 定义设备的温度单位，`C` 或 `F`。如果未设置此项，温度单位将设置为系统温度单位。
   required: false
   type: string
 temp_step:
-  description: Step size for temperature set point.
+  description: 温度设定点的步长。
   type: float
   required: false
   default: 1
 unique_id:
-   description: An ID that uniquely identifies this HVAC device. If two HVAC devices have the same unique ID, Home Assistant will raise an exception. Required when used with device-based discovery.
+   description: 唯一标识此 HVAC 设备的 ID。如果两个 HVAC 设备具有相同的唯一 ID，Home Assistant 将引发异常。与基于设备的发现一起使用时为必需项。
    required: false
    type: string
 value_template:
-  description: Default template to render the payloads on *all* `*_state_topic`s with.
+  description: 用于渲染 *所有* `*_state_topic` 上负载的默认模板。
   type: template
   required: false
 visible_by_default:
-  description: Control whether this entity is visible by default. When set to false, the entity is hidden and does not appear on dashboards until you manually make it visible in its settings.
+  description: 控制此实体是否默认可见。设置为 false 时，实体将被隐藏，不会出现在仪表盘上，直到您在其设置中手动将其设为可见。
   required: false
   type: boolean
   default: true
 {% endconfiguration %}
 
-## Optimistic mode
+## 乐观模式
 
-If a property works in *optimistic mode* (when the corresponding state topic is not set), Home Assistant will assume that any state changes published to the command topics did work and change the internal state of the entity immediately after publishing to the command topic. If it does not work in optimistic mode, the internal state of the entity is only updated when the requested update is confirmed by the device through the state topic. You can enforce optimistic mode by setting the `optimistic` option to `true`. When set, the internal state will always be updated, even when a state topic is defined.
+如果某个属性以*乐观模式*工作（即未设置相应的状态主题），Home Assistant 将假定发布到命令主题的任何状态更改都已生效，并在发布到命令主题后立即更改实体的内部状态。如果它不以乐观模式工作，则只有在设备通过状态主题确认所请求的更新后，实体的内部状态才会更新。您可以通过将 `optimistic` 选项设置为 `true` 来强制启用乐观模式。设置后，即使定义了状态主题，内部状态也始终会更新。
 
-## Using templates
+## 使用模板
 
-For all `*_state_topic`s, a template can be specified that will be used to render the incoming payloads on these topics. Also, a default template that applies to all state topics can be specified as `value_template`. This can be useful if the payloads you receive are, for example, in JSON format. Since in JSON, a quoted string (for example, `"foo"`) is just a string, this can also be used for unquoting.
+对于所有 `*_state_topic`，可以指定一个模板，用于渲染这些主题上接收到的传入负载。此外，还可以将适用于所有状态主题的默认模板指定为 `value_template`。如果您接收到的负载是例如 JSON 格式，这会很有用。由于在 JSON 中，带引号的字符串（例如 `"foo"`）只是一个字符串，因此这也可用于去除引号。
 
-Say you receive the operation mode `"auto"` via your `mode_state_topic`, but the mode is actually called just `auto`, here's what you could do:
+假设您通过 `mode_state_topic` 接收到运行模式 `"auto"`，但该模式实际上只叫 `auto`，您可以这样做：
 
 
 ```yaml
@@ -436,13 +436,13 @@ mqtt:
 ```
 
 
-This will parse the incoming `"auto"` as JSON, resulting in `auto`. Obviously, in this case you could also just set `value_template: "{{ value_json }}"`.
+这会将传入的 `"auto"` 解析为 JSON，结果为 `auto`。显然，在这种情况下，您也可以直接设置 `value_template: "{{ value_json }}"`。
 
-Similarly for `*_command_topic`s, a template can be specified to render the outgoing payloads on these topics.
+同样，对于 `*_command_topic`，也可以指定一个模板来渲染这些主题上的传出负载。
 
-## Example
+## 示例
 
-A full configuration example looks like the one below.
+完整的配置示例如下所示。
 
 
 ```yaml
@@ -478,4 +478,3 @@ mqtt:
       swing_mode_command_topic: "study/ac/swing/set"
       precision: 1.0
 ```
-

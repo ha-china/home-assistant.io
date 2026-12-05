@@ -1,42 +1,42 @@
 ---
-title: "Print IM All-Link database"
+title: "打印 IM All-Link 数据库"
 action: insteon.print_im_all_link_database
 domain: insteon
-description: "Prints the All-Link database for the Insteon Modem."
+description: "打印 Insteon 调制解调器的 All-Link 数据库。"
 related_actions:
   - insteon.load_all_link_database
   - insteon.print_all_link_database
 ---
 
-The **Insteon: Print IM All-Link database** action prints the All-Link database (ALDB) for the Insteon Modem (IM) to the Home Assistant log.
+**Insteon: 打印 IM All-Link 数据库** 动作会将 Insteon 调制解调器（IM）的 All-Link 数据库（ALDB）打印到 Home Assistant 日志中。
 
-This is useful when you want to review which links the modem itself has stored, for example to troubleshoot how your Insteon network is set up.
+当你想要查看调制解调器本身存储了哪些链接时，这会很有用，例如排查你的 Insteon 网络是如何设置的。
 
 {% include actions/ui_header.md %}
 
-To print the modem All-Link database from an automation or a script:
+要从自动化或脚本中打印调制解调器 All-Link 数据库：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Insteon: Print IM All-Link database**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Insteon: 打印 IM All-Link 数据库**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-This action has no additional options.
+此动作没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `insteon.print_im_all_link_database`. A basic example looks like this:
+在 YAML 中，将此动作称为 `insteon.print_im_all_link_database`。一个基本示例如下所示：
 
 {% example %}
 action: |
   action: insteon.print_im_all_link_database
 {% endexample %}
 
-This prints the modem All-Link database to the log.
+这会将调制解调器 All-Link 数据库打印到日志中。
 
 {% include actions/try_it.md %}
 

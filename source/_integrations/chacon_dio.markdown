@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate your Chacon Dio devices within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Chacon Dio 设备的说明。
 ha_release: 2024.8
 ha_domain: chacon_dio
 ---
 
-[Chacon Dio devices](https://chacon.com/) are connected home devices that can be controlled via RF 433 MHz or Wi-Fi.
-This {% term integration %} gives you access to the Wi-Fi connection so that Home Assistant can list your Chacon Dio devices and interact with them in real time, the same way the vendor's smartphone application does.
+[Chacon Dio 设备](https://chacon.com/) 是可通过 RF 433 MHz 或 Wi-Fi 控制的联网家居设备。
+此{% term integration %}让你能够使用 Wi-Fi 连接，使 Home Assistant 可以列出你的 Chacon Dio 设备并与其实时交互，方式与厂商的智能手机应用程序相同。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
 - [Cover](#cover)
 - [Switch](#switch)
 
-## Prerequisites
+## 先决条件
 
-You will need to use the standalone app for this device to register a username and password.
+你需要使用此设备的独立应用程序来注册用户名和密码。
 
 - [Google](https://play.google.com/store/apps/details?id=com.chacon.dioone)
 - [Apple](https://apps.apple.com/app/id1493503504)
@@ -23,24 +23,24 @@ You will need to use the standalone app for this device to register a username a
 
 ## Cover
 
-The cover platform integrates Chacon Dio devices to manage covers (like the REV-SHUTTER model) into Home Assistant, enabling control of the following:
+Cover 平台将 Chacon Dio 设备集成到 Home Assistant 中，以管理 Cover（例如 REV-SHUTTER 型号），从而可以控制以下内容：
 
-- get the **state** of the cover (connected or not, position and current movement)
-- **Open/close/stop** the cover
-- **Set position** of the cover (0-100%)
+- 获取 Cover 的**状态**（是否已连接、位置和当前运动状态）
+- **打开/关闭/停止** Cover
+- **设置 Cover 的位置**（0-100%）
 
 ## Switch
 
-The switch platform integrates Chacon Dio devices to manage switches (like the REV-SWITCH model) into Home Assistant, enabling control of the following:
+Switch 平台将 Chacon Dio 设备集成到 Home Assistant 中，以管理 Switch（例如 REV-SWITCH 型号），从而可以控制以下内容：
 
-- get the **state** of the switch (connected or not and on/off state)
-- **Turn on/off** the switch
+- 获取 Switch 的**状态**（是否已连接以及开/关状态）
+- **打开/关闭** Switch
 
-## Actions
+## 动作
 
-In rare cases, such as  Wi-Fi interruptions, you may need to manually update the state of your devices. You can use the `homeassistant.update_entity` action to refresh the device state manually.
+在极少数情况下，例如 Wi-Fi 中断时，你可能需要手动更新设备的状态。你可以使用 `homeassistant.update_entity` 动作来手动刷新设备状态。
 
-## Tips
+## 提示
 
-You can use the [group integration](/integrations/group) to group entities as the application proposes (for example covers of the first floor).
-You can use any Cover card to have a specific display of the covers.
+你可以使用 [group 集成](/integrations/group) 将实体分组，正如应用程序所建议的那样（例如一楼的 Cover）。
+你可以使用任何 Cover 卡片来以特定方式显示 Cover。

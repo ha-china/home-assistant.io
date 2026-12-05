@@ -1,96 +1,96 @@
 ---
-description: Instructions on how to integrate a Sony Bravia TV into Home Assistant.
+description: 有关如何将 Sony Bravia TV 集成到 Home Assistant 的说明。
 ha_release: 0.23
 ha_domain: braviatv
 ---
 
-The **Sony Bravia TV** {% term integration %} allows you to control a [Sony Bravia TV](https://www.sony.com/) from Home Assistant. You can turn the TV on and off, change the volume and the input source, open apps, switch TV channels, and send remote control commands, for example from a dashboard or an {% term automation %}.
+**Sony Bravia TV** {% term integration %} 集成允许您从 Home Assistant 控制 [Sony Bravia TV](https://www.sony.com/)。您可以打开和关闭电视、调节音量、切换输入源、打开应用、切换电视频道，以及发送遥控器命令，例如从仪表盘或 {% term automation %} 自动化中进行操作。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
-- Almost all [Sony Bravia TV models from 2013 and newer](https://info.tvsideview.sony.net/en_ww/home_device.html#bravia)
+- 几乎所有 [2013 年及更新的 Sony Bravia TV 型号](https://info.tvsideview.sony.net/en_ww/home_device.html#bravia)
 
-## Unsupported devices
+## 不支持的设备
 
-The following devices are not supported by the integration:
+以下设备不受该集成支持：
 
-- Sony Bravia TV models older than 2013. You can control these TVs with the [HDMI-CEC](/integrations/hdmi_cec/), [Broadlink](/integrations/broadlink/), or [Kodi](/integrations/kodi/) integrations instead.
+- 2013 年之前的 Sony Bravia TV 型号。您可以改用 [HDMI-CEC](/integrations/hdmi_cec/)、[Broadlink](/integrations/broadlink/) 或 [Kodi](/integrations/kodi/) 集成来控制这些电视。
 
-## Prerequisites
+## 前提条件
 
-The integration connects to your TV over your local network. Before you add the integration, allow remote control on the TV and choose how Home Assistant authenticates with it.
+该集成通过您的本地网络连接到电视。在添加集成之前，请在电视上允许远程控制，并选择 Home Assistant 的身份验证方式。
 
-1. Turn on your TV and connect it to the same network as Home Assistant.
-2. On your TV, go to **Settings** > **Network** > **Remote device settings** and enable **Control remotely**.
-3. Choose one of the two authentication methods:
-   - **Pre-shared key (PSK)**: A secret key that you define on your TV. This method is recommended because it is more reliable and stable. To set it up, go to **Settings** > **Network** > **Home Network Setup** > **IP Control**, set **Authentication** to **Normal and Pre-Shared Key** or **Pre-Shared Key**, and enter a key of your choice.
-   - **PIN code**: The TV shows a PIN code on the screen during setup. This method does not require additional settings on the TV.
+1. 打开电视，并将其连接到与 Home Assistant 相同的网络。
+2. 在电视上，进入 **Settings** > **Network** > **Remote device settings**，并启用 **Control remotely**。
+3. 选择以下两种身份验证方式之一：
+   - **Pre-shared key (PSK)**（预共享密钥）：您在电视上定义的密钥。推荐使用此方式，因为它更可靠、更稳定。要进行设置，请进入 **Settings** > **Network** > **Home Network Setup** > **IP Control**，将 **Authentication** 设置为 **Normal and Pre-Shared Key** 或 **Pre-Shared Key**，然后输入您选择的密钥。
+   - **PIN code**（PIN 码）：在设置过程中，电视会在屏幕上显示 PIN 码。此方式无需在电视上进行额外设置。
 
-Menu titles may differ slightly between models. If needed, refer to your model's [manual](https://www.sony.com/electronics/support/manuals). For more information about the authentication methods, see [IP Control Authentication](https://pro-bravia.sony.net/develop/integrate/ip-control/index.html#ip-control-authentication) in the Sony documentation.
+菜单标题可能因型号而略有不同。如有需要，请参阅您型号的[用户手册](https://www.sony.com/electronics/support/manuals)。有关身份验证方式的更多信息，请参阅 Sony 文档中的 [IP Control Authentication](https://pro-bravia.sony.net/develop/integrate/ip-control/index.html#ip-control-authentication)。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of your TV. For example, `192.168.1.100`."
+    description: "电视的主机名或 IP 地址。例如，`192.168.1.100`。"
 Use PSK authentication:
-    description: "Enable this option to authenticate with a pre-shared key (PSK) instead of a PIN code."
+    description: "启用此选项以使用预共享密钥（PSK）而非 PIN 码进行身份验证。"
 Use SSL connection:
-    description: "Enable this option only if your TV supports an SSL connection."
+    description: "仅当您的电视支持 SSL 连接时才启用此选项。"
 PIN code:
-    description: "The PIN code shown on your TV. Home Assistant only asks for it when you use PIN code authentication. If the TV does not show a PIN code, refer to [Troubleshooting](#troubleshooting)."
+    description: "电视上显示的 PIN 码。仅当您使用 PIN 码身份验证时，Home Assistant 才会要求输入。如果电视未显示 PIN 码，请参阅[故障排除](#troubleshooting)。"
 PSK:
-    description: "The pre-shared key that you defined on your TV. Home Assistant only asks for it when you use PSK authentication."
+    description: "您在电视上定义的预共享密钥。仅当您使用 PSK 身份验证时，Home Assistant 才会要求输入。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Sony Bravia TV** integration provides the following entities.
+**Sony Bravia TV** 集成提供以下实体。
 
-### Media player
+### 媒体播放器
 
-The media player {% term entity %} shows whether the TV is on or off, the current input source, the volume level, and the TV channel that is currently playing. You can use it to:
+媒体播放器 {% term entity %} 实体显示电视是开启还是关闭、当前输入源、音量级别以及正在播放的电视频道。您可以用它来：
 
-- Turn the TV on and off.
-- Set the volume, change it step by step, and mute or unmute the TV.
-- Select the input source, such as an HDMI input.
-- Play, pause, and stop playback.
-- Go to the next or previous track. When you watch TV, this switches to the next or previous channel.
-- Open an app or switch to a TV channel. For details, refer to [Opening apps and channels in automations](#opening-apps-and-channels-in-automations).
-- Browse the installed apps and TV channels. For details, refer to [Media browser](#media-browser).
+- 打开和关闭电视。
+- 设置音量、逐步调节音量，以及静音或取消静音。
+- 选择输入源，例如 HDMI 输入。
+- 播放、暂停和停止播放。
+- 跳到下一个或上一个曲目。观看电视时，这会切换到下一个或上一个频道。
+- 打开应用或切换到电视频道。详情请参阅[在自动化中打开应用和频道](#opening-apps-and-channels-in-automations)。
+- 浏览已安装的应用和电视频道。详情请参阅[媒体浏览器](#media-browser)。
 
-#### Media browser
+#### 媒体浏览器
 
-Using the media browser, you can view a list of all installed applications and TV channels and launch them. You can access the media browser from the **Media** section in the Home Assistant side menu or by selecting the **Browse media** button on the media player card.
+使用媒体浏览器，您可以查看所有已安装应用和电视频道的列表并启动它们。您可以从 Home Assistant 侧边菜单的 **Media** 部分访问媒体浏览器，或通过媒体播放器卡片上的 **Browse media** 按钮访问。
 
-#### Opening apps and channels in automations
+#### 在自动化中打开应用和频道
 
-To open an app or switch to a TV channel from an automation or a script, use the [**Play specified media**](/actions/media_player.play_media/) action and select your Bravia TV media player as the target.
+要从自动化或脚本中打开应用或切换到电视频道，请使用 [**Play specified media**](/actions/media_player.play_media/) 动作，并选择您的 Bravia TV 媒体播放器作为目标。
 
-The TV selects the best matching application or channel according to the media content ID. Matches can use a channel number, exact app or channel name, part of an app or channel name, or a URI string.
+电视会根据媒体内容 ID 选择最匹配的应用或频道。匹配可以使用频道号、精确的应用或频道名称、应用或频道名称的一部分，或 URI 字符串。
 
-### Remote
+### 遥控器
 
-The remote {% term entity %} lets you turn the TV on and off and send remote control commands to it, like pressing the buttons on the TV remote. Use the [**Send remote command**](/actions/remote.send_command/) action to send commands.
+遥控器 {% term entity %} 实体让您可以打开和关闭电视，并向其发送遥控器命令，就像按下电视遥控器上的按钮一样。使用 [**Send remote command**](/actions/remote.send_command/) 动作来发送命令。
 
-#### Sending a remote command from an automation
+#### 从自动化发送遥控器命令
 
-To send a Bravia remote command from an automation or a script:
+要从自动化或脚本发送 Bravia 遥控器命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target**, select the Bravia TV remote.
-6. From the actions shown for that target, select **Send remote command**.
-7. Enter the command to send.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下，选择 Bravia TV 遥控器。
+6. 从该目标显示的动作中，选择 **Send remote command**。
+7. 输入要发送的命令。
+8. 选择 **Save**。
 
-The available commands depend on your TV model. To see the commands your TV supports, send an unsupported command, such as `Test`, and then check {% my logs title="**Settings** > **System** > **Logs**" %}. The log message lists all available commands. You can also find them in the {% term diagnostics %} data, which you can download from the device page under {% my integration domain="braviatv" title="**Settings** > **Devices & services** > **Sony Bravia TV**" %}.
+可用命令取决于您的电视型号。要查看您的电视支持哪些命令，可以发送一个不受支持的命令（例如 `Test`），然后查看 {% my logs title="**Settings** > **System** > **Logs**" %}。日志消息会列出所有可用命令。您也可以在 {% term diagnostics %} 诊断数据中找到它们，可从设备页面的 {% my integration domain="braviatv" title="**Settings** > **Devices & services** > **Sony Bravia TV**" %} 下载。
 
-Some commonly used commands are:
+一些常用命令包括：
 
 - Up
 - Down
@@ -115,22 +115,22 @@ Some commonly used commands are:
 - Num8
 - Num9
 
-### Buttons
+### 按钮
 
 - **Restart**
-  - **Description**: Restarts the TV.
+  - **Description**：重启电视。
 - **Terminate apps**
-  - **Description**: Closes all applications that are running on the TV.
+  - **Description**：关闭电视上正在运行的所有应用。
 
-## Using with Google Cast
+## 与 Google Cast 一起使用
 
-The **Sony Bravia TV** {% term integration %} provides information about the power status of the device, current source, and volume. It gives you the ability to control playback, run applications, and send remote control commands. Due to limitations of the Bravia REST API, it does not provide information about the currently playing content in applications (app name, media title, duration, play/pause state, and more). In turn, the [Google Cast](/integrations/cast/) integration does not provide reliable information about the power status of the device (for example, on Home Screen) and does not allow you to control playback in Android apps without [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) support. However, it can display full information about the content being played in supported apps.
+**Sony Bravia TV** {% term integration %} 集成提供设备的电源状态、当前输入源和音量信息。它使您能够控制播放、运行应用以及发送遥控器命令。由于 Bravia REST API 的限制，它不提供应用中当前播放内容的信息（应用名称、媒体标题、时长、播放/暂停状态等）。反过来，[Google Cast](/integrations/cast/) 集成不提供设备电源状态的可靠信息（例如在主屏幕上），并且无法控制不支持 [MediaSession](https://developer.android.com/reference/android/media/session/MediaSession) 的 Android 应用中的播放。不过，它可以显示受支持应用中正在播放内容的完整信息。
 
-If your TV runs on Android or Google TV, you can use the Google Cast integration together with the Sony Bravia TV integration. For convenience, you can combine the two media players into one using the [Universal Media Player](/integrations/universal/) integration. The universal media player automatically selects the appropriate active media player entity.
+如果您的电视运行 Android 或 Google TV，您可以将 Google Cast 集成与 Sony Bravia TV 集成一起使用。为方便起见，您可以使用 [Universal Media Player](/integrations/universal/) 集成将两个媒体播放器合并为一个。通用媒体播放器会自动选择合适的活动媒体播放器实体。
 
 {% details "Example YAML configuration" %}
 
-Replace `media_player.sony_tv_native` with your Sony Bravia TV integration media player {% term entity %} ID. Replace `media_player.sony_tv_cast` with your Google Cast integration media player {% term entity %} ID.
+将 `media_player.sony_tv_native` 替换为您的 Sony Bravia TV 集成媒体播放器 {% term entity %} ID。将 `media_player.sony_tv_cast` 替换为您的 Google Cast 集成媒体播放器 {% term entity %} ID。
 
 ```yaml
 media_player:
@@ -187,21 +187,21 @@ media_player:
 
 {% enddetails %}
 
-## Sony Bravia TV automation examples
+## Sony Bravia TV 自动化示例
 
-These examples show how to open apps, switch channels, and send remote commands from automations.
+这些示例展示了如何从自动化中打开应用、切换频道以及发送遥控器命令。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: open YouTube at a set time
+### 自动化：在设定时间打开 YouTube
 
-This automation opens the YouTube app on the Bravia TV every evening.
+此自动化每天晚上在 Bravia TV 上打开 YouTube 应用。
 
-- **Trigger**: Time: 19:00
-- **Action**: Play specified media
-  - **Target**: Bravia TV media player
-  - **Media content ID**: `YouTube`
-  - **Media content type**: `app`
+- **Trigger**：Time：19:00
+- **Action**：Play specified media
+  - **Target**：Bravia TV 媒体播放器
+  - **Media content ID**：`YouTube`
+  - **Media content type**：`app`
 
 {% details "YAML example for opening YouTube at a set time" %}
 
@@ -222,16 +222,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: switch to a TV channel in the morning
+### 自动化：在早上切换到电视频道
 
-This automation switches the Bravia TV to channel 11 on weekday mornings.
+此自动化在工作日早上将 Bravia TV 切换到频道 11。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Time: Monday through Friday
-- **Action**: Play specified media
-  - **Target**: Bravia TV media player
-  - **Media content ID**: `11`
-  - **Media content type**: `channel`
+- **Trigger**：Time：07:00
+- **Condition**：Time：周一至周五
+- **Action**：Play specified media
+  - **Target**：Bravia TV 媒体播放器
+  - **Media content ID**：`11`
+  - **Media content type**：`channel`
 
 {% details "YAML example for switching to a TV channel in the morning" %}
 
@@ -260,19 +260,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: move down in the TV menu after opening the home screen
+### 自动化：打开主屏幕后在电视菜单中向下移动
 
-This automation opens the Bravia TV home screen, waits briefly, and then sends the `Down` command.
+此自动化打开 Bravia TV 主屏幕，稍作等待，然后发送 `Down` 命令。
 
-- **Trigger**: Time: 20:00
-- **Action**: Send remote command
-  - **Target**: Bravia TV remote
-  - **Command**: `Home`
-- **Action**: Wait for time to pass (delay)
-  - **Duration**: `00:00:02`
-- **Action**: Send remote command
-  - **Target**: Bravia TV remote
-  - **Command**: `Down`
+- **Trigger**：Time：20:00
+- **Action**：Send remote command
+  - **Target**：Bravia TV 遥控器
+  - **Command**：`Home`
+- **Action**：Wait for time to pass（延迟）
+  - **Duration**：`00:00:02`
+- **Action**：Send remote command
+  - **Target**：Bravia TV 遥控器
+  - **Command**：`Down`
 
 {% details "YAML example for moving down in the TV menu after opening the home screen" %}
 
@@ -298,57 +298,57 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Sony Bravia TV** integration {% term polling polls %} the TV over your local network. When the TV is on, the integration polls it every 10 seconds. When the TV is in standby, the integration polls it every 2 minutes. The integration also refreshes the data when the TV announces itself on the network, for example right after you turn it on.
+**Sony Bravia TV** 集成通过本地网络 {% term polling 轮询 %} 电视。当电视开启时，集成每 10 秒轮询一次。当电视处于待机状态时，集成每 2 分钟轮询一次。当电视在网络上宣告自身时（例如在您刚打开电视后），集成也会刷新数据。
 
-## Known limitations
+## 已知限制
 
-- The Bravia REST API does not provide information about the content playing in apps, such as the app name, media title, duration, or play/pause state. While an app is running, the media player shows **Smart TV** as the media title. To get this information, use the integration together with [Google Cast](#using-with-google-cast).
-- The available remote commands depend on your TV model.
-- Because the integration polls the TV, the TV keeps its network interface active while in standby. This can increase the standby power consumption of the TV to about 15 W. Some applications installed on the TV cause the same behavior. If this matters to you, you can disable polling in the **System options** of the integration and [define a custom polling interval](/common-tasks/general/#defining-a-custom-polling-interval) with an automation. The TV state then only updates when that automation runs.
+- Bravia REST API 不提供应用中正在播放内容的信息，例如应用名称、媒体标题、时长或播放/暂停状态。当应用运行时，媒体播放器会显示 **Smart TV** 作为媒体标题。要获取这些信息，请将该集成与 [Google Cast](#using-with-google-cast) 一起使用。
+- 可用的遥控器命令取决于您的电视型号。
+- 由于集成会轮询电视，电视在待机时会保持其网络接口处于活动状态。这可能使电视的待机功耗增加到约 15 W。电视上安装的某些应用也会导致相同的行为。如果这对您很重要，您可以在集成的 **System options** 中禁用轮询，并使用自动化[定义自定义轮询间隔](/common-tasks/general/#defining-a-custom-polling-interval)。这样，电视状态只会在该自动化运行时更新。
 
-## Troubleshooting
+## 故障排除
 
 {% details "The TV does not show a PIN code" %}
 
-### Symptom: The TV does not show a PIN code during setup
+### 症状：设置过程中电视不显示 PIN 码
 
-When you set up the integration with PIN code authentication, the TV does not show a PIN code on the screen.
+当您使用 PIN 码身份验证设置集成时，电视不会在屏幕上显示 PIN 码。
 
-#### Description
+#### 描述
 
-The TV only generates a new PIN code for a device it does not know yet. If you have previously set up this TV with any Home Assistant instance using a PIN code, the TV still has that registration and does not show a new PIN code.
+电视只会为它尚不认识的设备生成新的 PIN 码。如果您之前曾使用 PIN 码将此电视与任何 Home Assistant 实例配对，电视仍保留该注册信息，因此不会显示新的 PIN 码。
 
-#### Resolution
+#### 解决方法
 
-1. On your TV, go to **Settings** > **Network** > **Remote device settings** > **Deregister remote device** and remove the Home Assistant registration. Menu titles may differ slightly between models. If needed, refer to your model's [manual](https://www.sony.com/electronics/support/manuals).
-2. Set up the integration again. The TV now shows a new PIN code.
+1. 在电视上，进入 **Settings** > **Network** > **Remote device settings** > **Deregister remote device**，并移除 Home Assistant 的注册。菜单标题可能因型号而略有不同。如有需要，请参阅您型号的[用户手册](https://www.sony.com/electronics/support/manuals)。
+2. 重新设置集成。电视现在会显示新的 PIN 码。
 
 {% enddetails %}
 
 {% details "The integration logs errors and does not respond to commands" %}
 
-### Symptom: The integration shows errors in the logs and does not respond to commands
+### 症状：集成在日志中显示错误且不响应命令
 
-From time to time, the TV does not respond to commands from Home Assistant, and {% my logs title="**Settings** > **System** > **Logs**" %} contains messages that end with "the Bravia API service is reloading" or "the Bravia API service is stuck".
+有时，电视不响应来自 Home Assistant 的命令，并且 {% my logs title="**Settings** > **System** > **Logs**" %} 中包含以 "the Bravia API service is reloading" 或 "the Bravia API service is stuck" 结尾的消息。
 
-#### Description
+#### 描述
 
-The system service on the TV that provides the Sony Bravia REST API, called **WebApiCore**, may restart spontaneously or freeze. This happens especially when the TV has not been restarted for a long time or when a demanding application is running. Android TV may also stop the service when the TV runs out of memory. While the service restarts, which takes about 30 seconds, the API is unavailable, and any interaction with the integration results in an error in the logs.
+电视上提供 Sony Bravia REST API 的系统服务（称为 **WebApiCore**）可能会自发重启或冻结。这种情况尤其发生在电视长时间未重启或正在运行高负载应用时。当电视内存不足时，Android TV 也可能停止该服务。在服务重启期间（大约需要 30 秒），API 不可用，与集成的任何交互都会在日志中产生错误。
 
-#### Resolution
+#### 解决方法
 
-1. Restart your TV completely. Hold down the **Power** button on the remote control and select **Restart**.
-2. To prevent the problem, restart your TV regularly. You can also create an {% term automation %} that restarts the TV automatically, for example every night while the TV is turned off, using the **Restart** button of the integration.
-3. If the problem occurs very often, reset the **WebApiCore** service. On your TV, go to **Settings** > **Apps** > **See all apps**, select **WebApiCore**, and then select **Clear data**.
+1. 完全重启您的电视。按住遥控器上的 **Power** 按钮，然后选择 **Restart**。
+2. 为防止此问题，请定期重启电视。您还可以创建一个 {% term automation %} 自动化，使用集成的 **Restart** 按钮自动重启电视，例如每晚在电视关闭时执行。
+3. 如果问题频繁出现，请重置 **WebApiCore** 服务。在电视上，进入 **Settings** > **Apps** > **See all apps**，选择 **WebApiCore**，然后选择 **Clear data**。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-If you set up the integration with PIN code authentication, Home Assistant stays registered on your TV after you remove the integration. To remove the registration, on your TV, go to **Settings** > **Network** > **Remote device settings** > **Deregister remote device** and remove the Home Assistant entry. If you set up the integration with a pre-shared key (PSK), there is nothing else to clean up on the TV.
+如果您使用 PIN 码身份验证设置了集成，移除集成后 Home Assistant 仍会保留在电视上的注册。要移除注册，请在电视上进入 **Settings** > **Network** > **Remote device settings** > **Deregister remote device**，并移除 Home Assistant 条目。如果您使用预共享密钥（PSK）设置了集成，则电视上无需进行其他清理。

@@ -1,8 +1,8 @@
 ---
-title: "Turn on humidifier"
+title: "打开加湿器"
 action: humidifier.turn_on
 domain: humidifier
-description: "Turns on a humidifier."
+description: "打开加湿器。"
 related_actions:
   - humidifier.turn_off
   - humidifier.toggle
@@ -10,27 +10,27 @@ related_actions:
   - humidifier.set_humidity
 ---
 
-Use this action to turn on a humidifier, dehumidifier, or hygrostat, for example to start adding humidity to a room.
+使用此动作可以打开加湿器、除湿机或恒湿器（hygrostat），例如开始为房间增加湿度。
 
 {% include actions/ui_header.md %}
 
-To turn on a humidifier from an automation or a script:
+要从自动化或脚本中打开加湿器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to turn on.
-6. From the actions shown for that target, select **Turn on humidifier**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要打开的加湿器。
+6. 在该目标显示的动作中，选择 **打开加湿器**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `humidifier.turn_on`. A basic example looks like this:
+在 YAML 中，此动作写作 `humidifier.turn_on`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,31 +39,31 @@ action: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This turns on `humidifier.bedroom`.
+这会打开 `humidifier.bedroom`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解
 
-- This action only works with humidifier entities.
+- 此动作仅适用于加湿器实体。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn on a humidifier in the morning
+### 自动化：在早晨打开加湿器
 
-Turn on a humidifier at a set time, for example to start adding humidity before you wake up.
+在设定的时间打开加湿器，例如在您醒来之前开始为房间增加湿度。
 
-- **Trigger**: Time: 07:00
-- **Action**: Turn on humidifier
-  - **Target**: Bedroom humidifier
+- **触发器**：时间：07:00
+- **动作**：打开加湿器
+  - **目标**：卧室加湿器
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

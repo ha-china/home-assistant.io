@@ -1,179 +1,171 @@
 ---
-description: Instructions on how-to set up binary sensors with Home Assistant.
+description: 如何在 Home Assistant 中设置二进制传感器的说明。
 ha_release: 0.9
 ha_domain: binary_sensor
 ---
 
-Binary sensors are similar to other [sensors](/integrations/sensor) in that they
-monitor the states and conditions of different entities. Where binary sensors
-differ is they can only return one of two mutually exclusive values.
-For example, a binary sensor for a window may report a value
-of `open` or `closed`, a switch `on` or `off`, a condition `true` or `false`.
+二进制传感器（binary sensor）与其他[传感器](/integrations/sensor)类似，都会监测不同实体的状态和状况。二进制传感器的不同之处在于，它们只能返回两个互斥值中的一个。
+例如，用于窗户的二进制传感器可能报告 `open` 或 `closed`，开关可能报告 `on` 或 `off`，某种状况可能报告 `true` 或 `false`。
 
-This *either/or* constraint is what makes these sensors binary. They are digital
-in nature, whereas analog sensors, like temperature and weight sensors,
-return a range of values.
+正是这种*非此即彼*的限制使这些传感器成为二进制传感器。它们本质上是数字的，而模拟传感器（如温度和重量传感器）则返回一系列数值。
 
-Some binary sensors are created automatically when you add a device integration.
-For example, adding the [ecobee integration](/integrations/ecobee/) will create
-a binary sensor to detect room occupancy. Other binary sensors can be created
-manually using the [template integration](/integrations/template/)
-or using an [input boolean helper](/integrations/input_boolean).
+当您添加设备集成时，某些二进制传感器会自动创建。
+例如，添加 [ecobee 集成](/integrations/ecobee/)会创建一个用于检测房间占用情况的二进制传感器。其他二进制传感器可以使用[模板集成](/integrations/template/)或[输入布尔辅助元素](/integrations/input_boolean)手动创建。
 
 {% include integrations/building_block_integration.md %}
 
-## Binary sensor states
+## 二进制传感器状态
 
-A binary sensor has two states: `on` or `off`. In the Home Assistant interface, its device class determines the icon and the label shown for each state. For example, a lock binary sensor shows **Unlocked** when its state is `on` and **Locked** when its state is `off`.
+二进制传感器有两种状态：`on` 或 `off`。在 Home Assistant 界面中，其设备类别决定了每种状态显示的图标和标签。例如，锁的二进制传感器在状态为 `on` 时显示**已解锁**，在状态为 `off` 时显示**已上锁**。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可能具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：该实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-## Device class
+## 设备类别
 
-The device class tells Home Assistant what a binary sensor detects, such as an open door or motion. Home Assistant uses the device class to choose the icon and the labels for `on` and `off`, such as **Open** and **Closed**. The device class also decides where you can use the binary sensor, such as in triggers and conditions, on the [Security dashboard](/dashboards/dashboards/#security-dashboard), or in voice assistants. If a binary sensor doesn't show up where you expect it, check its device class.
+设备类别告诉 Home Assistant 二进制传感器检测的是什么，例如打开的门或移动。Home Assistant 使用设备类别来选择 `on` 和 `off` 的图标和标签，例如**打开**和**关闭**。设备类别还决定了您可以在哪里使用该二进制传感器，例如在触发器和条件中、在[安全仪表盘](/dashboards/dashboards/#security-dashboard)上，或在语音助手中。如果二进制传感器没有出现在您期望的位置，请检查其设备类别。
 
-The integration that provides the binary sensor sets the device class. When you create a binary sensor yourself with a [template helper](/integrations/template/), you choose the device class.
+提供该二进制传感器的集成会设置设备类别。当您使用[模板辅助元素](/integrations/template/)自行创建二进制传感器时，您可以选择设备类别。
 
-### Device classes in automations and templates
+### 自动化和模板中的设备类别
 
-- Automations: Some device classes have their own triggers and conditions, such as [Door opened](/triggers/door.opened/). Of your binary sensors, these triggers and conditions only list the ones with that device class. The list below shows the triggers and conditions of each device class.
-- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `door`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+- 自动化：某些设备类别有自己的触发器和条件，例如[门已打开](/triggers/door.opened/)。在您的二进制传感器中，这些触发器和条件只会列出具有该设备类别的传感器。下面的列表显示了每个设备类别的触发器和条件。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `door`。例如，您可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
 
-### List of available device classes
+### 可用设备类别列表
 
-A binary sensor without a device class shows **On** and **Off** as its state labels.
+没有设备类别的二进制传感器会显示 **On** 和 **Off** 作为其状态标签。
 
-Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it. Below each item are the labels the interface shows for the `on` and `off` states, and the triggers and conditions of the device class, if it has any.
+每一项都显示您在 Home Assistant 界面中看到的名称，后跟 Home Assistant 存储的设备类别。每项下方是界面为 `on` 和 `off` 状态显示的标签，以及该设备类别的触发器和条件（如果有的话）。
 
-- **Battery** (`battery`): Shows whether the battery is low.
-  - **Low** (`on`)
-  - **Normal** (`off`)
-  - Triggers: [Battery low](/triggers/battery.became_low/), [Battery not low](/triggers/battery.no_longer_low/)
-  - Conditions: [Battery is low](/conditions/battery.is_low/), [Battery is not low](/conditions/battery.is_not_low/)
-- **Charging** (`battery_charging`): Shows whether the battery is charging. Under **Show as**, this type is called **Battery charging**.
-  - **Charging** (`on`)
-  - **Not charging** (`off`)
-  - Triggers: [Battery started charging](/triggers/battery.started_charging/), [Battery stopped charging](/triggers/battery.stopped_charging/)
-  - Conditions: [Battery is charging](/conditions/battery.is_charging/), [Battery is not charging](/conditions/battery.is_not_charging/)
-- **Carbon monoxide** (`carbon_monoxide`): Shows whether carbon monoxide is detected.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-  - Triggers: [Carbon monoxide cleared](/triggers/air_quality.co_cleared/), [Carbon monoxide detected](/triggers/air_quality.co_detected/)
-  - Conditions: [Carbon monoxide cleared](/conditions/air_quality.is_co_cleared/), [Carbon monoxide detected](/conditions/air_quality.is_co_detected/)
-- **Cold** (`cold`): Shows whether something is cold.
-  - **Cold** (`on`)
-  - **Normal** (`off`)
-- **Connectivity** (`connectivity`): Shows whether a device is connected.
-  - **Connected** (`on`)
-  - **Disconnected** (`off`)
-- **Door** (`door`): Shows whether a door is open.
-  - **Open** (`on`)
-  - **Closed** (`off`)
-  - Triggers: [Door closed](/triggers/door.closed/), [Door opened](/triggers/door.opened/)
-  - Conditions: [Door is closed](/conditions/door.is_closed/), [Door is open](/conditions/door.is_open/)
-- **Garage door** (`garage_door`): Shows whether a garage door is open.
-  - **Open** (`on`)
-  - **Closed** (`off`)
-  - Triggers: [Garage door closed](/triggers/garage_door.closed/), [Garage door opened](/triggers/garage_door.opened/)
-  - Conditions: [Garage door is closed](/conditions/garage_door.is_closed/), [Garage door is open](/conditions/garage_door.is_open/)
-- **Gas** (`gas`): Shows whether gas is detected.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-  - Triggers: [Gas cleared](/triggers/air_quality.gas_cleared/), [Gas detected](/triggers/air_quality.gas_detected/)
-  - Conditions: [Gas cleared](/conditions/air_quality.is_gas_cleared/), [Gas detected](/conditions/air_quality.is_gas_detected/)
-- **Glass break** (`glass_break`): Shows whether glass breaking is detected.
-  - **Glass break detected** (`on`)
-  - **Clear** (`off`)
-- **Heat** (`heat`): Shows whether something is hot.
-  - **Hot** (`on`)
-  - **Normal** (`off`)
-- **Light** (`light`): Shows whether light is detected.
-  - **Light detected** (`on`)
-  - **No light** (`off`)
-  - Triggers: [Light level cleared](/triggers/illuminance.cleared/), [Light level detected](/triggers/illuminance.detected/)
-  - Conditions: [Light level is detected](/conditions/illuminance.is_detected/), [Light level is not detected](/conditions/illuminance.is_not_detected/)
-- **Lock** (`lock`): Shows whether a lock is unlocked.
-  - **Unlocked** (`on`)
-  - **Locked** (`off`)
-- **Moisture** (`moisture`): Shows whether moisture is detected, such as a water leak.
-  - **Wet** (`on`)
-  - **Dry** (`off`)
-  - Triggers: [Moisture cleared](/triggers/moisture.cleared/), [Moisture detected](/triggers/moisture.detected/)
-  - Conditions: [Moisture is detected](/conditions/moisture.is_detected/), [Moisture is not detected](/conditions/moisture.is_not_detected/)
-- **Motion** (`motion`): Shows whether motion is detected.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-  - Triggers: [Motion cleared](/triggers/motion.cleared/), [Motion detected](/triggers/motion.detected/)
-  - Conditions: [Motion is detected](/conditions/motion.is_detected/), [Motion is not detected](/conditions/motion.is_not_detected/)
-- **Moving** (`moving`): Shows whether something is moving.
-  - **Moving** (`on`)
-  - **Not moving** (`off`)
-- **Occupancy** (`occupancy`): Shows whether a room or area is occupied.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-  - Triggers: [Occupancy cleared](/triggers/occupancy.cleared/), [Occupancy detected](/triggers/occupancy.detected/)
-  - Conditions: [Occupancy is detected](/conditions/occupancy.is_detected/), [Occupancy is not detected](/conditions/occupancy.is_not_detected/)
-- **Opening** (`opening`): Shows whether something is open, such as a cabinet or a drawer.
-  - **Open** (`on`)
-  - **Closed** (`off`)
-- **Plug** (`plug`): Shows whether something is plugged in.
-  - **Plugged in** (`on`)
-  - **Unplugged** (`off`)
-- **Power** (`power`): Shows whether power is detected.
-  - **On** (`on`)
-  - **Off** (`off`)
-- **Presence** (`presence`): Shows whether someone is home.
-  - **Home** (`on`)
-  - **Away** (`off`)
-- **Problem** (`problem`): Shows whether there is a problem.
-  - **Problem** (`on`)
-  - **OK** (`off`)
-- **Running** (`running`): Shows whether something is running.
-  - **Running** (`on`)
-  - **Not running** (`off`)
-- **Safety** (`safety`): Shows whether something is unsafe.
-  - **Unsafe** (`on`)
-  - **Safe** (`off`)
-- **Smoke** (`smoke`): Shows whether smoke is detected.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-  - Triggers: [Smoke cleared](/triggers/air_quality.smoke_cleared/), [Smoke detected](/triggers/air_quality.smoke_detected/)
-  - Conditions: [Smoke cleared](/conditions/air_quality.is_smoke_cleared/), [Smoke detected](/conditions/air_quality.is_smoke_detected/)
-- **Sound** (`sound`): Shows whether sound is detected.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-- **Tamper** (`tamper`): Shows whether tampering is detected.
-  - **Tampering detected** (`on`)
-  - **Clear** (`off`)
-- **Update** (`update`): Shows whether an update is available.
-  - **Update available** (`on`)
-  - **Up-to-date** (`off`)
-- **Vibration** (`vibration`): Shows whether vibration is detected.
-  - **Detected** (`on`)
-  - **Clear** (`off`)
-  - Triggers: [Vibration cleared](/triggers/vibration.cleared/), [Vibration detected](/triggers/vibration.detected/)
-  - Conditions: [Vibration is detected](/conditions/vibration.is_detected/), [Vibration is not detected](/conditions/vibration.is_not_detected/)
-- **Window** (`window`): Shows whether a window is open.
-  - **Open** (`on`)
-  - **Closed** (`off`)
-  - Triggers: [Window closed](/triggers/window.closed/), [Window opened](/triggers/window.opened/)
-  - Conditions: [Window is closed](/conditions/window.is_closed/), [Window is open](/conditions/window.is_open/)
+- **电池**（`battery`）：显示电池电量是否低。
+  - **电量低**（`on`）
+  - **正常**（`off`）
+  - 触发器：[电池电量低](/triggers/battery.became_low/)、[电池电量不再低](/triggers/battery.no_longer_low/)
+  - 条件：[电池电量低](/conditions/battery.is_low/)、[电池电量不低](/conditions/battery.is_not_low/)
+- **充电中**（`battery_charging`）：显示电池是否正在充电。在**显示为**下，此类型称为**电池充电中**。
+  - **充电中**（`on`）
+  - **未充电**（`off`）
+  - 触发器：[电池开始充电](/triggers/battery.started_charging/)、[电池停止充电](/triggers/battery.stopped_charging/)
+  - 条件：[电池正在充电](/conditions/battery.is_charging/)、[电池未在充电](/conditions/battery.is_not_charging/)
+- **一氧化碳**（`carbon_monoxide`）：显示是否检测到一氧化碳。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+  - 触发器：[一氧化碳已清除](/triggers/air_quality.co_cleared/)、[检测到一氧化碳](/triggers/air_quality.co_detected/)
+  - 条件：[一氧化碳已清除](/conditions/air_quality.is_co_cleared/)、[检测到一氧化碳](/conditions/air_quality.is_co_detected/)
+- **寒冷**（`cold`）：显示某物是否寒冷。
+  - **寒冷**（`on`）
+  - **正常**（`off`）
+- **连接**（`connectivity`）：显示设备是否已连接。
+  - **已连接**（`on`）
+  - **已断开**（`off`）
+- **门**（`door`）：显示门是否打开。
+  - **打开**（`on`）
+  - **关闭**（`off`）
+  - 触发器：[门已关闭](/triggers/door.closed/)、[门已打开](/triggers/door.opened/)
+  - 条件：[门已关闭](/conditions/door.is_closed/)、[门已打开](/conditions/door.is_open/)
+- **车库门**（`garage_door`）：显示车库门是否打开。
+  - **打开**（`on`）
+  - **关闭**（`off`）
+  - 触发器：[车库门已关闭](/triggers/garage_door.closed/)、[车库门已打开](/triggers/garage_door.opened/)
+  - 条件：[车库门已关闭](/conditions/garage_door.is_closed/)、[车库门已打开](/conditions/garage_door.is_open/)
+- **气体**（`gas`）：显示是否检测到气体。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+  - 触发器：[气体已清除](/triggers/air_quality.gas_cleared/)、[检测到气体](/triggers/air_quality.gas_detected/)
+  - 条件：[气体已清除](/conditions/air_quality.is_gas_cleared/)、[检测到气体](/conditions/air_quality.is_gas_detected/)
+- **玻璃破碎**（`glass_break`）：显示是否检测到玻璃破碎。
+  - **检测到玻璃破碎**（`on`）
+  - **正常**（`off`）
+- **高温**（`heat`）：显示某物是否炎热。
+  - **炎热**（`on`）
+  - **正常**（`off`）
+- **光线**（`light`）：显示是否检测到光线。
+  - **检测到光线**（`on`）
+  - **无光线**（`off`）
+  - 触发器：[光照水平已清除](/triggers/illuminance.cleared/)、[检测到光照水平](/triggers/illuminance.detected/)
+  - 条件：[检测到光照水平](/conditions/illuminance.is_detected/)、[未检测到光照水平](/conditions/illuminance.is_not_detected/)
+- **锁**（`lock`）：显示锁是否未上锁。
+  - **已解锁**（`on`）
+  - **已上锁**（`off`）
+- **潮湿**（`moisture`）：显示是否检测到潮湿，例如漏水。
+  - **潮湿**（`on`）
+  - **干燥**（`off`）
+  - 触发器：[潮湿已清除](/triggers/moisture.cleared/)、[检测到潮湿](/triggers/moisture.detected/)
+  - 条件：[检测到潮湿](/conditions/moisture.is_detected/)、[未检测到潮湿](/conditions/moisture.is_not_detected/)
+- **移动**（`motion`）：显示是否检测到移动。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+  - 触发器：[移动已清除](/triggers/motion.cleared/)、[检测到移动](/triggers/motion.detected/)
+  - 条件：[检测到移动](/conditions/motion.is_detected/)、[未检测到移动](/conditions/motion.is_not_detected/)
+- **正在移动**（`moving`）：显示某物是否正在移动。
+  - **正在移动**（`on`）
+  - **未移动**（`off`）
+- **占用**（`occupancy`）：显示房间或区域是否有人占用。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+  - 触发器：[占用已清除](/triggers/occupancy.cleared/)、[检测到占用](/triggers/occupancy.detected/)
+  - 条件：[检测到占用](/conditions/occupancy.is_detected/)、[未检测到占用](/conditions/occupancy.is_not_detected/)
+- **开口**（`opening`）：显示某物是否打开，例如橱柜或抽屉。
+  - **打开**（`on`）
+  - **关闭**（`off`）
+- **插头**（`plug`）：显示某物是否已插入。
+  - **已插入**（`on`）
+  - **已拔出**（`off`）
+- **电源**（`power`）：显示是否检测到电源。
+  - **On**（`on`）
+  - **Off**（`off`）
+- **在家**（`presence`）：显示是否有人在家。
+  - **在家**（`on`）
+  - **离家**（`off`）
+- **问题**（`problem`）：显示是否存在问题。
+  - **有问题**（`on`）
+  - **正常**（`off`）
+- **运行中**（`running`）：显示某物是否正在运行。
+  - **运行中**（`on`）
+  - **未运行**（`off`）
+- **安全**（`safety`）：显示某物是否不安全。
+  - **不安全**（`on`）
+  - **安全**（`off`）
+- **烟雾**（`smoke`）：显示是否检测到烟雾。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+  - 触发器：[烟雾已清除](/triggers/air_quality.smoke_cleared/)、[检测到烟雾](/triggers/air_quality.smoke_detected/)
+  - 条件：[烟雾已清除](/conditions/air_quality.is_smoke_cleared/)、[检测到烟雾](/conditions/air_quality.is_smoke_detected/)
+- **声音**（`sound`）：显示是否检测到声音。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+- **防拆**（`tamper`）：显示是否检测到破坏行为。
+  - **检测到破坏**（`on`）
+  - **正常**（`off`）
+- **更新**（`update`）：显示是否有可用更新。
+  - **有可用更新**（`on`）
+  - **已是最新**（`off`）
+- **振动**（`vibration`）：显示是否检测到振动。
+  - **已检测到**（`on`）
+  - **正常**（`off`）
+  - 触发器：[振动已清除](/triggers/vibration.cleared/)、[检测到振动](/triggers/vibration.detected/)
+  - 条件：[检测到振动](/conditions/vibration.is_detected/)、[未检测到振动](/conditions/vibration.is_not_detected/)
+- **窗户**（`window`）：显示窗户是否打开。
+  - **打开**（`on`）
+  - **关闭**（`off`）
+  - 触发器：[窗户已关闭](/triggers/window.closed/)、[窗户已打开](/triggers/window.opened/)
+  - 条件：[窗户已关闭](/conditions/window.is_closed/)、[窗户已打开](/conditions/window.is_open/)
 
-For sensors that measure values, see the [sensor device classes](/integrations/sensor/#device-class).
+对于测量数值的传感器，请参阅[传感器设备类别](/integrations/sensor/#device-class)。
 
-### Changing the device class of a binary sensor
+### 更改二进制传感器的设备类别
 
-If a binary sensor shows up as the wrong type, for example as an opening instead of a door, you can change its device class.
+如果二进制传感器显示的类型不正确，例如显示为开口而不是门，您可以更改其设备类别。
 
-You can only change the device class in the UI if the binary sensor has a unique ID. A binary sensor without a unique ID shows a message in its entity settings instead. For such a binary sensor, you can change the device class in YAML with [customization](/docs/configuration/customizing-entities/#customizing-an-entity-in-yaml).
+只有当二进制传感器具有唯一 ID 时，您才能在 UI 中更改设备类别。没有唯一 ID 的二进制传感器会在其实体设置中显示一条消息。对于此类二进制传感器，您可以通过[自定义](/docs/configuration/customizing-entities/#customizing-an-entity-in-yaml)在 YAML 中更改设备类别。
 
-1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the binary sensor.
-2. In the top-right corner, select **Settings** {% icon "mdi:cog-outline" %}.
-3. Under **Show as**, select the type that matches your device.
-4. Select **Update**.
-   - Result: The binary sensor shows up as the new type in triggers and dashboards.
+1. 前往 {% my entities title="**设置** > **设备与服务** > **实体**" %} 并选择该二进制传感器。
+2. 在右上角，选择**设置** {% icon "mdi:cog-outline" %}。
+3. 在**显示为**下，选择与您的设备匹配的类型。
+4. 选择**更新**。
+   - 结果：该二进制传感器在触发器和仪表盘中将显示为新类型。
 
-If you created the binary sensor with a template helper, change the device class in the options of the template helper instead.
+如果您使用模板辅助元素创建了该二进制传感器，请改为在模板辅助元素的选项中更改设备类别。

@@ -1,36 +1,36 @@
 ---
-title: "Snapshot"
+title: "快照"
 action: motioneye.snapshot
 domain: motioneye
-description: "Triggers a motionEye still snapshot."
+description: "触发 motionEye 静态快照。"
 related_actions:
   - motioneye.action
   - motioneye.set_text_overlay
 ---
 
-Use this action to trigger a still snapshot on one or more motionEye cameras, for example to save an image to disk when motion is detected.
+使用此动作可在一台或多台 motionEye 摄像头上触发静态快照，例如在检测到移动时将图像保存到磁盘。
 
-This action is a convenient shortcut for the [`motioneye.action`](/actions/motioneye.action/) action with the `snapshot` action selected.
+此动作是 [`motioneye.action`](/actions/motioneye.action/) 动作的便捷快捷方式，其中选择了 `snapshot` 动作。
 
 {% include actions/ui_header.md %}
 
-To trigger a snapshot from an automation or a script:
+要从自动化或脚本中触发快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the motionEye camera you want a snapshot from.
-6. From the actions shown for that target, under **motionEye**, select **Snapshot**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要从中获取快照的 motionEye 摄像头。
+6. 在该目标显示的动作中，在 **motionEye** 下，选择 **快照**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `motioneye.snapshot`. A basic example looks like this:
+在 YAML 中，此动作写作 `motioneye.snapshot`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,11 +39,11 @@ action: |
     entity_id: camera.office
 {% endexample %}
 
-This triggers a snapshot on the `camera.office` camera.
+这会在 `camera.office` 摄像头上触发一次快照。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="camera" %}
 

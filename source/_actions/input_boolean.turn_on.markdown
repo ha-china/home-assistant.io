@@ -1,34 +1,34 @@
 ---
-title: "Turn on input boolean"
+title: "打开输入布尔值"
 action: input_boolean.turn_on
 domain: input_boolean
-description: "Turns an input boolean on."
+description: "打开一个输入布尔值。"
 related_actions:
   - input_boolean.turn_off
   - input_boolean.toggle
 ---
 
-Use this action to set one or more input booleans to on. An input boolean is a toggle helper you can use in automations and scripts, for example to enable or disable a behavior.
+使用此动作将一个或多个输入布尔值（input boolean）设置为开启。输入布尔值是一种开关型辅助元素（helper），您可以在自动化和脚本中使用它，例如用于启用或禁用某种行为。
 
 {% include actions/ui_header.md %}
 
-To turn on an input boolean from an automation or a script:
+要从自动化或脚本中打开输入布尔值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input boolean you want to turn on.
-6. From the actions shown for that target, under **Input boolean**, select **Turn on input boolean**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您要打开的输入布尔值。
+6. 在该目标显示的动作中，在 **Input boolean** 下，选择 **Turn on input boolean**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_boolean.turn_on`. A basic example looks like this:
+在 YAML 中，此动作写作 `input_boolean.turn_on`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,27 +37,27 @@ action: |
     entity_id: input_boolean.guest_mode
 {% endexample %}
 
-This turns on the `input_boolean.guest_mode` helper.
+这会打开 `input_boolean.guest_mode` 辅助元素。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- Use an input boolean as a switch in your automations. For example, turn it on to enable a notification routine and turn it off to pause it.
+- 将输入布尔值用作自动化中的开关。例如，打开它以启用通知例程，关闭它以暂停该例程。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: enable guest mode when a guest arrives
+### 自动化：当访客到达时启用访客模式
 
-Turn on a guest mode helper that other automations check.
+打开一个访客模式辅助元素，供其他自动化检查。
 
-- **Trigger**: State changed
-  - **Entity**: Guest phone device tracker
-  - **To**: Home
-- **Action**: Input boolean: Turn on input boolean
-  - **Target**: Guest mode
+- **触发器**：状态改变
+  - **实体**：访客手机设备追踪器
+  - **到**：Home
+- **动作**：Input boolean: Turn on input boolean
+  - **目标**：Guest mode
 
 {% details "Show example YAML" %}
 

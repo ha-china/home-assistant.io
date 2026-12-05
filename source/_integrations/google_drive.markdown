@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to use Google Drive in Home Assistant.
+description: 在 Home Assistant 中使用 Google Drive 的说明。
 ha_release: '2025.2'
 ha_domain: google_drive
 api: Google Drive API
 api_link: https://console.cloud.google.com/apis/library/drive.googleapis.com
 related:
   - docs: /common-tasks/general/backups/
-    title: Creating backups in Home Assistant
+    title: 在 Home Assistant 中创建备份
   - url: https://drive.google.com
     title: Google Drive
   - url: https://console.cloud.google.com/apis/library/drive.googleapis.com
-    title: Google Cloud console
+    title: Google Cloud 控制台
 ---
 
-This {% term integration %} allows you to connect your [Google Drive](https://drive.google.com) with [Home Assistant Backups](/common-tasks/general/backups/).
+此{% term integration %}可让您将 [Google Drive](https://drive.google.com) 与 [Home Assistant Backups](/common-tasks/general/backups/) 连接。
 
-When you set up this integration, your Google Drive will have a new folder called `Home Assistant` where all the backups will be stored. A separate folder is created for each of your Home Assistant instances. You can rename this folder to whatever you like in Google Drive at any point in time. If you delete the folder, it will automatically be re-created as long as you have the {% term integration %} enabled.
+设置此集成后，您的 Google Drive 中会出现一个名为 `Home Assistant` 的新文件夹，所有备份都将存储在其中。系统会为您的每个 Home Assistant 实例分别创建一个文件夹。您可以随时在 Google Drive 中将该文件夹重命名为任意名称。如果您删除了该文件夹，只要{% term integration %}处于启用状态，它就会自动重新创建。
 
-To open the backup folder, go to **Settings** > **Devices & services** > **Google Drive**, and select **Visit**.
+要打开备份文件夹，请前往 **设置** > **设备与服务** > **Google Drive**，然后选择 **访问**。
 
-For a video walkthrough of the setup instructions, see this video from 13:50 to 19:20
+有关设置步骤的视频演示，请观看此视频的 13:50 至 19:20 部分
 <lite-youtube videoid="pZlYu9bN72U" videoStartAt="830" videotitle="Automate Your Home Assistant Backups Like A Pro!" posterquality="maxresdefault"></lite-youtube>
 
-## Prerequisites
+## 前提条件
 
-You need to configure developer credentials to allow Home Assistant to access your Google Account.
-These credentials are the same as the ones for [Google Sheets](/integrations/google_sheets), [Nest](/integrations/nest), [YouTube](/integrations/youtube), and [Google Mail](/integrations/google_mail).
-These are not the same as *Device Auth* credentials previously recommended for [Google Calendar](/integrations/google).
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
+这些凭据与 [Google Sheets](/integrations/google_sheets)、[Nest](/integrations/nest)、[YouTube](/integrations/youtube) 和 [Google Mail](/integrations/google_mail) 所使用的凭据相同。
+它们与之前为 [Google Calendar](/integrations/google) 推荐的*设备授权*（Device Auth）凭据不同。
 
 {% include integrations/google_client_secret.md %}
 
@@ -34,28 +34,28 @@ These are not the same as *Device Auth* credentials previously recommended for [
 
 {% include integrations/google_oauth.md %}
 
-## Sensors
-The integration provides the following sensors, which are updated every 6 hours:
+## 传感器
+该集成提供以下传感器，每 6 小时更新一次：
 
-- **Total available storage**: The storage limit, if applicable. This will be unknown if the user has unlimited storage.
-- **Used storage**: The total storage usage across all Google services.
-- **Used storage in Drive**: The usage by all files in Google Drive. This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Used storage in Drive Trash**: The usage by trashed files in Google Drive. This entity is disabled by default.
-- **Total size of backups**: The sum of the size of all backups for the current Home Assistant's installation.
+- **总可用存储空间**：存储空间上限（如适用）。如果用户拥有无限存储空间，则此值未知。
+- **已用存储空间**：所有 Google 服务的总存储使用量。
+- **Drive 中已用存储空间**：Google Drive 中所有文件的使用量。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Drive 回收站中已用存储空间**：Google Drive 回收站中文件的使用量。此实体默认禁用。
+- **备份总大小**：当前 Home Assistant 安装的所有备份大小之和。
 
-For users that are part of an organization with pooled storage, information about the available storage and used storage across all services is for the organization, rather than the individual user.
+对于属于使用共享存储空间的组织的用户，有关可用存储空间和所有服务已用存储空间的信息是针对整个组织，而非个人用户。
 
-## Examples
+## 示例
 
-Get started with these automation examples.
+通过以下自动化示例开始使用。
 
-### Send alert when drive is near storage limit
+### 当 Drive 存储空间接近上限时发送提醒
 
-Send an alert when the drive usage is close to the storage limit and needs clean up.
+当 Drive 使用量接近存储上限并需要清理时，发送提醒。
 
 {% details "Example YAML configuration" %}
 
-Create an automation with the following code. Remember to replace `your_email_gmail_com` with the actual ID of your sensors (found in **Settings** > **Devices & services** > **Entities**) and replace `notify.my_device` with your actual notifier.
+使用以下代码创建一个自动化。请记得将 `your_email_gmail_com` 替换为您传感器的实际 ID（可在 **设置** > **设备与服务** > **实体** 中找到），并将 `notify.my_device` 替换为您实际的通知器。
 
 ```yaml
 alias: Alert when Google Account is close to storage limit
@@ -78,16 +78,16 @@ actions:
 ```
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}
 
-- If you remove the integration, the backup folder in Google Drive is not automatically deleted. You have to manually delete it in Google Drive.
+- 如果您移除该集成，Google Drive 中的备份文件夹不会自动删除。您需要在 Google Drive 中手动删除它。
 
-## Known limitations
+## 已知限制
 
-- The integration can only access files that it creates in the backup folder. It cannot access or modify any other files in your Google Drive.
+- 该集成只能访问它在备份文件夹中创建的文件。它无法访问或修改您 Google Drive 中的任何其他文件。
 
-## Troubleshooting
+## 故障排除
 
-If you have an error with your credentials, you can delete them in the [Application Credentials](/integrations/application_credentials/) user interface.
+如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)用户界面中删除它们。

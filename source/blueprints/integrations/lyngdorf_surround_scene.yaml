@@ -1,27 +1,27 @@
 blueprint:
-  name: Lyngdorf run a scene on surround audio
+  name: Lyngdorf 在环绕声音频上运行场景
   description: >
-    Run an action when a Lyngdorf processor reports a surround audio format,
-    and another when it goes back to stereo. The audio information sensor
-    reports the incoming format, so this reacts to what is actually playing
-    rather than to the selected source.
+    当 Lyngdorf 处理器报告环绕声音频格式时执行一个动作，
+    当其恢复为立体声时执行另一个动作。音频信息传感器
+    报告的是输入格式，因此此自动化响应的是实际正在播放的内容，
+    而不是所选的音源。
   domain: automation
   author: fishloa
 
   input:
     audio_information_entity:
-      name: Audio information
-      description: The audio information sensor.
+      name: 音频信息
+      description: 音频信息传感器。
       selector:
         entity:
           filter:
             - integration: lyngdorf
               domain: sensor
     surround_formats:
-      name: Surround formats
+      name: 环绕声格式
       description: >
-        Formats that count as surround. Matched if the sensor value contains
-        any of these, so Atmos matches Dolby Atmos.
+        视为环绕声的格式。当传感器值包含其中任意一项时即匹配，
+        因此 Atmos 会匹配 Dolby Atmos。
       default:
         - Atmos
         - DTS
@@ -30,13 +30,13 @@ blueprint:
         text:
           multiple: true
     surround_action:
-      name: When surround starts
-      description: What to do when a surround format is detected.
+      name: 环绕声开始时
+      description: 检测到环绕声格式时要执行的操作。
       selector:
         action:
     stereo_action:
-      name: When surround stops
-      description: What to do when the format is no longer surround.
+      name: 环绕声停止时
+      description: 当格式不再是环绕声时要执行的操作。
       default: []
       selector:
         action:

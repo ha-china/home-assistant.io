@@ -1,36 +1,36 @@
 ---
-title: "Take image snapshot"
+title: "拍摄图像快照"
 action: image.snapshot
 domain: image
-description: "Saves the current image from an image entity to a file."
+description: "将图像实体中的当前图像保存到文件。"
 ---
 
-Use this action to save the current picture from an image entity to a file, for example to keep a copy of an image whenever it changes.
+使用此动作可将图像实体中的当前图片保存到文件，例如在图像每次变化时保留一份副本。
 
 {% include actions/ui_header.md %}
 
-To take an image snapshot from an automation or a script:
+要从自动化或脚本拍摄图像快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the image entity you want to capture.
-6. From the actions shown for that target, select **Take image snapshot**.
-7. Set the **Filename** where the snapshot is saved.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你想要捕获的图像实体。
+6. 从该目标显示的动作中，选择 **拍摄图像快照**。
+7. 设置保存快照的 **文件名**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Filename:
-  description: The full path to the file where the snapshot is saved.
+  description: 保存快照的文件的完整路径。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `image.snapshot`. A basic example looks like this:
+在 YAML 中，引用此动作时请使用 `image.snapshot`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,38 +41,38 @@ action: |
     filename: "/config/www/snapshot.jpg"
 {% endexample %}
 
-This saves the current image from `image.front_door` to `/config/www/snapshot.jpg`.
+这会将 `image.front_door` 的当前图像保存到 `/config/www/snapshot.jpg`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 filename:
-  description: The full path to the file where the snapshot is saved.
+  description: 保存快照的文件的完整路径。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="image" %}
 
-## Good to know
+## 须知
 
-- The target must be an image entity.
-- The path in **Filename** must be inside a directory that Home Assistant is allowed to write to.
-- By default, the `www` folder in your configuration directory and each configured [media directory](/integrations/homeassistant/#media_dirs) are allowed, so a path like `/config/www/snapshot.jpg` or `/media/snapshot.jpg` works without extra setup. To save somewhere else, such as `/tmp`, add that directory to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in the [`homeassistant:`](/integrations/homeassistant/) section of your {% term "`configuration.yaml`" %} file.
+- 目标必须是图像实体。
+- **文件名** 中的路径必须位于 Home Assistant 被允许写入的目录内。
+- 默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/snapshot.jpg` 或 `/media/snapshot.jpg` 这样的路径无需额外设置即可使用。要保存到其他位置（例如 `/tmp`），请将该目录添加到 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分中的 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: save an image snapshot with a timestamped filename
+### 自动化：使用带时间戳的文件名保存图像快照
 
-Save a snapshot whenever the image changes and keep the date and time in the filename, so each capture is stored as a separate file.
+每当图像发生变化时保存一份快照，并在文件名中保留日期和时间，使每次捕获都存储为单独的文件。
 
-- **Trigger**: State changed
-  - **Entity**: Front door
-- **Action**: Take image snapshot
-  - **Target**: Front door image
-  - **Filename**: a path that includes the current date and time
+- **触发器**：状态改变
+  - **实体**：前门
+- **动作**：拍摄图像快照
+  - **目标**：前门图像
+  - **文件名**：包含当前日期和时间的路径
 
 {% details "Show example YAML for saving a snapshot with a timestamp" %}
 

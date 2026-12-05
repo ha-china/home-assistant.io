@@ -1,14 +1,14 @@
 ---
-description: Instructions on how to integrate Heatmiser thermostats within Home Assistant.
+description: 如何在 Home Assistant 中集成 Heatmiser 温控器的说明。
 ha_release: '0.10'
 ha_domain: heatmiser
 ---
 
-The **Heatmiser** {% term integration %} lets you control [Heatmiser DT/DT-E/PRT/PRT-E](https://www.heatmisershop.co.uk/room-thermostats/) thermostats from Heatmiser. The module itself is currently set up to work over a RS232 -> RS485 converter, therefore it connects over IP.
+**Heatmiser** {% term integration %} 让您可以控制来自 Heatmiser 的 [Heatmiser DT/DT-E/PRT/PRT-E](https://www.heatmisershop.co.uk/room-thermostats/) 温控器。该模块目前设置为通过 RS232 -> RS485 转换器工作，因此通过 IP 连接。
 
-Further work would be required to get this setup to connect over Wi-Fi, but the HeatmiserV3 Python module being used is a full implementation of the V3 protocol.
+若要让此设置通过 Wi-Fi 连接，还需要进一步的工作，但所使用的 HeatmiserV3 Python 模块是 V3 协议的完整实现。
 
-To set it up, add the following information to your {% term "`configuration.yaml`" %} file:
+要进行设置，请将以下信息添加到您的 {% term "`configuration.yaml`" %} 文件中：
 
 ```yaml
 climate:
@@ -20,28 +20,28 @@ climate:
         name: THERMOSTAT_NAME
 ```
 
-A single interface can handle up to 32 connected devices.
+单个接口最多可以处理 32 个已连接的设备。
 
 {% configuration %}
 host:
-  description: The IP address of your interface.
+  description: 您接口的 IP 地址。
   required: true
   type: string
 port:
-  description: The port that the interface is listening on.
+  description: 接口正在监听的端口。
   required: true
   type: string
 tstats:
-  description: A list of thermostats activated on the gateway.
+  description: 在网关上激活的温控器列表。
   required: true
   type: list
   keys:
     id:
-      description: The ID of the thermostat as configured on the device itself.
+      description: 温控器的 ID，与设备本身上配置的一致。
       required: true
       type: string
     name:
-      description: A friendly name for the thermostat.
+      description: 温控器的友好名称。
       required: true
       type: string
 {% endconfiguration %}

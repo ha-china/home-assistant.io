@@ -1,44 +1,44 @@
 ---
-title: "Delete files"
+title: "删除文件"
 action: onedrive.delete
 domain: onedrive
-description: "Deletes one or more files from OneDrive."
+description: "从 OneDrive 删除一个或多个文件。"
 related_actions:
   - onedrive.upload
 ---
 
-Use this action to delete one or more files from the application folder that the integration has access to (`Apps/Home Assistant`, sometimes shown as `Apps/Graph`).
+使用此操作可从集成（integration）有权访问的应用程序文件夹（`Apps/Home Assistant`，有时显示为 `Apps/Graph`）中删除一个或多个文件。
 
-Whether a deleted file is moved to the Recycle Bin or permanently removed depends on the **Delete files permanently** option in the integration settings. This action removes only files, not the folders that were created during upload.
+被删除的文件是移入回收站还是被永久删除，取决于集成设置中的**永久删除文件**选项。此操作仅删除文件，不会删除上传过程中创建的文件夹。
 
 {% include actions/ui_header.md %}
 
-To delete files from an automation or a script:
+要在自动化（automation）或脚本（script）中删除文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OneDrive: Delete files**.
-6. Select the OneDrive **Config entry** to delete from, and enter the **Destination paths** to the files you want to delete.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **OneDrive: Delete files**。
+6. 选择要从中删除文件的 OneDrive **配置条目**，并输入要删除文件的**目标路径**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry ID:
-  description: The OneDrive to delete the files from.
+  description: 要从中删除文件的 OneDrive。
   required: true
 Destination paths:
-  description: One or more paths to the files inside the application folder you want to delete.
+  description: 应用程序文件夹内要删除文件的一个或多个路径。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `onedrive.delete`. A basic example looks like this:
+在 YAML 中，此操作引用为 `onedrive.delete`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,20 +48,19 @@ action: |
     destination_path: Snapshots/2025/image.jpg
 {% endexample %}
 
-This deletes a single file from the `Snapshots/2025` folder.
+这将从 `Snapshots/2025` 文件夹中删除单个文件。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The OneDrive to delete the files from.
+    要从中删除文件的 OneDrive。
   required: true
   type: string
 destination_path:
   description: >
-    One or more paths to the files inside the application folder you want
-    to delete. Subfolders are supported.
+    应用程序文件夹内要删除文件的一个或多个路径。支持子文件夹。
   required: true
   type: [string, list]
 {% endoptions_yaml %}
@@ -70,9 +69,9 @@ destination_path:
 
 {% include actions/more_examples.md %}
 
-### Delete multiple files
+### 删除多个文件
 
-You can delete several files at once by passing a list of paths.
+您可以通过传入路径列表来一次删除多个文件。
 
 {% details "Delete multiple files" %}
 

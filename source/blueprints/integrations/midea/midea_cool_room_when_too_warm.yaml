@@ -1,33 +1,32 @@
 blueprint:
-  name: Cool a room with a Midea air conditioner when it gets too warm
+  name: 当房间过热时用美的空调制冷
   description: >
-    Start cooling with a Midea climate device when a temperature sensor rises
-    above an upper threshold, and stop again once the room has cooled down
-    below a lower threshold.
+    当温度传感器超过上限阈值时，启动美的气候设备开始制冷，
+    并在房间温度降至下限阈值以下后停止制冷。
   domain: automation
   author: chemelli74
   homeassistant:
     min_version: 2026.8.0
   input:
     temperature_sensor:
-      name: Temperature sensor
-      description: The sensor used to measure the room temperature.
+      name: 温度传感器
+      description: 用于测量房间温度的传感器。
       selector:
         entity:
           filter:
             - domain: sensor
               device_class: temperature
     climate_target:
-      name: Midea climate device
-      description: The Midea climate entity to control.
+      name: 美的气候设备
+      description: 要控制的美的气候实体。
       selector:
         entity:
           filter:
             - integration: midea
               domain: climate
     upper_threshold:
-      name: Upper temperature threshold
-      description: Cooling starts when the measured temperature rises above this value.
+      name: 温度上限阈值
+      description: 当测量温度高于此值时开始制冷。
       default: 26
       selector:
         number:
@@ -36,8 +35,8 @@ blueprint:
           step: 0.5
           unit_of_measurement: "°C"
     lower_threshold:
-      name: Lower temperature threshold
-      description: Cooling stops when the measured temperature drops below this value.
+      name: 温度下限阈值
+      description: 当测量温度低于此值时停止制冷。
       default: 23
       selector:
         number:
@@ -46,9 +45,9 @@ blueprint:
           step: 0.5
           unit_of_measurement: "°C"
     target_temperature:
-      name: Target temperature
+      name: 目标温度
       description: >
-        The temperature the air conditioner is set to when cooling starts.
+        开始制冷时空调设置的温度。
       default: 22
       selector:
         number:

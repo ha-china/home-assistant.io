@@ -1,32 +1,31 @@
 ---
-description: Instructions on how to add Cisco Webex notifications to Home Assistant.
+description: 将 Cisco Webex 通知添加到 Home Assistant 的说明。
 ha_release: '0.40'
 ha_domain: cisco_webex_teams
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Cisco Webex Teams** {% term integration %} allows you to deliver rich notifications from Home Assistant to [Cisco Webex](https://www.webex.com/suite/messaging.html) (formerly known as Cisco Spark or Cisco Webex Teams).
+**Cisco Webex Teams** {% term integration %} 集成允许你将来自 Home Assistant 的丰富通知发送到 [Cisco Webex](https://www.webex.com/suite/messaging.html)（前身为 Cisco Spark 或 Cisco Webex Teams）。
 
-To use this notification platform you will need an app (bot) token. To obtain a token visit [Cisco Webex for Developers](https://developer.webex.com/).
+要使用此通知平台，你需要一个应用（机器人）令牌。要获取令牌，请访问 [Cisco Webex for Developers](https://developer.webex.com/)。
 
-- Detailed instructions can be found in the section titled **Creating a Webex Bot** on the [Webex Teams bot documentation](https://developer.webex.com/docs/bots).
+- 详细说明可在 [Webex Teams 机器人文档](https://developer.webex.com/docs/bots)中标题为 **Creating a Webex Bot** 的章节中找到。
 
-You also need to specify the `room_id` that you wish to post messages into. The `room_id` can be found in one of three ways:
+你还需要指定要发布消息的 `room_id`。可以通过以下三种方式之一找到 `room_id`：
 
-1. Logging in at [Cisco Webex for Developers](https://developer.webex.com/) and navigate to `Documentation`>`Webex Messaging`>`All APIs`>`Messages` and select List Messages.
-2. Log into the web client at [web.webex.com](https://web.webex.com/),
-    - select the room (or create a new room),
-    - then copying the room ID from the URL.
-3. Within the Webex Client, press Control+Shift+K (Windows) or Command+Shift+K (macOS), which will automatically copy the space information to your clipboard, which you
-   can paste to a notepad, and will contain your space ID.
+1. 登录 [Cisco Webex for Developers](https://developer.webex.com/)，导航到 `Documentation`>`Webex Messaging`>`All APIs`>`Messages`，然后选择 List Messages。
+2. 登录 [web.webex.com](https://web.webex.com/) 上的网页客户端，
+    - 选择房间（或创建新房间），
+    - 然后从 URL 中复制房间 ID。
+3. 在 Webex 客户端中，按 Control+Shift+K（Windows）或 Command+Shift+K（macOS），这会自动将空间信息复制到剪贴板，你可以将其粘贴到记事本中，其中包含你的空间 ID。
 
 {% important %}
-You must add the bot email (in the format `mybot@webex.bot`) as a participant to the room specified above.
+你必须将机器人邮箱（格式为 `mybot@webex.bot`）添加为上述指定房间的参与者。
 {% endimportant %}
 
-To enable this platform in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中启用此平台，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -38,18 +37,18 @@ notify:
     room_id: CISCO_WEBEX_TEAMS_ROOMID
 ```
 
-## Rich Text Formatting
+## 富文本格式
 
-Webex clients can render rich text via a whitelisted set of html tags.
+Webex 客户端可以通过一组白名单中的 HTML 标签渲染富文本。
 
-For example, you could configure automations to display details in an easy to read fashion like so:
+例如，你可以配置自动化，以易于阅读的方式显示详细信息，如下所示：
 
 <p class='img'>
 <img src='/images/integrations/cisco_webex_teams/rich_formatting.png' />
-Rich text as displayed in the macOS client.
+在 macOS 客户端中显示的富文本。
 </p>
 
-Here are the automations for the above screenshot:
+以下是上述截图所对应的自动化：
 
 ```yaml
 
@@ -111,40 +110,40 @@ Here are the automations for the above screenshot:
         "
 ```
 
-The following is a list of the allowed html tags and attributes:
+以下是允许的 HTML 标签和属性的列表：
 
-| Tag                                       | More Info                                                                                                                                               |
+| 标签                                       | 更多信息                                                                                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<@personEmail:email@examplecompany.com>` | Used to tag another Webex Team user by email address.                                                                                                   |
-| `<a>`                                     | Defines a hyperlink. Allows attribute `href`.                                                                                                           |
-| `<blockquote>`                            | Defines a section that is quoted from another source. Allows attribute `class` with allowed values `danger`, `warning`, `info`, `primary`, `secondary`. |
-| `<b>`                                     | Defines bold text.                                                                                                                                      |
-| `<strong>`                                | Defines important text.                                                                                                                                 |
-| `<i>`                                     | Defines italic text.                                                                                                                                    |
-| `<em>`                                    | Defines emphasized text.                                                                                                                                |
-| `<pre>`                                   | Defines preformatted text.                                                                                                                              |
-| `<code>`                                  | Defines a piece of computer code.                                                                                                                       |
-| `<br>`                                    | Defines a single line break.                                                                                                                            |
-| `<p>`                                     | Defines a paragraph.                                                                                                                                    |
-| `<ul>`                                    | Defines an unordered list.                                                                                                                              |
-| `<ol>`                                    | Defines an ordered list.                                                                                                                                |
-| `<li>`                                    | Defines a list item.                                                                                                                                    |
-| `<h1>` to `<h3>`                          | Defines HTML headings.                                                                                                                                  |
+| `<@personEmail:email@examplecompany.com>` | 用于通过电子邮件地址标记另一个 Webex Team 用户。                                                                                                   |
+| `<a>`                                     | 定义超链接。允许属性 `href`。                                                                                                           |
+| `<blockquote>`                            | 定义从另一个来源引用的部分。允许属性 `class`，其允许值为 `danger`、`warning`、`info`、`primary`、`secondary`。 |
+| `<b>`                                     | 定义粗体文本。                                                                                                                                    |
+| `<strong>`                                | 定义重要文本。                                                                                                                                 |
+| `<i>`                                     | 定义斜体文本。                                                                                                                                    |
+| `<em>`                                    | 定义强调文本。                                                                                                                                    |
+| `<pre>`                                   | 定义预格式化文本。                                                                                                                              |
+| `<code>`                                  | 定义一段计算机代码。                                                                                                                       |
+| `<br>`                                    | 定义单个换行。                                                                                                                            |
+| `<p>`                                     | 定义段落。                                                                                                                                    |
+| `<ul>`                                    | 定义无序列表。                                                                                                                              |
+| `<ol>`                                    | 定义有序列表。                                                                                                                              |
+| `<li>`                                    | 定义列表项。                                                                                                                                    |
+| `<h1>` 到 `<h3>`                          | 定义 HTML 标题。                                                                                                                                  |
 
 {% configuration %}
 name:
-  description: Setting the optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action.
+  description: 设置可选参数 `name` 可以创建多个通知器。通知器将绑定到 `notify.NOTIFIER_NAME` 动作。
   required: false
   default: notify
   type: string
 token:
-  description: Your app (bot) token.
+  description: 你的应用（机器人）令牌。
   required: true
   type: string
 room_id:
-  description: The Room ID.
+  description: 房间 ID。
   required: true
   type: string
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

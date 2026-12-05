@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to integrate your Flipr device within Home Assistant.
+description: 关于如何在 Home Assistant 中集成您的 Flipr 设备的说明。
 ha_release: 2021.8
 ha_domain: flipr
 ---
 
-Go flipr company sells smart pool monitor and management devices. The Flipr and Flipr Hub devices publish data to the cloud via Wi-Fi and SigFox.
-This {% term integration %} gives you access on Home Assistant to the information measured by your Flipr with the same data as the vendor's smartphone application.
-This {% term integration %} gives you also access to the Flipr Hub to control your pool equipments like pump, heater, and light.
+Go flipr 公司生产智能泳池监测和管理设备。Flipr 和 Flipr Hub 设备通过 Wi-Fi 和 SigFox 将数据发布到云端。
+本{% term integration %}让您可以在 Home Assistant 中访问您的 Flipr 所测量的信息，其数据与厂商智能手机应用中的数据相同。
+本{% term integration %}还让您可以访问 Flipr Hub，以控制您的泳池设备，如水泵、加热器和灯光。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
 - [Flipr](#flipr)
 - [Hub](#hub)
 
-## Prerequisites
+## 前提条件
 
-You will need to use the standalone app for this device to register a username and password.
+您需要使用该设备的独立应用来注册用户名和密码。
 
 - [Google](https://play.google.com/store/apps/details?id=com.goflipr.flipr)
 - [Apple](https://apps.apple.com/app/id1225898851)
@@ -24,40 +24,40 @@ You will need to use the standalone app for this device to register a username a
 
 ## Flipr
 
-Flipr sends data like pH, chlorine or temperature to a cloud server on a regular basis to monitor your pool.
+Flipr 定期将 pH、氯含量或温度等数据发送到云服务器，以监测您的泳池。
 
-There is currently support for the following information within Home Assistant via **sensors** and **binary_sensors** :
+目前 Home Assistant 通过**传感器（sensor）**和**二进制传感器（binary_sensor）**支持以下信息：
 
-## Entities
+## 实体
 
-### Sensors
+### 传感器
 
-- **Chlorine**: the chlorine level
-- **pH**: the pH level of the water
-- **Water temperature**: the temperature of the water
-- **Red OX**: the redox level of the water in mV
-- **Last measure date**: the date of the last measure taken by the flipr
-- **Battery level**: the battery level of the flipr in percentage
+- **Chlorine**：氯含量水平
+- **pH**：水的 pH 值
+- **Water temperature**：水温
+- **Red OX**：水的氧化还原电位，单位为 mV
+- **Last measure date**：flipr 上次测量的日期
+- **Battery level**：flipr 的电池电量百分比
 
-### Binary sensors
+### 二进制传感器
 
-- **pH Status**: an indicator if the pH level is normal, too low, or too high
-- **Chlorine status**: an indicator if the chlorine level is normal, too low, or too high
+- **pH Status**：指示 pH 值是正常、过低还是过高
+- **Chlorine status**：指示氯含量是正常、过低还是过高
 
 ## Hub
 
-The Hub lets you handle your equipment (such as pump, heater, and light) from Home Assistant and all of the automation you can imagine.
+Hub 让您可以从 Home Assistant 控制您的设备（如水泵、加热器和灯光），以及您能想到的所有自动化。
 
-- **Turn on/off** the switch inside the Hub and automatically set the Hub in manual mode.
-- **Choose** the mode of the Hub between auto, planning and manual.
+- **打开/关闭** Hub 内部的开关，并自动将 Hub 设置为手动模式。
+- **选择** Hub 的模式：自动（auto）、计划（planning）或手动（manual）。
 
-## Actions
+## 动作
 
-The cloud data is polled every 15 minutes. If you want to force a refresh of the data, you can use the `homeassistant.update_entity` action.
+云端数据每 15 分钟轮询一次。如果您想强制刷新数据，可以使用 `homeassistant.update_entity` 动作。
 
-## Tips
+## 提示
 
-It is recommended that you create your own card with the following sensors where \[fliprid\] is the id of your flipr:
+建议您使用以下传感器创建自己的卡片，其中 \[fliprid\] 是您的 flipr 的 id：
 
 - `sensor.flipr_[fliprid]_chlorine`
 - `sensor.flipr_[fliprid]_ph`
@@ -66,4 +66,4 @@ It is recommended that you create your own card with the following sensors where
 - `sensor.flipr_[fliprid]_last_measured`
 - `sensor.flipr_[fliprid]_battery_level`
 
-Leave `binary_sensor.flipr_[fliprid]_ph_status` and `binary_sensor.flipr_[fliprid]_chlorine_status` as badges.
+将 `binary_sensor.flipr_[fliprid]_ph_status` 和 `binary_sensor.flipr_[fliprid]_chlorine_status` 保留为徽章（badge）。

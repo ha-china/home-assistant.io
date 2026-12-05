@@ -1,38 +1,38 @@
 ---
-title: "Set input select options"
+title: "设置输入选择器选项"
 action: input_select.set_options
 domain: input_select
-description: "Sets the options of an input select."
+description: "设置输入选择器的选项。"
 related_actions:
   - input_select.select_option
   - input_select.reload
 ---
 
-Use this action to replace the full list of options for one or more input selects. An input select is a helper you can use in automations and scripts to pick from a list of predefined options.
+使用此动作可以替换一个或多个输入选择器的完整选项列表。输入选择器是一种辅助元素（helper），您可以在自动化和脚本中使用它，从一组预定义的选项中进行选择。
 
 {% include actions/ui_header.md %}
 
-To set the options from an automation or a script:
+要从自动化或脚本中设置选项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input select you want to change.
-6. From the actions shown for that target, under **Input select**, select **Set input select options**.
-7. Enter the **Options** you want to set.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要更改的输入选择器。
+6. 在该目标显示的动作中，在 **Input select** 下，选择 **Set input select options**。
+7. 输入您想要设置的 **Options**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Options:
-  description: The full list of options to set. At least one option is required.
+  description: 要设置的完整选项列表。至少需要一个选项。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_select.set_options`. A basic example looks like this:
+在 YAML 中，此动作写作 `input_select.set_options`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,22 +46,22 @@ action: |
       - "Paulus"
 {% endexample %}
 
-This replaces the options of the `input_select.who_cooks` helper with the three listed values.
+这会将 `input_select.who_cooks` 辅助元素的选项替换为列出的这三个值。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 options:
-  description: The full list of options to set. At least one option is required.
+  description: 要设置的完整选项列表。至少需要一个选项。
   required: true
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action replaces the entire list of options. The currently selected option is kept only if it is still part of the new list.
+- 此动作会替换整个选项列表。只有当当前选中的选项仍在新列表中时，它才会被保留。
 
 {% include actions/try_it.md %}
 

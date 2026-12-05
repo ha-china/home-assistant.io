@@ -1,37 +1,34 @@
 ---
-description: Instructions on how to integrate Derivative Sensor into Home Assistant.
+description: 将导数传感器集成到 Home Assistant 的说明。
 ha_release: 0.105
 ha_domain: derivative
 ---
 
-The derivative ([Wikipedia](https://en.wikipedia.org/wiki/Derivative)) {% term integration %} creates a sensor that estimates the derivative of the
-values provided by another sensor (the **source sensor**). Derivative sensors are updated upon changes of the **source sensor**.
+导数（derivative，[维基百科](https://en.wikipedia.org/wiki/Derivative)）{% term integration %} 会创建一个传感器，用于估算另一个传感器（**源传感器**）所提供数值的导数。导数传感器会在**源传感器**发生变化时更新。
 
-For sensors that reset to zero after a power interruption and need a "non-negative derivative", such as bandwidth counters in routers, or rain gauges, you can now use this integration directly. Ensure that the input sensor has a `total_increasing` state class, as this is necessary for the integration to handle resets correctly without registering significant changes in the derivative sensor.
+对于断电后归零且需要“非负导数”的传感器，例如路由器中的流量计数器或雨量计，现在可以直接使用此集成。请确保输入传感器具有 `total_increasing` 状态类别，这是集成正确处理重置所必需的，可避免在导数传感器中记录显著变化。
 
 {% include integrations/config_flow.md %}
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have. You can change it again later.
+  description: 传感器应使用的名称。之后可以再次更改。
 Input sensor:
-  description: The entity providing numeric readings to create the derivative of.
+  description: 提供数值读数以计算导数的实体。
 Precision:
-  description: Round the calculated derivative value to at most N decimal places.
+  description: 将计算出的导数值四舍五入到最多 N 位小数。
 Time window:
-  description: The time window in which to calculate the derivative. Derivatives in this window will be averaged with a simple moving average algorithm (SMA) weighted by time. This is for instance useful for a sensor that outputs discrete values, or to filter out short duration noise. By default the derivative is calculated between two consecutive updates without any smoothing.
+  description: 用于计算导数的时间窗口。此窗口内的导数将通过按时间加权的简单移动平均算法（SMA）进行平均。这对于输出离散值的传感器，或用于滤除短时噪声非常有用。默认情况下，导数在两次连续更新之间计算，不做任何平滑处理。
 Metric Prefix:
-  description: Metric unit to prefix the derivative result ([Wikipedia](https://en.wikipedia.org/wiki/Unit_prefix)).
+  description: 用于前缀导数结果的公制单位（[维基百科](https://en.wikipedia.org/wiki/Unit_prefix)）。
 Time unit:
-  description: SI unit of time of the derivative. If this parameter is set, the unit of measurement will be set to **x/y** where **x** is the unit of the source sensor and **y** is the value of this parameter.
+  description: 导数的时间 SI 单位。如果设置了此参数，测量单位将被设置为 **x/y**，其中 **x** 是源传感器的单位，**y** 是此参数的值。
 Max sub-interval:
-  description: Normally, the derivative is calculated each time the source sensor updates. If a time is specified for this option, the derivative will also be recalculated if this amount of time elapses without an update of the source sensor.
+  description: 通常，导数在源传感器每次更新时计算。如果为此选项指定了时间，则在此时间过去而源传感器没有更新时，也会重新计算导数。
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-Alternatively, this integration can be configured and set up manually via YAML
-instead. To enable the Derivative sensor in your installation, add the
-following to your `configuration.yaml` file:
+或者，也可以通过 YAML 手动配置和设置此集成。要在你的安装中启用导数传感器，请将以下内容添加到你的 `configuration.yaml` 文件中：
 
 ```yaml
 # Example configuration.yaml entry
@@ -42,56 +39,56 @@ sensor:
 
 {% configuration %}
 source:
-  description: The entity ID of the sensor providing numeric readings
+  description: 提供数值读数的传感器的实体 ID
   required: true
   type: string
 name:
-  description: Name to use in the frontend.
+  description: 在前端中使用的名称。
   required: false
   default: source entity ID derivative
   type: string
 unique_id:
-  description: An ID that uniquely identifies the derivative sensor. Set this to a unique value to allow customization through the UI.
+  description: 唯一标识导数传感器的 ID。将其设置为唯一值，以便通过 UI 进行自定义。
   required: false
   type: string  
 round:
-  description: Round the calculated derivative value to at most N decimal places.
+  description: 将计算出的导数值四舍五入到最多 N 位小数。
   required: false
   default: 3
   type: integer
 unit_prefix:
-  description: Metric unit to prefix the derivative result ([Wikipedia](https://en.wikipedia.org/wiki/Unit_prefix)). Available symbols are "n" (1e-9), "µ" (1e-6), "m" (1e-3), "k" (1e3), "M" (1e6), "G" (1e9), "T" (1e12).
+  description: 用于前缀导数结果的公制单位（[维基百科](https://en.wikipedia.org/wiki/Unit_prefix)）。可用符号为 "n" (1e-9)、"µ" (1e-6)、"m" (1e-3)、"k" (1e3)、"M" (1e6)、"G" (1e9)、"T" (1e12)。
   required: false
   default: None
   type: string
 unit_time:
-  description: SI unit of time of the derivative. Available units are s, min, h, d. If this parameter is set, the attribute **unit_of_measurement** will be set like x/y where x is the unit of the sensor given via the **source** parameter and y is the value given here.
+  description: 导数的时间 SI 单位。可用单位为 s、min、h、d。如果设置了此参数，属性 **unit_of_measurement** 将被设置为 x/y 的形式，其中 x 是通过 **source** 参数给出的传感器的单位，y 是此处给出的值。
   required: false
   default: h
   type: string
 unit:
-  description: Unit of Measurement to be used for the derivative. This will overwrite the automatically set **unit_of_measurement** as explained above.
+  description: 用于导数的测量单位。这将覆盖如上所述自动设置的 **unit_of_measurement**。
   required: false
   type: string
 time_window:
-  description: The time window in which to calculate the derivative. Derivatives in this window will be averaged with a Simple Moving Average algorithm weighted by time. This is for instance useful for a sensor that outputs discrete values, or to filter out short duration noise. By default the derivative is calculated between two consecutive updates without any smoothing.
+  description: 用于计算导数的时间窗口。此窗口内的导数将通过按时间加权的简单移动平均算法进行平均。这对于输出离散值的传感器，或用于滤除短时噪声非常有用。默认情况下，导数在两次连续更新之间计算，不做任何平滑处理。
   default: 0
   required: false
   type: time
 max_sub_interval:
-  description: Normally, the derivative is calculated each time the source sensor updates. If a time is specified for this option, the derivative will also be recalculated if this amount of time elapses without an update of the source sensor.
+  description: 通常，导数在源传感器每次更新时计算。如果为此选项指定了时间，则在此时间过去而源传感器没有更新时，也会重新计算导数。
   required: false
   type: time
   default: 0
 {% endconfiguration %}
 
-## Temperature example
+## 温度示例
 
-For example, you have a temperature sensor `sensor.temperature` that outputs a value every few seconds, but rounds to the nearest half number.
-That means that two consecutive output values might be the same (so the derivative is `Δy/Δx=0` because `Δy=0` !)
-However, the temperature might actually be changing over time.
-To capture this, you should use a `time_window`, such that immediate jumps don't result in high derivatives and that after the next sensor update, the derivatives doesn't vanish to zero.
-An example YAML configuration that uses `time_window` is
+例如，你有一个温度传感器 `sensor.temperature`，每隔几秒输出一个值，但会四舍五入到最接近的半数。
+这意味着两个连续的输出值可能相同（因此导数为 `Δy/Δx=0`，因为 `Δy=0`！）
+然而，温度实际上可能随时间在变化。
+为了捕捉这一点，你应该使用 `time_window`，这样瞬间的跳变不会导致较高的导数，并且在下一次传感器更新后，导数也不会消失为零。
+一个使用 `time_window` 的 YAML 配置示例如下：
 
 ```yaml
 sensor:

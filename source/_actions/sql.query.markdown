@@ -1,51 +1,51 @@
 ---
-title: "Query"
+title: "查询"
 action: sql.query
 domain: sql
 response: required
-description: "Executes a read-only SQL query and returns the result."
+description: "执行只读 SQL 查询并返回结果。"
 ---
 
-The **SQL: Query** action runs a read-only `SELECT` query against a database and returns the rows it finds.
+**SQL: Query** 动作会对数据库运行只读的 `SELECT` 查询，并返回找到的行。
 
-This is useful when you want an automation or script to pull data on demand, for example to look up recent history or summarize values, without adding a separate sensor for each query. Only `SELECT` statements are allowed.
+当您希望自动化或脚本按需获取数据时，这非常有用，例如查询最近的历史记录或汇总数值，而无需为每个查询添加单独的传感器。仅允许使用 `SELECT` 语句。
 
 {% important %}
-The **SQL: Query** action is only available after you set up the [SQL integration](/integrations/sql/) by adding at least one SQL sensor.
+只有在通过添加至少一个 SQL 传感器设置好 [SQL 集成](/integrations/sql/) 后，**SQL: Query** 动作才可用。
 {% endimportant %}
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you enter the query to run, and optionally the database to run it against.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。相反，您需要输入要运行的查询，以及可选的要查询的数据库。
 
 {% include actions/ui_header.md %}
 
-To run a query from an automation or a script:
+要从自动化或脚本中运行查询：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SQL: Query**.
-6. Enter the **Query**, and optionally a **Database URL**.
-7. In the **Response variable** field, enter a name to store the result, for example, `query_result`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **SQL: Query**。
+6. 输入 **Query**，以及可选的 **Database URL**。
+7. 在 **Response variable** 字段中，输入一个用于存储结果的名称，例如 `query_result`。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Query:
-  description: The `SELECT` query to run. Only `SELECT` statements are allowed.
+  description: 要运行的 `SELECT` 查询。仅允许使用 `SELECT` 语句。
   required: true
 Database URL:
-  description: The URL of the database to connect to. If not provided, the default Home Assistant recorder database is used.
+  description: 要连接的数据库的 URL。如果未提供，则使用默认的 Home Assistant recorder 数据库。
   required: false
 Response variable:
-  description: The name of the variable where the result will be stored. If not provided, the result won´t be stored.
+  description: 用于存储结果的变量名称。如果未提供，则不会存储结果。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sql.query`. Because this action returns data, use `response_variable` to capture the result. A basic example looks like this:
+在 YAML 中，此动作称为 `sql.query`。由于此动作会返回数据，请使用 `response_variable` 来捕获结果。一个基本示例如下：
 
 {% example %}
 action: |
@@ -68,44 +68,44 @@ action: |
   response_variable: sun_history
 {% endexample %}
 
-This runs the query and stores the result in the `sun_history` variable.
+这会运行查询并将结果存储在 `sun_history` 变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 query:
   description: >
-    The `SELECT` query to run. Only `SELECT` statements are allowed.
+    要运行的 `SELECT` 查询。仅允许使用 `SELECT` 语句。
   required: true
   type: string
 db_url:
   description: >
-    The URL of the database to connect to. If not provided, the default
-    Home Assistant recorder database is used.
+    要连接的数据库的 URL。如果未提供，则使用默认的
+    Home Assistant recorder 数据库。
   required: false
   type: string
 response_variable:
   description: >
-    The name of the variable where the result will be stored.
-    If not provided, the result won´t be stored.
+    用于存储结果的变量名称。
+    如果未提供，则不会存储结果。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a `result`, which is a list of rows. Each row is a mapping of column names to their values.
+此动作返回一个 `result`，它是一个行列表。每一行都是列名到其值的映射。
 
-The data returned by the database is converted to be compatible with the action response. The following conversions are applied:
+数据库返回的数据会被转换为与动作响应兼容的格式。将应用以下转换：
 
-- `Decimal` types are converted to floats.
-- `date` and `datetime` objects are converted to ISO 8601 formatted strings.
-- `bytes` and `bytearray` are converted to a hexadecimal string prefixed with `0x`.
-- All other basic types (string, integer, float, and boolean) are returned as is.
+- `Decimal` 类型被转换为浮点数。
+- `date` 和 `datetime` 对象被转换为 ISO 8601 格式的字符串。
+- `bytes` 和 `bytearray` 被转换为以 `0x` 为前缀的十六进制字符串。
+- 所有其他基本类型（字符串、整数、浮点数和布尔值）按原样返回。
 
-For the example above, the response looks similar to this:
+对于上面的示例，响应类似于以下内容：
 
 {% example %}
 output: |

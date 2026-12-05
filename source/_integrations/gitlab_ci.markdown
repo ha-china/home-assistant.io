@@ -1,25 +1,25 @@
 ---
-description: How to integrate GitLab-CI Job status within Home Assistant.
+description: 如何在 Home Assistant 中集成 GitLab-CI 作业状态。
 ha_release: 0.8
 ha_domain: gitlab_ci
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **GitLab-CI** {% term integration %} integrates results reported by CI/CD Pipeline Jobs in [GitLab](https://gitlab.com/).
+**GitLab-CI** {% term integration %} 集成 [GitLab](https://gitlab.com/) 中 CI/CD 流水线作业报告的结果。
 
-## Setup
+## 设置
 
-You will need a GitLab repository ID. On the **Details** page for your GitLab repository, just below the project name is **Project ID:**.
+您需要一个 GitLab 仓库 ID。在 GitLab 仓库的 **Details** 页面上，项目名称下方就是 **Project ID:**。
 
-Alternatively, you can use `GitLab_Username/GitLab_RepositoryName`, e.g., `MyCoolUsername/MyCoolRepository`.
+或者，您也可以使用 `GitLab_Username/GitLab_RepositoryName`，例如 `MyCoolUsername/MyCoolRepository`。
 
-A GitLab token with at least the API permission scope is needed, which can be created on the [GitLab Personal Access Tokens](https://gitlab.com/profile/personal_access_tokens) page of your GitLab User Settings.
+需要一个至少具有 API 权限范围的 GitLab 令牌，可以在 GitLab 用户设置中的 [GitLab Personal Access Tokens](https://gitlab.com/profile/personal_access_tokens) 页面创建。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %}, please add the following to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,20 +32,20 @@ sensor:
 
 {% configuration %}
 gitlab_id:
-  description: The GitLab repository identifier.
+  description: GitLab 仓库标识符。
   required: true
   type: string
 token:
-  description: The GitLab API token.
+  description: GitLab API 令牌。
   required: true
   type: string
 name:
-  description: Sensor name as it appears in Home Assistant.
+  description: 在 Home Assistant 中显示的传感器名称。
   required: false
   type: string
   default: GitLab CI Status
 url:
-  description: The GitLab repository URL. Used for self-hosted repositories.
+  description: GitLab 仓库 URL。用于自托管的仓库。
   required: false
   type: string
   default: https://gitlab.com

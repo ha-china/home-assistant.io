@@ -1,41 +1,41 @@
 ---
-title: "Start logging objects"
+title: "开始记录对象"
 action: profiler.start_log_objects
 domain: profiler
-description: "Starts logging the growth of objects in memory."
+description: "开始记录内存中对象的增长情况。"
 related_actions:
   - profiler.stop_log_objects
   - profiler.start_log_object_sources
   - profiler.dump_log_objects
 ---
 
-Use this action to start logging the growth of objects in memory. Its primary use case is finding memory leaks. You can run it for long periods to find slow leaks. For finding fast leaks, [Start logging object sources](/actions/profiler.start_log_object_sources/) is preferred, although it is much more CPU intensive.
+使用此动作开始记录内存中对象的增长情况。它的主要用途是查找内存泄漏。您可以长时间运行它以发现缓慢的泄漏。若要查找快速的泄漏，则更推荐使用[开始记录对象来源](/actions/profiler.start_log_object_sources/)，尽管它会消耗更多的 CPU 资源。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To start logging objects from an automation or a script:
+要从自动化或脚本中开始记录对象：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Start logging objects**.
-6. Optionally, set the **Scan interval**.
-7. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Start logging objects**。
+6. 可选：设置 **Scan interval**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Scan interval:
-  description: How often to log the objects, in seconds. Defaults to 30.
+  description: 记录对象的频率，单位为秒。默认为 30。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.start_log_objects`. A basic example looks like this:
+在 YAML 中，此动作引用为 `profiler.start_log_objects`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,22 +44,22 @@ action: |
     scan_interval: 60
 {% endexample %}
 
-This logs the growth of objects in memory every 60 seconds.
+这将每 60 秒记录一次内存中对象的增长情况。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 scan_interval:
-  description: How often to log the objects, in seconds. Defaults to 30.
+  description: 记录对象的频率，单位为秒。默认为 30。
   required: false
   type: float
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标。
 
-## Good to know
+## 了解更多
 
-See the [corresponding documentation for `growth()`](https://mg.pov.lt/objgraph/objgraph.html#objgraph.growth) for the format in which this data is logged.
+有关此数据记录的格式，请参阅 [`growth()` 的相关文档](https://mg.pov.lt/objgraph/objgraph.html#objgraph.growth)。
 
 {% include actions/try_it.md %}
 

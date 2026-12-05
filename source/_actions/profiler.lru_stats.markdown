@@ -1,41 +1,41 @@
 ---
-title: "Log LRU stats"
+title: "记录 LRU 统计信息"
 action: profiler.lru_stats
 domain: profiler
-description: "Logs statistics from LRU caches."
+description: "记录 LRU 缓存的统计信息。"
 related_actions:
   - profiler.memory
   - profiler.start_log_objects
   - profiler.dump_log_objects
 ---
 
-Use this action to log statistics from [`lru_cache`](https://docs.python.org/3/library/functools.html#functools.lru_cache) and [`lru-dict`](https://pypi.org/project/lru-dict/). This helps you tune Home Assistant and locate memory leaks.
+使用此动作记录来自 [`lru_cache`](https://docs.python.org/3/library/functools.html#functools.lru_cache) 和 [`lru-dict`](https://pypi.org/project/lru-dict/) 的统计信息。这有助于您调优 Home Assistant 并定位内存泄漏。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To log LRU stats from an automation or a script:
+要从自动化或脚本中记录 LRU 统计信息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Log LRU stats**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Log LRU stats**。
+6. 选择 **Save**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.lru_stats`. A basic example looks like this:
+在 YAML 中，此动作写作 `profiler.lru_stats`。一个基本示例如下：
 
 {% example %}
 action: |
   action: profiler.lru_stats
 {% endexample %}
 
-This logs statistics from the LRU caches.
+这将记录 LRU 缓存的统计信息。
 
-This action does not support targets.
+此动作不支持目标（target）。
 
 {% include actions/try_it.md %}
 

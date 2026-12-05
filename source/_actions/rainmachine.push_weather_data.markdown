@@ -1,81 +1,81 @@
 ---
-title: "Push weather data"
+title: "推送天气数据"
 action: rainmachine.push_weather_data
 domain: rainmachine
-description: "Sends weather data from Home Assistant to the RainMachine device."
+description: "将 Home Assistant 的天气数据发送到 RainMachine 设备。"
 related_actions:
   - rainmachine.push_flow_meter_data
 ---
 
-The **RainMachine: Push weather data** action sends weather measurements from Home Assistant to a RainMachine controller. RainMachine uses this data to decide how much to water, so feeding it accurate local weather can improve its watering decisions.
+**RainMachine: Push weather data**（推送天气数据）动作将 Home Assistant 中的天气测量数据发送到 RainMachine 控制器。RainMachine 使用这些数据来决定浇水量，因此为其提供准确的本地天气数据可以改善其浇水决策。
 
-This is useful when you have a personal weather station in Home Assistant and want RainMachine to use its readings instead of, or in addition to, online forecasts.
+当您在 Home Assistant 中拥有个人气象站，并希望 RainMachine 使用其读数（替代或补充在线预报）时，此功能非常有用。
 
 {% include actions/ui_header.md %}
 
-To push weather data from an automation or a script:
+要从自动化或脚本推送天气数据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **RainMachine: Push weather data**.
-6. Select the **Controller** and set the weather values you want to send.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation**（创建自动化）> **Create new automation**（创建新自动化）。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **RainMachine: Push weather data**。
+6. 选择 **Controller**（控制器）并设置您要发送的天气值。
+7. 选择 **Save**（保存）。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Controller:
-  description: The controller for the weather data to be pushed.
+  description: 要推送天气数据的控制器。
   required: true
 Timestamp:
-  description: UNIX timestamp for the weather data. If omitted, the controller's local time at the moment of the call is used.
+  description: 天气数据的 UNIX 时间戳。如果省略，则使用调用时控制器的本地时间。
   required: false
 Min temperature:
-  description: Minimum temperature in the current period, in °C.
+  description: 当前周期内的最低温度，单位为 °C。
   required: false
 Max temperature:
-  description: Maximum temperature in the current period, in °C.
+  description: 当前周期内的最高温度，单位为 °C。
   required: false
 Temperature:
-  description: Current temperature, in °C.
+  description: 当前温度，单位为 °C。
   required: false
 Wind speed:
-  description: Current wind speed, in m/s.
+  description: 当前风速，单位为 m/s。
   required: false
 Solar radiation:
-  description: Daily solar radiation, in MJ/m²/d.
+  description: 每日太阳辐射，单位为 MJ/m²/d。
   required: false
 Evapotranspiration:
-  description: Evapotranspiration, in mm.
+  description: 蒸散量，单位为 mm。
   required: false
 Quantitative Precipitation Forecast:
-  description: Quantitative Precipitation Forecast (QPF), in mm. Send the measured or forecasted value per hour or day, not a cumulative value.
+  description: 定量降水预报（QPF），单位为 mm。发送每小时或每天的实测或预报值，而不是累计值。
   required: false
 Measured rainfall:
-  description: Measured rainfall, in mm. Send the measured or forecasted value per hour or day, not a cumulative value.
+  description: 实测降雨量，单位为 mm。发送每小时或每天的实测或预报值，而不是累计值。
   required: false
 Min relative humidity:
-  description: Minimum relative humidity in the current period, in %RH.
+  description: 当前周期内的最低相对湿度，单位为 %RH。
   required: false
 Max relative humidity:
-  description: Maximum relative humidity in the current period, in %RH.
+  description: 当前周期内的最高相对湿度，单位为 %RH。
   required: false
 Weather condition code:
-  description: Current weather condition code (WNUM).
+  description: 当前天气状况代码（WNUM）。
   required: false
 Barometric pressure:
-  description: Current barometric pressure, in kPa.
+  description: 当前气压，单位为 kPa。
   required: false
 Dew point:
-  description: Current dew point, in °C.
+  description: 当前露点，单位为 °C。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rainmachine.push_weather_data`. A basic example looks like this:
+在 YAML 中，此动作引用为 `rainmachine.push_weather_data`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -86,94 +86,94 @@ action: |
     rain: 2.4
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The controller for the weather data to be pushed.
+    要推送天气数据的控制器。
   required: true
   type: string
 timestamp:
   description: >
-    UNIX timestamp for the weather data. If omitted, the controller's
-    local time at the moment of the call is used.
+    天气数据的 UNIX 时间戳。如果省略，则使用调用时控制器的
+    本地时间。
   required: false
   type: integer
 mintemp:
   description: >
-    Minimum temperature in the current period, in °C.
+    当前周期内的最低温度，单位为 °C。
   required: false
   type: float
 maxtemp:
   description: >
-    Maximum temperature in the current period, in °C.
+    当前周期内的最高温度，单位为 °C。
   required: false
   type: float
 temperature:
   description: >
-    Current temperature, in °C.
+    当前温度，单位为 °C。
   required: false
   type: float
 wind:
   description: >
-    Current wind speed, in m/s.
+    当前风速，单位为 m/s。
   required: false
   type: float
 solarrad:
   description: >
-    Daily solar radiation, in MJ/m²/d.
+    每日太阳辐射，单位为 MJ/m²/d。
   required: false
   type: float
 et:
   description: >
-    Evapotranspiration, in mm.
+    蒸散量，单位为 mm。
   required: false
   type: float
 qpf:
   description: >
-    Quantitative Precipitation Forecast (QPF), in mm. Send the measured
-    or forecasted value per hour or day, not a cumulative value.
+    定量降水预报（QPF），单位为 mm。发送每小时或每天的实测
+    或预报值，而不是累计值。
   required: false
   type: float
 rain:
   description: >
-    Measured rainfall, in mm. Send the measured or forecasted value per
-    hour or day, not a cumulative value.
+    实测降雨量，单位为 mm。发送每小时或每天的实测或预报值，
+    而不是累计值。
   required: false
   type: float
 minrh:
   description: >
-    Minimum relative humidity in the current period, in %RH.
+    当前周期内的最低相对湿度，单位为 %RH。
   required: false
   type: float
 maxrh:
   description: >
-    Maximum relative humidity in the current period, in %RH.
+    当前周期内的最高相对湿度，单位为 %RH。
   required: false
   type: float
 condition:
   description: >
-    Current weather condition code (WNUM).
+    当前天气状况代码（WNUM）。
   required: false
   type: integer
 pressure:
   description: >
-    Current barometric pressure, in kPa.
+    当前气压，单位为 kPa。
   required: false
   type: float
 dewpoint:
   description: >
-    Current dew point, in °C.
+    当前露点，单位为 °C。
   required: false
   type: float
 {% endoptions_yaml %}
 
-## Good to know
+## 谨记
 
-- Enable the local weather push service in RainMachine under **Settings** > **Weather** > **Developer** so the controller uses the values you send.
-- Send all values in metric units. The integration does not convert units for you.
-- For the weather condition code (WNUM) options, see the [RainMachine weather data reference](https://github.com/sprinkler/rainmachine-developer-resources/blob/d47e1ad59dee59e34094ad41636ae289275eb973/sdk-parsers/RMDataFramework/rmWeatherData.py#L13).
+- 在 RainMachine 中的 **Settings**（设置）> **Weather**（天气）> **Developer**（开发者）下启用本地天气推送服务，以便控制器使用您发送的值。
+- 所有值均以公制单位发送。该集成不会为您转换单位。
+- 有关天气状况代码（WNUM）的选项，请参阅 [RainMachine 天气数据参考](https://github.com/sprinkler/rainmachine-developer-resources/blob/d47e1ad59dee59e34094ad41636ae289275eb973/sdk-parsers/RMDataFramework/rmWeatherData.py#L13)。
 
 {% include actions/try_it.md %}
 

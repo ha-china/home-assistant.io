@@ -1,49 +1,49 @@
 ---
-title: "Set thermostat target temperature"
+title: "设置恒温器目标温度"
 action: climate.set_temperature
 domain: climate
-description: "Sets the target temperature of a climate device."
+description: "设置温控设备的目标温度。"
 related_actions:
   - climate.set_hvac_mode
   - climate.set_humidity
   - climate.set_preset_mode
 ---
 
-Use this action to set the target temperature of a climate device, for example to warm a room to a comfortable temperature.
+使用此动作设置温控设备的目标温度，例如将房间加热到舒适的温度。
 
 {% include actions/ui_header.md %}
 
-To set the target temperature from an automation or a script:
+要从自动化或脚本中设置目标温度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the climate device you want to control.
-6. From the actions shown for that target, select **Set thermostat target temperature**.
-7. Set the temperature options you want to apply.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他内容调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择要控制的内容。在 **按目标**（见[目标](#targets)）下，选择要控制的温控设备。
+6. 从该目标显示的动作中，选择 **设置恒温器目标温度**。
+7. 设置要应用的温度选项。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
-Target temperature:
-  description: The temperature setpoint. Use this when the device targets a single temperature.
+目标温度:
+  description: 温度设定值。当设备以单一温度为目标时使用。
   required: false
-Upper target temperature:
-  description: The highest temperature in a target range. Use this together with the lower target temperature when the device targets a range, such as in heat/cool mode.
+目标温度上限:
+  description: 目标温度范围中的最高温度。当设备以温度范围为目标（例如在制热/制冷模式下）时，与目标温度下限一起使用。
   required: false
-Lower target temperature:
-  description: The lowest temperature in a target range. Use this together with the upper target temperature when the device targets a range, such as in heat/cool mode.
+目标温度下限:
+  description: 目标温度范围中的最低温度。当设备以温度范围为目标（例如在制热/制冷模式下）时，与目标温度上限一起使用。
   required: false
-HVAC mode:
-  description: The HVAC mode to switch to before applying the temperature. If not set, the current mode is kept.
+HVAC 模式:
+  description: 应用温度前要切换到的 HVAC 模式。若未设置，则保持当前模式。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `climate.set_temperature`. A basic example looks like this:
+在 YAML 中，将此动作称为 `climate.set_temperature`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -55,9 +55,9 @@ action: |
     hvac_mode: heat
 {% endexample %}
 
-This sets `climate.living_room` to heat to 21 degrees.
+这会将 `climate.living_room` 设置为加热到 21 度。
 
-To set a temperature range in heat/cool mode, use the upper and lower target temperatures instead:
+要在制热/制冷模式下设置温度范围，请改用目标温度上限和下限：
 
 {% example %}
 action: |
@@ -70,45 +70,45 @@ action: |
     hvac_mode: heat_cool
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 temperature:
-  description: The temperature setpoint. Use this when the device targets a single temperature. Do not use together with the upper and lower target temperatures.
+  description: 温度设定值。当设备以单一温度为目标时使用。不要与目标温度上限和下限一起使用。
   required: false
   type: float
 target_temp_high:
-  description: The highest temperature in a target range. Required together with the lower target temperature when the device targets a range, such as in heat/cool mode.
+  description: 目标温度范围中的最高温度。当设备以温度范围为目标（例如在制热/制冷模式下）时，必须与目标温度下限一起使用。
   required: false
   type: float
 target_temp_low:
-  description: The lowest temperature in a target range. Required together with the upper target temperature when the device targets a range, such as in heat/cool mode.
+  description: 目标温度范围中的最低温度。当设备以温度范围为目标（例如在制热/制冷模式下）时，必须与目标温度上限一起使用。
   required: false
   type: float
 hvac_mode:
-  description: The HVAC mode to switch to before applying the temperature. If not set, the current mode is kept.
+  description: 应用温度前要切换到的 HVAC 模式。若未设置，则保持当前模式。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- Use either a single target temperature or a target range, depending on what the device supports. Devices in heat/cool mode use the upper and lower target temperatures together.
+- 根据设备支持的功能，使用单一目标温度或目标温度范围。处于制热/制冷模式的设备会同时使用目标温度上限和下限。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: lower the temperature at night
+### 自动化：夜间调低温度
 
-Set a climate device to a cooler temperature at bedtime to save energy overnight.
+在睡前将温控设备设置为较低温度，以在夜间节省能源。
 
-- **Trigger**: Time: 22:30
-- **Action**: Set thermostat target temperature
-  - **Target**: Living room thermostat
-  - **Target temperature**: 18
+- **触发器**：时间：22:30
+- **动作**：设置恒温器目标温度
+  - **目标**：客厅恒温器
+  - **目标温度**：18
 
 {% details "Show example YAML" %}
 

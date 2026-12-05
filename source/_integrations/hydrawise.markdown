@@ -1,89 +1,89 @@
 ---
-description: Instructions on how to integrate your Hunter Hydrawise Wi-Fi irrigation control system within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Hunter Hydrawise Wi-Fi 灌溉控制系统的说明。
 ha_release: 0.71
 ha_domain: hydrawise
 ---
 
-The **Hunter Hydrawise** {% term integration %} allows you to integrate your [Hunter Hydrawise](https://hydrawise.com) Wi-Fi irrigation controller system in Home Assistant.
+**Hunter Hydrawise** {% term integration %} 集成（integration）允许您将 [Hunter Hydrawise](https://hydrawise.com) Wi-Fi 灌溉控制器系统集成到 Home Assistant 中。
 
-You can see when your zones water and how much water they use, start and stop zones, and pause the automatic watering schedule. For example, skip watering when it rains, get a notification when a zone starts, or track your garden's water use on the energy dashboard.
+您可以查看各区域的浇水时间及用水量，启动和停止区域，以及暂停自动浇水计划。例如，下雨时跳过浇水、在区域开始浇水时收到通知，或在能源仪表盘上跟踪花园的用水量。
 
-## Supported devices
+## 支持的设备
 
-The following Hydrawise controllers are known to be supported:
+以下 Hydrawise 控制器已知受支持：
 
 - Pro-HC
 - HPC
 - HCC
-- X2 with the WAND module
-- HC (discontinued, but still supported)
+- 带有 WAND 模块的 X2
+- HC（已停产，但仍受支持）
 
-Rain sensors and flow meters that are connected to the controller are supported as well.
+连接到控制器的雨水传感器和流量计同样受支持。
 
-## Prerequisites
+## 前提条件
 
-1. To set up the Hydrawise integration, you must first set up an online account at
-[https://app.hydrawise.com](https://app.hydrawise.com).
-2. Generate an API key in the **Account Details** section of the Hydrawise app.
-3. Then, use your online credentials and the API key to configure the integration.
+1. 要设置 Hydrawise 集成，您必须先在
+[https://app.hydrawise.com](https://app.hydrawise.com) 上注册一个在线账户。
+2. 在 Hydrawise 应用的 **Account Details**（账户详情）部分生成一个 API 密钥。
+3. 然后，使用您的在线登录凭据和 API 密钥来配置该集成。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: "The email address you use to sign in to your Hydrawise account."
+  description: "您用于登录 Hydrawise 账户的电子邮箱地址。"
 Password:
-  description: "The password of your Hydrawise account."
+  description: "您的 Hydrawise 账户密码。"
 API key:
-  description: "The API key of your Hydrawise account. You can generate one in the **Account Details** section of the Hydrawise app."
+  description: "您的 Hydrawise 账户的 API 密钥。您可以在 Hydrawise 应用的 **Account Details**（账户详情）部分生成一个。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The integration adds a device for each controller, and a device for each irrigation zone of a controller.
+该集成为每个控制器添加一个设备，并为控制器的每个灌溉区域添加一个设备。
 
-### Controllers
+### 控制器
 
-- **Connectivity**: Whether the controller is connected to the Hydrawise cloud service.
-- **Rain sensor**: Whether the rain sensor detects rain. Only added when a rain sensor is connected to the controller.
-- **Daily active watering time**: How long the zones of the controller watered today.
-- **Daily total water use**, **Daily active water use**, and **Daily inactive water use**: How much water went through the flow meter today, in total, while a zone was watering, and while no zone was watering. Only added when a flow meter is connected to the controller.
+- **Connectivity**（连接状态）：控制器是否已连接到 Hydrawise 云服务。
+- **Rain sensor**（雨水传感器）：雨水传感器是否检测到降雨。仅在控制器连接了雨水传感器时才会添加。
+- **Daily active watering time**（每日活跃浇水时间）：控制器的各区域今天的浇水时长。
+- **Daily total water use**（每日总用水量）、**Daily active water use**（每日活跃用水量）和 **Daily inactive water use**（每日非活跃用水量）：今天流经流量计的总水量、区域浇水时的水量，以及没有区域浇水时的水量。仅在控制器连接了流量计时才会添加。
 
-### Zones
+### 区域
 
-- **Valve**: Opens and closes the zone. An opened zone runs for the default watering duration of the zone, as set in the Hydrawise [mobile or web app](https://www.hydrawise.com).
-- **Watering**: Whether the zone is watering.
-- **Next cycle**: When the next scheduled watering cycle of the zone starts.
-- **Remaining watering time**: How many minutes of the current watering cycle are left.
-- **Daily active watering time**: How long the zone watered today.
-- **Daily active water use**: How much water the zone used today. Only added when a flow meter is connected to the controller.
-- **Automatic watering**: Turns the watering schedule of the zone on or off.
-- **Manual watering**: Starts or stops watering the zone.
+- **Valve**（阀门）：打开和关闭区域。打开的区域会按照在 Hydrawise [移动或网页应用](https://www.hydrawise.com)中设置的区域默认浇水时长运行。
+- **Watering**（浇水）：区域是否正在浇水。
+- **Next cycle**（下一个周期）：区域下一个计划浇水周期的开始时间。
+- **Remaining watering time**（剩余浇水时间）：当前浇水周期还剩多少分钟。
+- **Daily active watering time**（每日活跃浇水时间）：该区域今天的浇水时长。
+- **Daily active water use**（每日活跃用水量）：该区域今天的用水量。仅在控制器连接了流量计时才会添加。
+- **Automatic watering**（自动浇水）：开启或关闭该区域的浇水计划。
+- **Manual watering**（手动浇水）：开始或停止给该区域浇水。
 
-When **Automatic watering** is turned on, the zone follows the Smart Watering schedule set in the Hydrawise [mobile or web app](https://www.hydrawise.com). When it's turned off, the schedule of the zone is suspended for 1 year.
+当 **Automatic watering**（自动浇水）开启时，区域会遵循在 Hydrawise [移动或网页应用](https://www.hydrawise.com)中设置的智能浇水（Smart Watering）计划。当它关闭时，该区域的计划将暂停 1 年。
 
-When **Manual watering** is turned on, the zone runs for 15 minutes.
+当 **Manual watering**（手动浇水）开启时，区域会运行 15 分钟。
 
 {% note %}
-Under normal conditions, the **Automatic watering** switch matches the Smart Watering schedule in the Hydrawise app. The switch turns off while a rain sensor detects rain or while the zone is running. When neither applies, the switch shows the correct state again.
+在正常情况下，**Automatic watering**（自动浇水）开关与 Hydrawise 应用中的智能浇水计划保持一致。当雨水传感器检测到降雨或区域正在运行时，开关会关闭。当这两种情况都不存在时，开关会重新显示正确的状态。
 {% endnote %}
 
-The daily water use sensors can be added to the [energy dashboard](/docs/energy/water/) to track your garden's water use over time. The daily inactive water use is left out of the long-term statistics, as its value can drop during the day.
+每日用水量传感器可以添加到[能源仪表盘](/docs/energy/water/)中，以长期跟踪花园的用水量。每日非活跃用水量不包含在长期统计中，因为其数值在一天中可能会下降。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Skip watering when it rains
+### 自动化：下雨时跳过浇水
 
-If you have a rain gauge or a weather station in Home Assistant, you can use it to pause the watering schedule of a zone for a day once it starts raining.
+如果您在 Home Assistant 中有雨量计或气象站，可以在开始下雨时用它暂停某个区域的浇水计划一天。
 
-- **Trigger**: State of your rain sensor changes to **On**
-- **Action**: Hydrawise: Suspend automatic watering of the zone, until tomorrow
+- **触发器**：您的雨水传感器状态变为 **On**
+- **动作**：Hydrawise: Suspend automatic watering of the zone, until tomorrow
 
-{% details "YAML example for skipping watering when it rains" %}
+{% details "下雨时跳过浇水的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -102,12 +102,12 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Get notified when a zone starts watering
+### 自动化：区域开始浇水时收到通知
 
-- **Trigger**: State of the **Watering** binary sensor of the zone changes to **Running**
-- **Action**: Send a notification
+- **触发器**：区域的 **Watering**（浇水）二进制传感器状态变为 **Running**
+- **动作**：发送通知
 
-{% details "YAML example for a notification when watering starts" %}
+{% details "开始浇水时发送通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -126,74 +126,74 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Hunter Hydrawise** integration {% term polling polls %} the Hydrawise cloud service for the state of your controllers and zones every 5 minutes, and for the water use every hour.
+**Hunter Hydrawise** 集成每 5 分钟{% term polling 轮询 %}一次 Hydrawise 云服务以获取控制器和区域的状态，每小时轮询一次用水量。
 
-Hydrawise strictly limits how often its API can be used. To stay within those limits, the integration spreads its requests over the available budget and can show data from an earlier request when the budget runs out.
+Hydrawise 严格限制其 API 的使用频率。为了不超出这些限制，该集成会将请求分散到可用配额中，并在配额用尽时显示来自较早请求的数据。
 
-A controller checks in with the Hydrawise cloud service about every 15 seconds, sometimes less often. A command, like opening a valve, takes effect the next time the controller checks in. Home Assistant shows the state you set right away, and the state reported by the controller with a later update.
+控制器大约每 15 秒向 Hydrawise 云服务签到一次，有时频率更低。像打开阀门这样的命令会在控制器下次签到时生效。Home Assistant 会立即显示您设置的状态，并在稍后的更新中显示控制器报告的状态。
 
-## Known limitations
+## 已知限制
 
-- The integration works through the Hydrawise cloud service. It needs an internet connection, and there is no local control of the controller.
-- States can take up to a few minutes to update, as described under [Data updates](#data-updates).
-- The water use sensors require a flow meter connected to the controller.
-- The watering schedules and programs can't be changed from Home Assistant. Use the Hydrawise app for that.
-- **Manual watering** always runs a zone for 15 minutes, and opening a **Valve** runs it for its default watering duration. To water for a different duration, use the [start watering](/actions/hydrawise.start_watering/) action.
+- 该集成通过 Hydrawise 云服务工作。它需要互联网连接，且无法对控制器进行本地控制。
+- 状态更新可能需要几分钟时间，如[数据更新](#data-updates)部分所述。
+- 用水量传感器需要连接到控制器的流量计。
+- 无法从 Home Assistant 更改浇水计划和程序。请使用 Hydrawise 应用进行更改。
+- **Manual watering**（手动浇水）总是让区域运行 15 分钟，打开 **Valve**（阀门）则按其默认浇水时长运行。若要以不同的时长浇水，请使用 [start watering](/actions/hydrawise.start_watering/) 动作。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Can't set up the integration" %}
+{% details "无法设置集成" %}
 
-### Symptom: "Invalid authentication"
+### 症状："Invalid authentication"（身份验证无效）
 
-When trying to set up the integration, the form shows the message "Invalid authentication".
+尝试设置集成时，表单显示 "Invalid authentication" 消息。
 
-#### Description
+#### 描述
 
-Hydrawise didn't accept the username, password, or API key.
+Hydrawise 未接受用户名、密码或 API 密钥。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure you can sign in to the Hydrawise app with the same username and password.
-2. Generate a new API key in the **Account Details** section of the Hydrawise app, and use that one.
+1. 确保您可以使用相同的用户名和密码登录 Hydrawise 应用。
+2. 在 Hydrawise 应用的 **Account Details**（账户详情）部分生成一个新的 API 密钥，并使用新的密钥。
 
-If the integration was already set up and stopped working after you changed your password or API key, Home Assistant asks you to reauthenticate. You can also update the credentials yourself: go to {% my integrations title="**Settings** > **Devices & services**" %}, select **Hunter Hydrawise**, select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, and select **Reconfigure**.
-
-{% enddetails %}
-
-{% details "Entities are unavailable" %}
-
-### Symptom: The entities of a controller are unavailable
-
-#### Description
-
-The controller isn't connected to the Hydrawise cloud service, or Home Assistant can't reach the Hydrawise cloud service. The **Connectivity** binary sensor of the controller shows the connection.
-
-#### Resolution
-
-1. Check that the controller has power and is connected to your Wi-Fi network.
-2. Check that the Hydrawise app shows the controller as online.
+如果集成已经设置，但在您更改密码或 API 密钥后停止工作，Home Assistant 会要求您重新进行身份验证。您也可以自行更新凭据：前往 {% my integrations title="**Settings** > **Devices & services**" %}，选择 **Hunter Hydrawise**，选择该条目旁边的三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Reconfigure**（重新配置）。
 
 {% enddetails %}
 
-{% details "States update slowly" %}
+{% details "实体不可用" %}
 
-### Symptom: A zone started or stopped, but Home Assistant shows it minutes later
+### 症状：控制器的实体不可用
 
-#### Description
+#### 描述
 
-Home Assistant only learns about changes the next time it updates the data, as described under [Data updates](#data-updates).
+控制器未连接到 Hydrawise 云服务，或者 Home Assistant 无法访问 Hydrawise 云服务。控制器的 **Connectivity**（连接状态）二进制传感器会显示连接情况。
 
-#### Resolution
+#### 解决方法
 
-This is expected. Updating the entities more often doesn't help: Hydrawise limits how often you can use its API, and once the integration reaches that limit, it shows data from an earlier request.
+1. 检查控制器是否有电，并已连接到您的 Wi-Fi 网络。
+2. 检查 Hydrawise 应用是否显示控制器为在线状态。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "状态更新缓慢" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：某个区域已开始或停止，但 Home Assistant 几分钟后才显示
+
+#### 描述
+
+Home Assistant 只会在下次更新数据时才获知更改，如[数据更新](#data-updates)部分所述。
+
+#### 解决方法
+
+这是正常现象。更频繁地更新实体并无帮助：Hydrawise 限制了 API 的使用频率，一旦集成达到该限制，它就会显示来自较早请求的数据。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

@@ -1,8 +1,8 @@
 ---
-title: "Volume"
+title: "音量"
 action: hdmi_cec.volume
 domain: hdmi_cec
-description: "Changes the volume or mute state of the HDMI-CEC audio system."
+description: "更改 HDMI-CEC 音频系统的音量或静音状态。"
 related_actions:
   - hdmi_cec.power_on
   - hdmi_cec.standby
@@ -11,41 +11,41 @@ related_actions:
   - hdmi_cec.send_command
 ---
 
-The **HDMI-CEC: Volume** action changes the volume on your HDMI-CEC audio system, such as a TV or AV receiver. You can step the volume up or down by a number of levels, or mute and unmute the audio.
+**HDMI-CEC: 音量** 动作可更改 HDMI-CEC 音频系统（例如电视或 AV 接收器）的音量。你可以将音量调高或调低若干级，也可以将音频静音或取消静音。
 
-Use it to give a dashboard button or an automation control over the volume, for example lowering it automatically when a doorbell rings.
+你可以用它让仪表盘按钮或自动化控制音量，例如在门铃响起时自动降低音量。
 
 {% include actions/ui_header.md %}
 
-To change the volume from an automation or a script:
+要从自动化或脚本中更改音量：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HDMI-CEC: Volume**.
-6. Set how many levels to step **Up** or **Down**, or choose a **Mute** option.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HDMI-CEC: 音量**。
+6. 设置 **调高** 或 **调低** 多少级，或选择一个 **静音** 选项。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Up:
-  description: The number of levels to increase the volume by.
+  description: 将音量提高的级数。
   required: false
 Down:
-  description: The number of levels to decrease the volume by.
+  description: 将音量降低的级数。
   required: false
 Mute:
-  description: Mute, unmute, or toggle the audio system.
+  description: 将音频系统静音、取消静音或切换静音状态。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hdmi_cec.volume`. A basic example looks like this:
+在 YAML 中，请将此动作称为 `hdmi_cec.volume`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -54,48 +54,48 @@ action: |
     down: 3
 {% endexample %}
 
-This decreases the volume by three levels.
+这会将音量降低三级。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 up:
   description: >
-    The number of levels to increase the volume by.
+    将音量提高的级数。
   required: false
   type: integer
 down:
   description: >
-    The number of levels to decrease the volume by.
+    将音量降低的级数。
   required: false
   type: integer
 mute:
   description: >
-    Mute, unmute, or toggle the audio system. One of `on`, `off`, or
-    `toggle`.
+    将音频系统静音、取消静音或切换静音状态。取值为 `on`、`off` 或
+    `toggle` 之一。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- Use one option per call. Combine separate **HDMI-CEC: Volume** actions if you need to do more than one thing.
-- The audio system must support volume control over CEC for this action to have an effect.
+- 每次调用只使用一个选项。如果你需要执行多项操作，请组合使用多个单独的 **HDMI-CEC: 音量** 动作。
+- 音频系统必须支持通过 CEC 控制音量，此动作才会生效。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: lower the volume when the doorbell rings
+### 自动化：门铃响起时降低音量
 
-When someone rings the doorbell, step the volume down so you can hear them.
+当有人按门铃时，调低音量，以便你能听清对方说话。
 
-- **Trigger**: State changed
-  - **Entity**: Doorbell sensor
-  - **To**: On
-- **Action**: HDMI-CEC: Volume
+- **触发器**：状态改变
+  - **实体**：门铃传感器
+  - **变为**：开启
+- **动作**：HDMI-CEC: 音量
 
-{% details "YAML example for lowering the volume on a doorbell press" %}
+{% details "按下门铃时降低音量的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,8 +1,8 @@
 ---
-title: "Update"
+title: "更新"
 action: hdmi_cec.update
 domain: hdmi_cec
-description: "Updates the state of HDMI-CEC devices from the bus."
+description: "从总线更新 HDMI-CEC 设备的状态。"
 related_actions:
   - hdmi_cec.power_on
   - hdmi_cec.standby
@@ -11,52 +11,52 @@ related_actions:
   - hdmi_cec.volume
 ---
 
-The **HDMI-CEC: Update** action refreshes the state of your HDMI-CEC devices by polling the bus. Home Assistant asks each device for its current status, such as whether it is on or in standby, and updates the matching entities.
+**HDMI-CEC: Update** 动作通过轮询总线来刷新 HDMI-CEC 设备的状态。Home Assistant 会向每台设备询问其当前状态，例如它是处于开启还是待机状态，并更新与之匹配的实体。
 
-Use it when you want to make sure the states in Home Assistant match what your devices are actually doing, for example right after powering things on or off outside of Home Assistant.
+当你想确保 Home Assistant 中的状态与设备实际所处的情况一致时，就可以使用它，例如在 Home Assistant 之外开启或关闭某些设备之后立即使用。
 
 {% include actions/ui_header.md %}
 
-To refresh the state of your HDMI-CEC devices from an automation or a script:
+要从自动化或脚本中刷新 HDMI-CEC 设备的状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HDMI-CEC: Update**.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你是新建自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时才会运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HDMI-CEC: Update**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hdmi_cec.update`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `hdmi_cec.update`。一个基本示例如下：
 
 {% example %}
 action: |
   action: hdmi_cec.update
 {% endexample %}
 
-This polls the bus and refreshes the state of all HDMI-CEC devices.
+这会轮询总线并刷新所有 HDMI-CEC 设备的状态。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: refresh device states every few minutes
+### 自动化：每隔几分钟刷新设备状态
 
-Keep the HDMI-CEC entity states current by polling the bus on a regular schedule.
+通过按固定计划轮询总线，让 HDMI-CEC 实体的状态保持最新。
 
-- **Trigger**: Time pattern, every five minutes
-- **Action**: HDMI-CEC: Update
+- **触发器**：时间模式，每五分钟
+- **动作**：HDMI-CEC: Update
 
 {% details "YAML example for refreshing device states on a schedule" %}
 

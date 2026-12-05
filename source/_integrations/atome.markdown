@@ -1,23 +1,23 @@
 ---
-description: Integrate Atome Linky consumption data within Home Assistant.
+description: 在 Home Assistant 中集成 Atome Linky 的用电数据。
 ha_release: 0.99
 ha_domain: atome
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Atome Linky** {% term integration %} is retrieving the consumption of your home from the [Direct Energy Atome electric meter](https://total.direct-energie.com/particuliers/electricite/compteur-linky/atome).
-This special little device is connected to a Linky Electric Meter, and sends live data to a cloud platform.
+**Atome Linky** {% term integration %} 会从 [Direct Energy Atome 电表](https://total.direct-energie.com/particuliers/electricite/compteur-linky/atome) 获取您家的用电量。
+这个特殊的小设备连接到 Linky 电表，并将实时数据发送到云平台。
 
-As there is no official documentation for the API, the integration retrieves data from the API used in the Atome mobile app, [hosted here](https://esoftlink.esoftthings.com/).
+由于该 API 没有官方文档，此集成会从 Atome 移动应用中使用的 API 获取数据，[该 API 托管在此处](https://esoftlink.esoftthings.com/)。
 
-## Configuration
+## 配置
 
-To use it, you need to order the device directly from "Total Direct Energie" Mobile App. Then you need to follow up the installation (covered in the Atome App).
-The configuration (see below) needs your Atome username & password you created during the initialization of the Atome device.
+要使用它，您需要直接从“Total Direct Energie”移动应用订购该设备。然后您需要跟进安装流程（Atome 应用中有所说明）。
+配置（见下文）需要您在初始化 Atome 设备时创建的 Atome 用户名和密码。
 
-Next, add the Atome sensor to your {% term "`configuration.yaml`" %} file.
+接下来，将 Atome 传感器添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,11 +30,11 @@ sensor:
 
 {% configuration %}
 username:
-  description: The Atome account username.
+  description: Atome 账户用户名。
   required: true
   type: string
 password:
-  description: The Atome account password.
+  description: Atome 账户密码。
   required: true
   type: string
 {% endconfiguration %}

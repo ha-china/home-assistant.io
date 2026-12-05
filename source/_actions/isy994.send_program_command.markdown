@@ -1,45 +1,45 @@
 ---
-title: Send program command
+title: 发送程序命令
 action: isy994.send_program_command
 domain: isy994
-description: "Sends a command to control an ISY program or folder."
+description: "发送命令以控制 ISY 程序或文件夹。"
 related_actions:
   - isy994.send_node_command
   - isy994.rename_node
 ---
 
-With this action, you can send a command to control an ISY program or folder, such as running or stopping it.
+使用此动作，你可以发送命令来控制 ISY 程序或文件夹，例如运行或停止它。
 
-This action does not support targets. Instead, you identify the program by its address or name, and you can optionally choose which ISY to use when you have more than one connected.
+此动作不支持目标（target）。相反，你需要通过程序的地址或名称来标识程序，并且在你连接了多个 ISY 时，可以选择使用哪一个。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Universal Devices ISY/IoX: Send program command**.
-6. Select the **Command**, and identify the program with either its **Address** or **Name**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Universal Devices ISY/IoX: Send program command**。
+6. 选择 **命令**，并通过 **地址** 或 **名称** 标识程序。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Command:
-  description: "The command to send to the program. One of `run`, `run_then`, `run_else`, `stop`, `enable`, `disable`, `enable_run_at_startup`, or `disable_run_at_startup`."
+  description: "要发送给程序的命令。为 `run`、`run_then`、`run_else`、`stop`、`enable`、`disable`、`enable_run_at_startup` 或 `disable_run_at_startup` 之一。"
 Address:
-  description: The address of the program to control. Use either the address or the name.
+  description: 要控制的程序的地址。使用地址或名称之一。
 Name:
-  description: The name of the program to control. Use either the address or the name.
+  description: 要控制的程序的名称。使用地址或名称之一。
 ISY:
-  description: The name of the ISY to use when you have more than one connected. When left empty, the command runs on every ISY that has a matching program.
+  description: 当你连接了多个 ISY 时要使用的 ISY 名称。留空时，命令会在每个具有匹配程序的 ISY 上运行。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `isy994.send_program_command`. A basic example looks like this:
+在 YAML 中，将此动作称为 `isy994.send_program_command`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -49,31 +49,31 @@ action: |
     name: "My program"
 {% endexample %}
 
-This runs the ISY program named "My program".
+这会运行名为 "My program" 的 ISY 程序。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 command:
-  description: "The command to send to the program. One of `run`, `run_then`, `run_else`, `stop`, `enable`, `disable`, `enable_run_at_startup`, or `disable_run_at_startup`."
+  description: "要发送给程序的命令。为 `run`、`run_then`、`run_else`、`stop`、`enable`、`disable`、`enable_run_at_startup` 或 `disable_run_at_startup` 之一。"
   required: true
   type: string
 address:
-  description: The address of the program to control. Use either the address or the name.
+  description: 要控制的程序的地址。使用地址或名称之一。
   required: false
   type: string
 name:
-  description: The name of the program to control. Use either the address or the name.
+  description: 要控制的程序的名称。使用地址或名称之一。
   required: false
   type: string
 isy:
-  description: The name of the ISY to use when you have more than one connected. When left empty, the command runs on every ISY that has a matching program.
+  description: 当你连接了多个 ISY 时要使用的 ISY 名称。留空时，命令会在每个具有匹配程序的 ISY 上运行。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% note %}
-You must provide either the address or the name to identify the program.
+你必须提供地址或名称来标识程序。
 {% endnote %}
 
 {% include actions/try_it.md %}

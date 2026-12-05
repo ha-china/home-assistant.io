@@ -1,9 +1,9 @@
 ---
-title: "Post"
+title: "发布"
 action: mastodon.post
 domain: mastodon
 response: optional
-description: "Posts a status on your Mastodon account."
+description: "在您的 Mastodon 账户上发布一条状态。"
 related_actions:
   - mastodon.get_account
   - mastodon.update_profile
@@ -11,87 +11,87 @@ related_actions:
   - mastodon.unmute_account
 ---
 
-The **Mastodon: Post** action publishes a status to your Mastodon account.
+**Mastodon: Post** 动作会向您的 Mastodon 账户发布一条状态。
 
-This is handy when you want Home Assistant to share something automatically, for example posting your local weather station readings each morning or announcing when your solar panels hit a production milestone. You can attach media, add a content warning, and control who sees the post.
+当您希望 Home Assistant 自动分享某些内容时，这非常实用，例如每天早上发布本地气象站的数据，或在太阳能电池板达到发电里程碑时发布公告。您可以附加媒体、添加内容警告，并控制谁可以看到这条帖子。
 
 {% include actions/ui_header.md %}
 
-To post a status from an automation or a script:
+要从自动化或脚本中发布状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mastodon: Post**.
-6. Select the **Mastodon account** to post to and enter the **Status**. Set any optional fields you need.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Mastodon: Post**。
+6. 选择要发布到的 **Mastodon account**，并输入 **Status**。根据需要设置任何可选字段。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mastodon account:
-  description: The Mastodon account to post to.
+  description: 要发布到的 Mastodon 账户。
   required: true
 Status:
-  description: The status text to post.
+  description: 要发布的状态文本。
   required: true
 Visibility:
-  description: "The visibility of the post: public, unlisted, private, or direct. If omitted, your account's default visibility is used."
+  description: "帖子的可见性：public（公开）、unlisted（不公开列出）、private（仅关注者）或 direct（私信）。如果省略，将使用您账户的默认可见性。"
   required: false
 Who can quote:
-  description: "Who can quote this post: public, followers, or nobody. Ignored if the visibility is private or direct."
+  description: "谁可以引用此帖子：public（公开）、followers（关注者）或 nobody（无人）。如果可见性为 private 或 direct，则忽略此项。"
   required: false
 Idempotency key:
-  description: A unique key for this post. Subsequent posts with the same key are ignored by your Mastodon instance for up to one hour, which prevents duplicates.
+  description: 此帖子的唯一键。在长达一小时内，您的 Mastodon 实例会忽略使用相同键的后续发布，从而防止重复。
   required: false
 Content warning:
-  description: Text shown as a warning before the status text. If omitted, no warning is displayed.
+  description: 在状态文本之前显示的警告文本。如果省略，则不显示警告。
   required: false
 Language:
-  description: The language of the post. If omitted, your Mastodon account preference is used.
+  description: 帖子的语言。如果省略，将使用您的 Mastodon 账户偏好设置。
   required: false
 Media:
-  description: Media to attach to the post. Up to 4 images, videos, or 1 audio file.
+  description: 要附加到帖子的媒体。最多 4 张图片、视频，或 1 个音频文件。
   required: false
 Media warning:
-  description: Mark the attached media as sensitive.
+  description: 将附加的媒体标记为敏感内容。
   required: false
 In reply to:
-  description: The ID of the status to reply to. Setting this makes the new post a reply, allowing you to create or continue a thread.
+  description: 要回复的状态的 ID。设置此项会使新帖子成为回复，让您可以创建或延续一个话题串。
   required: false
 Quote:
-  description: The ID of the status to quote in this post.
+  description: 要在此帖子中引用的状态的 ID。
   required: false
 {% endoptions_ui %}
 
-### Media options
+### 媒体选项
 
-Media attachments are configured in the **Media** field. Each item supports:
+媒体附件在 **Media** 字段中配置。每一项支持：
 
 {% options_ui %}
 Media source:
-  description: Media to attach to the post, such as image, video, or audio. If a camera source is selected, a snapshot of the camera's current view is captured when the post is sent.
+  description: 要附加到帖子的媒体，例如图片、视频或音频。如果选择了摄像头源，则在发送帖子时会捕获摄像头当前画面的快照。
   required: true
 Alt text:
-  description: Alternative text describing the attached media for people who are blind or visually impaired. Providing alt text improves accessibility and may be required by some Mastodon instances.
+  description: 描述所附加媒体的替代文本，供盲人或视障人士使用。提供替代文本可以提升无障碍性，某些 Mastodon 实例可能会要求提供。
   required: false
 Horizontal focus:
-  description: Horizontal focal point used when previewing or cropping an image. Use -1.0 for the far left, 0.0 for the center, and 1.0 for the far right.
+  description: 预览或裁剪图片时使用的水平焦点。最左侧使用 -1.0，中心使用 0.0，最右侧使用 1.0。
   required: false
 Vertical focus:
-  description: Vertical focal point used when previewing or cropping an image. Use -1.0 for the top, 0.0 for the center, and 1.0 for the bottom.
+  description: 预览或裁剪图片时使用的垂直焦点。顶部使用 -1.0，中心使用 0.0，底部使用 1.0。
   required: false
 Thumbnail:
-  description: Custom thumbnail for an audio attachment. If a camera source is selected, a snapshot of the camera's current view is captured when the post is sent.
+  description: 音频附件的自定义缩略图。如果选择了摄像头源，则在发送帖子时会捕获摄像头当前画面的快照。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mastodon.post`. A basic example looks like this:
+在 YAML 中，此动作写作 `mastodon.post`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -101,111 +101,109 @@ action: |
     status: "A toot from Home Assistant"
 {% endexample %}
 
-To find the `config_entry_id`, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select this action, choose your Mastodon account, and switch to YAML mode.
+要查找 `config_entry_id`，请前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}，选择此动作，选择您的 Mastodon 账户，然后切换到 YAML 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Mastodon config entry to use.
+    要使用的 Mastodon 配置条目的 ID。
   required: true
   type: string
 status:
   description: >
-    The status text to post.
+    要发布的状态文本。
   required: true
   type: string
 visibility:
   description: >
-    The visibility of the post: public, unlisted, private, or direct. If
-    omitted, your account's default visibility is used.
+    帖子的可见性：public（公开）、unlisted（不公开列出）、private（仅关注者）或
+    direct（私信）。如果省略，将使用您账户的默认可见性。
   required: false
   type: string
 quote_approval_policy:
   description: >
-    Who can quote this post: public, followers, or nobody. Ignored if the
-    visibility is private or direct.
+    谁可以引用此帖子：public（公开）、followers（关注者）或 nobody（无人）。如果
+    可见性为 private 或 direct，则忽略此项。
   required: false
   type: string
 idempotency_key:
   description: >
-    A unique key for this post. Subsequent posts with the same key are ignored
-    by your Mastodon instance for up to one hour, which prevents duplicates.
+    此帖子的唯一键。在长达一小时内，您的 Mastodon 实例会忽略使用相同键的后续发布，
+    从而防止重复。
   required: false
   type: string
 content_warning:
   description: >
-    Text shown as a warning before the status text. If omitted, no warning is
-    displayed.
+    在状态文本之前显示的警告文本。如果省略，则不显示警告。
   required: false
   type: string
 language:
   description: >
-    The language of the post. If omitted, your Mastodon account preference is
-    used.
+    帖子的语言。如果省略，将使用您的 Mastodon 账户偏好设置。
   required: false
   type: string
 media:
   description: >
-    Media to attach to the post. Up to 4 images, videos, or 1 audio file.
+    要附加到帖子的媒体。最多 4 张图片、视频，或 1 个音频文件。
   required: false
   type: list
 media_warning:
   description: >
-    Mark the attached media as sensitive.
+    将附加的媒体标记为敏感内容。
   required: false
   type: boolean
   default: false
 in_reply_to:
   description: >
-    The ID of the status to reply to. Setting this makes the new post a reply, allowing you to create or continue a thread.
+    要回复的状态的 ID。设置此项会使新帖子成为回复，让您可以创建或延续一个话题串。
   required: false
   type: string
 quoted_status:
   description: >
-    The ID of the status to quote in this post.
+    要在此帖子中引用的状态的 ID。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% note %}
-Mastodon holds idempotency keys for up to one hour. The exact timeframe is controlled by your Mastodon instance, not Home Assistant. If you do not set an idempotency key, the post is published without any duplicate check.
+Mastodon 会将幂等键保留长达一小时。确切的时间范围由您的 Mastodon 实例控制，而不是 Home Assistant。如果您未设置幂等键，帖子将在没有任何重复检查的情况下发布。
 {% endnote %}
 
-### Media options in YAML
+### YAML 中的媒体选项
 
-Media attachments are configured in the `media` field. Each item supports:
+媒体附件在 `media` 字段中配置。每一项支持：
 
 {% options_yaml %}
 media_source:
   description: >
-    Media to attach to the post, such as image, video, or audio. If a camera source is selected, a snapshot of the camera's current view is captured when the post is sent.
+    要附加到帖子的媒体，例如图片、视频或音频。如果选择了摄像头源，则在发送帖子时会捕获摄像头当前画面的快照。
   required: true
   type: map
 media_description:
   description: >
-    Alternative text describing the attached media for people who are blind or visually impaired. Providing alt text improves accessibility and may be required by some Mastodon instances.
+    描述所附加媒体的替代文本，供盲人或视障人士使用。提供替代文本可以提升无障碍性，某些 Mastodon 实例可能会要求提供。
   required: false
   type: string
 focus_x:
   description: >
-    Horizontal focal point used when previewing or cropping an image. Use -1.0 for the far left, 0.0 for the center, and 1.0 for the far right.
+    预览或裁剪图片时使用的水平焦点。最左侧使用 -1.0，中心使用 0.0，最右侧使用 1.0。
   required: false
   type: float
 focus_y:
   description: >
-    Vertical focal point used when previewing or cropping an image. Use -1.0 for the top, 0.0 for the center, and 1.0 for the bottom.
+    预览或裁剪图片时使用的垂直焦点。顶部使用 -1.0，中心使用 0.0，底部使用 1.0。
   required: false
   type: float
 thumbnail:
   description: >
-    Custom thumbnail for an audio attachment. If a camera source is selected, a snapshot of the camera's current view is captured when the post is sent.
+    音频附件的自定义缩略图。如果选择了摄像头源，则在发送帖子时会捕获摄像头当前画面的快照。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
@@ -213,9 +211,9 @@ thumbnail:
 
 {% include actions/more_examples.md %}
 
-### Post a private status
+### 发布一条私密状态
 
-This posts a status that only your followers can see, because the visibility is set to `private`.
+这会发布一条只有您的关注者可以看到的状态，因为可见性设置为 `private`。
 
 {% details "YAML example for a private post" %}
 
@@ -230,9 +228,9 @@ action: |
 
 {% enddetails %}
 
-### Post with media, a description, and a content warning
+### 发布带媒体、描述和内容警告的帖子
 
-This posts a status with an attached image, a media description, a content warning, and an `unlisted` visibility so it does not appear in the public timeline.
+这会发布一条带有附加图片、媒体描述、内容警告的状态，并将可见性设置为 `unlisted`，使其不会出现在公开时间线中。
 
 {% details "YAML example for a media post with a content warning" %}
 

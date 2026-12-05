@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate the AirTouch 4 A/C controller into Home Assistant.
+description: 将 AirTouch 4 空调控制器集成到 Home Assistant 的说明。
 ha_release: 2021.9
 ha_domain: airtouch4
 ---
 
-The **AirTouch 4** {% term integration %} allows you to control Ducted Air Conditioning Systems that are using the [AirTouch 4](https://www.airtouch.net.au/airtouch/airtouch-4/) controller. Currently, this integration only supports AirTouch 4 controllers with the Individual Temperature Control (ITC) modules.
+**AirTouch 4** {% term integration %} 允许您控制使用 [AirTouch 4](https://www.airtouch.net.au/airtouch/airtouch-4/) 控制器的管道式空调系统。目前，此集成仅支持配备独立温度控制（ITC）模块的 AirTouch 4 控制器。
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
-### Climate
+### 气候
 
-The {% term integration %} will create a climate {% term entity %} for each {% term zone %} that is temperature-controlled.
+该 {% term integration %} 将为每个受温度控制的 {% term zone %} 创建一个气候 {% term entity %}。

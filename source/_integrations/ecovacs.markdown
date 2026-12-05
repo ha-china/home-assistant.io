@@ -1,97 +1,97 @@
 ---
-description: Instructions on how to integrate Ecovacs vacuums and mowers within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Ecovacs 扫地机器人和割草机的说明。
 ha_release: 0.77
 ha_domain: ecovacs
 ---
 
-The **Ecovacs** {% term integration %} integrates [Ecovacs](https://www.ecovacs.com) robotic vacuum cleaners and lawn mowers.
+**Ecovacs** {% term integration %} 集成 [Ecovacs](https://www.ecovacs.com) 扫地机器人和割草机。
 
-This is for the "Deebot" series of robotic vacuum cleaners and the "GOAT" series of robotic lawn mowers from Ecovacs.
+本集成适用于 Ecovacs 的 "Deebot" 系列扫地机器人和 "GOAT" 系列机器人割草机。
 
-Note that Ecovacs also has other types of cleaning robots that are not supported by this integration.
+请注意，Ecovacs 还有其他类型的清洁机器人，本集成不支持这些设备。
 
-## Prerequisites
+## 前提条件
 
-You will need your Ecovacs account information (username and password) to discover and control vacuums and mowers in your account. Your username is the same as your email address.
+你需要 Ecovacs 账户信息（用户名和密码）来发现和控制你账户中的扫地机器人和割草机。你的用户名与你的电子邮件地址相同。
 
-Additional note: There are some issues with password encoding. Using some special characters, for example `-` and `?`, in your password may not work.
+补充说明：密码编码存在一些问题。在密码中使用某些特殊字符（例如 `-` 和 `?`）可能无法正常工作。
 
 {% include integrations/config_flow.md %}
 
-During setup, you can choose to use a self-hosted instance over the cloud servers. Self-hosting comes with some requirements and limitations. See [Self-hosted configuration](#self-hosted-configuration) for additional details.
+在设置过程中，你可以选择使用自托管实例而非云服务器。自托管有一些要求和限制。详见[自托管配置](#self-hosted-configuration)。
 
-## Provided entities
+## 提供的实体
 
-The Ecovacs integration provides a vacuum {% term entity %} for each device that is connected to your Ecovacs account.
+Ecovacs 集成为连接到你的 Ecovacs 账户的每个设备提供一个扫地机器人 {% term entity %}。
 
-Using the vacuum entity, you can monitor and control your Ecovacs Deebot vacuum.
+通过该扫地机器人实体，你可以监控和控制你的 Ecovacs Deebot 扫地机器人。
 
-Additionally, **depending on your model**, the integration provides the following entities:
+此外，**取决于你的型号**，本集成提供以下实体：
 
-- **Binary sensor**:
-  - `Mop attached`: On if the mop is attached. Note: If you do not see the state change to `Mop attached` in Home Assistant, you may need to wake up the robot to push the state change. Some models report an entity state change only if the overall status of the vacuum has changed. For example, if the overall state changes from `docked` to `cleaning`.
-- **Button**:
-  - `Reset lifespan`: For each supported component, a button entity to reset the lifespan will be created. All [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-  - `Relocate`: Button entity to trigger manual relocation.
-  - `Station actions`: For each supported station action, a button entity will be created: `Clean base`, `Dry mop`, `Empty dustbin`, and `Wash mop`.
-- **Event**:
-  - `Last job`: Provides the stop reason as event_type
-- **Image**:
-  - `Map`: The floorplan/map as an image in SVG format.
-- **Number**:
-  - `Clean count`: Set the number of times to clean the area. Disabled by default.
-  - `Cut direction`: Set the mower cutting direction (from 0 to 180 degrees). Disabled by default.
-  - `Mop wash interval`: Set after how many minutes of cleaning the station washes the mop. Disabled by default.
-  - `Volume`: Set the volume. Disabled by default.
-  - `Water flow level`: Set a precise water flow level used during cleaning with the mop.
-- **Select**:
-  - `Active map`: Select the active map. The ID will be shown when the map has no name.
-  - `Auto-empty frequency`: Set how often the station empties the dust bin of the bot.
-  - `Efficiency mode`: Choose between `Standard` and `Energy efficient` cleaning. Disabled by default.
-  - `Water flow level`: Choose from predefined water flow levels used during cleaning with the mop.
-  - `Work mode`: Specify the mode, how the bot should clean. Disabled by default.
-- **Sensor**:
-  - `Error`: The error code and a description of the error. `0` means no error. Disabled by default.
-  - `Lifespan`: For each supported component, an entity with the remaining lifespan will be created.
-  - `Network`: The following network related entities will be created. All disabled by default.
+- **二元传感器**：
+  - `Mop attached`：如果安装了拖布则为开。注意：如果你在 Home Assistant 中没有看到 `Mop attached` 的状态变化，你可能需要唤醒机器人以推送状态变化。某些型号仅在扫地机器人的整体状态发生变化时才报告实体状态变化。例如，当整体状态从 `docked` 变为 `cleaning` 时。
+- **按钮**：
+  - `Reset lifespan`：对于每个受支持的部件，将创建一个用于重置寿命的按钮实体。所有均[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+  - `Relocate`：用于触发手动重定位的按钮实体。
+  - `Station actions`：对于每个受支持的基站动作，将创建一个按钮实体：`Clean base`、`Dry mop`、`Empty dustbin` 和 `Wash mop`。
+- **事件**：
+  - `Last job`：以 event_type 的形式提供停止原因
+- **图像**：
+  - `Map`：SVG 格式的平面图/地图图像。
+- **数字**：
+  - `Clean count`：设置清扫该区域的次数。默认禁用。
+  - `Cut direction`：设置割草机的切割方向（0 到 180 度）。默认禁用。
+  - `Mop wash interval`：设置清扫多少分钟后基站清洗拖布。默认禁用。
+  - `Volume`：设置音量。默认禁用。
+  - `Water flow level`：设置使用拖布清扫时的精确水流量等级。
+- **选择**：
+  - `Active map`：选择活动地图。当地图没有名称时将显示其 ID。
+  - `Auto-empty frequency`：设置基站清空机器人尘盒的频率。
+  - `Efficiency mode`：在 `Standard` 和 `Energy efficient` 清扫模式之间选择。默认禁用。
+  - `Water flow level`：从使用拖布清扫时的预定义水流量等级中选择。
+  - `Work mode`：指定机器人的清扫模式。默认禁用。
+- **传感器**：
+  - `Error`：错误代码及错误说明。`0` 表示无错误。默认禁用。
+  - `Lifespan`：对于每个受支持的部件，将创建一个显示剩余寿命的实体。
+  - `Network`：将创建以下与网络相关的实体。所有均默认禁用。
     - `IP address`
     - `Wi-Fi RSSI`
     - `Wi-Fi SSID`
-  - `Cleaning cycle`:
-    - `Area cleaned` (`Area mowed` for mowers): The area of the last cycle
-    - `Cleaning duration` (`Mowing duration` for mowers): The time of the last cycle
-  - `Station state`: Station state enum sensor. See options to see all possible states
-  - `Total statistics`: Updated after each cleaning cycle:
-    - `Total area cleaned` (`Total area mowed` for mowers): Total cleaned area
-    - `Total cleanings` (`Total mowings` for mowers): The number of cleanings
-    - `Total cleaning duration` (`Total mowing duration` for mowers): The total cleaning time
-- **Switch**:
-  - `Advanced mode`: Enable advanced mode. Disabled by default.
-  - `Auto-empty`: Enable the station to empty the dust bin of the bot automatically. Set how often with the `Auto-empty frequency` select.
-  - `Border spin`: Enable border spin, which means the bot will tilt to reach corners during mopping. Present on bots without an extendable mop. Disabled by default.
-  - `Border switch`: Enable border switch. Disabled by default.
-  - `Carpet auto-boost suction`: Enable maximum fan speed if a carpet is detected. Disabled by default.
-  - `Child lock`: Enable child lock. Disabled by default.
-  - `Clean preference`: Use the cleaning settings you customized per room in the Ecovacs app. Disabled by default.
-  - `Move up warning`: Enable device move up warning. Disabled by default.
-  - `Cross map border warning`: Enable warning for crossing the map border. Disabled by default.
-  - `Continuous cleaning`: Enable continuous cleaning, which means the bot resumes the cleaning job if he needs to charge in between. Disabled by default.
-  - `Safe protect`: Enable "Safe protect" feature. Disabled by default.
-  - `True detect`: Enable "True detect" feature. Disabled by default.
+  - `Cleaning cycle`：
+    - `Area cleaned`（割草机为 `Area mowed`）：上一次循环的面积
+    - `Cleaning duration`（割草机为 `Mowing duration`）：上一次循环的时长
+  - `Station state`：基站状态枚举传感器。查看选项以了解所有可能的状态
+  - `Total statistics`：在每次清扫循环后更新：
+    - `Total area cleaned`（割草机为 `Total area mowed`）：总清扫面积
+    - `Total cleanings`（割草机为 `Total mowings`）：清扫次数
+    - `Total cleaning duration`（割草机为 `Total mowing duration`）：总清扫时长
+- **开关**：
+  - `Advanced mode`：启用高级模式。默认禁用。
+  - `Auto-empty`：使基站能够自动清空机器人的尘盒。通过 `Auto-empty frequency` 选择设置频率。
+  - `Border spin`：启用边角旋转，即机器人在拖地时会倾斜以触及角落。出现在没有可伸缩拖布的机器人上。默认禁用。
+  - `Border switch`：启用边角开关。默认禁用。
+  - `Carpet auto-boost suction`：如果检测到地毯，则启用最大吸力。默认禁用。
+  - `Child lock`：启用童锁。默认禁用。
+  - `Clean preference`：使用你在 Ecovacs 应用中为每个房间自定义的清扫设置。默认禁用。
+  - `Move up warning`：启用设备移动警告。默认禁用。
+  - `Cross map border warning`：启用跨越地图边界的警告。默认禁用。
+  - `Continuous cleaning`：启用连续清扫，即如果机器人需要中途充电，则会继续清扫任务。默认禁用。
+  - `Safe protect`：启用 "Safe protect" 功能。默认禁用。
+  - `True detect`：启用 "True detect" 功能。默认禁用。
 
-## Lawn mower
+## 割草机
 
-The `ecovacs` lawn mower platform allows you to start, pause, and stop mowing with your Ecovacs GOAT mower, and to send it back to its station.
+`ecovacs` 割草机平台允许你启动、暂停和停止 Ecovacs GOAT 割草机的割草工作，并让它返回基站。
 
-## Vacuum
+## 扫地机器人
 
-The `ecovacs` vacuum platform allows you to monitor and control your Ecovacs Deebot vacuums.
+`ecovacs` 扫地机器人平台允许你监控和控制你的 Ecovacs Deebot 扫地机器人。
 
-### Integration lifespan
+### 集成寿命
 
-The remaining lifespan of components on your Deebot vacuum will be reported as attributes on the vacuum entity. The value will be a whole number representing the percentage of life remaining.
+你的 Deebot 扫地机器人上各部件剩余寿命将作为属性报告在扫地机器人实体上。该值将是表示剩余寿命百分比的整数。
 
-Here's an example of how to extract the filter's lifespan to its own sensor using a [template sensor](/integrations/template):
+以下是使用[模板传感器](/integrations/template)将滤网寿命提取到其独立传感器的示例：
 
 ```yaml
 # Example configuration.yaml entry
@@ -102,7 +102,7 @@ template:
       state: "{{ state_attr('vacuum.my_vacuum_id', 'component_filter') }}"
 ```
 
-Or, if you want a simple binary sensor that becomes `On` when the filter needs to be replaced (5% or less):
+或者，如果你想要一个简单的二元传感器，在滤网需要更换时（5% 或更低）变为 `On`：
 
 ```yaml
 # Example configuration.yaml entry
@@ -113,13 +113,13 @@ template:
       state: "{{ state_attr('vacuum.my_vacuum_id', 'component_filter') <= 5 }}"
 ```
 
-### Handling errors
+### 处理错误
 
-The vacuum entity has an `error` attribute that will contain the _most recent_ error message that came from the vacuum. There is not a comprehensive list of all error messages, so you may need to do some experimentation to determine the error messages that your vacuum can send.
+扫地机器人实体有一个 `error` 属性，其中包含来自扫地机器人的_最近_错误消息。由于没有所有错误消息的完整列表，你可能需要进行一些尝试以确定你的扫地机器人能够发送哪些错误消息。
 
-If the vacuum fires a "no error" event, the `error` attribute will change back to `None`. Note, however, that this does not happen for all types of errors.
+如果扫地机器人触发了 "no error" 事件，`error` 属性将变回 `None`。但请注意，这并非对所有类型的错误都会发生。
 
-Alternatively, you can use the `ecovacs_error` event to watch for errors. This event will contain a data payload that looks like:
+或者，你可以使用 `ecovacs_error` 事件来监视错误。该事件将包含如下所示的数据负载：
 
 ```json
 {
@@ -128,35 +128,35 @@ Alternatively, you can use the `ecovacs_error` event to watch for errors. This e
 }
 ```
 
-Finally, if a vacuum becomes unavailable (usually due to being idle and off its charger long enough for it to completely power off,) the vacuum's `status` attribute will change to `offline` until it is turned back on.
+最后，如果扫地机器人变为不可用（通常是由于闲置且离开充电座时间足够长以至完全断电），扫地机器人的 `status` 属性将变为 `offline`，直到其重新开启。
 
 {% include integrations/actions.md %}
 
-## Self-hosted configuration
+## 自托管配置
 
-Depending on your setup of the self-hosted instance, you can connect to the server using the following settings:
+根据你自托管实例的设置，你可以使用以下设置连接到服务器：
 
-- `Username`: Enter the email address configured in your instance. If authentication is disabled, you can enter any valid email address.
-- `Password`: Enter the password configured in your instance. If authentication is disabled, you can enter any string (series of characters).
-- `REST URL`: http://`SELF_HOSTED_INSTANCE`:8007
-- `MQTT URL`: mqtts://`SELF_HOSTED_INSTANCE`:8883
-- `Verify MQTT SSL certificate`: disabled
+- `Username`：输入你实例中配置的电子邮件地址。如果已禁用身份验证，你可以输入任意有效的电子邮件地址。
+- `Password`：输入你实例中配置的密码。如果已禁用身份验证，你可以输入任意字符串（字符序列）。
+- `REST URL`：http://`SELF_HOSTED_INSTANCE`:8007
+- `MQTT URL`：mqtts://`SELF_HOSTED_INSTANCE`:8883
+- `Verify MQTT SSL certificate`：disabled
 
-Replace `SELF_HOSTED_INSTANCE` with either the IP address or the hostname of your instance.
+将 `SELF_HOSTED_INSTANCE` 替换为你实例的 IP 地址或主机名。
 
-The above configuration is based on the information from [Bumper's documentation](https://bumper.readthedocs.io).
+上述配置基于 [Bumper 的文档](https://bumper.readthedocs.io)中的信息。
 
-## Troubleshooting
+## 故障排除
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue re-occurs stop the debug logging again (_download of debug log file will start automatically_). Further _if still possible_, please also download the [diagnostics](/integrations/diagnostics) data. If you have collected the debug log and the diagnostics data, provide them with the issue report.
+无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启集成，并在问题再次出现时立即再次停止调试日志（_调试日志文件的下载将自动开始_）。此外，_如果仍然可行_，请同时下载[诊断](/integrations/diagnostics)数据。如果你已收集调试日志和诊断数据，请在问题报告中一并提供。
 
-### Your device is not supported?
+### 你的设备不受支持？
 
-Because Ecovacs doesn't provide a public documentation about their APIs, the support of devices is based on reverse engineering of the communication of the device. This reverse engineering can only be done by persons, who are in possession of such a device and the knowledge how to do the reverse engineering. Therefore the support of devices heavily depends on contributions from the community.
-If your device is not supported, please request for help or contribute on your own the support of your device directly to the [`deebot_client`](https://github.com/DeebotUniverse/client.py) library.
+由于 Ecovacs 未提供有关其 API 的公开文档，设备支持基于对设备通信的逆向工程。这种逆向工程只能由拥有此类设备且具备逆向工程知识的人员完成。因此，设备支持很大程度上依赖于社区的贡献。
+如果你的设备不受支持，请寻求帮助，或直接向 [`deebot_client`](https://github.com/DeebotUniverse/client.py) 库贡献对你自己设备的支持。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+本集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

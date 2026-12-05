@@ -1,54 +1,54 @@
 ---
-title: "Play media"
+title: "播放媒体"
 action: music_assistant.play_media
 domain: music_assistant
-description: "Plays media on a Music Assistant player with fine-grained control options."
+description: "在 Music Assistant 播放器上播放媒体，并提供精细的控制选项。"
 related_actions:
   - music_assistant.play_announcement
   - music_assistant.transfer_queue
 ---
 
-Use this action to play media on a Music Assistant player. It gives you more control than the standard [Play media](/integrations/media_player/#action-play-media) action: you can queue multiple items at once, point at a specific track or album, and turn on radio mode to fill the queue with similar tracks.
+使用此动作在 Music Assistant 播放器上播放媒体。它比标准的[播放媒体](/integrations/media_player/#action-play-media)动作提供更多控制：您可以一次将多个项目加入队列、指定特定的曲目或专辑，并开启电台模式以用相似曲目填充队列。
 
 {% include actions/ui_header.md %}
 
-To play media from an automation or a script:
+要从自动化或脚本中播放媒体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Music Assistant media player you want to play media on.
-6. From the actions shown for that target, under **Music Assistant**, select **Play media**.
-7. Fill in the options you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要在其上播放媒体的 Music Assistant 媒体播放器。
+6. 在该目标显示的动作中，在 **Music Assistant** 下，选择 **Play media**。
+7. 填写您想要使用的选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Media ID(s):
-  description: The URI or name of the item you want to play. Specify a list to play or enqueue multiple items.
+  description: 您想要播放的项目的 URI 或名称。指定一个列表以播放或将多个项目加入队列。
 Media type:
-  description: "The type of content to play, such as artist, album, track, or playlist. Determined automatically when omitted."
+  description: "要播放的内容类型，例如艺术家、专辑、曲目或播放列表。省略时自动确定。"
 Artist name:
-  description: When specifying a track or album by name in the Media ID field, you can optionally restrict results by this artist name.
+  description: 当在 Media ID 字段中按名称指定曲目或专辑时，您可以选择按此艺术家名称限制结果。
 Album name:
-  description: When specifying a track by name in the Media ID field, you can optionally restrict results by this album name.
+  description: 当在 Media ID 字段中按名称指定曲目时，您可以选择按此专辑名称限制结果。
 Enqueue:
-  description: Whether the content should be played now or added to the queue.
+  description: 内容应立即播放还是添加到队列中。
 Enable radio mode:
-  description: Turns on radio mode to auto-generate a playlist based on the selection.
+  description: 开启电台模式，根据所选内容自动生成播放列表。
 Shuffle:
-  description: Whether to play the content in randomized order. Only applies when the content starts playing right away. When left empty, the queue's shuffle setting and the type of content decide.
+  description: 是否以随机顺序播放内容。仅在内容立即开始播放时适用。留空时，由队列的随机播放设置和内容类型决定。
 Start item:
-  description: "The item to start playback from, instead of the first one. Use `latest` to play a podcast from its newest episode, or enter the URI, ID, or part of the name (at least 3 characters) of the track or episode to start from."
+  description: "开始播放的项目，而不是第一个。使用 `latest` 可从最新一集开始播放播客，或输入要开始播放的曲目或剧集的 URI、ID 或部分名称（至少 3 个字符）。"
 Username:
-  description: Use this Music Assistant user to adjust the playlog entry. If the specified user has provider filtering configured, the media item selection will be made accordingly. For example, this has an effect on the resume point retrieval of an audiobook. When left empty, it defaults to the Home Assistant user that made the request, if their username matches a Music Assistant user. When you call this action from an automation or script, set the username explicitly so the request is attributed to the right user.
+  description: 使用此 Music Assistant 用户来调整播放日志条目。如果指定的用户配置了提供者过滤，媒体项目的选择将相应地进行。例如，这会影响有声书的续播点获取。留空时，如果发出请求的 Home Assistant 用户的用户名与某个 Music Assistant 用户匹配，则默认为该用户。当您从自动化或脚本中调用此动作时，请显式设置用户名，以便将请求归属于正确的用户。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `music_assistant.play_media`. A basic example looks like this:
+在 YAML 中，此动作写作 `music_assistant.play_media`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -59,55 +59,55 @@ action: |
     media_id: spotify://playlist/aabbccddeeff
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 media_id:
-  description: The URI or name of the item you want to play. Specify a list to play or enqueue multiple items.
+  description: 您想要播放的项目的 URI 或名称。指定一个列表以播放或将多个项目加入队列。
   required: true
   type: [string, list]
 media_type:
-  description: "The type of content to play. One of: `artist`, `album`, `audiobook`, `folder`, `playlist`, `podcast`, `track`, or `radio`. Determined automatically when omitted."
+  description: "要播放的内容类型。可选：`artist`、`album`、`audiobook`、`folder`、`playlist`、`podcast`、`track` 或 `radio`。省略时自动确定。"
   required: false
   type: string
 artist:
-  description: When specifying a track or album by name in the `media_id` field, you can optionally restrict results by this artist name.
+  description: 当在 `media_id` 字段中按名称指定曲目或专辑时，您可以选择按此艺术家名称限制结果。
   required: false
   type: string
 album:
-  description: When specifying a track by name in the `media_id` field, you can optionally restrict results by this album name.
+  description: 当在 `media_id` 字段中按名称指定曲目时，您可以选择按此专辑名称限制结果。
   required: false
   type: string
 enqueue:
-  description: "Whether the content should be played now or added to the queue. One of: `play`, `replace`, `next`, `replace_next`, or `add`."
+  description: "内容应立即播放还是添加到队列中。可选：`play`、`replace`、`next`、`replace_next` 或 `add`。"
   required: false
   type: string
 radio_mode:
-  description: Turns on radio mode to auto-generate a playlist based on the selection.
+  description: 开启电台模式，根据所选内容自动生成播放列表。
   required: false
   type: boolean
   default: false
 shuffle:
-  description: Whether to play the content in randomized order. Only applies when the content starts playing right away.
+  description: 是否以随机顺序播放内容。仅在内容立即开始播放时适用。
   required: false
   type: boolean
   default: "Decided by the queue's shuffle setting and the type of content"
 start_item:
-  description: "The item to start playback from, instead of the first one. Use `latest` (or `newest`) to play a podcast from its newest episode, or give the URI, ID, or part of the name (at least 3 characters) of the track or episode to start from."
+  description: "开始播放的项目，而不是第一个。使用 `latest`（或 `newest`）可从最新一集开始播放播客，或提供要开始播放的曲目或剧集的 URI、ID 或部分名称（至少 3 个字符）。"
   required: false
   type: string
 username:
-  description: Use this Music Assistant user to adjust the playlog entry. If the specified user has provider filtering configured, the media item selection will be made accordingly. For example, this has an effect on the resume point retrieval of an audiobook. When left empty, it defaults to the Home Assistant user that made the request, if their username matches a Music Assistant user. When you call this action from an automation or script, set the username explicitly so the request is attributed to the right user.
+  description: 使用此 Music Assistant 用户来调整播放日志条目。如果指定的用户配置了提供者过滤，媒体项目的选择将相应地进行。例如，这会影响有声书的续播点获取。留空时，如果发出请求的 Home Assistant 用户的用户名与某个 Music Assistant 用户匹配，则默认为该用户。当您从自动化或脚本中调用此动作时，请显式设置用户名，以便将请求归属于正确的用户。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- The `media_id` can be a track, artist, or album name (for example, `Queen`), a name combined with an artist (for example, `Queen - Innuendo`), a streaming provider URI (for example, `spotify://artist/12345`), or a streaming provider URL.
-- When you play a podcast, Music Assistant queues its episodes from the oldest one. To hear the newest episode, for example in a morning news routine, set `start_item` to `latest`:
+- `media_id` 可以是曲目、艺术家或专辑名称（例如 `Queen`）、与艺术家组合的名称（例如 `Queen - Innuendo`）、流媒体提供者的 URI（例如 `spotify://artist/12345`），或流媒体提供者的 URL。
+- 当您播放播客时，Music Assistant 会从最旧的一集开始将其剧集加入队列。要收听最新一集，例如在早间新闻例程中，请将 `start_item` 设置为 `latest`：
 
 {% example %}
 action: |
@@ -120,8 +120,8 @@ action: |
     start_item: latest
 {% endexample %}
 
-  Some providers, such as Spotify, refresh their episode lists less often, so the newest episode they offer can lag behind the podcast's own feed.
-- To start an album or playlist shuffled regardless of the current shuffle setting of the queue, set `shuffle` to `true`. There is no need to call `media_player.shuffle_set` first:
+  某些提供者（如 Spotify）刷新其剧集列表的频率较低，因此它们提供的最新一集可能落后于播客自身的订阅源。
+- 要无论队列当前的随机播放设置如何都以随机顺序开始播放专辑或播放列表，请将 `shuffle` 设置为 `true`。无需先调用 `media_player.shuffle_set`：
 
 {% example %}
 action: |

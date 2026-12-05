@@ -1,57 +1,57 @@
 ---
-title: "Set battery cut-offs"
+title: "设置电池截止值"
 action: sofar.set_battery_cutoffs
 domain: sofar
-description: "Sets the levels at which the battery stops discharging and charging, as in the SofarCloud app."
+description: "设置电池停止放电和充电的电量水平，与 SofarCloud 应用中相同。"
 related_actions:
   - sofar.set_passive_mode_power
   - sofar.set_feed_in_limit
   - sofar.set_active_power_limit
 ---
 
-Use this action to set the charge levels at which your Sofar inverter stops discharging the battery, with the grid up and during a grid outage, and the level at which it stops charging. These are the same cut-offs, with the same ranges, as on the battery parameters page of the SofarCloud app. Only available on three-phase hybrid inverters with battery storage, and not for lead-acid batteries.
+使用此动作设置您的 Sofar 逆变器停止给电池放电的电量水平（在电网正常时和电网停电期间），以及停止充电的电量水平。这些截止值与 SofarCloud 应用电池参数页面上的截止值相同，范围也相同。仅适用于带电池储能的三相混合逆变器，不支持铅酸电池。
 
-The inverter stores each change, so use this action for settings you change now and then, such as keeping a larger reserve ahead of a storm, rather than in automations that run often.
+逆变器会存储每次更改，因此请将此动作用于偶尔更改的设置，例如在暴风雨来临前保留更大的备用电量，而不要用于经常运行的自动化中。
 
-Only users with administrator rights can run this action.
+只有具有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To set the battery cut-offs from an automation or a script:
+要在自动化或脚本中设置电池截止值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Sofar: Set battery cut-offs**.
-6. Select the **Inverter**, and enter the **On-grid discharge cut-off state of charge**, the **Off-grid discharge cut-off state of charge**, and the **Off-grid discharge recovery state of charge**. Optionally, enter the **Charge cut-off state of charge**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Sofar: Set battery cut-offs**。
+6. 选择 **Inverter**，并输入 **On-grid discharge cut-off state of charge**、**Off-grid discharge cut-off state of charge** 和 **Off-grid discharge recovery state of charge**。可选输入 **Charge cut-off state of charge**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Inverter:
-  description: The Sofar inverter to send this to.
+  description: 要发送到的 Sofar 逆变器。
   required: true
 On-grid discharge cut-off state of charge:
-  description: The charge level at which the battery stops discharging while the grid is up, from 10 to 100%. It can't be below the off-grid discharge cut-off.
+  description: 电网正常时电池停止放电的电量水平，范围为 10 到 100%。不能低于离网放电截止值。
   required: true
 Off-grid discharge cut-off state of charge:
-  description: The charge level at which the battery stops discharging during a grid outage, from 10 to 30%.
+  description: 电网停电期间电池停止放电的电量水平，范围为 10 到 30%。
   required: true
 Off-grid discharge recovery state of charge:
-  description: The charge level the battery recharges to before it discharges off-grid again, up to 100%. It must be at least 5% above the off-grid discharge cut-off.
+  description: 电池在再次离网放电前需要充回的电量水平，最高 100%。必须比离网放电截止值至少高 5%。
   required: true
 Charge cut-off state of charge:
-  description: The charge level at which the battery stops charging, from 60 to 100%. Left unchanged when you leave it out. Not every inverter supports it.
+  description: 电池停止充电的电量水平，范围为 60 到 100%。留空则保持不变。并非所有逆变器都支持。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sofar.set_battery_cutoffs`. A basic example looks like this:
+在 YAML 中，此动作写作 `sofar.set_battery_cutoffs`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -63,63 +63,58 @@ action: |
     off_grid_recovery_soc: 20
 {% endexample %}
 
-This lets the battery discharge down to 20% while the grid is up, and down to 10% during a grid outage. After an off-grid cut-off, the battery recharges to 20% before it discharges off-grid again.
+这使电池在电网正常时可放电至 20%，在电网停电期间可放电至 10%。离网截止后，电池会充回 20% 再进行离网放电。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Sofar inverter to send this to.
+    要发送到的 Sofar 逆变器。
   required: true
   type: string
 on_grid_discharge_cutoff_soc:
   description: >
-    The charge level at which the battery stops discharging while the grid
-    is up, from 10 to 100%. It can't be below the off-grid discharge cut-off.
+    电网正常时电池停止放电的电量水平，范围为 10 到 100%。不能低于离网放电截止值。
   required: true
   type: integer
 off_grid_discharge_cutoff_soc:
   description: >
-    The charge level at which the battery stops discharging during a grid
-    outage, from 10 to 30%.
+    电网停电期间电池停止放电的电量水平，范围为 10 到 30%。
   required: true
   type: integer
 off_grid_recovery_soc:
   description: >
-    The charge level the battery recharges to before it discharges off-grid
-    again, up to 100%. It must be at least 5% above the off-grid discharge
-    cut-off.
+    电池在再次离网放电前需要充回的电量水平，最高 100%。必须比离网放电截止值至少高 5%。
   required: true
   type: integer
 charge_cutoff_soc:
   description: >
-    The charge level at which the battery stops charging, from 60 to 100%.
-    Left unchanged when you leave it out. Not every inverter supports it.
+    电池停止充电的电量水平，范围为 60 到 100%。留空则保持不变。并非所有逆变器都支持。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action is only available on three-phase hybrid inverters with battery storage. It doesn't support lead-acid batteries, including AGM, gel, and flooded batteries. On other inverters or batteries, the action fails with an error instead of doing nothing silently.
-- If you set a **Charge cut-off state of charge** on an inverter that doesn't support it, the action fails with an error, and nothing is changed.
-- If all the cut-offs you set already have those values, nothing is written to the inverter.
-- To see the cut-offs currently stored on the inverter, enable the battery configuration sensors, such as **On-grid discharge cut-off state of charge**. They're disabled by default.
+- 此动作仅适用于带电池储能的三相混合逆变器。不支持铅酸电池，包括 AGM、胶体和富液式电池。在其他逆变器或电池上，此动作会报错失败，而不是静默地不执行任何操作。
+- 如果在不支持该功能的逆变器上设置了 **Charge cut-off state of charge**，此动作会报错失败，且不会更改任何内容。
+- 如果您设置的所有截止值已经是这些值，则不会向逆变器写入任何内容。
+- 要查看逆变器上当前存储的截止值，请启用电池配置传感器，例如 **On-grid discharge cut-off state of charge**。它们默认处于禁用状态。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: keep a larger reserve ahead of a storm
+### 自动化：在暴风雨来临前保留更大的备用电量
 
-A storm can take the grid down for hours, and a battery that's already run down by the evening's loads won't carry the house through. This automation reacts to an `input_boolean` helper you create and turn on when a storm is forecast, and raises the on-grid cut-off to 50%, so half of the battery is kept for an outage. A second automation, or the same one with another trigger, can set it back when the helper turns off.
+暴风雨可能使电网停电数小时，而到晚上已被家庭用电消耗的电池将无法支撑整个房屋。此自动化会响应您创建并在预报有暴风雨时打开的 `input_boolean` 辅助元素，并将并网截止值提高到 50%，从而为停电保留一半的电池电量。当该辅助元素关闭时，可以使用第二个自动化，或使用另一个触发器的同一自动化将其恢复。
 
 - **Trigger**: State changed
   - **Entity**: Storm warning helper
   - **To**: On
 - **Action**: Set battery cut-offs
-  - **Inverter**: Your Sofar inverter
+  - **Inverter**: 您的 Sofar 逆变器
   - **On-grid discharge cut-off state of charge**: `50`
   - **Off-grid discharge cut-off state of charge**: `10`
   - **Off-grid discharge recovery state of charge**: `20`

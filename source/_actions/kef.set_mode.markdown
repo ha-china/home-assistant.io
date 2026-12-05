@@ -1,54 +1,54 @@
 ---
-title: "Set mode"
+title: "设置模式"
 action: kef.set_mode
 domain: kef
-description: "Sets the digital signal processing mode of a KEF speaker."
+description: "设置 KEF 音箱的数字信号处理模式。"
 related_actions:
   - kef.update_dsp
   - kef.set_desk_db
 ---
 
-Use this action to set the digital signal processing (DSP) mode of a KEF speaker, the same way you can in the KEF Control app. Any option you leave out keeps its current value.
+使用此动作可设置 KEF 音箱的数字信号处理（DSP）模式，操作方式与在 KEF Control 应用中相同。任何未填写的选项都会保留其当前值。
 
 {% include actions/ui_header.md %}
 
-To set the mode from an automation or a script:
+要从自动化或脚本中设置模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the KEF speaker.
-6. From the actions shown for that target, under **KEF**, select **Set mode**.
-7. Set the options you want to change.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果是在设置新自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们会在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择要控制的对象。在 **By target** 下（参见[目标](#targets)），选择 KEF 音箱。
+6. 从该目标显示的动作中，在 **KEF** 下选择 **Set mode**。
+7. 设置要更改的选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Desk mode:
-  description: Turn desk mode on or off.
+  description: 开启或关闭桌面模式。
   required: false
 Wall mode:
-  description: Turn wall mode on or off.
+  description: 开启或关闭壁挂模式。
   required: false
 Phase correction:
-  description: Turn phase correction on or off.
+  description: 开启或关闭相位校正。
   required: false
 High pass:
-  description: Turn high-pass mode on or off.
+  description: 开启或关闭高通模式。
   required: false
 Subwoofer polarity:
-  description: The subwoofer polarity, either - or +.
+  description: 低音炮极性，可选 - 或 +。
   required: false
 Bass extension:
-  description: The bass extension, either Less, Standard, or Extra.
+  description: 低音扩展，可选 Less、Standard 或 Extra。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `kef.set_mode`. A basic example looks like this:
+在 YAML 中，此动作称为 `kef.set_mode`。基本示例如下：
 
 {% example %}
 action: |
@@ -60,44 +60,44 @@ action: |
     bass_extension: Standard
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 desk_mode:
-  description: Turn desk mode on or off.
+  description: 开启或关闭桌面模式。
   required: false
   type: boolean
   default: false
 wall_mode:
-  description: Turn wall mode on or off.
+  description: 开启或关闭壁挂模式。
   required: false
   type: boolean
   default: false
 phase_correction:
-  description: Turn phase correction on or off.
+  description: 开启或关闭相位校正。
   required: false
   type: boolean
   default: false
 high_pass:
-  description: Turn high-pass mode on or off.
+  description: 开启或关闭高通模式。
   required: false
   type: boolean
   default: false
 sub_polarity:
-  description: The subwoofer polarity. Choose from - or +.
+  description: 低音炮极性。可选 - 或 +。
   required: false
   type: string
 bass_extension:
-  description: The bass extension. Choose from Less, Standard, or Extra.
+  description: 低音扩展。可选 Less、Standard 或 Extra。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- Any option you leave out keeps its current value on the speaker.
+- 任何未填写的选项都会在音箱上保留其当前值。
 
 {% include actions/try_it.md %}
 

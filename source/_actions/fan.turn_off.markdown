@@ -1,34 +1,34 @@
 ---
-title: "Turn off fan"
+title: "关闭风扇"
 action: fan.turn_off
 domain: fan
-description: "Turn off a fan."
+description: "关闭风扇。"
 related_actions:
   - fan.turn_on
   - fan.toggle
 ---
 
-The **Turn off fan** action is useful when you want to stop airflow at a specific time or after another event happens. Use it to save energy, reduce noise, or end a cooling routine.
+当你想在特定时间或在其他事件发生后停止送风时，**关闭风扇**动作非常有用。可以用它来节省能源、降低噪音，或结束制冷流程。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Turn off fan**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你在创建自动化，请在 **当** 部分添加触发器。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要控制的风扇。你也可以选择一个区域、楼层、设备或标签。
+6. 在该目标显示的动作中，选择 **关闭风扇**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.turn_off`. A basic example looks like this:
+在 YAML 中，此动作写作 `fan.turn_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,33 +37,33 @@ action: |
     entity_id: fan.kitchen
 {% endexample %}
 
-This turns off `fan.kitchen`.
+这会关闭 `fan.kitchen`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action is available only for fans that support turning off.
-- If the fan is already off, the action does nothing.
-- To switch between on and off with one action, use [Toggle fan](/actions/fan.toggle/).
+- 此动作仅适用于支持关闭功能的风扇。
+- 如果风扇已经关闭，此动作不会执行任何操作。
+- 要用一个动作在开和关之间切换，请使用[切换风扇](/actions/fan.toggle/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn off the bedroom fan in the morning
+### 自动化：早上关闭卧室风扇
 
-If you use a fan overnight, this automation turns it off when the day starts.
+如果你整夜使用风扇，此自动化会在一天开始时将其关闭。
 
-- **Trigger**: Time: 07:00
-- **Action**: Turn off fan
-  - **Target**: Bedroom fan
+- **触发器**：时间：07:00
+- **动作**：关闭风扇
+  - **目标**：卧室风扇
 
-{% details "YAML example for a morning fan stop" %}
+{% details "早上关闭风扇的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -79,16 +79,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off the living room fan when everyone leaves
+### 自动化：所有人离开时关闭客厅风扇
 
-This avoids running the fan when no one is home.
+这可以避免在无人在家时运行风扇。
 
-- **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-- **Action**: Turn off fan
-  - **Target**: Living room fan
+- **触发器**：地理区域占用已清除
+  - **地理区域**：家（`zone.home`）
+- **动作**：关闭风扇
+  - **目标**：客厅风扇
 
-{% details "YAML example for turning the fan off when the home is empty" %}
+{% details "家中无人时关闭风扇的 YAML 示例" %}
 
 {% example %}
 automation: |

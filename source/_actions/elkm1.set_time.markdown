@@ -1,57 +1,57 @@
 ---
-title: "Set time"
+title: "设置时间"
 action: elkm1.set_time
 domain: elkm1
-description: "Sets the Elk-M1 panel clock to match Home Assistant."
+description: "将 Elk-M1 面板时钟设置为与 Home Assistant 一致。"
 related_actions:
   - elkm1.speak_phrase
   - elkm1.speak_word
 ---
 
-The **Elk-M1 Control: Set time** action sets the clock on the Elk-M1 panel to match the current time in Home Assistant.
+**Elk-M1 Control: Set time**（设置时间）动作会将 Elk-M1 面板的时钟设置为与 Home Assistant 中的当前时间一致。
 
-This is useful when you want an automation to keep the panel clock accurate, for example after a power loss or on a regular schedule.
+当您希望某个自动化保持面板时钟准确时，此功能非常有用，例如在断电后或按固定计划执行时。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. If you have more than one Elk-M1 panel, use the **Prefix** option to choose which panel to set.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。如果您有多个 Elk-M1 面板，请使用 **Prefix**（前缀）选项来选择要设置的面板。
 
 {% include actions/ui_header.md %}
 
-To set the panel time from an automation or a script:
+要在自动化或脚本中设置面板时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Elk-M1 Control: Set time**.
-6. If you have more than one panel, enter the **Prefix** of the panel you want to set.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation**（创建自动化）> **Create new automation**（创建新自动化）。
+3. 如果您正在设置新的自动化，请在 **When**（当）部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 在搜索框中搜索并选择 **Elk-M1 Control: Set time**。
+6. 如果您有多个面板，请输入要设置的面板的 **Prefix**（前缀）。
+7. 选择 **Save**（保存）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Prefix:
-  description: The prefix that identifies which panel to set when you have more than one Elk-M1 panel configured. Leave it empty if you have a single panel.
+  description: 当您配置了多个 Elk-M1 面板时，用于标识要设置哪个面板的前缀。如果只有一个面板，请留空。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `elkm1.set_time`. A basic example looks like this:
+在 YAML 中，此动作写作 `elkm1.set_time`。一个基本示例如下：
 
 {% example %}
 action: |
   action: elkm1.set_time
 {% endexample %}
 
-This sets the panel clock to the current Home Assistant time.
+这会将面板时钟设置为 Home Assistant 的当前时间。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 prefix:
   description: >
-    The prefix that identifies which panel to set when you have more than one
-    Elk-M1 panel configured. Leave it empty if you have a single panel.
+    当您配置了多个 Elk-M1 面板时，用于标识要设置哪个面板的前缀。
+    如果只有一个面板，请留空。
   required: false
   type: string
   default: ""

@@ -1,68 +1,68 @@
 ---
-title: "Get transit times"
+title: "获取公交出行时间"
 action: google_travel_time.get_transit_times
 domain: google_travel_time
 response: required
-description: "Retrieves route alternatives and travel times between two locations using public transit."
+description: "使用公共交通检索两个地点之间的路线备选方案和出行时间。"
 related_actions:
   - google_travel_time.get_travel_times
 ---
 
-The **Google Maps Travel Time: Get transit times** action retrieves route alternatives and travel times between two locations using public transit, and returns them as response data. For driving, walking, or bicycling, use the [Get travel times](/actions/google_travel_time.get_travel_times/) action instead.
+**Google Maps Travel Time: Get transit times**（获取公交出行时间）动作使用公共交通检索两个地点之间的路线备选方案和出行时间，并将其作为响应数据返回。如果是驾车、步行或骑行，请改用 [Get travel times](/actions/google_travel_time.get_travel_times/) 动作。
 
-This action does not target an entity. Instead, you select which Google Maps Travel Time configuration entry to use, and provide the origin and destination.
+此动作不针对实体（entity）。相反，您需要选择要使用的 Google Maps Travel Time 配置条目，并提供起点和终点。
 
 {% include actions/ui_header.md %}
 
-To get transit times from an automation or a script:
+要从自动化或脚本中获取公交出行时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Google Maps Travel Time: Get transit times**.
-6. Select the **Config entry** to use, enter the **Origin** and **Destination**, and set any of the options you need.
-7. In the **Response variable** field, enter a name to store the result, for example, `transit_times`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Google Maps Travel Time: Get transit times**。
+6. 选择要使用的 **Config entry**，输入 **Origin** 和 **Destination**，并根据需要设置其他选项。
+7. 在 **Response variable** 字段中，输入一个名称来存储结果，例如 `transit_times`。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Google Maps Travel Time configuration entry to use for this action.
+  description: 此动作要使用的 Google Maps Travel Time 配置条目。
   required: true
 Origin:
-  description: The origin of the route. You can use an address, GPS coordinates, or an entity ID.
+  description: 路线的起点。您可以使用地址、GPS 坐标或实体 ID。
   required: true
 Destination:
-  description: The destination of the route. You can use an address, GPS coordinates, or an entity ID.
+  description: 路线的终点。您可以使用地址、GPS 坐标或实体 ID。
   required: true
 Units:
-  description: Which unit system to use, either metric or imperial.
+  description: 要使用的单位制，公制或英制。
   required: false
 Language:
-  description: The language to use for the response.
+  description: 响应使用的语言。
   required: false
 Transit mode:
-  description: The preferred transit mode, either bus, subway, train, tram, or rail.
+  description: 首选的公共交通方式，可以是 bus、subway、train、tram 或 rail。
   required: false
 Transit routing preference:
-  description: The transit routing preference, either less walking or fewer transfers.
+  description: 公共交通路线偏好，可以是 less walking（少步行）或 fewer transfers（少换乘）。
   required: false
 Departure time:
-  description: The desired departure time, as a time string such as `08:00:00`.
+  description: 期望的出发时间，以时间字符串表示，例如 `08:00:00`。
   required: false
 Arrival time:
-  description: The desired arrival time, as a time string such as `08:00:00`.
+  description: 期望的到达时间，以时间字符串表示，例如 `08:00:00`。
   required: false
 Response variable:
-  description: The name of the variable where the result will be stored. If not provided, the result won't be stored.
+  description: 存储结果的变量名称。如果未提供，结果将不会被存储。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `google_travel_time.get_transit_times`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `google_travel_time.get_transit_times`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -74,75 +74,75 @@ action: |
   response_variable: transit_times
 {% endexample %}
 
-This retrieves the transit times and stores them in the `transit_times` response variable.
+这会检索公交出行时间并将其存储在 `transit_times` 响应变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The Google Maps Travel Time configuration entry to use for this action.
+  description: 此动作要使用的 Google Maps Travel Time 配置条目。
   required: true
   type: string
 origin:
-  description: The origin of the route. You can use an address, GPS coordinates, or an entity ID.
+  description: 路线的起点。您可以使用地址、GPS 坐标或实体 ID。
   required: true
   type: string
 destination:
-  description: The destination of the route. You can use an address, GPS coordinates, or an entity ID.
+  description: 路线的终点。您可以使用地址、GPS 坐标或实体 ID。
   required: true
   type: string
 units:
-  description: "Which unit system to use. One of `metric` or `imperial`."
+  description: "要使用的单位制。为 `metric` 或 `imperial` 之一。"
   required: false
   type: string
   default: metric
 language:
-  description: The language to use for the response.
+  description: 响应使用的语言。
   required: false
   type: string
 transit_mode:
   description: >
-    The preferred transit mode. One of `bus`, `subway`, `train`, `tram`, or
-    `rail`.
+    首选的公共交通方式。为 `bus`、`subway`、`train`、`tram` 或
+    `rail` 之一。
   required: false
   type: string
 transit_routing_preference:
   description: >
-    The transit routing preference. One of `less_walking` or
-    `fewer_transfers`.
+    公共交通路线偏好。为 `less_walking` 或
+    `fewer_transfers` 之一。
   required: false
   type: string
 departure_time:
-  description: The desired departure time, as a time string such as `08:00:00`.
+  description: 期望的出发时间，以时间字符串表示，例如 `08:00:00`。
   required: false
   type: string
 arrival_time:
-  description: The desired arrival time, as a time string such as `08:00:00`.
+  description: 期望的到达时间，以时间字符串表示，例如 `08:00:00`。
   required: false
   type: string
 response_variable:
   description: >
-    The name of the variable where the result will be stored.
-    If not provided, the result won't be stored.
+    存储结果的变量名称。
+    如果未提供，结果将不会被存储。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% note %}
-You can set a departure time or an arrival time, but not both in the same action call.
+您可以设置出发时间或到达时间，但不能在同一次动作调用中同时设置两者。
 {% endnote %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response data is a mapping with a `routes` list. Each route has the following fields:
+响应数据是一个包含 `routes` 列表的映射。每条路线具有以下字段：
 
-- `duration`: The travel time in seconds.
-- `duration_text`: The travel time as readable text, such as `27 mins`.
-- `static_duration_text`: The travel time without traffic, as readable text.
-- `distance_meters`: The distance in meters.
-- `distance_text`: The distance as readable text, such as `15.2 km`.
+- `duration`: 以秒为单位的出行时间。
+- `duration_text`: 以可读文本表示的出行时间，例如 `27 mins`。
+- `static_duration_text`: 不含交通状况的出行时间，以可读文本表示。
+- `distance_meters`: 以米为单位的距离。
+- `distance_text`: 以可读文本表示的距离，例如 `15.2 km`。
 
 {% include actions/try_it.md %}
 

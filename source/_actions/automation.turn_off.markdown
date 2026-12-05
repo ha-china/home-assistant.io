@@ -1,41 +1,41 @@
 ---
-title: "Turn off automation"
+title: "关闭自动化"
 action: automation.turn_off
 domain: automation
-description: "Disables an automation."
+description: "禁用一个自动化。"
 related_actions:
   - automation.turn_on
   - automation.toggle
 ---
 
-Use this action to disable an automation. While it's off, the automation no longer listens for its {% term triggers %} and doesn't run.
+使用此动作来禁用一个自动化。当它处于关闭状态时，该自动化不再监听其 {% term triggers %}，也不会运行。
 
-By default, any actions the automation is running right now are stopped as well. You can keep them running by turning off **Stop actions**.
+默认情况下，该自动化当前正在运行的任何动作也会被停止。你可以通过关闭**停止动作**来让它们继续运行。
 
 {% include actions/ui_header.md %}
 
-To disable an automation from an automation or a script:
+要从自动化或脚本中禁用一个自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the automation you want to disable.
-6. From the actions shown for that target, select **Turn off automation**.
-7. _Optional_: turn off **Stop actions** if you want actions that are already running to finish.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置一个新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他东西调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择你想要控制的对象。在**按目标**下（参见[目标](#targets)），选择你想要禁用的自动化。
+6. 在该目标显示的动作中，选择**关闭自动化**。
+7. _可选_：如果你希望已经在运行的动作执行完毕，请关闭**停止动作**。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Stop actions:
-  description: Whether actions that are running right now are stopped. On by default.
+  description: 当前正在运行的动作是否被停止。默认开启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `automation.turn_off`. A basic example looks like this:
+在 YAML 中，此动作写作 `automation.turn_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,9 +44,9 @@ action: |
     entity_id: automation.away_lighting
 {% endexample %}
 
-This disables the `automation.away_lighting` automation and stops anything it is running.
+这会禁用 `automation.away_lighting` 自动化，并停止它正在运行的任何内容。
 
-To let the running actions finish, set `stop_actions` to `false`:
+要让正在运行的动作执行完毕，请将 `stop_actions` 设置为 `false`：
 
 {% example %}
 action: |
@@ -57,11 +57,11 @@ action: |
     stop_actions: false
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 stop_actions:
-  description: Whether actions that are running right now are stopped.
+  description: 当前正在运行的动作是否被停止。
   required: false
   type: boolean
   default: true
@@ -69,24 +69,24 @@ stop_actions:
 
 {% include actions/targets.md %}
 
-## Good to know
+## 值得了解
 
-- A disabled automation still shows up in your automation list, and its settings are kept. It just doesn't run.
-- Stopping the running actions does not undo what the automation already did.
-- To disable an automation only for a while, pair this action with [Turn on automation](/actions/automation.turn_on/) in a second automation.
+- 已禁用的自动化仍会显示在你的自动化列表中，其设置也会保留。它只是不会运行。
+- 停止正在运行的动作并不会撤销该自动化已经完成的事情。
+- 如果只想暂时禁用一个自动化，可以在另一个自动化中将此动作与[打开自动化](/actions/automation.turn_on/)配合使用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: pause the motion lights while you watch a movie
+### 自动化：看电影时暂停感应灯
 
-Disable the motion lighting automation so the lights stay as they are during the movie.
+禁用感应照明自动化，让灯光在观影期间保持原样。
 
-- **Trigger**: Media player started playing
-  - **Target**: Living room
-- **Action**: Automation: Turn off automation
-  - **Target**: Motion lights
+- **触发器**：媒体播放器开始播放
+  - **目标**：客厅
+- **动作**：自动化：关闭自动化
+  - **目标**：感应灯
 
 {% details "Show example YAML" %}
 

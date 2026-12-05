@@ -1,147 +1,147 @@
 ---
-description: Instructions on how to integrate Huum saunas into Home Assistant.
+description: 有关如何将 Huum 桑拿集成到 Home Assistant 的说明。
 ha_release: 2024.2
 ha_domain: huum
 related:
   - url: https://huum.eu/
     title: Huum
   - url: https://huum.eu/products/uku-wifi/
-    title: Huum UKU WiFi smart sauna control system
+    title: Huum UKU WiFi 智能桑拿控制系统
 ---
 
-The **Huum** {% term integration %} lets you monitor and control your [Huum](https://huum.eu/) sauna from Home Assistant. Huum manufactures electric sauna heaters with smart connectivity, allowing you to adjust the temperature and, when your sauna controller supports these features, control the light and manage the steamer humidity level right from your dashboard.
+**Huum** {% term integration %} 集成让您可以从 Home Assistant 监控和控制您的 [Huum](https://huum.eu/) 桑拿。Huum 制造具有智能连接功能的电桑拿加热器，让您可以直接在仪表盘上调节温度，并且当您的桑拿控制器支持这些功能时，还可以控制灯光和管理蒸汽加湿器的湿度水平。
 
-Use case: Preheat your sauna before you get home, and, when your controller includes light or steamer control, automate the light and humidity based on schedules, or monitor the sauna temperature from anywhere.
+使用场景：在您到家之前预热桑拿房，当您的控制器包含灯光或蒸汽加湿器控制功能时，根据日程自动化灯光和湿度，或者随时随地监控桑拿温度。
 
-## Prerequisites
+## 前提条件
 
-Before setting up this integration, make sure you have:
+在设置此集成之前，请确保您拥有：
 
-1. A Huum UKU WiFi sauna control system installed and connected to the internet.
-2. A Huum account. You can create one in the **Huum** app. Your username is usually your email address.
+1. 已安装并连接到互联网的 Huum UKU WiFi 桑拿控制系统。
+2. 一个 Huum 账户。您可以在 **Huum** 应用中创建一个。您的用户名通常是您的电子邮件地址。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-    description: "The username of your Huum account, which is usually your email address."
+    description: "您的 Huum 账户的用户名，通常是您的电子邮件地址。"
 Password:
-    description: "The password of your Huum account."
+    description: "您的 Huum 账户的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Huum** integration provides the following entities.
+**Huum** 集成提供以下实体。
 
-### Binary sensors
+### 二进制传感器
 
-- **Door**
-  - **Description**: Indicates whether the sauna door is open or closed.
+- **门**
+  - **描述**：指示桑拿房的门是打开还是关闭。
 
-### Climate
+### 气候
 
-- **Sauna heater**
-  - **Description**: Controls the sauna heater. You can adjust the target temperature within the range configured on the sauna controller (defaults to 40–110 °C, with a step of 1 °C).
-  - **Modes**: Heat, Off
-  - **Remarks**: The target temperature can only be changed while the sauna is in heat mode.
+- **桑拿加热器**
+  - **描述**：控制桑拿加热器。您可以在桑拿控制器上配置的范围内调节目标温度（默认为 40–110 °C，步长为 1 °C）。
+  - **模式**：制热、关闭
+  - **备注**：只有在桑拿处于制热模式时才能更改目标温度。
 
-### Lights
+### 灯光
 
-- **Light**
-  - **Description**: Turns the sauna light on or off.
-  - **Remarks**: Only available if the sauna controller is configured with a light or a steamer and light combination.
+- **灯**
+  - **描述**：打开或关闭桑拿房的灯。
+  - **备注**：仅当桑拿控制器配置了灯光，或蒸汽加湿器与灯光的组合时才可用。
 
-### Numbers
+### 数字
 
-- **Humidity**
-  - **Description**: Controls the steamer to adjust the sauna humidity level, in percent.
-  - **Remarks**: Only available if the sauna controller is configured with a steamer or a steamer and light combination. The humidity level can only be changed while the sauna is actively heating. The highest level you can set depends on the target temperature and is reported by the sauna controller. For example, up to 90% is allowed at 45 °C, but only 10% at 90 °C.
+- **湿度**
+  - **描述**：控制蒸汽加湿器以调节桑拿房的湿度水平，以百分比表示。
+  - **备注**：仅当桑拿控制器配置了蒸汽加湿器，或蒸汽加湿器与灯光的组合时才可用。只有在桑拿正在加热时才能更改湿度水平。您可以设置的最高水平取决于目标温度，并由桑拿控制器报告。例如，在 45 °C 时允许最高 90%，但在 90 °C 时仅允许 10%。
 
-### Sensors
+### 传感器
 
-- **Temperature**
-  - **Description**: Shows the current sauna temperature in degrees Celsius.
-- **Measured humidity**
-  - **Description**: Shows the relative humidity measured in the sauna, in percent.
-  - **Remarks**: Only available if the sauna controller reports a measured humidity value. This is the actual humidity in the sauna, not the steamer setting of the **Humidity** number entity.
+- **温度**
+  - **描述**：显示桑拿房的当前温度（摄氏度）。
+- **测量的湿度**
+  - **描述**：显示桑拿房内测得的相对湿度，以百分比表示。
+  - **备注**：仅当桑拿控制器报告测得的湿度值时才可用。这是桑拿房内的实际湿度，而不是 **湿度** 数字实体的蒸汽加湿器设置。
 
-## Examples
+## 示例
 
-Examples of automations you can create using the Huum integration.
+使用 Huum 集成可以创建的自动化示例。
 
-### Run actions when the sauna is ready
+### 当桑拿房准备就绪时运行动作
 
-Run actions when a Huum sauna reaches its target temperature.
+当 Huum 桑拿达到目标温度时运行动作。
 
 {% blueprint_example blueprint="huum/sauna_ready.yaml" %}
 
-## Data updates
+## 数据更新
 
-The **Huum** integration {% term polling polls %} the Huum cloud service every 30 seconds for status updates.
+**Huum** 集成每 30 秒{% term polling 轮询 %}一次 Huum 云服务以获取状态更新。
 
-## Known limitations
+## 已知限制
 
-- The light and steamer entities are only available when the corresponding hardware is configured on the sauna controller.
-- The **Measured humidity** sensor is only available when the sauna controller reports a measured humidity value.
-- The steamer humidity level can only be adjusted while the sauna is actively heating, and only up to the maximum the sauna controller allows for the target temperature.
-- The target temperature can only be changed while the sauna is in heat mode.
-- The integration applies the same safety measures as the Huum app. If a safety condition is triggered (for example, the sauna door is open), the sauna will not turn on.
+- 灯光和蒸汽加湿器实体仅在桑拿控制器上配置了相应硬件时才可用。
+- **测量的湿度** 传感器仅在桑拿控制器报告测得的湿度值时才可用。
+- 只有在桑拿正在加热时才能调节蒸汽加湿器的湿度水平，并且只能调节到桑拿控制器针对目标温度所允许的最大值。
+- 只有在桑拿处于制热模式时才能更改目标温度。
+- 该集成采用与 Huum 应用相同的安全措施。如果触发了安全条件（例如，桑拿房的门是打开的），桑拿将不会开启。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Connection error during setup" %}
+{% details "设置期间出现连接错误" %}
 
-**Symptom:** Configuration flow shows a connection error
+**症状：** 配置流程显示连接错误
 
-1. Ensure your Home Assistant instance has an active internet connection.
-2. Double-check that you entered the correct username and password. Try logging in to the Huum app to confirm.
-3. The Huum cloud service may occasionally be unavailable. Wait a few minutes and try again.
-
-{% enddetails %}
-
-{% details "Invalid credentials" %}
-
-**Symptom:** "Invalid authentication" error during setup
-
-1. Make sure your username (usually your email address) has no extra spaces or typos.
-2. If you're unsure of your password, reset it through the Huum app, then try setting it up again.
-3. Confirm you can log in to the Huum app with the same credentials.
+1. 确保您的 Home Assistant 实例具有有效的互联网连接。
+2. 仔细检查您输入的用户名和密码是否正确。尝试登录 Huum 应用以确认。
+3. Huum 云服务可能偶尔不可用。请等待几分钟后再试。
 
 {% enddetails %}
 
-{% details "Sauna not appearing after setup" %}
+{% details "凭据无效" %}
 
-**Symptom:** Setup completes but no sauna device appears
+**症状：** 设置期间出现“身份验证无效”错误
 
-1. Open the Huum app and verify your sauna is shown as connected, not just registered.
-2. Ensure your sauna is linked to the same Huum account you used during setup.
-3. Power cycle the UKU WiFi controller, wait for it to reconnect, then try setting it up again.
-
-{% enddetails %}
-
-{% details "Sauna becomes unavailable" %}
-
-**Symptom:** Entities show as unavailable
-
-1. Ensure your Home Assistant instance and the UKU WiFi controller both have a stable internet connection.
-2. Open the Huum app and verify the sauna is shown as online. If not, check the controller's power and Wi‑Fi connection.
-3. Go to {% my integrations title="**Settings** > **Devices & services**" %}, select the **Huum** integration, then select the three-dot menu {% icon "mdi:dots-vertical" %} and choose **Reload**.
+1. 确保您的用户名（通常是您的电子邮件地址）没有多余的空格或拼写错误。
+2. 如果您不确定密码，请通过 Huum 应用重置密码，然后再次尝试设置。
+3. 确认您可以使用相同的凭据登录 Huum 应用。
 
 {% enddetails %}
 
-{% details "Cannot adjust temperature or humidity" %}
+{% details "设置后桑拿房未出现" %}
 
-**Symptom:** Changing the target temperature or humidity level has no effect
+**症状：** 设置完成但没有出现桑拿设备
 
-1. The target temperature and humidity level can only be changed while the sauna is in heat mode. Make sure the sauna is actively heating.
-2. If the door sensor indicates the door is open, the sauna will not turn on. Close the door and try again.
-3. If you cannot set a higher humidity level, check the maximum shown on the **Humidity** entity. The higher the target temperature, the lower the steamer level the sauna controller allows.
-4. Confirm you can adjust the settings through the Huum app. If the app also shows restrictions, the issue is with the sauna controller.
+1. 打开 Huum 应用并确认您的桑拿房显示为已连接，而不仅仅是已注册。
+2. 确保您的桑拿房已链接到您在设置期间使用的同一个 Huum 账户。
+3. 将 UKU WiFi 控制器断电重启，等待其重新连接，然后再次尝试设置。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "桑拿房变为不可用" %}
 
-This integration follows standard integration removal.
+**症状：** 实体显示为不可用
+
+1. 确保您的 Home Assistant 实例和 UKU WiFi 控制器都具有稳定的互联网连接。
+2. 打开 Huum 应用并确认桑拿房显示为在线。如果没有，请检查控制器的电源和 Wi‑Fi 连接。
+3. 前往 {% my integrations title="**设置** > **设备与服务**" %}，选择 **Huum** 集成，然后选择三点菜单 {% icon "mdi:dots-vertical" %} 并选择 **重新加载**。
+
+{% enddetails %}
+
+{% details "无法调节温度或湿度" %}
+
+**症状：** 更改目标温度或湿度水平没有效果
+
+1. 只有在桑拿处于制热模式时才能更改目标温度和湿度水平。请确保桑拿正在加热。
+2. 如果门传感器指示门是打开的，桑拿将不会开启。请关门后再试。
+3. 如果您无法设置更高的湿度水平，请检查 **湿度** 实体上显示的最大值。目标温度越高，桑拿控制器允许的蒸汽加湿器水平越低。
+4. 确认您可以通过 Huum 应用调整设置。如果应用也显示限制，则问题出在桑拿控制器上。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

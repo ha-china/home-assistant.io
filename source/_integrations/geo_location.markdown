@@ -1,104 +1,104 @@
 ---
-description: Show events such as earthquakes and bush fires near your home on a map, and use them in automations.
+description: 在地图上显示您家附近的事件（如地震和森林火灾），并在自动化中使用它们。
 ha_release: 0.78
 ha_domain: geo_location
 ---
 
-The **Geolocation** {% term integration %} provides entities for real-world events near your home, such as weather events, bush fires, or earthquakes. Each entity has coordinates and a distance to the location the integration watches, which is usually your home. This lets you see it on a map and react to it in automations.
+**地理位置（Geolocation）**{% term integration %}为您的家附近的真实世界事件提供实体（entity），例如天气事件、森林火灾或地震。每个实体都有坐标以及到该集成所监测位置（通常是您的家）的距离。这使您可以在地图上查看它，并在自动化中对其做出反应。
 
 {% include integrations/building_block_integration.md %}
 
-## About geolocation entities
+## 关于地理位置实体
 
-Each geolocation entity stands for one event in the feed of an integration, such as one earthquake or one bush fire. Geolocation entities are temporary, so you can't select a specific one in advance. For example, an earthquake that hasn't happened yet has no entity. Geolocation entities also don't belong to a device, so you won't find them on a device page.
+每个地理位置实体代表集成数据源中的一个事件，例如一次地震或一场森林火灾。地理位置实体是临时的，因此您无法提前选择某个特定实体。例如，尚未发生的地震没有对应的实体。地理位置实体也不属于任何设备（device），因此您不会在设备页面上找到它们。
 
-To select geolocation entities, you use the source of the integration instead: a short name that the integration adds to all of its geolocation entities. The Map card and the Geolocation trigger use the source to select all events of one integration at once. For the source of each integration, refer to [Integrations that provide geolocation entities](#integrations-that-provide-geolocation-entities).
+要选择地理位置实体，您需要使用集成的来源（source）：集成添加到其所有地理位置实体上的一个短名称。地图卡片和地理位置触发器（trigger）使用来源一次性选择某个集成的所有事件。有关每个集成的来源，请参阅[提供地理位置实体的集成](#integrations-that-provide-geolocation-entities)。
 
-## Showing geolocation events on a dashboard
+## 在仪表盘上显示地理位置事件
 
-To see the events on a map, add an integration that provides geolocation entities. The events appear on the **Map** dashboard, and you can also show them on your own dashboard with a Map card.
+要在地图上查看事件，请添加一个提供地理位置实体的集成。事件会显示在**地图**仪表盘上，您也可以使用地图卡片在自己的仪表盘上显示它们。
 
-1. Add an integration from the list in [Integrations that provide geolocation entities](#integrations-that-provide-geolocation-entities).
-   - You add GDACS, GeoJSON, and GeoNet NZ Quakes in {% my integrations title="**Settings** > **Devices & services**" %}.
-   - The other integrations are set up in your {% term "`configuration.yaml`" %} file. Follow the steps on the integration's page.
-2. During setup, choose which events you want to see, for example, by setting a radius around your home. The available filters depend on the integration.
-3. To see the events, in the sidebar, select **Map**.
-   - Result: The map shows the events that match your filters.
-   - When a new event appears in the feed, the integration creates an entity for it, and it appears on the map. When the event is no longer in the feed, the integration removes the entity.
-   - If there are no matching events, the map shows no events.
-4. Optional: To show the events on your own dashboard, add a Map card:
-   1. [Add a Map card](/dashboards/map/#adding-the-map-card-to-a-dashboard) to your dashboard.
-   2. In the card settings, under **Geolocation sources**, select the source of the integration.
-      - You can find the source of each integration in [Integrations that provide geolocation entities](#integrations-that-provide-geolocation-entities).
-      - The list only shows the sources of events that exist right now. If the source isn't listed, enter it yourself. For details, refer to [Troubleshooting](#troubleshooting).
-   3. Select **Save**.
+1. 从[提供地理位置实体的集成](#integrations-that-provide-geolocation-entities)列表中添加一个集成。
+   - GDACS、GeoJSON 和 GeoNet NZ Quakes 可在{% my integrations title="**设置** > **设备与服务**" %}中添加。
+   - 其他集成需要在您的{% term "`configuration.yaml`" %}文件中设置。请按照集成页面上的步骤操作。
+2. 在设置过程中，选择您想查看的事件，例如，通过设置围绕您家的半径。可用的筛选条件取决于集成。
+3. 要查看事件，请在侧边栏中选择**地图**。
+   - 结果：地图会显示符合您筛选条件的事件。
+   - 当数据源中出现新事件时，集成会为其创建一个实体，并显示在地图上。当事件不再出现在数据源中时，集成会移除该实体。
+   - 如果没有匹配的事件，地图上不会显示任何事件。
+4. 可选：要在您自己的仪表盘上显示事件，请添加一个地图卡片：
+   1. 在您的仪表盘中[添加地图卡片](/dashboards/map/#adding-the-map-card-to-a-dashboard)。
+   2. 在卡片设置中，在**地理位置来源**下，选择该集成的来源。
+      - 每个集成的来源可以在[提供地理位置实体的集成](#integrations-that-provide-geolocation-entities)中找到。
+      - 该列表仅显示当前存在的事件的来源。如果列表中没有该来源，请自行输入。详情请参阅[故障排除](#troubleshooting)。
+   3. 选择**保存**。
 
-## Getting notified about events near your home
+## 获取家附近事件的通知
 
-To get a notification when an event, such as an earthquake, happens in an area you choose, for example, near your home, create an automation that uses the Geolocation trigger.
+要在您选择的区域（例如您家附近）发生事件（如地震）时收到通知，请创建一个使用地理位置触发器的自动化（automation）。
 
-1. Add an integration that provides geolocation entities, as described in [Showing geolocation events on a dashboard](#showing-geolocation-events-on-a-dashboard).
-2. Create the zone you want to watch in {% my zones title="**Settings** > **Areas, labels & zones**" %}. To keep the zone from affecting where people and devices are shown, turn on **Passive**.
-3. Create an automation with the [Geolocation trigger](/triggers/geo_location/). Enter the source of the integration, select the zone, and under **Event**, keep **Enter**.
-4. Optional: To react only to some events, add a [Template condition](/conditions/template/) that checks the attributes of the event.
-5. Add an action that sends a notification, and save the automation.
-   - For a complete automation, refer to the [bush fire example](/triggers/geo_location/#automation-get-a-notification-about-a-bush-fire-near-your-home).
+1. 添加一个提供地理位置实体的集成，如[在仪表盘上显示地理位置事件](#showing-geolocation-events-on-a-dashboard)中所述。
+2. 在{% my zones title="**设置** > **区域、标签与地理位置区域**" %}中创建您想监测的地理位置区域（zone）。为避免该区域影响人员和设备的显示位置，请开启**被动模式**。
+3. 创建一个使用[地理位置触发器](/triggers/geo_location/)的自动化。输入集成的来源，选择该区域，并在**事件**下保持**进入**。
+4. 可选：要仅对某些事件做出反应，请添加一个[模板条件（condition）](/conditions/template/)来检查事件的属性。
+5. 添加一个发送通知的动作（action），然后保存自动化。
+   - 有关完整的自动化示例，请参阅[森林火灾示例](/triggers/geo_location/#automation-get-a-notification-about-a-bush-fire-near-your-home)。
 
-## Integrations that provide geolocation entities
+## 提供地理位置实体的集成
 
-The following integrations create geolocation entities. Each item shows the integration, followed by its source:
+以下集成会创建地理位置实体。每项显示集成名称，后跟其来源：
 
-- [Global Disaster Alert and Coordination System (GDACS)](/integrations/gdacs/): `gdacs`
-- [GeoJSON](/integrations/geo_json_events/): `geo_json_events`
-- [GeoNet NZ Quakes](/integrations/geonetnz_quakes/): `geonetnz_quakes`
-- [IGN Sismología](/integrations/ign_sismologia/): `ign_sismologia`
-- [NSW Rural Fire Service Incidents](/integrations/nsw_rural_fire_service_feed/): `nsw_rural_fire_service_feed`
-- [Queensland Bushfire Alert](/integrations/qld_bushfire/): `qld_bushfire`
-- [U.S. Geological Survey Earthquake Hazards (USGS)](/integrations/usgs_earthquakes_feed/): `usgs_earthquakes_feed`
+- [全球灾害预警与协调系统（GDACS）](/integrations/gdacs/)：`gdacs`
+- [GeoJSON](/integrations/geo_json_events/)：`geo_json_events`
+- [GeoNet NZ Quakes](/integrations/geonetnz_quakes/)：`geonetnz_quakes`
+- [IGN Sismología](/integrations/ign_sismologia/)：`ign_sismologia`
+- [NSW Rural Fire Service Incidents](/integrations/nsw_rural_fire_service_feed/)：`nsw_rural_fire_service_feed`
+- [Queensland Bushfire Alert](/integrations/qld_bushfire/)：`qld_bushfire`
+- [美国地质调查局地震灾害（USGS）](/integrations/usgs_earthquakes_feed/)：`usgs_earthquakes_feed`
 
-## Geolocation states
+## 地理位置状态
 
-The state of a geolocation entity is the distance from the event to the location the integration watches, rounded to one decimal place, for example, `12.3`. By default, this is your home location. The integration decides the unit. Most integrations use kilometers, and some switch to miles if your Home Assistant uses the US customary unit system.
+地理位置实体（entity）的状态（state）是事件到集成所监测位置的距离，四舍五入到小数点后一位，例如 `12.3`。默认情况下，这是您家的位置。单位由集成决定。大多数集成使用公里，如果您的 Home Assistant 使用美制单位系统，一些集成会切换为英里。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，实体还可以具有以下状态。每项显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The distance is not known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：距离未知。
 
-### Geolocation attributes
+### 地理位置属性
 
-Each geolocation entity has the following attributes. Each item shows the label you see in the Home Assistant interface, followed by the attribute name as Home Assistant stores it:
+每个地理位置实体具有以下属性。每项显示您在 Home Assistant 界面中看到的标签，后跟 Home Assistant 存储该属性时使用的属性名称：
 
-- **Source** (`source`): The source of the integration that created the entity, for example, `gdacs`.
-- **Latitude** (`latitude`): The latitude of the event, rounded to five decimal places.
-- **Longitude** (`longitude`): The longitude of the event, rounded to five decimal places.
+- **来源**（`source`）：创建该实体的集成的来源，例如 `gdacs`。
+- **纬度**（`latitude`）：事件的纬度，四舍五入到小数点后五位。
+- **经度**（`longitude`）：事件的经度，四舍五入到小数点后五位。
 
-Many integrations add their own attributes, such as the type or status of an incident. To react only to some events, check these attributes in a [Template condition](/conditions/template/).
+许多集成会添加自己的属性，例如事件（incident）的类型或状态。要仅对某些事件做出反应，请在[模板条件](/conditions/template/)中检查这些属性。
 
 {% include integrations/triggers.md %}
 
-## Troubleshooting
+## 故障排除
 
-{% details "The geolocation source isn't listed in the Map card settings" %}
+{% details "地图卡片设置中未列出地理位置来源" %}
 
-### Symptom: No sources are listed under Geolocation sources
+### 症状：地理位置来源下未列出任何来源
 
-In the Map card settings, you want to add a geolocation source, but under **Geolocation sources**, no sources are listed. The list might also show **No geolocation sources available**.
+在地图卡片设置中，您想添加一个地理位置来源，但在**地理位置来源**下没有列出任何来源。列表也可能显示**没有可用的地理位置来源**。
 
-#### Description
+#### 说明
 
-The **Geolocation sources** list only shows sources of integrations that you have added and that have events right now. The Map card doesn't add an integration for you. If you haven't added an integration that provides geolocation entities, the list is empty.
+**地理位置来源**列表仅显示您已添加且当前有事件的集成的来源。地图卡片不会为您添加集成。如果您尚未添加提供地理位置实体的集成，则列表为空。
 
-#### Resolution
+#### 解决方法
 
-1. Check if you have added an integration that provides geolocation entities:
-   - Go to {% my integrations title="**Settings** > **Devices & services**" %} and look for the integration. For the integrations that are set up in {% term "`configuration.yaml`" %}, check that file.
-   - For the list of integrations, refer to [Integrations that provide geolocation entities](#integrations-that-provide-geolocation-entities).
-2. If you haven't added one yet, follow the steps in [Showing geolocation events on a dashboard](#showing-geolocation-events-on-a-dashboard).
-3. If the integration is added but its source still isn't listed, there are no matching events right now.
-   - Enter the source yourself, for example, `gdacs`, and select **Save**. The events appear on the map as soon as the integration creates entities for them.
-   - If you expect to see an event, check the filters of the integration, such as the radius around your home, and make them wider if needed. For GDACS, GeoJSON, and GeoNet NZ Quakes, you can't change the filters after setup: delete the integration and add it again with wider filters. For the other integrations, change the filters in your {% term "`configuration.yaml`" %} file, then restart Home Assistant.
+1. 检查您是否已添加提供地理位置实体的集成：
+   - 前往{% my integrations title="**设置** > **设备与服务**" %}并查找该集成。对于在{% term "`configuration.yaml`" %}中设置的集成，请检查该文件。
+   - 有关集成列表，请参阅[提供地理位置实体的集成](#integrations-that-provide-geolocation-entities)。
+2. 如果您尚未添加，请按照[在仪表盘上显示地理位置事件](#showing-geolocation-events-on-a-dashboard)中的步骤操作。
+3. 如果已添加集成但其来源仍未列出，则说明当前没有匹配的事件。
+   - 请自行输入来源，例如 `gdacs`，然后选择**保存**。一旦集成为事件创建实体，事件就会显示在地图上。
+   - 如果您预期会看到某个事件，请检查集成的筛选条件（例如围绕您家的半径），并在需要时将其放宽。对于 GDACS、GeoJSON 和 GeoNet NZ Quakes，设置后无法更改筛选条件：请删除该集成，然后使用更宽的筛选条件重新添加。对于其他集成，请在您的{% term "`configuration.yaml`" %}文件中更改筛选条件，然后重启 Home Assistant。
 
-The list shows the name of the data provider instead of the source, if the integration provides one. For example, the source `gdacs` is listed as **Global Disaster Alert and Coordination System**.
+如果集成提供了数据提供者的名称，列表会显示数据提供者的名称而不是来源。例如，来源 `gdacs` 会显示为**全球灾害预警与协调系统**。
 
 {% enddetails %}

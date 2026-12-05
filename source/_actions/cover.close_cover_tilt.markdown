@@ -1,8 +1,8 @@
 ---
-title: "Close cover tilt"
+title: "关闭卷帘倾斜"
 action: cover.close_cover_tilt
 domain: cover
-description: "Tilts a cover closed."
+description: "将卷帘倾斜关闭。"
 related_actions:
   - cover.open_cover_tilt
   - cover.stop_cover_tilt
@@ -10,27 +10,27 @@ related_actions:
   - cover.set_cover_tilt_position
 ---
 
-Use this action to tilt a cover closed, for example to angle the slats of a venetian blind to block light.
+使用此动作将卷帘（cover）倾斜关闭，例如调整百叶窗帘叶片的角度以遮挡光线。
 
 {% include actions/ui_header.md %}
 
-To close a cover tilt from an automation or a script:
+要在自动化或脚本中关闭卷帘倾斜：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to tilt closed.
-6. From the actions shown for that target, select **Close cover tilt**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要倾斜关闭的卷帘。
+6. 在该目标显示的动作中，选择 **关闭卷帘倾斜**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.close_cover_tilt`. A basic example looks like this:
+在 YAML 中，此动作写作 `cover.close_cover_tilt`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,31 +39,31 @@ action: |
     entity_id: cover.living_room_blind
 {% endexample %}
 
-This tilts `cover.living_room_blind` closed.
+这会将 `cover.living_room_blind` 倾斜关闭。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- This action only works with cover entities that support tilting.
+- 此动作仅适用于支持倾斜功能的卷帘实体（entity）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: tilt a blind closed at sunset
+### 自动化：日落时将窗帘倾斜关闭
 
-Tilt a cover closed at sunset, for example to block the low evening sun.
+在日落时将卷帘倾斜关闭，例如用于遮挡傍晚的低角度阳光。
 
-- **Trigger**: Sunset
-- **Action**: Close cover tilt
-  - **Target**: Living room blind
+- **触发器**：日落
+- **动作**：关闭卷帘倾斜
+  - **目标**：客厅窗帘
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

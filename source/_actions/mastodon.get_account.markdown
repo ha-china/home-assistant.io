@@ -1,9 +1,9 @@
 ---
-title: "Get account"
+title: "获取账户"
 action: mastodon.get_account
 domain: mastodon
 response: required
-description: "Gets information about a Mastodon account."
+description: "获取 Mastodon 账户的信息。"
 related_actions:
   - mastodon.post
   - mastodon.mute_account
@@ -11,38 +11,38 @@ related_actions:
   - mastodon.update_profile
 ---
 
-The **Mastodon: Get account** action looks up a Mastodon account and returns its details, such as the display name, follower count, and number of posts.
+**Mastodon: Get account** 动作会查找一个 Mastodon 账户并返回其详细信息，例如显示名称、关注者数量和帖子数量。
 
-This is handy when you want to react to changes on an account you follow, for example showing a follower count on your dashboard or triggering an automation when an account publishes a new post. It only returns accounts that are federated with your instance.
+当您想对所关注账户的变化做出反应时，这个动作非常实用，例如在仪表盘上显示关注者数量，或在账户发布新帖子时触发自动化。它只返回与您的实例联合（federated）的账户。
 
 {% include actions/ui_header.md %}
 
-To get account information from an automation or a script:
+要在自动化或脚本中获取账户信息：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mastodon: Get account**.
-6. Select the **Mastodon instance** to use and enter the **Account name** to look up.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Mastodon: Get account**。
+6. 选择要使用的 **Mastodon 实例**，并输入要查找的 **账户名称**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mastodon instance:
-  description: The Mastodon instance to use to look up the account.
+  description: 用于查找账户的 Mastodon 实例。
   required: true
 Account name:
-  description: The Mastodon account username, in the format `@user@instance`.
+  description: Mastodon 账户用户名，格式为 `@user@instance`。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mastodon.get_account`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `mastodon.get_account`。请将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -53,37 +53,37 @@ action: |
   response_variable: account_details
 {% endexample %}
 
-To find the `config_entry_id`, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select this action, choose your Mastodon instance, and switch to YAML mode.
+要找到 `config_entry_id`，请前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}，选择此动作，选择您的 Mastodon 实例，然后切换到 YAML 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Mastodon config entry to use.
+    要使用的 Mastodon 配置条目的 ID。
   required: true
   type: string
 account_name:
   description: >
-    The Mastodon account username, in the format `@user@instance`.
+    Mastodon 账户用户名，格式为 `@user@instance`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains an `account` mapping with the account details. Useful fields include:
+响应包含一个带有账户详细信息的 `account` 映射。有用的字段包括：
 
-- `display_name`: The display name shown on the profile.
-- `username`: The account username.
-- `followers_count`: The number of accounts that follow this account.
-- `following_count`: The number of accounts this account follows.
-- `statuses_count`: The total number of posts published by the account.
-- `last_status_at`: The date the last post was published.
-- `note`: The account bio.
-- `url`: The public URL of the account profile.
+- `display_name`: 个人资料上显示的显示名称。
+- `username`: 账户用户名。
+- `followers_count`: 关注此账户的账户数量。
+- `following_count`: 此账户关注的账户数量。
+- `statuses_count`: 该账户发布的帖子总数。
+- `last_status_at`: 最后一篇帖子的发布日期。
+- `note`: 账户简介。
+- `url`: 账户个人资料的公开 URL。
 
 {% include actions/try_it.md %}
 

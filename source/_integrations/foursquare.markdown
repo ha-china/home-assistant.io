@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to the Foursquare API into Home Assistant.
+description: 将 Foursquare API 接入 Home Assistant 的说明。
 ha_release: 0.26
 ha_domain: foursquare
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Foursquare** {% term integration %} accepts pushes from the Foursquare [Real-Time API](https://developer.foursquare.com/overview/realtime) and an action to check users in on Swarm.
+**Foursquare** {% term integration %} 集成接受来自 Foursquare [Real-Time API](https://developer.foursquare.com/overview/realtime) 的推送，并提供一个让用户在 Swarm 上签到的动作。
 
-To enable Foursquare, add the following to your {% term "`configuration.yaml`" %} file.
+要启用 Foursquare，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,34 +21,33 @@ foursquare:
 
 {% configuration %}
 access_token:
-  description: A Foursquare API access token.
+  description: Foursquare API 的访问令牌。
   required: true
   type: string
 push_secret:
-  description: The push secret that Foursquare provides to you in the app dashboard.
+  description: Foursquare 在应用仪表盘中提供给您的推送密钥。
   required: true
   type: string
 {% endconfiguration %}
 
-## Getting the access token
+## 获取访问令牌
 
-After you have registered your APP on your [My Apps Page](https://foursquare.com/developers/apps) you get a `CLIENT_ID` and you have specified a
-`REDIRECT_URL` which can be any URL you like, but since it will get your access token via an HTTP GET request, it should be a URL which will ignore the `access_token` HTTP GET variable. A good idea is to choose the URL of your Home Assistant.
-Visit the following URL in your browser:
+在 [My Apps Page](https://foursquare.com/developers/apps) 上注册您的应用（APP）后，您会获得一个 `CLIENT_ID`，并且需要指定一个 `REDIRECT_URL`，它可以是您喜欢的任何 URL，但由于系统会通过 HTTP GET 请求将访问令牌发送到该 URL，因此它应该是一个会忽略 `access_token` HTTP GET 变量的 URL。一个不错的选择是使用您的 Home Assistant 的 URL。
+在浏览器中访问以下 URL：
 
 ```txt
 https://foursquare.com/oauth2/authenticate?client_id=CLIENT_ID&response_type=token&redirect_uri=YOUR_REGISTERED_REDIRECT_URI
 ```
 
-and change the `CLIENT_ID` and `YOUR_REGISTERED_REDIRECT_URL` to your actual values.
-You will receive an OAuth request landing page, asking you if you want to connect your Foursquare account to your newly created app. Say "Yes".
-After that, you will get redirected to your `REDIRECT_URL` with the `access_token` as an HTTP GET variable. Copy everything after the = and paste it in your {% term "`configuration.yaml`" %} as the `access_token`.
+并将 `CLIENT_ID` 和 `YOUR_REGISTERED_REDIRECT_URL` 更改为您的实际值。
+您将看到一个 OAuth 请求落地页，询问您是否要将 Foursquare 账户连接到您新创建的应用。选择“是”。
+之后，您将被重定向到您的 `REDIRECT_URL`，其中 `access_token` 作为 HTTP GET 变量传递。复制 = 之后的所有内容，并将其作为 `access_token` 粘贴到您的 {% term "`configuration.yaml`" %} 中。
 
 ### Real-Time API
 
-The integration accepts pushes from Foursquare at `/api/foursquare`. The route does not require authentication.
+该集成在 `/api/foursquare` 接受来自 Foursquare 的推送。该路由不需要身份验证。
 
-Foursquare check-in events can be used out of the box to trigger automation actions, e.g.:
+Foursquare 签到事件可以直接用于触发自动化动作，例如：
 
 ```yaml
 automation:
@@ -62,18 +61,18 @@ automation:
           entity_id: script.my_action
 ```
 
-### Check ins
+### 签到
 
-To check a user in, use the `foursquare/checkin` action.
+要让用户签到，请使用 `foursquare/checkin` 动作。
 
-Parameters:
+参数：
 
-- **venueId** (*Required*): The Foursquare venue where the user is checking in.
-- **eventId** (*Optional*): The event the user is checking in to.
-- **shout** (*Optional*): A message about your check-in. The maximum length of this field is 140 characters.
-- **mentions** (*Optional*): Mentions in your check-in. This parameter is a semicolon-delimited list of mentions. A single mention is of the form "start,end,userid", where start is the index of the first character in the shout representing the mention, end is the index of the first character in the shout after the mention, and userid is the userid of the user being mentioned. If userid is prefixed with "fbu-", this indicates a Facebook userid that is being mention. Character indices in shouts are 0-based.
-- **broadcast** (*Optional*): "Who to broadcast this check-in to. Accepts a comma-delimited list of values: private (off the grid) or public (share with friends), Facebook share on Facebook, X share on X, followers share with followers (celebrity mode users only), If no valid value is found, the default is public."
-- **ll** (*Optional*): Latitude and longitude of the user's location. Only specify this field if you have a GPS or other device reported location for the user at the time of check-in.
-- **llAcc** (*Optional*): Accuracy of the user's latitude and longitude, in meters.
-- **alt** (*Optional*): Altitude of the user's location, in meters.
-- **altAcc** (*Optional*): Vertical accuracy of the user's location, in meters.
+- **venueId**（*必填*）：用户签到的 Foursquare 场所。
+- **eventId**（*可选*）：用户签到参加的活动。
+- **shout**（*可选*）：关于您签到的留言。此字段的最大长度为 140 个字符。
+- **mentions**（*可选*）：签到中的提及。此参数是一个以分号分隔的提及列表。单个提及的格式为 "start,end,userid"，其中 start 是 shout 中代表该提及的第一个字符的索引，end 是 shout 中该提及之后第一个字符的索引，userid 是被提及用户的 userid。如果 userid 以 "fbu-" 为前缀，则表示被提及的是 Facebook 用户 ID。shout 中的字符索引从 0 开始。
+- **broadcast**（*可选*）：“将此签到广播给谁。接受以逗号分隔的值列表：private（隐身模式）或 public（与好友分享）、Facebook（分享到 Facebook）、X（分享到 X）、followers（与关注者分享，仅限名人模式用户）。如果未找到有效值，默认为 public。”
+- **ll**（*可选*）：用户位置的纬度和经度。仅当签到时您有 GPS 或其他设备报告的用户位置时才指定此字段。
+- **llAcc**（*可选*）：用户纬度和经度的精度，单位为米。
+- **alt**（*可选*）：用户位置的海拔高度，单位为米。
+- **altAcc**（*可选*）：用户位置的垂直精度，单位为米。

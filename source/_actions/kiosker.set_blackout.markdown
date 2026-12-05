@@ -1,75 +1,75 @@
 ---
-title: "Set blackout"
+title: "设置黑屏"
 action: kiosker.set_blackout
 domain: kiosker
-description: "Show or hide a blackout overlay on the Kiosker device, optionally with a message, icon, and dismiss button."
+description: "在 Kiosker 设备上显示或隐藏黑屏覆盖层，可选带消息、图标和关闭按钮。"
 since: "2026.5"
 related_actions:
   - kiosker.navigate_url
 ---
 
-The **Kiosker: Set blackout** action displays a full-screen overlay on your Kiosker device. Use it to show a status message, hide the screen during a meeting, or block the display until a condition clears. You can customize the overlay with a message, icon, colors, and a dismiss button.
+**Kiosker：设置黑屏** 动作会在你的 Kiosker 设备上显示全屏覆盖层。你可以用它来显示状态消息、在会议期间隐藏屏幕，或在某个条件解除前阻止显示。你可以使用消息、图标、颜色和关闭按钮来自定义覆盖层。
 
-To hide the overlay again, call this action with **Visible** turned off, or use the **Clear blackout** button entity in the UI.
+要再次隐藏覆盖层，请在调用此动作时关闭 **可见**，或使用 UI 中的 **清除黑屏** 按钮实体。
 
 {% include actions/ui_header.md %}
 
-To display a blackout overlay from an automation or a script:
+要从自动化或脚本显示黑屏覆盖层：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Kiosker: Set blackout**.
-6. Under **Device**, select your Kiosker device.
-7. Toggle **Visible** on to show the overlay, or off to hide it.
-8. _Optional_: add a message, custom colors, an icon, or a dismiss button.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Kiosker：设置黑屏**。
+6. 在 **设备** 下，选择你的 Kiosker 设备。
+7. 打开 **可见** 以显示覆盖层，或关闭以隐藏它。
+8. _可选_：添加消息、自定义颜色、图标或关闭按钮。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Device:
-  description: The Kiosker device to apply the blackout overlay to.
+设备:
+  description: 要应用黑屏覆盖层的 Kiosker 设备。
   required: true
-Visible:
-  description: Whether to show or hide the blackout overlay. Defaults to on.
+可见:
+  description: 是否显示或隐藏黑屏覆盖层。默认为打开。
   required: false
-Text:
-  description: A message to display on the overlay.
+文本:
+  description: 要在覆盖层上显示的消息。
   required: false
-Background:
-  description: Background color of the overlay in RGB format, for example `[10, 10, 60]`. Defaults to black.
+背景:
+  description: 覆盖层的背景颜色，采用 RGB 格式，例如 `[10, 10, 60]`。默认为黑色。
   required: false
-Foreground:
-  description: Text color of the overlay in RGB format. Defaults to white.
+前景:
+  description: 覆盖层的文本颜色，采用 RGB 格式。默认为白色。
   required: false
-Icon:
-  description: An icon to show on the overlay. Enter the SF Symbols name of the icon, for example `person.2.fill`.
+图标:
+  description: 要在覆盖层上显示的图标。输入图标的 SF Symbols 名称，例如 `person.2.fill`。
   required: false
-Expire:
-  description: How long, in seconds, the overlay stays visible before disappearing automatically. Set to `0` to keep it visible until cleared manually. Defaults to 60 seconds.
+过期时间:
+  description: 覆盖层保持可见多少秒后自动消失。设置为 `0` 可使其保持可见，直到手动清除。默认为 60 秒。
   required: false
-Dismissible:
-  description: When enabled, a button appears on the overlay so the user can dismiss it by tapping. Defaults to off.
+可关闭:
+  description: 启用后，覆盖层上会出现一个按钮，用户可通过点击将其关闭。默认为关闭。
   required: false
-Button background:
-  description: Background color of the dismiss button in RGB format. Defaults to white.
+按钮背景:
+  description: 关闭按钮的背景颜色，采用 RGB 格式。默认为白色。
   required: false
-Button foreground:
-  description: Text color of the dismiss button in RGB format. Defaults to black.
+按钮前景:
+  description: 关闭按钮的文本颜色，采用 RGB 格式。默认为黑色。
   required: false
-Button text:
-  description: Label of the dismiss button.
+按钮文本:
+  description: 关闭按钮的标签。
   required: false
-Sound:
-  description: A sound to play when the overlay appears. Enter the SystemSoundID number, for example `1007`.
+声音:
+  description: 覆盖层出现时要播放的声音。输入 SystemSoundID 数字，例如 `1007`。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `kiosker.set_blackout`. A basic example looks like this:
+在 YAML 中，将此动作称为 `kiosker.set_blackout`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -81,103 +81,103 @@ action: |
     expire: 300
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the Kiosker device to apply the blackout overlay to.
+    要应用黑屏覆盖层的 Kiosker 设备 ID。
   required: true
   type: string
 visible:
   description: >
-    Whether to show or hide the blackout overlay.
+    是否显示或隐藏黑屏覆盖层。
   required: false
   type: boolean
   default: true
 text:
   description: >
-    A message to display on the blackout overlay.
+    要在黑屏覆盖层上显示的消息。
   required: false
   type: string
 background:
   description: >
-    Background color of the overlay in RGB format. A list of three integers between 0 and 255 representing red, green, and blue. Defaults to black (`[0, 0, 0]`).
+    覆盖层的背景颜色，采用 RGB 格式。由三个 0 到 255 之间的整数组成的列表，分别表示红色、绿色和蓝色。默认为黑色（`[0, 0, 0]`）。
   required: false
   type: list
 foreground:
   description: >
-    Text color of the overlay in RGB format. A list of three integers between 0 and 255 representing red, green, and blue. Defaults to white (`[255, 255, 255]`).
+    覆盖层的文本颜色，采用 RGB 格式。由三个 0 到 255 之间的整数组成的列表，分别表示红色、绿色和蓝色。默认为白色（`[255, 255, 255]`）。
   required: false
   type: list
 icon:
   description: >
-    An icon to display on the overlay. Enter the SF Symbols name, for example `person.2.fill`.
+    要在覆盖层上显示的图标。输入 SF Symbols 名称，例如 `person.2.fill`。
   required: false
   type: string
 expire:
   description: >
-    How long, in seconds, the overlay stays visible before disappearing automatically. Use `0` to keep it visible until cleared manually. Maximum is 3600 seconds.
+    覆盖层保持可见多少秒后自动消失。使用 `0` 可使其保持可见，直到手动清除。最大值为 3600 秒。
   required: false
   type: integer
   default: 60
 dismissible:
   description: >
-    Whether the user can dismiss the overlay by tapping a button.
+    用户是否可以通过点击按钮关闭覆盖层。
   required: false
   type: boolean
   default: false
 button_background:
   description: >
-    Background color of the dismiss button in RGB format. A list of three integers between 0 and 255 representing red, green, and blue. Defaults to white (`[255, 255, 255]`).
+    关闭按钮的背景颜色，采用 RGB 格式。由三个 0 到 255 之间的整数组成的列表，分别表示红色、绿色和蓝色。默认为白色（`[255, 255, 255]`）。
   required: false
   type: list
 button_foreground:
   description: >
-    Text color of the dismiss button in RGB format. A list of three integers between 0 and 255 representing red, green, and blue. Defaults to black (`[0, 0, 0]`).
+    关闭按钮的文本颜色，采用 RGB 格式。由三个 0 到 255 之间的整数组成的列表，分别表示红色、绿色和蓝色。默认为黑色（`[0, 0, 0]`）。
   required: false
   type: list
 button_text:
   description: >
-    Label of the dismiss button.
+    关闭按钮的标签。
   required: false
   type: string
 sound:
   description: >
-    A sound to play when the overlay appears, identified by its SystemSoundID number, for example `"1007"`.
+    覆盖层出现时要播放的声音，由其 SystemSoundID 数字标识，例如 `"1007"`。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- The overlay covers everything on the screen, including the browser and any content underneath.
-- If `expire` is set, the overlay disappears automatically after the specified number of seconds. Showing a new overlay always resets this timer.
-- To clear an active blackout, call this action again with `visible: false`. You can also use the **Clear blackout** button entity from the Kiosker device page in Home Assistant.
-- SF Symbols is an icon library for Apple devices. You can browse available icons at the [Apple SF Symbols page](https://developer.apple.com/sf-symbols/).
-- SystemSoundID is a number that identifies a system sound in iOS. You can browse available IDs in the [iOS system sounds library](https://github.com/TUNER88/iOSSystemSoundsLibrary).
+- 覆盖层会覆盖屏幕上的所有内容，包括浏览器和其下方的任何内容。
+- 如果设置了 `expire`，覆盖层会在指定秒数后自动消失。显示新的覆盖层始终会重置此计时器。
+- 要清除当前的黑屏，请再次调用此动作并设置 `visible: false`。你也可以在 Home Assistant 的 Kiosker 设备页面中使用 **清除黑屏** 按钮实体。
+- SF Symbols 是 Apple 设备的图标库。你可以在 [Apple SF Symbols 页面](https://developer.apple.com/sf-symbols/) 浏览可用图标。
+- SystemSoundID 是一个用于标识 iOS 系统声音的数字。你可以在 [iOS 系统声音库](https://github.com/TUNER88/iOSSystemSoundsLibrary) 中浏览可用的 ID。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Action: show a dismissible overlay with custom colors
+### 动作：显示带自定义颜色的可关闭覆盖层
 
-Show a styled overlay the user can tap away when ready.
+显示一个带样式的覆盖层，用户准备好后可以点击将其关闭。
 
-- **Action**: Kiosker: Set blackout
-  - **Device**: Meeting room display
-  - **Visible**: On
-  - **Text**: `Meeting in progress`
-  - **Icon**: `person.2.fill`
-  - **Dismissible**: On
-  - **Button text**: `Dismiss`
-  - **Background color**: `[10, 10, 60]`
-  - **Foreground color**: `[255, 255, 255]`
-  - **Expire time**: `3600` seconds
-  - **Button background color**: `[255, 255, 255]`
-  - **Button foreground color**: `[10, 10, 60]`
-  - **Sound**: `1007`
+- **动作**：Kiosker：设置黑屏
+  - **设备**：会议室显示屏
+  - **可见**：打开
+  - **文本**：`Meeting in progress`
+  - **图标**：`person.2.fill`
+  - **可关闭**：打开
+  - **按钮文本**：`Dismiss`
+  - **背景颜色**：`[10, 10, 60]`
+  - **前景颜色**：`[255, 255, 255]`
+  - **过期时间**：`3600` 秒
+  - **按钮背景颜色**：`[255, 255, 255]`
+  - **按钮前景颜色**：`[10, 10, 60]`
+  - **声音**：`1007`
 
 {% details "YAML example for a dismissible overlay with custom colors" %}
 
@@ -213,16 +213,16 @@ action: |
 
 {% enddetails %}
 
-### Automation: black out the display when no one is home
+### 自动化：无人在家时让显示屏黑屏
 
-When everyone leaves, cover the screen so the display is not showing anything while the house is empty.
+当所有人都离开时，覆盖屏幕，以便家中无人时显示屏不显示任何内容。
 
-- **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-- **Action**: Kiosker: Set blackout
-  - **Device**: Living room kiosk
-  - **Visible**: On
-  - **Expire time**: `0` seconds
+- **触发器**：区域占用已清除
+  - **区域**：Home (`zone.home`)
+- **动作**：Kiosker：设置黑屏
+  - **设备**：客厅信息屏
+  - **可见**：打开
+  - **过期时间**：`0` 秒
 
 {% details "YAML example for blacking out when no one is home" %}
 
@@ -243,15 +243,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: clear the blackout when someone arrives home
+### 自动化：有人到家时清除黑屏
 
-When the first person gets home, remove the overlay and restore the normal display.
+当第一个人到家时，移除覆盖层并恢复正常显示。
 
-- **Trigger**: Zone occupancy detected
-  - **Zone**: Home (`zone.home`)
-- **Action**: Kiosker: Set blackout
-  - **Device**: Living room kiosk
-  - **Visible**: Off
+- **触发器**：检测到区域占用
+  - **区域**：Home (`zone.home`)
+- **动作**：Kiosker：设置黑屏
+  - **设备**：客厅信息屏
+  - **可见**：关闭
 
 {% details "YAML example for clearing the blackout on arrival" %}
 

@@ -1,33 +1,33 @@
 ---
-title: "Enable alerts"
+title: "启用警报"
 action: agent_dvr.enable_alerts
 domain: agent_dvr
-description: "Enables alert events for an Agent DVR camera."
+description: "为 Agent DVR 摄像头启用警报事件。"
 related_actions:
   - agent_dvr.disable_alerts
 ---
 
-Use this action to enable alert events for an Agent DVR camera. When alerts are enabled, Agent DVR generates alert events for that camera, for example when it detects motion.
+使用此操作为 Agent DVR 摄像头启用警报事件。启用警报后，Agent DVR 会为该摄像头生成警报事件，例如在检测到移动时。
 
 {% include actions/ui_header.md %}
 
-To enable alerts from an automation or a script:
+要从自动化或脚本中启用警报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Agent DVR camera.
-6. From the actions shown for that target, select **Enable alerts**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您的 Agent DVR 摄像头。
+6. 在该目标显示的动作中，选择 **Enable alerts**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此操作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `agent_dvr.enable_alerts`. A basic example looks like this:
+在 YAML 中，此操作写作 `agent_dvr.enable_alerts`。一个基本示例如下：
 
 {% example %}
 action: |

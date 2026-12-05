@@ -1,24 +1,24 @@
 ---
-description: Instructions on how to integrate eQ-3 Bluetooth Smart Thermostats into Home Assistant.
+description: 将 eQ-3 蓝牙智能温控器集成到 Home Assistant 的说明。
 ha_release: 2024.5
 ha_domain: eq3btsmart
 ---
 
-The **eQ-3 Bluetooth Smart Thermostats** {% term integration %} allows you to integrate eQ-3 Bluetooth Smart Thermostats.
+**eQ-3 蓝牙智能温控器**{% term integration %}允许您将 eQ-3 蓝牙智能温控器集成到 Home Assistant 中。
 
-The current functionality allows setting the temperature as well as controlling the supported modes with help of the [eq3btsmart](https://github.com/eulemitkeule/eq3btsmart) library.
-As the device doesn't contain a temperature sensor ([read more](https://forum.fhem.de/index.php/topic,39308.15.html)), we report target temperature also as current one.
+当前功能支持设置温度，并借助 [eq3btsmart](https://github.com/eulemitkeule/eq3btsmart) 库控制所支持的模式。
+由于设备本身不包含温度传感器（[了解更多](https://forum.fhem.de/index.php/topic,39308.15.html)），我们同时将目标温度报告为当前温度。
 
-### Pairing
+### 配对
 
-Pairing your eQ-3 Bluetooth Smart Thermostat device works differently based on your method of connection and the device's firmware version.
+eQ-3 蓝牙智能温控器设备的配对方式因连接方法和设备固件版本而异。
 
-#### [ESPHome Bluetooth Proxies](https://esphome.io/components/bluetooth_proxy/)
+#### [ESPHome 蓝牙代理](https://esphome.io/components/bluetooth_proxy/)
 
-For firmware versions below 148, no additional configuration is required when using ESPHome Bluetooth Proxies.
-Since version 148, a security flaw in the devices has been fixed that now requires entering a passkey.
+对于低于 148 的固件版本，使用 ESPHome 蓝牙代理时无需额外配置。
+从 148 版本开始，设备中的一个安全漏洞已被修复，现在需要输入配对码（passkey）。
 
-To configure the passkey, add the following to your ESPHome Bluetooth Proxy's configuration:
+要配置配对码，请在您的 ESPHome 蓝牙代理配置中添加以下内容：
 
 ```yaml
 esp32_ble:
@@ -35,12 +35,12 @@ ble_client:
             passkey: <PIN code displayed on the thermostat. To display the PIN hold down the main button.>
 ```
 
-For further information see the [ESPHome documentation](https://esphome.io/components/ble_client/#on_passkey_request).
+更多信息请参阅 [ESPHome 文档](https://esphome.io/components/ble_client/#on_passkey_request)。
 
-#### Other
+#### 其他
 
-Pairing is only required with firmware versions above 120.<br>
-Before configuring Home Assistant you need to pair the thermostat to your Bluetooth adapter using `bluetoothctl`.
+仅当固件版本高于 120 时才需要配对。<br>
+在配置 Home Assistant 之前，您需要使用 `bluetoothctl` 将温控器与您的蓝牙适配器配对。
 
 ```bash
 bluetoothctl

@@ -1,45 +1,45 @@
 ---
-description: This integration provides garage door automation triggers and conditions.
+description: 此集成为车库门提供自动化触发器和条件。
 ha_release: 2026.4
 ha_domain: garage_door
 ---
 
-The **Garage door** {% term integration %} provides automation triggers and conditions for binary sensors with device class `garage_door` and covers with device class `garage`.
+**车库门（Garage door）**{% term integration %} 为设备类别为 `garage_door` 的二进制传感器以及设备类别为 `garage` 的卷帘（cover）提供自动化触发器和条件。
 
-## Supported entities
+## 支持的实体
 
-The **Garage door** integration supports the following entity types:
+**车库门**集成支持以下实体类型：
 
-- Binary sensors with device class `garage_door`.
-- Covers with device class `garage`.
+- 设备类别为 `garage_door` 的二进制传感器。
+- 设备类别为 `garage` 的卷帘（cover）。
 
-## Configuration
+## 配置
 
-The **Garage door** integration does not require any configuration.
+**车库门**集成无需任何配置。
 
-## Supported functionality
+## 支持的功能
 
-The **Garage door** integration provides the following automation building blocks for supported garage door entities.
+**车库门**集成为受支持的车库门实体提供以下自动化构建模块。
 
 {% include integrations/triggers.md %}
 
 {% include integrations/conditions.md %}
 
-## Garage door automation examples
+## 车库门自动化示例
 
-You can use these triggers and conditions to react when a garage door opens, confirm that it is closed before another automation continues, or remind yourself when it has been left open.
+您可以使用这些触发器和条件，在车库门打开时做出反应、在另一个自动化继续之前确认车库门已关闭，或在车库门被遗忘打开时提醒自己。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn on the garage entry light when the garage door opens after dark
+### 自动化：天黑后车库门打开时打开车库入口灯
 
-If you come home after sunset, this automation turns on the light near the garage entry as soon as the garage door opens.
+如果您在日落后回家，此自动化会在车库门打开时立即打开车库入口附近的灯。
 
-- **Trigger**: Garage door opened
-  - **Target**: Garage door
-- **Action**: Turn on light
+- **触发器**：车库门已打开
+  - **目标**：车库门
+- **动作**：打开灯
 
-{% details "YAML example for turning on the garage entry light" %}
+{% details "打开车库入口灯的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -61,19 +61,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: arm the garage alarm only when the garage door has been closed for 10 minutes
+### 自动化：仅在车库门已关闭 10 分钟后才布防车库警报
 
-If you have created a bedtime {% term helper %} separately, this automation waits for that helper to turn on, then checks that the garage door has stayed closed for 10 minutes before it arms the alarm.
+如果您已单独创建了一个就寝{% term helper %}，此自动化会等待该辅助元素打开，然后检查车库门是否已保持关闭 10 分钟，之后才布防警报。
 
-- **Trigger**: State changed
-  - **Entity**: Bedtime mode helper
-  - **To**: On
-- **Condition**: Garage door is closed
-  - **Target**: Garage door
-  - **For at least**: 00:10:00
-- **Action**: Arm alarm away
+- **触发器**：状态已改变
+  - **实体**：就寝模式辅助元素
+  - **到**：On
+- **条件**：车库门已关闭
+  - **目标**：车库门
+  - **至少持续**：00:10:00
+- **动作**：离家模式布防警报
 
-{% details "YAML example for arming the garage alarm after the door stays closed" %}
+{% details "车库门保持关闭后布防车库警报的 YAML 示例" %}
 
 {% example %}
 automation: |

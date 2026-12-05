@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate an FFmpeg-based noise binary sensor
+description: 有关如何集成基于 FFmpeg 的噪声二进制传感器的说明
 ha_release: 0.27
 ha_domain: ffmpeg_noise
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **FFmpeg Noise** {% term integration %} allows you to use any video or audio feed with [FFmpeg](https://www.ffmpeg.org/) for various sensors in Home Assistant.
+**FFmpeg Noise** {% term integration %} 集成允许您在 Home Assistant 中将任何视频或音频源与 [FFmpeg](https://www.ffmpeg.org/) 一起用于各种传感器。
 
 {% note %}
 
-If the `ffmpeg` process is broken, the sensor will be unavailable. To control the FFmpeg process of sensor, use the `ffmpeg.start`, `ffmpeg.stop`, and `ffmpeg.restart` actions.
+如果 `ffmpeg` 进程中断，传感器将变为不可用。要控制传感器的 FFmpeg 进程，请使用 `ffmpeg.start`、`ffmpeg.stop` 和 `ffmpeg.restart` 动作。
 
 {% endnote %}
 
-## Configuration
+## 配置
 
-To add FFmpeg with noise detection to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中添加带有噪声检测的 FFmpeg，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -29,54 +29,54 @@ binary_sensor:
 
 {% configuration %}
 input:
-  description: An FFmpeg-compatible input file, stream, or feed.
+  description: 与 FFmpeg 兼容的输入文件、流或源。
   required: true
   type: string
 name:
-  description: Override the name of your camera.
+  description: 覆盖您摄像头的名称。
   required: false
   type: string
 initial_state:
-  description: Start FFmpeg with Home Assistant.
+  description: 随 Home Assistant 一起启动 FFmpeg。
   required: false
   type: boolean
   default: true
 peak:
-  description: The threshold of detecting noise, in dB. 0 is very loud and -100 is low.
+  description: 检测噪声的阈值，单位为 dB。0 表示非常响亮，-100 表示很低。
   required: false
   type: integer
   default: -30
 duration:
-  description: How long the noise needs to be over the peak to trigger the state.
+  description: 噪声超过峰值多长时间才会触发状态。
   required: false
   type: integer
   default: 1
 reset:
-  description: The time to reset the state after no new noise is over the peak.
+  description: 在没有新的噪声超过峰值后重置状态的时间。
   required: false
   type: integer
   default: 20
 extra_arguments:
-  description: Extra options to pass to `ffmpeg`, like audio frequency filtering.
+  description: 传递给 `ffmpeg` 的额外选项，例如音频频率过滤。
   required: false
   type: string
 output:
-  description: Allows you to send the audio output of this sensor to an Icecast server or other FFmpeg-supported output, e.g., to stream with Sonos after a state is triggered.
+  description: 允许您将此传感器的音频输出发送到 Icecast 服务器或其他 FFmpeg 支持的输出，例如，在状态触发后通过 Sonos 进行流媒体播放。
   required: false
   type: string
 {% endconfiguration %}
 
-To experiment with values:
+要试验这些值：
 
 ```bash
 ffmpeg -i YOUR_INPUT -vn -filter:a silencedetect=n=-30dB:d=1 -f null -
 ```
 
-### Troubleshooting
+### 故障排除
 
-#### Unresponsive after a while
+#### 一段时间后无响应
 
-If the noise sensor becomes unresponsive, make sure you have `extra_arguments: -nostats` in the configuration.  
+如果噪声传感器变得无响应，请确保配置中包含 `extra_arguments: -nostats`。
 
 ```yaml
 # Example configuration.yaml entry

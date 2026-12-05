@@ -1,34 +1,34 @@
 ---
-title: "Toggle"
+title: "切换"
 action: alert.toggle
 domain: alert
-description: "Acknowledges an alert, or removes the acknowledgement if it's already acknowledged."
+description: "确认提醒，如果该提醒已被确认，则取消确认。"
 related_actions:
   - alert.turn_off
   - alert.turn_on
 ---
 
-Use this action to switch an [alert](/integrations/alert/) between acknowledged and not acknowledged. If the alert is sending notifications, it's acknowledged and stops. If it's already acknowledged, it starts sending notifications again.
+使用此动作可在已确认和未确认之间切换[提醒](/integrations/alert/)。如果提醒正在发送通知，它会被确认并停止发送。如果它已经被确认，则会重新开始发送通知。
 
 {% include actions/ui_header.md %}
 
-To toggle an alert from an automation or a script:
+要从自动化或脚本中切换提醒：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Alert: Toggle**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select the alert. You can also select an area, a device, or a label.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们会在其他对象调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Alert: Toggle**。
+6. 选择你想要控制的内容。在 **按目标** 下（参见[目标](#targets)），选择该提醒。你也可以选择区域、设备或标签。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此动作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alert.toggle`. A basic example looks like this:
+在 YAML 中，将此动作称为 `alert.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,33 +37,33 @@ action: |
     entity_id: alert.garage_door
 {% endexample %}
 
-This toggles the `alert.garage_door` alert.
+这会切换 `alert.garage_door` 提醒。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- An acknowledgement only lasts while the alert is active. The next time the alert starts, it sends notifications again.
-- If the alert is set up with `can_acknowledge: false`, toggling it to acknowledged fails with an error.
+- 确认仅在提醒处于活动状态期间有效。下次提醒启动时，它会再次发送通知。
+- 如果提醒设置为 `can_acknowledge: false`，将其切换为已确认会失败并报错。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: toggle an alert with an NFC tag
+### 自动化：使用 NFC 标签切换提醒
 
-Place an NFC tag next to your front door. Scanning it acknowledges the garage door alert, and scanning it again turns the alert back on.
+将 NFC 标签放在前门旁边。扫描它会确认车库门提醒，再次扫描则会将提醒重新开启。
 
-- **Trigger**: Tag
-  - **Tag**: Front door tag
-- **Action**: Alert: Toggle
-  - **Target**: Garage door alert
+- **触发器**：标签
+  - **标签**：前门标签
+- **动作**：Alert: Toggle
+  - **目标**：车库门提醒
 
-{% details "YAML example for toggling an alert with an NFC tag" %}
+{% details "使用 NFC 标签切换提醒的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -79,17 +79,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: toggle an alert from a phone notification
+### 自动化：从手机通知切换提醒
 
-Your alert notification has a button with the ID `TOGGLE_LEAK_ALERT`. Selecting it switches the water leak alert between acknowledged and active.
+你的提醒通知中有一个 ID 为 `TOGGLE_LEAK_ALERT` 的按钮。选择它可在已确认和活动状态之间切换漏水提醒。
 
-- **Trigger**: Manual event received
-  - **Event type**: `mobile_app_notification_action`
-  - **Event data**: `action: TOGGLE_LEAK_ALERT`
-- **Action**: Alert: Toggle
-  - **Target**: Water leak alert
+- **触发器**：收到手动事件
+  - **事件类型**：`mobile_app_notification_action`
+  - **事件数据**：`action: TOGGLE_LEAK_ALERT`
+- **动作**：Alert: Toggle
+  - **目标**：漏水提醒
 
-{% details "YAML example for toggling an alert from a phone notification" %}
+{% details "从手机通知切换提醒的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,51 +1,51 @@
 ---
-title: "Set option"
+title: "设置选项"
 action: netgear_lte.set_option
 domain: netgear_lte
-description: "Sets connection options on the NETGEAR LTE modem."
+description: "在 NETGEAR LTE 调制解调器上设置连接选项。"
 related_actions:
   - netgear_lte.connect_lte
   - netgear_lte.disconnect_lte
   - netgear_lte.delete_sms
 ---
 
-The **NETGEAR LTE: Set option** action changes connection settings on your NETGEAR LTE modem, the same options that are otherwise available in the modem web interface. You can set the failover mode, the auto-connect mode, or both.
+**NETGEAR LTE: 设置选项**动作会更改 NETGEAR LTE 调制解调器上的连接设置，与调制解调器网页界面中提供的选项相同。您可以设置故障转移（failover）模式、自动连接模式，或两者同时设置。
 
-This is handy when you want to adjust how the modem manages its connection from an automation, for example to allow mobile data only while you are away from home.
+当您希望通过自动化来调整调制解调器管理连接的方式时，这个功能非常实用，例如仅在您离家时才允许使用移动数据。
 
 {% include actions/ui_header.md %}
 
-To set modem options from an automation or a script:
+要从自动化或脚本中设置调制解调器选项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NETGEAR LTE: Set option**.
-6. Set the **Failover** mode, the **Auto-connect** mode, or both. If you have more than one modem, also enter the **Host**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当…时**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **NETGEAR LTE: 设置选项**。
+6. 设置**故障转移**模式、**自动连接**模式，或两者同时设置。如果您有多个调制解调器，还需输入**主机**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you select the modem through the **Host** field instead of choosing an area, device, entity, or label. When you have only one modem configured, you can leave it empty.
+此动作不支持目标。在用户界面中，您需要通过**主机**字段选择调制解调器，而不是选择区域、设备、实体或标签。当您只配置了一个调制解调器时，可以将其留空。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Host:
-  description: The modem to set options on. Optional when only one modem is configured.
+  description: 要设置选项的调制解调器。仅配置了一个调制解调器时为可选。
   required: false
 Failover:
-  description: "The failover mode: `wire` (wired connection only), `mobile` (mobile connection only), or `auto` (wired connection with failover to mobile)."
+  description: "故障转移模式：`wire`（仅有线连接）、`mobile`（仅移动网络连接）或 `auto`（有线连接，故障时转移到移动网络）。"
   required: false
 Auto-connect:
-  description: "The auto-connect mode: `never`, `home` (connect only when not roaming), or `always`."
+  description: "自动连接模式：`never`、`home`（仅在不漫游时连接）或 `always`。"
   required: false
 {% endoptions_ui %}
 
-You need to set at least one of **Failover** or **Auto-connect**.
+您至少需要设置**故障转移**或**自动连接**中的一项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netgear_lte.set_option`. A basic example looks like this:
+在 YAML 中，此动作写作 `netgear_lte.set_option`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,43 +56,43 @@ action: |
     autoconnect: home
 {% endexample %}
 
-This sets the failover and auto-connect modes on the modem.
+这会在调制解调器上设置故障转移和自动连接模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 host:
   description: >
-    The modem to set options on. Optional when only one modem is configured.
+    要设置选项的调制解调器。仅配置了一个调制解调器时为可选。
   required: false
   type: string
 failover:
   description: >
-    The failover mode. One of `wire` (wired connection only), `mobile` (mobile
-    connection only), or `auto` (wired connection with failover to mobile).
+    故障转移模式。可选 `wire`（仅有线连接）、`mobile`（仅移动
+    网络连接）或 `auto`（有线连接，故障时转移到移动网络）。
   required: false
   type: string
 autoconnect:
   description: >
-    The auto-connect mode. One of `never`, `home` (connect only when not
-    roaming), or `always`.
+    自动连接模式。可选 `never`、`home`（仅在不
+    漫游时连接）或 `always`。
   required: false
   type: string
 {% endoptions_yaml %}
 
-You need to set at least one of `failover` or `autoconnect`.
+您至少需要设置 `failover` 或 `autoconnect` 中的一项。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set auto-connect mode when you leave home
+### 自动化：离家时设置自动连接模式
 
-When you leave home, set the modem to always connect.
-- **Trigger**: State changed
-  - **Entity**: Me person
-  - **To**: Away
-- **Action**: NETGEAR LTE: Set option
+当您离家时，将调制解调器设置为始终连接。
+- **触发器**：状态改变
+  - **实体**：我（person）
+  - **到**：Away
+- **动作**：NETGEAR LTE: 设置选项
 
 {% details "YAML example for changing auto-connect based on presence" %}
 

@@ -1,8 +1,8 @@
 ---
-title: "Set temperature with time period"
+title: "在指定时间段内设置温度"
 action: netatmo.set_temperature_with_time_period
 domain: netatmo
-description: "Sets a target temperature for a Netatmo climate device for a chosen length of time."
+description: "为 Netatmo 气候设备设置一个在所选时间段内生效的目标温度。"
 related_actions:
   - netatmo.set_temperature_with_end_datetime
   - netatmo.set_preset_mode_with_end_datetime
@@ -10,33 +10,33 @@ related_actions:
   - netatmo.clear_temperature_setting
 ---
 
-Use this action to set a target temperature for a Netatmo climate device that stays active for a length of time you choose, such as the next three hours. When that period ends, the device returns to its regular schedule.
+使用此动作可以为 Netatmo 气候设备设置一个目标温度，该温度会在您选择的时间段内保持生效，例如接下来的三个小时。当该时间段结束后，设备会恢复到其常规计划。
 
 {% include actions/ui_header.md %}
 
-To set a temperature for a time period from an automation or a script:
+要在自动化或脚本中为某个时间段设置温度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Netatmo climate device you want to control.
-6. From the actions shown for that target, under **Netatmo**, select **Set temperature with time period**.
-7. Set the **Target temperature** and the **Time period**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要控制的 Netatmo 气候设备。
+6. 在该目标显示的动作中，在 **Netatmo** 下，选择 **在指定时间段内设置温度**。
+7. 设置 **目标温度** 和 **时间段**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Target temperature:
-  description: The target temperature for the device, between 7 and 30 degrees.
+  description: 设备的目标温度，介于 7 到 30 度之间。
 Time period:
-  description: The length of time the target temperature stays active. Defaults to three hours.
+  description: 目标温度保持生效的时长。默认为三小时。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netatmo.set_temperature_with_time_period`. A basic example looks like this:
+在 YAML 中，此动作引用为 `netatmo.set_temperature_with_time_period`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,26 +49,26 @@ action: |
       hours: 2
 {% endexample %}
 
-This sets `climate.living_room` to 19.5 degrees for the next two hours.
+这会将 `climate.living_room` 在接下来的两小时内设置为 19.5 度。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 target_temperature:
-  description: The target temperature for the device, between 7 and 30 degrees.
+  description: 设备的目标温度，介于 7 到 30 度之间。
   required: true
   type: float
 time_period:
-  description: The length of time the target temperature stays active. Defaults to three hours.
+  description: 目标温度保持生效的时长。默认为三小时。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Netatmo thermostat" example="climate.living_room" %}
 
-## Good to know
+## 温馨提示
 
-- When the time period ends, the climate device returns to its active schedule.
+- 当时间段结束时，气候设备会恢复到其当前生效的计划。
 
 {% include actions/try_it.md %}
 

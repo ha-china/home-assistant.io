@@ -1,40 +1,40 @@
 ---
-title: "Move queue item"
+title: "移动队列项目"
 action: heos.move_queue_item
 domain: heos
-description: "Reorders one or more items within a HEOS media player's play queue."
+description: "重新排列 HEOS 媒体播放器播放队列中的一个或多个项目。"
 related_actions:
   - heos.get_queue
   - heos.remove_from_queue
 ---
 
-Use this action to reorder a HEOS media player's play queue. You provide the queue IDs of the items to move and the position to move them to. Look up the queue IDs with the [Get queue](/actions/heos.get_queue/) action.
+使用此操作可重新排列 HEOS 媒体播放器的播放队列。你需要提供要移动的项目的队列 ID 以及要移动到的位置。可使用 [获取队列](/actions/heos.get_queue/) 操作查找队列 ID。
 
 {% include actions/ui_header.md %}
 
-To move items within the queue from an automation or a script:
+要从自动化或脚本中移动队列内的项目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the HEOS media player you want to control.
-6. From the actions shown for that target, under **Denon HEOS**, select **Move queue item**.
-7. Enter the **Queue IDs** to move and the **Destination position**.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择你想要控制的 HEOS 媒体播放器。
+6. 从该目标显示的动作中，在 **Denon HEOS** 下，选择 **移动队列项目**。
+7. 输入要移动的 **队列 ID** 和 **目标位置**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Queue IDs:
-  description: The IDs (positions) of the items in the queue to move. You can find these with the Get queue action.
+  description: 队列中要移动的项目的 ID（位置）。你可以使用获取队列操作找到这些 ID。
 Destination position:
-  description: The position in the queue to move the items to, starting at 1.
+  description: 要将项目移动到的队列位置，从 1 开始。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `heos.move_queue_item`. A basic example looks like this:
+在 YAML 中，将此操作称为 `heos.move_queue_item`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,26 +47,26 @@ action: |
     destination_position: 1
 {% endexample %}
 
-This moves the second item in the queue to the top for `media_player.family_room`.
+这将把 `media_player.family_room` 队列中的第二个项目移动到顶部。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 queue_ids:
-  description: The IDs (positions) of the items in the queue to move. You can find these with the Get queue action.
+  description: 队列中要移动的项目的 ID（位置）。你可以使用获取队列操作找到这些 ID。
   required: true
   type: list
 destination_position:
-  description: The position in the queue to move the items to, starting at 1.
+  description: 要将项目移动到的队列位置，从 1 开始。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- Queue IDs start at 1. Use [Get queue](/actions/heos.get_queue/) first to look up the current positions, since they shift as items are moved.
+- 队列 ID 从 1 开始。请先使用 [获取队列](/actions/heos.get_queue/) 查找当前位置，因为项目移动时位置会发生变化。
 
 {% include actions/try_it.md %}
 

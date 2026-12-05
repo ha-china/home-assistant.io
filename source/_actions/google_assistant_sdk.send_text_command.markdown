@@ -1,43 +1,43 @@
 ---
-title: "Send text command"
+title: "发送文本命令"
 action: google_assistant_sdk.send_text_command
 domain: google_assistant_sdk
 response: optional
-description: "Sends a command as a text query to Google Assistant."
+description: "将命令作为文本查询发送给 Google Assistant。"
 ---
 
-The **Google Assistant SDK: Send text command** action sends one or more commands as text queries to Google Assistant, just as if you had spoken them out loud. This lets you reach Google Assistant features that aren't otherwise available in Home Assistant, like controlling devices that are only linked to your Google account.
+**Google Assistant SDK：发送文本命令** 动作将一个或多个命令作为文本查询发送给 Google Assistant，就像您大声说出这些命令一样。这让您可以使用 Home Assistant 中原本不可用的 Google Assistant 功能，例如控制仅与您的 Google 账号关联的设备。
 
-You can optionally have Google Assistant's spoken response played back on a media player, which is useful for commands that answer a question, such as asking for a joke or the weather.
+您可以选择让 Google Assistant 的口头回复在媒体播放器上播放，这对于回答问题的命令很有用，例如让它讲个笑话或查询天气。
 
 {% include actions/ui_header.md %}
 
-To send a text command from an automation or a script:
+要从自动化或脚本发送文本命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Google Assistant SDK: Send text command**.
-6. Enter the **Command** to send, and optionally select a **Media player entity** to play the audio response on.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Google Assistant SDK: Send text command**。
+6. 输入要发送的 **Command**，并可选地选择一个 **Media player entity** 来播放音频回复。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Command:
-  description: One or more commands to send to Google Assistant.
+  description: 要发送给 Google Assistant 的一个或多个命令。
   required: true
 Media player entity:
-  description: One or more media player entities to play Google Assistant's audio response on. This does not target the device for the command itself.
+  description: 用于播放 Google Assistant 音频回复的一个或多个媒体播放器实体。这不会将命令本身定向到该设备。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `google_assistant_sdk.send_text_command`. A basic example looks like this:
+在 YAML 中，将此动作称为 `google_assistant_sdk.send_text_command`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -46,41 +46,41 @@ action: |
     command: "turn off kitchen TV"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 command:
   description: >
-    One or more commands to send to Google Assistant.
+    要发送给 Google Assistant 的一个或多个命令。
   required: true
   type: string
 media_player:
   description: >
-    One or more media player entities to play Google Assistant's audio
-    response on. This does not target the device for the command itself.
+    用于播放 Google Assistant 音频回复的一个或多个媒体播放器实体。
+    这不会将命令本身定向到该设备。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-## Good to know
+## 须知
 
-- To control a specific device, like streaming a camera to a TV, include the device's name (as known by Google Assistant) in the text command itself. The **Media player entity** option only plays back the audio response and does not direct the command.
-- You can send multiple commands in the same conversation context, which is useful for commands that need a follow-up, such as unlocking a door or opening a cover that requires a PIN.
-- This action can optionally return Google Assistant's responses. Store them in a [response variable](/docs/automation/action/#action-response-data) to use them later in your automation or script.
+- 要控制特定设备，例如将摄像头画面串流到电视，请在文本命令本身中包含设备的名称（以 Google Assistant 所识别的方式）。**Media player entity** 选项仅用于播放音频回复，不会引导命令。
+- 您可以在同一对话上下文中发送多个命令，这对于需要后续操作的命令很有用，例如解锁需要 PIN 的门或打开需要 PIN 的窗帘。
+- 此动作可以选择返回 Google Assistant 的响应。将它们存储在[响应变量](/docs/automation/action/#action-response-data)中，以便稍后在自动化或脚本中使用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Play a joke on a speaker
+### 在扬声器上播放笑话
 
-Ask Google Assistant to tell a joke and play the spoken response on a living room speaker.
+让 Google Assistant 讲一个笑话，并在客厅扬声器上播放口头回复。
 
-{% details "YAML example for playing a joke on a speaker" %}
+{% details "在扬声器上播放笑话的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -92,11 +92,11 @@ action: |
 
 {% enddetails %}
 
-### Send multiple commands in one conversation
+### 在一次对话中发送多个命令
 
-Send a sequence of commands in the same conversation context, for example to open a garage door that needs a PIN.
+在同一对话上下文中发送一系列命令，例如打开需要 PIN 的车库门。
 
-{% details "YAML example for sending multiple commands" %}
+{% details "发送多个命令的 YAML 示例" %}
 
 {% example %}
 action: |

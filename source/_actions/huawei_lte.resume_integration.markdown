@@ -1,39 +1,39 @@
 ---
-title: "Resume integration"
+title: "恢复集成"
 action: huawei_lte.resume_integration
 domain: huawei_lte
-description: "Resumes a suspended integration."
+description: "恢复一个已暂停的集成。"
 related_actions:
   - huawei_lte.suspend_integration
 ---
 
-The **Huawei LTE: Resume integration** action resumes the integration after it was suspended with the [Suspend integration](/actions/huawei_lte.suspend_integration/) action. The integration logs back in to the router on demand.
+**Huawei LTE: 恢复集成** 动作会在集成通过 [暂停集成](/actions/huawei_lte.suspend_integration/) 动作被暂停后将其恢复。该集成会按需重新登录路由器。
 
-This action does not target an entity. Only users with administrator rights can run it. If you have more than one router configured, you provide the router URL.
+此动作不以实体为目标。只有具有管理员权限的用户才能运行它。如果你配置了多个路由器，则需要提供路由器 URL。
 
 {% include actions/ui_header.md %}
 
-To resume the integration from an automation or a script:
+要从自动化或脚本中恢复集成：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Huawei LTE: Resume integration**.
-6. If you have more than one router configured, enter the **URL** of the router to resume.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Huawei LTE: 恢复集成**。
+6. 如果你配置了多个路由器，请输入要恢复的路由器的 **URL**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 URL:
-  description: The URL of the router to resume the integration for. Optional when only one router is configured.
+  description: 要为其恢复集成的路由器的 URL。仅配置一个路由器时为可选。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `huawei_lte.resume_integration`. A basic example looks like this:
+在 YAML 中，将此动作称为 `huawei_lte.resume_integration`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -42,15 +42,14 @@ action: |
     url: "http://192.168.100.1/"
 {% endexample %}
 
-This resumes the integration for the given router.
+这会为给定的路由器恢复集成。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 url:
   description: >
-    The URL of the router to resume the integration for. Optional when
-    only one router is configured.
+    要为其恢复集成的路由器的 URL。仅配置一个路由器时为可选。
   required: false
   type: string
 {% endoptions_yaml %}

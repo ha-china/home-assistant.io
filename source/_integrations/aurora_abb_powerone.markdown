@@ -1,23 +1,21 @@
 ---
-description: Instructions on how to integrate an Aurora ABB PowerOne solar inverter within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 Aurora ABB PowerOne 太阳能逆变器的说明。
 ha_release: 0.96
 ha_domain: aurora_abb_powerone
 ---
 
-This {% term integration %} implements a direct RS485 connection to a solar inverter in the
-PVI-3.0/3.6/4.2-TL-OUTD ABB series, and may work on others.
-The inverter was formerly made by PowerOne who got taken over by ABB.
+此 {% term integration %} 实现了与 PVI-3.0/3.6/4.2-TL-OUTD ABB 系列太阳能逆变器的直接 RS485 连接，也可能适用于其他型号。
+该逆变器此前由 PowerOne 制造，后来被 ABB 收购。
 
-The TCP/IP method of communicating with inverters is supported by the
-Python library, but not by this implementation in this integration.
+Python 库支持通过 TCP/IP 方式与逆变器通信，但此集成中的实现并不支持该方式。
 
-This integration creates the inverter as a device with three sensors, reporting live power output in Watts, energy generated in kWh and device temperature.
+此集成会将逆变器创建为一个设备（device），包含三个传感器，分别报告以瓦特为单位的实时输出功率、以千瓦时为单位的发电量以及设备温度。
 
-Note the PV inverter will be unresponsive to communications when in darkness, 
-so the sensors will report 'Unavailable' during the night.
+请注意，光伏逆变器在黑暗中无法响应通信，
+因此传感器在夜间会显示“不可用”。
 
-The RS485 connection can be made using a low-cost USB-RS485 converter. It works using a 2-wire interface but an interface with a separate ground reference may be more reliable.
+RS485 连接可以使用低成本的 USB-RS485 转换器来实现。它可以通过两线接口工作，但使用带有独立接地参考的接口可能更可靠。
 
 {% include integrations/config_flow.md %} 
 
-The inverter will need to be on (that is, in daylight) and connected correctly to do the first-time setup. Normally it is sufficient to select the correct serial port and leave the default address `2`.
+首次设置时，逆变器需要处于开启状态（即白天）并正确连接。通常只需选择正确的串口并保留默认地址 `2` 即可。

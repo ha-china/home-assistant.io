@@ -1,12 +1,11 @@
 ---
-description: Home Assistant Hardware provides functionality shared between Home Assistant Yellow and Home Assistant Connect ZBT-1.
+description: Home Assistant Hardware 提供在 Home Assistant Yellow 和 Home Assistant Connect ZBT-1 之间共享的功能。
 ha_release: 2022.12
 ha_domain: homeassistant_hardware
 ---
 
-The **Home Assistant Hardware** {% term integration %} provides functionality
-shared between [Home Assistant Connect ZBT-2](/integrations/homeassistant_connect_zbt2/), [Home Assistant Connect ZBT-1](/integrations/homeassistant_sky_connect/), [Home Assistant Green](/integrations/homeassistant_green/), and [Home Assistant Yellow](/integrations/homeassistant_yellow/).
+**Home Assistant Hardware** {% term integration %} 提供在 [Home Assistant Connect ZBT-2](/integrations/homeassistant_connect_zbt2/)、[Home Assistant Connect ZBT-1](/integrations/homeassistant_sky_connect/)、[Home Assistant Green](/integrations/homeassistant_green/) 和 [Home Assistant Yellow](/integrations/homeassistant_yellow/) 之间共享的功能。
 
-## Configuration
+## 配置
 
-This integration is not user configurable.
+此集成（integration）不支持用户配置。

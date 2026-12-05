@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate flic buttons within Home Assistant.
+description: 如何在 Home Assistant 中集成 flic 按钮的说明。
 ha_release: 0.35
 ha_domain: flic
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Flic** {% term integration %} allows you to receive click events from [flic](https://flic.io) smart buttons.
+**Flic** {% term integration %} 允许你接收来自 [flic](https://flic.io) 智能按钮的点击事件。
 
-The {% term integration %} does not directly interact with the buttons, *but communicates with a flic service* that manages the buttons. The service can run on the same instance as Home Assistant or any other reachable machine.
+该 {% term integration %} 不会直接与按钮交互，*而是与一个管理这些按钮的 flic 服务通信*。该服务可以运行在与 Home Assistant 相同的实例上，也可以运行在任何可访问的机器上。
 
-## Action setup
+## 动作设置
 
-If you are using the Home Assistant Operating System, you can run the service locally by [installing](/common-tasks/os/apps/#adding-an-app-repository) the Home Assistant flicd app from [pschmitt's repository](https://github.com/pschmitt/home-assistant-addons).
+如果你使用的是 Home Assistant Operating System，可以通过从 [pschmitt 的仓库](https://github.com/pschmitt/home-assistant-addons) [安装](/common-tasks/os/apps/#adding-an-app-repository) Home Assistant flicd 加载项，在本地运行该服务。
 
-For instructions on how to install the service manually, visit the GitHub repository of the service for [Linux](https://github.com/50ButtonsEach/fliclib-linux-hci), [macOS](https://github.com/50ButtonsEach/flic-service-osx) or [Windows](https://github.com/50ButtonsEach/fliclib-windows).
+有关如何手动安装该服务的说明，请访问该服务的 GitHub 仓库：[Linux](https://github.com/50ButtonsEach/fliclib-linux-hci)、[macOS](https://github.com/50ButtonsEach/flic-service-osx) 或 [Windows](https://github.com/50ButtonsEach/fliclib-windows)。
 
-## Configuration
+## 配置
 
-To use your flic buttons in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中使用 flic 按钮，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,42 +30,42 @@ binary_sensor:
 
 {% configuration %}
 host:
-  description: The IP or hostname of the flic service server.
+  description: flic 服务服务器的 IP 或主机名。
   required: false
   type: string
   default: localhost
 port:
-  description: The port of the flic service.
+  description: flic 服务的端口。
   required: false
   type: integer
   default: 5551
 discovery:
-  description: If `true` then the integration is configured to constantly scan for new buttons.
+  description: 如果为 `true`，则该集成会持续扫描新按钮。
   required: false
   type: boolean
   default: true
 ignored_click_types:
-  description: List of click types whose occurrence should not trigger a `flic_click` event. Click types are `single`, `double`, and `hold`.
+  description: 点击类型列表，这些点击类型的发生不应触发 `flic_click` 事件。点击类型包括 `single`、`double` 和 `hold`。
   required: false
   type: list
 timeout:
-  description: The maximum time in seconds an event can be queued locally on a button before discarding the event.
+  description: 事件在按钮上本地排队的最长时间（秒），超过该时间后事件将被丢弃。
   required: false
   type: integer
   default: 3
 {% endconfiguration %}
 
-## Discovery
+## 发现
 
-If discovery is enabled, you can add a new button by pressing it for at least 7 seconds. The button will be paired with the flic service and added to Home Assistant. Otherwise, you have to manually pair it with the flic service. The Home Assistant platform will not scan for new buttons and will only connect to buttons already paired.
+如果启用了发现，你可以按住新按钮至少 7 秒来添加它。该按钮将与 flic 服务配对，并被添加到 Home Assistant。否则，你必须手动将其与 flic 服务配对。Home Assistant 平台不会扫描新按钮，只会连接已配对的按钮。
 
-## Timeout
+## 超时
 
-When the flic button is triggered while disconnected from flic service, it will queue all events and try to connect and transmit them as soon as possible. The timeout variable can be used to stop events from triggering if too much time passed between the action and the notification in Home Assistant.
+当 flic 按钮在与 flic 服务断开连接的状态下被触发时，它会将所有事件排队，并尽快尝试连接并传输它们。timeout 变量可用于在动作与 Home Assistant 中的通知之间相隔太久时阻止事件触发。
 
-## Events
+## 事件
 
-The flic integration fires `flic_click` events on the bus. You can capture the events and respond to them in automation scripts like this:
+flic 集成会在总线上触发 `flic_click` 事件。你可以捕获这些事件，并在自动化脚本中像这样响应它们：
 
 ```yaml
 # Example configuration.yaml automation entry
@@ -83,14 +83,14 @@ automation:
           entity_id: light.living_room
 ```
 
-Event data:
+事件数据：
 
-- **button_name**: The name of the button, that triggered the event.
-- **button_address**: The Bluetooth address of the button, that triggered the event.
-- **click_type**: The type of click. Possible values are `single`, `double` and `hold`.
-- **queued_time**: The amount of time this event was queued on the button, in seconds.
+- **button_name**：触发该事件的按钮名称。
+- **button_address**：触发该事件的按钮的蓝牙地址。
+- **click_type**：点击类型。可能的值有 `single`、`double` 和 `hold`。
+- **queued_time**：该事件在按钮上排队的时间，单位为秒。
 
-To help detect and debug flic button clicks, you can use this automation that send a notification on very click type of every button. This example uses the [HTML5 push notification platform](/integrations/html5). Visit the [notification integration page](/integrations/notify/) for more information on setting up notifications.
+为了帮助检测和调试 flic 按钮点击，你可以使用这个自动化：它在每个按钮的每种点击类型上发送通知。此示例使用 [HTML5 推送通知平台](/integrations/html5)。有关设置通知的更多信息，请访问[通知集成页面](/integrations/notify/)。
 
 ```yaml
 automation:
@@ -105,6 +105,6 @@ automation:
           message: "flic {{ trigger.event.data.button_name }} was {{ trigger.event.data.click_type }} clicked"
 ```
 
-### Ignoring click types
+### 忽略点击类型
 
-For some purposes it might make sense to exclude a specific click type from triggering click events. For example, when ignoring double clicks, pressing the button twice fast results in two `single` instead of a `double` click event. This is very useful for applications where you want to click fast.
+在某些场景下，将某种特定的点击类型排除在触发点击事件之外可能是有意义的。例如，在忽略双击时，快速按两次按钮会产生两个 `single` 点击事件，而不是一个 `double` 点击事件。这对于需要快速点击的应用非常有用。

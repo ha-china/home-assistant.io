@@ -1,58 +1,58 @@
 ---
-title: "Display a chart"
+title: "显示图表"
 action: lametric.chart
 domain: lametric
-description: "Display a chart on a LaMetric device from a list of numeric data points."
+description: "在 LaMetric 设备上显示由一组数值数据点组成的图表。"
 related_actions:
   - lametric.message
 ---
 
-The **LaMetric: Display a chart** action plots a list of numbers as a small chart on your LaMetric device. It is handy for showing trends at a glance, such as recent energy usage, temperature, or any other numeric value from your home.
+**LaMetric: 显示图表**动作将一组数字绘制为 LaMetric 设备上的一个小图表。它非常适合一目了然地展示趋势，例如最近的能耗、温度，或家中的任何其他数值。
 
 {% include actions/ui_header.md %}
 
-To display a chart from an automation or a script:
+要在自动化或脚本中显示图表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LaMetric: Display a chart**.
-6. Select the LaMetric device to display the chart on.
-7. Enter the data points to plot in the **Data** field.
-8. _Optional_: set a sound, how many times the sound repeats, the number of cycles, an icon type, and a priority.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **LaMetric: 显示图表**。
+6. 选择要在其上显示图表的 LaMetric 设备。
+7. 在**数据**字段中输入要绘制的数据点。
+8. _可选_：设置声音、声音重复次数、循环次数、图标类型和优先级。
+9. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LaMetric device to display the chart on.
+  description: 要在其上显示图表的 LaMetric 设备。
 Data:
-  description: "The list of data points to plot, as numbers. For example, `[1, 2, 3, 2, 1]`."
+  description: "要绘制的数据点列表，以数字表示。例如，`[1, 2, 3, 2, 1]`。"
 Sound:
-  description: "The notification sound to play. See [Notification sounds](/integrations/lametric/#notification-sounds) for the full list."
+  description: "要播放的通知声音。完整列表请参见[通知声音](/integrations/lametric/#notification-sounds)。"
   required: false
 Custom sound:
-  description: "An MP3 file to play instead of a built-in sound: pick one from your media, or enter its URL. When a sound is selected as well, it plays when the file cannot be fetched."
+  description: "用于替代内置声音播放的 MP3 文件：从您的媒体中选择一个，或输入其 URL。当同时选择了声音时，在无法获取该文件时会播放所选声音。"
   required: false
 Cycles:
-  description: "How many times to display the chart. Set to 0 to keep it on screen until it is dismissed."
+  description: "图表显示的次数。设置为 0 可使其一直显示在屏幕上，直到被关闭。"
   required: false
 Repeat:
-  description: "How many times to play the sound with the chart. Set to 0 to keep playing it until the notification is dismissed. Does not apply to sounds fetched from a URL."
+  description: "图表伴随声音播放的次数。设置为 0 可持续播放，直到通知被关闭。不适用于从 URL 获取的声音。"
   required: false
 Icon type:
-  description: "The type of icon to display, indicating the nature of the notification. One of none, info, or alert."
+  description: "要显示的图标类型，用于指示通知的性质。可选 none、info 或 alert。"
   required: false
 Priority:
-  description: "The priority of the notification. When the device is running in screensaver or kiosk mode, only critical notifications are accepted. One of info, warning, or critical."
+  description: "通知的优先级。当设备以屏幕保护或 kiosk 模式运行时，仅接受 critical 通知。可选 info、warning 或 critical。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lametric.chart`. A basic example looks like this:
+在 YAML 中，此动作引用为 `lametric.chart`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -62,52 +62,52 @@ action: |
     data: [1, 2, 3, 2, 1]
 {% endexample %}
 
-This plots a five-point chart on the LaMetric device with the given ID.
+这将在具有给定 ID 的 LaMetric 设备上绘制一个包含五个数据点的图表。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the LaMetric device to display the chart on.
+    要在其上显示图表的 LaMetric 设备的 ID。
   required: true
   type: string
 data:
   description: >
-    The list of data points to plot, as numbers. For example, `[1, 2, 3, 2, 1]`.
+    要绘制的数据点列表，以数字表示。例如，`[1, 2, 3, 2, 1]`。
   required: true
   type: list
 sound:
   description: >
-    The notification sound to play. See [Notification sounds](/integrations/lametric/#notification-sounds) for the full list.
+    要播放的通知声音。完整列表请参见[通知声音](/integrations/lametric/#notification-sounds)。
   required: false
   type: string
 sound_url:
   description: >
-    An MP3 file to play instead of a built-in sound: a media source ID of a file in Home Assistant, or the URL of the file. When `sound` is set as well, that sound plays when the file cannot be fetched. The device fetches the file itself, so it must be able to reach Home Assistant, or the URL, on the network.
+    用于替代内置声音播放的 MP3 文件：Home Assistant 中文件的媒体源 ID，或该文件的 URL。当同时设置了 `sound` 时，在无法获取该文件时会播放该声音。设备会自行获取该文件，因此它必须能够在网络上访问 Home Assistant 或该 URL。
   required: false
   type: string
 cycles:
   description: >
-    How many times to display the chart. Set to `0` to keep it on screen until it is dismissed.
+    图表显示的次数。设置为 `0` 可使其一直显示在屏幕上，直到被关闭。
   required: false
   type: integer
   default: 1
 repeat:
   description: >
-    How many times to play the sound with the chart. Set to `0` to keep playing it until the notification is dismissed. Does not apply to sounds fetched from a URL.
+    图表伴随声音播放的次数。设置为 `0` 可持续播放，直到通知被关闭。不适用于从 URL 获取的声音。
   required: false
   type: integer
   default: 1
 icon_type:
   description: >
-    The type of icon to display, indicating the nature of the notification. One of `none`, `info`, or `alert`.
+    要显示的图标类型，用于指示通知的性质。可选 `none`、`info` 或 `alert`。
   required: false
   type: string
   default: none
 priority:
   description: >
-    The priority of the notification. When the device is running in screensaver or kiosk mode, only `critical` notifications are accepted. One of `info`, `warning`, or `critical`.
+    通知的优先级。当设备以屏幕保护或 kiosk 模式运行时，仅接受 `critical` 通知。可选 `info`、`warning` 或 `critical`。
   required: false
   type: string
   default: info
@@ -117,17 +117,17 @@ priority:
 
 {% include actions/more_examples.md %}
 
-### Automation: show a temperature chart every 10 minutes
+### 自动化：每 10 分钟显示一次温度图表
 
-Plot the last few temperature readings on the LaMetric device on a schedule.
+按计划在 LaMetric 设备上绘制最近几次温度读数。
 
-- **Trigger**: Time pattern: every 10 minutes
-- **Action**: LaMetric: Display a chart
-  - **Device**: LaMetric TIME
-  - **Data**: `[18, 19, 20, 21, 20, 19]`
-  - **Priority**: info
+- **触发器**：时间模式：每 10 分钟
+- **动作**：LaMetric: 显示图表
+  - **设备**：LaMetric TIME
+  - **数据**：`[18, 19, 20, 21, 20, 19]`
+  - **优先级**：info
 
-{% details "YAML example for a temperature chart" %}
+{% details "温度图表的 YAML 示例" %}
 
 {% example %}
 automation: |

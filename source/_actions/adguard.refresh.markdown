@@ -1,8 +1,8 @@
 ---
-title: "Refresh"
+title: "刷新"
 action: adguard.refresh
 domain: adguard
-description: "Refreshes all filter subscriptions in AdGuard Home."
+description: "刷新 AdGuard Home 中的所有过滤订阅。"
 related_actions:
   - adguard.add_url
   - adguard.remove_url
@@ -11,68 +11,68 @@ related_actions:
   - adguard.pause_protection
 ---
 
-The **AdGuard Home: Refresh** action tells AdGuard Home to re-download all of its filter subscriptions and pull in the latest blocking rules. This keeps your blocklists current and applies any changes right away.
+**AdGuard Home: Refresh** 动作会让 AdGuard Home 重新下载其所有过滤订阅，并获取最新的拦截规则。这能让您的拦截列表保持最新，并立即应用任何更改。
 
-It pairs well with the other actions. After you add or enable a list, a refresh makes the new rules take effect immediately instead of waiting for AdGuard Home's next scheduled update.
+它与其他动作搭配使用效果很好。在添加或启用一个列表后，执行一次刷新可以让新规则立即生效，而无需等待 AdGuard Home 的下一次计划更新。
 
 {% include actions/ui_header.md %}
 
-To refresh your filter subscriptions from an automation or a script:
+要在自动化或脚本中刷新您的过滤订阅：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AdGuard Home: Refresh**.
-6. _Optional_: Turn on **Force** to bypass AdGuard Home's update throttling.
-7. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **AdGuard Home: Refresh**。
+6. _可选_：打开 **Force** 以绕过 AdGuard Home 的更新限流。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Force:
-  description: Force the update, bypassing AdGuard Home's throttling. Leave off for a regular refresh.
+  description: 强制更新，绕过 AdGuard Home 的限流。常规刷新时请保持关闭。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `adguard.refresh`. A basic example looks like this:
+在 YAML 中，此动作引用为 `adguard.refresh`。一个基本示例如下：
 
 {% example %}
 action: |
   action: adguard.refresh
 {% endexample %}
 
-This refreshes all filter subscriptions in AdGuard Home.
+这会刷新 AdGuard Home 中的所有过滤订阅。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 force:
   description: >
-    Force the update, bypassing AdGuard Home's throttling. Omit for a regular refresh.
+    强制更新，绕过 AdGuard Home 的限流。常规刷新时请省略此项。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- AdGuard Home normally throttles filter updates to reduce load. Only turn on **Force** when you need the rules updated immediately, and use it sparingly.
+- AdGuard Home 通常会对过滤更新进行限流以减少负载。只有在需要立即更新规则时才打开 **Force**，并请谨慎使用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: refresh blocklists every night
+### 自动化：每晚刷新拦截列表
 
-Keep your blocklists current by refreshing them once a day, while everyone is asleep.
+通过每天在所有人熟睡时刷新一次，让您的拦截列表保持最新。
 
-- **Trigger**: Time, 04:00
-- **Action**: AdGuard Home: Refresh
+- **触发器**：时间，04:00
+- **动作**：AdGuard Home: Refresh
 
 {% details "YAML example for a nightly blocklist refresh" %}
 

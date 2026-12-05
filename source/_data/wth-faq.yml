@@ -5,15 +5,15 @@
 # Same schema as community-faq.yml: a list under `items`, each with a
 # `question` and an `answer` (the answer may contain HTML).
 items:
-  - question: What is the Month of "What the Heck?!"
-    answer: "TODO: Template copy. Describe in one or two sentences what the Month of \"What the Heck?!\" is and why Home Assistant is running it."
-  - question: Who can take part?
-    answer: "TODO: Template copy. Say who can take part, for example whether you need to be a Home Assistant user, a contributor, or both. [Confirm eligibility.]"
-  - question: How do I share an idea?
-    answer: "TODO: Template copy. Explain where and how to share an idea, with a link to [the forum category or submission form]."
-  - question: What happens to the ideas people share?
-    answer: "TODO: Template copy. Explain how ideas are reviewed, who looks at them, and what people can expect afterward. [Confirm the process.]"
-  - question: Where can I follow along?
-    answer: "TODO: Template copy. List the places to follow progress, such as [blog, forum, social channels]. [Add links.]"
-  - question: Where can I get help?
-    answer: "TODO: Template copy. Point people to [the right support channel] if they have questions about taking part or need help with Home Assistant itself."
+  - question: 什么是“这到底是怎么回事？！”之月？
+    answer: "TODO: 模板文案。用一两句话描述“这到底是怎么回事？！”之月是什么，以及 Home Assistant 为什么要举办它。"
+  - question: 谁可以参加？
+    answer: "TODO: 模板文案。说明谁可以参加，例如是否需要是 Home Assistant 用户、贡献者，或两者皆可。[确认参与资格。]"
+  - question: 我该如何分享想法？
+    answer: "TODO: 模板文案。说明在哪里以及如何分享想法，并提供指向 [论坛分类或提交表单] 的链接。"
+  - question: 人们分享的想法会怎样处理？
+    answer: "TODO: 模板文案。说明想法如何被审阅、由谁查看，以及之后大家可以期待什么。[确认流程。]"
+  - question: 我可以在哪里关注进展？
+    answer: "TODO: 模板文案。列出可以关注进展的地方，例如 [博客、论坛、社交媒体渠道]。[添加链接。]"
+  - question: 我可以在哪里获得帮助？
+    answer: "TODO: 模板文案。如果大家对参与有疑问，或在使用 Home Assistant 本身时需要帮助，请引导他们前往 [合适的支持渠道]。"

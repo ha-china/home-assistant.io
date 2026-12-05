@@ -1,40 +1,40 @@
 ---
-description: Instructions on how to integrate a phone call monitor for FRITZ!Box routers into Home Assistant.
+description: 有关如何将 FRITZ!Box 路由器的来电监视器集成到 Home Assistant 的说明。
 ha_release: 0.27
 ha_domain: fritzbox_callmonitor
 ---
 
-The **FRITZ!Box Call Monitor** {% term integration %} monitors the call monitor exposed by [FRITZ!Box](https://en.fritz.com/products/fritzbox/) routers (by FRITZ!, formerly AVM) on TCP port 1012. It will assume the values `idle`, `ringing`, `dialing` or `talking` with the phone numbers involved contained in the state attributes.
-It can also access the internal phone book of the router to look up the names corresponding to the phone numbers and store them in the state attributes.
+**FRITZ!Box Call Monitor** {% term integration %} 集成监视 [FRITZ!Box](https://en.fritz.com/products/fritzbox/) 路由器（由 FRITZ!，前身为 AVM）在 TCP 端口 1012 上暴露的来电监视功能。它会呈现 `idle`、`ringing`、`dialing` 或 `talking` 等值，并将相关的电话号码包含在状态属性中。
+它还可以访问路由器的内部电话簿，查找与电话号码对应的姓名，并将其存储在状态属性中。
 
-## Prerequisites
+## 前提条件
 
-To use the FRITZ!Box call monitor in your installation, a user with at least `Voice messages, faxes, FRITZ!App Fon and call list` rights has to be created:
+要在您的安装中使用 FRITZ!Box 来电监视器，必须创建一个至少具有 `Voice messages, faxes, FRITZ!App Fon and call list` 权限的用户：
 
-1.  Open the web user interface via `fritz.box` or the IP address of your FRITZ!Box (e.g. `192.168.1.1`).
-2.  Log in with your admin user credentials. The default admin user credentials can be found at the bottom of your FRITZ!Box.
-3.  Navigate to **System** > **FRITZ!Box User**.
-4.  Click the `Add User` button.
-5.  Enable the option `User account enabled`.
-6.  Enter a username and password.
-7.  Check the rights box next to `Voice messages, faxes, FRITZ!App Fon and call list`.
-8.  Click the `Apply` button.
+1.  通过 `fritz.box` 或您的 FRITZ!Box 的 IP 地址（例如 `192.168.1.1`）打开网页用户界面。
+2.  使用您的管理员用户凭据登录。默认管理员用户凭据可以在您的 FRITZ!Box 底部找到。
+3.  导航到 **System** > **FRITZ!Box User**。
+4.  点击 `Add User` 按钮。
+5.  启用 `User account enabled` 选项。
+6.  输入用户名和密码。
+7.  勾选 `Voice messages, faxes, FRITZ!App Fon and call list` 旁边的权限复选框。
+8.  点击 `Apply` 按钮。
 
-You also need network access from Home Assistant to your FRITZ!Box on TCP port `1012` for call monitoring and TCP port `49000` for TR-064 communication. One-time access to TCP port `80` is required when setting up the integration.
+您还需要 Home Assistant 能够通过网络访问您的 FRITZ!Box 的 TCP 端口 `1012`（用于来电监视）和 TCP 端口 `49000`（用于 TR-064 通信）。在设置集成时，需要一次性访问 TCP 端口 `80`。
 
-## Setup
+## 设置
 
-To activate the call monitor on your FRITZ!Box, dial **#96\*5\*** from any phone connected to it. When using a DECT phone, the phone must not be connected via a DECT-Repeater, it must be directly connected to your FRITZ!Box.
+要在您的 FRITZ!Box 上启用来电监视器，请从连接到它的任何电话拨打 **#96\*5\***。如果使用 DECT 电话，该电话不得通过 DECT 中继器连接，而必须直接连接到您的 FRITZ!Box。
 
 {% include integrations/config_flow.md %}
 
-If you want Home Assistant to resolve numbers to names based on your FRITZ!Box phone book, you have to configure the correct prefixes. Usually, you just need one single prefix, which equals your country calling code, e.g. `+49` for Germany or `+33` for France. Find the right prefix on [Wikipedia](https://en.wikipedia.org/wiki/List_of_country_calling_codes) and add it on the configurations page.
+如果您希望 Home Assistant 根据 FRITZ!Box 电话簿将号码解析为姓名，您必须配置正确的前缀。通常，您只需要一个前缀，即您的国家区号，例如德国为 `+49`，法国为 `+33`。请在 [Wikipedia](https://en.wikipedia.org/wiki/List_of_country_calling_codes) 上查找正确的前缀，并在配置页面中添加它。
 
-## Examples
+## 示例
 
-### Send notifications on state change
+### 在状态变化时发送通知
 
-This example shows how to send notifications whenever the sensor's state changes. You will get notified both when you receive a call and also when a call is placed.
+此示例展示了如何在传感器的状态发生变化时发送通知。无论您接到来电还是拨出电话，都会收到通知。
 
 ```yaml
 # Example configuration.yaml entry.

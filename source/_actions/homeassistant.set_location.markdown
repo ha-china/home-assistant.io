@@ -1,41 +1,41 @@
 ---
-title: "Set Home Assistant location"
+title: "设置 Home Assistant 位置"
 action: homeassistant.set_location
 domain: homeassistant
-description: "Updates the location of the Home Assistant home zone."
+description: "更新 Home Assistant 家庭区域的位置。"
 related_actions:
   - homeassistant.reload_core_config
 ---
 
-Use this action to update the location of your Home Assistant home zone, which uses your Home Assistant installation name (which defaults to "Home"). A common use is to keep the home location accurate on a mobile install, such as a camper or a boat, so that sun, weather, and presence work correctly as you move.
+使用此动作可更新 Home Assistant 家庭区域的位置，该区域使用你的 Home Assistant 安装名称（默认为“Home”）。常见用途是在移动安装环境（例如露营车或船上）中保持家庭位置准确，以便在你移动时太阳、天气和人员在家状态能正常工作。
 
 {% include actions/ui_header.md %}
 
-To set the location from an automation or a script:
+要从自动化或脚本中设置位置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Set Home Assistant location**.
-6. Set the **Latitude** and **Longitude**, and the **Elevation** if you want.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Core Integration: Set Home Assistant location**。
+6. 设置 **纬度** 和 **经度**，以及可选的 **海拔**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Latitude:
-  description: The latitude of your location.
+  description: 你所在位置的纬度。
 Longitude:
-  description: The longitude of your location.
+  description: 你所在位置的经度。
 Elevation:
-  description: The elevation of your location above sea level, in meters.
+  description: 你所在位置的海拔高度，单位为米。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.set_location`. A basic example looks like this:
+在 YAML 中，将此动作称为 `homeassistant.set_location`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -46,26 +46,26 @@ action: |
     elevation: 120
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 latitude:
-  description: The latitude of your location.
+  description: 你所在位置的纬度。
   required: true
   type: float
 longitude:
-  description: The longitude of your location.
+  description: 你所在位置的经度。
   required: true
   type: float
 elevation:
-  description: The elevation of your location above sea level, in meters.
+  description: 你所在位置的海拔高度，单位为米。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- This updates the home zone location until the next time the Core configuration is loaded. To make a change permanent, set the location in your configuration.
+- 这会更新家庭区域的位置，直到下一次加载 Core 配置为止。要使更改永久生效，请在配置中设置位置。
 
 {% include actions/stuck.md %}
 

@@ -1,42 +1,42 @@
 ---
-title: "Start"
+title: "启动"
 action: ffmpeg.start
 domain: ffmpeg
-description: "Starts analyzing the stream of an FFmpeg-based sensor."
+description: "开始分析基于 FFmpeg 的传感器的流。"
 related_actions:
   - ffmpeg.stop
   - ffmpeg.restart
 ---
 
-Use this action to start an FFmpeg sensor, so it begins analyzing its camera or audio stream again. For example, you only want motion detection on the driveway camera while you're away.
+使用此动作可启动 FFmpeg 传感器，使其重新开始分析摄像头或音频流。例如，你只希望在离家时对车道摄像头启用移动侦测。
 
-This action works with the binary sensors of the [FFmpeg motion](/integrations/ffmpeg_motion/) and [FFmpeg noise](/integrations/ffmpeg_noise/) integrations, which use [FFmpeg](/integrations/ffmpeg/) to analyze a camera or audio stream.
+此动作适用于 [FFmpeg motion](/integrations/ffmpeg_motion/) 和 [FFmpeg noise](/integrations/ffmpeg_noise/) 集成中的二进制传感器，这些集成使用 [FFmpeg](/integrations/ffmpeg/) 分析摄像头或音频流。
 
 {% include actions/ui_header.md %}
 
-To start an FFmpeg sensor from an automation or a script:
+要从自动化或脚本中启动 FFmpeg 传感器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **FFmpeg: Start**.
-6. Optional: In **Entity**, select the FFmpeg sensor. Leave it empty to start all FFmpeg sensors.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **FFmpeg: 启动**。
+6. 可选：在 **实体** 中，选择 FFmpeg 传感器。留空则启动所有 FFmpeg 传感器。
+7. 选择 **保存**。
 
-This action does not support targets. You choose the sensor with the **Entity** option instead.
+此动作不支持目标。你改用 **实体** 选项来选择传感器。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Entity:
-  description: The FFmpeg sensor to start. If you leave it empty, the action applies to all FFmpeg sensors.
+实体：
+  description: 要启动的 FFmpeg 传感器。如果留空，该动作将应用于所有 FFmpeg 传感器。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ffmpeg.start`. A basic example looks like this:
+在 YAML 中，将此动作称为 `ffmpeg.start`。基本示例如下：
 
 {% example %}
 action: |
@@ -45,41 +45,41 @@ action: |
     entity_id: binary_sensor.driveway_motion
 {% endexample %}
 
-This starts the `binary_sensor.driveway_motion` sensor.
+这会启动 `binary_sensor.driveway_motion` 传感器。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The FFmpeg sensor or sensors to start. If omitted, the action applies to all FFmpeg sensors.
+  description: 要启动的一个或多个 FFmpeg 传感器。如果省略，该动作将应用于所有 FFmpeg 传感器。
   required: false
   type: [string, list]
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- A sensor set up with `initial_state: false` doesn't start by itself when Home Assistant starts. Use this action to start it.
-- If the sensor is already running, this action has no effect.
+- 使用 `initial_state: false` 设置的传感器在 Home Assistant 启动时不会自行启动。请使用此动作启动它。
+- 如果传感器已在运行，此动作没有效果。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start motion analysis when you leave
+### 自动化：离家时启动移动分析
 
-When you leave home, you want to know about motion on the driveway camera. This automation starts the FFmpeg motion sensor when you leave.
+当你离开家时，你希望了解车道摄像头上的移动情况。此自动化会在你离家时启动 FFmpeg motion 传感器。
 
-- **Trigger**: Zone left
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: FFmpeg: Start
-  - **Entity**: Driveway motion (`binary_sensor.driveway_motion`)
+- **触发器**：离开区域
+  - **目标**：你
+  - **区域**：家
+- **动作**：FFmpeg: 启动
+  - **实体**：车道移动（`binary_sensor.driveway_motion`）
 
-{% details "YAML example for starting motion analysis when you leave" %}
+{% details "离家时启动移动分析的 YAML 示例" %}
 
 {% example %}
 automation: |
-  alias: "Start driveway motion analysis when I leave"
+  alias: "当我离开时启动车道移动分析"
   triggers:
     - trigger: zone.left
       target:
@@ -94,20 +94,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: start listening in the nursery at bedtime
+### 自动化：就寝时开始监听婴儿房
 
-Start the FFmpeg noise sensor of the nursery camera at 19:30, so you know when the baby wakes up.
+在 19:30 启动婴儿房摄像头的 FFmpeg noise 传感器，以便你知道宝宝何时醒来。
 
-- **Trigger**: Time
-  - **At time**: 19:30
-- **Action**: FFmpeg: Start
-  - **Entity**: Nursery noise (`binary_sensor.nursery_noise`)
+- **触发器**：时间
+  - **时间**：19:30
+- **动作**：FFmpeg: 启动
+  - **实体**：婴儿房噪音（`binary_sensor.nursery_noise`）
 
-{% details "YAML example for starting a noise sensor at bedtime" %}
+{% details "就寝时启动噪音传感器的 YAML 示例" %}
 
 {% example %}
 automation: |
-  alias: "Start the nursery noise sensor at bedtime"
+  alias: "就寝时启动婴儿房噪音传感器"
   triggers:
     - trigger: time
       at: "19:30:00"

@@ -1,51 +1,51 @@
 ---
-title: "Set holiday/away mode"
+title: "设置度假/离家模式"
 action: eurotronic_cometblue.set_holiday
 domain: eurotronic_cometblue
-description: "Set holiday/away mode on a thermostat."
+description: "在温控器上设置度假/离家模式。"
 since: "2026.7"
 ---
 
-The **Eurotronic Comet Blue: Set holiday/away mode** action enables holiday mode on a Eurotronic Comet Blue thermostat.
+**Eurotronic Comet Blue: 设置度假/离家模式**动作可在 Eurotronic Comet Blue 温控器上启用度假模式。
 
-While holiday mode is active, the thermostat uses the temperature you set here instead of following its normal schedule.
+在度假模式激活期间，温控器将使用您在此处设置的温度，而不再遵循其正常计划。
 
 {% important %}
 
-If the thermostat is in holiday mode, you cannot control it from Home Assistant. To reset it, press and hold the `MENU` button on the thermostat until it resets.
+如果温控器处于度假模式，您将无法从 Home Assistant 控制它。要重置它，请长按温控器上的 `MENU` 按钮，直到其重置。
 
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Eurotronic Comet Blue: Set holiday/away mode**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), pick one or more thermostats.
-7. Set **From**, **To**, and **Temperature**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Eurotronic Comet Blue: 设置度假/离家模式**。
+6. 选择您要控制的对象。在**按目标**下（参见[目标](#targets)），选择一个或多个温控器。
+7. 设置**从**、**到**和**温度**。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 From:
-  description: Start date and time for holiday mode. Must be in the future.
+  description: 度假模式的开始日期和时间。必须是未来的时间。
   required: true
 To:
-  description: End date and time for holiday mode.
+  description: 度假模式的结束日期和时间。
   required: true
 Temperature:
-  description: Temperature to maintain while holiday mode is active.
+  description: 度假模式激活期间要保持的温度。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `eurotronic_cometblue.set_holiday`. A basic example looks like this:
+在 YAML 中，此动作引用为 `eurotronic_cometblue.set_holiday`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,36 +58,35 @@ action: |
     temperature: 17
 {% endexample %}
 
-This puts `climate.living_room_radiator` into holiday mode from December 24 at 5:00 PM until December 31 at 11:30 PM and keeps the thermostat at 17°C during that time.
+这会将 `climate.living_room_radiator` 从 12 月 24 日下午 5:00 到 12 月 31 日晚上 11:30 置于度假模式，并在此期间将温控器保持在 17°C。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 from:
   description: >
-    Start date and time for holiday mode. Must be in the future.
+    度假模式的开始日期和时间。必须是未来的时间。
   required: true
   type: datetime
 to:
   description: >
-    End date and time for holiday mode.
+    度假模式的结束日期和时间。
   required: true
   type: datetime
 temperature:
   description: >
-    Temperature to maintain while holiday mode is active. Accepts a value
-    between 8 and 28.
+    度假模式激活期间要保持的温度。接受 8 到 28 之间的值。
   required: true
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Eurotronic Comet Blue thermostat" example="climate.living_room_radiator" %}
 
-## Good to know
+## 温馨提示
 
-- The thermostat does not follow its normal schedule while holiday mode is active.
-- The temperature range for this action is 8°C to 28°C in steps of 0.5°C.
-- To end holiday mode early, you need to reset it on the thermostat itself.
+- 在度假模式激活期间，温控器不会遵循其正常计划。
+- 此动作的温度范围为 8°C 至 28°C，步长为 0.5°C。
+- 要提前结束度假模式，您需要在温控器本身上进行重置。
 
 {% include actions/try_it.md %}
 

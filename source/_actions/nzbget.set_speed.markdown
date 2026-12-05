@@ -1,42 +1,42 @@
 ---
-title: "Set speed"
+title: "设置速度"
 action: nzbget.set_speed
 domain: nzbget
-description: "Sets the NZBGet download queue speed limit."
+description: "设置 NZBGet 下载队列的速度限制。"
 related_actions:
   - nzbget.pause
   - nzbget.resume
 ---
 
-The **NZBGet: Set speed** action sets the download speed limit for the NZBGet queue, in kilobytes per second. Set it to `0` to remove the limit and let downloads run at full speed.
+**NZBGet: 设置速度**动作用于设置 NZBGet 队列的下载速度限制，单位为千字节每秒。将其设置为 `0` 可移除限制，让下载以全速运行。
 
-This is handy for throttling downloads automatically, for example, capping the speed during the day and lifting the limit at night.
+这非常适合自动限制下载速度，例如在白天限制速度，在夜间解除限制。
 
 {% include actions/ui_header.md %}
 
-To set the download speed limit from an automation or a script:
+要在自动化或脚本中设置下载速度限制：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NZBGet: Set speed**.
-6. Enter the **Speed** limit you want to apply.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **NZBGet: 设置速度**。
+6. 输入您想要应用的**速度**限制。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Speed:
-  description: The download speed limit, in kilobytes per second. Set to 0 for no limit.
+  description: 下载速度限制，单位为千字节每秒。设置为 0 表示不限制。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nzbget.set_speed`. A basic example looks like this:
+在 YAML 中，此动作写作 `nzbget.set_speed`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,15 +45,15 @@ action: |
     speed: 500
 {% endexample %}
 
-This limits the download queue to 500 kilobytes per second.
+这会将下载队列限制为每秒 500 千字节。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 speed:
   description: >
-    The download speed limit, in kilobytes per second. Set to 0 for
-    no limit.
+    下载速度限制，单位为千字节每秒。设置为 0 表示
+    不限制。
   required: false
   type: integer
   default: 1000
@@ -63,14 +63,14 @@ speed:
 
 {% include actions/more_examples.md %}
 
-### Automation: throttle downloads during the day
+### 自动化：在白天限制下载速度
 
-Cap the download speed during the day and lift the limit again overnight.
+在白天限制下载速度，并在夜间解除限制。
 
-- **Trigger**: Time, 08:00
-- **Action**: NZBGet: Set speed
+- **触发器**：时间，08:00
+- **动作**：NZBGet: 设置速度
 
-{% details "YAML example for throttling downloads during the day" %}
+{% details "在白天限制下载速度的 YAML 示例" %}
 
 {% example %}
 automation: |

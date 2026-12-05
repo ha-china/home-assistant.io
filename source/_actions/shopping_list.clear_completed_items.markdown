@@ -1,53 +1,53 @@
 ---
-title: "Clear completed shopping list items"
+title: "清除购物清单中已完成的条目"
 action: shopping_list.clear_completed_items
 domain: shopping_list
-description: "Removes completed items from the shopping list."
+description: "从购物清单中移除已完成的条目。"
 related_actions:
   - shopping_list.complete_item
   - shopping_list.complete_all
 ---
 
-Use this action to remove all completed items from your shopping list, leaving only the items you still need. A common use is to tidy up the list automatically after a shopping trip.
+使用此动作从购物清单中移除所有已完成的条目，只保留您仍然需要的条目。一个常见的用法是在购物结束后自动整理清单。
 
 {% include actions/ui_header.md %}
 
-To clear completed items from an automation or a script:
+要在自动化或脚本中清除已完成的条目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shopping list: Clear completed shopping list items**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Shopping list: Clear completed shopping list items**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shopping_list.clear_completed_items`. It takes no options:
+在 YAML 中，此动作写作 `shopping_list.clear_completed_items`。它不接受任何选项：
 
 {% example %}
 action: |
   action: shopping_list.clear_completed_items
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有选项。
 
 {% include actions/more_examples.md %}
 
-### Automation: clean up the list when you leave the store
+### 自动化：离开商店时清理清单
 
-Clear the items you ticked off as soon as you leave the supermarket, so your list is ready for next time.
+当您一离开超市，就清除您已勾选的条目，让清单为下次购物做好准备。
 
-- **Trigger**: Zone left
-  - **Target**: Me
-  - **Zone**: Supermarket
-- **Action**: Shopping list: Clear completed shopping list items
+- **触发器**：离开地理区域（zone）
+  - **目标**：我
+  - **地理区域（zone）**：Supermarket
+- **动作**：Shopping list: Clear completed shopping list items
 
 {% details "Show example YAML" %}
 
@@ -66,9 +66,9 @@ automation: |
 
 {% enddetails %}
 
-## Good to know
+## 需要了解
 
-- Only completed items are removed. Items you have not ticked off stay on the list.
+- 只会移除已完成的条目。您尚未勾选的条目会保留在清单上。
 
 {% include actions/stuck.md %}
 

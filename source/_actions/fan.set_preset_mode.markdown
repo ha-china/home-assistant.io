@@ -1,41 +1,41 @@
 ---
-title: "Set fan preset mode"
+title: "设置风扇预设模式"
 action: fan.set_preset_mode
 domain: fan
-description: "Set the preset mode of a fan."
+description: "设置风扇的预设模式。"
 related_actions:
   - fan.turn_on
   - fan.set_percentage
 ---
 
-The **Set fan preset mode** action is useful when your fan offers named modes like low, medium, high, sleep, or auto. Use it when you want to switch between those built-in modes instead of setting a raw speed percentage.
+当您的风扇提供诸如低、中、高、睡眠或自动等命名模式时，**设置风扇预设模式**动作（action）非常有用。当您想在这些内置模式之间切换，而不是设置原始的速度百分比时，可以使用它。
 
-Available preset modes come from the integration that provides the fan entity. For example, the ESPHome [Speed Fan](https://esphome.io/components/fan/speed/) component provides **Low**, **Medium**, and **High** presets by default.
+可用的预设模式来自提供风扇实体（entity）的集成（integration）。例如，ESPHome 的 [Speed Fan](https://esphome.io/components/fan/speed/) 组件默认提供 **Low**、**Medium** 和 **High** 预设。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化（automation）或脚本（script）中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Set fan preset mode**.
-7. Under **Preset mode**, select the mode you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在创建自动化，请在 **当** 部分添加触发器（trigger）。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要控制的风扇。您也可以选择一个区域（area）、楼层、设备（device）或标签。
+6. 在该目标显示的动作中，选择 **设置风扇预设模式**。
+7. 在 **预设模式** 下，选择您想要使用的模式。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Preset mode:
-  description: The preset mode to apply to the selected fan.
+  description: 要应用于所选风扇的预设模式。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.set_preset_mode`. A basic example looks like this:
+在 YAML 中，此动作引用为 `fan.set_preset_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,39 +46,39 @@ action: |
     preset_mode: "sleep"
 {% endexample %}
 
-This sets `fan.bedroom` to the `sleep` preset mode.
+这会将 `fan.bedroom` 设置为 `sleep` 预设模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 preset_mode:
-  description: The preset mode to apply to the selected fan.
+  description: 要应用于所选风扇的预设模式。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 谨记
 
-- This action is available only for fans that support preset modes.
-- Available preset modes come from the fan integration, so names vary by device.
-- To set a percentage instead of a named mode, use [Set fan speed](/actions/fan.set_percentage/).
+- 此动作仅适用于支持预设模式的风扇。
+- 可用的预设模式来自风扇集成，因此名称因设备而异。
+- 要设置百分比而不是命名模式，请使用[设置风扇速度](/actions/fan.set_percentage/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set the bedroom fan to low at night
+### 自动化：夜间将卧室风扇设置为低速
 
-If your bedroom fan uses ESPHome Speed Fan presets, you can switch it to **Low** automatically at bedtime for quieter airflow.
+如果您的卧室风扇使用 ESPHome Speed Fan 预设，您可以在就寝时自动将其切换为 **Low**，以获得更安静的风量。
 
-- **Trigger**: Time: 22:30
-- **Action**: Set fan preset mode
-  - **Target**: Bedroom fan
-  - **Preset mode**: `low`
+- **触发器**：时间：22:30
+- **动作**：设置风扇预设模式
+  - **目标**：卧室风扇
+  - **预设模式**：`low`
 
-{% details "YAML example for a bedtime low preset" %}
+{% details "就寝低速预设的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -96,18 +96,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: set the living room fan to high when you get home
+### 自动化：到家时将客厅风扇设置为高速
 
-When you arrive home on a warm day, you can switch an ESPHome Speed Fan to **High** for stronger airflow right away.
+在温暖的日子到家时，您可以将 ESPHome Speed Fan 切换为 **High**，立即获得更强的风量。
 
-- **Trigger**: Zone entered
-  - **Target**: Alex
-  - **Zone**: Home
-- **Action**: Set fan preset mode
-  - **Target**: Living room fan
-  - **Preset mode**: high
+- **触发器**：进入地理位置区域（zone）
+  - **目标**：Alex
+  - **地理位置区域**：Home
+- **动作**：设置风扇预设模式
+  - **目标**：客厅风扇
+  - **预设模式**：high
 
-{% details "YAML example for an arrival high preset" %}
+{% details "到家高速预设的 YAML 示例" %}
 
 {% example %}
 automation: |

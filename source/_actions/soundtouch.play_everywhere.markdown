@@ -1,41 +1,41 @@
 ---
-title: "Play everywhere"
+title: "全屋播放"
 action: soundtouch.play_everywhere
 domain: soundtouch
-description: "Plays the same content on all Bose SoundTouch devices."
+description: "在所有 Bose SoundTouch 设备上播放相同的内容。"
 related_actions:
   - soundtouch.create_zone
   - soundtouch.add_zone_slave
   - soundtouch.remove_zone_slave
 ---
 
-Use this action to play the same content on all your Bose SoundTouch devices at once. It is a shortcut for creating a multi-room zone that includes every device, using the device you pick as the leader.
+使用此动作（action）可同时在您所有的 Bose SoundTouch 设备上播放相同的内容。它是创建一个包含每台设备的多房间分区的快捷方式，并使用您选择的设备作为主机。
 
 {% include actions/ui_header.md %}
 
-To play everywhere from an automation or a script:
+要从自动化（automation）或脚本（script）中进行全屋播放：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Bose SoundTouch: Play everywhere**.
-6. Select the **Leader**: the media player that coordinates the grouping and provides the content.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Bose SoundTouch: Play everywhere**。
+6. 选择 **Leader**：即负责协调分组并提供内容的媒体播放器。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you choose the device in the **Leader** field.
+此动作不支持目标（target）。在用户界面中，您可以在 **Leader** 字段中选择设备。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Leader:
-  description: The media player that coordinates the grouping. Its content plays on all devices.
+  description: 负责协调分组的媒体播放器。其内容会在所有设备上播放。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `soundtouch.play_everywhere`. A basic example looks like this:
+在 YAML 中，此动作引用为 `soundtouch.play_everywhere`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,15 +44,14 @@ action: |
     master: media_player.living_room
 {% endexample %}
 
-This plays the content from the living room device on all your SoundTouch devices.
+这会在您所有的 SoundTouch 设备上播放客厅设备的内容。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 master:
   description: >
-    The media player that coordinates the grouping. Its content plays on all
-    devices.
+    负责协调分组的媒体播放器。其内容会在所有设备上播放。
   required: true
   type: string
 {% endoptions_yaml %}

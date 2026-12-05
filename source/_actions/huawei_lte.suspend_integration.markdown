@@ -1,39 +1,39 @@
 ---
-title: "Suspend integration"
+title: "暂停集成"
 action: huawei_lte.suspend_integration
 domain: huawei_lte
-description: "Suspends the integration and logs it out from the router."
+description: "暂停该集成并从路由器注销登录。"
 related_actions:
   - huawei_lte.resume_integration
 ---
 
-The **Huawei LTE: Suspend integration** action suspends the integration. It logs the integration out from the router and stops accessing it. This is useful when you temporarily need to access the router web interface from another source, such as a web browser. Use the [Resume integration](/actions/huawei_lte.resume_integration/) action to resume.
+**Huawei LTE: Suspend integration** 动作会暂停该集成。它会从路由器注销该集成并停止访问路由器。当你临时需要从其他来源（例如网页浏览器）访问路由器 Web 界面时，这很有用。使用 [Resume integration](/actions/huawei_lte.resume_integration/) 动作来恢复。
 
-This action does not target an entity. Only users with administrator rights can run it. If you have more than one router configured, you provide the router URL.
+此动作不以实体为目标。只有具有管理员权限的用户才能运行它。如果你配置了多台路由器，则需要提供路由器 URL。
 
 {% include actions/ui_header.md %}
 
-To suspend the integration from an automation or a script:
+要从自动化或脚本中暂停该集成：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Huawei LTE: Suspend integration**.
-6. If you have more than one router configured, enter the **URL** of the router to suspend.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始新建一个。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **Huawei LTE: Suspend integration**。
+6. 如果你配置了多台路由器，请输入要暂停的路由器的 **URL**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 URL:
-  description: The URL of the router to suspend the integration for. Optional when only one router is configured.
+  description: 要暂停集成的路由器的 URL。仅配置了一台路由器时为可选。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `huawei_lte.suspend_integration`. A basic example looks like this:
+在 YAML 中，将此动作称为 `huawei_lte.suspend_integration`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,15 +42,14 @@ action: |
     url: "http://192.168.100.1/"
 {% endexample %}
 
-This suspends the integration for the given router.
+这会暂停给定路由器的该集成。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 url:
   description: >
-    The URL of the router to suspend the integration for. Optional when
-    only one router is configured.
+    要暂停集成的路由器的 URL。仅配置了一台路由器时为可选。
   required: false
   type: string
 {% endoptions_yaml %}

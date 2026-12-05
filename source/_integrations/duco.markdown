@@ -1,212 +1,212 @@
 ---
-description: Instructions on how to integrate Duco ventilation with Home Assistant.
+description: 关于如何将 Duco 通风系统集成到 Home Assistant 的说明。
 ha_release: 2026.5
 ha_domain: duco
 ---
 
-The **Duco** {% term integration %} allows you to monitor and control [Duco](https://www.duco.eu/) demand-controlled ventilation (DCV) systems from Home Assistant. Duco produces ventilation boxes for residential buildings that regulate air quality based on CO₂ and humidity sensors. This integration communicates locally with the Duco box over your home network, requiring no cloud connection.
+**Duco** {% term integration %} 可让您从 Home Assistant 监控和控制 [Duco](https://www.duco.eu/) 按需控制通风（DCV）系统。Duco 生产用于住宅建筑的通风箱，可根据 CO₂ 和湿度传感器调节空气质量。此集成通过您的家庭网络与 Duco 箱进行本地通信，无需云连接。
 
-## Supported devices
+## 支持的设备
 
-This integration communicates with the **DUCO Connectivity Board** (article 0000-4810) via its local REST API over Wi-Fi or Ethernet.
+此集成通过 Wi-Fi 或以太网，使用 **DUCO Connectivity Board**（货号 0000-4810）的本地 REST API 与其通信。
 
-To set up the integration, your Duco system must expose the DUCO Connectivity Board API with public API version 2.1 or newer.
+要设置此集成，您的 Duco 系统必须提供公共 API 版本 2.1 或更高版本的 DUCO Connectivity Board API。
 
-Hardware revisions:
+硬件版本：
 
-- **DUCO Connectivity Board 1.0**: Supported
-- **DUCO Connectivity Board 2.0**: Supported
+- **DUCO Connectivity Board 1.0**：支持
+- **DUCO Connectivity Board 2.0**：支持
 
-Validated DucoBox models:
+已验证的 DucoBox 型号：
 
 - DucoBox Silent
 - DucoBox Focus
 - DucoBox Energy
 
-Older Duco systems using the Communication Board V1 are not supported because they do not expose the required API surface.
+使用 Communication Board V1 的旧版 Duco 系统不受支持，因为它们不提供所需的 API 接口。
 
-Other Duco systems that expose public API version 2.1 or newer can also be set up. The current integration has been validated on the models above for the base functionality, but some model-specific sensors are still not exposed in Home Assistant, especially on DucoBox Energy systems.
+其他提供公共 API 版本 2.1 或更高版本的 Duco 系统也可以设置。当前集成已在上述型号上验证了基本功能，但某些特定于型号的传感器仍未在 Home Assistant 中提供，尤其是在 DucoBox Energy 系统上。
 
-### Supported node types
+### 支持的节点类型
 
-The following node types are supported:
+支持以下节点类型：
 
-- **BOX**: The main ventilation box; provides fan control, ventilation state select, ventilation state, target flow level, state end time, air temperatures, and Wi-Fi signal strength. Models that expose a filter timer also provide a filter remaining sensor. Models that expose bypass supply targets provide temperature controls for each zone reported by the system.
-- **BSCO2**: CO₂ sensor module wired directly to the DucoBox PCB; provides CO₂ concentration and CO₂ air quality index.
-- **UCCO2**: Wall-mounted CO₂ sensor unit; provides CO₂ concentration and CO₂ air quality index.
-- **BSRH**: Humidity sensor module installed in the duct inlet of the DucoBox, wired directly to the PCB via cable; provides relative humidity and humidity air quality index.
-- **UCRH**: Wireless humidity sensor module; provides relative humidity and humidity air quality index.
-- **VLV**, **VLVRH**, **VLVVOC**, **VLVCO2**, and **VLVCO2RH**: Valve actuator families. These nodes expose ventilation state, target flow level, state end time, and, when the firmware advertises it for that node, a ventilation state select. The RH and CO₂ variants also expose their supported sensor entities.
-- **EAV**, **EAVRH**, **EAVVOC**, and **EAVCO2**: Extract air valve families. These nodes expose the same ventilation-related entities as the supported valve actuator families. The RH and CO₂ variants also expose their supported sensor entities.
+- **BOX**：主通风箱；提供风扇控制、通风状态选择、通风状态、目标风量水平、状态结束时间、空气温度和 Wi-Fi 信号强度。具有滤网计时器的型号还提供滤网剩余时间传感器。具有旁通供气目标的型号会为系统报告的每个区域提供温度控制。
+- **BSCO2**：直接连接到 DucoBox 电路板的 CO₂ 传感器模块；提供 CO₂ 浓度和 CO₂ 空气质量指数。
+- **UCCO2**：壁挂式 CO₂ 传感器单元；提供 CO₂ 浓度和 CO₂ 空气质量指数。
+- **BSRH**：安装在 DucoBox 管道入口处、通过线缆直接连接到电路板的湿度传感器模块；提供相对湿度和湿度空气质量指数。
+- **UCRH**：无线湿度传感器模块；提供相对湿度和湿度空气质量指数。
+- **VLV**、**VLVRH**、**VLVVOC**、**VLVCO2** 和 **VLVCO2RH**：阀门执行器系列。这些节点提供通风状态、目标风量水平、状态结束时间，并且在固件为该节点声明支持时，还提供通风状态选择。RH 和 CO₂ 变体还会提供其支持的传感器实体。
+- **EAV**、**EAVRH**、**EAVVOC** 和 **EAVCO2**：排风阀系列。这些节点提供与受支持的阀门执行器系列相同的通风相关实体。RH 和 CO₂ 变体还会提供其支持的传感器实体。
 
-### Unsupported node types
+### 不支持的节点类型
 
-The following node types can be discovered but are not currently surfaced as entities:
+以下节点类型可以被发现，但目前不会作为实体呈现：
 
-- **UC**: Universal control unit (no sensor data exposed)
-- **UCBAT**: Battery-powered sensor module
+- **UC**：通用控制单元（不提供传感器数据）
+- **UCBAT**：电池供电的传感器模块
 
-Home Assistant ignores unsupported node types until support is added. All supported nodes continue to work normally.
+Home Assistant 会忽略不支持的节点类型，直到添加支持为止。所有受支持的节点都会继续正常工作。
 
-## Prerequisites
+## 前提条件
 
-- A Duco ventilation box with a DUCO Connectivity Board connected to your local network.
+- 一台配备 DUCO Connectivity Board 并连接到本地网络的 Duco 通风箱。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname of your DUCO Connectivity Board on the local network, for example `192.168.1.10`. Only needed when setting up the integration manually."
+  description: "您本地网络上 DUCO Connectivity Board 的 IP 地址或主机名，例如 `192.168.1.10`。仅在手动设置集成时需要。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-Each supported node appears as a separate device in Home Assistant, connected to the main ventilation box. The sections below describe which entities Home Assistant creates for those supported node types.
+每个受支持的节点在 Home Assistant 中都会显示为连接到主通风箱的独立设备。以下各节介绍 Home Assistant 为这些受支持的节点类型创建哪些实体。
 
-### Fan
+### 风扇
 
-The fan entity on the main ventilation box lets you control the ventilation speed. You can set the speed as a percentage or switch back to automatic mode.
+主通风箱上的风扇实体可让您控制通风速度。您可以将速度设置为百分比，或切换回自动模式。
 
-Use the fan when you want to work with Home Assistant's percentage-based fan controls. If you want to choose a specific Duco ventilation state code instead, use the ventilation state select on the node that exposes it.
+当您希望使用 Home Assistant 基于百分比的风扇控制时，请使用风扇。如果您想改为选择特定的 Duco 通风状态代码，请使用提供该功能的节点上的通风状态选择。
 
-The fan is always on. Turning off the fan is not supported.
+风扇始终开启。不支持关闭风扇。
 
-Setting a speed percentage to 33%, 66%, or 100% activates a continuous override with no time limit. Setting it to 0% clears the override and hands control back to Duco:
+将速度百分比设置为 33%、66% 或 100% 会激活无时间限制的持续覆盖。将其设置为 0% 会清除覆盖并将控制权交还给 Duco：
 
-- **Speed 0%**: Clears the override and returns to automatic mode.
-- **Speed 33%**: Continuous low speed override.
-- **Speed 66%**: Continuous medium speed override.
-- **Speed 100%**: Continuous high speed override.
-- **Auto preset**: Same as speed 0%. Clears the override and returns to automatic mode.
+- **速度 0%**：清除覆盖并返回自动模式。
+- **速度 33%**：持续低速覆盖。
+- **速度 66%**：持续中速覆盖。
+- **速度 100%**：持续高速覆盖。
+- **自动预设**：与速度 0% 相同。清除覆盖并返回自动模式。
 
-When a connected wall unit (such as a UCCO2) triggers a timed speed override on the Duco box, Home Assistant reflects the current ventilation level as a percentage. These timed states cannot be set from Home Assistant; writing a speed always uses the permanent manual mode (a continuous override with no time limit).
+当连接的壁挂单元（例如 UCCO2）在 Duco 箱上触发定时速度覆盖时，Home Assistant 会将当前通风水平反映为百分比。这些定时状态无法从 Home Assistant 设置；写入速度始终使用永久手动模式（无时间限制的持续覆盖）。
 
 {% note %}
-The percentages 33%, 66%, and 100% are abstract speed levels used in the Home Assistant fan UI and do not match the actual airflow percentages configured in the Duco firmware. To see the real airflow target, use the **Target flow level** sensor.
+百分比 33%、66% 和 100% 是 Home Assistant 风扇界面中使用的抽象速度级别，并不匹配 Duco 固件中配置的实际风量百分比。要查看实际风量目标，请使用 **Target flow level** 传感器。
 {% endnote %}
 
-### Select
+### 选择
 
-The ventilation state select is available for the main ventilation box (BOX) and for supported valve or extract nodes when that node advertises selectable ventilation states. It lets you choose the Duco ventilation state codes exposed by your system, such as `AUTO`, `CNT1`, `CNT2`, `CNT3`, `MAN1`, `MAN2`, `MAN3`, or `EMPT`.
+通风状态选择可用于主通风箱（BOX）以及受支持的阀门或排风节点（当该节点声明支持可选择的通风状态时）。它可让您选择系统提供的 Duco 通风状态代码，例如 `AUTO`、`CNT1`、`CNT2`、`CNT3`、`MAN1`、`MAN2`、`MAN3` 或 `EMPT`。
 
-Home Assistant only shows the options advertised by your Duco system for that specific node, so the available choices can vary by model, node type, or firmware. After you change the option, Home Assistant refreshes the state from the box and shows the state the box reports back.
+Home Assistant 仅显示您的 Duco 系统针对该特定节点提供的选项，因此可用选项可能因型号、节点类型或固件而异。更改选项后，Home Assistant 会从箱刷新状态，并显示箱报告的状态。
 
-### Number
+### 数字
 
-#### Bypass supply target temperatures
+#### 旁通供气目标温度
 
-Some Duco systems expose bypass supply target temperatures. When available, Home Assistant creates a number entity for each zone reported by your Duco system. You can use these entities to view and set the target temperature in your configured temperature unit. The available range and increment come from your Duco system.
+某些 Duco 系统提供旁通供气目标温度。当可用时，Home Assistant 会为您的 Duco 系统报告的每个区域创建一个数字实体。您可以使用这些实体，以您配置的温度单位查看和设置目标温度。可用范围和增量来自您的 Duco 系统。
 
-If your Duco system does not expose a target for a zone, Home Assistant does not create the related number entity.
+如果您的 Duco 系统未提供某个区域的目标值，Home Assistant 不会创建相关的数字实体。
 
-### Switch
+### 开关
 
-The **Identify** switch lets you activate or deactivate identification for a specific Duco node. Home Assistant creates this switch only for nodes that advertise an on/off identification action through the Duco API.
+**Identify** 开关可让您为特定 Duco 节点激活或停用识别功能。Home Assistant 仅对通过 Duco API 声明支持开/关识别操作的节点创建此开关。
 
-### Sensors
+### 传感器
 
-The following sensor entities are created per node, depending on the node type:
+根据节点类型，会为每个节点创建以下传感器实体：
 
-#### Air temperatures
+#### 空气温度
 
-Available for the main ventilation box (BOX) when the Duco system exposes the values. These sensors show the following temperatures in degrees Celsius:
+当 Duco 系统提供这些值时，可用于主通风箱（BOX）。这些传感器以摄氏度显示以下温度：
 
-- **Outdoor air temperature**: Air entering the ventilation box from outdoors.
-- **Supply air temperature**: Air supplied from the ventilation box to your home.
-- **Extract air temperature**: Air extracted from your home into the ventilation box.
-- **Exhaust air temperature**: Air leaving the ventilation box to outdoors.
+- **室外空气温度**：从室外进入通风箱的空气。
+- **送风温度**：从通风箱送入您家中的空气。
+- **排风温度**：从您家中抽入通风箱的空气。
+- **废气温度**：从通风箱排到室外的空气。
 
-#### Target flow level
+#### 目标风量水平
 
-Available for the main ventilation box (BOX) and supported valve or extract node families with ventilation data. Shows the actual airflow target as reported by the Duco box, as a percentage (0–100%). This value reflects the real airflow configured in the Duco firmware. On the main ventilation box, it can differ from the abstract speed levels (33%, 66%, or 100%) shown in the fan entity. For example, if your Duco system is configured with manual speed levels of 15%, 30%, and 100%, this sensor shows those values.
+可用于主通风箱（BOX）以及具有通风数据的受支持阀门或排风节点系列。以百分比（0–100%）显示 Duco 箱报告的实际风量目标。此值反映 Duco 固件中配置的实际风量。在主通风箱上，它可能与风扇实体中显示的抽象速度级别（33%、66% 或 100%）不同。例如，如果您的 Duco 系统配置的手动速度级别为 15%、30% 和 100%，此传感器会显示这些值。
 
-#### Ventilation state
+#### 通风状态
 
-Available for the main ventilation box (BOX) and supported valve or extract node families with ventilation data. Shows the ventilation state using the Duco state codes shown by the device and app, instead of friendly labels with fixed meanings.
+可用于主通风箱（BOX）以及具有通风数据的受支持阀门或排风节点系列。使用设备和应用显示的 Duco 状态代码显示通风状态，而不是具有固定含义的友好标签。
 
-This sensor is read-only. To choose a specific Duco state code from Home Assistant, use the ventilation state select.
+此传感器为只读。要从 Home Assistant 选择特定的 Duco 状态代码，请使用通风状态选择。
 
-Common values include:
+常见值包括：
 
-- `AUTO`: Automatic mode.
-- `AUT1`, `AUT2`, `AUT3`: Automatic mode currently running at low, medium, or high airflow.
-- `CNT1`, `CNT2`, `CNT3`: Continuous low, medium, or high speed override.
-- `MAN1`, `MAN2`, `MAN3`: Timed manual low, medium, or high speed override.
-- `EMPT`: Empty house mode.
+- `AUTO`：自动模式。
+- `AUT1`、`AUT2`、`AUT3`：自动模式下当前正以低、中或高风量运行。
+- `CNT1`、`CNT2`、`CNT3`：持续低、中或高速覆盖。
+- `MAN1`、`MAN2`、`MAN3`：定时手动低、中或高速覆盖。
+- `EMPT`：空房模式。
 
-`CNT` states are continuous overrides.
+`CNT` 状态为持续覆盖。
 
-`MAN` states are timed overrides, but the timer duration is configured on the Duco system and is not encoded in the raw state value itself. Some systems may also report compatibility values like `MAN1x2` or `MAN1x3` for timed manual modes.
+`MAN` 状态为定时覆盖，但定时器时长在 Duco 系统上配置，并不编码在原始状态值本身中。某些系统还可能针对定时手动模式报告类似 `MAN1x2` 或 `MAN1x3` 的兼容性值。
 
-To see when a timed state ends, use the [State end time](#state-end-time) sensor.
+要查看定时状态何时结束，请使用 [状态结束时间](#state-end-time) 传感器。
 
-#### State end time
+#### 状态结束时间
 
-Available for the main ventilation box (BOX) and supported valve or extract node families with ventilation data. Shows the time at which the current timed ventilation state ends. When no timer is active, this sensor is unavailable.
+可用于主通风箱（BOX）以及具有通风数据的受支持阀门或排风节点系列。显示当前定时通风状态结束的时间。没有活动定时器时，此传感器不可用。
 
-#### Filter remaining
+#### 滤网剩余时间
 
-Available for Duco box models that expose a filter timer via the local API. Shows the remaining filter lifetime in days.
+可用于通过本地 API 提供滤网计时器的 Duco 箱型号。以天为单位显示滤网剩余寿命。
 
-On models that do not expose a filter timer, this sensor is not created.
+在不提供滤网计时器的型号上，不会创建此传感器。
 
-#### CO₂ concentration
+#### CO₂ 浓度
 
-Available for CO₂ sensor modules and valve actuators with a built-in CO₂ sensor. Shows the current CO₂ concentration in parts per million (ppm).
+可用于 CO₂ 传感器模块和内置 CO₂ 传感器的阀门执行器。以百万分率（ppm）显示当前 CO₂ 浓度。
 
-#### Humidity
+#### 湿度
 
-Available for the supported node types with a built-in humidity sensor listed in [Supported node types](#supported-node-types). Shows the current relative humidity in percent.
+可用于 [支持的节点类型](#supported-node-types) 中列出的、内置湿度传感器的受支持节点类型。以百分比显示当前相对湿度。
 
-#### CO₂ air quality index
+#### CO₂ 空气质量指数
 
-Available for CO₂ sensor modules and valve actuators with a built-in CO₂ sensor. Shows the CO₂ air quality score as a percentage (0–100%). This entity is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+可用于 CO₂ 传感器模块和内置 CO₂ 传感器的阀门执行器。以百分比（0–100%）显示 CO₂ 空气质量评分。此实体[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-Indoor air quality ranges for CO₂:
+CO₂ 的室内空气质量范围：
 
-- 90–100%: Very good
-- 75–85%: Good
-- 50–70%: Temporarily acceptable
-- 35–45%: Poor
+- 90–100%：非常好
+- 75–85%：良好
+- 50–70%：暂时可接受
+- 35–45%：差
 
-#### Humidity air quality index
+#### 湿度空气质量指数
 
-Available for the supported node types with a built-in humidity sensor listed in [Supported node types](#supported-node-types). Shows the humidity air quality score as a percentage (0–100%). This entity is disabled by default.
+可用于 [支持的节点类型](#supported-node-types) 中列出的、内置湿度传感器的受支持节点类型。以百分比（0–100%）显示湿度空气质量评分。此实体默认禁用。
 
-Indoor air quality ranges for humidity:
+湿度的室内空气质量范围：
 
-- 95–100%: Very good
-- 65–90%: Good
-- 35–50%: Temporarily acceptable
-- 5–20%: Poor
+- 95–100%：非常好
+- 65–90%：良好
+- 35–50%：暂时可接受
+- 5–20%：差
 
-#### Diagnostic entities
+#### 诊断实体
 
-The following diagnostic entities may be available for the main ventilation box (BOX), depending on your model and firmware:
+以下诊断实体可能可用于主通风箱（BOX），具体取决于您的型号和固件：
 
-- **Ventilation**: Indicates whether the ventilation subsystem reports a problem.
-- **Filter**: Indicates whether the filter subsystem reports a problem.
-- **Ventilation cooling**: Indicates whether the ventilation cooling subsystem reports a problem. This entity is disabled by default.
-- **Sun control**: Indicates whether the sun control subsystem reports a problem. This entity is disabled by default.
-- **Wi-Fi signal strength**: Shows the Wi-Fi signal strength in dBm. This entity is disabled by default.
+- **Ventilation**：指示通风子系统是否报告问题。
+- **Filter**：指示滤网子系统是否报告问题。
+- **Ventilation cooling**：指示通风冷却子系统是否报告问题。此实体默认禁用。
+- **Sun control**：指示阳光控制子系统是否报告问题。此实体默认禁用。
+- **Wi-Fi signal strength**：以 dBm 显示 Wi-Fi 信号强度。此实体默认禁用。
 
-The subsystem problem entities turn on when Duco reports `Error` or `Disable` and remain off when Duco reports `OK`.
+当 Duco 报告 `Error` 或 `Disable` 时，子系统问题实体会开启；当 Duco 报告 `OK` 时，这些实体会保持关闭。
 
-## Use cases
+## 使用场景
 
-- Switch to high ventilation automatically when cooking or showering.
-- Return to auto mode when everyone leaves home using a presence-based automation.
-- Choose a specific Duco ventilation state from an automation or script.
-- Monitor ventilation activity over time via the logbook.
-- Trigger automations based on CO₂ levels or humidity reported by connected Duco modules.
+- 烹饪或淋浴时自动切换到高风量通风。
+- 使用基于存在状态的自动化，在所有人离家时返回自动模式。
+- 从自动化或脚本中选择特定的 Duco 通风状态。
+- 通过日志簿监控一段时间内的通风活动。
+- 根据连接的 Duco 模块报告的 CO₂ 水平或湿度触发自动化。
 
-## Examples
+## 示例
 
-The example entity IDs below use the default naming that Home Assistant assigns on a new Home Assistant installation. Replace them with the entity IDs from your own system.
+以下示例实体 ID 使用 Home Assistant 在全新安装时分配的默认命名。请将它们替换为您自己系统中的实体 ID。
 
-### Activate high ventilation while cooking
+### 烹饪时激活高风量通风
 
-This automation switches the ventilation to high speed when the kitchen hood is turned on, and returns it to automatic mode five minutes after the hood is switched off.
+此自动化在抽油烟机开启时将通风切换到高速，并在抽油烟机关闭五分钟后将其恢复为自动模式。
 
 ```yaml
 - alias: "High ventilation while cooking"
@@ -235,9 +235,9 @@ This automation switches the ventilation to high speed when the kitchen hood is 
         percentage: 0
 ```
 
-### Reduce ventilation when nobody is home
+### 无人在家时减少通风
 
-When the last person leaves home, the ventilation hands control back to Duco (automatic mode). When someone returns, it switches to medium speed.
+当最后一个人离家时，通风将控制权交还给 Duco（自动模式）。当有人返回时，切换到中速。
 
 ```yaml
 - alias: "Ventilation auto mode on leave"
@@ -265,116 +265,116 @@ When the last person leaves home, the ventilation hands control back to Duco (au
         percentage: 66
 ```
 
-### Boost ventilation based on CO₂
+### 基于 CO₂ 增强通风
 
-Boost a Duco fan when CO₂ rises above a chosen threshold and return it to automatic mode when CO₂ drops below a lower threshold.
+当 CO₂ 升至选定阈值以上时增强 Duco 风扇，并在 CO₂ 降至较低阈值以下时将其恢复为自动模式。
 
 {% blueprint_example blueprint="duco/co2_ventilation.yaml" %}
 
-### Boost ventilation based on humidity
+### 基于湿度增强通风
 
-Boost a Duco fan when humidity rises above a chosen threshold and return it to automatic mode when humidity drops below a lower threshold.
+当湿度升至选定阈值以上时增强 Duco 风扇，并在湿度降至较低阈值以下时将其恢复为自动模式。
 
 {% blueprint_example blueprint="duco/humidity_ventilation.yaml" %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the Duco box every 10 seconds. If you add a new sensor module (such as a CO₂ or humidity sensor) to your Duco system after the integration is already set up, it will automatically appear in Home Assistant the next time the integration polls for data. No restart or reconfiguration required.
+此集成每 10 秒 {% term polling polls %} Duco 箱一次。如果您在集成已设置完成后向 Duco 系统添加新的传感器模块（例如 CO₂ 或湿度传感器），它将在集成下次轮询数据时自动出现在 Home Assistant 中。无需重启或重新配置。
 
-## Known limitations
+## 已知限制
 
-- New setup requires a DUCO Connectivity Board that exposes public API 2.1 or later. Older systems using the Communication Board V1 are not supported. The integration has been validated on DucoBox Silent, DucoBox Focus, and DucoBox Energy. Other systems on the same API surface can still be set up, but some model-specific functionality may remain limited until it has been validated and implemented.
-- The Duco box enforces a rate limit of 200 write requests per day. When the limit is reached, the integration shows a notification and stops sending write requests until the quota resets automatically around midnight.
-- Timed speed overrides set by a connected wall unit (such as a UCCO2) cannot be triggered from Home Assistant. They are read-only: the current ventilation level is shown as a percentage, but setting a speed from Home Assistant always uses the permanent manual mode (a continuous override with no time limit).
-- Some model-specific sensors are not yet exposed in Home Assistant. This currently affects parts of the DucoBox Energy sensor surface, and VOC-capable node families currently expose only the ventilation-related entities.
-- When you deregister a sensor module via the Duco app or firmware, the node disappears from the Duco API and Home Assistant removes it automatically on the next data update. However, a BSRH humidity sensor that is physically disconnected from the box PCB (rather than deregistered via software) is not treated as deregistered by the firmware. Its node remains in the API indefinitely, so its entities will stay in Home Assistant until you deregister it through the Duco app.
+- 新设置需要提供公共 API 2.1 或更高版本的 DUCO Connectivity Board。使用 Communication Board V1 的旧版系统不受支持。此集成已在 DucoBox Silent、DucoBox Focus 和 DucoBox Energy 上验证。具有相同 API 接口的其他系统仍可设置，但在经过验证和实现之前，某些特定于型号的功能可能仍然受限。
+- Duco 箱强制执行每天 200 次写入请求的速率限制。达到限制时，集成会显示通知并停止发送写入请求，直到配额在午夜前后自动重置。
+- 由连接的壁挂单元（例如 UCCO2）设置的定时速度覆盖无法从 Home Assistant 触发。它们是只读的：当前通风水平显示为百分比，但从 Home Assistant 设置速度始终使用永久手动模式（无时间限制的持续覆盖）。
+- 某些特定于型号的传感器尚未在 Home Assistant 中提供。目前这会影响 DucoBox Energy 的部分传感器功能，并且支持 VOC 的节点系列目前仅提供通风相关实体。
+- 当您通过 Duco 应用或固件注销传感器模块时，该节点会从 Duco API 中消失，Home Assistant 会在下次数据更新时自动移除它。但是，物理上从箱电路板断开（而非通过软件注销）的 BSRH 湿度传感器不会被固件视为已注销。其节点会无限期保留在 API 中，因此其实体会一直留在 Home Assistant 中，直到您通过 Duco 应用注销它。
 
-## Troubleshooting
+## 故障排除
 
-### Device is not automatically discovered
+### 设备未被自动发现
 
-If your Duco ventilation box is not automatically discovered:
+如果您的 Duco 通风箱未被自动发现：
 
-- Ensure the device is powered on and connected to the same network as Home Assistant.
-- Check that mDNS/Bonjour traffic is not blocked by your router or firewall. If it is, the integration can still discover the device automatically via DHCP the next time the device renews its IP address lease.
-- Verify the device name shows as "DUCO [MAC address]" in your router's device list or network scanner.
-- Manually add the integration using the device's IP address if discovery continues to fail.
+- 确保设备已通电并连接到与 Home Assistant 相同的网络。
+- 检查 mDNS/Bonjour 流量是否被您的路由器或防火墙阻止。如果被阻止，集成仍可在设备下次续订 IP 地址租约时通过 DHCP 自动发现设备。
+- 验证设备名称在路由器的设备列表或网络扫描器中显示为 "DUCO [MAC 地址]"。
+- 如果发现持续失败，请使用设备的 IP 地址手动添加集成。
 
-### Cannot connect to the Duco box
+### 无法连接到 Duco 箱
 
-#### Symptom
+#### 症状
 
-The integration setup fails with a "Cannot connect" error, or all entities show as unavailable after the integration was working correctly.
+集成设置失败并出现 "Cannot connect" 错误，或者在集成之前正常工作后所有实体都显示为不可用。
 
-#### Description
+#### 描述
 
-Home Assistant cannot reach the Duco box at the configured address. This can happen during initial setup or later during operation if the box is restarted, loses power, or its IP address changes.
+Home Assistant 无法在配置的地址访问 Duco 箱。这可能发生在初始设置期间，或在稍后运行期间，如果箱被重启、断电或其 IP 地址发生变化。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the Duco box is powered on and connected to your local network.
-2. Confirm the IP address or hostname is correct by opening `http://<host>` in a browser on your local network.
-3. If the box is reachable but entities are still unavailable, reload the integration via {% my integrations title="**Settings** > **Devices & services**" %} > **Duco** > **Reload**.
-4. If the Duco box received a new IP address from your router, Home Assistant updates the address automatically the next time the box is discovered via mDNS/Bonjour (zeroconf). If that does not happen, see [Reconfiguring the integration](#reconfiguring-the-integration).
+1. 检查 Duco 箱已通电并连接到您的本地网络。
+2. 通过在本地网络的浏览器中打开 `http://<host>`，确认 IP 地址或主机名正确。
+3. 如果箱可访问但实体仍不可用，请通过 {% my integrations title="**Settings** > **Devices & services**" %} > **Duco** > **Reload** 重新加载集成。
+4. 如果 Duco 箱从路由器获得了新的 IP 地址，Home Assistant 会在下次通过 mDNS/Bonjour（zeroconf）发现该箱时自动更新地址。如果未发生这种情况，请参阅[重新配置集成](#reconfiguring-the-integration)。
 
-### Setup says this Duco system is not supported
+### 设置提示此 Duco 系统不受支持
 
-#### Symptom
+#### 症状
 
-Manual setup stops with this message:
+手动设置停止并显示以下消息：
 
 > This Duco system is not supported by this integration. The integration requires a Duco Connectivity Board running public API 2.1 or newer.
 
-#### Description
+#### 描述
 
-Home Assistant could reach the Duco device, but the detected system does not expose the required API surface for setup. The integration requires a DUCO Connectivity Board with public API version 2.1 or later.
+Home Assistant 可以访问 Duco 设备，但检测到的系统未提供设置所需的 API 接口。此集成需要公共 API 版本 2.1 或更高版本的 DUCO Connectivity Board。
 
-This can happen when your system uses an older Communication Board V1, or when the board firmware does not expose public API 2.1 or later.
+当您的系统使用较旧的 Communication Board V1，或电路板固件未提供公共 API 2.1 或更高版本时，可能会发生这种情况。
 
-#### Resolution
+#### 解决方法
 
-1. Confirm that your system uses a DUCO Connectivity Board.
-2. Check whether the board firmware exposes public API 2.1 or later.
-3. If your system uses the older Communication Board V1, Home Assistant cannot set up the integration for that system.
-4. If your system does not meet these requirements, Home Assistant cannot set up a new integration for that system.
-5. If your system should be supported, collect diagnostics and open an issue in Home Assistant Core with your Duco model, board details, and firmware information.
+1. 确认您的系统使用 DUCO Connectivity Board。
+2. 检查电路板固件是否提供公共 API 2.1 或更高版本。
+3. 如果您的系统使用较旧的 Communication Board V1，Home Assistant 无法为该系统设置此集成。
+4. 如果您的系统不满足这些要求，Home Assistant 无法为该系统设置新集成。
+5. 如果您的系统应受支持，请收集诊断信息，并在 Home Assistant Core 中提交 issue，附上您的 Duco 型号、电路板详细信息和固件信息。
 
-### Failed to control a Duco device (rate limit)
+### 控制 Duco 设备失败（速率限制）
 
-#### Symptom
+#### 症状
 
-Changing a Duco control, such as the fan speed or an **Identify** switch, fails with a notification in the Home Assistant UI:
+更改 Duco 控制项（例如风扇速度或 **Identify** 开关）失败，并在 Home Assistant 界面中显示通知：
 
 > The Duco device has reached its daily write limit. Try again tomorrow.
 
-#### Description
+#### 描述
 
-The Duco box enforces a daily API write limit of 200 write requests. When the limit is reached, the box rejects further write requests until the quota resets shortly after midnight.
+Duco 箱强制执行每天 200 次写入请求的 API 写入限制。达到限制时，箱会拒绝进一步的写入请求，直到配额在午夜后不久重置。
 
-#### Resolution
+#### 解决方法
 
-1. Check if the daily write limit has been reached.
-   - Under **Settings** > **System** > **Repairs**, open the {% icon "mdi:dots-vertical" %} menu in the top-right corner.
-   - Select **System information**.
-   - In the Duco section, you should see if the daily write limit has been reached.
-2. If the limit has been reached, wait until shortly after midnight for the quota to reset.
-3. To avoid hitting the limit again, reduce the frequency of automations that send commands to your Duco system.
+1. 检查是否已达到每日写入限制。
+   - 在 **Settings** > **System** > **Repairs** 下，打开右上角的 {% icon "mdi:dots-vertical" %} 菜单。
+   - 选择 **System information**。
+   - 在 Duco 部分中，您应能看到是否已达到每日写入限制。
+2. 如果已达到限制，请等到午夜后不久配额重置。
+3. 为避免再次触达限制，请降低向 Duco 系统发送命令的自动化频率。
 
-## Reconfiguring the integration
+## 重新配置集成
 
-If your Duco ventilation box gets a new IP address, you can update it without removing and re-adding the integration.
+如果您的 Duco 通风箱获得新的 IP 地址，您可以在不移除并重新添加集成的情况下更新它。
 
-When zeroconf discovery is available, Home Assistant updates the address automatically. If that does not happen, you can update it manually:
+当 zeroconf 发现可用时，Home Assistant 会自动更新地址。如果未发生这种情况，您可以手动更新：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Find the **Duco** integration and select it.
-3. Select the three dots menu {% icon "mdi:dots-vertical" %} next to the integration and choose **Reconfigure**.
-4. Enter the new IP address or hostname and select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 找到 **Duco** 集成并选择它。
+3. 选择集成旁边的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **Reconfigure**。
+4. 输入新的 IP 地址或主机名，然后选择 **Submit**。
 
-Home Assistant verifies that the new address belongs to the same Duco box. If you enter the address of a different device, the reconfiguration is aborted.
+Home Assistant 会验证新地址属于同一个 Duco 箱。如果您输入其他设备的地址，重新配置将被中止。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

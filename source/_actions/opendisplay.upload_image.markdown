@@ -1,56 +1,56 @@
 ---
-title: "Upload image"
+title: "上传图片"
 action: opendisplay.upload_image
 domain: opendisplay
-description: "Uploads an image to an OpenDisplay device."
+description: "将图片上传到 OpenDisplay 设备。"
 ---
 
-Use this action to upload an image to an OpenDisplay device. Home Assistant resizes and dithers the image to match the display resolution and color palette.
+使用此动作将图片上传到 OpenDisplay 设备。Home Assistant 会调整图片大小并进行抖动处理，以匹配显示器的分辨率和色彩调色板。
 
 {% include actions/ui_header.md %}
 
-To upload an image from an automation or script:
+要从自动化或脚本上传图片：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenDisplay: Upload image**.
-6. Select the OpenDisplay device in the **Device** field, then select the image to upload in the **Image** field.
-7. To control how the image is processed, open **Additional options** and set the available options: **Rotation**, **Dither mode**, **Refresh mode**, **Fit mode**, and **Tone compression**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **OpenDisplay: Upload image**。
+6. 在 **设备** 字段中选择 OpenDisplay 设备，然后在 **图片** 字段中选择要上传的图片。
+7. 要控制图片的处理方式，请打开 **附加选项** 并设置可用选项：**旋转**、**抖动模式**、**刷新模式**、**适配模式** 和 **色调压缩**。
+8. 选择 **保存**。
 
-This action does not support targets. Select the OpenDisplay device in the **Device** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。请在 **设备** 字段中选择 OpenDisplay 设备，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The OpenDisplay device to upload the image to.
+  description: 要上传图片到的 OpenDisplay 设备。
   required: true
 Image:
-  description: The image to upload to the display.
+  description: 要上传到显示器的图片。
   required: true
 Rotation:
-  description: The clockwise rotation in degrees. Select 0, 90, 180, or 270. The default is 0.
+  description: 顺时针旋转的角度。可选择 0、90、180 或 270。默认值为 0。
   required: false
 Dither mode:
-  description: The dithering algorithm that converts the image to the display color palette. Available options are None, Burkes, Ordered, Floyd-Steinberg, Atkinson, Stucki, Sierra, Sierra Lite, and Jarvis-Judice-Ninke. The default is Burkes.
+  description: 将图片转换为显示器色彩调色板所使用的抖动算法。可用选项为 None、Burkes、Ordered、Floyd-Steinberg、Atkinson、Stucki、Sierra、Sierra Lite 和 Jarvis-Judice-Ninke。默认值为 Burkes。
   required: false
 Refresh mode:
-  description: The display refresh mode. Full refresh clears ghosting but is slower. Fast refresh is not supported on all displays. The default is Full.
+  description: 显示器刷新模式。全刷新可消除残影但速度较慢。快速刷新并非所有显示器都支持。默认值为 Full。
   required: false
 Fit mode:
-  description: How the image fits the display dimensions. Available options are Stretch, Contain, Cover, and Crop. The default is Contain.
+  description: 图片如何适配显示器尺寸。可用选项为 Stretch、Contain、Cover 和 Crop。默认值为 Contain。
   required: false
 Tone compression:
-  description: The dynamic range compression strength, from 0 to 100 percent. Leave this option empty for automatic compression.
+  description: 动态范围压缩强度，范围为 0 到 100%。将此选项留空以进行自动压缩。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opendisplay.upload_image`. A basic example looks like this:
+在 YAML 中，此动作引用为 `opendisplay.upload_image`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -62,63 +62,63 @@ action: |
       media_content_type: "image/png"
 {% endexample %}
 
-This uploads an image from your media folder to the OpenDisplay device.
+这会将您媒体文件夹中的一张图片上传到 OpenDisplay 设备。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the OpenDisplay device to upload the image to.
+  description: 要上传图片到的 OpenDisplay 设备的 ID。
   required: true
   type: string
 image:
-  description: The image to upload to the display, selected from a media source.
+  description: 要上传到显示器的图片，从媒体源中选择。
   required: true
   type: map
 rotation:
-  description: The clockwise rotation in degrees. One of `0`, `90`, `180`, or `270`.
+  description: 顺时针旋转的角度。为 `0`、`90`、`180` 或 `270` 之一。
   required: false
   type: integer
   default: 0
 dither_mode:
-  description: The dithering algorithm that converts the image to the display color palette. One of `none`, `burkes`, `ordered`, `floyd_steinberg`, `atkinson`, `stucki`, `sierra`, `sierra_lite`, or `jarvis_judice_ninke`.
+  description: 将图片转换为显示器色彩调色板所使用的抖动算法。为 `none`、`burkes`、`ordered`、`floyd_steinberg`、`atkinson`、`stucki`、`sierra`、`sierra_lite` 或 `jarvis_judice_ninke` 之一。
   required: false
   type: string
   default: burkes
 refresh_mode:
-  description: The display refresh mode. `full` clears ghosting but is slower. `fast` is not supported on all displays.
+  description: 显示器刷新模式。`full` 可消除残影但速度较慢。`fast` 并非所有显示器都支持。
   required: false
   type: string
   default: full
 fit_mode:
-  description: How the image fits the display dimensions. `contain` scales to fit and pads the remaining space, `cover` scales to fill and crops the overflow, `stretch` distorts the image to the display dimensions, and `crop` center-crops at native resolution without scaling.
+  description: 图片如何适配显示器尺寸。`contain` 缩放以适配并填充剩余空间，`cover` 缩放以填满并裁剪溢出部分，`stretch` 将图片拉伸至显示器尺寸，`crop` 以原始分辨率居中裁剪而不缩放。
   required: false
   type: string
   default: contain
 tone_compression:
-  description: The dynamic range compression strength, from 0 to 100 percent. Omit this option for automatic compression.
+  description: 动态范围压缩强度，范围为 0 到 100%。省略此选项以进行自动压缩。
   required: false
   type: float
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If an image includes EXIF orientation information, Home Assistant uses it to rotate the image to its intended orientation before resizing and dithering it. This helps photos taken in portrait orientation appear correctly on the display.
-- Starting a new upload cancels an upload that is already in progress for the same integration entry.
-- If authentication fails, Home Assistant starts reauthentication so that you can enter the current encryption key.
+- 如果图片包含 EXIF 方向信息，Home Assistant 会在调整大小和抖动处理之前使用它将图片旋转到预期的方向。这有助于以纵向拍摄的照片在显示器上正确显示。
+- 开始新的上传会取消同一集成条目中已在进行的上传。
+- 如果身份验证失败，Home Assistant 会启动重新身份验证流程，以便您输入当前的加密密钥。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Show a daily image every morning
+### 自动化：每天早上显示每日图片
 
-Show an image from your media folder on the display each morning.
+每天早上在显示器上显示您媒体文件夹中的一张图片。
 
-- **Trigger**: Time: 07:00:00
-- **Action**: OpenDisplay: Upload image
-  - **Device**: Your OpenDisplay device
-  - **Image**: The image to show
+- **触发器**：时间：07:00:00
+- **动作**：OpenDisplay: Upload image
+  - **设备**：您的 OpenDisplay 设备
+  - **图片**：要显示的图片
 
 {% details "Show example YAML" %}
 
@@ -139,14 +139,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Show an image at sunset
+### 自动化：日落时显示图片
 
-Change the display image when the sun sets.
+在日落时更改显示器上的图片。
 
-- **Trigger**: Sunset
-- **Action**: OpenDisplay: Upload image
-  - **Device**: Your OpenDisplay device
-  - **Image**: The image to show
+- **触发器**：日落
+- **动作**：OpenDisplay: Upload image
+  - **设备**：您的 OpenDisplay 设备
+  - **图片**：要显示的图片
 
 {% details "Show example YAML" %}
 

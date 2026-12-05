@@ -1,63 +1,63 @@
 ---
-description: Instructions on how to enable history support for Home Assistant.
+description: 有关如何为 Home Assistant 启用历史记录支持的说明。
 ha_release: pre 0.7
 ha_domain: history
 related:
   - docs: /integrations/recorder/
-    title: Recorder integration
+    title: Recorder 集成
   - url: https://contributors.home-assistant.io/data/
-    title: Data on the Home Assistant contributors website
+    title: Home Assistant 贡献者网站上的数据
 ---
 
-The **History** {% term integration %} shows how the states of your entities changed over time, so you can browse through what happened in your home. It depends on the [Recorder](/integrations/recorder/) integration for storing the data and uses the same database. If an entity is excluded from the Recorder, no history is available for that entity.
+**历史记录（History）**{% term integration %}显示实体的状态随时间的变化，让您可以浏览家中发生的事情。它依赖 [Recorder](/integrations/recorder/) 集成来存储数据，并使用相同的数据库。如果某个实体被排除在 Recorder 之外，则该实体没有可用的历史记录。
 
-## Viewing history in the History panel
+## 在历史记录面板中查看历史
 
-The **History** panel shows how the states of your entities changed over time. The panel stays empty until you select what you want to see.
+**历史记录**面板显示实体的状态随时间的变化。在您选择要查看的内容之前，该面板会保持空白。
 
-1. In the sidebar, select **History**.
-   - On a wide screen, the **Sources** pane opens on the left.
-   - On a narrow screen, such as a phone, select **Sources** {% icon "mdi:tune-variant" %} in the toolbar to open it.
-2. In the **Sources** pane, select **Add target**, then select the floors, areas, devices, entities, or labels you want to see.
-3. Optional: To narrow down your selection, use the filters below the targets:
-   - **Type**: shows only entities of the selected types. For example, select an area, then select the **Temperature** type under **Sensor** to see only the temperature sensors in that area.
-   - **Integrations**: shows only entities that are provided by the selected integrations.
-   - Home Assistant remembers your targets and filters the next time you open the panel. To remove all of them, select **Clear filter** {% icon "mdi:filter-variant-remove" %} at the top of the pane.
-4. To change the time period, select the date range in the toolbar.
-   - To move to the previous or next period, select the arrows next to the date range.
-5. Optional: To zoom in, drag across the part of a chart that you want to see.
-   - All charts on the panel zoom to the same period, so you can compare what several entities did at the same moment.
-   - To move the time period, or make it shorter or longer, use the slider in the bar at the bottom of the panel. You can also scroll sideways on a chart.
-   - To see the whole period again, select **Reset zoom** {% icon "mdi:restart" %}, or double-click the slider.
+1. 在侧边栏中，选择**历史记录**。
+   - 在宽屏幕上，**来源**窗格会在左侧打开。
+   - 在窄屏幕（如手机）上，选择工具栏中的**来源**{% icon "mdi:tune-variant" %}以将其打开。
+2. 在**来源**窗格中，选择**添加目标**，然后选择您想查看的楼层、区域、设备、实体或标签。
+3. 可选：要缩小选择范围，请使用目标下方的筛选器：
+   - **类型**：仅显示所选类型的实体。例如，选择一个区域，然后在**传感器**下选择**温度**类型，以仅查看该区域中的温度传感器。
+   - **集成**：仅显示由所选集成提供的实体。
+   - Home Assistant 会记住您的目标和筛选器，下次打开面板时仍然生效。要移除所有内容，请选择窗格顶部的**清除筛选**{% icon "mdi:filter-variant-remove" %}。
+4. 要更改时间段，请选择工具栏中的日期范围。
+   - 要移动到上一个或下一个时间段，请选择日期范围旁边的箭头。
+5. 可选：要放大，请在图表上拖动您想查看的部分。
+   - 面板上的所有图表都会缩放到相同的时间段，因此您可以比较多个实体在同一时刻的表现。
+   - 要移动时间段，或使其变短或变长，请使用面板底部栏中的滑块。您也可以在图表上横向滚动。
+   - 要重新查看整个时间段，请选择**重置缩放**{% icon "mdi:restart" %}，或双击滑块。
 
-## Exporting data from the History panel
+## 从历史记录面板导出数据
 
-1. Select the sources and the time period, as described in [Viewing history in the History panel](#viewing-history-in-the-history-panel).
-2. In the top right corner, select **Menu** {% icon "mdi:dots-vertical" %}, then select **Download data**.
-   - **Result**: Your data is exported in CSV format.
+1. 按照[在历史记录面板中查看历史](#viewing-history-in-the-history-panel)中的说明，选择来源和时间段。
+2. 在右上角，选择**菜单**{% icon "mdi:dots-vertical" %}，然后选择**下载数据**。
+   - **结果**：您的数据将以 CSV 格式导出。
 
-## Adding the current view to a dashboard
+## 将当前视图添加到仪表盘
 
-To keep the graph you are looking at on a dashboard, add it as a [History graph card](/dashboards/history-graph/).
+要将您正在查看的图表保留在仪表盘上，请将其添加为[历史图表卡片](/dashboards/history-graph/)。
 
-1. Select the sources and the time period, as described in [Viewing history in the History panel](#viewing-history-in-the-history-panel).
-2. In the top right corner, select **Menu** {% icon "mdi:dots-vertical" %}, then select **Add current view as card**.
-3. Select the dashboard and view to add the card to.
-   - **Result**: The card shows the selected entities and covers the same number of hours as your selected time period.
+1. 按照[在历史记录面板中查看历史](#viewing-history-in-the-history-panel)中的说明，选择来源和时间段。
+2. 在右上角，选择**菜单**{% icon "mdi:dots-vertical" %}，然后选择**将当前视图添加为卡片**。
+3. 选择要添加卡片的仪表盘和视图。
+   - **结果**：该卡片将显示所选实体，并覆盖与您所选时间段相同的小时数。
 
-## About the data sources
+## 关于数据来源
 
-By default, the Recorder keeps the detailed history of your entities for 10 days. Older detailed data is purged automatically. Long-term statistics are not purged: they are kept indefinitely. The data for the last 10 days is taken from the detailed history.
+默认情况下，Recorder 会保留实体的详细历史记录 10 天。较旧的详细数据会被自动清除。长期统计数据不会被清除：它们会无限期保留。最近 10 天的数据来自详细历史记录。
 
-If you select a time period that goes back further than 10 days, the older data is taken from the {% term "long-term statistics" %}. Long-term statistics are saved for sensors with a state class of `measurement`, `total`, or `total_increasing`. To save storage, long-term statistics only keep hourly values. For these hours, the History panel shows the hourly average of sensors with the `measurement` state class, and the reading at the end of each hour for sensors with the `total` or `total_increasing` state class. Therefore, the values might look different from what you see in the detailed history, which shows the measured values at the sample rate defined for that sensor. The detailed data will be shown with a darker line on graphs.
+如果您选择的时间段超过 10 天，较旧的数据将来自{% term "long-term statistics" %}。长期统计数据会为状态类为 `measurement`、`total` 或 `total_increasing` 的传感器保存。为节省存储空间，长期统计数据仅保留每小时数值。对于这些小时，历史记录面板会显示 `measurement` 状态类传感器的每小时平均值，以及 `total` 或 `total_increasing` 状态类传感器在每小时结束时的读数。因此，这些数值可能与您在详细历史记录中看到的不同，后者显示的是按该传感器定义的采样率测量的数值。详细数据在图表上会以较深的线条显示。
 
 <img class="no-shadow" src='/images/integrations/history/history-panel_including-long-term-storage.png' alt='If the chosen time frame exceeds the retention period defined in the recorder, the long term statistics table is used as a data source.'>
 
-If you want to see the data in full resolution for a longer period of time, increase the [`purge_keep_days`](/integrations/recorder/#purge_keep_days) option of the Recorder. This option applies to the detailed history of all entities, not to a single sensor. If you increase it, you may need to increase the storage capacity of your device.
+如果您想以完整分辨率查看更长时间段的数据，请增加 Recorder 的 [`purge_keep_days`](/integrations/recorder/#purge_keep_days) 选项。此选项适用于所有实体的详细历史记录，而不是单个传感器。如果增加此值，您可能需要增加设备的存储容量。
 
-## Configuration
+## 配置
 
-This integration is enabled by default, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your {% term "`configuration.yaml`" %} file. If that is the case, the following example shows you how to enable this integration manually:
+此集成默认启用，除非您已从 {% term "`configuration.yaml`" %} 文件中禁用或移除了 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
 # Basic configuration.yaml entry
@@ -66,5 +66,5 @@ history:
 
 ## API
 
-The history information is also available through the
-[RESTful API](/developers/rest_api/#get-apihistory).
+历史记录信息也可以通过
+[RESTful API](/developers/rest_api/#get-apihistory) 获取。

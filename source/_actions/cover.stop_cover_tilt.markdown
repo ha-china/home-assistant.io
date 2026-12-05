@@ -1,8 +1,8 @@
 ---
-title: "Stop cover tilt"
+title: "停止卷帘倾斜"
 action: cover.stop_cover_tilt
 domain: cover
-description: "Stops the tilting of a cover."
+description: "停止卷帘的倾斜。"
 related_actions:
   - cover.open_cover_tilt
   - cover.close_cover_tilt
@@ -10,27 +10,27 @@ related_actions:
   - cover.set_cover_tilt_position
 ---
 
-Use this action to stop a cover while it is tilting, for example to leave the slats at a partial angle.
+使用此动作在卷帘倾斜过程中将其停止，例如让百叶叶片停留在某个中间角度。
 
 {% include actions/ui_header.md %}
 
-To stop a cover tilt from an automation or a script:
+要在自动化或脚本中停止卷帘倾斜：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the cover you want to stop.
-6. From the actions shown for that target, select **Stop cover tilt**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要停止的卷帘。
+6. 在该目标显示的动作中，选择 **停止卷帘倾斜**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cover.stop_cover_tilt`. A basic example looks like this:
+在 YAML 中，此动作写作 `cover.stop_cover_tilt`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,32 +39,32 @@ action: |
     entity_id: cover.living_room_blind
 {% endexample %}
 
-This stops the tilting of `cover.living_room_blind`.
+这将停止 `cover.living_room_blind` 的倾斜。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- This action only works with cover entities that support tilting.
+- 此动作仅适用于支持倾斜的卷帘实体（entity）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: stop a cover tilt with a button
+### 自动化：通过按钮停止卷帘倾斜
 
-Stop a cover tilt each time you press a button, for example to halt the slats at any angle.
+每次按下按钮时停止卷帘倾斜，例如让百叶叶片停留在任意角度。
 
-- **Trigger**: State changed
-  - **Entity**: Stop blind tilt helper
-- **Action**: Stop cover tilt
-  - **Target**: Living room blind
+- **触发器**：状态已更改
+  - **实体**：停止百叶倾斜辅助元素
+- **动作**：停止卷帘倾斜
+  - **目标**：客厅百叶
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

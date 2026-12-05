@@ -1,100 +1,100 @@
 ---
-description: Instructions on how to use the Greencell EVSE integration in Home Assistant.
+description: 关于如何在 Home Assistant 中使用 Greencell EVSE 集成的说明。
 ha_release: 2026.7
 ha_domain: greencell
 ---
 
-The **Greencell** {% term integration %} lets you connect Greencell EV charging devices to Home Assistant via MQTT. It monitors device status and measures electrical parameters such as voltage, current, and power, exposing real-time telemetry and charging-session data for use in dashboards and automations. You can also start and stop charging from Home Assistant.
+**Greencell** {% term integration %} 集成可让你通过 MQTT 将 Greencell 电动汽车充电设备连接到 Home Assistant。它会监控设备状态并测量电压、电流和功率等电气参数，提供实时遥测数据和充电会话数据，用于仪表盘和自动化。你还可以从 Home Assistant 启动和停止充电。
 
-## Supported devices
+## 支持的设备
 
-Currently, the integration supports only [HabuDen](https://greencell.global/habuden) devices.
+目前，该集成仅支持 [HabuDen](https://greencell.global/habuden) 设备。
 
-## Prerequisites
+## 前提条件
 
 - Greencell GC App
-- Greencell GC account
-- [Have the device added to the Greencell App](#to-add-a-device-to-the-greencell-gc-app)
-- [Have the device configured in the Greencell App](#configure-your-device-using-the-gc-app)
+- Greencell GC 账户
+- [已将设备添加到 Greencell App](#to-add-a-device-to-the-greencell-gc-app)
+- [已在 Greencell App 中配置设备](#configure-your-device-using-the-gc-app)
 
-## Adding a device to the Greencell GC App
+## 将设备添加到 Greencell GC App
 
-### Prerequisites
+### 前提条件
 
-- The app connects over Bluetooth Low Energy (BLE), so keep your phone close to the device during setup.
+- 该应用通过低功耗蓝牙（BLE）连接，因此在设置过程中请将手机靠近设备。
 
-### To add a device to the Greencell GC App
+### 将设备添加到 Greencell GC App
 
-Instructions on adding the device are available in the [official installation guide (PDF)](https://docs.greencell.global/manuals/GC-HabuDen-Installation.pdf). Refer to Chapter 8, starting on **page 24**.
+添加设备的说明可在[官方安装指南（PDF）](https://docs.greencell.global/manuals/GC-HabuDen-Installation.pdf)中找到。请参阅从**第 24 页**开始的第 8 章。
 
-## Configure your device using the GC App
+## 使用 GC App 配置设备
 
-### Prerequisites
+### 前提条件
 
-- The device must be [added to the Greencell GC App](#adding-a-device-to-the-greencell-gc-app) before you can add it to the Greencell integration in Home Assistant
-- The app connects over Bluetooth Low Energy (BLE), so keep your phone close to the device during setup.
-- After the device has been configured and added, the app is no longer required for day-to-day use.
+- 在将设备添加到 Home Assistant 中的 Greencell 集成之前，必须先[将其添加到 Greencell GC App](#adding-a-device-to-the-greencell-gc-app)
+- 该应用通过低功耗蓝牙（BLE）连接，因此在设置过程中请将手机靠近设备。
+- 设备配置并添加完成后，日常使用不再需要该应用。
 
-### To configure a device using the Greencell GC App
+### 使用 Greencell GC App 配置设备
 
-1. Open the GC App and make sure the device is **added to your account**.
-2. Go to the device **Settings** (tap the cogwheel in the top-right corner of the device tile).
-   The app shows the **Settings** screen:
+1. 打开 GC App，确保设备已**添加到你的账户**。
+2. 进入设备的**设置**（点击设备卡片右上角的齿轮图标）。
+   应用会显示**设置**界面：
 
-   ![Advanced settings menu](/images/integrations/greencell/main_menu_screen_greencell_hass.jpeg)
+   ![高级设置菜单](/images/integrations/greencell/main_menu_screen_greencell_hass.jpeg)
 
-3. In **Settings**, open **Home Assistant**.
-   If the device has never been added to Home Assistant or the integration was disabled earlier, you will see the default screen:
+3. 在**设置**中，打开 **Home Assistant**。
+   如果设备从未添加到 Home Assistant，或该集成之前被禁用，你将看到默认界面：
 
-   ![Default Home Assistant integration screen](/images/integrations/greencell/default_screen_greencell_hass.jpeg)
+   ![默认 Home Assistant 集成界面](/images/integrations/greencell/default_screen_greencell_hass.jpeg)
 
-4. Enable the integration by toggling the switch. Then tap **Change configuration data** to open the MQTT settings screen:
+4. 通过开关启用该集成。然后点击**更改配置数据**以打开 MQTT 设置界面：
 
-   ![Device configuration screen](/images/integrations/greencell/device_configuration_screen_greencell_hass.jpeg)
+   ![设备配置界面](/images/integrations/greencell/device_configuration_screen_greencell_hass.jpeg)
 
-5. Fill in the MQTT connection details:
+5. 填写 MQTT 连接详情：
 
-   - **MQTT server address** – Hostname or IP of your MQTT broker (for example, `mqtt.local` or `192.168.1.10`).
-   - **MQTT broker port** – TCP port of the broker (for example `1883`).
-   - **Username** *(optional)* – MQTT username if your broker requires authentication.
-   - **Password** *(optional)* – MQTT password for the above user.
+   - **MQTT 服务器地址** – 你的 MQTT 代理（broker）的主机名或 IP（例如 `mqtt.local` 或 `192.168.1.10`）。
+   - **MQTT 代理端口** – 代理的 TCP 端口（例如 `1883`）。
+   - **用户名** *（可选）* – 如果你的代理需要身份验证，则填写 MQTT 用户名。
+   - **密码** *（可选）* – 上述用户的 MQTT 密码。
 
-6. Tap **Save**. The device stores the settings and attempts to connect to the MQTT broker.
-   The app displays a progress view:
+6. 点击**保存**。设备会存储设置并尝试连接到 MQTT 代理。
+   应用会显示进度界面：
 
-   ![Waiting for connection screen](/images/integrations/greencell/waiting_for_connection_screen_greencell_hass.jpeg)
+   ![等待连接界面](/images/integrations/greencell/waiting_for_connection_screen_greencell_hass.jpeg)
 
-7. Connection result
+7. 连接结果
 
-    - **Connected** – The device successfully connected to the MQTT broker.
-    - **Connecting → error after ~30 s** – One of the following is shown:
-    - **Network error** – The device can’t reach the MQTT broker (wrong address/port, broker down, or network/firewall issue).
-    - **Authentication error** – The device reached the server but failed authentication (wrong username/password).
+    - **已连接** – 设备已成功连接到 MQTT 代理。
+    - **连接中 → 约 30 秒后出错** – 会显示以下情况之一：
+    - **网络错误** – 设备无法连接到 MQTT 代理（地址/端口错误、代理宕机，或网络/防火墙问题）。
+    - **身份验证错误** – 设备已连接到服务器，但身份验证失败（用户名/密码错误）。
 
 {% include integrations/config_flow.md %}
 
-## Integration modes
+## 集成模式
 
-Greencell offers three levels of integration with Home Assistant to suit different user needs. To change the integration mode, in the Greencell GC App, open the Home Assistant settings. See the [configuration chapter](#to-configure-a-device-using-the-greencell-gc-app) for how to find this setting in the app.
+Greencell 提供三个与 Home Assistant 集成的级别，以满足不同用户的需求。要更改集成模式，请在 Greencell GC App 中打开 Home Assistant 设置。有关如何在应用中找到此设置，请参阅[配置章节](#to-configure-a-device-using-the-greencell-gc-app)。
 
-- **DISABLE**: Integration disabled – the device does not connect to the MQTT broker, and all entities are disabled.
-- **READ**:  Read only – the device sends measurement data (voltage, current, power), states and ignores commands received on the relevant topic except for the `QUERY` command. The **Charging** switch shows the charging state, but you cannot use it to start or stop charging.
-- **EXECUTE**: Full access – the device sends measurement data and responds to commands (`START`, `STOP`, `SET_CURRENT`, `QUERY`) received on the relevant topic. All supported entities are enabled.
+- **DISABLE**：集成已禁用 – 设备不连接到 MQTT 代理，所有实体均被禁用。
+- **READ**：只读 – 设备发送测量数据（电压、电流、功率）和状态，并忽略在相关主题上收到的命令，`QUERY` 命令除外。**充电**开关会显示充电状态，但你无法用它来启动或停止充电。
+- **EXECUTE**：完全访问 – 设备发送测量数据，并响应在相关主题上收到的命令（`START`、`STOP`、`SET_CURRENT`、`QUERY`）。所有受支持的实体均已启用。
 
-## Supported functionality
+## 支持的功能
 
-The **Greencell** {% term integration %} provides the following entities.
+**Greencell** {% term integration %} 集成提供以下实体。
 
-### Sensors
+### 传感器
 
-- **Charging power**: Instantaneous charging power of the EVSE (W).
-- **Current phase L1**: Current measurement for phase L1 (A).
-- **Current phase L2**: Current measurement for phase L2 (A).
-- **Current phase L3**: Current measurement for phase L3 (A).
-- **Voltage phase L1**: Voltage measurement for phase L1 (V).
-- **Voltage phase L2**: Voltage measurement for phase L2 (V).
-- **Voltage phase L3**: Voltage measurement for phase L3 (V).
-- **EVSE state**: Current state of the EVSE. Possible values:
+- **充电功率**：EVSE 的瞬时充电功率（W）。
+- **L1 相电流**：L1 相的电流测量值（A）。
+- **L2 相电流**：L2 相的电流测量值（A）。
+- **L3 相电流**：L3 相的电流测量值（A）。
+- **L1 相电压**：L1 相的电压测量值（V）。
+- **L2 相电压**：L2 相的电压测量值（V）。
+- **L3 相电压**：L3 相的电压测量值（V）。
+- **EVSE 状态**：EVSE 的当前状态。可能的值：
   - `UNAVAILABLE`
   - `IDLE`
   - `CONNECTED`
@@ -104,106 +104,106 @@ The **Greencell** {% term integration %} provides the following entities.
   - `ERROR_CAR`
   - `ERROR_EVSE`
 
-### Switches
+### 开关
 
-- **Charging**: Starts or stops charging. The switch is on while the device is charging or waiting for the car to start charging. Controlling charging requires the device to run in the **EXECUTE** [integration mode](#integration-modes).
+- **充电**：启动或停止充电。当设备正在充电或等待车辆开始充电时，开关处于开启状态。控制充电需要设备以 **EXECUTE** [集成模式](#integration-modes)运行。
 
-## Adding a new device to Home Assistant
+## 将新设备添加到 Home Assistant
 
-To add a new device to Home Assistant, follow these steps:
+要将新设备添加到 Home Assistant，请按照以下步骤操作：
 
-1. Add the Greencell device to the Greencell GC App and configure device in a mode other than **DISABLE**.
-2. Add the MQTT broker to Home Assistant via the MQTT integration.
-3. The device should automatically be discovered, and all available entities created.
+1. 将 Greencell 设备添加到 Greencell GC App，并以 **DISABLE** 以外的模式配置设备。
+2. 通过 MQTT 集成将 MQTT 代理添加到 Home Assistant。
+3. 设备应会被自动发现，并创建所有可用实体。
 
-## Known limitations
+## 已知限制
 
-The integration does not yet support setting the charging current.
+该集成尚不支持设置充电电流。
 
-## Troubleshooting
+## 故障排除
 
-### Can’t set up the device
+### 无法设置设备
 
-#### Symptom: “No device responded to the discovery request”
+#### 症状：“没有设备响应发现请求”
 
-When trying to set up the integration, the form shows the message “No device responded to the discovery request”.
+在尝试设置集成时，表单显示消息“没有设备响应发现请求”。
 
-#### Description
+#### 描述
 
-No device responded within 30 s to the broadcast discovery message sent by the Greencell integration.
+在 30 秒内没有设备响应 Greencell 集成发送的广播发现消息。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Ensure the device is connected to a Wi-Fi network.
-2. Verify the device has been configured in the GC App and that Home Assistant integration is enabled.
-3. Check MQTT broker settings:
-   - Address/hostname and port are correct.
-   - Credentials (username/password) are correct (if required).
-4. Confirm the broker is reachable from your HA host (firewall, Docker network, VLANs).
-5. Make sure no software (firewall/IPS) is blocking access to the broker.
+1. 确保设备已连接到 Wi-Fi 网络。
+2. 确认设备已在 GC App 中配置，并且 Home Assistant 集成已启用。
+3. 检查 MQTT 代理设置：
+   - 地址/主机名和端口正确。
+   - 凭据（用户名/密码）正确（如需要）。
+4. 确认你的 HA 主机可以访问该代理（防火墙、Docker 网络、VLAN）。
+5. 确保没有软件（防火墙/IPS）阻止对代理的访问。
 
-### My device is unavailable
+### 我的设备不可用
 
-#### Description
+#### 描述
 
-After successful configuration, the device stops reporting and becomes unavailable.
+配置成功后，设备停止上报并变为不可用。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check that the device is powered.
-2. Ensure it remains connected to Wi-Fi (signal strength, AP roaming).
-3. Verify in the GC App that the device shows **Connected** and HA integration is enabled.
-4. Inspect MQTT broker logs for disconnects/auth failures and confirm the device is publishing topics.
-5. If the above does not help, contact Greencell Support.
+1. 检查设备是否已通电。
+2. 确保设备保持连接到 Wi-Fi（信号强度、AP 漫游）。
+3. 在 GC App 中确认设备显示**已连接**，并且 HA 集成已启用。
+4. 检查 MQTT 代理日志中的断开连接/身份验证失败情况，并确认设备正在发布主题。
+5. 如果以上方法无效，请联系 Greencell 支持。
 
-### Can't start or stop charging
+### 无法启动或停止充电
 
-#### Symptom: "The device does not allow Home Assistant to execute commands"
+#### 症状：“设备不允许 Home Assistant 执行命令”
 
-When you turn the **Charging** switch on or off, Home Assistant shows the message "The device does not allow Home Assistant to execute commands. Enable it in the device settings."
+当你打开或关闭**充电**开关时，Home Assistant 显示消息“设备不允许 Home Assistant 执行命令。请在设备设置中启用它。”
 
-#### Description
+#### 描述
 
-The device runs in the **READ** [integration mode](#integration-modes), so it ignores start and stop commands from Home Assistant.
+设备以 **READ** [集成模式](#integration-modes)运行，因此会忽略来自 Home Assistant 的启动和停止命令。
 
-#### Resolution
+#### 解决方法
 
-In the Greencell GC App, open the Home Assistant settings and change the integration mode to **EXECUTE**. See the [configuration chapter](#to-configure-a-device-using-the-greencell-gc-app) for how to find this setting in the app.
+在 Greencell GC App 中，打开 Home Assistant 设置并将集成模式更改为 **EXECUTE**。有关如何在应用中找到此设置，请参阅[配置章节](#to-configure-a-device-using-the-greencell-gc-app)。
 
-### My device shows "car error" or "EVSE error" state
+### 我的设备显示“车辆错误”或“EVSE 错误”状态
 
-#### Description
+#### 描述
 
-The device state sensor indicates a **car error** or **EVSE error**.
+设备状态传感器指示**车辆错误**或 **EVSE 错误**。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check your car for reported charging errors or notifications.
-2. In the GC App, review the specific error reported by the device.
-3. Contact Greencell Support and include the error details gathered above.
+1. 检查你的车辆是否有报告的充电错误或通知。
+2. 在 GC App 中，查看设备报告的具体错误。
+3. 联系 Greencell 支持，并附上上述收集到的错误详情。
 
-## Diagnostics
+## 诊断
 
-This integration provides diagnostic information to help with troubleshooting. To download the diagnostics data:
+该集成提供诊断信息以帮助排除故障。要下载诊断数据：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the Greencell integration.
-3. Open the three-dot {% icon "mdi:dots-vertical" %} menu and select **Download diagnostics**.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 Greencell 集成。
+3. 打开三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**下载诊断数据**。
 
-The downloaded file includes the [integration mode](#integration-modes) the device currently runs in, and the most recent values received over MQTT: current, voltage, power, and EVSE state. The serial number of the device is redacted and appears as `**REDACTED**`.
+下载的文件包括设备当前运行的[集成模式](#integration-modes)，以及通过 MQTT 接收到的最新值：电流、电压、功率和 EVSE 状态。设备的序列号会被脱敏，显示为 `**REDACTED**`。
 
-If you contact Greencell Support about an issue with the integration, attach this file to your message.
+如果你就集成问题联系 Greencell 支持，请将此文件附在你的消息中。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+该集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-After deleting the integration, go to the app of the manufacturer and remove the Home Assistant integration from there as well.
+删除集成后，请前往制造商的应用，并从那里也移除 Home Assistant 集成。

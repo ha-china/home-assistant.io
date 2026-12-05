@@ -1,49 +1,49 @@
 ---
-title: "Activate Hue scene"
+title: "激活 Hue 场景"
 action: hue.activate_scene
 domain: hue
-description: "Activates a Hue scene with extra control over options like dynamic mode and brightness."
+description: "激活 Hue 场景，并可额外控制动态模式和亮度等选项。"
 related_actions:
   - hue.hue_activate_scene
 ---
 
-Use this action to activate a Hue scene with more control than the standard scene action gives you. On top of turning the scene on, you can start its dynamic color palette, set how fast that palette cycles, adjust the brightness, and choose how long the lights take to transition. A common use is to start a slow, dynamic scene in the evening and switch to a brighter static scene in the morning.
+使用此动作激活 Hue 场景，相比标准场景动作提供更多控制。除了打开场景之外，你还可以启动其动态色彩调色板、设置该调色板的循环速度、调整亮度，以及选择灯光过渡所需的时间。一个常见用法是晚上启动缓慢的动态场景，早上切换到更明亮的静态场景。
 
-This action targets the Hue scene {% term entity %} you want to activate. These scene entities are created automatically from the scenes you set up in the Hue app.
+此动作的目标是你要激活的 Hue 场景 {% term entity %}。这些场景实体会根据你在 Hue 应用中设置的场景自动创建。
 
 {% include actions/ui_header.md %}
 
-To activate a Hue scene from an automation or a script:
+要从自动化或脚本中激活 Hue 场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Hue scene you want to activate.
-6. From the actions shown for that target, under **Philips Hue**, select **Activate Hue scene**.
-7. Optionally, set the transition, dynamic mode, speed, and brightness.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在其他对象调用它们时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你要控制的内容。在 **按目标** 下（参见[目标](#targets)），选择你要激活的 Hue 场景。
+6. 在该目标显示的动作中，在 **Philips Hue** 下选择 **激活 Hue 场景**。
+7. 可选地，设置过渡、动态模式、速度和亮度。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Transition:
-  description: How long, in seconds, the lights take to reach the scene's state.
+  description: 灯光达到场景状态所需的过渡时间，以秒为单位。
   required: false
 Dynamic:
-  description: Start the scene's dynamic color palette, where the scene supports it.
+  description: 在场景支持的情况下，启动场景的动态色彩调色板。
   required: false
 Speed:
-  description: How fast the dynamic color palette cycles.
+  description: 动态色彩调色板的循环速度。
   required: false
 Brightness:
-  description: The brightness to apply to the scene.
+  description: 应用于场景的亮度。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hue.activate_scene`. A basic example looks like this:
+在 YAML 中，将此动作称为 `hue.activate_scene`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,36 +52,36 @@ action: |
     entity_id: scene.living_room_energize
 {% endexample %}
 
-This activates the `scene.living_room_energize` Hue scene.
+这会激活 `scene.living_room_energize` Hue 场景。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 transition:
-  description: How long, in seconds, the lights take to reach the scene's state.
+  description: 灯光达到场景状态所需的过渡时间，以秒为单位。
   required: false
   type: integer
 dynamic:
-  description: Start the scene's dynamic color palette, where the scene supports it.
+  description: 在场景支持的情况下，启动场景的动态色彩调色板。
   required: false
   type: boolean
   default: false
 speed:
-  description: How fast the dynamic color palette cycles, from 0 to 100.
+  description: 动态色彩调色板的循环速度，从 0 到 100。
   required: false
   type: integer
 brightness:
-  description: The brightness to apply to the scene, from 1 to 255.
+  description: 应用于场景的亮度，从 1 到 255。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="scene" %}
 
-## Good to know
+## 须知
 
-- Dynamic mode and speed only have an effect on scenes that support a dynamic color palette.
-- Use this action when you need the extra options. To simply turn a scene on, the standard [scene action](/integrations/scene/) is enough.
+- 动态模式和速度仅对支持动态色彩调色板的场景有效。
+- 当你需要额外选项时使用此动作。如果只是要打开场景，标准的[场景动作](/integrations/scene/)就足够了。
 
 {% include actions/stuck.md %}
 

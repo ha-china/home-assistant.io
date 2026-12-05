@@ -1,46 +1,46 @@
 ---
-title: "Withdraw from pot"
+title: "从存钱罐中取款"
 action: monzo.withdraw_from_pot
 domain: monzo
-description: "Moves money from a Monzo pot into an account."
+description: "将资金从 Monzo 存钱罐转入账户。"
 related_actions:
   - monzo.deposit_into_pot
 ---
 
-Use this action to move money from a Monzo pot into its account. After a successful transfer, Home Assistant refreshes the account and pot balances.
+使用此操作将资金从 Monzo 存钱罐转入其账户。转账成功后，Home Assistant 会刷新账户和存钱罐的余额。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此操作。
 
 {% include actions/ui_header.md %}
 
-To withdraw money from a pot from an automation or a script:
+要在自动化或脚本中从存钱罐中取款：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Monzo: Withdraw from pot**.
-6. Select the pot in **From pot** and its account in **To account**.
-7. Enter the **Amount** to transfer.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Monzo: Withdraw from pot**。
+6. 在 **From pot** 中选择存钱罐，并在 **To account** 中选择其账户。
+7. 输入要转账的 **Amount**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 From pot:
-  description: The Monzo pot to move money from.
+  description: 要转出资金的 Monzo 存钱罐。
   required: true
 To account:
-  description: The Monzo account to move money into.
+  description: 要转入资金的 Monzo 账户。
   required: true
 Amount:
-  description: The amount of money to move, in the selected account's currency. The amount must be positive and have no more than two decimal places.
+  description: 要转移的金额，以所选账户的货币计。金额必须为正数，且小数位数不超过两位。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `monzo.withdraw_from_pot`:
+在 YAML 中，此操作写作 `monzo.withdraw_from_pot`：
 
 {% example %}
 action: |
@@ -51,45 +51,45 @@ action: |
     amount: 25.50
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 pot:
-  description: The device ID of the Monzo pot to move money from.
+  description: 要转出资金的 Monzo 存钱罐的设备 ID。
   required: true
   type: string
 account:
-  description: The device ID of the Monzo account to move money into.
+  description: 要转入资金的 Monzo 账户的设备 ID。
   required: true
   type: string
 amount:
-  description: The amount of money to move, in the selected account's currency. The amount must be positive and have no more than two decimal places.
+  description: 要转移的金额，以所选账户的货币计。金额必须为正数，且小数位数不超过两位。
   required: true
   type: float
 {% endoptions_yaml %}
 
-## Good to know
+## 谨记
 
-- The selected pot must belong to the selected account and Monzo connection.
-- Loan, Flex, and Rewards accounts do not support pot transfers.
-- After a successful transfer, Home Assistant refreshes the account and pot balances.
-- If Home Assistant cannot confirm whether a transfer completed, check your Monzo balance before you try again.
+- 所选存钱罐必须属于所选账户和 Monzo 连接。
+- 贷款（Loan）、Flex 和 Rewards 账户不支持存钱罐转账。
+- 转账成功后，Home Assistant 会刷新账户和存钱罐的余额。
+- 如果 Home Assistant 无法确认转账是否完成，请在重试之前先检查您的 Monzo 余额。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: keep an account at a target balance
+### 自动化：将账户保持在目标余额
 
-Use the target-balance blueprint to deposit excess money into a pot and withdraw money when the account is below its target. It reacts when the account balance changes and checks the balance every 15 minutes as a fallback.
+使用目标余额蓝图将多余的资金存入存钱罐，并在账户低于目标余额时取出资金。它会在账户余额变化时做出反应，并作为兜底每 15 分钟检查一次余额。
 
 {% blueprint_example blueprint="monzo/keep_account_at_target.yaml" %}
 
-### Automation: reimburse purchases from a pot by merchant
+### 自动化：按商户从存钱罐中报销购买
 
-Use the merchant reimbursement blueprint to withdraw the value of a matching debit transaction from a selected pot. For example, after a Netflix payment, it can move the same amount from a subscriptions pot back into the account.
+使用商户报销蓝图从选定的存钱罐中取出与匹配的借记交易等额的资金。例如，在支付 Netflix 之后，它可以将相同金额从订阅存钱罐转回账户。
 
-The blueprint requires a separately created **Input text** {% term helper %} with its maximum length set to 255 characters. It uses the helper to remember recent transaction IDs and guard against processing a repeated webhook twice.
+该蓝图需要一个单独创建的 **Input text** {% term helper %}（辅助元素），其最大长度设置为 255 个字符。它使用该辅助元素记住最近的交易 ID，以防止重复处理同一个 webhook。
 
 {% blueprint_example blueprint="monzo/reimburse_merchant_from_pot.yaml" %}
 

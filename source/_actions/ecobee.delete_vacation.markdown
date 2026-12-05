@@ -1,43 +1,43 @@
 ---
-title: "Delete vacation"
+title: "删除假期"
 action: ecobee.delete_vacation
 domain: ecobee
-description: "Deletes a vacation on the selected ecobee thermostat."
+description: "删除所选 ecobee 温控器上的假期。"
 related_actions:
   - ecobee.create_vacation
   - ecobee.resume_program
 ---
 
-The **ecobee: Delete vacation** action deletes a vacation on the selected ecobee thermostat.
+**ecobee: Delete vacation**（删除假期）动作会删除所选 ecobee 温控器上的假期。
 
-This is handy when you return home earlier than planned and want to cancel a vacation you created earlier.
+当您比计划提前回家，想要取消之前创建的假期时，这个功能非常实用。
 
 {% include actions/ui_header.md %}
 
-To delete a vacation from an automation or a script:
+要在自动化或脚本中删除假期：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **ecobee: Delete vacation**.
-6. Select the **Entity** and enter the **Vacation name** to delete.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **ecobee: Delete vacation**。
+6. 选择 **Entity**（实体）并输入要删除的 **Vacation name**（假期名称）。
+7. 选择 **Save**（保存）。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The ecobee thermostat on which to delete the vacation.
+  description: 要删除假期所在的 ecobee 温控器。
   required: true
 Vacation name:
-  description: The name of the vacation to delete.
+  description: 要删除的假期名称。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ecobee.delete_vacation`. A basic example looks like this:
+在 YAML 中，此动作引用为 `ecobee.delete_vacation`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,17 +47,17 @@ action: |
     vacation_name: "Skiing"
 {% endexample %}
 
-This deletes the vacation named `Skiing` on `climate.living_room`.
+这会删除 `climate.living_room` 上名为 `Skiing` 的假期。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The ecobee thermostat on which to delete the vacation.
+  description: 要删除假期所在的 ecobee 温控器。
   required: true
   type: string
 vacation_name:
-  description: The name of the vacation to delete.
+  description: 要删除的假期名称。
   required: true
   type: string
 {% endoptions_yaml %}

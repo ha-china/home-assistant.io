@@ -1,41 +1,41 @@
 ---
-title: "Create system profile"
+title: "创建系统性能分析"
 action: profiler.start
 domain: profiler
-description: "Starts the profiler for a set number of seconds."
+description: "在设定的秒数内启动性能分析器。"
 related_actions:
   - profiler.memory
   - profiler.start_log_objects
   - profiler.dump_log_objects
 ---
 
-Use this action to start the profiler for the specified number of seconds. It collects a set of statistics that show how much time each part of Home Assistant takes, which helps you track down a performance issue or a misbehaving integration.
+使用此动作可在指定的秒数内启动性能分析器（profiler）。它会收集一组统计数据，显示 Home Assistant 的每个部分各占用多少时间，从而帮助您排查性能问题或行为异常的集成（integration）。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To start the profiler from an automation or a script:
+要从自动化或脚本中启动性能分析器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Create system profile**.
-6. Optionally, set the number of **Seconds** to run the profile.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Profiler: Create system profile**。
+6. 可选：设置运行性能分析的 **Seconds** 数量。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Seconds:
-  description: The number of seconds to run the profile. Defaults to 60.
+  description: 运行性能分析的秒数。默认为 60。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.start`. A basic example looks like this:
+在 YAML 中，此动作写作 `profiler.start`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,37 +44,37 @@ action: |
     seconds: 120
 {% endexample %}
 
-This runs the profiler for 120 seconds.
+这会运行性能分析器 120 秒。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 seconds:
-  description: The number of seconds to run the profile. Defaults to 60.
+  description: 运行性能分析的秒数。默认为 60。
   required: false
   type: float
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标（target）。
 
-## Good to know
+## 了解更多
 
-When the profile is complete, the profiler generates a Python `cprof` file and a `callgrind.out` file in your configuration directory. The exact path to these files appears in a notification, so you can find and copy them.
+性能分析完成后，性能分析器会在您的配置目录中生成一个 Python `cprof` 文件和一个 `callgrind.out` 文件。这些文件的确切路径会显示在通知中，方便您查找并复制它们。
 
-To view a `cprof` file, use:
+要查看 `cprof` 文件，请使用：
 
 - [SnakeViz](https://jiffyclub.github.io/snakeviz/)
 - [Gprof2dot](https://github.com/jrfonseca/gprof2dot)
 
-To view a `callgrind.out` file, use:
+要查看 `callgrind.out` 文件，请使用：
 
-- [KCachegrind or QCachegrind](https://kcachegrind.github.io/)
+- [KCachegrind 或 QCachegrind](https://kcachegrind.github.io/)
 - [Gprof2dot](https://github.com/jrfonseca/gprof2dot)
 
-The gprof2dot tool generates [DOT](https://www.graphviz.org/doc/info/lang.html) files, which you can convert to images using the `dot` tool from [Graphviz](https://www.graphviz.org/), or view directly with [xdot](https://github.com/jrfonseca/xdot.py). The `-e` and `-n` parameters set the minimum percentage required to include a function in the output file.
-For example:
+gprof2dot 工具会生成 [DOT](https://www.graphviz.org/doc/info/lang.html) 文件，您可以使用 [Graphviz](https://www.graphviz.org/) 中的 `dot` 工具将其转换为图片，或使用 [xdot](https://github.com/jrfonseca/xdot.py) 直接查看。`-e` 和 `-n` 参数用于设置将函数包含在输出文件中所需的最低百分比。
+例如：
 
-- To generate the DOT files:
+- 要生成 DOT 文件：
 
    
 

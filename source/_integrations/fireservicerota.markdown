@@ -1,102 +1,102 @@
 ---
-description: Instructions on how to configure the FireServiceRota integration for Home Assistant.
+description: 如何在 Home Assistant 中配置 FireServiceRota 集成的说明。
 ha_release: 2020.12
 ha_domain: fireservicerota
 ---
 
-FireServiceRota is a powerful and flexible availability, scheduling and dispatching system for firefighters.
-It's the international brand of the Dutch [BrandweerRooster](https://www.brandweerrooster.nl), which is in use by more than 200 fire stations in The Netherlands.
+FireServiceRota 是一个功能强大且灵活的消防员可用性、排班和调度系统。
+它是荷兰 [BrandweerRooster](https://www.brandweerrooster.nl) 的国际品牌，荷兰有超过 200 个消防站正在使用该系统。
 
-The FireServiceRota integration provides you real-time information about incidents (emergency calls) from your local fire station and the ability to send a response depending on your duty schedule.
+FireServiceRota 集成可为你提供来自当地消防站的实时事故（紧急呼叫）信息，并可根据你的值班安排发送响应。
 
-You will need a FireServiceRota or BrandweerRooster account.
+你需要一个 FireServiceRota 或 BrandweerRooster 账户。
 
 {% caution %}
 
-A word of caution: Do not solely rely on this integration for your emergency calls!
+一句提醒：不要仅仅依赖此集成来处理你的紧急呼叫！
 
 {% endcaution %}
 
-This integration provides the following platforms:
+此集成提供以下平台：
 
-- Sensor: Incoming emergency calls. Metadata contains _among other data_ the location of the incident and a text-to-speech URL. The integration uses a WebSocket client connection with the service to ensure a minimum delay.
-- Binary sensor: Your current duty status (as scheduled via the FireServiceRota mobile app and/or website).
-- Switch: Enabled for 30 minutes after an emergency call. ‘on’ represents a confirmed response. Use this to automate your emergency call response and save valuable seconds.
+- 传感器：传入的紧急呼叫。元数据包含事故位置和文本转语音 URL，*以及其他数据*。该集成使用与服务之间的 WebSocket 客户端连接，以确保将延迟降至最低。
+- 二元传感器：你当前的值班状态（通过 FireServiceRota 移动应用和/或网站安排）。
+- 开关：在紧急呼叫后启用 30 分钟。“on”表示已确认响应。使用它来自动化你的紧急呼叫响应，节省宝贵的时间。
 
-On how to write automations using these platform read the 'Advanced Configuration' section below.
+有关如何使用这些平台编写自动化的信息，请阅读下面的“高级配置”部分。
 
 {% include integrations/config_flow.md %}
 
-## Entities
+## 实体
 
-The following entity types are created:
+将创建以下实体类型：
 
-### Incidents sensor
+### 事故传感器
 
-This is the main entity of the integration containing the incident message as its `value`, it has several attributes which are described below.
+这是该集成的主要实体，包含的事故消息作为其 `value`，它有几个属性，如下所述。
 
-| Attribute               | Description                                                         |
+| 属性                    | 说明                                                                 |
 | ----------------------- | ------------------------------------------------------------------- |
-| `trigger`               | Type of trigger, `new` or `update`.                                 |
-| `state`                 | The state of the incident.                                          |
-| `created_at`            | Date and time when incident was created.                            |
-| `message_to_speech_url` | The URL of the mp3 file containing the spoken text of the incident. |
-| `prio`                  | Priority of the incident, `a1`, `a2`, `b1` or `b2`.                 |
-| `type`                  | Type of incident, e.g. `incident_alert`.                            |
-| `responder_mode`        | Modes of response, e.g. `available_in_schedule_is_acknowledgment`.  |
-| `can_respond_until`     | Date and time until response is accepted.                           |
-| `latitude`              | The Latitude of the incident.                                       |
-| `longitude`             | The Longitude of the incident.                                      |
-| `address_type`          | Type of address, e.g. `home`.                                       |
-| `formatted_address`     | Address in string format.                                           |
-| `task_ids`              | ID(s) of appliance(s) or task(s).                                   |
+| `trigger`               | 触发器类型，`new` 或 `update`。                                       |
+| `state`                 | 事故的状态。                                                          |
+| `created_at`            | 事故创建时的日期和时间。                                              |
+| `message_to_speech_url` | 包含事故语音文本的 mp3 文件的 URL。                                   |
+| `prio`                  | 事故的优先级，`a1`、`a2`、`b1` 或 `b2`。                              |
+| `type`                  | 事故类型，例如 `incident_alert`。                                     |
+| `responder_mode`        | 响应模式，例如 `available_in_schedule_is_acknowledgment`。            |
+| `can_respond_until`     | 接受响应的截止日期和时间。                                            |
+| `latitude`              | 事故的纬度。                                                          |
+| `longitude`             | 事故的经度。                                                          |
+| `address_type`          | 地址类型，例如 `home`。                                               |
+| `formatted_address`     | 字符串格式的地址。                                                    |
+| `task_ids`              | 设备或任务的 ID。                                                     |
 
-### Duty binary sensor
+### 值班二元传感器
 
-This entity reflects the duty you have scheduled, the value can be `on` = on duty, `off` = no duty. When you have no duty the response switch is disabled which means you cannot respond to a call.
+此实体反映你已安排的值班，值可以是 `on` = 值班，`off` = 无值班。当你没有值班时，响应开关会被禁用，这意味着你无法响应呼叫。
 
-| Attribute               | Description                           |
+| 属性                    | 说明                                  |
 | ----------------------- | ------------------------------------- |
-| `start_time`            | Start date and time of duty schedule. |
-| `end_time`              | End date and time of duty schedule.   |
-| `available`             | `true` or `false`.                    |
-| `active`                | `true` or `false`.                    |
-| `assigned_function_ids` | Function id's, e.g. `540`.            |
-| `skill_ids`             | Skill id's, e.g. `6, 8`.              |
-| `type`                  | Type, e.g. `standby_duty`.            |
-| `assigned function`     | Assigned function, e.g. `Chauffeur`.  |
+| `start_time`            | 值班安排的开始日期和时间。             |
+| `end_time`              | 值班安排的结束日期和时间。             |
+| `available`             | `true` 或 `false`。                    |
+| `active`                | `true` 或 `false`。                    |
+| `assigned_function_ids` | 职能 ID，例如 `540`。                  |
+| `skill_ids`             | 技能 ID，例如 `6, 8`。                 |
+| `type`                  | 类型，例如 `standby_duty`。            |
+| `assigned function`     | 分配的职能，例如 `Chauffeur`。         |
 
-### Incident response switch
+### 事故响应开关
 
-With this switch you can respond to an incident, either by manually controlling the switch via the GUI, or by using an automation action.
-It gets reset to `unknown` value with every incident received. Switching it to `on` means you send a response acknowledgment, switching it back `off` sends a response rejected.
+通过此开关，你可以响应事故，既可以手动通过 GUI 控制开关，也可以使用自动化动作。
+每收到一次事故，它都会被重置为 `unknown` 值。将其切换到 `on` 表示你发送了响应确认，将其切换回 `off` 表示发送了响应拒绝。
 
-The following attributes are available:
+以下属性可用：
 
-| Attribute                        | Description                          |
+| 属性                             | 说明                                  |
 | -------------------------------- | ------------------------------------ |
-| `user_name`                      | Your username.                       |
-| `assigned_skill_ids`             | Assigned skill ID's.                 |
-| `responded_at`                   | Time you responded.                  |
-| `start_time`                     | Incident response start time.        |
-| `status`                         | Status of response, e.g., `pending`. |
-| `reported_status`                | Reported status, e.g., `shown_up`.   |
-| `arrived_at_station`             | `true` or `false`.                   |
-| `available_at_incident_creation` | `true` or `false`.                   |
-| `active_duty_function_ids`       | Active function ID's, e.g., `540`.   |
+| `user_name`                      | 你的用户名。                          |
+| `assigned_skill_ids`             | 分配的技能 ID。                       |
+| `responded_at`                   | 你响应的时间。                        |
+| `start_time`                     | 事故响应开始时间。                    |
+| `status`                         | 响应状态，例如 `pending`。            |
+| `reported_status`                | 报告的状态，例如 `shown_up`。         |
+| `arrived_at_station`             | `true` 或 `false`。                   |
+| `available_at_incident_creation` | `true` 或 `false`。                   |
+| `active_duty_function_ids`       | 活动职能 ID，例如 `540`。             |
 
-## Advanced configuration
+## 高级配置
 
-With Automation you can configure one or more of the following useful actions:
+通过自动化，你可以配置以下一项或多项有用的动作：
 
-1. Sound an alarm and/or switch on lights when an emergency incident is received.
-2. Use text-to-speech to play incident details via a media player while getting dressed.
-3. Respond with a response acknowledgment using a door-sensor when leaving the house or by pressing a button to let your teammates know you are underway.
-4. Cast a FireServiceRota dashboard to a Chromecast device. (this requires a Nabu Casa subscription)
+1. 收到紧急事故时发出警报和/或开灯。
+2. 在穿衣时使用文本转语音通过媒体播放器播放事故详情。
+3. 离家时使用门传感器发送响应确认，或按下按钮让你的队友知道你已经出发。
+4. 将 FireServiceRota 仪表盘投射到 Chromecast 设备。（这需要 Nabu Casa 订阅）
 
-These are documented below.
+这些内容记录如下。
 
-### Example automation
+### 自动化示例
 
 ```yaml
 automation:
@@ -150,7 +150,7 @@ automation:
 ```
 
 
-### Example dashboard
+### 仪表盘示例
 
 ```yaml
 panel: true
@@ -188,15 +188,15 @@ views:
     type: horizontal-stack
 ```
 
-### Screenshot
+### 屏幕截图
 
 <img src='/images/integrations/fireservicerota/dashboard.png' alt='Example of a FireServiceRota dashboard' class="no-shadow"/> 
 
-This screenshot shows what a FireServiceRota dashboard can look like.
+此屏幕截图展示了 FireServiceRota 仪表盘可能的样子。
 
-## Debugging
+## 调试
 
-The FireServiceRota integration will log additional information about WebSocket incidents received, response and duty status gathered, and other messages when the log level is set to `debug`. Add the relevant lines below to the {% term "`configuration.yaml`" %}:
+当日志级别设置为 `debug` 时，FireServiceRota 集成将记录有关收到的 WebSocket 事故、收集的响应和值班状态以及其他消息的附加信息。将相关行添加到 {% term "`configuration.yaml`" %}：
 
 ```yaml
 logger:

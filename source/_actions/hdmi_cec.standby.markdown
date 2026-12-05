@@ -1,8 +1,8 @@
 ---
-title: "Standby"
+title: "待机"
 action: hdmi_cec.standby
 domain: hdmi_cec
-description: "Puts all devices on the HDMI-CEC bus that support this function into standby."
+description: "将 HDMI-CEC 总线上所有支持此功能的设备置于待机状态。"
 related_actions:
   - hdmi_cec.power_on
   - hdmi_cec.select_device
@@ -11,59 +11,59 @@ related_actions:
   - hdmi_cec.volume
 ---
 
-The **HDMI-CEC: Standby** action puts every device on the HDMI-CEC bus that supports it into standby. It sends a single command that your TV, AV receiver, and other connected devices act on together.
+**HDMI-CEC: 待机**动作会将 HDMI-CEC 总线上所有支持该功能的设备置于待机状态。它发送一条命令，您的电视、AV 功放和其他已连接的设备会共同响应。
 
-This is the natural counterpart to [Power on](/actions/hdmi_cec.power_on/). Use it to switch off your screen and sound system in one step when you leave the room or head to bed.
+这是[开机](/actions/hdmi_cec.power_on/)的天然对应操作。当您离开房间或准备睡觉时，可以用它一步关闭屏幕和音响系统。
 
 {% include actions/ui_header.md %}
 
-To put your HDMI-CEC devices into standby from an automation or a script:
+要在自动化或脚本中将 HDMI-CEC 设备置于待机状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HDMI-CEC: Standby**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当…时**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **HDMI-CEC: 待机**。
+6. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hdmi_cec.standby`. A basic example looks like this:
+在 YAML 中，此动作写作 `hdmi_cec.standby`。一个基本示例如下：
 
 {% example %}
 action: |
   action: hdmi_cec.standby
 {% endexample %}
 
-This puts all CEC devices that support the command into standby.
+这会将所有支持该命令的 CEC 设备置于待机状态。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- Only devices that support the CEC standby command respond. Some devices ignore it or stay on when they are still the active source.
+- 只有支持 CEC 待机命令的设备才会响应。某些设备会忽略该命令，或者当它们仍是当前活动信号源时保持开启。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: standby when everyone leaves home
+### 自动化：所有人离家时进入待机
 
-When the last person leaves home, put all connected CEC devices into standby.
+当最后一个人离开家时，将所有已连接的 CEC 设备置于待机状态。
 
-- **Trigger**: Zone occupancy cleared
-  - **Zone**: Home (`zone.home`)
-- **Action**: HDMI-CEC: Standby
+- **触发器**：地理区域（zone）占用已清空
+  - **地理区域**：Home (`zone.home`)
+- **动作**：HDMI-CEC: 待机
 
-{% details "YAML example for standby when leaving home" %}
+{% details "离家时进入待机的 YAML 示例" %}
 
 {% example %}
 automation: |

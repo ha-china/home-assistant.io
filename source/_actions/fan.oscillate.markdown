@@ -1,39 +1,39 @@
 ---
-title: "Oscillate fan"
+title: "风扇摆动"
 action: fan.oscillate
 domain: fan
-description: "Control the oscillation of a fan."
+description: "控制风扇的摆动。"
 related_actions:
   - fan.turn_on
   - fan.turn_off
 ---
 
-The **Oscillate fan** action is useful when you want to spread airflow across a wider area. Use it to turn oscillation on when more people are in the room, or turn it off when you want air aimed in one direction.
+当你想让气流覆盖更大的区域时，**风扇摆动**动作非常有用。当房间里有更多人时，可以用它开启摆动；当你想让风朝一个方向吹时，可以用它关闭摆动。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Oscillate fan**.
-7. Under **Oscillating**, choose whether oscillation should be on or off.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你在创建自动化，请在 **当** 部分添加触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要控制的风扇。你也可以选择区域、楼层、设备或标签。
+6. 在该目标显示的动作中，选择 **风扇摆动**。
+7. 在 **摆动** 下，选择摆动应开启还是关闭。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Oscillating:
-  description: Turns oscillation on or off.
+  description: 开启或关闭摆动。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.oscillate`. A basic example looks like this:
+在 YAML 中，此动作写作 `fan.oscillate`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,39 +44,39 @@ action: |
     oscillating: true
 {% endexample %}
 
-This turns oscillation on for `fan.living_room`.
+这会为 `fan.living_room` 开启摆动。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 oscillating:
-  description: Turns oscillation on or off. Accepts `true` or `false`.
+  description: 开启或关闭摆动。接受 `true` 或 `false`。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 需要了解的信息
 
-- This action is available only for fans that support oscillation.
-- It changes only the oscillation setting. It does not turn the fan on or off by itself.
-- To start the fan and set other options, use [Turn on fan](/actions/fan.turn_on/).
+- 此动作仅适用于支持摆动的风扇。
+- 它只更改摆动设置，本身不会开启或关闭风扇。
+- 要启动风扇并设置其他选项，请使用[开启风扇](/actions/fan.turn_on/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn oscillation on when dinner starts
+### 自动化：晚餐开始时开启摆动
 
-If several people are in the dining room, wider airflow can make the room feel more comfortable.
+如果餐厅里有几个人，更宽的气流范围可以让房间感觉更舒适。
 
-- **Trigger**: Time: 18:30
-- **Action**: Oscillate fan
-  - **Target**: Dining room fan
-  - **Oscillating**: On
+- **触发器**：时间：18:30
+- **动作**：风扇摆动
+  - **目标**：餐厅风扇
+  - **摆动**：开
 
-{% details "YAML example for wider airflow at dinner time" %}
+{% details "晚餐时间更宽气流的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -94,16 +94,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn oscillation off during a video call
+### 自动化：视频通话期间关闭摆动
 
-If the fan points papers around your desk, you can stop oscillation before a scheduled meeting.
+如果风扇把桌上的纸张吹得到处都是，你可以在预定的会议前停止摆动。
 
-- **Trigger**: Time: 09:00
-- **Action**: Oscillate fan
-  - **Target**: Office fan
-  - **Oscillating**: Off
+- **触发器**：时间：09:00
+- **动作**：风扇摆动
+  - **目标**：办公室风扇
+  - **摆动**：关
 
-{% details "YAML example for steady airflow during a call" %}
+{% details "通话期间稳定气流的 YAML 示例" %}
 
 {% example %}
 automation: |

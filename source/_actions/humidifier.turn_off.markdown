@@ -1,8 +1,8 @@
 ---
-title: "Turn off humidifier"
+title: "关闭加湿器"
 action: humidifier.turn_off
 domain: humidifier
-description: "Turns off a humidifier."
+description: "关闭加湿器。"
 related_actions:
   - humidifier.turn_on
   - humidifier.toggle
@@ -10,27 +10,27 @@ related_actions:
   - humidifier.set_humidity
 ---
 
-Use this action to turn off a humidifier, dehumidifier, or hygrostat, for example to stop it at night.
+使用此动作关闭加湿器、除湿器或湿度调节器，例如在夜间将其停止。
 
 {% include actions/ui_header.md %}
 
-To turn off a humidifier from an automation or a script:
+要从自动化或脚本中关闭加湿器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the humidifier you want to turn off.
-6. From the actions shown for that target, select **Turn off humidifier**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要关闭的加湿器。
+6. 在该目标显示的动作中，选择 **Turn off humidifier**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `humidifier.turn_off`. A basic example looks like this:
+在 YAML 中，此动作写作 `humidifier.turn_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,29 +39,29 @@ action: |
     entity_id: humidifier.bedroom
 {% endexample %}
 
-This turns off `humidifier.bedroom`.
+这将关闭 `humidifier.bedroom`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with humidifier entities.
+- 此动作仅适用于加湿器实体（entity）。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn off a humidifier at night
+### 自动化：在夜间关闭加湿器
 
-Turn off a humidifier at a set time, for example to keep things quiet overnight.
+在设定的时间关闭加湿器，例如让夜间保持安静。
 
-- **Trigger**: Time: 23:00
-- **Action**: Turn off humidifier
-  - **Target**: Bedroom humidifier
+- **触发器**：时间：23:00
+- **动作**：关闭加湿器
+  - **目标**：卧室加湿器
 
 {% details "Show example YAML" %}
 

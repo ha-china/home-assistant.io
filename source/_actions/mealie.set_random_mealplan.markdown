@@ -1,9 +1,9 @@
 ---
-title: "Set random mealplan"
+title: "设置随机膳食计划"
 action: mealie.set_random_mealplan
 domain: mealie
 response: optional
-description: "Plan a random recipe on a specific date in Mealie."
+description: "在 Mealie 中为特定日期计划一个随机食谱。"
 related_actions:
   - mealie.set_mealplan
   - mealie.get_mealplan
@@ -11,38 +11,38 @@ related_actions:
   - mealie.delete_mealplan
 ---
 
-Use this action to plan a random recipe on a specific date in Mealie.
+使用此动作在 Mealie 中为特定日期计划一个随机食谱。
 
-The data it returns is the created meal plan.
+它返回的数据是创建的膳食计划。
 
 {% include actions/ui_header.md %}
 
-To set a random meal plan from an automation or a script:
+要从自动化或脚本中设置随机膳食计划：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mealie: Set random mealplan**.
-6. Select the **Mealie instance** you want to use, and set the date and meal type.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Mealie: Set random mealplan**。
+6. 选择您要使用的 **Mealie instance**，并设置日期和膳食类型。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You select the Mealie instance instead.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。您改为选择 Mealie 实例。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mealie instance:
-  description: The Mealie instance to plan the meal on.
+  description: 要为其计划膳食的 Mealie 实例。
 Date:
-  description: The date to plan the meal on.
+  description: 计划膳食的日期。
 Entry type:
-  description: The meal type. One of breakfast, lunch, dinner, side, dessert, snack, or drink.
+  description: 膳食类型。可以是早餐（breakfast）、午餐（lunch）、晚餐（dinner）、配菜（side）、甜点（dessert）、零食（snack）或饮品（drink）之一。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mealie.set_random_mealplan`. A basic example looks like this:
+在 YAML 中，此动作称为 `mealie.set_random_mealplan`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,32 +53,32 @@ action: |
     entry_type: dinner
 {% endexample %}
 
-This plans a random recipe for dinner on the given date.
+这将在给定日期计划一个随机的晚餐食谱。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The ID of the Mealie config entry to plan the meal on.
+  description: 要为其计划膳食的 Mealie 配置条目的 ID。
   required: true
   type: string
 date:
-  description: The date to plan the meal on.
+  description: 计划膳食的日期。
   required: true
   type: string
 entry_type:
-  description: "The meal type. One of: `breakfast`, `lunch`, `dinner`, `side`, `dessert`, `snack`, or `drink`."
+  description: "膳食类型。可以是：`breakfast`、`lunch`、`dinner`、`side`、`dessert`、`snack` 或 `drink` 之一。"
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-## Good to know
+## 了解更多
 
-- To plan a specific recipe or a meal note instead, use the [`mealie.set_mealplan`](/actions/mealie.set_mealplan/) action.
+- 若要计划特定食谱或膳食备注，请使用 [`mealie.set_mealplan`](/actions/mealie.set_mealplan/) 动作。
 
 {% include actions/try_it.md %}
 

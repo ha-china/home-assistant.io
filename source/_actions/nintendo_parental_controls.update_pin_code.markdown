@@ -1,42 +1,42 @@
 ---
-title: "Update PIN code"
+title: "更新 PIN 码"
 action: nintendo_parental_controls.update_pin_code
 domain: nintendo_parental_controls
-description: "Updates the PIN code for a Nintendo Switch."
+description: "更新 Nintendo Switch 的 PIN 码。"
 ---
 
-The **Nintendo Switch parental controls: Update PIN code** action changes the parental controls override PIN for a Nintendo Switch.
+**Nintendo Switch 家长控制：更新 PIN 码**动作会更改 Nintendo Switch 的家长控制覆盖 PIN 码。
 
-This is useful when you want an automation or script to change the PIN at a specific time or after something else happens in Home Assistant.
+当您希望自动化（automation）或脚本（script）在特定时间或在 Home Assistant 中发生其他事情之后更改 PIN 码时，此动作非常有用。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, entity, or label. Instead, you select the Nintendo Switch to update through the **Device** option.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、实体（entity）或标签。相反，您需要通过 **设备** 选项选择要更新的 Nintendo Switch。
 
 {% include actions/ui_header.md %}
 
-To update the PIN from an automation or a script:
+要从自动化或脚本中更新 PIN 码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Nintendo Switch parental controls: Update PIN code**.
-6. Choose the **Device**, then enter the new **PIN**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Nintendo Switch 家长控制：更新 PIN 码**。
+6. 选择 **设备**，然后输入新的 **PIN**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The Nintendo Switch to update.
+  description: 要更新的 Nintendo Switch。
   required: true
 PIN:
-  description: The new PIN code. Enter a 4- to 8-digit PIN between 0000 and 99999999.
+  description: 新的 PIN 码。输入一个 4 到 8 位、介于 0000 和 99999999 之间的 PIN。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nintendo_parental_controls.update_pin_code`. A basic example looks like this:
+在 YAML 中，此动作引用为 `nintendo_parental_controls.update_pin_code`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,47 +46,47 @@ action: |
     pin: "1234"
 {% endexample %}
 
-This changes the parental controls override PIN for the selected Nintendo Switch to `1234`.
+这会将所选 Nintendo Switch 的家长控制覆盖 PIN 码更改为 `1234`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the Nintendo Switch device to update.
+    要更新的 Nintendo Switch 设备的 ID。
   required: true
   type: string
 pin:
   description: >
-    The new PIN code. Enter a 4- to 8-digit PIN between 0000 and
-    99999999.
+    新的 PIN 码。输入一个 4 到 8 位、介于 0000 和
+    99999999 之间的 PIN。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The **Device** option must be a Nintendo Switch device from the Nintendo Switch Parental Controls integration.
-- The PIN must contain only digits and be 4 to 8 digits long.
-- When changing the PIN, Nintendo sends you an email automatically. Home Assistant cannot disable this email. The email does not contain the PIN.
-- Entering this PIN on the Nintendo Switch bypasses all parental control restrictions.
+- **设备** 选项必须是来自 Nintendo Switch Parental Controls 集成（integration）的 Nintendo Switch 设备。
+- PIN 码只能包含数字，长度为 4 到 8 位。
+- 更改 PIN 码时，Nintendo 会自动向您发送一封电子邮件。Home Assistant 无法禁用此邮件。该邮件不包含 PIN 码。
+- 在 Nintendo Switch 上输入此 PIN 码将绕过所有家长控制限制。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: Change the PIN from a toggle helper
+### 自动化：通过开关辅助元素更改 PIN 码
 
-This automation changes the PIN when a user-created toggle {% term helper %} turns on. Create this helper separately before using the example.
+当用户创建的开关型 {% term helper %} 打开时，此自动化会更改 PIN 码。使用此示例之前，请先单独创建此辅助元素。
 
-- **Trigger**: State changed
-  - **Target**: Change switch pin (input boolean)
-  - **To**: On
-- **Action**: Nintendo Switch parental controls: Update PIN code
-  - **Device**: The Nintendo Switch to update
-  - **PIN**: `5678`
+- **触发器**：状态改变
+  - **目标**：Change switch pin（input boolean）
+  - **到**：On
+- **动作**：Nintendo Switch 家长控制：更新 PIN 码
+  - **设备**：要更新的 Nintendo Switch
+  - **PIN**：`5678`
 
-{% details "YAML example for changing the PIN from a toggle helper" %}
+{% details "通过开关辅助元素更改 PIN 码的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -104,17 +104,17 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Restore the usual PIN each evening
+### 自动化：每晚恢复常用 PIN 码
 
-This automation restores the usual PIN at 9:00 PM each day.
+此自动化会在每天晚上 9:00 恢复常用 PIN 码。
 
-- **Trigger**: Time
-  - **At time**: `9:00:00` PM
-- **Action**: Nintendo Switch parental controls: Update PIN code
-  - **Device**: The Nintendo Switch to update
-  - **PIN**: `1234`
+- **触发器**：时间
+  - **在时间**：`9:00:00` PM
+- **动作**：Nintendo Switch 家长控制：更新 PIN 码
+  - **设备**：要更新的 Nintendo Switch
+  - **PIN**：`1234`
 
-{% details "YAML example for restoring the usual PIN each evening" %}
+{% details "每晚恢复常用 PIN 码的 YAML 示例" %}
 
 {% example %}
 automation: |

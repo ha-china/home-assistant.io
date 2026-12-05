@@ -1,35 +1,35 @@
 ---
-title: "Start lawn mower"
+title: "启动割草机"
 action: lawn_mower.start_mowing
 domain: lawn_mower
-description: "Starts or resumes a lawn mower's mowing task."
+description: "启动或恢复割草机的割草任务。"
 related_actions:
   - lawn_mower.pause
   - lawn_mower.dock
   - lawn_mower.stop
 ---
 
-Use this action to start or resume mowing on a robotic lawn mower, for example to begin a scheduled run or pick up where a paused task left off.
+使用此动作（action）启动机器人割草机的割草或恢复割草，例如开始一次计划运行，或从暂停的任务处继续。
 
 {% include actions/ui_header.md %}
 
-To start mowing from an automation or a script:
+要从自动化（automation）或脚本（script）中启动割草：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lawn mower you want to start.
-6. From the actions shown for that target, select **Start lawn mower**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要启动的割草机。
+6. 从该目标显示的动作中，选择 **启动割草机**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除目标外，此动作没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lawn_mower.start_mowing`. A basic example looks like this:
+在 YAML 中，此动作写作 `lawn_mower.start_mowing`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,31 +38,31 @@ action: |
     entity_id: lawn_mower.backyard
 {% endexample %}
 
-This starts mowing on `lawn_mower.backyard`.
+这将在 `lawn_mower.backyard` 上开始割草。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标外，此动作没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with lawn mowers that support starting a mowing task.
+- 此动作仅适用于支持启动割草任务的割草机。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start mowing on a schedule
+### 自动化：按计划开始割草
 
-Start your mower automatically at a set time, for example on a dry weekday morning.
+在设定的时间自动启动割草机，例如在干燥的工作日早晨。
 
-- **Trigger**: Time: 09:00
-- **Action**: Start lawn mower
-  - **Target**: Backyard mower
+- **触发器**：时间：09:00
+- **动作**：启动割草机
+  - **目标**：后院割草机
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

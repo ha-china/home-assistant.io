@@ -1,36 +1,36 @@
 ---
-description: Instructions on how to integrate DirecTV receivers into Home Assistant.
+description: 将 DirecTV 接收器集成到 Home Assistant 的说明。
 ha_release: 0.25
 ha_domain: directv
 ---
 
-The **DirecTV** {% term integration %} allows you to control a [DirecTV](https://www.directv.com) receiver and its client devices.
+**DirecTV** {% term integration %} 集成允许您控制 [DirecTV](https://www.directv.com) 接收器及其客户端设备。
 
-## Requirements
+## 前提条件
 
-For proper integration with Home Assistant, your DirecTV device settings should allow "External Access".
+为了与 Home Assistant 正确集成，您的 DirecTV 设备设置应允许“外部访问”（External Access）。
 
-This is done via series of settings found via **Menu** > **Settings & Help** > **Settings** > **Whole Home** > **External Device**:
+这可以通过以下设置路径完成：**Menu**（菜单）> **Settings & Help**（设置与帮助）> **Settings**（设置）> **Whole Home**（全屋）> **External Device**（外部设备）：
 
-- External Access: Allow
-- Current Program: Allow
-- Recordings: Allow
+- External Access（外部访问）：Allow（允许）
+- Current Program（当前节目）：Allow（允许）
+- Recordings（录像）：Allow（允许）
 
 {% include integrations/config_flow.md %}
 
-## Remote
+## 遥控器
 
-The DirecTV remote platform allows you to send remote control buttons to a DirecTV receiver. It is automatically set up when a DirecTV receiver is configured.
+DirecTV 遥控器平台允许您向 DirecTV 接收器发送遥控器按键。当配置了 DirecTV 接收器后，它会自动设置。
 
-### Changing channels in automations
+### 在自动化中切换频道
 
-To change the channel on a DirecTV receiver, use the [**Play specified media**](/actions/media_player.play_media/) action and select the DirecTV media player as the target. Enter the channel number as the **Media content ID** and use `channel` as the **Media content type**.
+要切换 DirecTV 接收器上的频道，请使用[**播放指定媒体**](/actions/media_player.play_media/)动作，并选择 DirecTV 媒体播放器作为目标。将频道号填写为**媒体内容 ID**（Media content ID），并使用 `channel` 作为**媒体内容类型**（Media content type）。
 
-### Sending remote commands in automations
+### 在自动化中发送遥控命令
 
-To send remote control button commands to a DirecTV receiver, use the [**Send remote command**](/actions/remote.send_command/) action and select the DirecTV remote as the target.
+要向 DirecTV 接收器发送遥控器按键命令，请使用[**发送遥控命令**](/actions/remote.send_command/)动作，并选择 DirecTV 遥控器作为目标。
 
-A typical action for pressing several buttons looks like this:
+一个按下多个按钮的典型动作如下所示：
 
 ```yaml
 action: remote.send_command
@@ -44,7 +44,7 @@ data:
     - select
 ```
 
-The commands available to you depend on the DirecTV receiver. Supported commands include:
+可用的命令取决于您的 DirecTV 接收器。支持的命令包括：
 
 - `power`
 - `poweron`

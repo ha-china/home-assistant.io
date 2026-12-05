@@ -1,46 +1,46 @@
 ---
-title: "Set GPIO mode"
+title: "设置 GPIO 模式"
 action: opentherm_gw.set_gpio_mode
 domain: opentherm_gw
-description: "Changes the function of the GPIO pins of the gateway."
+description: "更改网关 GPIO 引脚的功能。"
 related_actions:
   - opentherm_gw.set_led_mode
   - opentherm_gw.set_setback_temperature
 ---
 
-The **Set GPIO mode** action changes the function of the GPIO pins on your OpenTherm Gateway. For an explanation of the available modes, see [GPIO modes](/integrations/opentherm_gw/#gpio-modes).
+**设置 GPIO 模式**（Set GPIO mode）动作会更改 OpenTherm Gateway 上 GPIO 引脚的功能。有关可用模式的说明，请参阅 [GPIO 模式](/integrations/opentherm_gw/#gpio-modes)。
 
 {% include actions/ui_header.md %}
 
-To set a GPIO mode from an automation or a script:
+要从自动化或脚本中设置 GPIO 模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Set GPIO mode**.
-6. Enter the **Gateway ID**, choose the GPIO **ID**, and set the **Mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Set GPIO mode**。
+6. 输入 **Gateway ID**，选择 GPIO **ID**，并设置 **Mode**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
 ID:
-  description: "The ID of the GPIO pin. One of `A` or `B`."
+  description: "GPIO 引脚的 ID。为 `A` 或 `B` 之一。"
   required: true
 Mode:
-  description: "The mode to set on the GPIO pin. Values 0 through 6 are accepted for both pins, and 7 is only accepted for GPIO `B`. See [GPIO modes](/integrations/opentherm_gw/#gpio-modes) for an explanation of the values."
+  description: "要在 GPIO 引脚上设置的模式。两个引脚均接受 0 到 6 的值，而 7 仅接受用于 GPIO `B`。有关这些值的说明，请参阅 [GPIO 模式](/integrations/opentherm_gw/#gpio-modes)。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.set_gpio_mode`. A basic example looks like this:
+在 YAML 中，此动作写作 `opentherm_gw.set_gpio_mode`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,27 +51,26 @@ action: |
     mode: 5
 {% endexample %}
 
-This sets GPIO pin `A` to the home function on the selected gateway.
+这会将所选网关上的 GPIO 引脚 `A` 设置为 home 功能。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
   type: string
 id:
   description: >
-    The ID of the GPIO pin. One of `A` or `B`.
+    GPIO 引脚的 ID。为 `A` 或 `B` 之一。
   required: true
   type: string
 mode:
   description: >
-    The mode to set on the GPIO pin. Values 0 through 6 are accepted
-    for both pins, and 7 is only accepted for GPIO `B`. See
-    [GPIO modes](/integrations/opentherm_gw/#gpio-modes) for an
-    explanation of the values.
+    要在 GPIO 引脚上设置的模式。两个引脚均接受 0 到 6 的值，
+    而 7 仅接受用于 GPIO `B`。有关这些值的说明，请参阅
+    [GPIO 模式](/integrations/opentherm_gw/#gpio-modes)。
   required: true
   type: integer
 {% endoptions_yaml %}

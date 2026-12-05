@@ -1,9 +1,9 @@
 ---
-title: "Contributor License Agreement"
-description: "The Code of Conduct for Home Assistant projects."
+title: "贡献者许可协议"
+description: "Home Assistant 项目的行为准则。"
 ---
 
-# Contributor License Agreement
+# 贡献者许可协议
 
 ```txt
 By making a contribution to this project, I certify that:
@@ -28,17 +28,16 @@ By making a contribution to this project, I certify that:
     source license(s) involved.
 ```
 
-## Attribution
+## 署名
 
-The text of this license is available under the [Creative Commons Attribution-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-sa/3.0/).  It is based on the Linux [Developer Certificate Of Origin](https://elinux.org/Developer_Certificate_Of_Origin), but is modified to explicitly use the Apache 2.0 license
-and not mention sign-off.
+本许可协议的文本基于 [Creative Commons Attribution-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-sa/3.0/) 提供。它源自 Linux 的 [Developer Certificate Of Origin](https://elinux.org/Developer_Certificate_Of_Origin)，但经过修改，明确使用 Apache 2.0 许可证，并且不提及签署（sign-off）。
 
-## Signing
+## 签署
 
-If you have not signed the CLA and you submit a pull request to a repository under the Home Assistant organization, a link will be automatically generated. Just follow the link and the instructions in the link.
+如果您尚未签署 CLA，并且向 Home Assistant 组织下的仓库提交了拉取请求（pull request），系统会自动生成一个链接。只需按照该链接及其中的说明操作即可。
 
-## Adoption
+## 采用
 
-This Contributor License Agreement (CLA) was first announced on January 21st, 2017 in [this][cla-blog] blog post and adopted January 28th, 2017.
+本贡献者许可协议（CLA）于 2017 年 1 月 21 日在[这篇][cla-blog]博客文章中首次公布，并于 2017 年 1 月 28 日正式采用。
 
 [cla-blog]: /blog/2017/01/21/home-assistant-governance/

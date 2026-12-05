@@ -1,137 +1,137 @@
 ---
-description: Send your Wi-Fi details over Bluetooth to Wi-Fi devices that support Improv, such as ESP32 devices running ESPHome, so they can join your Wi-Fi network.
+description: 通过蓝牙将您的 Wi-Fi 信息发送到支持 Improv 的 Wi-Fi 设备（例如运行 ESPHome 的 ESP32 设备），使其加入您的 Wi-Fi 网络。
 ha_release: 2023.11
 ha_domain: improv_ble
 ---
 
-The **Improv via BLE** {% term integration %} sends your Wi-Fi network name and password to a Wi-Fi device over Bluetooth, so the device can join your Wi-Fi network. It works with Wi-Fi devices that support the open [Improv via BLE](https://www.improv-wifi.com/ble/) standard, such as many devices with an ESP32 chip that run [ESPHome](/integrations/esphome/). After the device is on your Wi-Fi network, it communicates with Home Assistant over Wi-Fi.
+**Improv via BLE** {% term integration %} 集成通过蓝牙将您的 Wi-Fi 网络名称和密码发送到 Wi-Fi 设备，使该设备能够加入您的 Wi-Fi 网络。它适用于支持开放 [Improv via BLE](https://www.improv-wifi.com/ble/) 标准的 Wi-Fi 设备，例如许多搭载 ESP32 芯片并运行 [ESPHome](/integrations/esphome/) 的设备。设备加入您的 Wi-Fi 网络后，将通过 Wi-Fi 与 Home Assistant 通信。
 
-## Difference between Improv via BLE devices and other Bluetooth devices
+## Improv via BLE 设备与其他蓝牙设备的区别
 
-Improv via BLE devices and other Bluetooth devices both use Bluetooth, but in a different way:
+Improv via BLE 设备和其他蓝牙设备都使用蓝牙，但方式不同：
 
-- Improv via BLE devices are Wi-Fi devices. They use Bluetooth only once, to receive your Wi-Fi network name and password. After that, they communicate with Home Assistant over Wi-Fi, and you add them with their own integration, such as [ESPHome](/integrations/esphome/).
-- Other Bluetooth devices, such as BLE thermometers or plant sensors, send their data over Bluetooth all the time. They don't join your Wi-Fi network and don't use Improv via BLE. You add them with their own integration, such as [Xiaomi BLE](/integrations/xiaomi_ble/).
+- Improv via BLE 设备是 Wi-Fi 设备。它们只使用一次蓝牙，用于接收您的 Wi-Fi 网络名称和密码。之后，它们通过 Wi-Fi 与 Home Assistant 通信，您需要使用它们各自的集成（例如 [ESPHome](/integrations/esphome/)）来添加它们。
+- 其他蓝牙设备（例如 BLE 温度计或植物传感器）则始终通过蓝牙发送数据。它们不会加入您的 Wi-Fi 网络，也不使用 Improv via BLE。您需要使用它们各自的集成（例如 [Xiaomi BLE](/integrations/xiaomi_ble/)）来添加它们。
 
-If your device supports Improv via BLE, Home Assistant shows it under **Discovered** as **Improv via BLE** while it isn't connected to a Wi-Fi network yet.
+如果您的设备支持 Improv via BLE，在它尚未连接到 Wi-Fi 网络时，Home Assistant 会在**已发现**下将其显示为 **Improv via BLE**。
 
-## Prerequisites
+## 前提条件
 
-- The [Bluetooth](/integrations/bluetooth) integration must be set up and working, unless you use the Companion app.
-- The Wi-Fi device supports Improv via BLE and isn't connected to a Wi-Fi network yet.
-- One of the following is within Bluetooth range of the Wi-Fi device. It sends your Wi-Fi details to the device:
-  - The Bluetooth adapter of your Home Assistant server.
-  - A [Bluetooth proxy](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies) that supports active connections.
-    - Home Assistant needs a [connection](/connectivity/bluetooth/#connection) to the Wi-Fi device to send it your Wi-Fi details. An ESPHome Bluetooth proxy supports this. On ESP32 devices, active connections are turned on by default. Shelly and SMLIGHT proxies only listen to Bluetooth devices, so they can't be used.
-  - Your phone with the [Home Assistant Companion app](https://companion.home-assistant.io/), if the app has Bluetooth access.
-    - In the app, go to {% my integrations title="**Settings** > **Devices & services**" %}. Wi-Fi devices that your phone finds show up under **Discovered** as **Improv via BLE**.
-    - When you start the setup in the app, the app sends the Wi-Fi details itself, even if Home Assistant also found the device.
-- Have the name (SSID) and password of your Wi-Fi network ready.
-  - Most devices with an ESP32 chip only connect to 2.4 GHz Wi-Fi networks. Most routers provide a 2.4 GHz network by default. Often, it has the same name as the 5 GHz network. Usually, you don't need to change anything.
+- 必须已设置并正常工作 [Bluetooth](/integrations/bluetooth) 集成，除非您使用伴侣（Companion）应用。
+- 该 Wi-Fi 设备支持 Improv via BLE，且尚未连接到 Wi-Fi 网络。
+- 以下之一需在 Wi-Fi 设备的蓝牙范围内。它将您的 Wi-Fi 信息发送到设备：
+  - Home Assistant 服务器的蓝牙适配器。
+  - 支持主动连接的[蓝牙代理](/connectivity/bluetooth/#remote-adapters-bluetooth-proxies)。
+    - Home Assistant 需要与 Wi-Fi 设备建立[连接](/connectivity/bluetooth/#connection)才能发送您的 Wi-Fi 信息。ESPHome 蓝牙代理支持此功能。在 ESP32 设备上，主动连接默认开启。Shelly 和 SMLIGHT 代理仅监听蓝牙设备，因此无法使用。
+  - 您安装了 [Home Assistant 伴侣应用](https://companion.home-assistant.io/)的手机，前提是该应用具有蓝牙访问权限。
+    - 在应用中，前往 {% my integrations title="**Settings** > **Devices & services**" %}。手机发现的 Wi-Fi 设备会显示在**已发现**下，名称为 **Improv via BLE**。
+    - 当您在应用中开始设置时，应用会自行发送 Wi-Fi 信息，即使 Home Assistant 也发现了该设备。
+- 准备好您的 Wi-Fi 网络名称（SSID）和密码。
+  - 大多数搭载 ESP32 芯片的设备只能连接 2.4 GHz Wi-Fi 网络。大多数路由器默认提供 2.4 GHz 网络。通常，它与 5 GHz 网络同名。通常情况下，您无需更改任何设置。
 
 {% include integrations/config_flow.md discovery=true %}
 
-If the device can identify itself, a menu opens first:
+如果设备能够识别自身，会先打开一个菜单：
 
-- To check which device you are setting up, select **Identify device**. The device blinks or beeps. Select **Submit** to return to the menu.
-- To continue, select **Connect device to a Wi-Fi network**.
+- 要确认您正在设置的是哪台设备，请选择**识别设备**。设备会闪烁或发出蜂鸣声。选择**提交**以返回菜单。
+- 要继续，请选择**将设备连接到 Wi-Fi 网络**。
 
 {% configuration_basic %}
 SSID:
-  description: The name of the Wi-Fi network the device should join.
+  description: 设备应加入的 Wi-Fi 网络的名称。
 Password:
-  description: The password of that Wi-Fi network. Leave it empty if the network has no password.
+  description: 该 Wi-Fi 网络的密码。如果网络没有密码，请留空。
 {% endconfiguration_basic %}
 
-If the device asks for authorization, press the authorization button on the device. For details, refer to the manual of the device.
+如果设备要求授权，请按下设备上的授权按钮。详情请参阅设备手册。
 
-After the device has joined your Wi-Fi network, add it to Home Assistant with the integration for that device. For example, for a device that runs ESPHome, **Discovered ESPHome device** opens right away. To add the device, select **Submit**. Other devices show up under **Discovered** with their own integration, or show a link to their setup instructions.
+设备加入您的 Wi-Fi 网络后，请使用该设备对应的集成将其添加到 Home Assistant。例如，对于运行 ESPHome 的设备，会立即打开**已发现的 ESPHome 设备**。要添加该设备，请选择**提交**。其他设备会显示在**已发现**下，并带有它们各自的集成，或显示其设置说明的链接。
 
-## Known limitations
+## 已知限制
 
-- Improv via BLE only sends your Wi-Fi details to the Wi-Fi device.
-  - It doesn't add the Wi-Fi device to Home Assistant, and it doesn't show up in your list of integrations.
-  - You add the Wi-Fi device itself with its own integration, for example, [ESPHome](/integrations/esphome/).
-- Improv via BLE only works for Wi-Fi devices that aren't connected to a Wi-Fi network yet.
-- If Improv via BLE uses a Bluetooth proxy, the proxy must support [active connections](/connectivity/bluetooth/#connection), such as an ESPHome proxy. Shelly and SMLIGHT proxies can't make connections.
+- Improv via BLE 只将您的 Wi-Fi 信息发送到 Wi-Fi 设备。
+  - 它不会将 Wi-Fi 设备添加到 Home Assistant，也不会出现在您的集成列表中。
+  - 您需要使用 Wi-Fi 设备自身的集成来添加它，例如 [ESPHome](/integrations/esphome/)。
+- Improv via BLE 仅适用于尚未连接到 Wi-Fi 网络的 Wi-Fi 设备。
+- 如果 Improv via BLE 使用蓝牙代理，该代理必须支持[主动连接](/connectivity/bluetooth/#connection)，例如 ESPHome 代理。Shelly 和 SMLIGHT 代理无法建立连接。
 
-## Troubleshooting
+## 故障排除
 
-{% details "The Wi-Fi device can't join your Wi-Fi network" %}
+{% details "Wi-Fi 设备无法加入您的 Wi-Fi 网络" %}
 
-### Symptom: "The device could not connect to the Wi-Fi network"
+### 症状：“设备无法连接到 Wi-Fi 网络”
 
-After you enter your Wi-Fi details, the form shows the message "The device could not connect to the Wi-Fi network. Check that the SSID and password are correct and try again."
+输入您的 Wi-Fi 信息后，表单显示消息“设备无法连接到 Wi-Fi 网络。请检查 SSID 和密码是否正确，然后重试。”
 
-#### Description
+#### 描述
 
-The Wi-Fi device received your Wi-Fi details, but it couldn't join your Wi-Fi network with them.
+Wi-Fi 设备收到了您的 Wi-Fi 信息，但无法使用这些信息加入您的 Wi-Fi 网络。
 
-#### Resolution
+#### 解决方法
 
-1. Check that the **SSID** matches the name of your Wi-Fi network exactly, including uppercase and lowercase letters.
-2. Check the **Password**.
-3. Make sure your router provides a 2.4 GHz Wi-Fi network. Most devices with an ESP32 chip only connect to 2.4 GHz Wi-Fi networks.
-4. Make sure the Wi-Fi device is within range of your Wi-Fi network.
-5. Enter your Wi-Fi details again, and select **Submit**.
-
-{% enddetails %}
-
-{% details "The setup stops with a message that the Wi-Fi device is already connected" %}
-
-### Symptom: "The device is either already connected to Wi-Fi, or no longer able to connect to Wi-Fi"
-
-During the setup, it stops with the message "The device is either already connected to Wi-Fi, or no longer able to connect to Wi-Fi. If you want to connect it to another network, try factory resetting it first."
-
-#### Description
-
-The Wi-Fi device no longer accepts Wi-Fi details over Bluetooth. Usually, this is because it's already connected to a Wi-Fi network.
-
-#### Resolution
-
-- If the Wi-Fi device is already on your Wi-Fi network, you don't need Improv via BLE. Add the device with its own integration, for example, [ESPHome](/integrations/esphome/).
-- To connect the Wi-Fi device to a different Wi-Fi network, reset it to its factory settings first. For the steps, refer to the manual of the device. Then, set it up again.
+1. 检查 **SSID** 是否与您的 Wi-Fi 网络名称完全一致，包括大小写字母。
+2. 检查**密码**。
+3. 确保您的路由器提供 2.4 GHz Wi-Fi 网络。大多数搭载 ESP32 芯片的设备只能连接 2.4 GHz Wi-Fi 网络。
+4. 确保 Wi-Fi 设备在您的 Wi-Fi 网络覆盖范围内。
+5. 重新输入您的 Wi-Fi 信息，然后选择**提交**。
 
 {% enddetails %}
 
-{% details "The setup stops with the message Failed to connect" %}
+{% details "设置停止，并显示 Wi-Fi 设备已连接的消息" %}
 
-### Symptom: "Failed to connect"
+### 症状：“设备已连接到 Wi-Fi，或已无法连接到 Wi-Fi”
 
-During the setup, it stops with the message "Failed to connect".
+在设置过程中，停止并显示消息“设备已连接到 Wi-Fi，或已无法连接到 Wi-Fi。如果您想将其连接到其他网络，请先尝试将其恢复出厂设置。”
 
-#### Description
+#### 描述
 
-Home Assistant couldn't make a Bluetooth connection to the Wi-Fi device. To send your Wi-Fi details, Home Assistant needs a connection to the device.
+Wi-Fi 设备不再通过蓝牙接受 Wi-Fi 信息。通常这是因为它已连接到 Wi-Fi 网络。
 
-#### Resolution
+#### 解决方法
 
-- Move the Wi-Fi device closer to your Home Assistant server, or to an ESPHome Bluetooth proxy.
-- If the only Bluetooth proxy within range is a Shelly or SMLIGHT proxy, use another way to send the Wi-Fi details. These proxies can't make connections. For the options, refer to [Prerequisites](#prerequisites).
-- Then, start the setup again.
-
-{% enddetails %}
-
-{% details "A Wi-Fi device keeps showing up under Discovered" %}
-
-### Symptom: The same Improv via BLE device keeps showing up under **Discovered**
-
-A Wi-Fi device keeps showing up under **Discovered** as **Improv via BLE**, also after a restart of Home Assistant, and you don't want to set it up.
-
-#### Description
-
-The Wi-Fi device isn't connected to a Wi-Fi network, so it keeps announcing over Bluetooth that it supports Improv via BLE. For example, it's a spare device, a neighbor's device within Bluetooth range, or a device that lost its Wi-Fi network. As soon as a device is connected to Wi-Fi, it stops showing up under **Discovered** by itself.
-
-#### Resolution
-
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Under **Discovered**, on the card of the Wi-Fi device, select **Ignore**.
-   - Result: Home Assistant no longer shows the device under **Discovered**.
+- 如果 Wi-Fi 设备已在您的 Wi-Fi 网络上，则无需使用 Improv via BLE。请使用设备自身的集成添加它，例如 [ESPHome](/integrations/esphome/)。
+- 要将 Wi-Fi 设备连接到其他 Wi-Fi 网络，请先将其恢复出厂设置。具体步骤请参阅设备手册。然后重新进行设置。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "设置停止，并显示 Failed to connect 消息" %}
 
-There's nothing to remove. Improv via BLE doesn't keep an entry in your list of integrations, because it only sends your Wi-Fi details to the Wi-Fi device.
+### 症状：“Failed to connect”
 
-To remove a Wi-Fi device that you set up with Improv via BLE, remove it from its own integration, for example, [ESPHome](/integrations/esphome/).
+在设置过程中，停止并显示消息“Failed to connect”。
+
+#### 描述
+
+Home Assistant 无法与 Wi-Fi 设备建立蓝牙连接。要发送您的 Wi-Fi 信息，Home Assistant 需要与设备建立连接。
+
+#### 解决方法
+
+- 将 Wi-Fi 设备移近您的 Home Assistant 服务器，或移近 ESPHome 蓝牙代理。
+- 如果范围内唯一的蓝牙代理是 Shelly 或 SMLIGHT 代理，请使用其他方式发送 Wi-Fi 信息。这些代理无法建立连接。有关选项，请参阅[前提条件](#prerequisites)。
+- 然后，重新开始设置。
+
+{% enddetails %}
+
+{% details "Wi-Fi 设备一直显示在已发现下" %}
+
+### 症状：同一台 Improv via BLE 设备一直显示在**已发现**下
+
+一台 Wi-Fi 设备一直显示在**已发现**下，名称为 **Improv via BLE**，即使重启 Home Assistant 后也是如此，而您并不想设置它。
+
+#### 描述
+
+该 Wi-Fi 设备未连接到 Wi-Fi 网络，因此它不断通过蓝牙广播自己支持 Improv via BLE。例如，它可能是一台备用设备、蓝牙范围内邻居的设备，或丢失了 Wi-Fi 网络的设备。一旦设备连接到 Wi-Fi，它就会自行停止显示在**已发现**下。
+
+#### 解决方法
+
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在**已发现**下，在 Wi-Fi 设备的卡片上，选择**忽略**。
+   - 结果：Home Assistant 不再在**已发现**下显示该设备。
+
+{% enddetails %}
+
+## 移除集成
+
+无需移除任何内容。Improv via BLE 不会在您的集成列表中保留条目，因为它只是将您的 Wi-Fi 信息发送到 Wi-Fi 设备。
+
+要移除通过 Improv via BLE 设置的 Wi-Fi 设备，请从其自身的集成中移除它，例如 [ESPHome](/integrations/esphome/)。

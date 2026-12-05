@@ -1,21 +1,21 @@
 ---
-description: Instructions on integrating exchange rates from https://currencylayer.com/ within Home Assistant.
+description: 在 Home Assistant 中集成来自 https://currencylayer.com/ 的汇率的说明。
 ha_release: 0.32
 ha_domain: currencylayer
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Currencylayer** {% term integration %} will show you the current exchange rate from [Currencylayer](https://currencylayer.com/) that provides real-time exchange rates for [170 currencies](https://currencylayer.com/currencies). The free account is limited to only USD as a base currency, allows 250 requests per month and updates daily.
+**Currencylayer** {% term integration %} 会向你显示来自 [Currencylayer](https://currencylayer.com/) 的当前汇率，该服务提供 [170 种货币](https://currencylayer.com/currencies) 的实时汇率。免费账户仅限以 USD 作为基础货币，每月允许 250 次请求，并且每日更新。
 
-## Setup
+## 设置
 
-Obtain your API key from [here](https://currencylayer.com/product).
+从[此处](https://currencylayer.com/product)获取你的 API 密钥。
 
-## Configuration
+## 配置
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此传感器，请将以下行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,16 +31,16 @@ sensor:
 
 {% configuration %}
 api_key:
-  description: "The API Key from [Currencylayer](https://currencylayer.com/)."
+  description: "来自 [Currencylayer](https://currencylayer.com/) 的 API 密钥。"
   required: true
   type: string
 quote:
-  description: The symbol(s) of the quote or target currencies.
+  description: 报价货币或目标货币的符号。
   required: false
   type: [string, list]
   default: Exchange rate
 base:
-  description: The symbol of the base currency.
+  description: 基础货币的符号。
   required: false
   type: string
   default: USD

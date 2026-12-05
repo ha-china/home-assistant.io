@@ -1,48 +1,48 @@
 ---
-title: "Dump HAP config"
+title: "转储 HAP 配置"
 action: homematicip_cloud.dump_hap_config
 domain: homematicip_cloud
-description: "Dumps the configuration of the Homematic IP access point(s)."
+description: "转储 Homematic IP 接入点的配置。"
 related_actions:
   - homematicip_cloud.set_active_climate_profile
   - homematicip_cloud.set_home_cooling_mode
 ---
 
-The **HomematicIP Cloud: Dump HAP config** action writes the configuration of your Homematic IP access points to a file. This can be helpful when you need the raw configuration for troubleshooting or development.
+**HomematicIP Cloud：转储 HAP 配置** 动作会将你的 Homematic IP 接入点的配置写入文件。当你需要原始配置进行故障排查或开发时，这会很有帮助。
 
-This action is only available to Home Assistant administrators.
+此动作仅对 Home Assistant 管理员可用。
 
 {% include actions/ui_header.md %}
 
-To dump the access point configuration from an automation or a script:
+要通过自动化或脚本转储接入点配置：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **HomematicIP Cloud: Dump HAP config**.
-6. Optionally, set the **Config output path**, **Config output file prefix**, and whether to **Anonymize** the configuration.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **HomematicIP Cloud：转储 HAP 配置**。
+6. 可选：设置 **配置输出路径**、**配置输出文件前缀**，以及是否 **匿名化** 配置。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Config output path:
-  description: The path where the configuration is stored. Defaults to your Home Assistant configuration directory.
+  description: 存储配置的路径。默认为你的 Home Assistant 配置目录。
   required: false
 Config output file prefix:
-  description: The name of the configuration file. The Serialized Global Trade Item Number (SGTIN) of the access point is always appended.
+  description: 配置文件的名称。接入点的序列化全球贸易项目编号（Serialized Global Trade Item Number，SGTIN）始终会附加在末尾。
   required: false
 Anonymize:
-  description: Turn on to anonymize the configuration.
+  description: 开启以匿名化配置。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematicip_cloud.dump_hap_config`. A basic example looks like this:
+在 YAML 中，将此动作称为 `homematicip_cloud.dump_hap_config`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,35 +52,33 @@ action: |
     anonymize: true
 {% endexample %}
 
-This dumps an anonymized configuration to your Home Assistant configuration directory.
+这会将匿名化的配置转储到你的 Home Assistant 配置目录。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_output_path:
   description: >
-    The path where the configuration is stored. Defaults to your Home Assistant
-    configuration directory.
+    存储配置的路径。默认为你的 Home Assistant 配置目录。
   required: false
   type: string
 config_output_file_prefix:
   description: >
-    The name of the configuration file. The Serialized Global Trade Item Number (SGTIN) of the access point is always
-    appended.
+    配置文件的名称。接入点的序列化全球贸易项目编号（Serialized Global Trade Item Number，SGTIN）始终会附加在末尾。
   required: false
   default: hmip-config
   type: string
 anonymize:
   description: >
-    Turn on to anonymize the configuration.
+    开启以匿名化配置。
   required: false
   default: true
   type: boolean
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- If you want to share the configuration for troubleshooting, prefer the **Download diagnostics** option on the integration page, which anonymizes sensitive information for you.
+- 如果你想分享配置以便进行故障排查，优先使用集成页面上的 **下载诊断信息** 选项，它会为你匿名化敏感信息。
 
 {% include actions/try_it.md %}
 

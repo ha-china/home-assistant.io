@@ -1,36 +1,36 @@
 ---
-title: "Restore"
+title: "恢复"
 action: snapcast.restore
 domain: snapcast
-description: "Restores a previously taken snapshot of one or more Snapcast speakers."
+description: "恢复之前为一个或多个 Snapcast 扬声器拍摄的快照。"
 related_actions:
   - snapcast.snapshot
   - snapcast.set_latency
 ---
 
-The **Snapcast: Restore** action returns one or more Snapcast speakers to the playback state you saved earlier with [Snapshot](/actions/snapcast.snapshot/).
+**Snapcast: Restore** 动作会将一个或多个 Snapcast 扬声器恢复到您之前通过[快照（Snapshot）](/actions/snapcast.snapshot/)保存的播放状态。
 
-This pair is handy when you want to interrupt playback for a doorbell or a notification sound and then pick up right where you left off.
+当您想为门铃或通知音中断播放，然后从上次中断的地方继续时，这一对动作非常实用。
 
 {% include actions/ui_header.md %}
 
-To restore a snapshot from an automation or a script:
+要从自动化或脚本中恢复快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Snapcast speakers you want to restore.
-6. From the actions shown for that target, under **Snapcast**, select **Restore**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要恢复的 Snapcast 扬声器。
+6. 在该目标显示的动作中，在 **Snapcast** 下，选择 **Restore**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options in the UI.
+此动作在界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `snapcast.restore`. A basic example looks like this:
+在 YAML 中，此动作写作 `snapcast.restore`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -39,11 +39,11 @@ action: |
     entity_id: media_player.snapcast_living_room
 {% endexample %}
 
-This returns the selected speaker to its saved playback state.
+这会将所选扬声器恢复到其保存的播放状态。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/targets.md domain="media_player" %}
 
@@ -51,8 +51,8 @@ This action has no additional options in YAML.
 
 {% include actions/stuck.md %}
 
-## Good to know
+## 谨记
 
-- A [Snapshot](/actions/snapcast.snapshot/) must already be taken for the same speaker. See the snapshot page for a full doorbell example.
+- 必须已为同一扬声器拍摄过[快照（Snapshot）](/actions/snapcast.snapshot/)。完整的门铃示例请参见快照页面。
 
 {% include actions/related.md %}

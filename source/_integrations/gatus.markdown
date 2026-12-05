@@ -1,88 +1,88 @@
 ---
-description: Instructions on how to integrate Gatus with Home Assistant.
+description: 将 Gatus 与 Home Assistant 集成的说明。
 ha_release: 2026.8
 ha_domain: gatus
 ---
 
-The **Gatus** {% term integration %} connects Home Assistant with your [Gatus](https://gatus.io) monitoring instance. Gatus is a developer-oriented health dashboard that lets you monitor your services using HTTP, ICMP, TCP, and DNS queries, and evaluate results based on conditions like status codes, response times, certificate expiration, and response bodies.
+**Gatus** {% term integration %} 将 Home Assistant 与您的 [Gatus](https://gatus.io) 监控实例连接起来。Gatus 是一个面向开发者的健康仪表盘，可让您使用 HTTP、ICMP、TCP 和 DNS 查询来监控您的服务，并根据状态码、响应时间、证书过期时间和响应内容等条件评估结果。
 
-## Use cases
+## 使用场景
 
-- Display the live status of your self-hosted services on a Home Assistant dashboard.
-- Trigger automations or send notifications when a monitored service goes down or comes back up.
-- Combine endpoint status with other Home Assistant entities to coordinate responses to outages, such as switching to a backup service or alerting specific people.
+- 在 Home Assistant 仪表盘上显示自托管服务的实时状态。
+- 当被监控的服务宕机或恢复时触发自动化或发送通知。
+- 将端点状态与其他 Home Assistant 实体结合，以协调对故障的响应，例如切换到备用服务或通知特定人员。
 
-## Supported devices
+## 支持的设备
 
-The integration creates a device for each endpoint configured in your Gatus instance under the Gatus service. When endpoints are added or removed in Gatus, the integration dynamically creates or removes the corresponding devices and entities during periodic polling updates.
+该集成会在 Gatus 服务下为您的 Gatus 实例中配置的每个端点创建一个设备。当在 Gatus 中添加或删除端点时，该集成会在定期轮询更新期间动态创建或删除相应的设备和实体。
 
-## Prerequisites
+## 前提条件
 
-You need the base URL of your Gatus instance, for example `http://gatus.local:8080` or `https://status.example.com`.
+您需要 Gatus 实例的基础 URL，例如 `http://gatus.local:8080` 或 `https://status.example.com`。
 
-If your Gatus instance requires authentication, you will also need one of the following:
+如果您的 Gatus 实例需要身份验证，您还需要以下之一：
 
-- A username and password for HTTP Basic Authentication.
-- An API key (API token or Bearer token).
+- 用于 HTTP 基本身份验证（HTTP Basic Authentication）的用户名和密码。
+- API 密钥（API 令牌或 Bearer 令牌）。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 URL:
-  description: "The full base URL of your Gatus status page instance, including the protocol and port. For example: `http://gatus.local:8080` or `https://status.example.com`."
+  description: "您的 Gatus 状态页实例的完整基础 URL，包括协议和端口。例如：`http://gatus.local:8080` 或 `https://status.example.com`。"
 Username:
-  description: "Optional username for HTTP Basic Authentication."
+  description: "用于 HTTP 基本身份验证的可选用户名。"
 Password:
-  description: "Optional password for HTTP Basic Authentication."
+  description: "用于 HTTP 基本身份验证的可选密码。"
 API key:
-  description: "Optional API key (API token or Bearer token) for authentication."
+  description: "用于身份验证的可选 API 密钥（API 令牌或 Bearer 令牌）。"
 {% endconfiguration_basic %}
 
-### Supported versions
+### 支持的版本
 
-This integration supports **Gatus version 5.x.x or higher**.
+此集成支持 **Gatus 5.x.x 或更高版本**。
 
-## Supported functionality
+## 支持的功能
 
-The **Gatus** {% term integration %} provides the following entities.
+**Gatus** {% term integration %} 提供以下实体。
 
-### Binary sensors
+### 二进制传感器
 
-For each endpoint configured in Gatus, the integration creates the following binary sensor:
+对于在 Gatus 中配置的每个端点，该集成会创建以下二进制传感器：
 
-- **Connectivity**: Reports `on` (connected) when the most recent check for that endpoint succeeded, and `off` (disconnected) when it failed.
+- **连接性**：当该端点最近一次检查成功时报告 `on`（已连接），失败时报告 `off`（已断开）。
 
-### Sensors
+### 传感器
 
-For each endpoint configured in Gatus, the integration creates the following sensors:
+对于在 Gatus 中配置的每个端点，该集成会创建以下传感器：
 
-- **Response time**: Reports the check latency in milliseconds (ms) of the most recent health check.
-- **Status code**: Reports the numeric status code of the most recent health check. For HTTP endpoints, this is the HTTP status code.
-- **Last event**: Reports the most recent event type (`start`, `healthy`, `unhealthy`, or `resolved`).
-- **Certificate expiration**: Reports the timestamp when the SSL/TLS certificate expires. Only created for endpoints with certificate monitoring enabled.
-- **DNS response code**: Reports the DNS query response code (such as `no_error`, `format_error`, `server_failure`, `non_existent_domain`, `not_implemented`, `refused`). Only created for endpoints with DNS monitoring enabled.
+- **响应时间**：报告最近一次健康检查的延迟（毫秒，ms）。
+- **状态码**：报告最近一次健康检查的数字状态码。对于 HTTP 端点，这是 HTTP 状态码。
+- **最近事件**：报告最近的事件类型（`start`、`healthy`、`unhealthy` 或 `resolved`）。
+- **证书过期时间**：报告 SSL/TLS 证书过期的时间戳。仅为启用了证书监控的端点创建。
+- **DNS 响应码**：报告 DNS 查询响应码（例如 `no_error`、`format_error`、`server_failure`、`non_existent_domain`、`not_implemented`、`refused`）。仅为启用了 DNS 监控的端点创建。
 
-## Gatus automation examples
+## Gatus 自动化示例
 
-Here are a few ideas to get you started.
+以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Send a notification when a service goes down
+### 服务宕机时发送通知
 
-Get notified the moment one of your monitored endpoints fails its health check.
+当您监控的某个端点健康检查失败时，立即收到通知。
 
-To create this automation in the UI:
+要在 UI 中创建此自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create a new automation.
-2. Add a **State changed** trigger.
-3. In **Entity**, select the Gatus binary sensor for the endpoint you want to monitor.
-4. In **To**, enter `off`.
-5. Add the **Send a notification message** action.
-6. In **Target**, select the notification entity for your device, for example **My Phone** (`notify.my_phone`).
-7. In **Message**, enter `Service {{ trigger.to_state.name }} is down!`.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并创建一个新的自动化。
+2. 添加一个**状态改变**触发器。
+3. 在**实体**中，选择您要监控的端点对应的 Gatus 二进制传感器。
+4. 在**到**中，输入 `off`。
+5. 添加**发送通知消息**动作。
+6. 在**目标**中，选择您设备的通知实体，例如 **My Phone**（`notify.my_phone`）。
+7. 在**消息**中，输入 `Service {{ trigger.to_state.name }} is down!`。
 
-{% details "Example YAML configuration" %}
+{% details "YAML 配置示例" %}
 
 {% example %}
 automation: |
@@ -101,23 +101,23 @@ automation: |
 
 {% enddetails %}
 
-### Send a notification when a service recovers
+### 服务恢复时发送通知
 
-Get notified when a previously failing endpoint comes back online.
+当之前失败的端点恢复在线时收到通知。
 
-To create this automation in the UI:
+要在 UI 中创建此自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and create a new automation.
-2. Add a **State changed** trigger.
-3. In **Entity**, select the Gatus binary sensor for the endpoint you want to monitor.
-4. In **From**, enter `off`.
-5. In **To**, enter `on`.
-6. Add the **Send a notification message** action.
-7. In **Target**, select the notification entity for your device, for example **My Phone** (`notify.my_phone`).
-8. In **Message**, enter `Service {{ trigger.to_state.name }} is back online.`.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并创建一个新的自动化。
+2. 添加一个**状态改变**触发器。
+3. 在**实体**中，选择您要监控的端点对应的 Gatus 二进制传感器。
+4. 在**从**中，输入 `off`。
+5. 在**到**中，输入 `on`。
+6. 添加**发送通知消息**动作。
+7. 在**目标**中，选择您设备的通知实体，例如 **My Phone**（`notify.my_phone`）。
+8. 在**消息**中，输入 `Service {{ trigger.to_state.name }} is back online.`。
 
 
-{% details "Example YAML configuration" %}
+{% details "YAML 配置示例" %}
 
 {% example %}
 automation: |
@@ -137,73 +137,73 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} your Gatus instance every 30 seconds.
+该集成每 30 秒{% term polling polls 轮询 %}一次您的 Gatus 实例。
 
-### Defining a custom polling interval
+### 定义自定义轮询间隔
 
 {% include common-tasks/define_custom_polling.md %}
 
-## Reconfiguration
+## 重新配置
 
-If you need to update the connection details (URL or credentials) of your Gatus instance, you can reconfigure the integration:
+如果您需要更新 Gatus 实例的连接详情（URL 或凭据），可以重新配置该集成：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Gatus** integration card.
-3. Select the three dots menu {% icon "mdi:dots-vertical" %}, and then select **Reconfigure**.
-4. Update the URL or credentials of your Gatus instance.
-5. Select **Submit**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}。
+2. 选择 **Gatus** 集成卡片。
+3. 选择三点菜单 {% icon "mdi:dots-vertical" %}，然后选择**重新配置**。
+4. 更新您的 Gatus 实例的 URL 或凭据。
+5. 选择**提交**。
 
-### Reauthentication
+### 重新身份验证
 
-If the credentials for your Gatus instance become invalid, Home Assistant prompts you to re-authenticate:
+如果您的 Gatus 实例的凭据失效，Home Assistant 会提示您重新进行身份验证：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select **Reconfigure** on the notification or Gatus integration card.
-3. Enter the updated username/password or API key.
-4. Select **Submit**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}。
+2. 在通知或 Gatus 集成卡片上选择**重新配置**。
+3. 输入更新后的用户名/密码或 API 密钥。
+4. 选择**提交**。
 
-## Known limitations
+## 已知限制
 
-- The integration shows the result of the most recent health check. Historical results stored by Gatus are not available as entities.
+- 该集成显示最近一次健康检查的结果。Gatus 存储的历史结果无法作为实体使用。
 
-## Troubleshooting
+## 故障排除
 
-### Can't set up the integration
+### 无法设置集成
 
-#### Symptom: "Unable to connect"
+#### 症状："无法连接"
 
-The setup form shows an error saying it cannot connect to your Gatus instance.
+设置表单显示错误，提示无法连接到您的 Gatus 实例。
 
-#### Resolution
+#### 解决方法
 
-1. Confirm your Gatus instance is running and reachable from your Home Assistant host.
-2. Check that the URL you entered is correct and includes the protocol and port, for example `http://gatus.local:8080`.
-3. If Gatus is behind a reverse proxy or uses HTTPS, make sure the certificate is valid and the URL matches exactly.
-4. Check your firewall rules to confirm Home Assistant is allowed to reach the Gatus host on the configured port.
+1. 确认您的 Gatus 实例正在运行，并且可以从您的 Home Assistant 主机访问。
+2. 检查您输入的 URL 是否正确，并包含协议和端口，例如 `http://gatus.local:8080`。
+3. 如果 Gatus 位于反向代理之后或使用 HTTPS，请确保证书有效且 URL 完全匹配。
+4. 检查您的防火墙规则，确认允许 Home Assistant 在配置的端口上访问 Gatus 主机。
 
-#### Symptom: "Invalid authentication"
+#### 症状："身份验证无效"
 
-The setup form shows an error saying authentication failed.
+设置表单显示错误，提示身份验证失败。
 
-#### Resolution
+#### 解决方法
 
-1. If using HTTP Basic Authentication, verify that the username and password are correct.
-2. If using an API key, verify that the key is valid and not expired.
+1. 如果使用 HTTP 基本身份验证，请验证用户名和密码是否正确。
+2. 如果使用 API 密钥，请验证密钥是否有效且未过期。
 
-### Entities are unavailable
+### 实体不可用
 
-If entities become unavailable after setup, Home Assistant could not reach your Gatus instance during the last data refresh. Check your network connection and confirm the Gatus instance is still running. Entities will recover automatically once the connection is restored.
+如果实体在设置后变为不可用，说明 Home Assistant 在上次数据刷新期间无法访问您的 Gatus 实例。请检查您的网络连接，并确认 Gatus 实例仍在运行。一旦连接恢复，实体会自动恢复。
 
-## Diagnostics
+## 诊断
 
-The Gatus integration supports [diagnostic data collection](/docs/configuration/troubleshooting/#download-diagnostics) to help troubleshoot issues. If you're experiencing problems with the integration, you can download diagnostic information to include when reporting issues.
+Gatus 集成支持[诊断数据收集](/docs/configuration/troubleshooting/#download-diagnostics)，以帮助排查问题。如果您在使用该集成时遇到问题，可以下载诊断信息，在报告问题时一并附上。
 
-The diagnostic data contains the status of all Gatus endpoints monitored by the integration. It does not include authentication credentials or sensitive connection parameters.
+诊断数据包含该集成监控的所有 Gatus 端点的状态。它不包含身份验证凭据或敏感的连接参数。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

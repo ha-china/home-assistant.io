@@ -1,38 +1,34 @@
 ## Copied on June 21, 2024 from allenporter: https://raw.githubusercontent.com/allenporter/home-assistant-config/f35038615cf022b989f65a640ff342195dddae5d/config/blueprints/automation/allenporter/notify_agent_agenda.yaml
 blueprint:
-  name: Conversation agent Agenda Notification
+  name: 对话代理日程通知
   description:
-    Conversation agent generates a notification based on the upcoming calendar
-    agenda, location, and weather information.
+    对话代理根据即将到来的日历日程、位置和天气信息生成通知。
   domain: automation
   input:
     notify_time:
-      name: Notification time
-      description: Time the automation is triggered to send the notification.
+      name: 通知时间
+      description: 触发自动化以发送通知的时间。
       selector:
         time: {}
       default: 07:00:00
     notify_service:
-      name: Notify service name
+      name: 通知服务名称
       description:
-        The name of the notify service where the notification should be
-        sent.
+        应将通知发送到的通知服务的名称。
       selector:
         text: {}
       default: notify.notify
     notify_target:
-      name: Notify target
-      description: The target of the notify service.
+      name: 通知目标
+      description: 通知服务的目标。
       selector:
         text: {}
       default:
     notify_entity:
-      name: Notify entity
+      name: 通知实体
       description:
-        The notify entity to send the notification to, for example a Telegram
-        bot chat. When set, the notification is sent with the
-        notify.send_message action, and the notify service name and target are
-        not used.
+        用于发送通知的 notify 实体，例如 Telegram 机器人聊天。设置后，通知将通过
+        notify.send_message 动作发送，且通知服务名称和目标将不再使用。
       selector:
         entity:
           multiple: false
@@ -41,8 +37,8 @@ blueprint:
                 - notify
       default: ""
     calendar_entity:
-      name: Calendar
-      description: The calendar entity to use for finding upcoming calendar events.
+      name: 日历
+      description: 用于查找即将到来的日历事件的日历实体。
       selector:
         entity:
           multiple: false
@@ -50,15 +46,15 @@ blueprint:
             - domain:
                 - calendar
     calendar_duration:
-      name: Calendar Event duration
-      description: How many hours ahead to look for upcoming calendar events.
+      name: 日历事件时长
+      description: 向前查找即将到来的日历事件的小时数。
       selector:
         duration:
       default:
         hours: 18
     weather_entity:
-      name: Weather Entity
-      description: The weather entity to use for upcoming weather forecast.
+      name: 天气实体
+      description: 用于获取即将到来的天气预报的天气实体。
       selector:
         entity:
           multiple: false
@@ -66,10 +62,9 @@ blueprint:
             - domain:
                 - weather
     zone_entity:
-      name: Home Zone Entity
+      name: 家庭区域实体
       description:
-        The zone entity to use to determine approximate location for understanding
-        typical weather.
+        用于确定大致位置以了解典型天气的区域实体。
       selector:
         entity:
           multiple: false
@@ -77,26 +72,25 @@ blueprint:
             - domain:
                 - zone
     conversation_agent:
-      name: Conversation Agent
+      name: 对话代理
       selector:
         conversation_agent:
     prompt:
-      name: Conversation Agent Prompt
+      name: 对话代理提示词
       selector:
         text:
           multiline: true
           type: text
       default: |-
-        Please generate text for a notification that will be sent to the users
-        smartphone with helpful information.
+        请为一条将发送到用户智能手机的通知生成文本，其中包含有用的信息。
 
-        You are a helpful personal agent that generates text for the user:
-        - Your answers are helpful, friendly, warm, insightful.
-        - Your answers are not technical, and do not include Home Assistant internal details such as entities in responses.
-        - Your messages help the user prepare for their day, for example:
-          - Making note of unusual weather for the location and time of year (but not mundane details like "0% chance of precipitation")
-          - How much time remaining until their first meeting
-          - Anything that may be special or unique, such as celebrating a birthday
+        你是一个乐于助人的个人代理，为用户生成文本：
+        - 你的回答要有帮助、友好、温暖、有洞察力。
+        - 你的回答不要涉及技术细节，也不要在回复中包含 Home Assistant 的内部细节（如实体）。
+        - 你的消息要帮助用户为一天做好准备，例如：
+          - 注意该地点和季节中不寻常的天气（但不要提及“降水概率 0%”这类平淡的细节）
+          - 距离他们第一个会议还有多少时间
+          - 任何特别或独特的事情，例如庆祝生日
 
 trigger:
   platform: time
@@ -110,7 +104,7 @@ action:
       calendar_duration: !input calendar_duration
       prompt: !input prompt
       notify_entity: !input notify_entity
-  - alias: Fetch Weather Forecast
+  - alias: 获取天气预报
     action: weather.get_forecasts
     data:
       type: hourly
@@ -121,14 +115,14 @@ action:
   - variables:
       forecast_entity: "{{ daily_forecast[weather_entity] }}"
       forecast: "{{ forecast_entity.forecast[0] }}"
-  - alias: Fetch Calendar Agenda
+  - alias: 获取日历日程
     action: calendar.get_events
     data:
       duration: !input calendar_duration
     target:
       entity_id: !input calendar_entity
     response_variable: events_response
-  - alias: "Conversation Agent Notification Text"
+  - alias: "对话代理通知文本"
     action: conversation.process
     data:
       text: |-
@@ -158,7 +152,7 @@ action:
         {{ prompt }}
       agent_id: !input conversation_agent
     response_variable: agent
-  - alias: "Send notification"
+  - alias: "发送通知"
     if:
       - condition: template
         value_template: "{{ notify_entity != '' }}"

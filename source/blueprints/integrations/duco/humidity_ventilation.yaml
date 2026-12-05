@@ -1,10 +1,10 @@
 blueprint:
-  name: Boost Duco ventilation based on humidity
-  description: Boost a Duco fan when humidity is high and return it to automatic mode when humidity drops again.
+  name: 根据湿度提升 Duco 通风
+  description: 当湿度过高时提升 Duco 风扇转速，并在湿度下降后恢复自动模式。
   domain: automation
   input:
     humidity_sensor:
-      name: Humidity sensor
+      name: 湿度传感器
       selector:
         entity:
           filter:
@@ -12,14 +12,14 @@ blueprint:
               domain: sensor
               device_class: humidity
     fan:
-      name: Duco fan
+      name: Duco 风扇
       selector:
         entity:
           filter:
             - integration: duco
               domain: fan
     high_threshold:
-      name: High humidity threshold
+      name: 高湿度阈值
       default: 70
       selector:
         number:
@@ -28,7 +28,7 @@ blueprint:
           step: 1
           unit_of_measurement: "%"
     low_threshold:
-      name: Low humidity threshold
+      name: 低湿度阈值
       default: 60
       selector:
         number:
@@ -37,7 +37,7 @@ blueprint:
           step: 1
           unit_of_measurement: "%"
     boost_percentage:
-      name: Boost fan percentage
+      name: 提升风扇百分比
       default: 66
       selector:
         number:

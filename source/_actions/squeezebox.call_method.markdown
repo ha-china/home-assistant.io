@@ -1,41 +1,41 @@
 ---
-title: Call method
+title: 调用方法
 action: squeezebox.call_method
 domain: squeezebox
-description: "Call a custom Squeezebox JSON-RPC API command on a Lyrion Music Server."
+description: "在 Lyrion Music Server 上调用自定义的 Squeezebox JSON-RPC API 命令。"
 related_actions:
   - squeezebox.call_query
 ---
 
-Use this action to call a custom command on the Squeezebox JSON-RPC API. This lets you reach Squeezebox features that do not have their own action in Home Assistant, so you can wire almost any Squeezebox command into an automation or script.
+使用此动作在 Squeezebox JSON-RPC API 上调用自定义命令。这使您能够使用 Home Assistant 中没有专属动作的 Squeezebox 功能，从而将几乎任何 Squeezebox 命令接入自动化或脚本。
 
-You can find the available commands in the API documentation at `http://HOST:PORT/html/docs/cli-api.html?player=`, where `HOST` and `PORT` are the host name and port of your Lyrion Music Server.
+您可以在 API 文档中找到可用命令，地址为 `http://HOST:PORT/html/docs/cli-api.html?player=`，其中 `HOST` 和 `PORT` 是您的 Lyrion Music Server 的主机名和端口。
 
 {% include actions/ui_header.md %}
 
-To call a method from an automation or a script:
+要从自动化或脚本中调用方法：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Squeezebox players you want to run the command on.
-6. From the actions shown for that target, under **Squeezebox (Lyrion Music Server)**, select **Call method**.
-7. Fill in the options you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您要在其上运行命令的 Squeezebox 播放器。
+6. 在该目标显示的动作中，在 **Squeezebox (Lyrion Music Server)** 下，选择 **Call method**。
+7. 填写您想要使用的选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Command:
-  description: The command to pass to the Lyrion Music Server (`p0` in the CLI documentation).
+  description: 要传递给 Lyrion Music Server 的命令（CLI 文档中的 `p0`）。
 Parameters:
-  description: A list of additional parameters to pass to the Lyrion Music Server (`p1` to `pN` in the CLI documentation).
+  description: 要传递给 Lyrion Music Server 的附加参数列表（CLI 文档中的 `p1` 到 `pN`）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `squeezebox.call_method`. A basic example looks like this:
+在 YAML 中，此动作写作 `squeezebox.call_method`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,25 +48,25 @@ action: |
       - muting
 {% endexample %}
 
-This toggles the muting state of the player by calling the `mixer` command with the `muting` parameter.
+这会通过调用带有 `muting` 参数的 `mixer` 命令来切换播放器的静音状态。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 command:
-  description: The command to pass to the Lyrion Music Server (`p0` in the CLI documentation).
+  description: 要传递给 Lyrion Music Server 的命令（CLI 文档中的 `p0`）。
   required: true
   type: string
 parameters:
-  description: A list of additional parameters to pass to the Lyrion Music Server (`p1` to `pN` in the CLI documentation).
+  description: 要传递给 Lyrion Music Server 的附加参数列表（CLI 文档中的 `p1` 到 `pN`）。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- In the visual editor, each parameter must be preceded by a hyphen and a space so it populates the list correctly.
-- When a parameter is an increment or decrement, put the value in quotes. For example, to raise the volume by five percent, use the `mixer` command with the parameters `volume` and `"+5"`.
+- 在可视化编辑器中，每个参数前必须加上一个连字符和一个空格，以便正确填充列表。
+- 当参数是增量或减量时，请将值放在引号中。例如，要将音量提高百分之五，请使用带有 `volume` 和 `"+5"` 参数的 `mixer` 命令。
 
 {% include actions/targets.md domain="media_player" %}
 

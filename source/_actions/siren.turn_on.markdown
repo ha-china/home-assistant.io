@@ -1,45 +1,45 @@
 ---
-title: "Turn on siren"
+title: "打开警报器"
 action: siren.turn_on
 domain: siren
-description: "Turns on a siren."
+description: "打开警报器。"
 related_actions:
   - siren.turn_off
   - siren.toggle
 ---
 
-Use this action to turn on a siren or chime, for example to sound an alarm when a door opens while you are away.
+使用此动作打开警报器或门铃，例如在您外出时门被打开时发出警报。
 
 {% include actions/ui_header.md %}
 
-To turn on a siren from an automation or a script:
+要从自动化或脚本中打开警报器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the siren you want to turn on.
-6. From the actions shown for that target, select **Turn on siren**.
-7. Optionally, set a tone, volume, or duration if your siren supports them.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要打开的警报器。
+6. 在该目标显示的动作中，选择 **打开警报器**。
+7. 可选：如果您的警报器支持，可以设置音调、音量或持续时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Tone:
-  description: The tone to emit. Your siren must support tones, and you can use either the key or the value from its list of available tones.
+  description: 要发出的音调。您的警报器必须支持音调，您可以使用其可用音调列表中的键或值。
   required: false
 Volume:
-  description: The volume to play at, from 0 (inaudible) to 1 (maximum). Your siren must support setting the volume.
+  description: 播放的音量，从 0（不可闻）到 1（最大）。您的警报器必须支持设置音量。
   required: false
 Duration:
-  description: The number of seconds the sound is played. Your siren must support setting a duration.
+  description: 声音播放的秒数。您的警报器必须支持设置持续时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `siren.turn_on`. A basic example looks like this:
+在 YAML 中，此动作引用为 `siren.turn_on`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,48 +48,48 @@ action: |
     entity_id: siren.entry
 {% endexample %}
 
-This turns on `siren.entry`.
+这会打开 `siren.entry`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 tone:
-  description: The tone to emit. Your siren must support tones, and you can use either the key or the value from its list of available tones.
+  description: 要发出的音调。您的警报器必须支持音调，您可以使用其可用音调列表中的键或值。
   required: false
   type: string
 volume_level:
-  description: The volume to play at, from 0 (inaudible) to 1 (maximum). Your siren must support setting the volume.
+  description: 播放的音量，从 0（不可闻）到 1（最大）。您的警报器必须支持设置音量。
   required: false
   type: float
 duration:
-  description: The number of seconds the sound is played. Your siren must support setting a duration.
+  description: 声音播放的秒数。您的警报器必须支持设置持续时间。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with sirens that support being turned on.
-- The tone, volume, and duration options only work if your siren supports them. Check the documentation of the integration that provides the siren.
+- 此动作仅适用于支持被打开的警报器。
+- 音调、音量和持续时间选项仅在您的警报器支持时才有效。请查阅提供该警报器的集成（integration）的文档。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: sound the siren when a door opens while away
+### 自动化：外出时门打开时鸣响警报器
 
-Turn on a siren when a door opens and nobody is home.
+当门打开且家中无人时打开警报器。
 
-- **Trigger**: State changed: Front door opens
-- **Condition**: State
-  - **Entity**: Home zone
-  - **State**: 0
-- **Action**: Turn on siren
-  - **Target**: Entry siren
+- **触发器**：状态改变：前门打开
+- **条件**：状态
+  - **实体**：Home 地理位置区域（zone）
+  - **状态**：0
+- **动作**：打开警报器
+  - **目标**：入口警报器
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

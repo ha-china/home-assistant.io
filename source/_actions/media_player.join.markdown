@@ -1,37 +1,37 @@
 ---
-title: "Join media players"
+title: "组合媒体播放器"
 action: media_player.join
 domain: media_player
-description: "Groups media players together for synchronous playback."
+description: "将媒体播放器组合在一起以实现同步播放。"
 related_actions:
   - media_player.unjoin
 ---
 
-Use this action to group media players together for synchronous playback. This only works on supported multiroom audio systems.
+使用此操作将媒体播放器组合在一起以实现同步播放。这仅适用于受支持的多房间音频系统。
 
 {% include actions/ui_header.md %}
 
-To join media players from an automation or a script:
+要在自动化或脚本中组合媒体播放器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player that plays the audio the others should follow.
-6. From the actions shown for that target, select **Join media players**.
-7. Set the **Group members** that should play in sync with the target.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择播放音频、其他播放器应跟随的媒体播放器。
+6. 在该目标显示的动作中，选择 **组合媒体播放器**。
+7. 设置应与目标同步播放的 **组成员**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Group members:
-  description: The media players that should play in sync with the target media player.
+  description: 应与目标媒体播放器同步播放的媒体播放器。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_player.join`. The target plays the audio, and the group members follow it:
+在 YAML 中，此操作写作 `media_player.join`。目标播放音频，组成员跟随它：
 
 {% example %}
 action: |
@@ -44,37 +44,37 @@ action: |
       - media_player.bedroom
 {% endexample %}
 
-This syncs the kitchen and bedroom speakers with the living room speaker.
+这会将厨房和卧室的音箱与客厅音箱同步。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 group_members:
-  description: The media players that should play in sync with the target media player.
+  description: 应与目标媒体播放器同步播放的媒体播放器。
   required: true
   type: list
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works on multiroom audio systems that support player groups. To remove a player from a group, use [Unjoin media player](/actions/media_player.unjoin/).
+- 此操作仅适用于支持播放器分组的多房间音频系统。要将播放器从分组中移除，请使用[取消组合媒体播放器](/actions/media_player.unjoin/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: group the speakers for a party
+### 自动化：为聚会组合音箱
 
-Sync several speakers when a trigger fires, for example to play the same music throughout the house.
+当触发器触发时同步多个音箱，例如在整个房屋中播放相同的音乐。
 
-- **Trigger**: State changed
-  - **Entity**: Party mode helper
-  - **To**: On
-- **Action**: Join media players
-  - **Target**: Living room speaker
-  - **Group members**: Kitchen speaker, Bedroom speaker
+- **触发器**：状态改变
+  - **实体**：聚会模式辅助元素
+  - **到**：开启
+- **动作**：组合媒体播放器
+  - **目标**：客厅音箱
+  - **组成员**：厨房音箱、卧室音箱
 
 {% details "Show example YAML" %}
 

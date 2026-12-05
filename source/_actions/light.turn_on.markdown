@@ -1,93 +1,93 @@
 ---
-title: "Turn on light"
+title: "打开灯光"
 action: light.turn_on
 domain: light
-description: "Turn a light on. Optionally set brightness, color, color temperature, an effect, or a transition."
+description: "打开灯光。可选择设置亮度、颜色、色温、效果或过渡时间。"
 since: "0.7"
 related_actions:
   - light.turn_off
   - light.toggle
 ---
 
-The **Turn on light** action turns a light on. You can simply switch it on, or go further and set the brightness, color, color temperature, or an effect at the same time.
+**打开灯光** 动作会打开灯光。你可以直接将其打开，也可以进一步同时设置亮度、颜色、色温或效果。
 
-This action works with any light {% term entity %} in Home Assistant, whether it's a single bulb, a group of lights, or a smart fixture. If the light is already on, calling the action updates its attributes (such as brightness or color) without flashing off first.
+此动作适用于 Home Assistant 中的任何灯光{% term entity %}，无论是单个灯泡、一组灯光还是智能灯具。如果灯光已经打开，调用该动作会在不先闪烁关闭的情况下更新其属性（例如亮度或颜色）。
 
 {% include actions/ui_header.md %}
 
-To turn a light on from an automation or a script:
+要从自动化或脚本中打开灯光：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Turn on light**.
-6. Under **Targets**, choose what you want to turn on:
-    - To turn on a specific light, select the entity.
-    - To turn on every light in a room, select an area.
-    - To turn on every light on a floor, select a floor.
-    - To turn on lights sharing a tag, select a label.
-7. _Optional_: set **Transition**, **Color**, **Color temperature**, **Brightness**, **Brightness step**, or **Effect**.
-   - Some options only show up if the selected light supports them.
-8. _Optional_: for other color formats, an exact brightness value, white mode, a profile, or a flash, open **Additional options**.
-9. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 以开始新的自动化或脚本。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **打开灯光**。
+6. 在 **目标** 下，选择要打开的对象：
+    - 要打开特定灯光，请选择实体。
+    - 要打开房间内的所有灯光，请选择区域。
+    - 要打开楼层上的所有灯光，请选择楼层。
+    - 要打开共享标签的灯光，请选择标签。
+7. _可选_：设置 **过渡**、**颜色**、**色温**、**亮度**、**亮度步进** 或 **效果**。
+   - 某些选项仅在所选灯光支持时才会显示。
+8. _可选_：如需其他颜色格式、精确的亮度值、白光模式、配置文件或闪烁，请打开 **附加选项**。
+9. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Transition:
-  description: How long, in seconds, it takes to get to the next state. Use this for a smooth fade instead of switching instantly.
+  description: 达到下一状态所需的时间，以秒为单位。使用此项可实现平滑淡入淡出，而不是立即切换。
   required: false
 Color:
-  description: The color for the light. Pick it from the color picker.
+  description: 灯光的颜色。从颜色选择器中选取。
   required: false
 Color temperature:
-  description: Warm or cool white, measured in Kelvin. Lower is warmer (more yellow), higher is cooler (more blue).
+  description: 暖白或冷白，以开尔文为单位。数值越低越暖（更偏黄），数值越高越冷（更偏蓝）。
   required: false
 Brightness:
-  description: How bright the light should be, from 0% (off) to 100% (brightest).
+  description: 灯光应有的亮度，从 0%（关闭）到 100%（最亮）。
   required: false
 Brightness step:
-  description: Changes the current brightness by a percentage. Use a positive number to make the light brighter, or a negative number to dim it.
+  description: 按百分比更改当前亮度。使用正数使灯光更亮，或使用负数使其变暗。
   required: false
 Effect:
-  description: A light effect to play, for example a color loop or a candle flicker. Available effects depend on the light.
+  description: 要播放的灯光效果，例如颜色循环或烛光闪烁。可用的效果取决于灯光。
   required: false
 RGBW-color:
-  description: Under **Additional options**. The color in RGBW format, with red, green, blue, and white values from 0 to 255.
+  description: 在 **附加选项** 下。RGBW 格式的颜色，红、绿、蓝和白值从 0 到 255。
   required: false
 RGBWW-color:
-  description: Under **Additional options**. The color in RGBWW format, with red, green, blue, cold white, and warm white values from 0 to 255.
+  description: 在 **附加选项** 下。RGBWW 格式的颜色，红、绿、蓝、冷白和暖白值从 0 到 255。
   required: false
 Color name:
-  description: Under **Additional options**. A color by name, for example **Red** or **Turquoise**.
+  description: 在 **附加选项** 下。按名称指定的颜色，例如 **红色** 或 **蓝绿色**。
   required: false
 Hue/Sat color:
-  description: Under **Additional options**. The color as hue (0 to 360) and saturation (0 to 100).
+  description: 在 **附加选项** 下。以色相（0 到 360）和饱和度（0 到 100）表示的颜色。
   required: false
 XY-color:
-  description: Under **Additional options**. The color as X and Y coordinates, each a decimal number between 0 and 1.
+  description: 在 **附加选项** 下。以 X 和 Y 坐标表示的颜色，每个坐标值为 0 到 1 之间的小数。
   required: false
 Brightness value:
-  description: Under **Additional options**. How bright the light should be, on a scale from 0 (off) to 255 (brightest).
+  description: 在 **附加选项** 下。灯光应有的亮度，范围为 0（关闭）到 255（最亮）。
   required: false
 Brightness step value:
-  description: Under **Additional options**. Changes the current brightness by an amount on the 0 to 255 scale. Use a positive number to make the light brighter, or a negative number to dim it.
+  description: 在 **附加选项** 下。按 0 到 255 范围内的数值更改当前亮度。使用正数使灯光更亮，或使用负数使其变暗。
   required: false
 White:
-  description: Under **Additional options**. Switches the light to white mode.
+  description: 在 **附加选项** 下。将灯光切换到白光模式。
   required: false
 Profile:
-  description: Under **Additional options**. The name of a light profile to apply. Profiles bundle a brightness and color together under a single name.
+  description: 在 **附加选项** 下。要应用的灯光配置文件的名称。配置文件将亮度和颜色组合在一个名称下。
   required: false
 Flash:
-  description: Under **Additional options**. Ask the light to flash briefly, either short or long. Useful as a visual notification.
+  description: 在 **附加选项** 下。请求灯光短暂闪烁，可选择短闪或长闪。可用作视觉通知。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `light.turn_on`. A basic example looks like this:
+在 YAML 中，将此动作称为 `light.turn_on`。基本示例如下：
 
 {% example %}
 action: |
@@ -96,91 +96,91 @@ action: |
     entity_id: light.kitchen
 {% endexample %}
 
-This turns on `light.kitchen` at its previous brightness and color.
+这将以之前的亮度和颜色打开 `light.kitchen`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 transition:
   description: >
-    Duration, in seconds, it takes to get to the next state. Use this to fade smoothly instead of switching instantly.
+    达到下一状态所需的时间，以秒为单位。使用此项可实现平滑淡入淡出，而不是立即切换。
   required: false
   type: integer
 brightness:
   description: >
-    Number indicating brightness, where 0 turns the light off, 1 is the minimum brightness, and 255 is the maximum brightness.
+    表示亮度的数字，其中 0 关闭灯光，1 为最小亮度，255 为最大亮度。
   required: false
   type: integer
 brightness_pct:
   description: >
-    Number indicating the percentage of full brightness, where 0 turns the light off, 1 is the minimum brightness, and 100 is the maximum brightness.
+    表示满亮度百分比的数字，其中 0 关闭灯光，1 为最小亮度，100 为最大亮度。
   required: false
   type: integer
 color_name:
   description: >
-    A human-readable color name, for example `warm_white`, `tomato`, or `cornflowerblue`.
+    人类可读的颜色名称，例如 `warm_white`、`tomato` 或 `cornflowerblue`。
   required: false
   type: string
 color_temp_kelvin:
   description: >
-    Color temperature in Kelvin. Lower values are warmer (more yellow), higher values are cooler (more blue).
+    以开尔文为单位的色温。数值越低越暖（更偏黄），数值越高越冷（更偏蓝）。
   required: false
   type: integer
 rgb_color:
   description: >
-    The color in RGB format. A list of three integers between 0 and 255 representing the values of red, green, and blue.
+    RGB 格式的颜色。由三个 0 到 255 之间的整数组成的列表，分别表示红、绿和蓝的值。
   required: false
   type: list
 hs_color:
   description: >
-    Color in hue/sat format. A list of two integers, where hue is 0 to 360 and saturation is 0 to 100.
+    以色相/饱和度格式表示的颜色。由两个整数组成的列表，其中色相为 0 到 360，饱和度为 0 到 100。
   required: false
   type: list
 xy_color:
   description: >
-    Color in XY format. A list of two decimal numbers between 0 and 1.
+    以 XY 格式表示的颜色。由两个 0 到 1 之间的小数组成的列表。
   required: false
   type: list
 effect:
   description: >
-    Light effect to apply. Available effects depend on the specific light.
+    要应用的灯光效果。可用的效果取决于具体的灯光。
   required: false
   type: string
 flash:
   description: >
-    Tell the light to flash briefly. Accepts either `short` or `long`.
+    指示灯光短暂闪烁。接受 `short` 或 `long`。
   required: false
   type: string
 profile:
   description: >
-    Name of a light profile to apply.
+    要应用的灯光配置文件的名称。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 须知
 
-- The **Turn on light** action works on any light {% term entity %}, such as bulbs, groups, fixtures, or strips.
-- If the light is already on, the call updates its attributes (brightness, color) without flashing off first.
-- Not every light supports every field. A bulb that only dims ignores color fields, and a color-only light ignores color temperature. Home Assistant quietly skips fields the device can't handle.
-- To reverse this action, use [Turn off light](/actions/light.turn_off/). To flip a light between on and off with a single call, use [Toggle light](/actions/light.toggle/).
+- **打开灯光** 动作适用于任何灯光{% term entity %}，例如灯泡、灯组、灯具或灯带。
+- 如果灯光已经打开，调用该动作会在不先闪烁关闭的情况下更新其属性（亮度、颜色）。
+- 并非每种灯光都支持每个字段。仅支持调光的灯泡会忽略颜色字段，而仅支持颜色的灯光会忽略色温。Home Assistant 会静默跳过设备无法处理的字段。
+- 要逆转此动作，请使用[关闭灯光](/actions/light.turn_off/)。要通过单次调用在开与关之间切换灯光，请使用[切换灯光](/actions/light.toggle/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Action: set a cozy warm white tone
+### 动作：设置舒适的暖白色调
 
-When you start winding down in the evening, dim the kitchen light to a warm white tone.
+当你在傍晚开始放松时，将厨房灯调暗至暖白色调。
 
-- **Action**: Turn on light
-  - **Target**: Kitchen light
-  - **Brightness**: `80`%
-  - **Color name**: Warm white
+- **动作**：打开灯光
+  - **目标**：厨房灯
+  - **亮度**：`80`%
+  - **颜色名称**：暖白色
 
-{% details "YAML example for a cozy warm white scene" %}
+{% details "舒适暖白场景的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -194,16 +194,16 @@ action: |
 
 {% enddetails %}
 
-### Action: fade the bedroom light up over ten seconds
+### 动作：在十秒内逐渐点亮卧室灯
 
-A long transition is a gentle way to wake up. Instead of snapping the light on, fade it up slowly.
+较长的过渡时间是一种温和的唤醒方式。与其让灯光瞬间亮起，不如让它缓慢淡入。
 
-- **Action**: Turn on light
-  - **Target**: Bedroom light
-  - **Transition**: `10` seconds
-  - **Brightness**: `100`%
+- **动作**：打开灯光
+  - **目标**：卧室灯
+  - **过渡**：`10` 秒
+  - **亮度**：`100`%
 
-{% details "YAML example for a sunrise-style fade-in" %}
+{% details "日出式淡入的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -217,15 +217,15 @@ action: |
 
 {% enddetails %}
 
-### Action: turn on every light in a room
+### 动作：打开房间内的所有灯光
 
-Target an area instead of a specific entity and Home Assistant resolves it to every light inside the room.
+将目标设为一个区域而不是特定实体，Home Assistant 会将其解析为房间内的每一盏灯。
 
-- **Action**: Turn on light
-  - **Target**: Living room
-  - **Brightness**: `60`%
+- **动作**：打开灯光
+  - **目标**：客厅
+  - **亮度**：`60`%
 
-{% details "YAML example for turning on every light in a room" %}
+{% details "打开房间内所有灯光的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -238,18 +238,18 @@ action: |
 
 {% enddetails %}
 
-### Automation: porch light at sunset
+### 自动化：日落时的门廊灯
 
-Greet the evening by turning the porch light on at a warm white tone as the sun sets. Nice and welcoming without running the light at full power.
+在太阳落山时以暖白色调打开门廊灯，迎接傍晚的到来。既温馨宜人，又不必让灯光以全功率运行。
 
-- **Trigger**: Sunset
-- **Action**: Turn on light
-  - **Target**: Porch light
-  - **Color**: warm_white
-  - **Brightness**: `60`%
-  - **Color name**: Warm white
+- **触发器**：日落
+- **动作**：打开灯光
+  - **目标**：门廊灯
+  - **颜色**：warm_white
+  - **亮度**：`60`%
+  - **颜色名称**：暖白色
 
-{% details "YAML example for a sunset porch light automation" %}
+{% details "日落门廊灯自动化的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -267,19 +267,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: gentle weekday wake-up
+### 自动化：温和的工作日唤醒
 
-Fade the bedroom light up over ten seconds at 7 in the morning on weekdays. A kinder way to start the day than a sudden flick.
+在工作日早上 7 点，用十秒钟逐渐点亮卧室灯。比起猛然亮起，这是更温和的开启一天的方式。
 
-- **Trigger**: Time: 07:00
-- **Condition**: Time
-  - **Days of the week**: Monday, Tuesday, Wednesday, Thursday, Friday
-- **Action**: Turn on light
-  - **Target**: Bedroom light
-  - **Transition**: `10` seconds
-  - **Brightness**: `100`%
+- **触发器**：时间：07:00
+- **条件**：时间
+  - **星期几**：星期一、星期二、星期三、星期四、星期五
+- **动作**：打开灯光
+  - **目标**：卧室灯
+  - **过渡**：`10` 秒
+  - **亮度**：`100`%
 
-{% details "YAML example for a weekday sunrise alarm" %}
+{% details "工作日日出闹钟的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -306,19 +306,19 @@ automation: |
 
 {% enddetails %}
 
-### Automation: welcome home lighting
+### 自动化：回家照明
 
-When you arrive home after dark, turn on every light in the living room at a comfortable level so the house greets you instead of leaving you fumbling for switches.
+当天黑后你到家时，以舒适的亮度打开客厅内的所有灯光，让房子迎接你，而不是让你摸黑找开关。
 
-- **Trigger**: State changed
-  - **Entity**: Paulus person
-  - **To**: Home
-- **Condition**: Sun is set
-- **Action**: Turn on light
-  - **Target**: Living room
-  - **Brightness**: `60`%
+- **触发器**：状态改变
+  - **实体**：Paulus 人员
+  - **变为**：在家
+- **条件**：太阳已落山
+- **动作**：打开灯光
+  - **目标**：客厅
+  - **亮度**：`60`%
 
-{% details "YAML example for welcome home lighting" %}
+{% details "回家照明的 YAML 示例" %}
 
 {% example %}
 automation: |

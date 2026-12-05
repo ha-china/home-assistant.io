@@ -1,41 +1,41 @@
 ---
-title: "Get forecast"
+title: "获取预报"
 action: stookwijzer.get_forecast
 domain: stookwijzer
 response: required
-description: "Retrieves the advice forecast from Stookwijzer."
+description: "从 Stookwijzer 获取建议预报。"
 ---
 
-The **Stookwijzer: Get forecast** action retrieves the Stookwijzer advice forecast and returns it as [response data](/docs/automation/action/#action-response-data).
+**Stookwijzer: Get forecast** 动作会获取 Stookwijzer 建议预报，并将其作为[响应数据](/docs/automation/action/#action-response-data)返回。
 
-This is useful when you want an automation or a template to read upcoming Stookwijzer advice, for example to decide whether to light a wood fire later in the day.
+当您希望自动化或模板读取即将到来的 Stookwijzer 建议时，此功能非常有用，例如用于决定当天晚些时候是否点燃木柴火。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select which Stookwijzer instance to query through the **Stookwijzer instance** option.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。相反，您可以通过 **Stookwijzer instance** 选项选择要查询的 Stookwijzer 实例。
 
 {% include actions/ui_header.md %}
 
-To get the forecast from an automation or a script:
+要在自动化或脚本中获取预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Stookwijzer: Get forecast**.
-6. Choose the **Stookwijzer instance** to get the forecast from.
-7. In the **Response variable** field, enter a name to store the forecast in, such as `stookwijzer_forecast`.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Stookwijzer: Get forecast**。
+6. 选择要从中获取预报的 **Stookwijzer instance**。
+7. 在 **Response variable** 字段中，输入一个用于存储预报的名称，例如 `stookwijzer_forecast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Stookwijzer instance:
-  description: The Stookwijzer instance to get the forecast from.
+  description: 要从中获取预报的 Stookwijzer 实例。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `stookwijzer.get_forecast`. Because this action returns a response, use `response_variable` to capture the result. A basic example looks like this:
+在 YAML 中，此动作写作 `stookwijzer.get_forecast`。由于此动作会返回响应，请使用 `response_variable` 来捕获结果。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,27 +45,27 @@ action: |
   response_variable: stookwijzer_forecast
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Stookwijzer config entry to get the forecast from.
+    要从中获取预报的 Stookwijzer 配置条目的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `forecast` field. `forecast` is a list of advice entries, each with the following fields:
+响应包含一个 `forecast` 字段。`forecast` 是一个建议条目列表，每个条目包含以下字段：
 
-- `datetime`: The time of the forecasted advice, for example `2025-02-12T17:00:00+01:00`.
-- `advice`: The forecasted advice code, for example `code_yellow`.
-- `final`: Whether the advice is final or can still change, either `true` or `false`.
+- `datetime`: 预报建议的时间，例如 `2025-02-12T17:00:00+01:00`。
+- `advice`: 预报的建议代码，例如 `code_yellow`。
+- `final`: 该建议是最终结果还是仍可能变化，取值为 `true` 或 `false`。
 
-An example response looks like this:
+一个响应示例如下：
 
 ```yaml
 forecast:

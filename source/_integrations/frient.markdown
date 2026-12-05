@@ -1,6 +1,6 @@
 ---
 title: Frient
-description: Control your Frient Zigbee devices using the Zigbee integration.
+description: 使用 Zigbee 集成控制您的 Frient Zigbee 设备。
 ha_release: '2025.8'
 ha_iot_class: Local Push
 ha_categories:
@@ -21,6 +21,6 @@ ha_brand: true
 
 {% include integrations/wwha.md url="https://www.frient.com/" %}
 
-## Works with Home Assistant certified devices
+## Works with Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="frient" %}

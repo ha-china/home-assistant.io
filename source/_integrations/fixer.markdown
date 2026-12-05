@@ -1,23 +1,23 @@
 ---
-description: Instructions on how to integrate exchange rates from Fixer.io within Home Assistant.
+description: 关于如何在 Home Assistant 中集成来自 Fixer.io 的汇率的说明。
 ha_release: 0.23
 ha_domain: fixer
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Fixer** {% term integration %}  will show you the current exchange rate from [Fixer.io](https://fixer.io/) which is using data from the [European Central Bank (ECB)](https://www.ecb.europa.eu).
+**Fixer** {% term integration %} 将显示来自 [Fixer.io](https://fixer.io/) 的当前汇率，该服务使用[欧洲中央银行（ECB）](https://www.ecb.europa.eu)的数据。
 
-To get an overview about the available [currencies](https://fixer.io/symbols).
+要了解可用[货币](https://fixer.io/symbols)的概览。
 
-## Setup
+## 设置
 
-You need to create an [API key](https://apilayer.com/marketplace/fixer-api#pricing). The free account is limited to only EUR as a base currency, allows 100 requests per month, and updates every hour.
+您需要创建一个 [API 密钥](https://apilayer.com/marketplace/fixer-api#pricing)。免费账户仅支持 EUR 作为基础货币，每月允许 100 次请求，并且每小时更新一次。
 
-## Configuration
+## 配置
 
-To enable this {% term integration %}, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此 {% term integration %}，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,18 +30,18 @@ sensor:
 
 {% configuration %}
 api_key:
-  description: Your API key for [Fixer.io](https://fixer.io/).
+  description: 您在 [Fixer.io](https://fixer.io/) 的 API 密钥。
   required: true
   type: string
 target:
-  description: The symbol of the target currency.
+  description: 目标货币的符号。
   required: true
   type: string
 name:
-  description: Name to use in the frontend.
+  description: 在前端使用的名称。
   required: false
   type: string
   default: Exchange rate
 {% endconfiguration %}
 
-Details about the API are available in the [Fixer.io documentation](https://fixer.io/documentation).
+有关 API 的详细信息，请参阅 [Fixer.io 文档](https://fixer.io/documentation)。

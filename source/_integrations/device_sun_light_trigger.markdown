@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to automate your lights with Home Assistant.
+description: 使用 Home Assistant 自动化控制灯光的说明。
 ha_release: pre 0.7
 ha_domain: device_sun_light_trigger
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Home Assistant has a built-in {% term integration %} called `device_sun_light_trigger` to help you automate your lights. The integration will:
+Home Assistant 内置了一个名为 `device_sun_light_trigger` 的{% term integration %}，帮助你自动化控制灯光。该集成将会：
 
-- Fade in the lights when the sun is setting and there are people home
-- Turn on the lights when people get home after the sun has set
-- Turn off the lights when all people leave the house
+- 当太阳落山且家中有人时，逐渐调亮灯光
+- 当太阳落山后有人回家时，打开灯光
+- 当所有人都离开家时，关闭灯光
 
-This integration requires the integrations [sun](/integrations/sun/), [device_tracker](/integrations/device_tracker/), [person](/integrations/person/) and [light](/integrations/light/) to be enabled.
+此集成需要启用 [sun](/integrations/sun/)、[device_tracker](/integrations/device_tracker/)、[person](/integrations/person/) 和 [light](/integrations/light/) 这些集成。
 
-To enable this integration, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此集成，请将以下几行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,26 +25,26 @@ device_sun_light_trigger:
 
 {% configuration %}
 light_group:
-  description: Specify a specific light/group of lights that has to be turned on.
+  description: 指定需要打开的特定灯光或灯光组。
   required: false
   type: string
 light_profile:
-  description: Specify which light profile to use when turning lights on.
+  description: 指定打开灯光时使用的灯光配置文件（light profile）。
   required: false
   default: relax
   type: string
 device_group:
-  description: Specify which group to track. The group can contain device_trackers or persons.
+  description: 指定要追踪的组。该组可以包含 device_trackers 或 persons。
   required: false
   type: string
 disable_turn_off:
-  description: Disable lights being turned off when everybody leaves the house.
+  description: 禁止在所有人离开家时关闭灯光。
   required: false
   default: false
   type: boolean
 {% endconfiguration %}
 
-A full configuration example could look like this:
+完整的配置示例如下所示：
 
 ```yaml
 # Example configuration.yaml entry

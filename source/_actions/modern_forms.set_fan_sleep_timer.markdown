@@ -1,41 +1,41 @@
 ---
-title: "Set fan sleep timer"
+title: "设置风扇睡眠定时器"
 action: modern_forms.set_fan_sleep_timer
 domain: modern_forms
-description: "Sets a sleep timer on a Modern Forms fan."
+description: "在 Modern Forms 风扇上设置睡眠定时器。"
 related_actions:
   - modern_forms.clear_fan_sleep_timer
   - modern_forms.set_light_sleep_timer
 ---
 
-Use this action to set a sleep timer on a Modern Forms fan. When the timer expires, the fan turns off.
+使用此动作在 Modern Forms 风扇上设置睡眠定时器。定时器到期后，风扇会关闭。
 
-Sleep timers are not available on all fan models. On a fan without sleep timer support, this action fails with an error.
+并非所有风扇型号都支持睡眠定时器。在不支持睡眠定时器的风扇上，此动作会失败并报错。
 
 {% include actions/ui_header.md %}
 
-To set a fan sleep timer from an automation or a script:
+要从自动化或脚本中设置风扇睡眠定时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Modern Forms fan.
-6. From the actions shown for that target, under **Modern Forms**, select **Set fan sleep timer**.
-7. Enter the **Sleep time** in minutes.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见 [目标](#targets)），选择你的 Modern Forms 风扇。
+6. 从该目标显示的动作中，在 **Modern Forms** 下，选择 **设置风扇睡眠定时器**。
+7. 输入以分钟为单位的 **睡眠时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Sleep time:
-  description: The number of minutes to set the timer for, from 1 to 1440 (one day).
+  description: 设置定时器的分钟数，范围为 1 到 1440（一天）。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `modern_forms.set_fan_sleep_timer`. A basic example looks like this:
+在 YAML 中，将此动作称为 `modern_forms.set_fan_sleep_timer`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,14 +46,14 @@ action: |
     sleep_time: 60
 {% endexample %}
 
-This turns the fan off after one hour.
+这会在一个小时后关闭风扇。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 sleep_time:
   description: >
-    The number of minutes to set the timer for, from 1 to 1440 (one day).
+    设置定时器的分钟数，范围为 1 到 1440（一天）。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -64,15 +64,15 @@ sleep_time:
 
 {% include actions/more_examples.md %}
 
-### Automation: run the bedroom fan for an hour at bedtime
+### 自动化：就寝时让卧室风扇运行一小时
 
-This automation sets a one-hour sleep timer on the bedroom fan every night, so it runs while you fall asleep and then turns itself off.
+此自动化每晚在卧室风扇上设置一小时的睡眠定时器，使其在你入睡时运行，然后自动关闭。
 
-- **Trigger**: Time
-  - **At time**: `22:30`
-- **Action**: Modern Forms: Set fan sleep timer
+- **触发器**：时间
+  - **在时间**：`22:30`
+- **动作**：Modern Forms：设置风扇睡眠定时器
 
-{% details "YAML example for a nightly fan sleep timer" %}
+{% details "每晚风扇睡眠定时器的 YAML 示例" %}
 
 {% example %}
 automation: |

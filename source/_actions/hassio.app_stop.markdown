@@ -1,39 +1,39 @@
 ---
-title: "Stop app"
+title: "停止应用"
 action: hassio.app_stop
 domain: hassio
-description: "Stops a Home Assistant app."
+description: "停止一个 Home Assistant 应用。"
 related_actions:
   - hassio.app_start
   - hassio.app_restart
   - hassio.app_stdin
 ---
 
-Use this action to stop a running {% term app %}. A common use is to pair it with **Start app** so an app only runs during the hours you actually need it.
+使用此动作停止正在运行的 {% term app %}。一个常见用法是将其与 **启动应用** 配对，使应用只在实际需要的时间段内运行。
 
 {% include actions/ui_header.md %}
 
-To stop an app from an automation or a script:
+要在自动化或脚本中停止一个应用：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Supervisor: Stop app**.
-6. Select the **App** to stop.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Supervisor: 停止应用**。
+6. 选择要停止的 **应用**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 App:
-  description: The app to stop.
+  description: 要停止的应用。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hassio.app_stop`. A basic example looks like this:
+在 YAML 中，此动作写作 `hassio.app_stop`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,31 +42,31 @@ action: |
     app: core_ssh
 {% endexample %}
 
-Use the slug of the app, which you can find on the app's page under **Settings** > **Add-ons**.
+使用应用的 slug，您可以在应用页面的 **设置** > **附加组件** 下找到它。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 app:
-  description: The slug of the app to stop.
+  description: 要停止的应用的 slug。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- This action is only available when you run {% term "Home Assistant Operating System" %} or the Supervised installation method. It is not available on {% term "Home Assistant Container" %} or {% term "Home Assistant Core" %}.
+- 只有管理员才能运行此动作。
+- 此动作仅在您运行 {% term "Home Assistant Operating System" %} 或 Supervised 安装方式时可用。在 {% term "Home Assistant Container" %} 或 {% term "Home Assistant Core" %} 上不可用。
 
 {% include actions/more_examples.md %}
 
-### Automation: stop a download app in the morning
+### 自动化：早上停止下载应用
 
-Stop a download client in the morning, so it doesn't compete with your daytime internet use.
+在早上停止下载客户端，以免它与您白天的网络使用争抢带宽。
 
-- **Trigger**: Time, at 07:00
-- **Action**: Home Assistant Supervisor: Stop app
-  - **App**: `a0d7b954_transmission`
+- **触发器**：时间，07:00
+- **动作**：Home Assistant Supervisor: 停止应用
+  - **应用**：`a0d7b954_transmission`
 
 {% details "Show example YAML" %}
 

@@ -1,39 +1,39 @@
 ---
-title: "Remove from queue"
+title: "从队列中移除"
 action: sonos.remove_from_queue
 domain: sonos
-description: "Removes an item from a Sonos speaker's queue."
+description: "从 Sonos 扬声器的队列中移除一个项目。"
 related_actions:
   - sonos.get_queue
   - sonos.play_queue
 ---
 
-Use this action to remove an item from a Sonos speaker's queue by its position. This is handy for clearing tracks you no longer want to hear, for example removing a song right after it finishes playing.
+使用此动作可以按位置从 Sonos 扬声器的队列中移除一个项目。这对于清除不再想听的曲目非常方便，例如在歌曲播放完毕后立即将其移除。
 
 {% include actions/ui_header.md %}
 
-To remove an item from the Sonos queue from an automation or a script:
+要从自动化或脚本中从 Sonos 队列移除一个项目：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sonos speaker you want to remove an item from. You can also select an area, a device, or a label.
-6. From the actions shown for that target, under **Sonos**, select **Remove from queue**.
-7. Set the **Queue position** to remove.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见 [Targets](#targets)），选择您想要从中移除项目的 Sonos 扬声器。您也可以选择一个区域、设备或标签。
+6. 在该目标显示的动作中，在 **Sonos** 下，选择 **Remove from queue**。
+7. 设置要移除的 **Queue position**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Queue position:
-  description: The position in the queue to remove. The first item is 0.
+  description: 队列中要移除的位置。第一个项目为 0。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sonos.remove_from_queue`. A basic example looks like this:
+在 YAML 中，此动作写作 `sonos.remove_from_queue`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,26 +44,26 @@ action: |
     queue_position: 3
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 queue_position:
-  description: The position in the queue to remove. The first item is 0.
+  description: 队列中要移除的位置。第一个项目为 0。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- When targeting a group, use the coordinator speaker.
+- 当目标是分组时，请使用协调器（coordinator）扬声器。
 
 {% include actions/more_examples.md %}
 
-### Automation: remove a song from the queue once it finishes playing
+### 自动化：歌曲播放完毕后立即从队列中移除
 
-This automation removes each song from the queue right after it has played, so the queue empties out as you listen:
+此自动化会在每首歌曲播放完毕后立即将其从队列中移除，这样队列会随着您的收听逐渐清空：
 
 ```yaml
 alias: "Remove last played song from queue"

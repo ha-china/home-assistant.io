@@ -1,40 +1,40 @@
 ---
-title: "Set datapoint"
+title: "设置数据点"
 action: myuplink.set_datapoint
 domain: myuplink
-description: "Sets a datapoint on a myUplink appliance."
+description: "在 myUplink 设备上设置数据点。"
 ---
 
-Use this action to set a datapoint on a myUplink heatpump. The action allows setting arbitrary datapoints where the metadata from the API is wrong or incomplete. The exact format for such datapoints is not documented by myUplink but the arguments can often be deduced from a diagnostic download from the device page.
+使用此动作在 myUplink 热泵上设置数据点。当来自 API 的元数据错误或不完整时，该动作允许设置任意数据点。myUplink 并未记录此类数据点的确切格式，但通常可以从设备页面的诊断下载中推断出参数。
 
-As this action can change operations parameters on the heatpump without a clear visual feedback in the UI, the action is reserved for administrators only.
+由于此动作可以在 UI 中没有明确视觉反馈的情况下更改热泵的运行参数，因此该动作仅限管理员使用。
 
 {% include actions/ui_header.md %}
 
-To set a datapoint value from an automation or a script:
+要从自动化或脚本中设置数据点值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for the action **myuplink: Set datapoint** and select it.
-6. Select the appliance in the **Device** field and enter the **Datapoint ID** and the **Value**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索动作 **myuplink: Set datapoint** 并选择它。
+6. 在 **设备** 字段中选择设备，并输入 **数据点 ID** 和 **值**。
+7. 选择 **保存**。
 
-## Options in the UI
+## UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The myuplink appliance to set the datapoint on.
+  description: 要设置数据点的 myuplink 设备。
 Datapoint ID:
-  description: The ID of the datapoint to set. To find the ID, fetch a diagnostics download and find the appropriate datapoint_id.
+  description: 要设置的数据点的 ID。要找到该 ID，请获取诊断下载并找到相应的 datapoint_id。
 Value:
-  description: The desired value. Most often represented by a numeric value. Allowed values can be deduced from a diagnostic download.
+  description: 期望的值。通常以数值表示。允许的值可以从诊断下载中推断出来。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `myuplink.set_datapoint`. A basic example looks like this:
+在 YAML 中，此动作引用为 `myuplink.set_datapoint`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,24 +45,24 @@ action: |
     value: 0
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the myuplink appliance to set the datapoint on.
+  description: 要设置数据点的 myuplink 设备的 ID。
   required: true
   type: string
 datapoint_id:
-  description: The ID of the datapoint to set. To find the ID, fetch a diagnostics download and find the appropriate datapoint_id.
+  description: 要设置的数据点的 ID。要找到该 ID，请获取诊断下载并找到相应的 datapoint_id。
   required: true
   type: integer
 value:
-  description: The desired value. Most often represented by a numeric value. Allowed values can be deduced from a diagnostic download.
+  description: 期望的值。通常以数值表示。允许的值可以从诊断下载中推断出来。
   required: true
   type: string
 {% endoptions_yaml %}
 
-This action does not support targets. Select the appliance through the **Device** field.
+此动作不支持目标。请通过 **设备** 字段选择设备。
 
 {% include actions/try_it.md %}
 

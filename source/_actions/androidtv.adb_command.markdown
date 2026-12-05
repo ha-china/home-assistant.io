@@ -1,40 +1,40 @@
 ---
-title: "ADB command"
+title: "ADB 命令"
 action: androidtv.adb_command
 domain: androidtv
 response: optional
-description: "Sends a key command or ADB shell command to an Android or Fire TV device."
+description: "向 Android 或 Fire TV 设备发送按键命令或 ADB shell 命令。"
 related_actions:
   - androidtv.learn_sendevent
   - androidtv.download
   - androidtv.upload
 ---
 
-Use this action to send a key command (such as `HOME` or `UP`) or a raw ADB shell command to your Android or Fire TV device. If the command returns any output, it is returned as an action response, stored in the `adb_response` attribute of the media player entity, and logged at the info level.
+使用此动作向你的 Android 或 Fire TV 设备发送按键命令（例如 `HOME` 或 `UP`）或原始 ADB shell 命令。如果该命令返回任何输出，输出会作为动作响应返回，存储在媒体播放器实体的 `adb_response` 属性中，并以 info 级别记录到日志。
 
 {% include actions/ui_header.md %}
 
-To send a command from an automation or a script:
+要从自动化或脚本中发送命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Android or Fire TV device you want to control.
-6. From the actions shown for that target, select **ADB command**.
-7. Enter the **Command** you want to send.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你要设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在别的对象调用它们时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你要控制的对象。在 **By target** 下（参见[目标](#targets)），选择要控制的 Android 或 Fire TV 设备。
+6. 从该目标显示的动作中，选择 **ADB command**。
+7. 输入你要发送的 **Command**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Command:
-  description: Either a key command (such as `HOME`) or an ADB shell command.
+  description: 按键命令（例如 `HOME`）或 ADB shell 命令。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `androidtv.adb_command`. A basic example looks like this:
+在 YAML 中，将此动作称为 `androidtv.adb_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,45 +45,45 @@ action: |
     command: HOME
 {% endexample %}
 
-This sends the `HOME` key command to `media_player.fire_tv_living_room`.
+这会向 `media_player.fire_tv_living_room` 发送 `HOME` 按键命令。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 command:
-  description: Either a key command (such as `HOME`) or an ADB shell command.
+  description: 按键命令（例如 `HOME`）或 ADB shell 命令。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-## Good to know
+## 注意事项
 
-- Key commands include `POWER`, `SLEEP`, `HOME`, `UP`, `DOWN`, `LEFT`, `RIGHT`, `CENTER`, `BACK`, and `MENU`. The full list lives in the backend [androidtv](https://github.com/JeffLIrion/python-androidtv) package.
-- Use the special command `GET_PROPERTIES` to retrieve the properties Home Assistant uses to determine the device state. The result is returned as an action response, stored in the `adb_response` attribute, and is helpful when you want to write your own custom state detection rules.
-- When a command returns output, read it from the `adb_response` attribute, for example with `{{ state_attr('media_player.fire_tv_living_room', 'adb_response') }}`.
-- Sending key commands like `UP` and `HOME` over ADB can be slow. To send them faster, use [Learn sendevent](/actions/androidtv.learn_sendevent/) to translate a button press into a faster `sendevent` command.
+- 按键命令包括 `POWER`、`SLEEP`、`HOME`、`UP`、`DOWN`、`LEFT`、`RIGHT`、`CENTER`、`BACK` 和 `MENU`。完整列表位于后端 [androidtv](https://github.com/JeffLIrion/python-androidtv) 包中。
+- 使用特殊命令 `GET_PROPERTIES` 可检索 Home Assistant 用于确定设备状态的各种属性。结果会作为动作响应返回，存储在 `adb_response` 属性中，当你想要编写自己的自定义状态检测规则时会很有帮助。
+- 当命令返回输出时，可以从 `adb_response` 属性中读取，例如使用 `{{ state_attr('media_player.fire_tv_living_room', 'adb_response') }}`。
+- 通过 ADB 发送 `UP` 和 `HOME` 之类的按键命令可能较慢。要更快地发送它们，请使用[了解 sendevent](/actions/androidtv.learn_sendevent/) 将按钮按下转换为更快的 `sendevent` 命令。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn off the TV at bedtime
+### 自动化：在就寝时间关闭电视
 
-Send the `SLEEP` command to put the device to sleep on a schedule.
+发送 `SLEEP` 命令，让设备按计划进入睡眠状态。
 
-- **Trigger**: Time
-  - **At time**: `23:00`
-- **Action**: Android Debug Bridge: ADB command
-  - **Target**: Living room Fire TV
-  - **Command**: `SLEEP`
+- **触发器**：时间
+  - **在时间**：`23:00`
+- **动作**：Android Debug Bridge: ADB command
+  - **目标**：Living room Fire TV
+  - **Command**：`SLEEP`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

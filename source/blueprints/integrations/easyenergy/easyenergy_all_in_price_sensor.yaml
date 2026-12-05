@@ -1,17 +1,17 @@
 blueprint:
-  name: easyEnergy all-in current price
+  name: easyEnergy 全含当前价格
   description: >
-    Create a template sensor that adds energy tax and purchase costs to the
-    current easyEnergy electricity usage price.
+    创建一个模板传感器，将能源税和采购成本添加到
+    easyEnergy 当前用电价格中。
   domain: template
   author: klaasnicolaas
 
   input:
     price_sensor:
-      name: Current electricity usage price
+      name: 当前用电价格
       description: >
-        Select the Current hour sensor on the easyEnergy
-        Energy market price - Usage device. Its unit is EUR/kWh.
+        在 easyEnergy 的“能源市场价格 - 用电”设备上选择“当前小时”传感器。
+        其单位为 EUR/kWh。
       selector:
         entity:
           filter:
@@ -19,8 +19,8 @@ blueprint:
               domain: sensor
 
     energy_tax:
-      name: Energy tax
-      description: The energy tax to add in EUR/kWh.
+      name: 能源税
+      description: 要添加的能源税，单位为 EUR/kWh。
       selector:
         number:
           mode: box
@@ -28,8 +28,8 @@ blueprint:
           unit_of_measurement: EUR/kWh
 
     purchase_costs:
-      name: Purchase costs
-      description: The purchase costs to add in EUR/kWh.
+      name: 采购成本
+      description: 要添加的采购成本，单位为 EUR/kWh。
       selector:
         number:
           mode: box
@@ -42,7 +42,7 @@ variables:
   purchase_costs: !input purchase_costs
 
 sensor:
-  name: easyEnergy all-in current price
+  name: easyEnergy 全含当前价格
   unique_id: easyenergy_all_in_current_price
   icon: mdi:cash
   unit_of_measurement: "€/kWh"

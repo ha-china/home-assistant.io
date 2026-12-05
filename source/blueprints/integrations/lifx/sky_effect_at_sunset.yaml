@@ -1,11 +1,9 @@
 blueprint:
-  name: Start the LIFX Sky effect at sunset
+  name: 日落时启动 LIFX Sky 效果
   description: >
-    Start the Sky effect on a LIFX matrix light, such as a Ceiling, Mirror,
-    Luna, or Tube, when the sun sets.
+    当太阳落山时，在 LIFX 矩阵灯（如 Ceiling、Mirror、Luna 或 Tube）上启动 Sky 效果。
 
-    The effect keeps running until you stop it. Use the LIFX **Stop effect**
-    action to return the light to normal control.
+    该效果会一直运行，直到您将其停止。使用 LIFX **停止效果** 操作可让灯具恢复正常控制。
   domain: automation
   author: Djelibeybi
   homeassistant:
@@ -13,11 +11,10 @@ blueprint:
 
   input:
     lifx_lights:
-      name: LIFX lights
+      name: LIFX 灯
       description: >
-        The lights that run the Sky effect. Only LIFX matrix lights running
-        firmware 4.0 or later support this effect, such as the Ceiling,
-        Mirror, Luna, Tube, and E26 Candle Color.
+        运行 Sky 效果的灯具。只有运行固件 4.0 或更高版本的 LIFX 矩阵灯才支持此效果，
+        例如 Ceiling、Mirror、Luna、Tube 和 E26 Candle Color。
       selector:
         target:
           entity:
@@ -25,8 +22,8 @@ blueprint:
               domain: light
 
     sky_type:
-      name: Sky type
-      description: The style of sky to animate.
+      name: 天空类型
+      description: 要呈现的天空动画样式。
       default: Sunset
       selector:
         select:
@@ -36,11 +33,10 @@ blueprint:
             - Sunset
 
     speed:
-      name: Speed
+      name: 速度
       description: >
-        For the Sunrise and Sunset sky types, how long the effect takes to
-        complete. For the Clouds sky type, how fast the clouds move across
-        the light.
+        对于 Sunrise 和 Sunset 天空类型，指效果完成所需的时间。对于 Clouds 天空类型，
+        指云朵在灯具上移动的速度。
       default: 120
       selector:
         number:
@@ -50,10 +46,9 @@ blueprint:
           mode: box
 
     sunset_offset:
-      name: Sunset offset
+      name: 日落偏移
       description: >
-        How long to wait after sunset before the effect starts. Use a
-        negative value, such as -00:30:00, to start the effect before sunset.
+        日落后等待多长时间再启动效果。使用负值（例如 -00:30:00）可在日落之前启动效果。
       default: "00:00:00"
       selector:
         text:

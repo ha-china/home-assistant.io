@@ -1,9 +1,9 @@
 ---
-title: "Update profile"
+title: "更新个人资料"
 action: mastodon.update_profile
 domain: mastodon
 response: optional
-description: "Updates your Mastodon profile information and pictures."
+description: "更新您的 Mastodon 个人资料信息和图片。"
 related_actions:
   - mastodon.post
   - mastodon.get_account
@@ -11,74 +11,74 @@ related_actions:
   - mastodon.unmute_account
 ---
 
-The **Mastodon: Update profile** action changes the information and pictures on your Mastodon profile.
+**Mastodon: Update profile** 动作会更改您 Mastodon 个人资料上的信息和图片。
 
-This is handy when you want your profile to reflect what is happening at home, for example updating your bio with the current indoor temperature or swapping your header image with the season. You can update your display name, bio, pictures, and several profile settings.
+当您希望个人资料反映家中的实时情况时，这非常实用，例如用当前室内温度更新您的简介，或根据季节更换页眉图片。您可以更新显示名称、简介、图片以及多项个人资料设置。
 
 {% include actions/ui_header.md %}
 
-To update your profile from an automation or a script:
+要从自动化或脚本中更新您的个人资料：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Mastodon: Update profile**.
-6. Select the **Mastodon account** to update and set the fields you want to change.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Mastodon: Update profile**。
+6. 选择要更新的 **Mastodon account**，并设置您想要更改的字段。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Mastodon account:
-  description: The Mastodon account to update the profile of.
+  description: 要更新其个人资料的 Mastodon 账户。
   required: true
 Display name:
-  description: The display name to set on your profile.
+  description: 要在您的个人资料上设置的显示名称。
   required: false
 Bio:
-  description: The bio to set on your profile. You can mention other people or use hashtags.
+  description: 要在您的个人资料上设置的简介。您可以提及其他人或使用话题标签。
   required: false
 Profile picture:
-  description: An image to set as your profile picture. WEBP, PNG, or JPG. At most 8 MB. Downscaled to 400x400px. Cannot be combined with deleting the profile picture.
+  description: 要设置为头像的图片。支持 WEBP、PNG 或 JPG。最大 8 MB。会缩小至 400x400px。不能与删除头像同时使用。
   required: false
 Profile picture alt text:
-  description: "Alternative text describing your avatar for people who are blind or visually impaired. Tip: If using a profile photo, describe the person pictured in a few words using third person and avoid redundant phrases like *Photo of*. For example: *Alex wearing a green shirt and glasses*."
+  description: "为盲人或视障人士描述您头像的替代文本。提示：如果使用个人照片，请用第三人称用几个词描述照片中的人，并避免使用 *Photo of* 之类的冗余短语。例如：*Alex wearing a green shirt and glasses*。"
   required: false
 Delete profile picture:
-  description: Permanently remove your current profile picture. Cannot be combined with setting a profile picture.
+  description: 永久移除您当前的头像。不能与设置头像同时使用。
   required: false
 Header picture:
-  description: An image to set as your profile header. WEBP, PNG, or JPG. At most 8 MB. Downscaled to 1500x500px. Cannot be combined with deleting the header picture.
+  description: 要设置为个人资料页眉的图片。支持 WEBP、PNG 或 JPG。最大 8 MB。会缩小至 1500x500px。不能与删除页眉图片同时使用。
   required: false
 Header picture alt text:
-  description: Alternative text describing your profile header for people who are blind or visually impaired.
+  description: 为盲人或视障人士描述您的个人资料页眉的替代文本。
   required: false
 Delete header picture:
-  description: Permanently remove your current header picture. Cannot be combined with setting a header picture.
+  description: 永久移除您当前的页眉图片。不能与设置页眉图片同时使用。
   required: false
 Lock profile:
-  description: Lock your profile. A locked profile requires you to approve followers and hides your posts from non-followers.
+  description: 锁定您的个人资料。锁定的个人资料需要您批准关注者，并向非关注者隐藏您的帖子。
   required: false
 Automated account:
-  description: Signal to others that the account mainly performs automated actions.
+  description: 向他人表明该账户主要执行自动化操作。
   required: false
 Discoverable:
-  description: Whether your profile should be discoverable. Public posts and the profile may be featured or recommended across Mastodon.
+  description: 您的个人资料是否应可被发现。公开帖子和个人资料可能会在 Mastodon 上被推荐或精选。
   required: false
 Extra fields:
-  description: Up to four additional profile fields as name and value pairs, such as your homepage or pronouns. This replaces all existing fields, not just the ones you set here.
+  description: 最多四个额外的个人资料字段，以名称和值对的形式提供，例如您的主页或人称代词。这会替换所有现有字段，而不仅仅是您在此处设置的字段。
   required: false
 Attribution domains:
-  description: Websites allowed to credit you, which protects against false attributions. This replaces all existing attribution domains, not just the ones you set here.
+  description: 允许为您署名的网站，这可以防止虚假署名。这会替换所有现有的署名域名，而不仅仅是您在此处设置的域名。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `mastodon.update_profile`. A basic example looks like this:
+在 YAML 中，此动作写作 `mastodon.update_profile`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -89,98 +89,98 @@ action: |
     note: "Automated updates from my smart home."
 {% endexample %}
 
-To find the `config_entry_id`, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, select this action, choose your Mastodon account, and switch to YAML mode.
+要查找 `config_entry_id`，请前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}，选择此动作，选择您的 Mastodon 账户，然后切换到 YAML 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the Mastodon config entry to use.
+    要使用的 Mastodon 配置条目的 ID。
   required: true
   type: string
 display_name:
   description: >
-    The display name to set on your profile.
+    要在您的个人资料上设置的显示名称。
   required: false
   type: string
 note:
   description: >
-    The bio to set on your profile. You can mention other people or use hashtags.
+    要在您的个人资料上设置的简介。您可以提及其他人或使用话题标签。
   required: false
   type: string
 avatar:
   description: >
-    An image to set as your profile picture. WEBP, PNG, or JPG. At most 8 MB.
-    Downscaled to 400x400px. Cannot be combined with delete_avatar.
+    要设置为头像的图片。支持 WEBP、PNG 或 JPG。最大 8 MB。
+    会缩小至 400x400px。不能与 delete_avatar 同时使用。
   required: false
   type: map
 avatar_description:
   description: >
-    "Alternative text describing your avatar for people who are blind or visually impaired. Tip: If using a profile photo, describe the person pictured in a few words using third person and avoid redundant phrases like *Photo of*. For example: *Alex wearing a green shirt and glasses*."
+    "为盲人或视障人士描述您头像的替代文本。提示：如果使用个人照片，请用第三人称用几个词描述照片中的人，并避免使用 *Photo of* 之类的冗余短语。例如：*Alex wearing a green shirt and glasses*。"
   required: false
   type: string
 delete_avatar:
   description: >
-    Permanently remove your current profile picture. Cannot be combined with
-    avatar.
+    永久移除您当前的头像。不能与
+    avatar 同时使用。
   required: false
   type: boolean
   default: false
 header:
   description: >
-    An image to set as your profile header. WEBP, PNG, or JPG. At most 8 MB.
-    Downscaled to 1500x500px. Cannot be combined with delete_header.
+    要设置为个人资料页眉的图片。支持 WEBP、PNG 或 JPG。最大 8 MB。
+    会缩小至 1500x500px。不能与 delete_header 同时使用。
   required: false
   type: map
 header_description:
   description: >
-    Alternative text describing your profile header for people who are blind or visually impaired.
+    为盲人或视障人士描述您的个人资料页眉的替代文本。
   required: false
   type: string
 delete_header:
   description: >
-    Permanently remove your current header picture. Cannot be combined with
-    header.
+    永久移除您当前的页眉图片。不能与
+    header 同时使用。
   required: false
   type: boolean
   default: false
 locked:
   description: >
-    Lock your profile. A locked profile requires you to approve followers and
-    hides your posts from non-followers.
+    锁定您的个人资料。锁定的个人资料需要您批准关注者，
+    并向非关注者隐藏您的帖子。
   required: false
   type: boolean
   default: false
 bot:
   description: >
-    Signal to others that the account mainly performs automated actions.
+    向他人表明该账户主要执行自动化操作。
   required: false
   type: boolean
   default: false
 discoverable:
   description: >
-    Whether your profile should be discoverable. Public posts and the profile
-    may be featured or recommended across Mastodon.
+    您的个人资料是否应可被发现。公开帖子和个人资料
+    可能会在 Mastodon 上被推荐或精选。
   required: false
   type: boolean
   default: false
 fields:
   description: >
-    Up to four additional profile fields as name and value pairs. This replaces
-    all existing fields, not just the ones you set here.
+    最多四个额外的个人资料字段，以名称和值对的形式提供。这会替换
+    所有现有字段，而不仅仅是您在此处设置的字段。
   required: false
   type: list
 attribution_domains:
   description: >
-    Websites allowed to credit you, which protects against false attributions.
-    This replaces all existing attribution domains, not just the ones you set
-    here.
+    允许为您署名的网站，这可以防止虚假署名。
+    这会替换所有现有的署名域名，而不仅仅是您在此处设置的
+    域名。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

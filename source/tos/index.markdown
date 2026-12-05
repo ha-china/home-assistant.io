@@ -1,103 +1,103 @@
 ---
-title: "Terms of Service"
-description: "The Terms of Service that should be accepted to own a Home Assistant account."
+title: "服务条款"
+description: "拥有 Home Assistant 账户所需接受的服务条款。"
 sidebar: false
 ---
 
-The following terms and conditions govern all use of the Home Assistant website and all content, services and products available at or through the website, including, but not limited to, Home Assistant Forum Software, Home Assistant Support Forums and the Home Assistant Hosting service ("Hosting"), (taken together, the Website). The Website is owned and operated by Home Assistant. The Website is offered subject to your acceptance without modification of all of the terms and conditions contained herein and all other operating rules, policies (including, without limitation, Home Assistant’s [Privacy Policy](/privacy/) and [Code of Conduct](/code_of_conduct/)) and procedures that may be published from time to time on this Site by Home Assistant (collectively, the "Agreement").
+以下条款和条件适用于 Home Assistant 网站及通过该网站提供或可获取的所有内容、服务和产品的全部使用，包括但不限于 Home Assistant 论坛软件、Home Assistant 支持论坛和 Home Assistant 托管服务（"托管"）（以上统称为"本网站"）。本网站由 Home Assistant 拥有并运营。本网站的提供以您不加修改地接受本文所含全部条款和条件，以及 Home Assistant 不时在本网站上发布的所有其他运营规则、政策（包括但不限于 Home Assistant 的[隐私政策](/privacy/)和[行为准则](/code_of_conduct/)）和程序为前提（以上统称为"本协议"）。
 
-Please read this Agreement carefully before accessing or using the Website. By accessing or using any part of the web site, you agree to become bound by the terms and conditions of this agreement. If you do not agree to all the terms and conditions of this agreement, then you may not access the Website or use any services. If these terms and conditions are considered an offer by Home Assistant, acceptance is expressly limited to these terms. The Website is available only to individuals who are at least 13 years old.
+在访问或使用本网站之前，请仔细阅读本协议。通过访问或使用本网站的任何部分，即表示您同意受本协议条款和条件的约束。如果您不同意本协议的全部条款和条件，则您不得访问本网站或使用任何服务。如果这些条款和条件被视为 Home Assistant 发出的要约，则承诺明确仅限于这些条款。本网站仅向年满 13 岁的人士开放。
 
-## 1. Your Home Assistant Account
+## 1. 您的 Home Assistant 账户
 
-If you create an account on the Website, you are responsible for maintaining the security of your account and you are fully responsible for all activities that occur under the account. You must immediately notify Home Assistant of any unauthorized uses of your account or any other breaches of security. Home Assistant will not be liable for any acts or omissions by you, including any damages of any kind incurred as a result of such acts or omissions.
+如果您在本网站上创建账户，您有责任维护账户的安全，并对在该账户下发生的所有活动承担全部责任。您必须立即将任何未经授权的账户使用或任何其他安全漏洞通知 Home Assistant。对于您的任何作为或不作为，包括由此产生的任何类型的损害，Home Assistant 概不负责。
 
-## 2. Responsibility of Contributors
+## 2. 贡献者的责任
 
-If you post material to the Website, post links on the Website, or otherwise make (or allow any third party to make) material available by means of the Website (any such material, "Content"), You are entirely responsible for the content of, and any harm resulting from, that Content. That is the case regardless of whether the Content in question constitutes text, graphics, an audio file, or computer software. By making Content available, you represent and warrant that:
+如果您向本网站发布材料、在本网站上发布链接，或以其他方式通过本网站提供（或允许任何第三方提供）材料（任何此类材料称为"内容"），您将对这些内容及其造成的任何损害承担全部责任。无论相关内容是文本、图形、音频文件还是计算机软件，情况均是如此。通过提供内容，您声明并保证：
 
-- the downloading, copying and use of the Content will not infringe the proprietary rights, including but not limited to the copyright, patent, trademark or trade secret rights, of any third party;
-- if your employer has rights to intellectual property you create, you have either (i) received permission from your employer to post or make available the Content, including but not limited to any software, or (ii) secured from your employer a waiver as to all rights in or to the Content;
-- you have fully complied with any third-party licenses relating to the Content, and have done all things necessary to successfully pass through to end users any required terms;
-- the Content does not contain or install any viruses, worms, malware, Trojan horses or other harmful or destructive content;
-- the Content is not spam, is not machine- or randomly-generated, and does not contain unethical or unwanted commercial content designed to drive traffic to third party sites or boost the search engine rankings of third party sites, or to further unlawful acts (such as phishing) or mislead recipients as to the source of the material (such as spoofing);
-- the Content is not pornographic, does not contain threats or incite violence, and does not violate the privacy or publicity rights of any third party;
-- your content is not getting advertised via unwanted electronic messages such as spam links on newsgroups, email lists, blogs and web sites, and similar unsolicited promotional methods;
-- your content is not named in a manner that misleads your readers into thinking that you are another person or company; and
-- you have, in the case of Content that includes computer code, accurately categorized and/or described the type, nature, uses and effects of the materials, whether requested to do so by Home Assistant or otherwise.
+- 下载、复制和使用该内容不会侵犯任何第三方的专有权利，包括但不限于版权、专利、商标或商业秘密权利；
+- 如果您的雇主对您创作的知识产权拥有权利，您要么 (i) 已获得雇主的许可发布或提供该内容（包括但不限于任何软件），要么 (ii) 已从雇主处获得对该内容所有权利的放弃；
+- 您已完全遵守与该内容相关的任何第三方许可，并已采取一切必要措施，成功地将任何必需的条款传递给最终用户；
+- 该内容不包含也不安装任何病毒、蠕虫、恶意软件、木马或其他有害或破坏性内容；
+- 该内容不是垃圾信息，不是机器生成或随机生成的，并且不包含旨在为第三方网站引流或提升第三方网站搜索引擎排名、或助长非法行为（如网络钓鱼）或误导接收者对材料来源（如欺骗）的不道德或不受欢迎的商业内容；
+- 该内容不含色情内容，不包含威胁或煽动暴力，也不侵犯任何第三方的隐私权或形象权；
+- 您的内容不会通过不受欢迎的电子消息进行广告宣传，例如在新闻组、邮件列表、博客和网站上发布垃圾链接，以及类似的未经请求的推广方式；
+- 您的内容的命名方式不会误导读者以为您是另一个人或另一家公司；以及
+- 对于包含计算机代码的内容，无论 Home Assistant 是否要求，您都已准确地对材料的类型、性质、用途和效果进行了分类和/或描述。
 
-## 3. User Content License
+## 3. 用户内容许可
 
-User contributions are licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License](https://creativecommons.org/licenses/by-nc-sa/3.0/). Without limiting any of those representations or warranties, Home Assistant has the right (though not the obligation) to, in Home Assistant’s sole discretion (i) refuse or remove any content that, in Home Assistant’s reasonable opinion, violates any Home Assistant policy or is in any way harmful or objectionable, or (ii) terminate or deny access to and use of the Website to any individual or entity for any reason, in Home Assistant’s sole discretion. Home Assistant will have no obligation to provide a refund of any amounts previously paid.
+用户贡献内容根据[知识共享署名-非商业性使用-相同方式共享 3.0 未本地化版本许可协议](https://creativecommons.org/licenses/by-nc-sa/3.0/)进行许可。在不限制上述任何声明或保证的前提下，Home Assistant 有权（但无义务）自行决定：(i) 拒绝或删除任何在 Home Assistant 合理看来违反任何 Home Assistant 政策或以任何方式有害或令人反感的内容，或 (ii) 自行决定以任何理由终止或拒绝任何个人或实体访问和使用本网站。Home Assistant 没有义务退还任何已支付的款项。
 
-## 4. Payment and Renewal
+## 4. 付款与续订
 
-### General Terms
+### 一般条款
 
-Optional paid services or upgrades may be available on the Website. When utilizing an optional paid service or upgrade, you agree to pay Home Assistant the monthly or annual subscription fees indicated. Payments will be charged on a pre-pay basis on the day you begin utilizing the service or upgrade and will cover the use of that service or upgrade for a monthly or annual subscription period as indicated. These fees are not refundable.
+本网站上可能提供可选的付费服务或升级。在使用可选的付费服务或升级时，您同意向 Home Assistant 支付所示的月度或年度订阅费。付款将在您开始使用该服务或升级之日以预付方式收取，并将涵盖所示的一个月度或年度订阅期内对该服务或升级的使用。这些费用不予退还。
 
-### Automatic Renewal
+### 自动续订
 
-Unless you notify Home Assistant before the end of the applicable subscription period that you want to cancel a service or upgrade, your subscription will automatically renew and you authorize us to collect the then-applicable annual or monthly subscription fee (as well as any taxes) using any credit card or other payment mechanism we have on record for you. Subscriptions can be canceled at any time.
+除非您在适用订阅期结束前通知 Home Assistant 您想取消某项服务或升级，否则您的订阅将自动续订，并且您授权我们使用我们记录的您的任何信用卡或其他付款方式收取届时适用的年度或月度订阅费（以及任何税费）。订阅可随时取消。
 
-## 5. Services
+## 5. 服务
 
-### Hosting, Support Services
+### 托管、支持服务
 
-Optional Hosting and Support services may be provided by Home Assistant under the terms and conditions for each such service. By signing up for a Hosting/Support or Support services account, you agree to abide by such terms and conditions.
+Home Assistant 可根据每项此类服务的条款和条件提供可选的托管和支持服务。通过注册托管/支持或支持服务账户，您同意遵守此类条款和条件。
 
-## 6. Responsibility of Website Visitors
+## 6. 网站访问者的责任
 
-Home Assistant has not reviewed, and cannot review, all of the material, including computer software, posted to the Website, and cannot therefore be responsible for that material’s content, use or effects. By operating the Website, Home Assistant does not represent or imply that it endorses the material there posted, or that it believes such material to be accurate, useful or non-harmful. You are responsible for taking precautions as necessary to protect yourself and your computer systems from viruses, worms, Trojan horses, and other harmful or destructive content. The Website may contain content that is offensive, indecent, or otherwise objectionable, as well as content containing technical inaccuracies, typographical mistakes, and other errors. The Website may also contain material that violates the privacy or publicity rights, or infringes the intellectual property and other proprietary rights, of third parties, or the downloading, copying or use of which is subject to additional terms and conditions, stated or unstated. Home Assistant disclaims any responsibility for any harm resulting from the use by visitors of the Website, or from any downloading by those visitors of content there posted.
+Home Assistant 尚未审查、也无法审查发布到本网站的所有材料（包括计算机软件），因此无法对这些材料的内容、使用或效果负责。通过运营本网站，Home Assistant 并不表示或暗示其认可发布在该网站上的材料，或认为此类材料准确、有用或无害。您有责任采取必要的预防措施，保护您自己和您的计算机系统免受病毒、蠕虫、木马和其他有害或破坏性内容的侵害。本网站可能包含冒犯性、不雅或其他令人反感的内容，以及包含技术不准确、印刷错误和其他错误的内容。本网站还可能包含侵犯第三方隐私权或形象权、或侵犯第三方知识产权和其他专有权利的材料，或者其下载、复制或使用受明示或默示的额外条款和条件约束的材料。对于访问者使用本网站或访问者下载该网站发布的内容所造成的任何损害，Home Assistant 概不负责。
 
-## 7. Content Posted on Other Websites
+## 7. 发布在其他网站上的内容
 
-We have not reviewed, and cannot review, all of the material, including computer software, made available through the websites and webpages to which Home Assistant links, and that link to Home Assistant. Home Assistant does not have any control over those non-Home Assistant websites and webpages, and is not responsible for their contents or their use. By linking to a non-Home Assistant website or webpage, Home Assistant does not represent or imply that it endorses such website or webpage. You are responsible for taking precautions as necessary to protect yourself and your computer systems from viruses, worms, Trojan horses, and other harmful or destructive content. Home Assistant disclaims any responsibility for any harm resulting from your use of non-Home Assistant websites and webpages.
+我们尚未审查、也无法审查通过 Home Assistant 链接到的网站和网页以及链接到 Home Assistant 的网站和网页提供的所有材料（包括计算机软件）。Home Assistant 对那些非 Home Assistant 的网站和网页没有任何控制权，也不对其内容或使用负责。通过链接到非 Home Assistant 的网站或网页，Home Assistant 并不表示或暗示其认可该网站或网页。您有责任采取必要的预防措施，保护您自己和您的计算机系统免受病毒、蠕虫、木马和其他有害或破坏性内容的侵害。对于您使用非 Home Assistant 的网站和网页所造成的任何损害，Home Assistant 概不负责。
 
-## 8. Copyright Infringement and DMCA Policy
+## 8. 版权侵权与 DMCA 政策
 
-As Home Assistant asks others to respect its intellectual property rights, it respects the intellectual property rights of others. If you believe that material located on or linked to by Home Assistant violates your copyright, and if this website resides in the USA, you are encouraged to notify Home Assistant in accordance with Home Assistant’s [Digital Millennium Copyright Act](https://en.wikipedia.org/wiki/Digital_Millennium_Copyright_Act) ("DMCA") Policy. Home Assistant will respond to all such notices, including as required or appropriate by removing the infringing material or disabling all links to the infringing material. Home Assistant will terminate a visitor’s access to and use of the Website if, under appropriate circumstances, the visitor is determined to be a repeat infringer of the copyrights or other intellectual property rights of Home Assistant or others. In the case of such termination, Home Assistant will have no obligation to provide a refund of any amounts previously paid to Home Assistant.
+由于 Home Assistant 要求他人尊重其知识产权，它也尊重他人的知识产权。如果您认为 Home Assistant 上或链接到的材料侵犯了您的版权，并且本网站位于美国，我们鼓励您根据 Home Assistant 的[《数字千年版权法案》](https://en.wikipedia.org/wiki/Digital_Millennium_Copyright_Act)（"DMCA"）政策通知 Home Assistant。Home Assistant 将回应所有此类通知，包括在需要或适当时删除侵权材料或禁用指向侵权材料的所有链接。如果在适当的情况下，访问者被认定是 Home Assistant 或他人版权或其他知识产权的屡次侵权者，Home Assistant 将终止该访问者对本网站的访问和使用。在此类终止的情况下，Home Assistant 没有义务退还之前向 Home Assistant 支付的任何款项。
 
-## 9. Intellectual Property
+## 9. 知识产权
 
-This Agreement does not transfer from Home Assistant to you any Home Assistant or third party intellectual property, and all right, title and interest in and to such property will remain (as between the parties) solely with Home Assistant. Home Assistant, Home Assistant, the Home Assistant logo, and all other trademarks, service marks, graphics and logos used in connection with Home Assistant, or the Website are trademarks or registered trademarks of Home Assistant or Home Assistant’s licensors. Other trademarks, service marks, graphics and logos used in connection with the Website may be the trademarks of other third parties. Your use of the Website grants you no right or license to reproduce or otherwise use any Home Assistant or third-party trademarks.
+本协议不会将任何 Home Assistant 或第三方的知识产权从 Home Assistant 转让给您，此类财产的一切权利、所有权和利益将（在双方之间）仅归 Home Assistant 所有。Home Assistant、Home Assistant 名称、Home Assistant 徽标，以及与 Home Assistant 或本网站相关的所有其他商标、服务标记、图形和徽标，均为 Home Assistant 或其许可方的商标或注册商标。与本网站相关的其他商标、服务标记、图形和徽标可能是其他第三方的商标。您对本网站的使用不授予您复制或以其他方式使用任何 Home Assistant 或第三方商标的任何权利或许可。
 
-## 10. Advertisements
+## 10. 广告
 
-Home Assistant reserves the right to display advertisements on your content unless you have purchased an Ad-free Upgrade or a Services account.
+除非您已购买无广告升级或服务账户，否则 Home Assistant 保留在您的内容上展示广告的权利。
 
-## 11. Attribution
+## 11. 署名
 
-Home Assistant reserves the right to display attribution links such as ‘Powered by Home Assistant,’ theme author, and font attribution in your content footer or toolbar. Footer credits and the Home Assistant toolbar may not be removed regardless of upgrades purchased.
+Home Assistant 保留在您的内容页脚或工具栏中显示诸如"Powered by Home Assistant"、主题作者和字体署名等署名链接的权利。无论购买何种升级，页脚致谢和 Home Assistant 工具栏均不得移除。
 
-## 12. Changes
+## 12. 变更
 
-Home Assistant reserves the right, at its sole discretion, to modify or replace any part of this Agreement. It is your responsibility to check this Agreement periodically for changes. Your continued use of or access to the Website following the posting of any changes to this Agreement constitutes acceptance of those changes. Home Assistant may also, in the future, offer new services and/or features through the Website (including, the release of new tools and resources). Such new features and/or services shall be subject to the terms and conditions of this Agreement.
+Home Assistant 保留自行决定修改或替换本协议任何部分的权利。您有责任定期查看本协议的变更。在本协议的任何变更发布后，您继续使用或访问本网站即构成接受这些变更。Home Assistant 未来还可能通过本网站提供新的服务和/或功能（包括发布新工具和资源）。此类新功能和/或服务应受本协议条款和条件的约束。
 
-## 13. Termination
+## 13. 终止
 
-Home Assistant may terminate your access to all or any part of the Website at any time, with or without cause, with or without notice, effective immediately. If you wish to terminate this Agreement or your Home Assistant account (if you have one), you may simply discontinue using the Website. All provisions of this Agreement which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity and limitations of liability.
+Home Assistant 可随时终止您对本网站全部或任何部分的访问，无论有无理由，无论是否通知，立即生效。如果您希望终止本协议或您的 Home Assistant 账户（如果您有账户），您只需停止使用本网站即可。本协议中按其性质应在终止后继续有效的所有条款在终止后仍然有效，包括但不限于所有权条款、免责声明、赔偿和责任限制。
 
-## 14. Disclaimer of Warranties
+## 14. 免责声明
 
-The Website is provided "as is". Home Assistant and its suppliers and licensors hereby disclaim all warranties of any kind, express or implied, including, without limitation, the warranties of merchantability, fitness for a particular purpose and non-infringement. Neither Home Assistant nor its suppliers and licensors, makes any warranty that the Website will be error free or that access thereto will be continuous or uninterrupted. If you’re actually reading this, here’s [a treat](https://www.newyorker.com/humor/daily-shouts/the-hundred-best-lists-of-all-time). You understand that you download from, or otherwise obtain content or services through, the Website at your own discretion and risk.
+本网站按"原样"提供。Home Assistant 及其供应商和许可方在此声明不承担任何明示或默示的保证，包括但不限于适销性、特定用途适用性和不侵权的保证。Home Assistant 及其供应商和许可方均不对本网站无错误或访问连续或不间断作出任何保证。如果您真的在读到这里，这里有一份[小礼物](https://www.newyorker.com/humor/daily-shouts/the-hundred-best-lists-of-all-time)。您理解并同意，您通过本网站下载或以其他方式获取内容或服务，均由您自行斟酌并自担风险。
 
-## 15. Limitation of Liability
+## 15. 责任限制
 
-In no event will Home Assistant, or its suppliers or licensors, be liable with respect to any subject matter of this agreement under any contract, negligence, strict liability or other legal or equitable theory for: (i) any special, incidental or consequential damages; (ii) the cost of procurement for substitute products or services; (iii) for interruption of use or loss or corruption of data; or (iv) for any amounts that exceed the fees paid by you to Home Assistant under this agreement during the twelve (12) month period prior to the cause of action. Home Assistant shall have no liability for any failure or delay due to matters beyond their reasonable control. The foregoing shall not apply to the extent prohibited by applicable law.
+在任何情况下，对于本协议的任何主题事项，Home Assistant 或其供应商或许可方均不根据任何合同、过失、严格责任或其他法律或衡平理论对以下事项承担责任：(i) 任何特殊的、附带的或后果性的损害；(ii) 替代产品或服务的采购成本；(iii) 使用中断或数据丢失或损坏；或 (iv) 超出您在诉因产生前十二（12）个月内向 Home Assistant 支付的费用的任何金额。对于超出其合理控制范围的事项导致的任何故障或延迟，Home Assistant 不承担责任。在适用法律禁止的范围内，上述规定不适用。
 
-## 16. General Representation and Warranty
+## 16. 一般声明与保证
 
-You represent and warrant that (i) your use of the Website will be in strict accordance with the Home Assistant [Privacy Policy](/privacy), [Community Guidelines](https://community.home-assistant.io/t/how-to-help-us-help-you-or-how-to-ask-a-good-question/114371), with this Agreement and with all applicable laws and regulations (including without limitation any local laws or regulations in your country, state, city, or other governmental area, regarding online conduct and acceptable content, and including all applicable laws regarding the transmission of technical data exported from the country in which this website resides or the country in which you reside) and (ii) your use of the Website will not infringe or misappropriate the intellectual property rights of any third party.
+您声明并保证：(i) 您对本网站的使用将严格遵守 Home Assistant 的[隐私政策](/privacy)、[社区准则](https://community.home-assistant.io/t/how-to-help-us-help-you-or-how-to-ask-a-good-question/114371)、本协议以及所有适用的法律法规（包括但不限于您所在国家、州、城市或其他政府辖区关于在线行为和可接受内容的任何地方法律法规，以及关于从本网站所在国家或您所在国家传输技术数据的所有适用法律）；并且 (ii) 您对本网站的使用不会侵犯或挪用任何第三方的知识产权。
 
-## 17. Indemnification
+## 17. 赔偿
 
-You agree to indemnify and hold harmless Home Assistant, its contractors, and its licensors, and their respective directors, officers, employees and agents from and against any and all claims and expenses, including attorneys’ fees, arising out of your use of the Website, including but not limited to your violation of this Agreement.
+您同意赔偿并使 Home Assistant、其承包商及其许可方，以及他们各自的董事、高管、员工和代理人免受因您使用本网站而产生的任何及所有索赔和费用（包括律师费）的损害，包括但不限于您违反本协议的行为。
 
-## 18. Miscellaneous
+## 18. 其他
 
-This Agreement constitutes the entire agreement between Home Assistant and you concerning the subject matter hereof, and they may only be modified by a written amendment signed by an authorized executive of Home Assistant, or by the posting by Home Assistant of a revised version. Except to the extent applicable law, if any, provides otherwise, this Agreement, any access to or use of the Website will be governed by the laws of the state of California, U.S.A., excluding its conflict of law provisions, and the proper venue for any disputes arising out of or relating to any of the same will be the state and federal courts located in San Francisco County, California. Except for claims for injunctive or equitable relief or claims regarding intellectual property rights (which may be brought in any competent court without the posting of a bond), any dispute arising under this Agreement shall be finally settled in accordance with the Comprehensive Arbitration Rules of the Judicial Arbitration and Mediation Service, Inc. (“JAMS”) by three arbitrators appointed in accordance with such Rules. The arbitration shall take place in San Francisco, California, in the English language and the arbitral decision may be enforced in any court. The prevailing party in any action or proceeding to enforce this Agreement shall be entitled to costs and attorneys’ fees. If any part of this Agreement is held invalid or unenforceable, that part will be construed to reflect the parties’ original intent, and the remaining portions will remain in full force and effect. A waiver by either party of any term or condition of this Agreement or any breach thereof, in any one instance, will not waive such term or condition or any subsequent breach thereof. You may assign your rights under this Agreement to any party that consents to, and agrees to be bound by, its terms and conditions; Home Assistant may assign its rights under this Agreement without condition. This Agreement will be binding upon and will inure to the benefit of the parties, their successors and permitted assigns.
+本协议构成 Home Assistant 与您之间就本协议主题事项达成的完整协议，且只能由 Home Assistant 授权高管签署的书面修订，或由 Home Assistant 发布修订版本进行修改。除适用法律（如有）另有规定外，本协议以及对本网站的任何访问或使用将受美国加利福尼亚州法律管辖，不包括其法律冲突条款，因本协议引起的或与之相关的任何争议的适当管辖地将是位于加利福尼亚州旧金山县的州法院和联邦法院。除禁令或衡平法救济的索赔或有关知识产权的索赔（可在任何有管辖权的法院提起而无需提供保证金）外，根据本协议产生的任何争议应根据司法仲裁与调解服务公司（"JAMS"）的全面仲裁规则，由按照该规则指定的三名仲裁员进行最终解决。仲裁应在加利福尼亚州旧金山以英语进行，仲裁裁决可在任何法院执行。在任何执行本协议的诉讼或程序中，胜诉方有权获得费用和律师费。如果本协议的任何部分被认定无效或不可执行，该部分将被解释为反映双方的原意，其余部分仍将完全有效。任何一方在任何一次情况下放弃本协议的任何条款或条件或任何违反行为，并不意味着放弃该条款或条件或其后的任何违反行为。您可以将本协议项下的权利转让给同意并同意受其条款和条件约束的任何一方；Home Assistant 可以无条件转让其在本协议项下的权利。本协议对双方及其继承人和允许的受让人具有约束力并使其受益。
 
-This document is CC-BY-SA. It was last updated February 20, 2017.
+本文档采用 CC-BY-SA 许可。最后更新于 2017 年 2 月 20 日。
 
-Originally adapted from the [WordPress Terms of Service](https://wordpress.com/tos/).
+最初改编自 [WordPress 服务条款](https://wordpress.com/tos/)。

@@ -1,61 +1,61 @@
 ---
-title: "Resume"
+title: "恢复"
 action: nzbget.resume
 domain: nzbget
-description: "Resumes the NZBGet download queue."
+description: "恢复 NZBGet 下载队列。"
 related_actions:
   - nzbget.pause
   - nzbget.set_speed
 ---
 
-The **NZBGet: Resume** action restarts the NZBGet download queue after it has been paused. It is the counterpart to [Pause](/actions/nzbget.pause/).
+**NZBGet: 恢复**动作在 NZBGet 下载队列被暂停后重新启动它。它是[暂停](/actions/nzbget.pause/)的对应操作。
 
-This is handy for picking downloads back up automatically, for example, resuming them once a video call ends or overnight when your connection is quiet.
+这非常适合自动恢复下载，例如在视频通话结束后恢复下载，或在夜间网络空闲时进行下载。
 
 {% include actions/ui_header.md %}
 
-To resume the download queue from an automation or a script:
+要在自动化或脚本中恢复下载队列：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NZBGet: Resume**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **NZBGet: 恢复**。
+6. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nzbget.resume`. A basic example looks like this:
+在 YAML 中，此动作写作 `nzbget.resume`。一个基本示例如下：
 
 {% example %}
 action: |
   action: nzbget.resume
 {% endexample %}
 
-This resumes the download queue.
+这将恢复下载队列。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: resume downloads overnight
+### 自动化：夜间恢复下载
 
-When everyone is asleep, resume NZBGet so downloads run while the connection is quiet.
+当所有人都入睡后，恢复 NZBGet，让下载在网络空闲时进行。
 
-- **Trigger**: Time, 02:00
-- **Action**: NZBGet: Resume
+- **触发器**：时间，02:00
+- **动作**：NZBGet: 恢复
 
-{% details "YAML example for resuming downloads overnight" %}
+{% details "夜间恢复下载的 YAML 示例" %}
 
 {% example %}
 automation: |

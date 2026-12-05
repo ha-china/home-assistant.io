@@ -1,11 +1,11 @@
 ---
-description: Instructions on setting up Evil Genius Labs products within Home Assistant.
+description: 在 Home Assistant 中设置 Evil Genius Labs 产品的说明。
 ha_release: '2021.12'
 ha_domain: evil_genius_labs
 ---
 
-This {% term integration %} allows you to control and monitor the artworks by [Evil Genius Labs](https://www.evilgeniuslabs.org/). Tested with the Fibonacci256.
+此{% term integration %}允许您控制和监控 [Evil Genius Labs](https://www.evilgeniuslabs.org/) 的艺术作品。已使用 Fibonacci256 进行测试。
 
-If the integration is unable to connect, make sure the firmware is up to date.
+如果集成无法连接，请确保固件为最新版本。
 
 {% include integrations/config_flow.md %}

@@ -1,0 +1,6 @@
+source/_actions/alarm_control_panel.alarm_arm_away.markdown
+source/_actions/hassio.host_shutdown.markdown
+source/_actions/image_processing.scan.markdown
+source/_actions/light.toggle.markdown
+source/_actions/mijn_farmad_apotheek.search_medication.markdown
+source/_actions/scene.create.markdown

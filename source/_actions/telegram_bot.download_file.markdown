@@ -1,45 +1,45 @@
 ---
-title: "Download file"
+title: "下载文件"
 action: telegram_bot.download_file
 domain: telegram_bot
 response: optional
-description: "Downloads a file received by a Telegram bot to local storage."
+description: "将由 Telegram 机器人接收的文件下载到本地存储。"
 ---
 
-Use this action to save a file someone sent to your Telegram bot, such as a photo or document, to your Home Assistant storage. You need the file ID, which Telegram includes in the event for the received message.
+使用此动作可将他人发送到你的 Telegram 机器人的文件（例如照片或文档）保存到你的 Home Assistant 存储中。你需要文件 ID，Telegram 会在收到的消息事件中包含该 ID。
 
 {% include actions/ui_header.md %}
 
-To download a file from an automation or a script:
+要从自动化或脚本中下载文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Download file**.
-6. Enter the **File ID** and, optionally, a **Directory path** and **File name**.
-7. In the **Response variable** field, enter a name to store the data in, such as `downloaded_file`.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **则执行** 部分中，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Telegram bot: 下载文件**。
+6. 输入 **文件 ID**，并可选填写 **目录路径** 和 **文件名**。
+7. 在 **响应变量** 字段中，输入一个用于存储数据的名称，例如 `downloaded_file`。
+8. 选择 **保存**。
 
-If you have more than one Telegram bot, set the **Config entry ID** to choose which bot downloads the file. With a single bot, you can leave it empty.
+如果你有多个 Telegram 机器人，请设置 **配置条目 ID** 以选择由哪个机器人下载文件。只有一个机器人时，可以将其留空。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 File ID:
-  description: "The ID of the file to download. It comes from the event for the received message."
+  description: "要下载的文件的 ID。它来自收到的消息事件。"
   required: true
 Directory path:
-  description: "The local directory to save the file to. Defaults to the telegram_bot directory in your Home Assistant configuration directory."
+  description: "用于保存文件的本地目录。默认为 Home Assistant 配置目录中的 telegram_bot 目录。"
 File name:
-  description: "The name to save the file as. Defaults to the original file name."
+  description: "保存文件时使用的名称。默认为原始文件名。"
 Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.download_file`:
+在 YAML 中，将此动作引用为 `telegram_bot.download_file`：
 
 {% example %}
 action: |
@@ -49,36 +49,36 @@ action: |
   response_variable: downloaded_file
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 file_id:
-  description: "The ID of the file to download. It comes from the event for the received message."
+  description: "要下载的文件的 ID。它来自收到的消息事件。"
   required: true
   type: string
 directory_path:
-  description: "The local directory to save the file to. Defaults to the telegram_bot directory in your Home Assistant configuration directory."
+  description: "用于保存文件的本地目录。默认为 Home Assistant 配置目录中的 telegram_bot 目录。"
   required: false
   type: string
 file_name:
-  description: "The name to save the file as. Defaults to the original file name."
+  description: "保存文件时使用的名称。默认为原始文件名。"
   required: false
   type: string
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果你有多个机器人，则此项为必填。"
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-When the file is downloaded, the action returns the local path where it was saved:
+文件下载完成后，该动作会返回其保存到的本地路径：
 
-- `file_path`: The full path to the downloaded file.
+- `file_path`：已下载文件的完整路径。
 
-An example response looks like this:
+示例响应如下所示：
 
 ```yaml
 file_path: /config/telegram_bot/my_downloaded_file

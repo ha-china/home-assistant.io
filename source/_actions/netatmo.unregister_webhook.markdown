@@ -1,46 +1,46 @@
 ---
-title: "Unregister webhook"
+title: "取消注册 webhook"
 action: netatmo.unregister_webhook
 domain: netatmo
-description: "Manually unregisters the Netatmo webhook from the Netatmo backend."
+description: "手动从 Netatmo 后端取消注册 Netatmo webhook。"
 related_actions:
   - netatmo.register_webhook
 ---
 
-Use this action to manually unregister the Netatmo webhook from the Netatmo backend. This stops Netatmo from pushing instant events to Home Assistant until you register the webhook again.
+使用此动作可手动从 Netatmo 后端取消注册 Netatmo webhook。这将使 Netatmo 停止向 Home Assistant 推送即时事件，直到您重新注册 webhook。
 
 {% include actions/ui_header.md %}
 
-To unregister the webhook from an automation or a script:
+要从自动化或脚本中取消注册 webhook：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Netatmo: Unregister webhook**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Netatmo: Unregister webhook**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `netatmo.unregister_webhook`. A basic example looks like this:
+在 YAML 中，此动作写作 `netatmo.unregister_webhook`。一个基本示例如下：
 
 {% example %}
 action: |
   action: netatmo.unregister_webhook
 {% endexample %}
 
-This unregisters the webhook from the Netatmo backend.
+这将从 Netatmo 后端取消注册 webhook。
 
-## Good to know
+## 了解更多
 
-- While the webhook is unregistered, devices that rely on instant events become less responsive, since their updates arrive through regular polling instead.
-- Use the **Register webhook** action again to restore instant events.
+- 在 webhook 取消注册期间，依赖即时事件的设备响应会变慢，因为它们的更新改为通过常规轮询获取。
+- 再次使用 **Register webhook** 动作即可恢复即时事件。
 
 {% include actions/try_it.md %}
 

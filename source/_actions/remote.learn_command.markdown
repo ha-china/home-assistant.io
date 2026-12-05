@@ -1,53 +1,53 @@
 ---
-title: "Learn remote command"
+title: "学习遥控器命令"
 action: remote.learn_command
 domain: remote
-description: "Teaches a supported remote entity one or more commands."
+description: "向受支持的遥控器实体教授一个或多个命令。"
 related_actions:
   - remote.send_command
   - remote.delete_command
 ---
 
-The **Learn remote command** action teaches a supported remote {% term entity %} one command or a list of commands. Use it when your remote integration can learn IR or RF commands from another remote control.
+**学习遥控器命令**（Learn remote command）动作会向受支持的遥控器{% term entity %}（实体）教授一个命令或一组命令。当你的遥控器集成可以从另一个遥控器学习红外（IR）或射频（RF）命令时，可以使用它。
 
-Learning support depends on the remote integration and the selected remote entity.
+学习功能的支持情况取决于遥控器集成以及所选的遥控器实体。
 
 {% include actions/ui_header.md %}
 
-To learn a remote command from an automation or a script:
+要在自动化或脚本中学习遥控器命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the remote entity, device, area, floor, or label that should learn the command.
-6. From the actions shown for that target, select **Learn remote command**.
-7. _Optional_: Set **Device**, **Command**, **Command type**, **Alternative**, or **Timeout**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create**（创建）来新建一个。
+3. 如果你正在设置新的自动化，请在 **When**（当）部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do**（然后执行）部分，选择 **Add action**（添加动作）。
+5. 选择你想要控制的对象。在 **By target**（按目标）下（参见[目标](#targets)），选择应该学习该命令的遥控器实体、设备、区域、楼层或标签。
+6. 在该目标显示的动作中，选择 **Learn remote command**（学习遥控器命令）。
+7. _可选_：设置 **Device**（设备）、**Command**（命令）、**Command type**（命令类型）、**Alternative**（备选）或 **Timeout**（超时）。
+8. 选择 **Save**（保存）。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: Device ID to learn the command from.
+  description: 用于学习命令的设备 ID。
   required: false
 Command:
-  description: A single command or a list of commands to learn.
+  description: 要学习的一个命令或一组命令。
   required: false
 Command type:
-  description: Type of command to learn. Options are **ir** and **rf**. Default is **ir**.
+  description: 要学习的命令类型。选项为 **ir** 和 **rf**。默认为 **ir**。
   required: false
 Alternative:
-  description: Store the code as an alternative. This is useful for discrete codes, such as a code that only turns a device on.
+  description: 将代码存储为备选。这对于离散代码很有用，例如仅打开设备的代码。
   required: false
 Timeout:
-  description: How long to wait for the command to be learned, in seconds.
+  description: 等待命令被学习的时间，以秒为单位。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `remote.learn_command`. A basic example looks like this:
+在 YAML 中，此动作称为 `remote.learn_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -59,65 +59,65 @@ action: |
     command: mute
 {% endexample %}
 
-This asks `remote.living_room` to learn the `mute` command for `television`.
+这会让 `remote.living_room` 学习 `television` 的 `mute` 命令。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device:
   description: >
-    Device ID to learn the command from.
+    用于学习命令的设备 ID。
   required: false
   type: string
 command:
   description: >
-    A single command or a list of commands to learn.
+    要学习的一个命令或一组命令。
   required: false
   type: string
 command_type:
   description: >
-    Type of command to learn. Accepts `ir` or `rf`.
+    要学习的命令类型。接受 `ir` 或 `rf`。
   required: false
   type: string
   default: ir
 alternative:
   description: >
-    Store the code as an alternative. This is useful for discrete codes, such as a code that only turns a device on.
+    将代码存储为备选。这对于离散代码很有用，例如仅打开设备的代码。
   required: false
   type: boolean
   default: false
 timeout:
   description: >
-    How long to wait for the command to be learned, in seconds.
+    等待命令被学习的时间，以秒为单位。
   required: false
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The action targets remote entities that support learning commands.
-- Learning usually requires you to press a button on the original remote while Home Assistant waits for the signal.
-- The exact device IDs, command names, and supported command types depend on the remote integration.
-- Use [Send remote command](/actions/remote.send_command/) after the command has been learned.
+- 此动作针对支持学习命令的遥控器实体。
+- 学习通常需要你在 Home Assistant 等待信号时按下原始遥控器上的按钮。
+- 具体的设备 ID、命令名称以及支持的命令类型取决于遥控器集成。
+- 命令学习完成后，使用[发送遥控器命令](/actions/remote.send_command/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: learn a mute command from a helper button
+### 自动化：从辅助按钮学习静音命令
 
-When a user-created {% term helper %} button, created separately, is pressed, start learning the TV mute command.
+当用户单独创建的{% term helper %}（辅助元素）按钮被按下时，开始学习电视静音命令。
 
-- **Trigger**: State changed
-  - **Entity**: Learn mute (`input_button.learn_mute`)
-- **Action**: Learn remote command
-  - **Target**: Living room remote
-  - **Device**: television
-  - **Command**: mute
+- **触发器**：状态改变
+  - **实体**：Learn mute（`input_button.learn_mute`）
+- **动作**：学习遥控器命令
+  - **目标**：客厅遥控器
+  - **设备**：television
+  - **命令**：mute
 
-{% details "YAML example for learning a mute command" %}
+{% details "学习静音命令的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -136,20 +136,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: learn an RF command with a longer timeout
+### 自动化：以更长的超时时间学习 RF 命令
 
-When a user-created {% term helper %} button, created separately, is pressed, start learning an RF command and wait up to 30 seconds.
+当用户单独创建的{% term helper %}（辅助元素）按钮被按下时，开始学习一个 RF 命令，并最多等待 30 秒。
 
-- **Trigger**: State changed
-  - **Entity**: Learn gate command (`input_button.learn_gate_command`)
-- **Action**: Learn remote command
-  - **Target**: RF bridge remote
-  - **Device**: gate
-  - **Command**: open
-  - **Command type**: rf
-  - **Timeout**: 30
+- **触发器**：状态改变
+  - **实体**：Learn gate command（`input_button.learn_gate_command`）
+- **动作**：学习遥控器命令
+  - **目标**：RF bridge 遥控器
+  - **设备**：gate
+  - **命令**：open
+  - **命令类型**：rf
+  - **超时**：30
 
-{% details "YAML example for learning an RF command" %}
+{% details "学习 RF 命令的 YAML 示例" %}
 
 {% example %}
 automation: |

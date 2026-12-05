@@ -1,195 +1,196 @@
+--- SOURCE ---
 ---
-description: Instructions on how to integrate a BLUETTI power station with Home Assistant over Modbus TCP.
+description: 有关如何通过 Modbus TCP 将 BLUETTI 储能电源集成到 Home Assistant 的说明。
 ha_release: 2026.11
 ha_domain: bluetti_modbus
 ---
 
-The **BLUETTI Modbus** {% term integration %} connects Home Assistant to your [BLUETTI](https://www.bluettipower.com/) power station over your own network, using the Modbus TCP interface built into the device. There is no account, no API key, and no cloud service involved, so your readings keep arriving in Home Assistant even when your internet connection or the BLUETTI cloud service is down.
+**BLUETTI Modbus** {% term integration %}使用设备内置的 Modbus TCP 接口，通过你自己的网络将 Home Assistant 连接到你的 [BLUETTI](https://www.bluettipower.com/) 储能电源。无需账户、无需 API 密钥，也不涉及云服务，因此即使你的网络连接或 BLUETTI 云服务中断，你的读数仍会持续传到 Home Assistant。
 
-## Supported devices
+## 支持的设备
 
-This integration has been tested with, or reported to work on, the following power stations:
+此集成已在以下储能电源上经过测试，或据报告可在其上运行：
 
 - Balco 260
 
-During setup, the integration checks the model the device reports and refuses any other.
+在设置过程中，集成会检查设备报告的型号，并拒绝任何其他型号。
 
-Modbus TCP is available on devices that have a network connection. If you cannot find the setting on your device, updating its firmware usually adds it.
+Modbus TCP 仅在具备网络连接的设备上可用。如果你在设备上找不到该设置，更新其固件通常就会添加它。
 
-## Prerequisites
+## 前提条件
 
-Modbus TCP is turned off by default, so you need to enable it on the device itself first, through its built-in local web server. Depending on the device's firmware and local network security requirements, you may need to activate the web server first.
+Modbus TCP 默认处于关闭状态，因此你需要先通过设备内置的本地 Web 服务器在设备本身上将其启用。根据设备的固件和本地网络安全要求，你可能需要先激活 Web 服务器。
 
 {% important %}
-Modbus TCP support is only available on some device models and firmware versions. If you cannot find these settings, your device does not support this yet.
+Modbus TCP 支持仅在部分设备型号和固件版本上可用。如果你找不到这些设置，说明你的设备尚不支持。
 {% endimportant %}
 
-1. Make sure the computer you are using is on the same network as the device.
-2. Find the device's IP address on the network configuration page of the BLUETTI app.
-3. Open that IP address in a browser to reach the device's local web page.
-4. Sign in. The username is `admin`; the password is the device's Bluetooth password set in the BLUETTI app, or blank if you never set one. It is not your BLUETTI account password.
-5. Go to **Settings** > **Modbus TCP**, turn on **Enable**, set **Port** to `502`, and select **Settings** to save.
+1. 确保你使用的计算机与设备处于同一网络。
+2. 在 BLUETTI 应用的网络配置页面找到设备的 IP 地址。
+3. 在浏览器中打开该 IP 地址，以访问设备的本地网页。
+4. 登录。用户名为 `admin`；密码是在 BLUETTI 应用中设置的设备蓝牙密码，如果你从未设置过则为空。它不是你的 BLUETTI 账户密码。
+5. 转到 **Settings** > **Modbus TCP**，打开 **Enable**，将 **Port** 设为 `502`，然后选择 **Settings** 保存。
 
-You also need the hostname or IP address of the device on your network. Giving the device a fixed address in your router keeps Home Assistant pointed at the right one.
+你还需要设备在你网络上的主机名或 IP 地址。在路由器中为设备分配固定地址，可确保 Home Assistant 始终指向正确的地址。
 
 {% include integrations/config_flow.md %}
 
-Once Modbus TCP is enabled, a Balco 260 on your network is discovered automatically and shows up under {% my integrations title="**Settings** > **Devices & services**" %} as discovered. A discovered power station is reached on port `502` with device ID `1`, the BLUETTI defaults. If yours uses other settings, add it manually with the fields below. When a power station you added on port `502` with device ID `1` announces itself at a new IP address and answers there, Home Assistant updates its entry.
+启用 Modbus TCP 后，你网络上的 Balco 260 会被自动发现，并在 {% my integrations title="**Settings** > **Devices & services**" %} 下显示为已发现。被发现到的储能电源会使用端口 `502` 和设备 ID `1`（BLUETTI 的默认值）进行访问。如果你的设备使用其他设置，请使用下面的字段手动添加。当你以端口 `502` 和设备 ID `1` 添加的储能电源在新的 IP 地址上宣告自身并在那里响应时，Home Assistant 会更新其条目。
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your BLUETTI power station. For example, `192.168.1.100`."
+  description: "你的 BLUETTI 储能电源的主机名或 IP 地址。例如 `192.168.1.100`。"
 Port:
-  description: "The port the device listens on for Modbus requests. The BLUETTI default is `502`."
+  description: "设备监听 Modbus 请求的端口。BLUETTI 的默认值为 `502`。"
 Device ID:
-  description: "The Modbus device ID of the power station. The BLUETTI default is `1`, and the device's web page has no setting to change it. Keep `1` unless you know your device uses another ID."
+  description: "储能电源的 Modbus 设备 ID。BLUETTI 的默认值为 `1`，并且设备的网页上没有更改它的设置。除非你确定你的设备使用其他 ID，否则请保持为 `1`。"
 {% endconfiguration_basic %}
 
-You change the host, port, or device ID later, for example after your power station gets a new IP address. Go to {% my integrations title="**Settings** > **Devices & services**" %}. From the listed integrations, select **BLUETTI Modbus**, select **Menu** {% icon "mdi:dots-vertical" %} and then **Reconfigure**.
+你可以在之后更改主机、端口或设备 ID，例如在你的储能电源获得新的 IP 地址之后。转到 {% my integrations title="**Settings** > **Devices & services**" %}。在列出的集成中，选择 **BLUETTI Modbus**，选择 **Menu** {% icon "mdi:dots-vertical" %}，然后选择 **Reconfigure**。
 
-## Supported functionality
+## 支持的功能
 
-Your power station is added as a device, with its built-in battery as a child device named **Built-in battery**. The built-in battery is part of the power station, so its device page shows no serial number or firmware version. When you target the power station in an automation, its built-in battery is included.
+你的储能电源会作为一个设备添加，其内置电池作为名为 **Built-in battery** 的子设备。内置电池是储能电源的一部分，因此其设备页面不显示序列号或固件版本。当你在自动化中以储能电源为目标时，其内置电池也会被包含在内。
 
-### Sensors
+### 传感器
 
-On the **Built-in battery** device:
+在 **Built-in battery** 设备上：
 
-- **Voltage**: The battery's voltage.
-- **Current**: The battery's current. The device only reports its magnitude, so it reads the same whether the battery is charging or discharging.
-- **SoC**: The battery's present charge level.
-- **Total charged energy**, **Total discharged energy**: Lifetime battery energy counters, in Wh.
+- **Voltage**：电池的电压。
+- **Current**：电池的电流。设备仅报告其大小，因此无论电池是在充电还是放电，读数都相同。
+- **SoC**：电池当前的充电水平。
+- **Total charged energy**、**Total discharged energy**：电池生命周期内的能量计数器，单位为 Wh。
 
-The following are added as diagnostic entities on the **Built-in battery** device: **SoH**, **Cycle count**, **Cell count**, **Temperature sensor count**.
+以下内容作为诊断实体添加到 **Built-in battery** 设备上：**SoH**、**Cycle count**、**Cell count**、**Temperature sensor count**。
 
-On the power station:
+在储能电源上：
 
-- **AC output power**, **AC output voltage**, **AC output current**, **Total AC output energy**: What the device is feeding to AC loads.
-- **PV 1 input voltage**, **PV 1 input current**, **PV 1 input power**, and the same for **PV 2** to **PV 4**: Each of the four solar inputs (MPPT trackers). An input with no panel connected reads 0.
-- **PV AC power**, **PV AC energy**, **Total PV input power**, **Total PV input energy**: Combined solar production.
-- **Grid frequency**, **Grid voltage**, **Grid current**, **Grid input power**: What the device reads from the grid.
-- **Total grid import energy**, **Total grid export energy**: Lifetime grid energy counters, where the device reports them.
-- **Inverter status**: The inverter's current status.
-- **Inverter voltage**, **Inverter current**, **Total inverter power**: The inverter's output. The power is negative while the inverter charges the battery.
+- **AC output power**、**AC output voltage**、**AC output current**、**Total AC output energy**：设备向交流负载输出的电量。
+- **PV 1 input voltage**、**PV 1 input current**、**PV 1 input power**，以及 **PV 2** 至 **PV 4** 的相同项目：四个太阳能输入（MPPT 跟踪器）中的每一个。未连接面板的输入读数为 0。
+- **PV AC power**、**PV AC energy**、**Total PV input power**、**Total PV input energy**：太阳能发电总量。
+- **Grid frequency**、**Grid voltage**、**Grid current**、**Grid input power**：设备从电网读取的数据。
+- **Total grid import energy**、**Total grid export energy**：生命周期内的电网能量计数器，前提是设备报告这些数据。
+- **Inverter status**：逆变器的当前状态。
+- **Inverter voltage**、**Inverter current**、**Total inverter power**：逆变器的输出。逆变器为电池充电时，功率为负值。
 
-The following are added as diagnostic entities on the power station: **Inverter count**, **PV 1 input type** to **PV 4 input type**, **DC PV input count**.
+以下内容作为诊断实体添加到储能电源上：**Inverter count**、**PV 1 input type** 至 **PV 4 input type**、**DC PV input count**。
 
-The device page links to the power station's own web interface. The serial number appears on the device's info page too, alongside the ARM, DSP, and IoT module firmware versions, and the built-in battery's BMS firmware version when the device reports one ({% my integrations title="**Settings** > **Devices & services**" %}, select the integration entry, then the device) - neither is a sensor.
+设备页面链接到储能电源自身的 Web 界面。序列号也会出现在设备的信息页面上，同时还有 ARM、DSP 和 IoT 模块的固件版本，以及设备报告时内置电池的 BMS 固件版本（{% my integrations title="**Settings** > **Devices & services**" %}，选择集成条目，然后选择设备）——二者都不是传感器。
 
-### Controls
+### 控制项
 
-- **Charge limit**, **Discharge limit**: The battery levels the power station stops charging at, and stops discharging at. Both accept 5 to 100 %.
+- **Charge limit**、**Discharge limit**：储能电源停止充电和停止放电时的电池电量水平。两者均接受 5 到 100 %。
 
-Both limits are configuration entities. They are read every 60 seconds, so a change made in the BLUETTI app shows up within a minute. They are unavailable while the power station cannot be read.
+这两个限制是配置实体。它们每 60 秒读取一次，因此在 BLUETTI 应用中所做的更改会在一分钟内显示出来。当无法读取储能电源时，它们不可用。
 
-## Data updates
+## 数据更新
 
-The **BLUETTI Modbus** integration {% term polling polls %} the device every 15 seconds. This device's Modbus TCP interface has been found to become unresponsive when polled more often, so the interval is not configurable.
+**BLUETTI Modbus** 集成每 15 秒 {% term polling polls %} 一次设备。已发现该设备的 Modbus TCP 接口在更频繁轮询时会变得无响应，因此该间隔不可配置。
 
-Home Assistant keeps one Modbus connection per address and shares it between the integrations that use it. If the device does not answer a poll, its {% term entity entities %} become unavailable. Home Assistant does not keep showing the last known reading as if it were current.
+Home Assistant 为每个地址保留一个 Modbus 连接，并在使用该连接的各个集成之间共享。如果设备未响应轮询，其 {% term entity entities %} 将变为不可用。Home Assistant 不会继续显示最后已知的读数，仿佛它是当前值。
 
-## Known limitations
+## 已知限制
 
-### Controls and sensors
+### 控制项与传感器
 
-- The fault and warning bits are not available as binary sensors yet.
-- The AC output cannot be switched from Home Assistant yet.
-- Grid charging and grid feed-in are not available yet. The power station's working mode can undo a change made outside the BLUETTI app.
+- 故障位和警告位目前尚不能作为二进制传感器使用。
+- 目前尚无法从 Home Assistant 切换交流输出。
+- 电网充电和电网馈入目前尚不可用。储能电源的工作模式可能会撤销在 BLUETTI 应用之外所做的更改。
 
-### Battery packs
+### 电池包
 
-- The battery pack summary (charge level and state of health across all packs, the pack count, the battery status, and the time to full or empty) is not available yet, and neither are BC260 expansion packs.
+- 电池包摘要（所有电池包的电量和健康状态、电池包数量、电池状态，以及充满或放空所需的时间）目前尚不可用，BC260 扩展电池包也不可用。
 
-### Phase measurements
+### 相位测量
 
-- Grid, AC output, and inverter voltage and current are only provided for the first phase.
+- 电网、交流输出和逆变器的电压及电流仅提供第一相的数据。
 
-### Connection management
+### 连接管理
 
-- Home Assistant identifies the device by its serial number: if the address ends up reassigned to a different physical unit, entities go unavailable instead of silently showing the wrong device's data, and the Home Assistant log says why.
-- A device accepts a limited number of Modbus TCP connections at the same time. If another system on your network already polls the device, Home Assistant may not be able to connect.
+- Home Assistant 通过序列号识别设备：如果该地址最终被重新分配给不同的物理单元，实体将变为不可用，而不是悄悄显示错误设备的数据，并且 Home Assistant 日志会说明原因。
+- 设备同时接受的 Modbus TCP 连接数量有限。如果你网络上的另一个系统已在轮询该设备，Home Assistant 可能无法连接。
 
-## Troubleshooting
+## 故障排查
 
-### The device cannot be reached
+### 无法访问设备
 
-If setup or a later poll cannot reach the device, work through the following steps:
+如果设置或之后的轮询无法访问设备，请按以下步骤排查：
 
-1. Make sure the device is powered on and reachable on your network, for example by looking it up in your router.
-2. Check that Modbus TCP is still enabled on the device.
-3. Check the port. BLUETTI uses `502` by default.
-4. Check whether another system is already polling the device, and stop it while you test.
+1. 确保设备已开机并可在你的网络上访问，例如在路由器中查找它。
+2. 检查设备上的 Modbus TCP 是否仍处于启用状态。
+3. 检查端口。BLUETTI 默认使用 `502`。
+4. 检查是否有另一个系统已在轮询该设备，并在测试时停止它。
 
-### Entities are unavailable for a short time
+### 实体短时间内不可用
 
-About once an hour, the device drops its Modbus connection or answers a request with a damaged reply. The integration retries at once and reconnects if needed. If that still fails, the entities show as unavailable until the next poll, 15 seconds later. No action is needed.
+大约每小时一次，设备会断开其 Modbus 连接，或以损坏的回复响应请求。集成会立即重试，并在需要时重新连接。如果仍然失败，实体将显示为不可用，直到 15 秒后的下一次轮询。无需采取任何操作。
 
-### The device is not a supported model
+### 设备不是受支持的型号
 
-Setup stops with this error when the device at that address does not report itself as a Balco 260. Check the address and device ID, and see [Supported devices](#supported-devices).
+当该地址上的设备未报告自身为 Balco 260 时，设置会以此错误停止。请检查地址和设备 ID，并参阅[支持的设备](#supported-devices)。
 
-### The device reports no serial number
+### 设备未报告序列号
 
-Setup stops with this error when the device answers but reports no serial number, which Home Assistant needs to tell your power station apart from any other. Restart the power station and try again.
+当设备有响应但未报告序列号时，设置会以此错误停止，因为 Home Assistant 需要用它来将你的储能电源与任何其他设备区分开来。请重启储能电源后重试。
 
-{% details "The firmware version of the built-in battery could not be read" %}
+{% details "无法读取内置电池的固件版本" %}
 
-### Symptom: "The firmware version of the built-in battery could not be read from the BLUETTI power station."
+### 症状：“无法从 BLUETTI 储能电源读取内置电池的固件版本。”
 
-The integration entry shows this error and keeps retrying setup.
+集成条目会显示此错误，并持续重试设置。
 
-#### Description
+#### 描述
 
-During setup, Home Assistant reads the firmware version of the built-in battery from the power station. The power station did not answer this request.
+在设置过程中，Home Assistant 从储能电源读取内置电池的固件版本。储能电源未响应此请求。
 
-#### Resolution
+#### 解决方法
 
-Home Assistant retries the setup automatically. If the error doesn't go away, follow the steps in [The device cannot be reached](#the-device-cannot-be-reached).
-
-{% enddetails %}
-
-{% details "A different device answers at the address" %}
-
-### Symptom: The entities are unavailable and the log mentions a different device
-
-The entities of this entry are unavailable, and the Home Assistant log says a different device answers at the address.
-
-#### Description
-
-Home Assistant recognizes your power station by its serial number, not by its address. The power station this entry was set up for has moved or been replaced, and another device now answers at its address. The entities stay unavailable until the power station answers at that address again.
-
-#### Resolution
-
-If the power station is set up on port `502` with device ID `1`, Home Assistant updates the address once the power station announces itself at the new one. Otherwise:
-
-1. Find the new address of your power station, for example by looking it up in your router.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-3. From the listed integrations, select **BLUETTI Modbus**, select **Menu** {% icon "mdi:dots-vertical" %} and then **Reconfigure**.
-4. Enter the new address, and select **Submit**.
+Home Assistant 会自动重试设置。如果错误仍未消失，请按照[无法访问设备](#the-device-cannot-be-reached)中的步骤操作。
 
 {% enddetails %}
 
-{% details "Reconfiguring reports a different serial number" %}
+{% details "该地址上有另一台设备响应" %}
 
-### Symptom: "The power station at this address has a different serial number than expected. Make sure you enter the address for the correct power station."
+### 症状：实体不可用，且日志提到另一台设备
 
-When you reconfigure the entry, the flow stops with this error.
+此条目的实体不可用，并且 Home Assistant 日志显示该地址上有另一台设备响应。
 
-#### Description
+#### 描述
 
-Home Assistant recognizes your power station by its serial number, not by its address. The power station answering at the new address is not the one this entry was set up for.
+Home Assistant 通过序列号而非地址来识别你的储能电源。此条目所针对的储能电源已移动或被替换，现在其地址上有另一台设备响应。在储能电源再次于该地址响应之前，实体将保持不可用。
 
-#### Resolution
+#### 解决方法
 
-1. Check that you entered the address and device ID of the right power station.
-2. To add a different power station, set it up as a new entry instead.
+如果储能电源是以端口 `502` 和设备 ID `1` 设置的，那么一旦储能电源在新地址上宣告自身，Home Assistant 就会更新地址。否则：
+
+1. 找到你储能电源的新地址，例如在路由器中查找它。
+2. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+3. 在列出的集成中，选择 **BLUETTI Modbus**，选择 **Menu** {% icon "mdi:dots-vertical" %}，然后选择 **Reconfigure**。
+4. 输入新地址，然后选择 **Submit**。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "重新配置时报告了不同的序列号" %}
 
-This integration follows standard integration removal. No extra steps are required.
+### 症状：“该地址上的储能电源的序列号与预期不同。请确保你输入的是正确储能电源的地址。”
+
+当你重新配置条目时，流程会以此错误停止。
+
+#### 描述
+
+Home Assistant 通过序列号而非地址来识别你的储能电源。在新地址上响应的储能电源并不是此条目所针对的那一台。
+
+#### 解决方法
+
+1. 检查你输入的地址和设备 ID 是否属于正确的储能电源。
+2. 若要添加另一台储能电源，请将其作为新条目进行设置。
+
+{% enddetails %}
+
+## 移除集成
+
+此集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-The Modbus TCP setting stays enabled on the device. You can turn it off in the device's own settings if nothing else uses it.
+设备上的 Modbus TCP 设置会保持启用状态。如果没有其他用途，你可以在设备自身的设置中将其关闭。

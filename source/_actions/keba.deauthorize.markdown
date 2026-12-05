@@ -1,39 +1,39 @@
 ---
-title: "Deauthorize"
+title: "取消授权"
 action: keba.deauthorize
 domain: keba
-description: "Deauthorizes the running charging process on a Keba charging station."
+description: "取消 Keba 充电桩上正在运行的充电过程的授权。"
 related_actions:
   - keba.authorize
   - keba.disable
 ---
 
-Use this action to deauthorize the running charging process on a Keba charging station. It uses the RFID tag defined in your configuration.
+使用此动作取消 Keba 充电桩上正在运行的充电过程的授权。它使用您配置中定义的 RFID 标签。
 
 {% caution %}
-Using this action changes the state of your charging station. Use it with care.
+使用此动作会改变充电桩的状态。请谨慎使用。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To deauthorize a charging process from an automation or a script:
+要从自动化或脚本中取消充电过程的授权：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Keba Charging Station: Deauthorize**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Keba Charging Station: Deauthorize**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `keba.deauthorize`. A basic example looks like this:
+在 YAML 中，此动作写作 `keba.deauthorize`。基本示例如下：
 
 {% example %}
 action: |

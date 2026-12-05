@@ -1,10 +1,10 @@
 blueprint:
-  name: Run actions when Fresh-r humidity is high
-  description: Run actions when a Fresh-r humidity sensor rises above a chosen threshold.
+  name: Fresh-r 湿度高时执行操作
+  description: 当 Fresh-r 湿度传感器超过所选阈值时执行操作。
   domain: automation
   input:
     humidity_sensor:
-      name: Humidity sensor
+      name: 湿度传感器
       selector:
         entity:
           filter:
@@ -12,7 +12,7 @@ blueprint:
               domain: sensor
               device_class: humidity
     threshold:
-      name: Humidity threshold
+      name: 湿度阈值
       default: 70
       selector:
         number:
@@ -21,7 +21,7 @@ blueprint:
           step: 1
           unit_of_measurement: "%"
     actions:
-      name: Actions
+      name: 操作
       selector:
         action:
 triggers:

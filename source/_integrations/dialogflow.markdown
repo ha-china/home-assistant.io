@@ -1,71 +1,71 @@
 ---
-description: Instructions on how integrate Dialogflow with Home Assistant.
+description: 将 Dialogflow 与 Home Assistant 集成的说明。
 ha_release: 0.56
 ha_domain: dialogflow
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Dialogflow** {% term integration %} is designed to be used with the [webhook](https://cloud.google.com/dialogflow/es/docs/fulfillment-webhook) integration of [Dialogflow](https://cloud.google.com/dialogflow/docs/). After each phrase a user says, Dialogflow sends an action and parameters to the webhook.
+**Dialogflow** {% term integration %} 旨在与 [Dialogflow](https://cloud.google.com/dialogflow/docs/) 的 [webhook](https://cloud.google.com/dialogflow/es/docs/fulfillment-webhook) 集成配合使用。用户每说完一句话，Dialogflow 就会向 webhook 发送一个动作和参数。
 
-To be able to receive messages from Dialogflow, your Home Assistant instance needs to be accessible from the web and you need to have the external URL [configured](/integrations/homeassistant/#editing-the-general-settings-in-yaml). Dialogflow will return fallback answers if your server does not answer or takes too long (more than 5 seconds).
+为了能够接收来自 Dialogflow 的消息，您的 Home Assistant 实例需要可以从互联网访问，并且您需要[配置](/integrations/homeassistant/#editing-the-general-settings-in-yaml)外部 URL。如果您的服务器没有响应或响应时间过长（超过 5 秒），Dialogflow 将返回后备应答。
 
-Dialogflow could be [integrated](https://cloud.google.com/dialogflow/es/docs/integrations) with many popular messaging, virtual assistant and IoT platforms.
-
-{% note %}
-After the [Conversational Actions sunset on June 13, 2023](https://developers.google.com/assistant/ca-sunset), Dialogflow can no longer be integrated with Google Assistant.
-{% endnote %}
-
-Using Dialogflow will be easy to create conversations like:
-
-_User: What is the temperature at home?_
-
-_Bot: The temperature is 34 degrees_
-
-_User: Turn on the light_
-
-_Bot: In which room?_
-
-_User: In the kitchen_
-
-_Bot: Turning on kitchen light_
-
-To use this integration, you should define a conversation (intent) in Dialogflow, configure Home Assistant with the speech to return and, optionally, the action to execute.
-
-### Configuring your Dialogflow account
-
-To get the webhook URL, go to the integrations page in the configuration screen and find "Dialogflow". Click on "configure". Follow the instructions on the screen.
-
-- [Login](https://console.dialogflow.com/) with your Google account.
-- Click on "Create Agent".
-- Select name, language (if you are planning to use Google Actions check their [supported languages](https://support.google.com/assistant/answer/7108196)) and time zone.
-- Click "Save".
-- Now go to "Fulfillment" (in the left menu).
-- Enable Webhook and set your Dialogflow webhook URL as the endpoint, for example, `https://myhome.duckdns.org/api/webhook/800b4cb4d27d078a8871656a90854a292651b20635685f8ea23ddb7a09e8b417`
-- Click "Save".
-- Create a new intent.
-- Below "User says" type one phrase that you, the user, will say to Dialogflow, for example, `What is the temperature at home?`.
-- In "Action" enter an action name. This should match the name of an IntentScript within your Home Assistant configuration. In the example below, it is `Temperature`.
-- In "Response" enter "Cannot connect to Home Assistant or it is taking to long" (fall back response).
-- At the bottom of the page, expand "Fulfillment" and check "Use webhook".
-- Click "Save".
-- At the top right of the screen where it says "Try it now...", type, or say, the phrase you have previously defined and hit enter.
-- Dialogflow will now send a request to your Home Assistant instance and display the response.
+Dialogflow 可以与许多流行的消息传递、虚拟助手和物联网平台[集成](https://cloud.google.com/dialogflow/es/docs/integrations)。
 
 {% note %}
-The V1 API will be deprecated on October 23, 2019. If you are still using the V1 API, it is recommended to change your settings in Dialogflow to use the V2 API. No changes to your intents YAML configuration need to take place after upgrading to the V2 API. Change to the V2 API by clicking on the cog button [here](https://console.dialogflow.com/) and then select the V2 API.
+在 [Conversational Actions 于 2023 年 6 月 13 日停止服务](https://developers.google.com/assistant/ca-sunset)之后，Dialogflow 无法再与 Google Assistant 集成。
 {% endnote %}
 
-Take a look to "Integrations", in the left menu, to configure third parties.
+使用 Dialogflow 可以轻松创建如下对话：
 
-### Configuring Home Assistant
+_用户：家里的温度是多少？_
 
-When activated, the [`alexa` integration](/integrations/alexa/) will have Home Assistant's native intent support handle the incoming intents. If you want to run actions based on intents, use the [`intent_script`](/integrations/intent_script) integration.
+_机器人：温度是 34 度_
 
-## Examples
+_用户：打开灯_
 
-Download [this zip](https://github.com/home-assistant/home-assistant.io/blob/current/source/assets/HomeAssistant_APIAI.zip) and load it in your Dialogflow agent (**Settings** > **Export and Import**) for examples intents to use with this configuration:
+_机器人：在哪个房间？_
+
+_用户：在厨房_
+
+_机器人：正在打开厨房的灯_
+
+要使用此集成，您应该在 Dialogflow 中定义一个对话（意图），在 Home Assistant 中配置要返回的语音，以及（可选）要执行的动作。
+
+### 配置您的 Dialogflow 账户
+
+要获取 webhook URL，请进入配置界面中的集成页面，找到“Dialogflow”。点击“配置”。按照屏幕上的说明操作。
+
+- 使用您的 Google 账户[登录](https://console.dialogflow.com/)。
+- 点击“Create Agent”。
+- 选择名称、语言（如果您计划使用 Google Actions，请查看其[支持的语言](https://support.google.com/assistant/answer/7108196)）和时区。
+- 点击“Save”。
+- 现在进入“Fulfillment”（在左侧菜单中）。
+- 启用 Webhook 并将您的 Dialogflow webhook URL 设置为端点，例如 `https://myhome.duckdns.org/api/webhook/800b4cb4d27d078a8871656a90854a292651b20635685f8ea23ddb7a09e8b417`
+- 点击“Save”。
+- 创建一个新的意图。
+- 在“User says”下方输入您（用户）将对 Dialogflow 说的一句话，例如 `What is the temperature at home?`。
+- 在“Action”中输入一个动作名称。它应与 Home Assistant 配置中某个 IntentScript 的名称匹配。在下面的示例中，它是 `Temperature`。
+- 在“Response”中输入“Cannot connect to Home Assistant or it is taking to long”（后备应答）。
+- 在页面底部，展开“Fulfillment”并勾选“Use webhook”。
+- 点击“Save”。
+- 在屏幕右上角显示“Try it now...”的地方，输入或说出您之前定义的短语，然后按回车键。
+- Dialogflow 现在将向您的 Home Assistant 实例发送请求并显示响应。
+
+{% note %}
+V1 API 将于 2019 年 10 月 23 日弃用。如果您仍在使用 V1 API，建议您在 Dialogflow 中更改设置以使用 V2 API。升级到 V2 API 后，无需对您的意图 YAML 配置进行任何更改。点击[此处](https://console.dialogflow.com/)的齿轮按钮，然后选择 V2 API 即可切换到 V2 API。
+{% endnote %}
+
+请在左侧菜单中的“Integrations”里查看并配置第三方服务。
+
+### 配置 Home Assistant
+
+激活后，[`alexa` 集成](/integrations/alexa/)将使用 Home Assistant 的原生意图支持来处理传入的意图。如果您想基于意图运行动作，请使用 [`intent_script`](/integrations/intent_script) 集成。
+
+## 示例
+
+下载[此 zip 文件](https://github.com/home-assistant/home-assistant.io/blob/current/source/assets/HomeAssistant_APIAI.zip)并将其加载到您的 Dialogflow 代理中（**Settings** > **Export and Import**），即可获得与此配置配合使用的示例意图：
 
 
 ```yaml

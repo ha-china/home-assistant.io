@@ -1,8 +1,8 @@
 ---
-title: "Send command"
+title: "发送命令"
 action: shelly.command
 domain: shelly
-description: "Sends a command to a Shelly device and returns the device's response."
+description: "向 Shelly 设备发送命令并返回设备的响应。"
 response: optional
 since: "2026.12"
 related_actions:
@@ -10,45 +10,45 @@ related_actions:
   - shelly.set_kvs_value
 ---
 
-The **Send command** action sends a command directly to a Shelly device and returns the device's response. This is handy when you want to use a device feature that doesn't have its own {% term entity %} or action in Home Assistant, for example a timer that runs on the device, a device setting, or a list of the schedules stored on the device.
+**发送命令**（Send command）动作直接向 Shelly 设备发送一条命令，并返回设备的响应。当您想使用某个在 Home Assistant 中没有对应 {% term entity %} 或动作的设备功能时，这会非常方便，例如设备上运行的定时器、某项设备设置，或设备上存储的定时计划列表。
 
-You provide the command and, when needed, its parameters. The commands are defined by the device, not by Home Assistant, and they depend on the [generation of your Shelly device](/integrations/shelly/#shelly-device-generations):
+您需要提供命令，并在需要时提供其参数。这些命令由设备定义，而不是由 Home Assistant 定义，并且取决于您的 [Shelly 设备的代数](/integrations/shelly/#shelly-device-generations)：
 
-- **Generation 2 and later**: the command is the name of a method, for example `Switch.Set`. See the [Shelly API reference for generation 2 and later](https://shelly-api-docs.shelly.cloud/gen2/).
-- **Generation 1**: the command is an HTTP endpoint, for example `relay/0`. See the [Shelly API reference for generation 1](https://shelly-api-docs.shelly.cloud/gen1/).
+- **第二代及之后**：命令是方法的名称，例如 `Switch.Set`。请参阅 [第二代及之后的 Shelly API 参考](https://shelly-api-docs.shelly.cloud/gen2/)。
+- **第一代**：命令是 HTTP 端点，例如 `relay/0`。请参阅 [第一代的 Shelly API 参考](https://shelly-api-docs.shelly.cloud/gen1/)。
 
 {% caution %}
-Commands can change the configuration of your device, including settings that Home Assistant uses to reach it, such as Wi-Fi and authentication. Check the command in the Shelly API reference before you send it.
+命令可能会更改设备的配置，包括 Home Assistant 用来连接设备的设置，例如 Wi-Fi 和身份验证。在发送命令之前，请先在 Shelly API 参考中查看该命令。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To send a command from an automation or a script:
+要从自动化或脚本中发送命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for **Send command** and select the one from Shelly.
-6. Set **Device** to the Shelly device, and **Command** to the command you want to send.
-7. If the command needs parameters, turn on **Parameters** and enter them as key-value pairs.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索 **发送命令**，并选择来自 Shelly 的那一项。
+6. 将 **设备** 设置为该 Shelly 设备，将 **命令** 设置为要发送的命令。
+7. 如果命令需要参数，请打开 **参数**，并以键值对的形式输入它们。
+8. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Shelly device to send the command to.
+  description: 要向其发送命令的 Shelly 设备。
 Command:
-  description: The command to send. For generation 2 and later devices, this is the method name, for example Switch.Set. For generation 1 devices, this is the HTTP endpoint, for example relay/0.
+  description: 要发送的命令。对于第二代及之后的设备，这是方法名称，例如 Switch.Set。对于第一代设备，这是 HTTP 端点，例如 relay/0。
 Parameters:
-  description: The parameters of the command, as one or more key-value pairs.
+  description: 命令的参数，以一个或多个键值对的形式表示。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shelly.command`. A basic example that turns on a switch and lets the device turn it off again after 30 seconds looks like this:
+在 YAML 中，此动作写作 `shelly.command`。一个打开开关并让设备在 30 秒后自动将其关闭的基本示例如下：
 
 {% example %}
 action: |
@@ -62,30 +62,30 @@ action: |
       toggle_after: 30
 {% endexample %}
 
-The timer runs on the device, so the switch also turns off when Home Assistant or your Wi-Fi network is not available.
+定时器在设备上运行，因此即使 Home Assistant 或您的 Wi-Fi 网络不可用，开关也会关闭。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The Shelly device to send the command to.
+  description: 要向其发送命令的 Shelly 设备。
   required: true
   type: string
 command:
-  description: The command to send. For generation 2 and later devices, this is the method name, for example `Switch.Set`. For generation 1 devices, this is the HTTP endpoint, for example `relay/0`.
+  description: 要发送的命令。对于第二代及之后的设备，这是方法名称，例如 `Switch.Set`。对于第一代设备，这是 HTTP 端点，例如 `relay/0`。
   required: true
   type: string
 params:
-  description: The parameters of the command, as one or more key-value pairs.
+  description: 命令的参数，以一个或多个键值对的形式表示。
   required: false
   type: map
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
-This action can return the response from the device. The contents depend on the command, so the fields vary from one command to another. If the device returns nothing, the response is an empty mapping (`{}`).
+此动作可以返回设备的响应。其内容取决于命令，因此字段因命令而异。如果设备没有返回任何内容，则响应是一个空映射（`{}`）。
 
-Using the response is optional. To capture it, set a `response_variable` and use it in a later step. This example lists the Wi-Fi networks that the device can see, with their signal strength:
+使用响应是可选的。要捕获响应，请设置一个 `response_variable` 并在后续步骤中使用它。此示例列出设备能够看到的 Wi-Fi 网络及其信号强度：
 
 {% example %}
 action: |
@@ -96,9 +96,9 @@ action: |
   response_variable: result
 {% endexample %}
 
-## Commands for generation 1 devices
+## 第一代设备的命令
 
-On generation 1 devices, the command is the HTTP endpoint and the parameters are sent as the query string of the request. This example turns off the status LED of the device:
+在第一代设备上，命令是 HTTP 端点，参数作为请求的查询字符串发送。此示例关闭设备的状态 LED：
 
 {% example %}
 action: |
@@ -110,45 +110,45 @@ action: |
       led_status_disable: true
 {% endexample %}
 
-A leading slash in the command is accepted, so `/relay/0` and `relay/0` are the same command. Each parameter value must be text, a number, or a boolean. Nested values, such as a mapping or a list, are not supported on generation 1 devices.
+命令开头的斜杠是允许的，因此 `/relay/0` 和 `relay/0` 是同一个命令。每个参数值必须是文本、数字或布尔值。第一代设备不支持嵌套值，例如映射或列表。
 
-## Good to know
+## 其他须知
 
-- The available commands and their parameters are defined by the device, not by Home Assistant. A command that works on one Shelly model might not exist on another.
-- On generation 2 and later devices, the parameters are passed to the device unchanged, so they can contain nested values.
-- Only administrators can run this action directly. Automations and scripts that use it are not affected.
-- Battery-powered devices that sleep most of the time are not supported. The action returns an error for these devices.
-- Commands that would reset the device are not allowed, and Home Assistant doesn't send them: `Shelly.FactoryReset` and `Shelly.ResetWiFiConfig` on generation 2 and later devices, and `settings` with a `reset` parameter on generation 1 devices.
-- When [debug logging](/docs/configuration/troubleshooting/#enabling-debug-logging) is turned on for the Shelly integration, the command, its parameters, and the response are written to the log. This includes sensitive parameters, such as a Wi-Fi password. Check your logs before you share them.
+- 可用的命令及其参数由设备定义，而不是由 Home Assistant 定义。在某个 Shelly 型号上有效的命令在另一个型号上可能不存在。
+- 在第二代及之后的设备上，参数会原样传递给设备，因此可以包含嵌套值。
+- 只有管理员可以直接运行此动作。使用它的自动化和脚本不受影响。
+- 大部分时间处于休眠状态的电池供电设备不受支持。此动作对这些设备会返回错误。
+- 会重置设备的命令是不允许的，Home Assistant 不会发送它们：第二代及之后设备上的 `Shelly.FactoryReset` 和 `Shelly.ResetWiFiConfig`，以及第一代设备上带有 `reset` 参数的 `settings`。
+- 当为 Shelly 集成开启[调试日志](/docs/configuration/troubleshooting/#enabling-debug-logging)时，命令、其参数和响应会被写入日志。这包括敏感参数，例如 Wi-Fi 密码。在分享日志之前，请先检查您的日志。
 
-## Troubleshooting
+## 故障排除
 
-If the action fails, the error message tells you why:
+如果动作失败，错误消息会告诉您原因：
 
-- **Command ... is not allowed for ...**: The command is one of the reset commands that Home Assistant doesn't send.
-- **... is a sleeping device and does not support commands**: The device is battery-powered and sleeps most of the time, so Home Assistant can't reach it on demand.
-- **Command parameters for ... must be text, number or boolean values**: A parameter for a generation 1 device contains a nested value.
-- **Command ... failed for ... with error ...**: A generation 2 or later device rejected the command. The error code and the message come from the device and describe what is wrong, for example a missing parameter or an unknown method.
-- **Command ... failed for ... with HTTP status ...**: A generation 1 device rejected the command. Status 404 means the endpoint doesn't exist on the device. Status 400 means a parameter is not valid.
-- **Device communication error occurred for ...**: Home Assistant can't reach the device. Check that the device is powered on and connected to your network, then try again.
-- **Authentication failed for ..., please update your credentials**: The device no longer accepts the stored credentials. Go to {% my integrations title="**Settings** > **Devices & services**" %} and enter the new credentials for the device when Home Assistant asks for them.
+- **Command ... is not allowed for ...**：该命令是 Home Assistant 不会发送的重置命令之一。
+- **... is a sleeping device and does not support commands**：该设备由电池供电且大部分时间处于休眠状态，因此 Home Assistant 无法按需连接到它。
+- **Command parameters for ... must be text, number or boolean values**：第一代设备的某个参数包含嵌套值。
+- **Command ... failed for ... with error ...**：第二代或之后的设备拒绝了该命令。错误代码和消息来自设备，描述了问题所在，例如缺少参数或未知方法。
+- **Command ... failed for ... with HTTP status ...**：第一代设备拒绝了该命令。状态 404 表示该端点在设备上不存在。状态 400 表示某个参数无效。
+- **Device communication error occurred for ...**：Home Assistant 无法连接到设备。请检查设备是否已通电并连接到您的网络，然后重试。
+- **Authentication failed for ..., please update your credentials**：设备不再接受存储的凭据。前往 {% my integrations title="**设置** > **设备与服务**" %}，并在 Home Assistant 询问时为该设备输入新的凭据。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: run a water pump for a fixed time
+### 自动化：让水泵运行固定时间
 
-When you water the garden every morning, you can let the device switch the pump off by itself. Because the timer runs on the device, the pump stops after 10 minutes even when Home Assistant or your Wi-Fi network is not available.
+当您每天早上给花园浇水时，可以让设备自行关闭水泵。由于定时器在设备上运行，即使 Home Assistant 或您的 Wi-Fi 网络不可用，水泵也会在 10 分钟后停止。
 
-- **Trigger**: Time
-  - **At**: 06:00
-- **Action**: Shelly: Send command
-  - **Device**: Garden pump
-  - **Command**: Switch.Set
-  - **Parameters**: `id: 0`, `on: true`, `toggle_after: 600`
+- **触发器**：时间
+  - **时间**：06:00
+- **动作**：Shelly：发送命令
+  - **设备**：花园水泵
+  - **命令**：Switch.Set
+  - **参数**：`id: 0`、`on: true`、`toggle_after: 600`
 
-{% details "YAML example for running a water pump for a fixed time" %}
+{% details "让水泵运行固定时间的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -169,18 +169,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: use a shorter auto-off timer at night
+### 自动化：夜间使用更短的自动关闭定时器
 
-When a Shelly switch turns the hallway light off automatically, you can change how long the light stays on. This automation sets the auto-off timer of the device to 2 minutes at the end of the day.
+当 Shelly 开关自动关闭走廊的灯时，您可以更改灯保持开启的时长。此自动化在一天结束时将设备的自动关闭定时器设置为 2 分钟。
 
-- **Trigger**: Time
-  - **At**: 23:00
-- **Action**: Shelly: Send command
-  - **Device**: Hallway light
-  - **Command**: Switch.SetConfig
-  - **Parameters**: `id: 0`, and a `config` with `auto_off: true` and `auto_off_delay: 120`
+- **触发器**：时间
+  - **时间**：23:00
+- **动作**：Shelly：发送命令
+  - **设备**：走廊灯
+  - **命令**：Switch.SetConfig
+  - **参数**：`id: 0`，以及一个包含 `auto_off: true` 和 `auto_off_delay: 120` 的 `config`
 
-{% details "YAML example for a shorter auto-off timer at night" %}
+{% details "夜间使用更短自动关闭定时器的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,6 +1,6 @@
 ---
 title: Hayward
-description: Connect and control your Hayward pool controllers using the NeoPool integration
+description: 使用 NeoPool 集成连接并控制您的 Hayward 泳池控制器
 ha_domain: hayward_neopool
 ha_integration_type: virtual
 ha_supporting_domain: neopool

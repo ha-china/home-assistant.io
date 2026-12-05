@@ -1,37 +1,37 @@
 ---
-title: "Enable timer"
+title: "启用定时器"
 action: sensibo.enable_timer
 domain: sensibo
-description: "Starts the Sensibo timer to turn an HVAC device on or off after a set number of minutes."
+description: "启动 Sensibo 定时器，在设定的分钟数后打开或关闭 HVAC 设备。"
 related_actions:
   - sensibo.assume_state
 ---
 
-Use this action to start the Sensibo timer, which turns the HVAC device on or off after the number of minutes you set. For example, you can have the device switch off automatically a while after you get home.
+使用此操作启动 Sensibo 定时器，它会在您设定的分钟数后打开或关闭 HVAC 设备。例如，您可以让设备在您到家一段时间后自动关闭。
 
 {% include actions/ui_header.md %}
 
-To enable the timer from an automation or a script:
+要从自动化或脚本中启用定时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Sensibo climate device.
-6. From the actions shown for that target, under **Sensibo**, select **Enable timer**.
-7. Set the number of **Minutes** for the timer.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的设备。在 **By target** 下（参见[目标](#targets)），选择 Sensibo 空调设备。
+6. 在该目标显示的操作中，在 **Sensibo** 下，选择 **Enable timer**。
+7. 设置定时器的 **Minutes**（分钟数）。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Minutes:
-  description: The number of minutes after which the device turns on or off.
+  description: 设备打开或关闭前的分钟数。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sensibo.enable_timer`. A basic example looks like this:
+在 YAML 中，此操作写作 `sensibo.enable_timer`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,11 +42,11 @@ action: |
     minutes: 30
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 minutes:
-  description: The number of minutes after which the device turns on or off.
+  description: 设备打开或关闭前的分钟数。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -57,15 +57,15 @@ minutes:
 
 {% include actions/more_examples.md %}
 
-### Automation: start a 30-minute timer when you get home
+### 自动化：到家时启动 30 分钟定时器
 
-Start the Sensibo timer for 30 minutes when you arrive home.
+当您到家时，启动 30 分钟的 Sensibo 定时器。
 
-- **Trigger**: Zone entered
-  - **Target**: Me
-  - **Zone**: Home
-- **Action**: Sensibo: Enable timer
-  - **Target**: Living room
+- **触发器**：进入地理位置区域（zone）
+  - **目标**：我
+  - **地理位置区域**：Home
+- **动作**：Sensibo: Enable timer
+  - **目标**：客厅
 
 {% details "Show example YAML" %}
 

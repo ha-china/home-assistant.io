@@ -1,45 +1,45 @@
 ---
-title: "Archive package"
+title: "归档包裹"
 action: seventeentrack.archive_package
 domain: seventeentrack
-description: "Archives a package in 17Track by tracking number."
+description: "按跟踪号在 17Track 中归档包裹。"
 related_actions:
   - seventeentrack.get_packages
   - seventeentrack.add_package
 ---
 
-The **17TRACK: Archive package** action archives a package in your 17Track account by its tracking number, so 17Track stops actively following it.
+**17TRACK: Archive package** 动作会按跟踪号在您的 17Track 账户中归档包裹，使 17Track 不再主动跟踪它。
 
-This is handy when you want to tidy up after a delivery, for example by automatically archiving a package once it has been marked as delivered.
+当您想在包裹送达后进行整理时，这个功能非常实用，例如在包裹被标记为已送达后自动将其归档。
 
 {% include actions/ui_header.md %}
 
-To archive a package from an automation or a script:
+要从自动化或脚本中归档包裹：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **17TRACK: Archive package**.
-6. Select the **17Track service**, then enter the **Package tracking number** to archive.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **17TRACK: Archive package**。
+6. 选择 **17Track 服务**，然后输入要归档的 **Package tracking number**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you select the 17Track service through the **17Track service** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您需要通过 **17Track 服务** 字段来选择 17Track 服务，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
-17Track service:
-  description: The 17Track service the package belongs to.
+17Track 服务:
+  description: 包裹所属的 17Track 服务。
   required: true
-Package tracking number:
-  description: The tracking number of the package to archive.
+包裹跟踪号:
+  description: 要归档的包裹的跟踪号。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `seventeentrack.archive_package`. A basic example looks like this:
+在 YAML 中，此动作引用为 `seventeentrack.archive_package`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,19 +49,19 @@ action: |
     package_tracking_number: RU0103445624A
 {% endexample %}
 
-This archives the package in 17Track.
+这会在 17Track 中归档该包裹。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the 17Track service config entry the package belongs to.
+    包裹所属的 17Track 服务配置条目的 ID。
   required: true
   type: string
 package_tracking_number:
   description: >
-    The tracking number of the package to archive.
+    要归档的包裹的跟踪号。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -70,13 +70,13 @@ package_tracking_number:
 
 {% include actions/more_examples.md %}
 
-### Automation: archive a package when a delivered tracking number is set
+### 自动化：当已送达跟踪号被设置时归档包裹
 
-When a helper that holds a delivered tracking number changes, archive that package in 17Track.
+当保存已送达跟踪号的辅助元素（helper）发生变化时，在 17Track 中归档该包裹。
 
-- **Trigger**: State changed
-  - **Entity**: Delivered tracking number helper
-- **Action**: 17TRACK: Archive package
+- **触发器**：状态改变
+  - **实体**：已送达跟踪号辅助元素
+- **动作**：17TRACK: Archive package
 
 {% details "YAML example for archiving a delivered package" %}
 

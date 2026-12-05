@@ -1,50 +1,50 @@
 ---
-title: "Reload groups"
+title: "重新加载分组"
 action: group.reload
 domain: group
-description: "Reloads the groups from the YAML configuration."
+description: "从 YAML 配置重新加载分组。"
 related_actions:
   - group.set
   - group.remove
 ---
 
-Use this action to reload the groups, entities, and notify services you configured in YAML, without restarting Home Assistant.
+使用此操作可重新加载你在 YAML 中配置的分组、实体和通知服务，而无需重启 Home Assistant。
 
 {% include actions/ui_header.md %}
 
-To reload the groups from an automation or a script:
+要从自动化或脚本重新加载分组：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Group: Reload groups**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加操作**。
+5. 在搜索框中，搜索并选择 **分组：重新加载分组**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此操作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `group.reload`. A basic example looks like this:
+在 YAML 中，将此操作引用为 `group.reload`。一个基本示例看起来像这样：
 
 {% example %}
 action: |
   action: group.reload
 {% endexample %}
 
-This reloads the groups from your YAML configuration.
+这会从你的 YAML 配置重新加载分组。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此操作没有选项。
 
-## Good to know
+## 须知
 
-- Run this action after you change the groups in your YAML configuration so the changes take effect without a restart.
+- 在 YAML 配置中更改分组后运行此操作，以便更改无需重启即可生效。
 
 {% include actions/try_it.md %}
 

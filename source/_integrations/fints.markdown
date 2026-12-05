@@ -1,21 +1,21 @@
 ---
-description: Instructions on how to use the FinTS sensor.
+description: 关于如何使用 FinTS 传感器的说明。
 ha_release: '0.70'
 ha_domain: fints
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-With the **FinTS** {% term integration %}, you can fetch your account information from your bank. This only works with banks that support the FinTS (aka. HBCI) standard. The FinTS standard used by many German banks. So if you do not have a German bank account, this will most likely not work for you. To find out if your bank supports FinTS, check the bank's website or call their hotline.
+通过 **FinTS** {% term integration %}（集成），您可以从银行获取账户信息。这只适用于支持 FinTS（又称 HBCI）标准的银行。FinTS 标准被许多德国银行使用。因此，如果您没有德国银行账户，这很可能对您不起作用。要了解您的银行是否支持 FinTS，请查看银行网站或致电其热线。
 
-## Configuration
+## 配置
 
-To find out the configuration for your bank, check their website or call their hotline. Do not use random information you find on the Internet! As you're storing your bank account information in the Home Assistant configuration: Make sure that this configuration is not accessible to anyone.
+要了解您的银行的配置信息，请查看其网站或致电其热线。不要使用您在互联网上找到的随机信息！由于您将银行账户信息存储在 Home Assistant 配置中：请确保此配置不被任何人访问。
 
-For each account you have with the bank, a separate sensor is created. If you have several accounts with a bank, you can select which ones you want to have, and you can also give the accounts a name.
+对于您在该银行拥有的每个账户，都会创建一个单独的传感器。如果您在同一家银行有多个账户，您可以选择想要哪些账户，还可以为账户命名。
 
-To enable FinTS, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 FinTS，请将以下行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -30,49 +30,49 @@ sensor:
 
 {% configuration %}
 name:
-  description: Name of the bank.
+  description: 银行的名称。
   required: false
   type: string
 bank_identification_number:
-  description: Bank identification number, in most cases the "Bankleitzahl".
+  description: 银行识别码，在大多数情况下是"Bankleitzahl"。
   required: true
   type: string
 username:
-  description: Your FinTS username.
+  description: 您的 FinTS 用户名。
   required: true
   type: string
 pin:
-  description: Your FinTS PIN or password.
+  description: 您的 FinTS PIN 码或密码。
   required: true
   type: string
 url:
-  description: URL of your bank's FinTS server.
+  description: 您银行的 FinTS 服务器的 URL。
   required: true
   type: string
 accounts:
-  description: The balance accounts to show. If not set then all accounts will show up.
+  description: 要显示的余额账户。如果未设置，则显示所有账户。
   required: false
   type: list
   keys:
     account:
-      description: The IBAN of the balance account.
+      description: 余额账户的 IBAN。
       required: true
       type: string
     name:
-      description: Use this field to give the account a meaningful name.
+      description: 使用此字段为账户起一个有意义的名称。
       required: false
       type: string
 holdings:
-  description: The holding accounts of your bank. If not set then all accounts will show up.
+  description: 您银行的持仓账户。如果未设置，则显示所有账户。
   required: false
   type: list
   keys:
     account:
-      description: The classic account number.
+      description: 经典账号。
       required: true
       type: string
     name:
-      description: Use this field to give the account a meaningful name.
+      description: 使用此字段为账户起一个有意义的名称。
       required: false
       type: string
 {% endconfiguration %}

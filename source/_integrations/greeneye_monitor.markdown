@@ -1,15 +1,15 @@
 ---
-description: Instructions on how to integrate your GreenEye Monitor within Home Assistant.
+description: 关于如何在 Home Assistant 中集成 GreenEye Monitor 的说明。
 ha_release: 0.82
 ha_domain: greeneye_monitor
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The [GreenEye Monitor (GEM)](https://www.brultech.com/greeneye/) {% term integration %} for Home Assistant allows you to create sensors for the various data channels of the GEM. Each current transformer (CT) channel, pulse counter, and temperature sensor appears in Home Assistant as a sensor, and can be used in automations.
+适用于 Home Assistant 的 [GreenEye Monitor (GEM)](https://www.brultech.com/greeneye/) {% term integration %} 允许您为 GEM 的各个数据通道创建传感器。每个电流互感器（CT）通道、脉冲计数器和温度传感器都会在 Home Assistant 中显示为一个传感器，并可用于自动化（automation）中。
 
-Configure your GEM(s) to produce binary-format packets (for example, "Bin32 NET" for a 32-channel GEM with some channels configured for net metering) and send them to an unused port on your Home Assistant machine. (These settings are in the "Packet Send" and "Network" pages of the GEM UI.) Then specify that port and information about your monitor(s) and the data channels you wish to monitor in your {% term "`configuration.yaml`" %} file.
+将您的 GEM 配置为产生二进制格式的数据包（例如，对于配置了部分通道进行净计量（net metering）的 32 通道 GEM，使用 "Bin32 NET"），并将其发送到 Home Assistant 机器上一个未使用的端口。（这些设置位于 GEM 界面的 "Packet Send" 和 "Network" 页面中。）然后在您的 {% term "`configuration.yaml`" %} 文件中指定该端口以及有关您的监测仪和希望监测的数据通道的信息。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -40,97 +40,97 @@ greeneye_monitor:
           name: house_volts
 ```
 
-By default, GEM will send updates every 5 seconds. That's a lot of data, and the databases used by the [`recorder`](/integrations/recorder) integration for history don't do well with that much data, so it is recommended to configure the [`influxdb`](/integrations/influxdb) integration and exclude the GEM sensors from `recorder`.
+默认情况下，GEM 每 5 秒发送一次更新。这会产生大量数据，而 [`recorder`](/integrations/recorder) 集成用于存储历史记录的数据库无法很好地处理这么多数据，因此建议配置 [`influxdb`](/integrations/influxdb) 集成，并将 GEM 传感器从 `recorder` 中排除。
 
 {% configuration %}
 port:
-  description: The port on which Home Assistant should listen for packets from your GEM. Must match the port set in the "Network" tab of the GEM setup UI.
+  description: Home Assistant 应监听来自 GEM 数据包的端口。必须与 GEM 设置界面 "Network" 选项卡中设置的端口一致。
   required: true
   type: string
 monitors:
-  description: The list of monitors that should appear in Home Assistant. Data from other monitors will be ignored.
+  description: 应显示在 Home Assistant 中的监测仪列表。来自其他监测仪的数据将被忽略。
   required: false
   type: list
   keys:
     serial_number:
-      description: Your 8-digit GEM serial number, as it appears in the UI.
+      description: 您的 8 位 GEM 序列号，与界面中显示的一致。
       required: true
       type: string
     channels:
-      description: The list of channels that should appear in Home Assistant for this monitor. Data from other channels will be ignored.
+      description: 此监测仪应显示在 Home Assistant 中的通道列表。来自其他通道的数据将被忽略。
       required: false
       type: list
       keys:
         number:
-          description: The channel number as it appears in the GEM UI.
+          description: 通道编号，与 GEM 界面中显示的一致。
           required: true
           type: integer
         name:
-          description: The name that should be used for this channel's sensor in Home Assistant.
+          description: 此通道的传感器在 Home Assistant 中应使用的名称。
           required: true
           type: string
         net_metering:
-          description: Set to `true` if the channel is configured for net metering in the GEM, otherwise `false`.
+          description: 如果该通道在 GEM 中配置为净计量，则设置为 `true`，否则为 `false`。
           required: false
           type: boolean
           default: false
     voltage:
-      description: Configuration for voltage sensor
+      description: 电压传感器的配置
       required: false
       keys:
         number:
-          description: A channel number that exists in the GEM. There is only one voltage sensor on current models of the GEM.
+          description: GEM 中存在的通道编号。当前型号的 GEM 上只有一个电压传感器。
           required: true
           type: integer
         name:
-          description: The name that should be used for the voltage sensor in Home Assistant.
+          description: 电压传感器在 Home Assistant 中应使用的名称。
           required: true
           type: string
     temperature_sensors:
-      description: Configuration for temperature sensors
+      description: 温度传感器的配置
       required: false
       keys:
         temperature_unit:
-          description: The unit of measure to use for the temperature (F or C)
+          description: 温度使用的计量单位（F 或 C）
           type: string
           required: true
         sensors:
-          description: The list of temperature sensors that should appear in Home Assistant for this monitor. Data from other sensors will be ignored.
+          description: 此监测仪应显示在 Home Assistant 中的温度传感器列表。来自其他传感器的数据将被忽略。
           required: true
           type: list
           keys:
             number:
-              description: The sensor number as it appears in the GEM UI.
+              description: 传感器编号，与 GEM 界面中显示的一致。
               required: true
               type: integer
             name:
-              description: The name that should be used for this sensor in Home Assistant.
+              description: 此传感器在 Home Assistant 中应使用的名称。
               required: true
               type: string
     pulse_counters:
-      description: The list of pulse counters that should appear in Home Assistant for this monitor. Data from other pulse counters will be ignored.
+      description: 此监测仪应显示在 Home Assistant 中的脉冲计数器列表。来自其他脉冲计数器的数据将被忽略。
       required: false
       type: list
       keys:
         number:
-          description: The pulse counter's number as it appears in the GEM UI.
+          description: 脉冲计数器编号，与 GEM 界面中显示的一致。
           required: true
           type: integer
         name:
-          description: The name that should be used for this pulse counter in Home Assistant.
+          description: 此脉冲计数器在 Home Assistant 中应使用的名称。
           required: true
           type: string
         counted_quantity:
-          description: The unit being counted by this pulse counter (e.g., gal, L)
+          description: 此脉冲计数器所计数的单位（例如，gal、L）
           required: true
           type: string
         counted_quantity_per_pulse:
-          description: The number of the counted quantity represented by each pulse.
+          description: 每个脉冲所代表的被计数单位的数量。
           required: false
           type: float
           default: 1.0
         time_unit:
-          description: The time unit to use when computing rates (s, min, or h)
+          description: 计算速率时使用的时间单位（s、min 或 h）
           required: false
           type: string
           default: s

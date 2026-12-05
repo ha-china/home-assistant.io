@@ -1,37 +1,37 @@
 ---
-title: "Call method"
+title: "调用方法"
 action: kodi.call_method
 domain: kodi
-description: "Calls a Kodi JSON-RPC API method with optional parameters."
+description: "使用可选参数调用 Kodi JSON-RPC API 方法。"
 related_actions:
   - kodi.add_to_playlist
 ---
 
-Use this action to call a [Kodi JSON-RPC API](https://kodi.wiki/view/JSON-RPC_API) method, for example to trigger a library scan or run an add-on. You can pass any parameters the method accepts.
+使用此动作调用 [Kodi JSON-RPC API](https://kodi.wiki/view/JSON-RPC_API) 方法，例如触发媒体库扫描或运行附加组件。你可以传入该方法接受的任何参数。
 
 {% include actions/ui_header.md %}
 
-To call a method from an automation or a script:
+要从自动化或脚本中调用方法：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Kodi media player.
-6. From the actions shown for that target, under **Kodi**, select **Call method**.
-7. Enter the **Method** and any parameters it needs.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择 Kodi 媒体播放器。
+6. 从该目标显示的动作中，在 **Kodi** 下，选择 **调用方法**。
+7. 输入 **方法** 及其所需的任何参数。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Method:
-  description: The name of the Kodi JSON-RPC API method to call.
+  description: 要调用的 Kodi JSON-RPC API 方法的名称。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `kodi.call_method`. A basic example looks like this:
+在 YAML 中，将此动作称为 `kodi.call_method`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -42,22 +42,22 @@ action: |
     method: VideoLibrary.Scan
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 method:
-  description: The name of the Kodi JSON-RPC API method to call.
+  description: 要调用的 Kodi JSON-RPC API 方法的名称。
   required: true
   type: string
 {% endoptions_yaml %}
 
-In addition to the `method`, you can pass any parameters that the API method accepts.
+除了 `method` 之外，你还可以传入该 API 方法接受的任何参数。
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-When the Kodi JSON-RPC API returns data, Home Assistant fires a `kodi_call_method_result` event on the event bus, which you can use as an automation trigger. The event data looks like this:
+当 Kodi JSON-RPC API 返回数据时，Home Assistant 会在事件总线上触发一个 `kodi_call_method_result` 事件，你可以将其用作自动化触发器。事件数据如下所示：
 
 ```yaml
 entity_id: media_player.kodi

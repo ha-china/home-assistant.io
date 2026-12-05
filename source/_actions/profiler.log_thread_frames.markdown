@@ -1,45 +1,45 @@
 ---
-title: "Log thread frames"
+title: "记录线程帧"
 action: profiler.log_thread_frames
 domain: profiler
-description: "Logs the current frames for each running thread."
+description: "记录每个正在运行的线程的当前帧。"
 related_actions:
   - profiler.log_current_tasks
   - profiler.log_event_loop_scheduled
   - profiler.dump_sockets
 ---
 
-Use this action to log the current frames for each running thread. This helps you discover runaway threads, find out why the executor is overloaded, or track down other threading problems.
+使用此动作记录每个正在运行的线程的当前帧。这可以帮助您发现失控的线程、找出执行器过载的原因，或排查其他线程问题。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To log thread frames from an automation or a script:
+要从自动化或脚本中记录线程帧：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Log thread frames**.
-6. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Profiler: Log thread frames**。
+6. 选择 **保存**。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.log_thread_frames`. A basic example looks like this:
+在 YAML 中，此动作写作 `profiler.log_thread_frames`。一个基本示例如下：
 
 {% example %}
 action: |
   action: profiler.log_thread_frames
 {% endexample %}
 
-This logs the current frames for each running thread.
+这会记录每个正在运行的线程的当前帧。
 
-This action does not support targets.
+此动作不支持目标。
 
-## Good to know
+## 了解更多
 
-The frames for each thread are logged, similar to this example:
+每个线程的帧都会被记录，类似于此示例：
 
 ```txt
 [homeassistant.components.profiler] Thread [SyncWorker_6]: File "/usr/local/lib/python3.8/threading.py", line 890, in _bootstrap

@@ -1,154 +1,154 @@
 ---
-description: Instructions on how to integrate Hot Spring spas into Home Assistant.
+description: 将 Hot Spring 水疗池集成到 Home Assistant 的说明。
 ha_release: 2026.9
 ha_domain: hotspring
 ---
 
-The **Hot Spring** {% term integration %} allows you to monitor and control your [Hot Spring](https://www.hotspring.com/) spa equipped with the **HotSpring Connected Spa Kit 2** (part number 79994) module directly from Home Assistant.
+**Hot Spring** {% term integration %} 集成允许您直接从 Home Assistant 监控和控制配备 **HotSpring Connected Spa Kit 2**（部件号 79994）模块的 [Hot Spring](https://www.hotspring.com/) 水疗池。
 
-## Supported devices
+## 支持的设备
 
-- Hot Spring spas equipped with the **HotSpring Connected Spa Kit 2** (part number 79994) local network module.
+- 配备 **HotSpring Connected Spa Kit 2**（部件号 79994）本地网络模块的 Hot Spring 水疗池。
 
-## Prerequisites
+## 前提条件
 
-1. Install and set up the **HotSpring Connected Spa Kit 2** on your spa following the manufacturer's quick start guide.
-2. Use the official **HotSpring Connected Spa** app to connect the spa module to your home Wi-Fi or local network.
-3. Verify that your Home Assistant instance and the Hot Spring spa module are on the same local network subnet.
+1. 按照制造商的快速入门指南，在水疗池上安装并设置 **HotSpring Connected Spa Kit 2**。
+2. 使用官方 **HotSpring Connected Spa** 应用程序将水疗池模块连接到您的家庭 Wi-Fi 或本地网络。
+3. 确认您的 Home Assistant 实例和 Hot Spring 水疗池模块位于同一本地网络子网中。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of your Hot Spring HNA (Home Network Adapter) on your local network (for example, `192.168.1.150`)."
+    description: "您的 Hot Spring HNA（Home Network Adapter，家庭网络适配器）在本地网络上的主机名或 IP 地址（例如，`192.168.1.150`）。"
 {% endconfiguration_basic %}
 
 {% note %}
-When setting up or reconfiguring the integration, ensure you enter the IP address of the **HNA** (Home Network Adapter) and _not_ the IP address of the **SNA** (Spa Network Adapter).
+在设置或重新配置集成时，请确保输入的是 **HNA**（Home Network Adapter，家庭网络适配器）的 IP 地址，而_不是_ **SNA**（Spa Network Adapter，水疗池网络适配器）的 IP 地址。
 {% endnote %}
 
-### Reconfiguration
+### 重新配置
 
-If the IP address of your Hot Spring spa changes, reconfigure the integration:
+如果您的 Hot Spring 水疗池的 IP 地址发生变化，请重新配置该集成：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Hot Spring** integration.
-3. Select **Menu** {% icon "mdi:dots-vertical" %} > **Reconfigure**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Hot Spring** 集成。
+3. 选择 **Menu** {% icon "mdi:dots-vertical" %} > **Reconfigure**。
 
-## Supported functionality
+## 支持的功能
 
-The **Hot Spring** integration provides the following entities:
+**Hot Spring** 集成提供以下实体：
 
-### Binary sensor
+### 二进制传感器（binary sensor）
 
-- **Heating**
-  - **Description**: Indicates whether the spa heater is actively heating water.
-- **Problem**
-  - **Description**: Indicates whether a failure or error condition is detected on the spa.
-- **Spa connected**
-  - **Description**: Indicates whether the wireless radio link between the Home Network Adapter (HNA) and the Spa Network Adapter (SNA) is connected.
+- **Heating（加热）**
+  - **描述**：指示水疗池加热器是否正在主动加热水。
+- **Problem（故障）**
+  - **描述**：指示水疗池上是否检测到故障或错误状态。
+- **Spa connected（水疗池已连接）**
+  - **描述**：指示家庭网络适配器（HNA）与水疗池网络适配器（SNA）之间的无线射频链路是否已连接。
 
-### Light
+### 灯（light）
 
-- **Light zone**
-  - **Description**: Controls a light zone on the spa (one entity is created per enabled light zone, for example, **Light zone 1**). Supports turning the light on and off, adjusting brightness, and setting an RGB color.
+- **Light zone（灯光区域）**
+  - **描述**：控制水疗池上的一个灯光区域（每个已启用的灯光区域会创建一个实体，例如 **Light zone 1**）。支持打开和关闭灯光、调节亮度以及设置 RGB 颜色。
 
-### Number
+### 数字（number）
 
-- **Salt output level**
-  - **Description**: Sets the chlorine generation output level of the FreshWater Salt System. This control adjusts chlorine generation: it does not measure or add salt (see the **Salt value** sensor).
-  - **Range**: 0 to 10 in whole-number steps. At level 0, chlorine generation stops. Level 10 is the maximum output.
-  - **Availability**: Available when a FreshWater Salt System cartridge is installed. The FreshWater IQ feature is not required.
-- **Target temperature**
-  - **Description**: Allows setting the target water temperature for the spa.
-  - **Range**: 26 °C to 40 °C (80 °F to 104 °F)
+- **Salt output level（盐输出水平）**
+  - **描述**：设置 FreshWater Salt System 的氯气生成输出水平。此控件调节氯气生成：它不会测量或添加盐（请参阅 **Salt value** 传感器）。
+  - **范围**：0 到 10，以整数步进。在 0 级时，氯气生成停止。10 级为最大输出。
+  - **可用性**：在安装了 FreshWater Salt System 滤芯时可用。不需要 FreshWater IQ 功能。
+- **Target temperature（目标温度）**
+  - **描述**：允许设置水疗池的目标水温。
+  - **范围**：26 °C 至 40 °C（80 °F 至 104 °F）
 
-### Select
+### 选择（select）
 
-- **Jet**
-  - **Description**: Controls the jet pump speed (one entity is created per enabled jet pump, for example, **Jet 1**). Supports **Off**, **Low**, and **High** on dual-speed jets, and **Off** and **High** on single-speed jets.
-- **Heating mode**
-  - **Description**: Controls the heating operating mode of the spa heater (**Heat saver**, **Heat with boost**, **Auto saver**, **Auto with boost**, and **Chill** (available when a CoolZone heat pump is installed)).
-  - **Availability**: Available when the spa hardware supports heating mode selection.
+- **Jet（喷嘴）**
+  - **描述**：控制喷嘴泵速度（每个已启用的喷嘴泵会创建一个实体，例如 **Jet 1**）。双速喷嘴支持 **Off**、**Low** 和 **High**，单速喷嘴支持 **Off** 和 **High**。
+- **Heating mode（加热模式）**
+  - **描述**：控制水疗池加热器的加热运行模式（**Heat saver**、**Heat with boost**、**Auto saver**、**Auto with boost** 和 **Chill**（在安装了 CoolZone 热泵时可用））。
+  - **可用性**：在水疗池硬件支持加热模式选择时可用。
 
-### Sensor
+### 传感器（sensor）
 
-- **Current temperature**
-  - **Description**: Current water temperature of the spa.
-- **Salt 10-day check timer**
-  - **Description**: Number of days remaining until the next 10-day salt water test reminder.
-  - **Availability**: Available when a FreshWater Salt System cartridge is installed.
-- **Salt cartridge age**
-  - **Description**: Number of days the FreshWater Salt System cartridge has been in use.
-  - **Availability**: Available when a FreshWater Salt System cartridge is installed.
-- **Salt value**
-  - **Description**: Current salt level reading from the FreshWater Salt System.
-  - **Availability**: Available when a FreshWater Salt System cartridge is installed.
-- **Chlorine**
-  - **Description**: Chlorine reading from the FreshWater IQ system, in parts per million (ppm).
-  - **Availability**: Available when the spa reports a FreshWater IQ system.
-- **Oxidation reduction potential**
-  - **Description**: Oxidation reduction potential reading from the FreshWater IQ system, in millivolts (mV).
-  - **Availability**: Available when the spa reports a FreshWater IQ system.
+- **Current temperature（当前温度）**
+  - **描述**：水疗池的当前水温。
+- **Salt 10-day check timer（盐 10 天检查计时器）**
+  - **描述**：距离下一次 10 天盐水测试提醒的剩余天数。
+  - **可用性**：在安装了 FreshWater Salt System 滤芯时可用。
+- **Salt cartridge age（盐滤芯使用时长）**
+  - **描述**：FreshWater Salt System 滤芯已使用的天数。
+  - **可用性**：在安装了 FreshWater Salt System 滤芯时可用。
+- **Salt value（盐值）**
+  - **描述**：从 FreshWater Salt System 读取的当前盐水平。
+  - **可用性**：在安装了 FreshWater Salt System 滤芯时可用。
+- **Chlorine（氯）**
+  - **描述**：从 FreshWater IQ 系统读取的氯含量，单位为百万分率（ppm）。
+  - **可用性**：在水疗池报告有 FreshWater IQ 系统时可用。
+- **Oxidation reduction potential（氧化还原电位）**
+  - **描述**：从 FreshWater IQ 系统读取的氧化还原电位，单位为毫伏（mV）。
+  - **可用性**：在水疗池报告有 FreshWater IQ 系统时可用。
 - **pH**
-  - **Description**: pH reading from the FreshWater IQ system.
-  - **Availability**: Available when the spa reports a FreshWater IQ system.
-- **Sensor life**
-  - **Description**: Remaining FreshWater IQ sensor life, as a percentage reported by the spa.
-  - **Availability**: Available when the spa reports a FreshWater IQ system.
-- **Total apparent power**
-  - **Description**: Combined apparent power across all spa circuits derived from voltage and current readings, in volt-amperes (VA).
-  - **Availability**: Available on spas with current-sensing hardware.
-- **Heater power**
-  - **Description**: Real power consumption of the spa heater, in watts (W).
-  - **Availability**: Available on spas with current-sensing hardware.
-- **Small loads apparent power**
-  - **Description**: Apparent power drawn by auxiliary circuits, such as the circulation pump, lights, and control electronics, in volt-amperes (VA).
-  - **Availability**: Available on spas with current-sensing hardware.
-  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Jets 1, 2, and blower apparent power**
-  - **Description**: Apparent power drawn by the Jet 1, Jet 2, and blower circuit, in volt-amperes (VA).
-  - **Availability**: Available on spas with current-sensing hardware.
-  - **Remarks**: Disabled by default.
-- **Jet 3 apparent power**
-  - **Description**: Apparent power drawn by the Jet 3 pump, in volt-amperes (VA).
-  - **Availability**: Available on spas with current-sensing hardware and an enabled Jet 3 pump.
-  - **Remarks**: Disabled by default.
-- **Heater current**
-  - **Description**: Electrical current drawn by the spa heater, in whole amperes (A).
-  - **Availability**: Available on spas with current-sensing hardware.
-  - **Remarks**: Disabled by default.
-- **Small loads current**
-  - **Description**: Electrical current drawn by auxiliary spa circuits, in whole amperes (A).
-  - **Availability**: Available on spas with current-sensing hardware.
-  - **Remarks**: Disabled by default.
-- **Jets 1, 2, and blower current**
-  - **Description**: Electrical current drawn by the Jet 1, Jet 2, and blower circuit, in whole amperes (A).
-  - **Availability**: Available on spas with current-sensing hardware.
-  - **Remarks**: Disabled by default.
-- **Jet 3 current**
-  - **Description**: Electrical current drawn by the Jet 3 pump, in whole amperes (A).
-  - **Availability**: Available on spas with current-sensing hardware and an enabled Jet 3 pump.
-  - **Remarks**: Disabled by default.
-- **Control box version**
-  - **Description**: Firmware version of the spa control box.
-  - **Remarks**: Disabled by default.
-- **FreshWater Salt System version**
-  - **Description**: Firmware version of the FreshWater Salt System module.
-  - **Remarks**: Disabled by default. Available when a FreshWater Salt System is detected.
-- **Wi-Fi dongle version**
-  - **Description**: Firmware version of the Wi-Fi dongle.
-  - **Remarks**: Disabled by default.
+  - **描述**：从 FreshWater IQ 系统读取的 pH 值。
+  - **可用性**：在水疗池报告有 FreshWater IQ 系统时可用。
+- **Sensor life（传感器寿命）**
+  - **描述**：FreshWater IQ 传感器的剩余寿命，以水疗池报告的百分比表示。
+  - **可用性**：在水疗池报告有 FreshWater IQ 系统时可用。
+- **Total apparent power（总视在功率）**
+  - **描述**：根据电压和电流读数得出的所有水疗池电路的合计视在功率，单位为伏安（VA）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+- **Heater power（加热器功率）**
+  - **描述**：水疗池加热器的实际功率消耗，单位为瓦（W）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+- **Small loads apparent power（小负载视在功率）**
+  - **描述**：辅助电路（如循环泵、灯光和控制电子设备）消耗的视在功率，单位为伏安（VA）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **Jets 1, 2, and blower apparent power（喷嘴 1、2 和鼓风机视在功率）**
+  - **描述**：Jet 1、Jet 2 和鼓风机电路消耗的视在功率，单位为伏安（VA）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+  - **备注**：默认禁用。
+- **Jet 3 apparent power（喷嘴 3 视在功率）**
+  - **描述**：Jet 3 泵消耗的视在功率，单位为伏安（VA）。
+  - **可用性**：在配备电流检测硬件且启用了 Jet 3 泵的水疗池上可用。
+  - **备注**：默认禁用。
+- **Heater current（加热器电流）**
+  - **描述**：水疗池加热器消耗的电流，单位为整安培（A）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+  - **备注**：默认禁用。
+- **Small loads current（小负载电流）**
+  - **描述**：水疗池辅助电路消耗的电流，单位为整安培（A）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+  - **备注**：默认禁用。
+- **Jets 1, 2, and blower current（喷嘴 1、2 和鼓风机电流）**
+  - **描述**：Jet 1、Jet 2 和鼓风机电路消耗的电流，单位为整安培（A）。
+  - **可用性**：在配备电流检测硬件的水疗池上可用。
+  - **备注**：默认禁用。
+- **Jet 3 current（喷嘴 3 电流）**
+  - **描述**：Jet 3 泵消耗的电流，单位为整安培（A）。
+  - **可用性**：在配备电流检测硬件且启用了 Jet 3 泵的水疗池上可用。
+  - **备注**：默认禁用。
+- **Control box version（控制盒版本）**
+  - **描述**：水疗池控制盒的固件版本。
+  - **备注**：默认禁用。
+- **FreshWater Salt System version（FreshWater Salt System 版本）**
+  - **描述**：FreshWater Salt System 模块的固件版本。
+  - **备注**：默认禁用。在检测到 FreshWater Salt System 时可用。
+- **Wi-Fi dongle version（Wi-Fi 加密狗版本）**
+  - **描述**：Wi-Fi 加密狗的固件版本。
+  - **备注**：默认禁用。
 
-## Hot Spring automation examples
+## Hot Spring 自动化示例
 
-Here are a few ideas to get you started.
+以下是一些帮助您入门的示例。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Notify when the 10-day salt check timer is due
+### 10 天盐检查计时器到期时通知
 
-Get a reminder to test your Hot Spring spa water with a salt test strip when the 10-day check timer expires.
+当 10 天检查计时器到期时，收到使用盐测试条测试 Hot Spring 水疗池水质的提醒。
 
 {% details "Example YAML configuration" %}
 
@@ -171,9 +171,9 @@ automation: |
 
 {% enddetails %}
 
-### Notify when the spa reaches target temperature
+### 水疗池达到目标温度时通知
 
-Get notified when your spa water has reached the desired target temperature and is ready for use.
+当水疗池水温达到所需的目标温度并可供使用时，收到通知。
 
 {% details "Example YAML configuration" %}
 
@@ -196,64 +196,64 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Hot Spring** integration uses local {% term polling %} to fetch status updates directly from the spa module on your local network.
+**Hot Spring** 集成使用本地 {% term polling %} 直接从本地网络上的水疗池模块获取状态更新。
 
-## Known limitations
+## 已知限制
 
-### Apparent power and real power measurements
+### 视在功率和实际功率测量
 
-The spa control board calculates circuit power by multiplying voltage and current without measuring power factor. Because the spa heater is a purely resistive load, **Heater power** reports real power in watts (W) and can be used directly in the [Energy dashboard](/docs/energy/) or with the [Integral](/integrations/integration/) helper to estimate heating energy consumption. Pump motors and auxiliary electronics have a non-unity power factor, so **Small loads apparent power**, **Jets 1, 2, and blower apparent power**, **Jet 3 apparent power**, and **Total apparent power** are reported as apparent power in volt-amperes (VA) and cannot be added directly to the **Energy** dashboard.
+水疗池控制板通过电压乘以电流来计算电路功率，而不测量功率因数。由于水疗池加热器是纯阻性负载，**Heater power** 报告以瓦（W）为单位的实际功率，可直接用于[能源仪表盘](/docs/energy/)或与 [Integral](/integrations/integration/) 辅助元素一起使用来估算加热能耗。泵电机和辅助电子设备的功率因数不为 1，因此 **Small loads apparent power**、**Jets 1, 2, and blower apparent power**、**Jet 3 apparent power** 和 **Total apparent power** 以伏安（VA）为单位的视在功率报告，无法直接添加到 **Energy** 仪表盘。
 
-## Troubleshooting
+## 故障排除
 
-### Cannot connect to Hot Spring spa
+### 无法连接到 Hot Spring 水疗池
 
-If Home Assistant cannot establish a connection to your Hot Spring spa:
+如果 Home Assistant 无法建立与您的 Hot Spring 水疗池的连接：
 
-- Make sure your Hot Spring spa module is powered on and connected to your local network.
-- Verify that you are using the IP address of the **HNA** (Home Network Adapter) and _not_ the **SNA** (Spa Network Adapter).
-- Verify that you can locate the device on your local network router client list.
-- Double-check that the IP address or hostname entered is correct and reachable from your Home Assistant instance.
-- Restart the Hot Spring spa module and reload the integration in Home Assistant.
+- 确保您的 Hot Spring 水疗池模块已通电并连接到本地网络。
+- 确认您使用的是 **HNA**（Home Network Adapter，家庭网络适配器）的 IP 地址，而_不是_ **SNA**（Spa Network Adapter，水疗池网络适配器）的 IP 地址。
+- 确认您可以在本地网络路由器的客户端列表中找到该设备。
+- 仔细检查输入的 IP 地址或主机名是否正确，并且可以从您的 Home Assistant 实例访问。
+- 重启 Hot Spring 水疗池模块，并在 Home Assistant 中重新加载集成。
 
-### FreshWater IQ sensors are missing
+### 缺少 FreshWater IQ 传感器
 
-If the FreshWater IQ sensor entities do not appear:
+如果 FreshWater IQ 传感器实体未出现：
 
-- Verify the FreshWater IQ system is installed on the spa and enabled in the Hot Spring app.
-- Verify the spa reports FreshWater IQ status to the Home Network Adapter; the sensor entities are only created once the spa reports FreshWater IQ data.
-- Check that the spa's water quality readings are visible in the Hot Spring app.
+- 确认 FreshWater IQ 系统已安装在水疗池上，并已在 Hot Spring 应用程序中启用。
+- 确认水疗池向家庭网络适配器报告 FreshWater IQ 状态；只有在水疗池报告 FreshWater IQ 数据后才会创建传感器实体。
+- 检查水疗池的水质读数是否在 Hot Spring 应用程序中可见。
 
-### Power and current sensors are missing
+### 缺少功率和电流传感器
 
-If the power or current sensor entities do not appear:
+如果功率或电流传感器实体未出现：
 
-- Verify that your spa uses a control board equipped with current-sensing hardware. Entry-level control boards without current sensors do not create power or current entities.
-- Check if the entity is disabled by default. Only **Total apparent power** and **Heater power** are enabled by default; the seven per-circuit power and current diagnostic entities must be [enabled manually](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity) before they appear.
-- Verify that Jet 3 is enabled on the spa if **Jet 3 apparent power** and **Jet 3 current** are missing, as those entities are only created when Jet 3 is present and enabled.
+- 确认您的水疗池使用配备电流检测硬件的控制板。没有电流传感器的入门级控制板不会创建功率或电流实体。
+- 检查该实体是否默认被禁用。只有 **Total apparent power** 和 **Heater power** 默认启用；七个按电路划分的功率和电流诊断实体必须先[手动启用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)才会出现。
+- 如果缺少 **Jet 3 apparent power** 和 **Jet 3 current**，请确认水疗池上已启用 Jet 3，因为这些实体仅在 Jet 3 存在且已启用时才会创建。
 
-## Diagnostics
+## 诊断
 
-The Hot Spring {% term integration %} provides diagnostics to help with troubleshooting. The download includes:
+Hot Spring {% term integration %} 集成提供诊断功能以帮助排除故障。下载内容包括：
 
-- Redacted configuration entry data
-- Spa hardware information and firmware versions
-- Current state and telemetry for the spa heater, jets, blower, lights, clean cycle, spa lock, water care, FreshWater IQ, energy savings schedules, connection status, and test metrics
+- 已脱敏的配置条目数据
+- 水疗池硬件信息和固件版本
+- 水疗池加热器、喷嘴、鼓风机、灯光、清洁周期、水疗池锁定、水护理、FreshWater IQ、节能计划、连接状态和测试指标的当前状态和遥测数据
 
-Sensitive information, such as the host, IP address, and MAC address, is redacted.
+敏感信息（如主机名、IP 地址和 MAC 地址）会被脱敏。
 
-To download diagnostics:
+要下载诊断信息：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **Hot Spring** integration.
-3. Open the three-dot {% icon "mdi:dots-vertical" %} menu on the integration entry and select **Download diagnostics**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **Hot Spring** 集成。
+3. 在集成条目上打开三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Download diagnostics**。
 
-Attach the downloaded file when reporting an issue. For more information, see [Download diagnostics](/docs/configuration/troubleshooting/#download-diagnostics).
+报告问题时请附上下载的文件。更多信息，请参阅[下载诊断信息](/docs/configuration/troubleshooting/#download-diagnostics)。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

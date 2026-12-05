@@ -1,170 +1,170 @@
 ---
-description: Instructions on how to integrate Airobot smart thermostats for intelligent floor heating control into Home Assistant.
+description: 将用于智能地暖控制的 Airobot 智能温控器集成到 Home Assistant 的说明。
 ha_release: 2025.12
 ha_domain: airobot
 related:
   - url: https://airobothome.com/
     title: Airobot
   - url: https://airobothome.com/heat-control-products/
-    title: Airobot Heat Control Products
+    title: Airobot 热控产品
 ---
 
-The **Airobot** {% term integration %} allows you to control and monitor [Airobot](https://airobothome.com/) smart thermostats for intelligent floor heating control via the local REST API. The thermostat uses adaptive learning with a <abbr title="Time Proportional Integral">TPI</abbr> algorithm to maintain stable temperatures and optimize energy efficiency. Optional built-in carbon dioxide and humidity sensors monitor indoor air quality for a healthier living environment.
+**Airobot** {% term integration %} 让您可以通过本地 REST API 控制和监控用于智能地暖控制的 [Airobot](https://airobothome.com/) 智能温控器。该温控器采用带有 <abbr title="Time Proportional Integral">TPI</abbr> 算法的自适应学习来维持稳定的温度并优化能效。可选的內置二氧化碳和湿度传感器可监测室内空气质量，营造更健康的居住环境。
 
-Use case: Create presence-based heating automations, use BOOST to quickly warm rooms before arrival, monitor air quality to trigger ventilation alerts, and track heating runtime patterns for energy optimization.
+使用场景：创建基于在家状态的供暖自动化，使用 BOOST 在到家前快速暖房，监测空气质量以触发通风提醒，并跟踪供暖运行模式以优化能源。
 
-## Supported devices
+## 支持的设备
 
-The following devices are supported by the integration:
+该集成支持以下设备：
 
-- Airobot Smart Thermostat TE1 with firmware version 1.8 or later
+- 固件版本为 1.8 或更高版本的 Airobot 智能温控器 TE1
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration, ensure your Airobot thermostat is properly configured:
+在设置集成之前，请确保您的 Airobot 温控器已正确配置：
 
-1. Verify your thermostat has firmware version 1.8 or later. You can check the firmware version in the thermostat settings menu.
-2. Connect the thermostat to your local Wi-Fi or Ethernet network.
-3. Connect to the internet at least once to register with the Airobot server. During this initial connection, the thermostat receives its Device ID (username) and password.
-4. In the thermostat settings menu, navigate to **Connectivity** > **Local API** > **Enable** to enable the local REST API (disabled by default).
-5. Note your Device ID and password from the thermostat menu under **Connectivity** > **Mobile app** screen. You will need these during setup. These are the same credentials used to pair the mobile app.
+1. 验证您的温控器固件版本为 1.8 或更高版本。您可以在温控器设置菜单中查看固件版本。
+2. 将温控器连接到您的本地 Wi-Fi 或以太网网络。
+3. 至少连接一次互联网，以向 Airobot 服务器注册。在此初始连接期间，温控器会获得其设备 ID（用户名）和密码。
+4. 在温控器设置菜单中，前往 **Connectivity** > **Local API** > **Enable** 以启用本地 REST API（默认禁用）。
+5. 在温控器菜单的 **Connectivity** > **Mobile app** 屏幕中记下您的设备 ID 和密码。您在设置过程中将需要这些信息。这与用于配对移动应用的凭据相同。
 
-After initial setup, the thermostat does not require internet connectivity to function with Home Assistant.
+初始设置后，温控器与 Home Assistant 配合工作无需互联网连接。
 
 {% include integrations/config_flow.md %}
 
-The integration can be automatically discovered via DHCP when the thermostat is on the same network. If automatic discovery does not work, you can manually add the integration.
+当温控器位于同一网络时，该集成可以通过 DHCP 自动发现。如果自动发现不起作用，您可以手动添加集成。
 
 {% configuration_basic %}
 Host:
-    description: "The hostname or IP address of your Airobot thermostat. You can find it in your router settings, or use the hostname format `airobot-thermostat-t01xxxxxx` (replace `t01xxxxxx` with your Device ID in lowercase)."
+    description: "您的 Airobot 温控器的主机名或 IP 地址。您可以在路由器设置中找到它，或使用主机名格式 `airobot-thermostat-t01xxxxxx`（将 `t01xxxxxx` 替换为您的小写设备 ID）。"
 Device ID:
-    description: "The thermostat Device ID (e.g., T01XXXXXX). You can find this in the thermostat menu under **Connectivity** > **Mobile app** screen. This is the same credential used to pair the mobile app."
+    description: "温控器设备 ID（例如 T01XXXXXX）。您可以在温控器菜单的 **Connectivity** > **Mobile app** 屏幕中找到它。这与用于配对移动应用的凭据相同。"
 Password:
-    description: "The thermostat password. You can find this in the thermostat menu under **Connectivity** > **Mobile app** screen. This is the same credential used to pair the mobile app."
+    description: "温控器密码。您可以在温控器菜单的 **Connectivity** > **Mobile app** 屏幕中找到它。这与用于配对移动应用的凭据相同。"
 {% endconfiguration_basic %}
 
-## Reconfiguration
+## 重新配置
 
-If you need to update the connection settings for your thermostat (such as changing the IP address, Device ID, or password), you can reconfigure the integration without removing and re-adding it:
+如果您需要更新温控器的连接设置（例如更改 IP 地址、设备 ID 或密码），您可以重新配置集成，而无需删除并重新添加它：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the **Airobot** integration, select the three-dot menu and choose **Reconfigure**.
-3. Update the connection settings as needed.
-4. Select **Submit** to save the new settings.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在 **Airobot** 集成上，选择三点菜单并选择 **Reconfigure**。
+3. 根据需要更新连接设置。
+4. 选择 **Submit** 以保存新设置。
 
-This is useful when:
+这在以下情况下很有用：
 
-- Your thermostat's IP address has changed (for example, after a router restart or a DHCP lease renewal).
-- You need to update the Device ID or password.
-- You want to switch between IP address and hostname.
+- 您温控器的 IP 地址已更改（例如，路由器重启或 DHCP 租约续期后）。
+- 您需要更新设备 ID 或密码。
+- 您想在 IP 地址和主机名之间切换。
 
-## Supported functionality
+## 支持的功能
 
-The **Airobot** integration provides the following entities.
+**Airobot** 集成提供以下实体。
 
-### Climate
+### 气候
 
-The thermostat is represented as a climate {% term entity %} with the following capabilities.
+温控器表示为一个气候 {% term entity %}，具有以下能力。
 
-- **Current temperature**
-  - **Description**: Displays the measured temperature in the room.
-  - **Remarks**: If a floor temperature sensor is connected, displays the floor temperature (for floor heating control). Otherwise, displays the air temperature.
+- **当前温度**
+  - **Description**：显示房间内测得的温度。
+  - **Remarks**：如果连接了地板温度传感器，则显示地板温度（用于地暖控制）。否则，显示空气温度。
 
-- **Current humidity**
-  - **Description**: Displays the measured relative humidity in the room.
+- **当前湿度**
+  - **Description**：显示房间内测得的相对湿度。
 
-- **Target temperature**
-  - **Description**: Shows and allows you to set the desired temperature (5°C to 35°C range).
-  - **Remarks**: In HOME mode, controls the HOME temperature setpoint. In AWAY mode, controls the AWAY temperature setpoint.
+- **目标温度**
+  - **Description**：显示并允许您设置所需温度（范围 5°C 至 35°C）。
+  - **Remarks**：在 HOME 模式下，控制 HOME 温度设定值。在 AWAY 模式下，控制 AWAY 温度设定值。
 
-- **HVAC mode**
-  - **Description**: Always set to Heat for this heating-only thermostat.
+- **HVAC 模式**
+  - **Description**：对于此仅供暖温控器，始终设置为 Heat。
 
-- **HVAC action**
-  - **Description**: Shows whether the thermostat is actively heating or idle.
+- **HVAC 动作**
+  - **Description**：显示温控器是在主动供暖还是空闲。
 
-- **Preset modes**
-  - **Description**: Select the operating mode for the thermostat.
-  - **Options**: Home (use the HOME temperature setpoint), Away (use the AWAY temperature setpoint, typically lower for energy savings), Boost (temporarily boost heating for 1 hour, then return to the previous mode).
+- **预设模式**
+  - **Description**：选择温控器的工作模式。
+  - **Options**：Home（使用 HOME 温度设定值）、Away（使用 AWAY 温度设定值，通常较低以节省能源）、Boost（临时提升供暖 1 小时，然后返回之前的模式）。
 
-### Sensors
+### 传感器
 
-The integration provides the following sensor entities to monitor your thermostat and environment.
+该集成提供以下传感器实体，用于监测您的温控器和环境。
 
-#### Environmental sensors
+#### 环境传感器
 
-- **Air temperature**
-  - **Description**: The measured air temperature in the room.
-  - **Unit**: °C
+- **空气温度**
+  - **Description**：房间内测得的空气温度。
+  - **Unit**：°C
 
-- **Floor temperature**
-  - **Description**: The measured floor temperature.
-  - **Unit**: °C
-  - **Remarks**: Only available if a floor temperature sensor is connected to the thermostat.
+- **地板温度**
+  - **Description**：测得的地板温度。
+  - **Unit**：°C
+  - **Remarks**：仅在温控器连接了地板温度传感器时可用。
 
-- **Humidity**
-  - **Description**: The measured relative humidity in the room.
-  - **Unit**: %
+- **湿度**
+  - **Description**：房间内测得的相对湿度。
+  - **Unit**：%
 
-- **Carbon dioxide**
-  - **Description**: The measured carbon dioxide concentration in the room.
-  - **Unit**: ppm
-  - **Remarks**: Only available if the thermostat has the optional carbon dioxide sensor.
+- **二氧化碳**
+  - **Description**：房间内测得的二氧化碳浓度。
+  - **Unit**：ppm
+  - **Remarks**：仅在温控器具有可选二氧化碳传感器时可用。
 
-- **Air quality index**
-  - **Description**: The calculated air quality index based on carbon dioxide levels.
-  - **Remarks**: Only available if the thermostat has the optional carbon dioxide sensor.
+- **空气质量指数**
+  - **Description**：基于二氧化碳水平计算出的空气质量指数。
+  - **Remarks**：仅在温控器具有可选二氧化碳传感器时可用。
 
-#### Diagnostic sensors
+#### 诊断传感器
 
-The following diagnostic sensors are [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). You can enable them in the entity settings if needed.
+以下诊断传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。如有需要，您可以在实体设置中启用它们。
 
-- **Device uptime**
-  - **Description**: The timestamp when the thermostat was last restarted.
+- **设备运行时间**
+  - **Description**：温控器上次重启的时间戳。
 
-- **Heating uptime**
-  - **Description**: The cumulative time the heating has been active since the thermostat was last restarted.
-  - **Unit**: hours
+- **供暖运行时间**
+  - **Description**：自温控器上次重启以来供暖处于活动状态的累计时间。
+  - **Unit**：小时
 
-#### System sensors
+#### 系统传感器
 
-- **Errors**
-  - **Description**: The current error count on the thermostat. A value of 0 indicates normal operation.
+- **错误**
+  - **Description**：温控器当前的错误计数。值为 0 表示正常运行。
 
-### Number
+### 数字
 
-The integration provides a configuration entity to adjust advanced thermostat settings:
+该集成提供一个配置实体，用于调整温控器的高级设置：
 
-- **Hysteresis band**: Configure the temperature hysteresis (dead band) for heating control (0.0-0.5°C range). This setting determines how much the temperature must drop below the setpoint before heating activates. A smaller value provides tighter temperature control but may cause more frequent heating cycles. A larger value reduces heating cycles but allows more temperature variation.
+- **迟滞带**：配置供暖控制的温度迟滞（死区）（范围 0.0-0.5°C）。此设置决定温度必须低于设定值多少才会启动供暖。较小的值提供更严格的温度控制，但可能导致更频繁的供暖循环。较大的值减少供暖循环，但允许更大的温度波动。
 
-### Button
+### 按钮
 
-The integration provides button entities for device management:
+该集成提供用于设备管理的按钮实体：
 
-- **Restart**: Restart the thermostat device. This performs a soft restart of the thermostat, which can be useful for troubleshooting connectivity issues or applying configuration changes. The thermostat will be temporarily unavailable during the restart process (typically 5-10 seconds).
-- **Recalibrate CO₂**: Initiates manual carbon dioxide sensor calibration by setting the current air as the new 400 ppm reference value. Only available if the thermostat has the optional carbon dioxide sensor. Not recommended for typical use as the carbon dioxide sensor has an auto-calibration algorithm enabled by default. Only activate this if the air is clean (fresh outdoor air) and auto-calibration needs to be manually overridden.
+- **重启**：重启温控器设备。这会执行温控器的软重启，可用于排查连接问题或应用配置更改。重启过程中温控器将暂时不可用（通常 5-10 秒）。
+- **重新校准 CO₂**：通过将当前空气设为新的 400 ppm 参考值来启动手动二氧化碳传感器校准。仅在温控器具有可选二氧化碳传感器时可用。不建议在典型使用中启用，因为二氧化碳传感器默认启用了自动校准算法。仅当空气清洁（新鲜室外空气）且需要手动覆盖自动校准时才启用此功能。
 
-### Switch
+### 开关
 
-The integration provides switch entities for controlling thermostat features:
+该集成提供用于控制温控器功能的开关实体：
 
-- **Child lock**: Enable or disable the child lock feature on the thermostat. When enabled, the physical buttons on the thermostat are locked to prevent accidental or unauthorized changes to settings.
-- **Actuator exercise disabled**: Enable or disable the actuator exercise function. To prevent valve sticking, the actuator exercise periodically switches off the valve for 8 minutes at least every 96 hours. This entity is disabled by default.
+- **童锁**：启用或禁用温控器上的童锁功能。启用后，温控器上的物理按钮将被锁定，以防止意外或未经授权的设置更改。
+- **禁用执行器 Exercising**：启用或禁用执行器 exercise 功能。为防止阀门卡滞，执行器 exercise 至少每 96 小时会定期关闭阀门 8 分钟。此实体默认禁用。
 
-## Examples
+## 示例
 
-Examples of automations you can create using the Airobot integration.
+您可以使用 Airobot 集成创建的自动化示例。
 
-### Air quality alert
+### 空气质量警报
 
-Send a notification when the air quality exceeds a specified threshold.
+当空气质量超过指定阈值时发送通知。
 
 <!-- markdownlint-disable MD034 -->
 {% my blueprint_import badge blueprint_url="https://community.home-assistant.io/t/air-quality-alert-notification-airobot/994072" %}
 <!-- markdownlint-enable MD034 -->
 
-{% details "Example YAML configuration" %}
+{% details "示例 YAML 配置" %}
 
 
 ```yaml
@@ -200,100 +200,100 @@ actions:
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-The **Airobot** integration {% term polling polls %} data from the thermostat every 30 seconds. This interval matches the thermostat's internal measurement cycle, ensuring efficient data synchronization without overwhelming the device.
+**Airobot** 集成每 30 秒从温控器{% term polling polls %}数据。此间隔与温控器的内部测量周期相匹配，确保高效的数据同步而不会使设备过载。
 
-## Known limitations
+## 已知限制
 
-- **Local API only**: The integration only supports the local REST API. Cloud-based control through the Airobot cloud service is not supported.
-- **Manual API enablement**: The local REST API must be manually enabled on the thermostat before the integration can connect. It is disabled by default for security reasons.
-- **Firmware requirements**: Only firmware version 1.8 or later is supported. Older firmware versions do not provide the local REST API.
-- **Heating only**: The thermostat is designed for floor heating control only and does not support cooling modes.
-- **Optional sensors**: Carbon dioxide and floor temperature sensors are only available if the corresponding hardware is installed in your thermostat model.
+- **仅本地 API**：该集成仅支持本地 REST API。不支持通过 Airobot 云服务进行基于云的控制。
+- **手动启用 API**：必须先手动在温控器上启用本地 REST API，集成才能连接。出于安全原因，它默认禁用。
+- **固件要求**：仅支持固件版本 1.8 或更高版本。较旧的固件版本不提供本地 REST API。
+- **仅供暖**：该温控器仅设计用于地暖控制，不支持制冷模式。
+- **可选传感器**：二氧化碳和地板温度传感器仅在您的温控器型号安装了相应硬件时可用。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Cannot connect to thermostat" %}
+{% details "无法连接到温控器" %}
 
-**Symptom:** Cannot connect to your Airobot thermostat
+**Symptom：** 无法连接到您的 Airobot 温控器
 
-When trying to set up the integration, the configuration flow shows the error "Cannot connect to your Airobot thermostat".
+尝试设置集成时，配置流程显示错误"Cannot connect to your Airobot thermostat"。
 
-This error indicates that Home Assistant cannot establish a connection to the thermostat's local REST API. This can be caused by incorrect network settings, local API being disabled, or network connectivity issues.
+此错误表明 Home Assistant 无法建立与温控器本地 REST API 的连接。这可能由网络设置不正确、本地 API 被禁用或网络连接问题引起。
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. **Verify the IP address or hostname**:
-   - Make sure you entered the correct IP address or hostname.
-   - You can find the IP address in your router settings.
-   - The hostname format is `airobot-thermostat-t01xxxxxx` (replace `t01xxxxxx` with your Device ID in lowercase).
+1. **验证 IP 地址或主机名**：
+   - 确保您输入了正确的 IP 地址或主机名。
+   - 您可以在路由器设置中找到 IP 地址。
+   - 主机名格式为 `airobot-thermostat-t01xxxxxx`（将 `t01xxxxxx` 替换为您的小写设备 ID）。
 
-2. **Check network connectivity**:
-   - Ensure the thermostat is powered on and connected to your network.
-   - Verify that Home Assistant and the thermostat are on the same network or can communicate with each other.
-   - Try pinging the thermostat from the Home Assistant host: `ping <thermostat-ip>`.
+2. **检查网络连接**：
+   - 确保温控器已通电并连接到您的网络。
+   - 验证 Home Assistant 和温控器位于同一网络或可以相互通信。
+   - 尝试从 Home Assistant 主机 ping 温控器：`ping <thermostat-ip>`。
 
-3. **Enable local API**:
-   - On the thermostat, navigate to **Connectivity** > **Local API** > **Enable**.
-   - Wait a few seconds for the API to become active.
+3. **启用本地 API**：
+   - 在温控器上，前往 **Connectivity** > **Local API** > **Enable**。
+   - 等待几秒钟，让 API 变为活动状态。
 
-4. **Restart the thermostat** (if needed):
-   - If the local API was just enabled, try restarting the thermostat to ensure the API service starts properly.
-
-{% enddetails %}
-
-{% details "Authentication failed" %}
-
-**Symptom:** "Invalid authentication"
-
-The configuration flow shows "Invalid authentication" error when entering credentials.
-
-The Device ID (username) or password provided is incorrect or does not match the thermostat's credentials.
-
-1. **Verify credentials**:
-   - On the thermostat, navigate to the **Connectivity** > **Mobile app** screen in the settings menu.
-   - Check that the Device ID (e.g., T01XXXXXX) matches exactly what you entered (case-sensitive).
-   - Check that the password matches exactly what you entered (case-sensitive).
-
-2. **Re-enter credentials**:
-   - Double-check for typing errors.
-   - The Device ID should start with "T" followed by numbers.
-
-3. **Ensure initial registration**:
-   - The thermostat must have connected to the internet at least once to register and obtain credentials.
-   - If you have never connected the thermostat to the internet, do so first, then check the credentials again.
+4. **重启温控器**（如需要）：
+   - 如果本地 API 刚刚启用，请尝试重启温控器以确保 API 服务正常启动。
 
 {% enddetails %}
 
-{% details "Thermostat goes unavailable" %}
+{% details "身份验证失败" %}
 
-**Symptom:** The thermostat entity becomes unavailable after some time
+**Symptom：**"Invalid authentication"
 
-The integration loses connection to the thermostat, causing the entity to become unavailable. This can happen due to network issues, thermostat power loss, or the device entering sleep mode.
+输入凭据时，配置流程显示"Invalid authentication"错误。
 
-1. **Check power and network**:
-   - Ensure the thermostat is powered on and connected to the network.
-   - Check if you can access the thermostat's web interface directly in a browser.
+提供的设备 ID（用户名）或密码不正确，或与温控器的凭据不匹配。
 
-2. **Verify network stability**:
-   - Check for Wi-Fi signal strength issues if using wireless connection.
-   - Consider using a wired Ethernet connection for more reliable connectivity.
+1. **验证凭据**：
+   - 在温控器上，前往设置菜单中的 **Connectivity** > **Mobile app** 屏幕。
+   - 检查设备 ID（例如 T01XXXXXX）是否与您输入的完全一致（区分大小写）。
+   - 检查密码是否与您输入的完全一致（区分大小写）。
 
-3. **Check local API status**:
-   - Ensure the local API is still enabled on the thermostat.
-   - Navigate to **Connectivity** > **Local API** and verify it is enabled.
+2. **重新输入凭据**：
+   - 仔细检查是否有输入错误。
+   - 设备 ID 应以"T"开头，后跟数字。
 
-4. **Reset Wi-Fi setting**:
-   - On the thermostat, navigate to **Connectivity** > **WiFi**.
-   - Reset the Wi-Fi settings and reconnect to your local network.
+3. **确保初始注册**：
+   - 温控器必须至少连接过一次互联网以注册并获取凭据。
+   - 如果您从未将温控器连接到互联网，请先连接，然后再次检查凭据。
 
 {% enddetails %}
 
-## Removing the integration
+{% details "温控器变为不可用" %}
 
-This integration follows standard integration removal. No extra steps are required.
+**Symptom：** 一段时间后温控器实体变为不可用
+
+集成与温控器失去连接，导致实体变为不可用。这可能由网络问题、温控器断电或设备进入睡眠模式引起。
+
+1. **检查电源和网络**：
+   - 确保温控器已通电并连接到网络。
+   - 检查您是否可以在浏览器中直接访问温控器的 Web 界面。
+
+2. **验证网络稳定性**：
+   - 如果使用无线连接，请检查是否存在 Wi-Fi 信号强度问题。
+   - 考虑使用有线以太网连接以获得更可靠的连接。
+
+3. **检查本地 API 状态**：
+   - 确保温控器上的本地 API 仍处于启用状态。
+   - 前往 **Connectivity** > **Local API** 并验证其已启用。
+
+4. **重置 Wi-Fi 设置**：
+   - 在温控器上，前往 **Connectivity** > **WiFi**。
+   - 重置 Wi-Fi 设置并重新连接到您的本地网络。
+
+{% enddetails %}
+
+## 移除集成
+
+该集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-You can optionally disable the local API on the thermostat after removing the integration by navigating to **Connectivity** > **Local API** > **Disable**.
+移除集成后，您可以选择通过前往 **Connectivity** > **Local API** > **Disable** 在温控器上禁用本地 API。

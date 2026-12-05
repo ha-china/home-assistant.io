@@ -1,38 +1,38 @@
 ---
-title: "Boost heating off"
+title: "关闭供暖增强"
 action: hive.boost_heating_off
 domain: hive
-description: "Turns off the boost on a Hive heating zone or radiator valve."
+description: "关闭 Hive 供暖区域或散热器阀上的增强模式。"
 related_actions:
   - hive.boost_heating_on
   - hive.boost_hot_water
 ---
 
-The **Hive: Boost heating off** action turns off an active boost on a Hive heating zone or radiator valve. The zone returns to its schedule straight away.
+**Hive: 关闭供暖增强**（Boost heating off）动作会关闭 Hive 供暖区域或散热器阀上正在进行的增强模式。该区域会立即恢复到其计划安排。
 
 {% include actions/ui_header.md %}
 
-To turn off a heating boost from an automation or a script:
+要在自动化或脚本中关闭供暖增强：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Hive: Boost heating off**.
-6. Select the heating zone or radiator valve under **Entity**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当**（When）部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行**（Then do）部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Hive: 关闭供暖增强**。
+6. 在 **实体** 下选择供暖区域或散热器阀。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The Hive heating zone or radiator valve to stop boosting.
+  description: 要停止增强的 Hive 供暖区域或散热器阀。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hive.boost_heating_off`. A basic example looks like this:
+在 YAML 中，此动作引用为 `hive.boost_heating_off`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,9 +41,9 @@ action: |
     entity_id: climate.heating
 {% endexample %}
 
-This turns off the boost on `climate.heating`.
+这会关闭 `climate.heating` 上的增强模式。
 
-This action does not support targets. Specify the heating zone or radiator valve with `entity_id` in the `data` section instead.
+此动作不支持目标。请改为在 `data` 部分中使用 `entity_id` 指定供暖区域或散热器阀。
 
 {% include actions/try_it.md %}
 

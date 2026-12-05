@@ -1,65 +1,65 @@
 ---
-title: "Create to-do"
+title: "创建待办事项"
 action: habitica.create_todo
 domain: habitica
 response: optional
-description: "Creates a to-do for your Habitica character."
+description: "为你的 Habitica 角色创建一个待办事项。"
 ---
 
-Use this action to create a to-do for the selected Habitica character.
+使用此动作可为选定的 Habitica 角色创建待办事项。
 
 {% include actions/ui_header.md %}
 
-To create a to-do from an automation or a script:
+要从自动化或脚本创建待办事项：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Habitica: Create to-do**.
-6. Select the **Config entry** of the character and enter a **Task name**. Optionally, set the other values.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Habitica: 创建待办事项**。
+6. 选择角色的 **配置条目**，并输入 **任务名称**。可选地，设置其他值。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Select character:
-  description: The Habitica character to create the to-do for.
+选择角色:
+  description: 要为其创建待办事项的 Habitica 角色。
   required: true
-Task name:
-  description: The title for the to-do.
+任务名称:
+  description: 待办事项的标题。
   required: true
-Notes:
-  description: The notes for the to-do.
+备注:
+  description: 待办事项的备注。
   required: false
-Checklist:
-  description: The items to add to the to-do's checklist.
+清单:
+  description: 要添加到待办事项清单中的项目。
   required: false
-Collapse/expand checklist:
-  description: "Whether the checklist is displayed as collapsed or expanded."
+折叠/展开清单:
+  description: "清单是显示为折叠还是展开。"
   required: false
-Difficulty:
-  description: "The difficulty of the to-do. One of trivial, easy, medium, or hard."
+难度:
+  description: "待办事项的难度。为简单、容易、中等或困难之一。"
   required: false
-Due date:
-  description: The to-do's due date.
+截止日期:
+  description: 待办事项的截止日期。
   required: false
-Reminders:
-  description: Add reminders to the to-do.
+提醒:
+  description: 为待办事项添加提醒。
   required: false
-Tags:
-  description: Add tags to the to-do. If a tag does not exist yet, it is created.
+标签:
+  description: 为待办事项添加标签。如果标签尚不存在，则会创建它。
   required: false
-Task alias:
-  description: "An alias to use instead of the name or task ID. Only dashes, underscores, and alphanumeric characters are supported. The alias must be unique among all your tasks."
+任务别名:
+  description: "用于代替名称或任务 ID 的别名。仅支持短横线、下划线和字母数字字符。该别名在你的所有任务中必须唯一。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `habitica.create_todo`:
+在 YAML 中，将此动作称为 `habitica.create_todo`：
 
 {% example %}
 action: |
@@ -71,58 +71,57 @@ action: |
     date: "2026-01-31"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Habitica character to create the to-do for.
+  description: 要为其创建待办事项的 Habitica 角色。
   required: true
   type: string
 name:
-  description: The title for the to-do.
+  description: 待办事项的标题。
   required: true
   type: string
 notes:
-  description: The notes for the to-do.
+  description: 待办事项的备注。
   required: false
   type: string
 add_checklist_item:
-  description: The items to add to the to-do's checklist.
+  description: 要添加到待办事项清单中的项目。
   required: false
   type: [string, list]
 collapse_checklist:
   description: >
-    Whether the checklist is displayed as collapsed or expanded.
+    清单是显示为折叠还是展开。
   required: false
   type: string
 priority:
   description: >
-    The difficulty of the to-do. One of trivial, easy, medium, or hard.
+    待办事项的难度。为简单、容易、中等或困难之一。
   required: false
   type: string
 date:
-  description: The to-do's due date.
+  description: 待办事项的截止日期。
   required: false
   type: string
 reminder:
-  description: Add reminders to the to-do.
+  description: 为待办事项添加提醒。
   required: false
   type: [string, list]
 tag:
   description: >
-    Add tags to the to-do. If a tag does not exist yet, it is created.
+    为待办事项添加标签。如果标签尚不存在，则会创建它。
   required: false
   type: [string, list]
 alias:
   description: >
-    An alias to use instead of the name or task ID. Only dashes, underscores,
-    and alphanumeric characters are supported. The alias must be unique among
-    all your tasks.
+    用于代替名称或任务 ID 的别名。仅支持短横线、下划线和字母数字字符。
+    该别名在你的所有任务中必须唯一。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

@@ -1,51 +1,51 @@
 ---
-title: "Play RTTTL tone"
+title: "播放 RTTTL 音调"
 action: smlight.play_rtttl
 domain: smlight
-description: "Play a Ring Tone Text Transfer Language (RTTTL) tone on the built-in buzzer of a SMLIGHT Ultima device."
+description: "在 SMLIGHT Ultima 设备的内置蜂鸣器上播放铃声文本传输语言（RTTTL）音调。"
 since: "2026.6"
 ---
 
-With this action, you can play a melody on the built-in buzzer of SMLIGHT Ultima devices using <abbr title="Ring Tone Text Transfer Language">RTTTL</abbr>—a compact text format for encoding simple tunes. If you want to learn more about the format, refer to [Ring Tone Text Transfer Language](https://en.wikipedia.org/wiki/Ring_Tone_Text_Transfer_Language). You can find and preview example tones using the [RTTTL Player](https://1j01.github.io/rtttl.js/).
+通过此动作，您可以使用 <abbr title="Ring Tone Text Transfer Language">RTTTL</abbr>（一种用于编码简单曲调的紧凑文本格式）在 SMLIGHT Ultima 设备的内置蜂鸣器上播放旋律。如果您想进一步了解该格式，请参阅[铃声文本传输语言](https://en.wikipedia.org/wiki/Ring_Tone_Text_Transfer_Language)。您可以使用 [RTTTL Player](https://1j01.github.io/rtttl.js/) 查找并预览示例音调。
 
-Use it to add audible notifications to your automations, like a chime when someone arrives or an alert when a sensor triggers.
+您可以用它为自动化添加声音通知，例如有人到家时的门铃声，或传感器触发时的警报声。
 
-If your source tone is a full RTTTL string like `Doorbell:d=4,o=5,b=100:e,c`, split it across the action fields as follows: set `duration` to `4`, `octave` to `5`, `bpm` to `100`, and `notes` to `"e,c"`.
+如果您的源音调是完整的 RTTTL 字符串，例如 `Doorbell:d=4,o=5,b=100:e,c`，请按如下方式将其拆分到动作的各个字段中：将 `duration` 设置为 `4`，`octave` 设置为 `5`，`bpm` 设置为 `100`，并将 `notes` 设置为 `"e,c"`。
 
 {% include actions/ui_header.md %}
 
-To play a tone from an automation or a script:
+要从自动化或脚本中播放音调：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SMLIGHT SLZB: Play RTTTL tone**.
-6. Select the SMLIGHT Ultima device to play the tone on.
-7. Set the **Notes** field to the note sequence you want to play, and set the default **Octave**.
-8. _Optional_: set **Duration** and **BPM** to control the default note length and tempo.
-9. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **SMLIGHT SLZB: Play RTTTL tone**。
+6. 选择要在其上播放音调的 SMLIGHT Ultima 设备。
+7. 将**音符**字段设置为要播放的音符序列，并设置默认的**八度**。
+8. _可选_：设置**时值**和 **BPM** 以控制默认音符长度和节奏。
+9. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The SMLIGHT Ultima device to play the tone on. Supported models include the SLZB-Ultima3 and SLZB-Ultima4.
+  description: 要在其上播放音调的 SMLIGHT Ultima 设备。支持的型号包括 SLZB-Ultima3 和 SLZB-Ultima4。
 Duration:
-  description: Default note duration shared across all notes that don't specify their own. Valid values are 1, 2, 4, 8, 16, and 32.
+  description: 所有未单独指定时值的音符共用的默认音符时值。有效值为 1、2、4、8、16 和 32。
   required: false
 Octave:
-  description: Default octave for notes that don't specify their own. Valid values are 4 to 7.
+  description: 未单独指定八度的音符使用的默认八度。有效值为 4 到 7。
 BPM:
-  description: Tempo of the tone in beats per minute.
+  description: 音调的节奏，以每分钟节拍数表示。
   required: false
 Notes:
-  description: The note sequence in RTTTL format, for example `8d,8d#,8e,c6`. A leading number sets the duration for that note individually.
+  description: RTTTL 格式的音符序列，例如 `8d,8d#,8e,c6`。前导数字为该音符单独设置时值。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `smlight.play_rtttl`. A basic example looks like this:
+在 YAML 中，此动作写作 `smlight.play_rtttl`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,59 +56,59 @@ action: |
     notes: "8e,c"
 {% endexample %}
 
-This plays a short two-note tone on the SMLIGHT Ultima device with the given ID.
+这会在具有给定 ID 的 SMLIGHT Ultima 设备上播放一段简短的双音符音调。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the SMLIGHT Ultima device to play the tone on. Supported models include the SLZB-Ultima3 and SLZB-Ultima4.
+    要在其上播放音调的 SMLIGHT Ultima 设备的 ID。支持的型号包括 SLZB-Ultima3 和 SLZB-Ultima4。
   required: true
   type: string
 duration:
   description: >
-    Default note duration applied to all notes that don't specify their own duration. Valid values are `1`, `2`, `4`, `8`, `16`, and `32`.
+    应用于所有未单独指定时值的音符的默认音符时值。有效值为 `1`、`2`、`4`、`8`、`16` 和 `32`。
   required: false
   type: integer
   default: 4
 octave:
   description: >
-    Default octave for notes that don't specify their own. Valid values are `4` to `7`.
+    未单独指定八度的音符使用的默认八度。有效值为 `4` 到 `7`。
   required: true
   type: integer
 bpm:
   description: >
-    Tempo of the tone in beats per minute.
+    音调的节奏，以每分钟节拍数表示。
   required: false
   type: integer
   default: 63
 notes:
   description: >
-    The note sequence in RTTTL format, for example `8d,8d#,8e,c6`. A leading number sets an individual note duration, so `8d` is an eighth note. Notes without a leading number use the value set in `duration`.
+    RTTTL 格式的音符序列，例如 `8d,8d#,8e,c6`。前导数字为单个音符设置时值，因此 `8d` 表示一个八分音符。没有前导数字的音符使用 `duration` 中设置的值。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only SMLIGHT Ultima devices (for example, the SLZB-Ultima3 and SLZB-Ultima4) have a built-in buzzer. This action has no effect on other SLZB models.
-- You can preview RTTTL tones before using them in an automation with the [RTTTL Player](https://1j01.github.io/rtttl.js/).
+- 只有 SMLIGHT Ultima 设备（例如 SLZB-Ultima3 和 SLZB-Ultima4）具有内置蜂鸣器。此动作对其他 SLZB 型号无效。
+- 您可以在自动化中使用 RTTTL 音调之前，通过 [RTTTL Player](https://1j01.github.io/rtttl.js/) 进行预览。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: play a chime when the front door opens
+### 自动化：前门打开时播放门铃声
 
-Play a ding-dong doorbell chime whenever the front door sensor detects the door opening.
+当前门传感器检测到门打开时，播放叮咚门铃声。
 
-- **Trigger**: State changed: Front door sensor changes to _on_
-- **Action**: SMLIGHT SLZB: Play RTTTL tone
-  - **Device**: SLZB-Ultima3
-  - **Octave**: 5
-  - **BPM**: 100
-  - **Notes**: `8e,c`
+- **触发器**：状态改变：前门传感器变为 _on_
+- **动作**：SMLIGHT SLZB: Play RTTTL tone
+  - **设备**：SLZB-Ultima3
+  - **八度**：5
+  - **BPM**：100
+  - **音符**：`8e,c`
 
 {% details "YAML example for a doorbell chime on door open" %}
 

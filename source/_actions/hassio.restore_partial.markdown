@@ -1,54 +1,54 @@
 ---
-title: "Restore from partial backup"
+title: "从部分备份恢复"
 action: hassio.restore_partial
 domain: hassio
-description: "Restores from a partial backup."
+description: "从部分备份中恢复。"
 related_actions:
   - hassio.restore_full
   - hassio.backup_partial
 ---
 
-Use this action to restore selected parts of a backup: Home Assistant settings, specific apps, and specific folders. This is handy when you only want to roll back one thing, for example a single app, without touching the rest of your system.
+使用此动作恢复备份中的选定部分：Home Assistant 设置、特定应用（apps）和特定文件夹。当你只想回滚其中一项（例如单个应用）而不影响系统其余部分时，这非常方便。
 
 {% caution %}
-Restoring overwrites the parts you select with the contents of the backup. Anything you changed in those parts after the backup was made is lost. Most people restore from the backup page in the UI rather than from an automation.
+恢复操作会用备份中的内容覆盖你选择的部分。在备份创建之后你对这些部分所做的任何更改都将丢失。大多数人是在 UI 的备份页面中执行恢复，而不是通过自动化。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To restore from a partial backup from an automation or a script:
+要在自动化或脚本中从部分备份恢复：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Supervisor: Restore from partial backup**.
-6. Enter the **Slug** of the backup, choose what to restore, and optionally its **Password**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant Supervisor: 从部分备份恢复**。
+6. 输入备份的 **Slug**，选择要恢复的内容，并可选地输入其 **密码**。
+7. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Slug:
-  description: The slug of the backup to restore from.
+  description: 要恢复的备份的 slug。
   required: true
 Home Assistant settings:
-  description: Restores Home Assistant settings.
+  description: 恢复 Home Assistant 设置。
   required: false
 Apps:
-  description: The apps to restore from the backup.
+  description: 要从备份中恢复的应用。
   required: false
 Folders:
-  description: The folders to restore from the backup.
+  description: 要从备份中恢复的文件夹。
   required: false
 Password:
-  description: The password of the backup, if it is password-protected.
+  description: 备份的密码（如果备份受密码保护）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hassio.restore_partial`. A basic example looks like this:
+在 YAML 中，此动作引用为 `hassio.restore_partial`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -58,39 +58,39 @@ action: |
     homeassistant: true
 {% endexample %}
 
-You can find the slug of a backup under **Settings** > **System** > **Backups**.
+你可以在 **设置** > **系统** > **备份** 下找到备份的 slug。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 slug:
-  description: The slug of the backup to restore from.
+  description: 要恢复的备份的 slug。
   required: true
   type: string
 homeassistant:
-  description: Restores Home Assistant settings.
+  description: 恢复 Home Assistant 设置。
   required: false
   type: boolean
   default: false
 apps:
-  description: A list of app slugs to restore from the backup.
+  description: 要从备份中恢复的应用 slug 列表。
   required: false
   type: list
 folders:
-  description: A list of folders to restore from the backup.
+  description: 要从备份中恢复的文件夹列表。
   required: false
   type: list
 password:
-  description: The password of the backup, if it is password-protected.
+  description: 备份的密码（如果备份受密码保护）。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only administrators can run this action.
-- This action is only available when you run {% term "Home Assistant Operating System" %} or the Supervised installation method. It is not available on {% term "Home Assistant Container" %} or {% term "Home Assistant Core" %}.
-- If you restore Home Assistant settings, Home Assistant restarts as part of the restore, so it is unavailable for a while.
+- 只有管理员才能运行此动作。
+- 此动作仅在你运行 {% term "Home Assistant Operating System" %} 或 Supervised 安装方式时可用。在 {% term "Home Assistant Container" %} 或 {% term "Home Assistant Core" %} 上不可用。
+- 如果你恢复 Home Assistant 设置，Home Assistant 会在恢复过程中重启，因此会有一段时间不可用。
 
 {% include actions/stuck.md %}
 

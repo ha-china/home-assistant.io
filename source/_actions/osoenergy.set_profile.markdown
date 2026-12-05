@@ -1,109 +1,109 @@
 ---
-title: "Set heater profile"
+title: "设置热水器配置文件"
 action: osoenergy.set_profile
 domain: osoenergy
-description: "Sets the temperature profile of an OSO Energy water heater."
+description: "设置 OSO Energy 热水器的温度配置文件。"
 related_actions:
   - osoenergy.get_profile
 ---
 
-Use this action to set the temperature profile of a water heater. You set a target temperature for each hour of the day, in your local time. Each temperature must be between 10 and 75 degrees Celsius.
+使用此动作设置热水器的温度配置文件。您需要按照本地时间为一天中的每个小时设置目标温度。每个温度必须在 10 到 75 摄氏度之间。
 
-You only need to provide the hours you want to change. Hours you leave out keep their current value.
+您只需提供想要更改的小时。未提供的小时将保持其当前值。
 
 {% include actions/ui_header.md %}
 
-To set the heater profile from an automation or a script:
+要从自动化或脚本中设置热水器配置文件：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the water heater you want to set.
-6. From the actions shown for that target, under **OSO Energy**, select **Set heater profile**.
-7. Set the target temperature for each hour you want to change.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要设置的热水器。
+6. 在该目标显示的动作中，在 **OSO Energy** 下，选择 **Set heater profile**。
+7. 为每个想要更改的小时设置目标温度。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Hour 00:
-  description: The target temperature at 00:00 local time, in degrees Celsius.
+  description: 本地时间 00:00 的目标温度，单位为摄氏度。
   required: false
 Hour 01:
-  description: The target temperature at 01:00 local time, in degrees Celsius.
+  description: 本地时间 01:00 的目标温度，单位为摄氏度。
   required: false
 Hour 02:
-  description: The target temperature at 02:00 local time, in degrees Celsius.
+  description: 本地时间 02:00 的目标温度，单位为摄氏度。
   required: false
 Hour 03:
-  description: The target temperature at 03:00 local time, in degrees Celsius.
+  description: 本地时间 03:00 的目标温度，单位为摄氏度。
   required: false
 Hour 04:
-  description: The target temperature at 04:00 local time, in degrees Celsius.
+  description: 本地时间 04:00 的目标温度，单位为摄氏度。
   required: false
 Hour 05:
-  description: The target temperature at 05:00 local time, in degrees Celsius.
+  description: 本地时间 05:00 的目标温度，单位为摄氏度。
   required: false
 Hour 06:
-  description: The target temperature at 06:00 local time, in degrees Celsius.
+  description: 本地时间 06:00 的目标温度，单位为摄氏度。
   required: false
 Hour 07:
-  description: The target temperature at 07:00 local time, in degrees Celsius.
+  description: 本地时间 07:00 的目标温度，单位为摄氏度。
   required: false
 Hour 08:
-  description: The target temperature at 08:00 local time, in degrees Celsius.
+  description: 本地时间 08:00 的目标温度，单位为摄氏度。
   required: false
 Hour 09:
-  description: The target temperature at 09:00 local time, in degrees Celsius.
+  description: 本地时间 09:00 的目标温度，单位为摄氏度。
   required: false
 Hour 10:
-  description: The target temperature at 10:00 local time, in degrees Celsius.
+  description: 本地时间 10:00 的目标温度，单位为摄氏度。
   required: false
 Hour 11:
-  description: The target temperature at 11:00 local time, in degrees Celsius.
+  description: 本地时间 11:00 的目标温度，单位为摄氏度。
   required: false
 Hour 12:
-  description: The target temperature at 12:00 local time, in degrees Celsius.
+  description: 本地时间 12:00 的目标温度，单位为摄氏度。
   required: false
 Hour 13:
-  description: The target temperature at 13:00 local time, in degrees Celsius.
+  description: 本地时间 13:00 的目标温度，单位为摄氏度。
   required: false
 Hour 14:
-  description: The target temperature at 14:00 local time, in degrees Celsius.
+  description: 本地时间 14:00 的目标温度，单位为摄氏度。
   required: false
 Hour 15:
-  description: The target temperature at 15:00 local time, in degrees Celsius.
+  description: 本地时间 15:00 的目标温度，单位为摄氏度。
   required: false
 Hour 16:
-  description: The target temperature at 16:00 local time, in degrees Celsius.
+  description: 本地时间 16:00 的目标温度，单位为摄氏度。
   required: false
 Hour 17:
-  description: The target temperature at 17:00 local time, in degrees Celsius.
+  description: 本地时间 17:00 的目标温度，单位为摄氏度。
   required: false
 Hour 18:
-  description: The target temperature at 18:00 local time, in degrees Celsius.
+  description: 本地时间 18:00 的目标温度，单位为摄氏度。
   required: false
 Hour 19:
-  description: The target temperature at 19:00 local time, in degrees Celsius.
+  description: 本地时间 19:00 的目标温度，单位为摄氏度。
   required: false
 Hour 20:
-  description: The target temperature at 20:00 local time, in degrees Celsius.
+  description: 本地时间 20:00 的目标温度，单位为摄氏度。
   required: false
 Hour 21:
-  description: The target temperature at 21:00 local time, in degrees Celsius.
+  description: 本地时间 21:00 的目标温度，单位为摄氏度。
   required: false
 Hour 22:
-  description: The target temperature at 22:00 local time, in degrees Celsius.
+  description: 本地时间 22:00 的目标温度，单位为摄氏度。
   required: false
 Hour 23:
-  description: The target temperature at 23:00 local time, in degrees Celsius.
+  description: 本地时间 23:00 的目标温度，单位为摄氏度。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `osoenergy.set_profile`. A basic example looks like this:
+在 YAML 中，此动作写作 `osoenergy.set_profile`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -116,129 +116,129 @@ action: |
     hour_18: 60
 {% endexample %}
 
-This sets a higher target temperature in the morning and a lower one in the evening.
+这会在早晨设置较高的目标温度，在傍晚设置较低的目标温度。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 hour_00:
   description: >
-    The target temperature at 00:00 local time, in degrees Celsius.
+    本地时间 00:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_01:
   description: >
-    The target temperature at 01:00 local time, in degrees Celsius.
+    本地时间 01:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_02:
   description: >
-    The target temperature at 02:00 local time, in degrees Celsius.
+    本地时间 02:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_03:
   description: >
-    The target temperature at 03:00 local time, in degrees Celsius.
+    本地时间 03:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_04:
   description: >
-    The target temperature at 04:00 local time, in degrees Celsius.
+    本地时间 04:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_05:
   description: >
-    The target temperature at 05:00 local time, in degrees Celsius.
+    本地时间 05:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_06:
   description: >
-    The target temperature at 06:00 local time, in degrees Celsius.
+    本地时间 06:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_07:
   description: >
-    The target temperature at 07:00 local time, in degrees Celsius.
+    本地时间 07:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_08:
   description: >
-    The target temperature at 08:00 local time, in degrees Celsius.
+    本地时间 08:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_09:
   description: >
-    The target temperature at 09:00 local time, in degrees Celsius.
+    本地时间 09:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_10:
   description: >
-    The target temperature at 10:00 local time, in degrees Celsius.
+    本地时间 10:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_11:
   description: >
-    The target temperature at 11:00 local time, in degrees Celsius.
+    本地时间 11:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_12:
   description: >
-    The target temperature at 12:00 local time, in degrees Celsius.
+    本地时间 12:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_13:
   description: >
-    The target temperature at 13:00 local time, in degrees Celsius.
+    本地时间 13:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_14:
   description: >
-    The target temperature at 14:00 local time, in degrees Celsius.
+    本地时间 14:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_15:
   description: >
-    The target temperature at 15:00 local time, in degrees Celsius.
+    本地时间 15:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_16:
   description: >
-    The target temperature at 16:00 local time, in degrees Celsius.
+    本地时间 16:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_17:
   description: >
-    The target temperature at 17:00 local time, in degrees Celsius.
+    本地时间 17:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_18:
   description: >
-    The target temperature at 18:00 local time, in degrees Celsius.
+    本地时间 18:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_19:
   description: >
-    The target temperature at 19:00 local time, in degrees Celsius.
+    本地时间 19:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_20:
   description: >
-    The target temperature at 20:00 local time, in degrees Celsius.
+    本地时间 20:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_21:
   description: >
-    The target temperature at 21:00 local time, in degrees Celsius.
+    本地时间 21:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_22:
   description: >
-    The target temperature at 22:00 local time, in degrees Celsius.
+    本地时间 22:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 hour_23:
   description: >
-    The target temperature at 23:00 local time, in degrees Celsius.
+    本地时间 23:00 的目标温度，单位为摄氏度。
   required: false
   type: integer
 {% endoptions_yaml %}

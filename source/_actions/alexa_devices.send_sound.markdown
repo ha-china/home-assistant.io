@@ -1,42 +1,42 @@
 ---
-title: Send sound
+title: 播放声音
 action: alexa_devices.send_sound
 domain: alexa_devices
-description: "Plays one of the built-in Alexa sounds on a device."
+description: "在设备上播放内置的 Alexa 声音之一。"
 related_actions:
   - alexa_devices.send_text_command
   - alexa_devices.send_info_skill
 ---
 
-With this action, you can play one of the built-in Alexa sounds on a device, such as a doorbell chime, a barking dog, or a trumpet. It is a quick way to add an audible alert to your automations.
+通过此动作，您可以在设备上播放内置的 Alexa 声音之一，例如门铃铃声、狗叫声或小号声。这是为您的自动化添加声音提醒的快捷方式。
 
-The available sounds come from Amazon's sound library. In the UI, you can pick one from a list. If you need more sounds or richer audio, use the notify entities with [advanced markup](/integrations/alexa_devices/#notifications) instead.
+可用声音来自 Amazon 的声音库。在用户界面中，您可以从列表中选择一个。如果您需要更多声音或更丰富的音频，请改用带有[高级标记](/integrations/alexa_devices/#notifications)的 notify 实体。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Alexa Devices: Send sound**.
-6. Select the device that should play the sound.
-7. In the **Alexa Skill sound file** field, choose the sound you want to play.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Alexa Devices: Send sound**。
+6. 选择应播放声音的设备。
+7. 在 **Alexa Skill 声音文件**字段中，选择您要播放的声音。
+8. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Alexa device that should play the sound.
+  description: 应播放声音的 Alexa 设备。
 Alexa Skill sound file:
-  description: The sound to play, chosen from the list of built-in Alexa sounds.
+  description: 要播放的声音，从内置 Alexa 声音列表中选择。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alexa_devices.send_sound`. A basic example looks like this:
+在 YAML 中，此动作引用为 `alexa_devices.send_sound`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,38 +46,38 @@ action: |
     sound: amzn_sfx_doorbell_chime_01
 {% endexample %}
 
-This plays a doorbell chime on the selected Alexa device.
+这会在所选的 Alexa 设备上播放门铃铃声。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the Alexa device that should play the sound.
+  description: 应播放声音的 Alexa 设备的 ID。
   required: true
   type: string
 sound:
   description: >
-    The identifier of the sound to play, for example `amzn_sfx_doorbell_chime_01`. The UI lists the available sounds with friendly names.
+    要播放的声音的标识符，例如 `amzn_sfx_doorbell_chime_01`。用户界面会以友好名称列出可用声音。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Only the sounds from Amazon's built-in library are supported. For other audio or speech, use the notify entities with [advanced markup](/integrations/alexa_devices/#notifications).
+- 仅支持 Amazon 内置声音库中的声音。对于其他音频或语音，请使用带有[高级标记](/integrations/alexa_devices/#notifications)的 notify 实体。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: play a doorbell sound when motion is detected
+### 自动化：检测到移动时播放门铃声音
 
-Play a doorbell chime on an Alexa device when a camera detects motion at your front door.
+当前门的摄像头检测到移动时，在 Alexa 设备上播放门铃铃声。
 
-- **Trigger**: State changed: Front door motion sensor changes to _on_
-- **Action**: Alexa Devices: Send sound
+- **触发器**：状态改变：前门移动传感器变为 _on_
+- **动作**：Alexa Devices: Send sound
 
-{% details "YAML example for a doorbell sound on motion" %}
+{% details "检测到移动时播放门铃声音的 YAML 示例" %}
 
 {% example %}
 automation: |

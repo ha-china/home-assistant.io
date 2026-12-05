@@ -1,47 +1,47 @@
 ---
-description: Send data and events to Datadog.
+description: 将数据和事件发送到 Datadog。
 ha_release: 0.45
 ha_domain: datadog
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Datadog** {% term integration %} sends all state changes to [Datadog](https://www.datadoghq.com/) using a [Datadog Agent](https://docs.datadoghq.com/guides/basic_agent_usage/).
+**Datadog** {% term integration %} 使用 [Datadog Agent](https://docs.datadoghq.com/guides/basic_agent_usage/) 将所有状态变更发送到 [Datadog](https://www.datadoghq.com/)。
 
-Datadog allows you to analyze, monitor, cross-reference, and alert on your data. You can use it to detect statistical anomalies, see graphs across multiple sources in real time, and send critical alerts to Slack.
+Datadog 允许你对自己的数据进行分析、监控、交叉引用并设置告警。你可以使用它来检测统计异常、实时查看来自多个数据源的图表，并将关键告警发送到 Slack。
 
 <p class='img'>
   <img src='/images/screenshots/datadog-board-example.png' />
 </p>
 
-The integration also sends events from activity tracking into Datadog, allowing you to correlate these events with your data.
+该集成还会将活动跟踪产生的事件发送到 Datadog，让你能够将这些事件与你的数据关联起来。
 
 <p class='img'>
   <img src='/images/screenshots/datadog-event-stream.png' />
 </p>
 
-## Setup
+## 设置
 
-You need to have a Datadog agent installed in a network accessible by Home Assistant.
+你需要在 Home Assistant 可访问的网络中安装 Datadog agent。
 
-In the [Datadog Agent configuration](https://github.com/DataDog/datadog-agent/blob/main/pkg/config/config_template.yaml#L2203-L2207), you must enable [DogStatsD](https://docs.datadoghq.com/developers/dogstatsd/) non-local traffic to allow StatsD data collection from outside `localhost`.
+在 [Datadog Agent 配置](https://github.com/DataDog/datadog-agent/blob/main/pkg/config/config_template.yaml#L2203-L2207)中，你必须启用 [DogStatsD](https://docs.datadoghq.com/developers/dogstatsd/) 非本地流量，以允许从 `localhost` 之外收集 StatsD 数据。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 host:
-  description: The IP address or hostname of your Datadog host, for example, `192.168.1.23`.
+  description: 你的 Datadog 主机的 IP 地址或主机名，例如 `192.168.1.23`。
 port:
-  description: Port to use.
+  description: 要使用的端口。
 prefix:
-  description: Metric prefix to use.
+  description: 要使用的指标前缀。
 rate:
-  description: The sample rate of UDP packets sent to Datadog.
+  description: 发送到 Datadog 的 UDP 数据包的采样率。
 {% endconfiguration_basic %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+该集成遵循标准的集成移除流程。无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

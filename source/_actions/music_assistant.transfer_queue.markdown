@@ -1,42 +1,42 @@
 ---
-title: "Transfer queue"
+title: "转移播放队列"
 action: music_assistant.transfer_queue
 domain: music_assistant
-description: "Transfers a player's queue to another Music Assistant player."
+description: "将一个播放器的队列转移到另一个 Music Assistant 播放器。"
 related_actions:
   - music_assistant.play_media
   - music_assistant.get_queue
 ---
 
-Use this action to move a player's queue to another Music Assistant player. Combined with presence sensors, this lets your music follow you around the house.
+使用此动作将一个播放器的队列移动到另一个 Music Assistant 播放器。结合人体存在传感器使用，可以让音乐跟随你在家里移动。
 
-The target player you select is where the queue moves to. The **Source media player** option sets where the queue comes from. When you omit it, the first playing player is used.
+你选择的目标播放器是队列移动到的位置。**源媒体播放器**选项设置队列的来源。如果省略该选项，则使用第一个正在播放的播放器。
 
 {% include actions/ui_header.md %}
 
-To transfer a queue from an automation or a script:
+要在自动化或脚本中转移队列：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Music Assistant media player you want to transfer the queue to.
-6. From the actions shown for that target, under **Music Assistant**, select **Transfer queue**.
-7. Fill in the options you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当…时** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **那么执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要将队列转移到的 Music Assistant 媒体播放器。
+6. 在该目标显示的动作中，在 **Music Assistant** 下，选择 **转移队列**。
+7. 填写你要使用的选项。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Source media player:
-  description: The source media player that has the queue you want to transfer. When omitted, the first playing player is used.
+  description: 拥有你要转移的队列的源媒体播放器。如果省略，则使用第一个正在播放的播放器。
 Autoplay:
-  description: When enabled, playback starts on the target player after the queue is transferred. When disabled, the queue is transferred without starting playback.
+  description: 启用后，队列转移完成后目标播放器将开始播放。禁用时，队列会被转移但不会开始播放。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `music_assistant.transfer_queue`. A basic example looks like this:
+在 YAML 中，此动作写作 `music_assistant.transfer_queue`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,17 +47,17 @@ action: |
     source_player: media_player.living_room_speaker
 {% endexample %}
 
-This transfers the queue from the living room speaker to the kitchen speaker.
+这会将队列从客厅音箱转移到厨房音箱。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 source_player:
-  description: The source media player that has the queue you want to transfer. When omitted, the first playing player is used.
+  description: 拥有你要转移的队列的源媒体播放器。如果省略，则使用第一个正在播放的播放器。
   required: false
   type: string
 auto_play:
-  description: When set to `true`, playback starts on the target player after the queue is transferred. When `false`, the queue is transferred without starting playback.
+  description: 设置为 `true` 时，队列转移完成后目标播放器将开始播放。设置为 `false` 时，队列会被转移但不会开始播放。
   required: false
   type: boolean
   default: false

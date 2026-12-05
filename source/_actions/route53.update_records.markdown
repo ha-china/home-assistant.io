@@ -1,60 +1,60 @@
 ---
-title: "Update records"
+title: "更新记录"
 action: route53.update_records
 domain: route53
-description: "Updates your AWS Route53 DNS records with your current public IP address."
+description: "使用您当前的公网 IP 地址更新您的 AWS Route53 DNS 记录。"
 ---
 
-The **AWS Route53: Update records** action immediately updates your AWS Route53 DNS records with your current public IP address. The integration already updates the records once an hour on its own, so use this action when you want to apply a change right away instead of waiting for the next scheduled run.
+**AWS Route53: 更新记录**动作会立即使用您当前的公网 IP 地址更新您的 AWS Route53 DNS 记录。该集成本身每小时会自动更新一次记录，因此当您想立即应用更改而不必等待下一次计划运行时，可以使用此动作。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AWS Route53: Update records**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 开始创建新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **AWS Route53: Update records**。
+6. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域（area）、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `route53.update_records`:
+在 YAML 中，此动作写作 `route53.update_records`：
 
 {% example %}
 action: |
   action: route53.update_records
 {% endexample %}
 
-This updates your Route53 DNS records with your current public IP address.
+这将使用您当前的公网 IP 地址更新您的 Route53 DNS 记录。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- The integration updates your records automatically once an hour. This action lets you trigger an update on demand.
-- The action updates the records you configured for the integration.
+- 该集成每小时会自动更新一次您的记录。此动作让您可以按需触发更新。
+- 此动作会更新您为该集成配置的记录。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: update records when your public IP changes
+### 自动化：当您的公网 IP 变化时更新记录
 
-If you track your public IP address with a sensor, you can update your Route53 records as soon as that address changes.
+如果您使用传感器跟踪您的公网 IP 地址，则可以在该地址变化时立即更新您的 Route53 记录。
 
-- **Trigger**: State changed
-  - **Entity**: Public ip sensor
-- **Action**: AWS Route53: Update records
+- **触发器**：状态改变
+  - **实体**：公网 IP 传感器
+- **动作**：AWS Route53: Update records
 
 {% details "YAML example for updating records when your public IP changes" %}
 

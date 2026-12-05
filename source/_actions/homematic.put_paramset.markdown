@@ -1,8 +1,8 @@
 ---
-title: "Put paramset"
+title: "设置参数集（Put paramset）"
 action: homematic.put_paramset
 domain: homematic
-description: "Manually changes a Homematic device's paramset using its putParamset method."
+description: "使用设备的 putParamset 方法手动更改 Homematic 设备的参数集。"
 related_actions:
   - homematic.set_device_value
   - homematic.virtualkey
@@ -11,49 +11,49 @@ related_actions:
   - homematic.set_install_mode
 ---
 
-Use this action to manually change a device's paramset, even devices without built-in support in Home Assistant. It gives you direct access to the putParamset method of the connection, which is useful for changing settings such as the week program of a wall thermostat.
+使用此动作可手动更改设备的参数集，即使该设备在 Home Assistant 中没有内置支持也可以。它让你可以直接访问连接的 putParamset 方法，这对于更改壁挂式恒温器的周程序等设置非常有用。
 
-For BidCoS-RF devices, the **RX mode** controls how the configuration data is sent to the device:
+对于 BidCoS-RF 设备，**RX 模式**控制配置数据发送到设备的方式：
 
-- `BURST` is the default. It wakes up every device when sending the configuration data, which uses some battery on all of them, but the data is sent almost immediately.
-- `WAKEUP` sends the configuration data only after a device reports updated values, which usually happens every three minutes. It does not wake up every device, so it saves battery.
+- `BURST` 是默认值。发送配置数据时会唤醒每台设备，这会消耗所有设备的一些电量，但数据几乎会立即发送。
+- `WAKEUP` 仅在设备报告更新值后才发送配置数据，这通常每三分钟发生一次。它不会唤醒每台设备，因此可以节省电量。
 
 {% include actions/ui_header.md %}
 
-To change a paramset from an automation or a script:
+要从自动化或脚本更改参数集：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Homematic: Put paramset**.
-6. Enter the **Interface**, **Address**, **Paramset key**, and **Paramset** and, optionally, an **RX mode**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Homematic: Put paramset**。
+6. 输入 **接口**、**地址**、**参数集键** 和 **参数集**，以及可选的 **RX 模式**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Interface:
-  description: "The name of the interface from your configuration."
+接口：
+  description: "你配置中的接口名称。"
   required: true
-Address:
-  description: "The address of the Homematic device."
+地址：
+  description: "Homematic 设备的地址。"
   required: true
-Paramset key:
-  description: "The paramset key to change, such as MASTER."
+参数集键：
+  description: "要更改的参数集键，例如 MASTER。"
   required: true
-Paramset:
-  description: "A mapping of paramset values to set."
+参数集：
+  description: "要设置的参数集值的映射。"
   required: true
-RX mode:
-  description: "The receive mode used for BidCoS-RF devices: BURST or WAKEUP."
+RX 模式：
+  description: "用于 BidCoS-RF 设备的接收模式：BURST 或 WAKEUP。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homematic.put_paramset`:
+在 YAML 中，将此动作称为 `homematic.put_paramset`：
 
 {% example %}
 action: |
@@ -66,7 +66,7 @@ action: |
       WEEK_PROGRAM_POINTER: 1
 {% endexample %}
 
-To set the week program with an explicit receive mode, for BidCoS-RF only:
+要使用显式接收模式设置周程序（仅适用于 BidCoS-RF）：
 
 {% example %}
 action: |
@@ -80,27 +80,27 @@ action: |
       WEEK_PROGRAM_POINTER: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 interface:
-  description: "The name of the interface from your configuration."
+  description: "你配置中的接口名称。"
   required: true
   type: string
 address:
-  description: "The address of the Homematic device."
+  description: "Homematic 设备的地址。"
   required: true
   type: string
 paramset_key:
-  description: "The paramset key to change, such as MASTER."
+  description: "要更改的参数集键，例如 MASTER。"
   required: true
   type: string
 paramset:
-  description: "A mapping of paramset values to set."
+  description: "要设置的参数集值的映射。"
   required: true
   type: map
 rx_mode:
-  description: "The receive mode used for BidCoS-RF devices: BURST or WAKEUP."
+  description: "用于 BidCoS-RF 设备的接收模式：BURST 或 WAKEUP。"
   required: false
   type: string
 {% endoptions_yaml %}

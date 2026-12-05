@@ -1,36 +1,36 @@
 ---
-title: "Reset a reminder"
+title: "重置提醒"
 action: smarttub.reset_reminder
 domain: smarttub
-description: "Resets a maintenance reminder on a hot tub."
+description: "重置按摩浴缸上的维护提醒。"
 ---
 
-Use this action to reset a maintenance reminder on your hot tub, setting when the next reminder should trigger.
+使用此动作重置按摩浴缸上的维护提醒，并设置下一次提醒的触发时间。
 
 {% include actions/ui_header.md %}
 
-To reset a reminder from an automation or a script:
+要从自动化或脚本中重置提醒：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SmartTub: Reset a reminder**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your hot tub's reminder binary sensor.
-7. Enter the number of **Days** until the next reminder.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **SmartTub: Reset a reminder**。
+6. 选择您要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您按摩浴缸的提醒二进制传感器。
+7. 输入距离下一次提醒的 **Days**（天数）。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Days:
-  description: The number of days until the next reminder triggers. Must be between 30 and 365.
+  description: 距离下一次提醒触发的天数。必须在 30 到 365 之间。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `smarttub.reset_reminder`. A basic example looks like this:
+在 YAML 中，此动作引用为 `smarttub.reset_reminder`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,15 +41,15 @@ action: |
     days: 180
 {% endexample %}
 
-This resets the reminder so it triggers again in 180 days.
+这会重置提醒，使其在 180 天后再次触发。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 days:
   description: >
-    The number of days until the next reminder triggers. Must be between 30
-    and 365.
+    距离下一次提醒触发的天数。必须在 30
+    到 365 之间。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -60,13 +60,13 @@ days:
 
 {% include actions/more_examples.md %}
 
-### Automation: reset the reminder after refreshing the water
+### 自动化：换水后重置提醒
 
-When you mark the water as refreshed, here by pressing a button helper, reset the reminder so it triggers again in 180 days.
+当您将水标记为已换新（此处通过按下按钮辅助元素实现）时，重置提醒，使其在 180 天后再次触发。
 
-- **Trigger**: State changed
-  - **Entity**: Hot tub water refreshed helper
-- **Action**: SmartTub: Reset a reminder
+- **触发器**：状态已更改
+  - **实体**：按摩浴缸换水辅助元素
+- **动作**：SmartTub: Reset a reminder
 
 {% details "YAML example for resetting the reminder after refreshing the water" %}
 

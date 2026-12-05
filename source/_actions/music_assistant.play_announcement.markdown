@@ -1,48 +1,48 @@
 ---
-title: "Play announcement"
+title: "播放公告"
 action: music_assistant.play_announcement
 domain: music_assistant
-description: "Plays an announcement on a Music Assistant player with fine-grained control options."
+description: "在 Music Assistant 播放器上播放公告，并提供精细的控制选项。"
 related_actions:
   - music_assistant.play_media
   - music_assistant.transfer_queue
 ---
 
-Use this action to play an announcement on a Music Assistant player, either as a sound or as spoken text. For a sound, set the URL, for example a doorbell sound when motion is detected. For spoken text, set the message together with the [text-to-speech](/integrations/tts/) entity that speaks it. Set a URL or a message, never both.
+使用此动作在 Music Assistant 播放器上播放公告，可以是声音，也可以是语音文本。播放声音时，请设置 URL，例如在检测到移动时播放门铃声音。播放语音文本时，请设置消息以及朗读该消息的[文本转语音（text-to-speech）](/integrations/tts/)实体。请设置 URL 或消息，切勿同时设置两者。
 
 {% include actions/ui_header.md %}
 
-To play an announcement from an automation or a script:
+要从自动化或脚本中播放公告：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Music Assistant media player you want to play the announcement on.
-6. From the actions shown for that target, under **Music Assistant**, select **Play announcement**.
-7. Fill in the options you want to use.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要播放公告的 Music Assistant 媒体播放器。
+6. 在该目标显示的动作中，在 **Music Assistant** 下，选择 **Play announcement**。
+7. 填写您想要使用的选项。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Message:
-  description: The text to announce. Set a text-to-speech entity as well, and leave the URL empty.
+  description: 要播报的文本。请同时设置一个文本转语音实体，并将 URL 留空。
 Text-to-speech entity:
-  description: The text-to-speech entity that speaks the message. Required when you set a message.
+  description: 朗读消息的文本转语音实体。设置消息时必填。
 URL:
-  description: The URL to the notification sound. Set this instead of a message.
+  description: 通知声音的 URL。设置此项而不是消息。
 Use pre-announce:
-  description: When enabled, a pre-announcement sound plays before the announcement.
+  description: 启用后，会在公告播放前播放一段预告音。
 Pre-announce URL:
-  description: The URL to the pre-announcement sound.
+  description: 预告音的 URL。
 Announce volume:
-  description: A forced volume level for the announcement. Omit to use the player default.
+  description: 公告的强制音量级别。省略此项以使用播放器的默认音量。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `music_assistant.play_announcement`. A basic example looks like this:
+在 YAML 中，此动作写作 `music_assistant.play_announcement`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,7 +53,7 @@ action: |
     url: http://example.com/doorbell.mp3
 {% endexample %}
 
-To announce spoken text, provide a message and the text-to-speech entity that speaks it:
+要播报语音文本，请提供消息以及朗读该消息的文本转语音实体：
 
 {% example %}
 action: |
@@ -65,32 +65,32 @@ action: |
     tts_entity_id: tts.piper
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 message:
-  description: The text to announce, spoken by the entity set in `tts_entity_id`. Set a `message` or a `url`, never both.
+  description: 要播报的文本，由 `tts_entity_id` 中设置的实体朗读。请设置 `message` 或 `url`，切勿同时设置两者。
   required: false
   type: string
 tts_entity_id:
-  description: The text-to-speech entity that speaks the message. Required when `message` is set.
+  description: 朗读消息的文本转语音实体。设置 `message` 时必填。
   required: false
   type: string
 url:
-  description: The URL to the notification sound. Set a `message` or a `url`, never both.
+  description: 通知声音的 URL。请设置 `message` 或 `url`，切勿同时设置两者。
   required: false
   type: string
 use_pre_announce:
-  description: When set to `true`, a pre-announcement sound plays before the announcement.
+  description: 设置为 `true` 时，会在公告播放前播放一段预告音。
   required: false
   type: boolean
   default: false
 pre_announce_url:
-  description: The URL to the pre-announcement sound.
+  description: 预告音的 URL。
   required: false
   type: string
 announce_volume:
-  description: A forced volume level for the announcement, from 1 to 100. Omit to use the player default.
+  description: 公告的强制音量级别，范围为 1 到 100。省略此项以使用播放器的默认音量。
   required: false
   type: integer
 {% endoptions_yaml %}

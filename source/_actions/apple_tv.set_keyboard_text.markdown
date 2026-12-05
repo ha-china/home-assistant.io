@@ -1,43 +1,43 @@
 ---
-title: "Set keyboard text"
+title: "设置键盘文本"
 action: apple_tv.set_keyboard_text
 domain: apple_tv
-description: "Sets the text in the currently focused text input field on an Apple TV."
+description: "在 Apple TV 上当前聚焦的文本输入字段中设置文本。"
 related_actions:
   - apple_tv.append_keyboard_text
   - apple_tv.clear_keyboard_text
 ---
 
-Use this action to set the text in the currently focused input field on an Apple TV, replacing any text that is already there. This is helpful for filling in a search box or a sign-in field from an automation or a script.
+使用此动作在 Apple TV 上当前聚焦的输入字段中设置文本，并替换其中已有的任何文本。这有助于从自动化或脚本中填写搜索框或登录字段。
 
-The on-screen keyboard must be focused on the Apple TV for this action to work.
+此动作要生效，Apple TV 上的屏幕键盘必须处于聚焦状态。
 
 {% include actions/ui_header.md %}
 
-To set keyboard text from an automation or a script:
+要从自动化或脚本中设置键盘文本：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Apple TV: Set keyboard text**.
-6. Choose the **Apple TV** you want to send text to, and enter the **Text**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Apple TV：设置键盘文本**。
+6. 选择要将文本发送到的 **Apple TV**，然后输入 **文本**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Apple TV:
-  description: The Apple TV to send text to.
-Text:
-  description: The text to set.
+  description: 要将文本发送到的 Apple TV。
+文本:
+  description: 要设置的文本。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `apple_tv.set_keyboard_text`. A basic example looks like this:
+在 YAML 中，将此动作称为 `apple_tv.set_keyboard_text`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,24 +47,24 @@ action: |
     text: "Severance"
 {% endexample %}
 
-This sets the focused input field on the selected Apple TV to `Severance`.
+这会将所选 Apple TV 上聚焦的输入字段设置为 `Severance`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The config entry ID of the Apple TV to send text to.
+  description: 要将文本发送到的 Apple TV 的配置条目 ID。
   required: true
   type: string
 text:
-  description: The text to set.
+  description: 要设置的文本。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- You can find the `config_entry_id` under {% my integrations title="**Settings** > **Devices & services**" %} > **Apple TV** > your device. It is the last part of the URL when viewing the device page.
+- 您可以在 {% my integrations title="**Settings** > **Devices & services**" %} > **Apple TV** > 您的设备下找到 `config_entry_id`。它是查看设备页面时 URL 的最后一部分。
 
 {% include actions/try_it.md %}
 

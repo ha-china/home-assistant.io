@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate Flow-it ventilation systems into Home Assistant.
+description: 将 Flow-it 通风系统集成到 Home Assistant 的说明。
 ha_release: 2026.9
 ha_domain: flow_it
 related:
@@ -7,110 +7,110 @@ related:
     title: Flow-it
 ---
 
-The **Flow-it** {% term integration %} lets you monitor and control your Flow-it ventilation system in Home Assistant.
+**Flow-it** {% term integration %}（集成）让您可以在 Home Assistant 中监控和控制您的 Flow-it 通风系统。
 
-You can control the fan speed, turn intake and exhaust airflow on or off, activate preset modes like Auto or Boost, monitor air quality, temperature, humidity, filter status, and system alerts, and automate your Flow-it ventilation system alongside other smart home devices.
+您可以控制风扇转速、开启或关闭进风和排风气流、激活 Auto 或 Boost 等预设模式、监控空气质量、温度、湿度、滤网状态和系统警报，并将您的 Flow-it 通风系统与其他智能家居设备一起实现自动化。
 
-## Supported devices
+## 支持的设备
 
-The integration supports the following devices:
+该集成支持以下设备：
 
-- Flow-it <abbr title="Controlled Mechanical Ventilation">VMC</abbr> ventilation systems equipped with Wi-Fi connectivity.
+- 配备 Wi-Fi 连接功能的 Flow-it <abbr title="Controlled Mechanical Ventilation">VMC</abbr>（受控机械通风）通风系统。
 
-## Prerequisites
+## 前提条件
 
-Before setting up the integration:
+在设置该集成之前：
 
-1. Connect your Flow-it device to your local network.
-2. Locate the password and IP address (if setting up manually) on the physical LCD screen by navigating to **Settings** > **Wi-Fi**.
+1. 将您的 Flow-it 设备连接到本地网络。
+2. 在设备的物理 LCD 屏幕上，进入 **Settings** > **Wi-Fi**，找到密码和 IP 地址（如果手动设置）。
 
 {% tip %}
-Automatic discovery via [Zeroconf](/integrations/zeroconf/) is recommended. When discovered automatically, Home Assistant configures the integration using the device hostname instead of its IP address, avoiding the need to set up a static DHCP lease in your router.
+建议使用通过 [Zeroconf](/integrations/zeroconf/) 的自动发现。自动发现时，Home Assistant 会使用设备主机名而非 IP 地址来配置集成，从而无需在路由器中设置静态 DHCP 租约。
 {% endtip %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The hostname or IP address of your Flow-it device on your local network. For example, `192.168.1.100` or `vmc.local`. You can find the IP address on the physical LCD screen under **Settings** > **Wi-Fi**."
+  description: "您的 Flow-it 设备在本地网络中的主机名或 IP 地址。例如 `192.168.1.100` 或 `vmc.local`。您可以在设备物理 LCD 屏幕的 **Settings** > **Wi-Fi** 下找到 IP 地址。"
 Username:
-  description: "The username used to authenticate with the device API. The default username is `api`."
+  description: "用于向设备 API 进行身份验证的用户名。默认用户名为 `api`。"
 Password:
-  description: "The password displayed on the physical LCD screen of your device under **Settings** > **Wi-Fi**."
+  description: "在设备物理 LCD 屏幕的 **Settings** > **Wi-Fi** 下显示的密码。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **Flow-it** integration provides the following entities.
+**Flow-it** 集成提供以下实体。
 
-### Binary sensors
+### 二进制传感器
 
-- **Bypass active**
-  - **Description**: Indicates whether the bypass is active.
-- **Condensation alert**
-  - **Description**: Indicates whether condensation is detected.
-  - **Entity category**: Diagnostic.
-- **General issue**
-  - **Description**: Indicates whether a general issue is detected.
-  - **Entity category**: Diagnostic.
-- **Ice alert**
-  - **Description**: Indicates whether ice formation is detected.
-  - **Entity category**: Diagnostic.
-- **Service required**
-  - **Description**: Indicates whether maintenance or service is required.
-  - **Entity category**: Diagnostic.
-- **Update reboot pending**
-  - **Description**: Indicates whether a restart is pending to complete a firmware update.
-  - **Entity category**: Diagnostic.
-- **Warmup mode**
-  - **Description**: Indicates whether warmup mode is active.
-  - **Entity category**: Diagnostic.
-  - **Remarks**: Disabled by default.
+- **Bypass active（旁通激活）**
+  - **描述**：指示旁通是否处于激活状态。
+- **Condensation alert（冷凝警报）**
+  - **描述**：指示是否检测到冷凝。
+  - **实体类别**：诊断。
+- **General issue（一般问题）**
+  - **描述**：指示是否检测到一般问题。
+  - **实体类别**：诊断。
+- **Ice alert（结冰警报）**
+  - **描述**：指示是否检测到结冰。
+  - **实体类别**：诊断。
+- **Service required（需要维护）**
+  - **描述**：指示是否需要维护或保养。
+  - **实体类别**：诊断。
+- **Update reboot pending（更新重启待执行）**
+  - **描述**：指示是否有待重启以完成固件更新。
+  - **实体类别**：诊断。
+- **Warmup mode（预热模式）**
+  - **描述**：指示预热模式是否处于激活状态。
+  - **实体类别**：诊断。
+  - **备注**：默认禁用。
 
-### Fans
+### 风扇
 
-- **Fan**
-  - **Description**: Controls the fan state, speed (levels 1 through 5), and preset modes.
-  - **Presets**: `Auto`, `Boost`.
+- **Fan（风扇）**
+  - **描述**：控制风扇状态、转速（1 至 5 级）和预设模式。
+  - **预设**：`Auto`、`Boost`。
 
-### Sensors
+### 传感器
 
-- **G4 filter status**
-  - **Description**: Shows the status of the G4 filter.
-  - **Entity category**: Diagnostic.
-  - **Options**: `Clean`, `0%`, `25%`, `50%`, `75%`.
-- **HEPA filter status**
-  - **Description**: Shows the status of the HEPA filter.
-  - **Entity category**: Diagnostic.
-  - **Options**: `Clean`, `0%`, `25%`, `50%`, `75%`.
-- **Indoor air humidity**
-  - **Description**: Measures the relative humidity of the indoor air.
-- **Indoor air pressure**
-  - **Description**: Measures the air pressure of the indoor airflow.
-- **Indoor air quality**
-  - **Description**: Measures the indoor air quality (CO₂ concentration).
-- **Indoor air temperature**
-  - **Description**: Measures the temperature of the indoor air.
-- **Outdoor air humidity**
-  - **Description**: Measures the relative humidity of the outdoor air.
-- **Outdoor air pressure**
-  - **Description**: Measures the air pressure of the outdoor airflow.
-- **Outdoor air temperature**
-  - **Description**: Measures the temperature of the outdoor air.
+- **G4 filter status（G4 滤网状态）**
+  - **描述**：显示 G4 滤网的状态。
+  - **实体类别**：诊断。
+  - **选项**：`Clean`、`0%`、`25%`、`50%`、`75%`。
+- **HEPA filter status（HEPA 滤网状态）**
+  - **描述**：显示 HEPA 滤网的状态。
+  - **实体类别**：诊断。
+  - **选项**：`Clean`、`0%`、`25%`、`50%`、`75%`。
+- **Indoor air humidity（室内空气湿度）**
+  - **描述**：测量室内空气的相对湿度。
+- **Indoor air pressure（室内空气压力）**
+  - **描述**：测量室内气流的空气压力。
+- **Indoor air quality（室内空气质量）**
+  - **描述**：测量室内空气质量（CO₂ 浓度）。
+- **Indoor air temperature（室内空气温度）**
+  - **描述**：测量室内空气的温度。
+- **Outdoor air humidity（室外空气湿度）**
+  - **描述**：测量室外空气的相对湿度。
+- **Outdoor air pressure（室外空气压力）**
+  - **描述**：测量室外气流的空气压力。
+- **Outdoor air temperature（室外空气温度）**
+  - **描述**：测量室外空气的温度。
 
-### Switches
+### 开关
 
-- **Air intake**
-  - **Description**: Turns the intake airflow on or off.
-- **Air exhaust**
-  - **Description**: Turns the exhaust airflow on or off.
+- **Air intake（进风）**
+  - **描述**：开启或关闭进风气流。
+- **Air exhaust（排风）**
+  - **描述**：开启或关闭排风气流。
 
-## Data updates
+## 数据更新
 
-The Flow-it integration uses local push updates over a WebSocket connection to receive real-time status changes from the device, with periodic local polling every 60 seconds as a fallback.
+Flow-it 集成通过 WebSocket 连接使用本地推送更新来接收设备的实时状态变化，并每 60 秒进行一次本地轮询作为后备方案。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

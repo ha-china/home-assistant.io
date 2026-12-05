@@ -1,74 +1,74 @@
 ---
-description: Instructions on how to set up your button with Home Assistant.
+description: 关于如何在 Home Assistant 中设置按钮（button）的说明。
 ha_release: 2021.12
 ha_domain: button
 related:
   - docs: /docs/configuration/customizing-entities/
-    title: Customizing devices
+    title: 自定义设备
   - docs: /dashboards/
-    title: Dashboard
+    title: 仪表盘
 ---
 
-A button {% term entity %} works like a physical push button: you press it to make something happen, such as restarting a router or identifying a device. It can be compared to a momentary switch, push button, or other form of stateless switch.
+按钮（button）{% term entity %} 的工作方式类似于物理按压按钮：你按下它以触发某个操作，例如重启路由器或识别设备。它可以比作瞬时开关、按压按钮或其他形式的无状态开关。
 
-Unlike a switch, a button has no `on` or `off` state. Instead, it remembers when it was last pressed, so you can see when it was last used and react to each press in an {% term automation %}.
+与开关（switch）不同，按钮没有 `on` 或 `off` 状态。相反，它会记住上次被按下的时间，因此你可以查看它上次被使用的时间，并在 {% term automation %} 中对每次按下做出反应。
 
 {% include integrations/building_block_integration.md %}
 
-## Button states
+## 按钮状态
 
-The {% term state %} of a button is a timestamp showing when the button was last pressed from the Home Assistant interface or by an action. Home Assistant stores the timestamp in UTC, for example, `2026-01-01T12:00:00.123456+00:00`. The Home Assistant interface shows it in your local date and time format.
+按钮的 {% term state %} 是一个时间戳，显示按钮上次从 Home Assistant 界面或通过动作被按下的时间。Home Assistant 以 UTC 格式存储该时间戳，例如 `2026-01-01T12:00:00.123456+00:00`。Home Assistant 界面会以你本地的日期和时间格式显示它。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可能具有以下状态。每一项显示界面标签，其后是存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：该实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
-You can use button entities in automations to react when a button is pressed, or to simulate pressing the button from Home Assistant, like pressing a physical button on the device itself.
+你可以在自动化中使用按钮实体，以便在按钮被按下时做出反应，或者从 Home Assistant 模拟按下按钮，就像按下设备本身的物理按钮一样。
 
-The [Button held](/triggers/button.held/) and [Button hold ended](/triggers/button.hold_ended/) triggers only work with [event entities](/integrations/event/) that have the button device class, not with button entities.
+[按钮被按住](/triggers/button.held/) 和 [按钮按住结束](/triggers/button.hold_ended/) 触发器仅适用于具有按钮设备类别的[事件实体](/integrations/event/)，不适用于按钮实体。
 
-The [Button is being held](/conditions/button.is_being_held/) condition also only works with event entities that have the button device class.
+[按钮正被按住](/conditions/button.is_being_held/) 条件同样仅适用于具有按钮设备类别的事件实体。
 
 {% include integrations/triggers_conditions_actions.md %}
 
-## Device class
+## 设备类别
 
-The device class tells Home Assistant what a button does, such as restarting a device. Home Assistant uses the device class to choose the icon and the default name.
+设备类别告诉 Home Assistant 按钮的功能，例如重启设备。Home Assistant 使用设备类别来选择图标和默认名称。
 
-The integration that provides the button sets the device class. When you create a button yourself with a [template helper](/integrations/template/), you choose the device class.
+提供该按钮的集成会设置设备类别。当你使用[模板辅助元素](/integrations/template/)自行创建按钮时，由你选择设备类别。
 
-### Device classes in automations and templates
+### 自动化和模板中的设备类别
 
-- Automations: The device class doesn't change how a button works in automations.
-- Templates: The device class is the `device_class` attribute of the entity. Use the stored value, such as `restart`. For example, you can [find entities by device class](/docs/templating/patterns/#finding-entities-by-device-class).
+- 自动化：设备类别不会改变按钮在自动化中的工作方式。
+- 模板：设备类别是实体的 `device_class` 属性。请使用存储的值，例如 `restart`。例如，你可以[按设备类别查找实体](/docs/templating/patterns/#finding-entities-by-device-class)。
 
-### List of available device classes
+### 可用设备类别列表
 
-A button without a device class is a generic button and shows {% icon "mdi:button-pointer" %}.
+没有设备类别的按钮是通用按钮，显示 {% icon "mdi:button-pointer" %}。
 
-Each item shows the name you see in the Home Assistant interface, followed by the device class as Home Assistant stores it.
+每一项显示你在 Home Assistant 界面中看到的名称，其后是 Home Assistant 存储的设备类别。
 
-- {% icon "mdi:crosshairs-question" %} **Identify** (`identify`): The button is used to identify a device.
-- {% icon "mdi:restart" %} **Restart** (`restart`): The button restarts the device.
-- {% icon "mdi:package-up" %} **Update** (`update`): The button updates the software of the device.
+- {% icon "mdi:crosshairs-question" %} **识别**（`identify`）：该按钮用于识别设备。
+- {% icon "mdi:restart" %} **重启**（`restart`）：该按钮重启设备。
+- {% icon "mdi:package-up" %} **更新**（`update`）：该按钮更新设备的软件。
 
-## Button automation examples
+## 按钮自动化示例
 
-The following examples show how you can use button entities in automations.
+以下示例展示了如何在自动化中使用按钮实体。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: send a notification when a button is pressed
+### 自动化：按钮被按下时发送通知
 
-Use the button trigger to react when you press a button entity, like a reset or maintenance button.
+使用按钮触发器，在按下按钮实体（例如重置或维护按钮）时做出反应。
 
-- **Trigger**: Button pressed
-  - **Target**: Air purifier filter reset button
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：按钮被按下
+  - **目标**：空气净化器滤网重置按钮
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
-{% details "YAML example for a button-press notification" %}
+{% details "按钮按下通知的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -87,18 +87,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: restart a device with a button action
+### 自动化：通过按钮动作重启设备
 
-Use the button action when an integration exposes a restart or update button that you want to run from an automation.
+当某个集成提供了你希望在自动化中运行的重启或更新按钮时，可以使用按钮动作。
 
-- **Trigger**: State changed
-  - **Entity**: Internet connection sensor
-  - **To**: Off
-  - **For at least**: `00:10:00`
-- **Action**: Press button
-  - **Target**: Router restart button
+- **触发器**：状态改变
+  - **实体**：互联网连接传感器
+  - **到**：Off
+  - **至少持续**：`00:10:00`
+- **动作**：按下按钮
+  - **目标**：路由器重启按钮
 
-{% details "YAML example for restarting a device with a button action" %}
+{% details "通过按钮动作重启设备的 YAML 示例" %}
 
 {% example %}
 automation: |

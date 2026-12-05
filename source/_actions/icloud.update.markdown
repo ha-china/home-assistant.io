@@ -1,33 +1,33 @@
 ---
-title: "Update"
+title: "更新"
 action: icloud.update
 domain: icloud
-description: "Requests a location and state update for the devices on an Apple Account."
+description: "为 Apple 账户上的设备请求位置和状态更新。"
 related_actions:
   - icloud.play_sound
   - icloud.display_message
   - icloud.lost_device
 ---
 
-The **Apple iCloud: Update** action requests a fresh location and state update for the devices linked to an Apple Account.
+**Apple iCloud: 更新** 动作会为关联到 Apple 账户的设备请求最新的位置和状态更新。
 
-To save battery, Home Assistant polls your devices on a dynamic interval. This action is useful when you need an up-to-date location right away, for example to check whether anyone is home when a door opens.
+为了节省电池电量，Home Assistant 会按动态间隔轮询你的设备。当你需要立即获取最新位置时，此动作很有用，例如在门打开时检查是否有人在家。
 
 {% include actions/ui_header.md %}
 
-To request an update from an automation or a script:
+要从自动化或脚本中请求更新：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Apple iCloud: Update**.
-6. Optionally, enter the **Account** to update. Leave it empty to update every configured Apple Account.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们在其他对象调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Apple iCloud: 更新**。
+6. 可选：输入要更新的 **账户**。留空则更新每个已配置的 Apple 账户。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Account:
@@ -37,7 +37,7 @@ Account:
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `icloud.update`. A basic example looks like this:
+在 YAML 中，将此动作称为 `icloud.update`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -46,9 +46,9 @@ action: |
     account: "steve@apple.com"
 {% endexample %}
 
-This requests an update for all devices on the given account.
+这会为给定账户上的所有设备请求更新。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 account:
@@ -63,16 +63,16 @@ account:
 
 {% include actions/more_examples.md %}
 
-### Automation: check presence when the front door opens
+### 自动化：前门打开时检查是否在家
 
-When the front door opens, request a location update so the presence detection reflects the latest position.
+当前门打开时，请求位置更新，以便存在检测反映最新位置。
 
-- **Trigger**: State changed
-  - **Entity**: Front door sensor
-  - **To**: Open
-- **Action**: Apple iCloud: Update
+- **触发器**：状态改变
+  - **实体**：前门传感器
+  - **变为**：打开
+- **动作**：Apple iCloud: 更新
 
-{% details "YAML example for requesting an update on door open" %}
+{% details "门打开时请求更新的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,73 +1,63 @@
 ---
-description: Instructions on how to integrate calendars within Home Assistant.
+description: 关于如何在 Home Assistant 中集成日历的说明。
 ha_release: 0.33
 ha_domain: calendar
 ---
 
-The **Calendar** {% term integration %} provides calendar {% term entities %}, allowing other integrations to integrate calendars into Home Assistant. Calendars are shown on the calendar dashboard and can be used with automations.
+**日历（Calendar）**{% term integration %} 提供日历{% term entities %}，允许其他集成将日历集成到 Home Assistant 中。日历显示在日历仪表盘上，并可用于自动化。
 
 {% include integrations/building_block_integration.md %}
 
-## Getting started with calendars
+## 日历入门
 
-Home Assistant’s calendar support is designed primarily for automation use cases. It allows you to trigger automations based on events and access event information provided by calendar integrations, regardless of where the actual calendar data is stored. When supported by a given integration, Home Assistant can also create, edit, and delete events in external calendars, making it possible to interact with calendars both for reading and writing.
+Home Assistant 的日历支持主要面向自动化使用场景。它允许您基于事件触发自动化，并访问日历集成提供的事件信息，而无论实际的日历数据存储在哪里。当某个集成支持时，Home Assistant 还可以在外部日历中创建、编辑和删除事件，从而实现对日历的读写交互。
 
-Home Assistant is not intended to replace a full-featured personal calendar. Instead, it works alongside external calendar platforms and complements them with powerful automation capabilities.
+Home Assistant 并非旨在取代功能齐全的个人日历。相反，它与外部日历平台协同工作，并以强大的自动化能力对其进行补充。
 
-Depending on your needs, you can choose from several approaches:
+根据您的需求，您可以从以下几种方式中选择：
 
-- Use an existing external calendar: Explore the built-in [calendar integrations](/integrations/#calendar) to connect Home Assistant to your preferred calendar platform and use its events for automations.
+- 使用现有的外部日历：探索内置的[日历集成](/integrations/#calendar)，将 Home Assistant 连接到您偏好的日历平台，并将其事件用于自动化。
 
-- Run your own full-featured, privacy-focused calendar platform: Solutions like [Nextcloud Calendar](https://apps.nextcloud.com/apps/calendar) or other [self-hosted calendar platforms](https://github.com/awesome-selfhosted/awesome-selfhosted) provide complete calendar functionality and expose calendars over CalDAV. You can integrate them with Home Assistant using the [CalDAV integration](/integrations/caldav/) while keeping full calendar management outside Home Assistant.
+- 运行您自己的功能齐全、注重隐私的日历平台：像 [Nextcloud Calendar](https://apps.nextcloud.com/apps/calendar) 或其他[自托管日历平台](https://github.com/awesome-selfhosted/awesome-selfhosted)这样的解决方案提供完整的日历功能，并通过 CalDAV 公开日历。您可以使用 [CalDAV 集成](/integrations/caldav/)将它们与 Home Assistant 集成，同时在 Home Assistant 之外保留完整的日历管理。
 
-- Use a simple, local event store for automations: The [Local Calendar integration](/integrations/local_calendar/) provides a fully local calendar designed specifically for automation workflows. It is not intended to function as a general-purpose personal calendar.
+- 使用简单的本地事件存储进行自动化：[本地日历集成（Local Calendar）](/integrations/local_calendar/)提供了一个完全本地的日历，专为自动化工作流程设计。它并不旨在作为通用的个人日历使用。
 
-## Viewing and managing calendars
+## 查看和管理日历
 
-Each calendar is represented as its own {% term entity %} in Home Assistant and can be
-viewed and managed on a calendar dashboard. You can find the calendar dashboard
-in the main sidebar of your Home Assistant instance.
+每个日历在 Home Assistant 中都表示为它自己的{% term entity %}，可以在日历仪表盘上查看和管理。您可以在 Home Assistant 实例的主侧边栏中找到日历仪表盘。
 
-Some calendar integrations allow Home Assistant to manage your calendars
-directly from Home Assistant. In this case, you can add new events by selecting
-the **Add event** button in the lower right corner of the calendar dashboard.
+一些日历集成允许 Home Assistant 直接从 Home Assistant 管理您的日历。在这种情况下，您可以通过选择日历仪表盘右下角的 **添加事件（Add event）** 按钮来添加新事件。
 
-The calendar dashboard provides quick visibility into upcoming events and simple
-event editing, making it easier to build and troubleshoot automations that depend
-on calendar data.
+日历仪表盘可以让您快速查看即将发生的事件并进行简单的事件编辑，从而更轻松地构建和排查依赖日历数据的自动化。
 
-Also see [Actions](#actions) below.
+另请参阅下方的[动作（Actions）](#actions)。
 
-## Calendar card
+## 日历卡片
 
-To display calendar events directly on your dashboards, Home Assistant includes the [calendar card](/dashboards/calendar/).
-The card shows upcoming events from one or more calendar entities and provides a quick, glanceable view of your schedule.
+要在仪表盘上直接显示日历事件，Home Assistant 提供了[日历卡片（calendar card）](/dashboards/calendar/)。该卡片显示来自一个或多个日历实体的即将发生的事件，并提供对您日程安排的快速一览视图。
 
-## Calendar states
+## 日历状态
 
-The state shows whether there is an active event. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+状态显示是否存在活动事件。每一项都显示您在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果您编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- **On** (`on`): The calendar has an active event.
-- **Off** (`off`): The calendar does not have an active event.
+- **开启（On）**（`on`）：日历有一个活动事件。
+- **关闭（Off）**（`off`）：日历没有活动事件。
 
-In addition, the entity can have the following state:
+此外，实体还可能具有以下状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
+- **不可用（Unavailable）**（`unavailable`）：实体当前不可用。
 
-## Automation
+## 自动化
 
-Calendar [Triggers](/docs/automation/trigger) enable {% term automation %} based on an
-event's start or end. Review the [Tutorial: Create your first automation](/getting-started/automation/)
-or the [Automation](/docs/automation/) documentation for full details.
+日历[触发器（Triggers）](/docs/automation/trigger)可基于事件的开始或结束启用{% term automation %}。有关完整详情，请查看[教程：创建您的第一个自动化](/getting-started/automation/)或[自动化（Automation）](/docs/automation/)文档。
 
-Calendar {% term triggers %} are the best way to automate based on calendar events.
-A calendar {% term entity %} can also be used to automate based on its state, but these are limited and attributes only represent the next event.
+日历{% term triggers %}是基于日历事件进行自动化的最佳方式。日历{% term entity %}也可以用于基于其状态进行自动化，但这些方式功能有限，且属性仅表示下一个事件。
 
 {% my automations badge %}
 
-![Screenshot Trigger](/images/integrations/calendar/trigger.png)
+![截图 触发器](/images/integrations/calendar/trigger.png)
 
-An example of a calendar {% term trigger %} in YAML:
+YAML 中日历{% term trigger %}的示例：
 
 ```yaml
 automation:
@@ -81,22 +71,22 @@ automation:
       offset: -00:15:00
 ```
 
-Calendar triggers should not generally use automation mode `single` to ensure the trigger can fire when multiple events start at the same time. For example, use `queued` or `parallel` instead. Note that calendars are read once every 15 minutes. When testing, make sure you do not plan events less than 15 minutes away from the current time, or your {% term trigger %} might not fire.
+日历触发器通常不应使用自动化模式 `single`，以确保在多个事件同时开始时触发器能够触发。例如，请改用 `queued` 或 `parallel`。请注意，日历每 15 分钟读取一次。测试时，请确保您规划的事件距离当前时间不少于 15 分钟，否则您的{% term trigger %}可能不会触发。
 
-See [Automation Trigger Variables: Calendar](/docs/automation/trigger-data/#calendar-triggers) for additional trigger data available for conditions or actions.
+有关可用于条件或动作的其他触发器数据，请参阅[自动化触发器变量：日历](/docs/automation/trigger-data/#calendar-triggers)。
 
-### Automation recipes
+### 自动化方案
 
-Below are a few example ways you can use Calendar triggers.
+以下是使用日历触发器的几个示例方式。
 
 {% details "Example: Calendar Event Notification " %}
 
-This example automation consists of:
+此示例自动化包括：
 
-- For the calendar entity `calendar.personal`.
-- At the start of any calendar event.
-- Send a notification with the title and start time of the event.
-- Allowing multiple events starting at the same time.
+- 针对日历实体 `calendar.personal`。
+- 在任何日历事件开始时。
+- 发送包含事件标题和开始时间的通知。
+- 允许多个事件同时开始。
 
 ```yaml
 automation:
@@ -117,11 +107,11 @@ automation:
 
 {% details "Example: Calendar Event Light Schedule " %}
 
-This example consists of:
+此示例包括：
 
-- For the calendar entity ` calendar.device_automation`.
-- When event summary contains `Front Lights`.
-- Turn on and off light named `light.front` when the event starts and ends.
+- 针对日历实体 ` calendar.device_automation`。
+- 当事件摘要包含 `Front Lights` 时。
+- 在事件开始和结束时打开和关闭名为 `light.front` 的灯。
 
 ```yaml
 automation:

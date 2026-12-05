@@ -1,52 +1,52 @@
 ---
-title: "Reload"
+title: "重新加载"
 action: knx.reload
 domain: knx
-description: "Reloads the KNX integration, including its YAML configuration."
+description: "重新加载 KNX 集成，包括其 YAML 配置。"
 related_actions:
   - homeassistant.reload_all
 ---
 
-Use this action to reload the [KNX integration](/integrations/knx/) without restarting Home Assistant. It reads the `knx:` section of your YAML configuration again, so run it after you change KNX entities or exposures in YAML to make the changes take effect right away.
+使用此操作可以在不重启 Home Assistant 的情况下重新加载 [KNX 集成](/integrations/knx/)。它会重新读取 YAML 配置中的 `knx:` 部分，因此在 YAML 中更改了 KNX 实体或 exposure 后运行此操作，可以让更改立即生效。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此操作。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此操作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **KNX: Reload**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **KNX: Reload**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此操作不支持目标。在 UI 中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options in the UI.
+此操作在 UI 中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `knx.reload`:
+在 YAML 中，此操作写作 `knx.reload`：
 
 {% example %}
 action: |
   action: knx.reload
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此操作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- The whole integration reloads, not only the YAML part. Home Assistant closes the connection to your KNX bus, opens it again, and sets up all KNX entities again, including the ones you created in the KNX panel. They are unavailable for a moment.
-- You can also reload KNX from {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}, where you can check your configuration first.
-- When the reload is done, Home Assistant fires the `event_knx_reloaded` event.
-- To reload everything in one step, use [Reload all Home Assistant configuration](/actions/homeassistant.reload_all/). It reloads KNX too, but only when your configuration has no errors.
+- 整个集成都会重新加载，而不仅仅是 YAML 部分。Home Assistant 会关闭与您的 KNX 总线的连接，然后重新打开，并重新设置所有 KNX 实体，包括您在 KNX 面板中创建的实体。它们会短暂不可用。
+- 您也可以从 {% my tools_yaml title="**设置** > **工具** > **YAML**" %} 重新加载 KNX，在那里您可以先检查您的配置。
+- 重新加载完成后，Home Assistant 会触发 `event_knx_reloaded` 事件。
+- 要一步重新加载所有内容，请使用 [重新加载所有 Home Assistant 配置](/actions/homeassistant.reload_all/)。它也会重新加载 KNX，但前提是您的配置没有错误。
 
 {% include actions/try_it.md %}
 

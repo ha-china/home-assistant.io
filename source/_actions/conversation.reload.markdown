@@ -1,64 +1,64 @@
 ---
-title: "Reload conversation agents"
+title: "重新加载对话代理"
 action: conversation.reload
 domain: conversation
-description: "Reloads the intent configuration of conversation agents."
+description: "重新加载对话代理的意图配置。"
 related_actions:
   - conversation.process
 ---
 
-The **Reload conversation agents** action reloads the intent configuration of the default conversation agent and clears its cached intents.
+**重新加载对话代理**（Reload conversation agents）动作会重新加载默认对话代理的意图配置，并清除其缓存的意图。
 
-This is useful while you are working on custom sentences or intents. After you change your configuration, reload the conversation agent to apply your changes without restarting Home Assistant.
+在您编写自定义句子或意图时，这非常有用。修改配置后，重新加载对话代理即可应用更改，而无需重启 Home Assistant。
 
 {% include actions/ui_header.md %}
 
-To reload conversation agents from an automation or a script:
+要在自动化或脚本中重新加载对话代理：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Reload conversation agents**.
-6. Optionally, choose a **Language** to limit what gets reloaded.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **重新加载对话代理**。
+6. 可选：选择一种 **语言**，以限制重新加载的范围。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Agent:
-  description: This action reloads the default conversation agent, regardless of which agent you select.
+  description: 此动作会重新加载默认对话代理，无论您选择哪个代理。
   required: false
 Language:
-  description: The language to clear cached intents for. When left empty, all languages are cleared.
+  description: 要清除缓存意图的语言。留空时，将清除所有语言。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `conversation.reload`. A basic example looks like this:
+在 YAML 中，此动作写作 `conversation.reload`。一个基本示例如下：
 
 {% example %}
 action: |
   action: conversation.reload
 {% endexample %}
 
-This reloads the default conversation agent and clears its cached intents.
+这会重新加载默认对话代理并清除其缓存的意图。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 agent_id:
   description: >
-    This action reloads the default conversation agent, regardless of which agent you set here.
+    此动作会重新加载默认对话代理，无论您在此处设置哪个代理。
   required: false
   type: string
 language:
   description: >
-    The language to clear cached intents for. When left empty, all languages
-    are cleared.
+    要清除缓存意图的语言。留空时，将清除
+    所有语言。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -67,13 +67,13 @@ language:
 
 {% include actions/more_examples.md %}
 
-### Script: apply new custom sentences
+### 脚本：应用新的自定义句子
 
-While iterating on custom sentences, run a script that reloads the conversation agents so your changes take effect right away.
+在迭代自定义句子时，运行一个重新加载对话代理的脚本，让您的更改立即生效。
 
-- **Action**: Reload conversation agents
+- **动作**：重新加载对话代理
 
-{% details "YAML example for reloading after editing sentences" %}
+{% details "编辑句子后重新加载的 YAML 示例" %}
 
 {% example %}
 script: |

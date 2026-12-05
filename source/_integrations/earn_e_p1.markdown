@@ -1,96 +1,96 @@
 ---
-description: Monitor your smart meter's energy and gas data in real-time with the EARN-E P1 Meter integration.
+description: 通过 EARN-E P1 Meter 集成实时监控您智能电表的电力和燃气数据。
 ha_release: 2026.5
 ha_domain: earn_e_p1
 ---
 
-The **EARN-E P1 Meter** {% term integration %} connects to the [EARN-E energy monitor](https://earn-e.com/product/energiemonitor/), a device that reads your smart meter's P1 port and broadcasts real-time energy data via UDP on the local network. This integration listens for those broadcasts and exposes them as sensor entities.
+**EARN-E P1 Meter** {% term integration %} 集成连接到 [EARN-E 能源监视器](https://earn-e.com/product/energiemonitor/)，该设备读取您智能电表的 P1 端口，并通过 UDP 在本地网络上广播实时能源数据。此集成监听这些广播，并将其作为传感器实体（entity）呈现。
 
-No cloud connection or polling is needed — the device pushes data directly to Home Assistant over the local network.
+无需云连接或轮询——设备通过本地网络直接将数据推送到 Home Assistant。
 
-## Supported devices
+## 支持的设备
 
-- [EARN-E energy monitor](https://earn-e.com/product/energiemonitor/)
+- [EARN-E 能源监视器](https://earn-e.com/product/energiemonitor/)
 
-## Supported functionality
+## 支持的功能
 
-The **EARN-E P1 Meter** integration provides the following entities.
+**EARN-E P1 Meter** 集成提供以下实体。
 
-### Real-time sensors (~1 second updates)
+### 实时传感器（约 1 秒更新）
 
-- **Power imported**: Current power being imported from the grid (kW)
-- **Power exported**: Current power being exported to the grid (kW)
-- **Voltage phase 1**: Voltage on phase 1 (V)
-- **Voltage phase 2**: Voltage on phase 2 (V)
-- **Voltage phase 3**: Voltage on phase 3 (V)
-- **Current phase 1**: Current on phase 1 (A)
-- **Current phase 2**: Current on phase 2 (A)
-- **Current phase 3**: Current on phase 3 (A)
+- **Power imported**（输入功率）：当前从电网输入的功率（kW）
+- **Power exported**（输出功率）：当前向电网输出的功率（kW）
+- **Voltage phase 1**（第 1 相电压）：第 1 相的电压（V）
+- **Voltage phase 2**（第 2 相电压）：第 2 相的电压（V）
+- **Voltage phase 3**（第 3 相电压）：第 3 相的电压（V）
+- **Current phase 1**（第 1 相电流）：第 1 相的电流（A）
+- **Current phase 2**（第 2 相电流）：第 2 相的电流（A）
+- **Current phase 3**（第 3 相电流）：第 3 相的电流（A）
 
-### Meter reading sensors (~60 second updates)
+### 电表读数传感器（约 60 秒更新）
 
-- **Energy imported tariff 1**: Total energy imported on tariff 1 (kWh)
-- **Energy imported tariff 2**: Total energy imported on tariff 2 (kWh)
-- **Energy exported tariff 1**: Total energy exported on tariff 1 (kWh)
-- **Energy exported tariff 2**: Total energy exported on tariff 2 (kWh)
-- **Gas consumed**: Total gas consumed (m³)
-- **Wi-Fi RSSI**: Wi-Fi signal strength of the device (dBm)
+- **Energy imported tariff 1**（费率 1 输入电能）：费率 1 的累计输入电能（kWh）
+- **Energy imported tariff 2**（费率 2 输入电能）：费率 2 的累计输入电能（kWh）
+- **Energy exported tariff 1**（费率 1 输出电能）：费率 1 的累计输出电能（kWh）
+- **Energy exported tariff 2**（费率 2 输出电能）：费率 2 的累计输出电能（kWh）
+- **Gas consumed**（燃气消耗量）：累计燃气消耗量（m³）
+- **Wi-Fi RSSI**：设备的 Wi-Fi 信号强度（dBm）
 
-Home Assistant only creates entities for the values your meter broadcasts. If you have a single-phase meter, the **Voltage phase 2**, **Voltage phase 3**, **Current phase 2**, and **Current phase 3** entities are not created. If no gas meter is connected to your smart meter, the **Gas consumed** entity does not appear.
+Home Assistant 仅为您的电表广播的值创建实体。如果您使用的是单相电表，则不会创建 **Voltage phase 2**、**Voltage phase 3**、**Current phase 2** 和 **Current phase 3** 实体。如果没有燃气表连接到您的智能电表，则不会出现 **Gas consumed** 实体。
 
-## Prerequisites
+## 前提条件
 
-The EARN-E energy monitor must be:
+EARN-E 能源监视器必须：
 
-- Connected to your smart meter's P1 port
-- Connected to the same local network as your Home Assistant instance
-- Powered on and broadcasting UDP packets on port 16121
+- 连接到您智能电表的 P1 端口
+- 与您的 Home Assistant 实例连接到同一本地网络
+- 已通电，并在端口 16121 上广播 UDP 数据包
 
 {% include integrations/config_flow.md %}
 
-The EARN-E energy monitor is discovered automatically on your network using [DHCP discovery](/integrations/dhcp/). When it is detected, it appears in the **Discovered** section under **Settings** > **Devices & services**, ready to be set up with a single confirmation.
+EARN-E 能源监视器会通过 [DHCP 发现](/integrations/dhcp/) 在您的网络上自动被发现。检测到后，它会出现在 **设置** > **设备与服务** 下的 **已发现** 区域中，只需一次确认即可完成设置。
 
-When adding the integration manually, it will automatically listen for UDP broadcasts for approximately 10 seconds. If your EARN-E device is found, you will see a confirmation screen with its IP address.
+手动添加该集成时，它将自动监听 UDP 广播约 10 秒。如果找到您的 EARN-E 设备，您将看到一个显示其 IP 地址的确认界面。
 
-If no device is discovered (for example, if the meter is on a different subnet), you will be asked to enter the IP address manually. The integration will then listen for data from that IP address to verify connectivity.
+如果未发现任何设备（例如，电表位于不同的子网中），系统将要求您手动输入 IP 地址。随后集成将监听来自该 IP 地址的数据以验证连接。
 
 {% configuration_basic %}
 IP Address:
-  description: "The local IP address of your EARN-E P1 Meter (for example, 192.168.1.100). Only required if auto-discovery does not find your device."
+  description: "您的 EARN-E P1 Meter 的本地 IP 地址（例如 192.168.1.100）。仅在自动发现未找到您的设备时才需要填写。"
 {% endconfiguration_basic %}
 
-## Adding the meter to the Energy dashboard
+## 将电表添加到能源仪表盘
 
-Home Assistant does not add the meter to the [Energy dashboard](/docs/energy/) automatically. Your meter reports energy per tariff, so add one grid connection per tariff:
+Home Assistant 不会自动将电表添加到[能源仪表盘](/docs/energy/)。您的电表按费率报告电能，因此请为每个费率添加一个电网连接：
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. On the **Electricity** tab, under **Electricity grid**, select **Add grid connection**.
-3. For **Energy imported from grid**, select **Energy imported tariff 1**. For **Energy exported to grid**, select **Energy exported tariff 1**.
-4. Optional: to show real-time power, set **Type of power measurement** to **Two sensors**. Select **Power imported** for **Power imported from grid** and **Power exported** for **Power exported to grid**.
-5. Select **Save**.
-6. Add a second grid connection with **Energy imported tariff 2** and **Energy exported tariff 2**. Leave out the power sensors, because each power sensor can only be used on one grid connection.
-7. If your meter reports gas, go to the **Gas** tab, select **Add gas source**, and select **Gas consumed**.
+1. 前往 {% my config_energy title="**设置** > **仪表盘** > **能源**" %}。
+2. 在 **电力** 选项卡中，在 **电网** 下，选择 **添加电网连接**。
+3. 对于 **从电网输入的电能**，选择 **Energy imported tariff 1**。对于 **向电网输出的电能**，选择 **Energy exported tariff 1**。
+4. 可选：要显示实时功率，请将 **功率测量类型** 设置为 **两个传感器**。为 **从电网输入的功率** 选择 **Power imported**，为 **向电网输出的功率** 选择 **Power exported**。
+5. 选择 **保存**。
+6. 使用 **Energy imported tariff 2** 和 **Energy exported tariff 2** 添加第二个电网连接。不要添加功率传感器，因为每个功率传感器只能用于一个电网连接。
+7. 如果您的电表报告燃气数据，请前往 **燃气** 选项卡，选择 **添加燃气来源**，然后选择 **Gas consumed**。
 
-## Known limitations
+## 已知限制
 
-- The device must be on the same network subnet as Home Assistant, or UDP broadcast traffic must be routed between subnets.
+- 设备必须与 Home Assistant 位于同一网络子网中，否则必须在子网之间路由 UDP 广播流量。
 
-## Troubleshooting
+## 故障排除
 
-### No device discovered during setup
+### 设置期间未发现设备
 
-- Ensure the EARN-E device is powered on and connected to your network.
-- Verify the device is on the same subnet as Home Assistant.
-- Try entering the IP address manually instead of relying on auto-discovery.
+- 确保 EARN-E 设备已通电并连接到您的网络。
+- 确认设备与 Home Assistant 位于同一子网中。
+- 尝试手动输入 IP 地址，而不是依赖自动发现。
 
-### Sensors show as unavailable
+### 传感器显示为不可用
 
-- The device sends full meter data approximately every 60 seconds. Some sensors may take up to a minute to become available after setup.
-- If Home Assistant receives no data from the device for 2 minutes, all its sensors become unavailable. They recover automatically when the device sends data again.
-- Check that the device is still powered on and connected to the network.
+- 设备大约每 60 秒发送一次完整的电表数据。某些传感器在设置后可能需要长达一分钟才能变为可用。
+- 如果 Home Assistant 连续 2 分钟未从设备接收到数据，其所有传感器将变为不可用。当设备再次发送数据时，它们会自动恢复。
+- 检查设备是否仍然通电并连接到网络。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

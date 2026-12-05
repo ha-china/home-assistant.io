@@ -1,0 +1,4 @@
+2/2 file(s) still to translate (rest already Chinese or missing)
+translated: source/404.html (14s, 250.4/h, 1/2)
+translated: source/index.html (16s, 445.5/h, 2/2)
+done: 2 translated, 0 failed -> scripts/failed-inline.txt

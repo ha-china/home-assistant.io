@@ -1,50 +1,50 @@
 ---
-description: Instructions on how to set up Azure storage accounts to be used with backups.
+description: 关于如何设置 Azure 存储账户以配合备份使用的说明。
 ha_release: 2025.3
 ha_domain: azure_storage
 ---
 
-This {% term integration %} allows you to use [Azure storage accounts](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview) for use with Home Assistant Backups.
+此{% term integration %}允许您使用 [Azure 存储账户](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview)来配合 Home Assistant 备份使用。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Storage account name:
-  description: "The name of the storage account. Only the name, nothing else."
+  description: "存储账户的名称。仅名称，无需其他内容。"
 Container name:
-  description: "Blob container name to store the backups. If the container does not exist, it will be created. Defaults to `hass-backups`."
+  description: "用于存储备份的 Blob 容器名称。如果该容器不存在，将会被创建。默认为 `hass-backups`。"
 Storage account key:
-  description: "One of the two storage account keys. Used to authenticate against the storage account"
+  description: "两个存储账户密钥之一。用于对存储账户进行身份验证"
 {% endconfiguration_basic %}
 
 
-## Known Limitations
+## 已知限制
 
-- Only storage accounts that have a default URL `storageaccountname.blob.core.windows.net` are supported at this point
-- Since only key based authentication is possible, this has to be enabled in your storage account.
+- 目前仅支持默认 URL 为 `storageaccountname.blob.core.windows.net` 的存储账户
+- 由于仅支持基于密钥的身份验证，因此必须在您的存储账户中启用该功能。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需执行额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
-## Troubleshooting
+## 故障排除
 
 {% details "Authentication failure" %}
 
-Check that your storage account allows [`Shared Key` access](https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent?tabs=portal#remediate-authorization-via-shared-key).
+请检查您的存储账户是否允许 [`Shared Key` 访问](https://learn.microsoft.com/en-us/azure/storage/common/shared-key-authorization-prevent?tabs=portal#remediate-authorization-via-shared-key)。
 
 {% enddetails %}
 
 {% details "DNS Error" %}
 
-You may encounter a `aiodns.error.DNSError: (4, 'Domain name not found')` error. 
+您可能会遇到 `aiodns.error.DNSError: (4, 'Domain name not found')` 错误。
 
-To resolve this:
+要解决此问题：
 
-1. Navigate to **Settings → System → Network → DNS Servers** in Home Assistant
-2. Manually set fallback DNS servers to `1.1.1.1` (Cloudflare) and `8.8.8.8` (Google) (or any other that you prefer). This allows Home Assistant to resolve Azure domain names successfully.
-3. Restart Home Assistant to propagate the new settings.
+1. 在 Home Assistant 中导航至 **设置 → 系统 → 网络 → DNS 服务器**
+2. 手动将备用 DNS 服务器设置为 `1.1.1.1`（Cloudflare）和 `8.8.8.8`（Google）（或您偏好的其他服务器）。这样 Home Assistant 就能成功解析 Azure 的域名。
+3. 重启 Home Assistant 以使新设置生效。
 
 {% enddetails %}

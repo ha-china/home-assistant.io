@@ -1,41 +1,41 @@
 ---
-title: "Clear lock credential"
+title: "清除锁具凭据"
 action: matter.clear_lock_credential
 domain: matter
-description: "Removes a credential, such as a PIN, from a Matter lock."
+description: "从 Matter 锁具中移除一个凭据，例如 PIN 码。"
 related_actions:
   - matter.set_lock_credential
   - matter.get_lock_credential_status
   - matter.clear_lock_user
 ---
 
-Use this action to remove a single credential, such as a PIN code or an RFID tag, from a Matter lock. A common use is to revoke one credential while keeping the user and their other credentials in place.
+使用此动作从 Matter 锁具中移除单个凭据，例如 PIN 码或 RFID 标签。一个常见用途是撤销某个凭据，同时保留该用户及其其他凭据。
 
 {% include actions/ui_header.md %}
 
-To clear a lock credential from an automation or a script:
+要从自动化或脚本中清除锁具凭据：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the lock you want to manage.
-6. From the actions shown for that target, under **Matter**, select **Clear lock credential**.
-7. Set the **Credential type** and **Credential index** to remove.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您要管理的锁具。
+6. 在该目标显示的动作中，在 **Matter** 下，选择 **Clear lock credential**。
+7. 设置要移除的 **Credential type** 和 **Credential index**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Credential type:
-  description: The type of credential to remove. See the credential types on the Set a Matter lock credential action.
+  description: 要移除的凭据类型。请参阅“设置 Matter 锁具凭据”动作中的凭据类型。
 Credential index:
-  description: The credential slot index (0-based) to clear.
+  description: 要清除的凭据槽位索引（从 0 开始）。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `matter.clear_lock_credential`. A basic example looks like this:
+在 YAML 中，此动作写作 `matter.clear_lock_credential`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,24 +47,24 @@ action: |
     credential_index: 1
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 credential_type:
-  description: The type of credential to remove. See the credential types on the [Set lock credential](/actions/matter.set_lock_credential/) action.
+  description: 要移除的凭据类型。请参阅[设置锁具凭据](/actions/matter.set_lock_credential/)动作中的凭据类型。
   required: true
   type: string
 credential_index:
-  description: The credential slot index (0-based) to clear.
+  description: 要清除的凭据槽位索引（从 0 开始）。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md entity_type="Matter lock" example="lock.front_door" %}
 
-## Good to know
+## 了解更多
 
-- This action removes only the credential you specify. The user it belonged to stays on the lock, along with any of their other credentials. To remove a user and all their credentials, use the [Clear lock user](/actions/matter.clear_lock_user/) action.
+- 此动作仅移除您指定的凭据。该凭据所属的用户仍保留在锁具上，其其他凭据也保持不变。要移除用户及其所有凭据，请使用[清除锁具用户](/actions/matter.clear_lock_user/)动作。
 
 {% include actions/stuck.md %}
 

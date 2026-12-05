@@ -1,32 +1,32 @@
 ---
-title: "Get 3-hour forecast"
+title: "获取 3 小时预报"
 action: foreca.get_3_hour_forecast
 domain: foreca
-description: "Retrieves the Foreca forecast in 3-hour steps for the next 14 days."
+description: "以 3 小时为间隔获取未来 14 天的 Foreca 预报。"
 ---
 
-The **Get 3-hour forecast** action returns the Foreca forecast in 3-hour steps for the next 14 days as [response data](/docs/automation/action/#action-response-data). The hourly forecast of [`weather.get_forecasts`](/actions/weather.get_forecasts/) covers 7 days, and its daily forecast has one entry per day. Use this action to plan by time of day further ahead, for example, a weekend trip two weeks away.
+**获取 3 小时预报**动作以 3 小时为间隔返回未来 14 天的 Foreca 预报，作为[响应数据](/docs/automation/action/#action-response-data)。[`weather.get_forecasts`](/actions/weather.get_forecasts/) 的逐小时预报仅覆盖 7 天，其每日预报每天只有一条数据。使用此动作可以按一天中的时段进行更远期的规划，例如两周后的周末旅行。
 
 {% include actions/ui_header.md %}
 
-To get a 3-hour forecast from an automation or a script:
+要从自动化或脚本中获取 3 小时预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what data you want to read. Under **By target** (see [Targets](#targets)), pick the Foreca weather entity of the location you want the forecast for. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Get 3-hour forecast**.
-7. In the **Response variable** field, enter a name to store the data in, such as `three_hour_forecast`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要读取的数据。在 **By target** 下（参见[目标](#targets)），选择您想要获取预报的位置所对应的 Foreca 天气实体。您也可以选择一个区域、设备或标签。
+6. 在该目标显示的动作中，选择 **Get 3-hour forecast**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `three_hour_forecast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options beyond the target.
+此动作除了目标之外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `foreca.get_3_hour_forecast`. Because it returns data, you store the result in a response variable. A basic example looks like this:
+在 YAML 中，此动作写作 `foreca.get_3_hour_forecast`。由于它会返回数据，您需要将结果存储在一个响应变量中。一个基本示例如下：
 
 {% example %}
 action: |
@@ -36,17 +36,17 @@ action: |
   response_variable: three_hour_forecast
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options beyond the target.
+此动作除了目标之外没有其他选项。
 
 {% include actions/targets.md domain="weather" entity_type="Foreca weather entity" example="weather.home" %}
 
-## Response data
+## 响应数据
 
-The action returns the forecast for each targeted weather entity, keyed by its entity ID. For each entity, the response contains a `forecast` field with a list of 112 entries, one for every 3 hours of the next 14 days. Values are in the weather entity's units. Each entry has the fields of an hourly entry of [`weather.get_forecasts`](/actions/weather.get_forecasts/#response-data) and of [`foreca.get_forecasts_extra`](/actions/foreca.get_forecasts_extra/). `precipitation` and `snow_accumulation` are the amounts for the 3 hours that end at `datetime`.
+此动作返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中是一个包含 112 条数据的列表，对应未来 14 天中每 3 小时的一条数据。数值使用该天气实体的单位。每条数据包含 [`weather.get_forecasts`](/actions/weather.get_forecasts/#response-data) 的逐小时数据字段以及 [`foreca.get_forecasts_extra`](/actions/foreca.get_forecasts_extra/) 的字段。`precipitation` 和 `snow_accumulation` 是以 `datetime` 结束的 3 小时内的总量。
 
-A trimmed example response looks like this:
+一个精简的响应示例如下：
 
 {% example %}
 output: |
@@ -65,10 +65,10 @@ output: |
         visibility: 25.25
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Each call requests fresh data from the Foreca Weather API: one request for every Foreca weather entity it targets, counted toward your plan's daily request limit.
-- If the request to Foreca fails, the action stops with the error "Error fetching the 3-hour forecast." Check your remaining requests on the **My API** page of your Foreca developer account.
+- 每次调用都会从 Foreca Weather API 请求最新数据：它所定位的每个 Foreca 天气实体会产生一个请求，并计入您套餐的每日请求限额。
+- 如果对 Foreca 的请求失败，该动作会停止并报错 "Error fetching the 3-hour forecast."。请在您的 Foreca 开发者账户的 **My API** 页面查看剩余请求数。
 
 {% include actions/try_it.md %}
 

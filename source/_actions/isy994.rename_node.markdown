@@ -1,40 +1,40 @@
 ---
-title: "Rename node on ISY"
+title: "在 ISY 上重命名节点"
 action: isy994.rename_node
 domain: isy994
-description: "Renames a node or scene on the ISY."
+description: "重命名 ISY 上的节点或场景。"
 related_actions:
   - isy994.send_node_command
   - isy994.send_program_command
 ---
 
-With this action, you can rename a node or group (scene) on the ISY.
+通过此动作，您可以重命名 ISY 上的节点或组（场景）。
 
-This does not automatically change the Home Assistant entity name or entity ID to match. The entity name and ID only update after you reload the integration or restart Home Assistant, and only if you have not already customized the name within Home Assistant.
+这不会自动更改 Home Assistant 的实体名称或实体 ID 以保持一致。只有在您重新加载集成或重启 Home Assistant 之后，实体名称和 ID 才会更新，而且前提是您尚未在 Home Assistant 中自定义过该名称。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the ISY entity you want to rename.
-6. From the actions shown for that target, under **Universal Devices ISY/IoX**, select **Rename node on ISY**.
-7. In the **Name** field, enter the new name.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您想要重命名的 ISY 实体。
+6. 在该目标显示的动作中，在 **Universal Devices ISY/IoX** 下，选择 **在 ISY 上重命名节点**。
+7. 在 **名称** 字段中，输入新名称。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Name:
-  description: The new name to use within the ISY.
+  description: 在 ISY 中使用的新名称。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `isy994.rename_node`. A basic example looks like this:
+在 YAML 中，此动作引用为 `isy994.rename_node`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,13 +45,13 @@ action: |
     name: "Front porch light"
 {% endexample %}
 
-This renames the node behind `light.front_porch` to "Front porch light" within the ISY.
+这会在 ISY 中将 `light.front_porch` 背后的节点重命名为 "Front porch light"。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
-  description: The new name to use within the ISY.
+  description: 在 ISY 中使用的新名称。
   required: true
   type: string
 {% endoptions_yaml %}
@@ -59,17 +59,17 @@ name:
 <a id="targets"></a>
 <a id="targets-of-the-action"></a>
 
-## Targets of the action
+## 动作的目标
 
-This action requires a target. The target is the object of the action. You can point the action at a single {% term entity %}, a device, an area, a floor, or a label, and Home Assistant runs the action on every matching ISY entity behind that target.
+此动作需要一个目标。目标是动作的作用对象。您可以将动作指向单个 {% term entity %}、设备、区域、楼层或标签，Home Assistant 会对该目标背后的每个匹配的 ISY 实体运行动作。
 
-- **Entity**: one specific ISY entity, such as `light.front_porch`.
-- **Device**: every ISY entity that belongs to a device.
-- **Area**: every ISY entity in a room or area.
-- **Floor**: every ISY entity on a floor.
-- **Label**: every ISY entity that shares a label.
+- **实体**：一个特定的 ISY 实体，例如 `light.front_porch`。
+- **设备**：属于某个设备的所有 ISY 实体。
+- **区域**：某个房间或区域中的所有 ISY 实体。
+- **楼层**：某个楼层上的所有 ISY 实体。
+- **标签**：共享某个标签的所有 ISY 实体。
 
-You can also select different target types in one action. For example, you can add a specific entity and an area as targets in the same action to run the action on both of them at once.
+您还可以在一个动作中选择不同的目标类型。例如，您可以在同一个动作中添加一个特定实体和一个区域作为目标，以便同时对两者运行动作。
 
 {% include actions/try_it.md %}
 

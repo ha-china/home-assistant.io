@@ -1,8 +1,8 @@
 ---
-title: "Set passive mode power"
+title: "设置被动模式功率"
 action: sofar.set_passive_mode_power
 domain: sofar
-description: "Commands the passive-mode setpoints."
+description: "下发被动模式设定值。"
 related_actions:
   - sofar.set_passive_mode_timeout
   - sofar.set_feed_in_limit
@@ -10,46 +10,46 @@ related_actions:
   - sofar.set_battery_cutoffs
 ---
 
-Use this action to directly command a Sofar inverter's battery and grid power in passive mode: how much power to draw from (or export to) the grid, and the battery power window the inverter is allowed to use to get there. All three values are signed and go out to the inverter as one write. Only available on inverters with battery storage.
+使用此动作可以直接控制 Sofar 逆变器在被动模式下的电池和电网功率：从电网取用（或向电网馈送）多少功率，以及逆变器为达到该目标可使用的电池功率窗口。这三个值均带符号，并作为一次写入发送到逆变器。仅适用于带电池储能的逆变器。
 
-Set a [passive-mode timeout](/actions/sofar.set_passive_mode_timeout/) as well, so the inverter falls back to normal behavior if nothing sends a new command in time.
+请同时设置[被动模式超时](/actions/sofar.set_passive_mode_timeout/)，这样如果在时限内没有新的命令下发，逆变器会回退到正常行为。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To set the passive-mode setpoints from an automation or a script:
+要在自动化或脚本中设置被动模式设定值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Sofar: Set passive mode power**.
-6. Select the **Inverter**, the **Grid power**, and the **Minimum battery power** and **Maximum battery power**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Sofar: Set passive mode power**。
+6. 选择 **Inverter**、**Grid power**，以及 **Minimum battery power** 和 **Maximum battery power**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体（entity）或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Inverter:
-  description: The Sofar inverter to send this to.
+  description: 要接收此命令的 Sofar 逆变器。
   required: true
 Grid power:
-  description: The power to draw from the grid, in watts. A negative value exports instead.
+  description: 从电网取用的功率，单位为瓦。负值则改为向电网馈送。
   required: true
 Minimum battery power:
-  description: The lower end of the battery power window, in watts.
+  description: 电池功率窗口的下限，单位为瓦。
   required: true
 Maximum battery power:
-  description: The upper end of the battery power window, in watts.
+  description: 电池功率窗口的上限，单位为瓦。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sofar.set_passive_mode_power`. A basic example looks like this:
+在 YAML 中，此动作写作 `sofar.set_passive_mode_power`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -61,49 +61,48 @@ action: |
     battery_power_max: 2000
 {% endexample %}
 
-This asks the inverter to draw 1000 W from the grid, while allowing the battery to swing between exporting 2000 W and drawing 2000 W to get there.
+这要求逆变器从电网取用 1000 W，同时允许电池在馈送 2000 W 和取用 2000 W 之间变化以达到该目标。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Sofar inverter to send this to.
+    要接收此命令的 Sofar 逆变器。
   required: true
   type: string
 grid_power:
   description: >
-    The power to draw from the grid, in watts. A negative value exports
-    to the grid instead.
+    从电网取用的功率，单位为瓦。负值则改为向电网馈送。
   required: true
   type: integer
 battery_power_min:
   description: >
-    The lower end of the battery power window, in watts.
+    电池功率窗口的下限，单位为瓦。
   required: true
   type: integer
 battery_power_max:
   description: >
-    The upper end of the battery power window, in watts.
+    电池功率窗口的上限，单位为瓦。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- This action is only available on inverters with battery storage. If the config entry you select doesn't serve the passive-mode registers, the action fails with an error instead of doing nothing silently.
-- Always pair this with [Set passive mode timeout](/actions/sofar.set_passive_mode_timeout/). Without a timeout in place, a command from a script that stops running unexpectedly keeps holding.
+- 此动作仅适用于带电池储能的逆变器。如果您选择的配置条目不支持被动模式寄存器，该动作会报错失败，而不是静默地不做任何事。
+- 请始终将此动作与[设置被动模式超时](/actions/sofar.set_passive_mode_timeout/)配合使用。如果没有设置超时，一个意外停止运行的脚本所下发的命令会一直保持生效。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: charge the battery from cheap grid power
+### 自动化：利用低价电网电力为电池充电
 
-Draw a fixed amount of power from the grid to charge the battery during a known cheap-rate window, then let the inverter return to its normal behavior once the passive-mode timeout expires.
+在已知的低价电价时段内，从电网取用固定功率为电池充电，然后在被动模式超时到期后让逆变器恢复其正常行为。
 
-- **Trigger**: Time, 02:00
-- **Action**: Sofar: Set passive mode power
+- **触发器**：时间，02:00
+- **动作**：Sofar: Set passive mode power
 
 {% details "YAML example for charging during a cheap-rate window" %}
 

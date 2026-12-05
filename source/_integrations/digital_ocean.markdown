@@ -1,26 +1,26 @@
 ---
-description: Instructions on how to integrate the Digital Ocean within Home Assistant.
+description: 将 Digital Ocean 集成到 Home Assistant 中的说明。
 ha_release: '0.30'
 ha_domain: digital_ocean
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Digital Ocean** {% term integration %} allows you to access the information about your [Digital Ocean](https://www.digitalocean.com/) droplets from Home Assistant.
+**Digital Ocean** {% term integration %} 集成允许您从 Home Assistant 访问您的 [Digital Ocean](https://www.digitalocean.com/) droplet 的信息。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 支持以下设备类型：
 
-- [Binary sensor](/integrations/digital_ocean/#binary-sensor)
-- [Switch](/integrations/digital_ocean/#switch)
+- [二进制传感器](/integrations/digital_ocean/#binary-sensor)
+- [开关](/integrations/digital_ocean/#switch)
 
-## Setup
+## 设置
 
-Obtain your API key from your [Digital Ocean dashboard](https://cloud.digitalocean.com/settings/api/tokens).
+请从您的 [Digital Ocean 仪表盘](https://cloud.digitalocean.com/settings/api/tokens) 获取 API 密钥。
 
-## Configuration
+## 配置
 
-To integrate your Digital Ocean droplets with Home Assistant, add the following section to your {% term "`configuration.yaml`" %} file.
+要将您的 Digital Ocean droplet 与 Home Assistant 集成，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下部分。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -31,18 +31,18 @@ digital_ocean:
 
 {% configuration %}
 access_token:
-  description: Your Digital Ocean API access token.
+  description: 您的 Digital Ocean API 访问令牌。
   required: true
   type: string
 {% endconfiguration %}
 
-## Binary sensor
+## 二进制传感器
 
-The `digital_ocean` binary sensor platform allows you to monitor your Digital Ocean droplets.
+`digital_ocean` 二进制传感器平台允许您监控您的 Digital Ocean droplet。
 
-### Configuration
+### 配置
 
-To use your Digital Ocean droplets, you first have to set up your [Digital Ocean hub](/integrations/digital_ocean/) and then add the following to your {% term "`configuration.yaml`" %} file:
+要使用您的 Digital Ocean droplet，您首先需要设置您的 [Digital Ocean hub](/integrations/digital_ocean/)，然后在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -55,18 +55,18 @@ binary_sensor:
 
 {% configuration %}
 droplets:
-  description: List of droplets you want to monitor.
+  description: 您想要监控的 droplet 列表。
   required: true
   type: list
 {% endconfiguration %}
 
-## Switch
+## 开关
 
-The `digital_ocean` switch platform allows you to control (start/stop) your Digital Ocean droplets.
+`digital_ocean` 开关平台允许您控制（启动/停止）您的 Digital Ocean droplet。
 
-### Configuration
+### 配置
 
-To use your Digital Ocean droplets, you first have to set up your [Digital Ocean hub](/integrations/digital_ocean/) and then add the following to your {% term "`configuration.yaml`" %} file:
+要使用您的 Digital Ocean droplet，您首先需要设置您的 [Digital Ocean hub](/integrations/digital_ocean/)，然后在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容：
 
 ```yaml
 # Example configuration.yaml entry
@@ -79,7 +79,7 @@ switch:
 
 {% configuration %}
 droplets:
-  description: List of droplets you want to control.
+  description: 您想要控制的 droplet 列表。
   required: true
   type: list
 {% endconfiguration %}

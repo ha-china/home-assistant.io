@@ -1,67 +1,67 @@
 ---
-title: "Disable Home Assistant Link remote access"
+title: "禁用 Home Assistant Link 远程访问"
 action: cloud.remote_disconnect
 domain: cloud
-description: "Turns off remote access to your Home Assistant through Home Assistant Link."
+description: "关闭通过 Home Assistant Link 对您的 Home Assistant 的远程访问。"
 related_actions:
   - cloud.remote_connect
 ---
 
-Use this action to turn off remote access through Home Assistant Link. With remote access off, you can no longer reach your Home Assistant from outside your home network through your Nabu Casa URL. Other Home Assistant Link features, like voice assistants and backups, keep working.
+使用此动作可以关闭通过 Home Assistant Link 的远程访问。关闭远程访问后，您将无法再通过 Nabu Casa URL 从家庭网络之外访问您的 Home Assistant。其他 Home Assistant Link 功能（如语音助手和备份）仍可正常使用。
 
-This does the same as the toggle on the **Remote connection** card under {% my link title="**Settings** > **Home Assistant Link**" %} > **Remote access**. The setting is kept, also after a restart.
+这与 {% my link title="**设置** > **Home Assistant Link**" %} > **远程访问** 下 **远程连接** 卡片上的开关作用相同。该设置会被保留，重启后依然有效。
 
 {% include actions/ui_header.md %}
 
-To disable remote access from an automation or a script:
+在自动化或脚本中禁用远程访问：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Home Assistant Link: Disable Home Assistant Link remote access**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在创建新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Home Assistant Link: Disable Home Assistant Link remote access**。
+6. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options in the UI.
+此动作在用户界面中没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `cloud.remote_disconnect`. A basic example looks like this:
+在 YAML 中，此动作写作 `cloud.remote_disconnect`。一个基本示例如下：
 
 {% example %}
 action: |
   action: cloud.remote_disconnect
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional options in YAML.
+此动作在 YAML 中没有其他选项。
 
-## Good to know
+## 了解更多
 
-- You need to be signed in to [Home Assistant Link](/integrations/cloud/) for remote access to work.
-- Only administrators can run this action.
-- If you run this action while you're away from home, you lose remote access right away. To be able to turn it back on remotely, enable **Allow external activation of remote access** under **Remote access** first.
-- To turn remote access on again, use [Enable Home Assistant Link remote access](/actions/cloud.remote_connect/).
+- 您需要登录 [Home Assistant Link](/integrations/cloud/) 才能使用远程访问。
+- 只有管理员才能运行此动作。
+- 如果您在外出时运行此动作，远程访问会立即失效。若要之后能够远程重新开启，请先在 **远程访问** 下启用 **允许远程激活远程访问**。
+- 要重新开启远程访问，请使用 [启用 Home Assistant Link 远程访问](/actions/cloud.remote_connect/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: turn off remote access when you get home
+### 自动化：到家时关闭远程访问
 
-When you're home, you reach Home Assistant on your local network. This automation turns remote access off when you arrive.
+当您在家时，您通过本地网络访问 Home Assistant。此自动化会在您到家时关闭远程访问。
 
-- **Trigger**: Zone entered
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: Home Assistant Link: Disable Home Assistant Link remote access
+- **触发器**：进入地理区域（zone）
+  - **目标**：您
+  - **地理区域**：家
+- **动作**：Home Assistant Link: Disable Home Assistant Link remote access
 
-{% details "YAML example for turning off remote access when you get home" %}
+{% details "到家时关闭远程访问的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -78,15 +78,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off remote access at night
+### 自动化：夜间关闭远程访问
 
-Turn off remote access every night at midnight. Pair it with an automation that turns it back on in the morning.
+每天午夜关闭远程访问。可与早上重新开启远程访问的自动化配合使用。
 
-- **Trigger**: Time
-  - **At time**: 00:00
-- **Action**: Home Assistant Link: Disable Home Assistant Link remote access
+- **触发器**：时间
+  - **时间**：00:00
+- **动作**：Home Assistant Link: Disable Home Assistant Link remote access
 
-{% details "YAML example for turning off remote access at night" %}
+{% details "夜间关闭远程访问的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,17 +1,17 @@
 ---
-description: Instructions on how to integrate Fido data usage within Home Assistant.
+description: 如何在 Home Assistant 中集成 Fido 数据使用量的说明。
 ha_release: 0.39
 ha_domain: fido
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-Integrate your [Fido](https://www.fido.ca/) account information into Home Assistant.
+将您的 [Fido](https://www.fido.ca/) 账户信息集成到 Home Assistant 中。
 
-## Configuration
+## 配置
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -28,60 +28,60 @@ sensor:
 
 {% configuration %}
 username:
-  description: Your Fido username (your Fido phone number or your email).
+  description: 您的 Fido 用户名（您的 Fido 电话号码或您的电子邮箱）。
   required: true
   type: string
 password:
-  description: Your Fido password.
+  description: 您的 Fido 密码。
   required: true
   type: string
 number:
-  description: Your Fido phone number (it will use your username if empty).
+  description: 您的 Fido 电话号码（如果留空，将使用您的用户名）。
   required: false
   type: string
 monitored_variables:
-  description: Variables to monitor.
+  description: 要监控的变量。
   required: true
   type: list
   keys:
     fido_dollar:
-      description: Your Fido dollar balance
+      description: 您的 Fido dollar 余额
     balance:
-      description: Your account balance
+      description: 您的账户余额
     data_used:
-      description: Current data used
+      description: 当前已用数据量
     data_limit:
-      description: Current data limit
+      description: 当前数据量上限
     data_remaining:
-      description: Current data remaining
+      description: 当前剩余数据量
     text_used:
-      description: SMS sent
+      description: 已发送的短信（SMS）
     text_limit:
-      description: SMS limit
+      description: 短信（SMS）上限
     text_remaining:
-      description: SMS remaining
+      description: 剩余短信（SMS）
     mms_used:
-      description: MMS sent
+      description: 已发送的彩信（MMS）
     mms_limit:
-      description: MMS limit
+      description: 彩信（MMS）上限
     mms_remaining:
-      description: MMS remaining
+      description: 剩余彩信（MMS）
     text_int_used:
-      description: International SMS sent
+      description: 已发送的国际短信
     text_int_limit:
-      description: International SMS limit
+      description: 国际短信上限
     text_int_remaining:
-      description: International SMS remaining
+      description: 剩余国际短信
     talk_used:
-      description: Talk time used
+      description: 已用通话时长
     talk_limit:
-      description: Talk time limit
+      description: 通话时长上限
     talk_remaining:
-      description: Talk time remaining
+      description: 剩余通话时长
     other_talk_used:
-      description: Other talk time used (It could be international calls)
+      description: 其他已用通话时长（可能是国际通话）
     other_talk_limit:
-      description: Other talk time limit
+      description: 其他通话时长上限
     other_talk_remaining:
-      description: Other talk time remaining
+      description: 其他剩余通话时长
 {% endconfiguration %}

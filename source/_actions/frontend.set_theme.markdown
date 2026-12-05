@@ -1,44 +1,44 @@
 ---
-title: "Set theme"
+title: "设置主题"
 action: frontend.set_theme
 domain: frontend
-description: "Sets the theme Home Assistant uses by default."
+description: "设置 Home Assistant 默认使用的主题。"
 related_actions:
   - frontend.reload_themes
 ---
 
-Use this action to set the theme Home Assistant uses by default, for light mode and, optionally, for dark mode. A common use is to switch themes automatically, for example a darker look in the evening and a lighter one during the day.
+使用此动作设置 Home Assistant 默认使用的主题，可用于浅色模式，也可选择性地用于深色模式。一个常见用途是自动切换主题，例如晚上使用较暗的外观，白天使用较亮的外观。
 
-The theme you set here is saved and restored when Home Assistant restarts. If someone picks a theme manually on their [user profile](/integrations/frontend/#applying-themes), that choice overrides this action for that person.
+在此处设置的主题会被保存，并在 Home Assistant 重启后恢复。如果有人在他们的[用户资料](/integrations/frontend/#applying-themes)中手动选择了主题，则该选择会覆盖此动作对该用户的效果。
 
 {% include actions/ui_header.md %}
 
-To set the theme from an automation or a script:
+要从自动化或脚本中设置主题：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant frontend: Set theme**.
-6. Select the **Theme** to use, and optionally a **Dark theme override**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Home Assistant frontend: Set theme**。
+6. 选择要使用的 **主题**，以及可选的 **深色主题覆盖**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Theme:
-  description: The theme to use by default. Select **default** to use the standard Home Assistant theme.
+  description: 默认使用的主题。选择 **default** 以使用标准的 Home Assistant 主题。
   required: false
 Dark theme override:
-  description: The theme to use in dark mode. When no dark override is set, the light-mode theme is used in dark mode as well.
+  description: 深色模式下使用的主题。如果未设置深色覆盖，则深色模式也会使用浅色模式的主题。
   required: false
 {% endoptions_ui %}
 
-Set at least one of **Theme** or **Dark theme override**. Any option you leave out keeps its previous value.
+至少设置 **主题** 或 **深色主题覆盖** 中的一项。省略的任何选项都会保持其之前的值。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `frontend.set_theme`. A basic example looks like this:
+在 YAML 中，此动作写作 `frontend.set_theme`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,40 +47,40 @@ action: |
     name: "default"
 {% endexample %}
 
-This sets the default light-mode theme back to the standard Home Assistant theme.
+这会将默认的浅色模式主题恢复为标准的 Home Assistant 主题。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 name:
-  description: The theme to use by default. Use `default` to use the standard Home Assistant theme.
+  description: 默认使用的主题。使用 `default` 以使用标准的 Home Assistant 主题。
   required: false
   type: string
 name_dark:
-  description: The theme to use in dark mode. Use `none` to remove the dark-mode override, so the light-mode theme is also used in dark mode.
+  description: 深色模式下使用的主题。使用 `none` 可移除深色模式覆盖，使深色模式也使用浅色模式的主题。
   required: false
   type: string
 {% endoptions_yaml %}
 
-You must set at least one of `name` or `name_dark`. Any option you leave out keeps its previous value.
+您必须至少设置 `name` 或 `name_dark` 中的一项。省略的任何选项都会保持其之前的值。
 
-## Good to know
+## 了解更多
 
-- The theme has to be installed and enabled before you can set it. See [defining themes](/integrations/frontend/#defining-themes).
-- Only administrators can run this action.
-- A theme someone selects on their own [user profile](/integrations/frontend/#applying-themes) overrides this action for that person, across their devices.
+- 主题必须先安装并启用，然后才能设置。参见[定义主题](/integrations/frontend/#defining-themes)。
+- 只有管理员才能运行此动作。
+- 某人在自己的[用户资料](/integrations/frontend/#applying-themes)中选择的主题会覆盖此动作对该用户的效果，并应用于其所有设备。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: a dark theme at night, a light theme during the day
+### 自动化：夜间使用深色主题，白天使用浅色主题
 
-Switch to a darker theme at sunset and back to a lighter one at sunrise.
+在日落时切换到较暗的主题，在日出时切换回较亮的主题。
 
-- **Trigger**: Sunset
-- **Trigger**: Sunrise
-- **Action**: Set theme, picking the matching theme for each
+- **触发器**：日落
+- **触发器**：日出
+- **动作**：设置主题，为每个触发器选择相应的主题
 
 {% details "Show example YAML" %}
 
@@ -112,15 +112,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: apply your preferred light and dark themes at startup
+### 自动化：在启动时应用您偏好的浅色和深色主题
 
-Set both a light-mode theme and a dark-mode override whenever Home Assistant starts, so every user and device falls back to your preferred look.
+在 Home Assistant 每次启动时同时设置浅色模式主题和深色模式覆盖，使每个用户和设备都回退到您偏好的外观。
 
-- **Trigger**: Home Assistant
-  - **Event**: Start
-- **Action**: Home Assistant frontend: Set theme
-  - **Theme**: `HA Light`
-  - **Dark theme override**: `HA Dark`
+- **触发器**：Home Assistant
+  - **事件**：启动
+- **动作**：Home Assistant frontend: Set theme
+  - **主题**：`HA Light`
+  - **深色主题覆盖**：`HA Dark`
 
 {% details "Show example YAML" %}
 

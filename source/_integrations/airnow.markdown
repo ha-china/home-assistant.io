@@ -1,45 +1,44 @@
 ---
-description: Instructions on how to integrate AirNow within Home Assistant.
+description: 如何在 Home Assistant 中集成 AirNow 的说明。
 ha_release: 2021.2
 ha_domain: airnow
 ---
 
-The **AirNow** {% term integration %} uses the [AirNow](https://www.airnow.gov/) web service
-as a source for air quality data for your location.
+**AirNow** {% term integration %} 集成使用 [AirNow](https://www.airnow.gov/) 网络服务作为您所在位置空气质量数据的来源。
 
-## Setup
+## 设置
 
-To generate an AirNow API key, go to the [AirNow Developer Tools](https://docs.airnowapi.org/account/request/) page.
+要生成 AirNow API 密钥，请前往 [AirNow Developer Tools](https://docs.airnowapi.org/account/request/) 页面。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 API key:
-  description: "Your AirNow API key. To generate one, go to the [AirNow Developer Tools](https://docs.airnowapi.org/account/request/) page."
+  description: "您的 AirNow API 密钥。要生成密钥，请前往 [AirNow Developer Tools](https://docs.airnowapi.org/account/request/) 页面。"
 Location:
-  description: "The location you want air quality data for. Select it on the map. It defaults to your Home Assistant home location."
+  description: "您想要获取空气质量数据的位置。在地图上选择它。默认为您 Home Assistant 的家庭位置。"
 {% endconfiguration_basic %}
 
-## Data updates
+## 数据更新
 
-The integration {% term polling polls %} the AirNow API every 30 minutes.
+该集成每 30 分钟{% term polling polls %}轮询一次 AirNow API。
 
-## Troubleshooting
+## 故障排除
 
-The EPA AirNow API is often flaky and will occasionally not return any results for a particular location. This will prevent the integration from being added to Home Assistant, but the situation is usually temporary and will resolve itself later.
+EPA AirNow API 经常不稳定，偶尔不会为特定位置返回任何结果。这会导致集成无法添加到 Home Assistant，但这种情况通常是暂时的，稍后会自行解决。
 
-If the integration continues to report "No results found for that location" and cannot be added to Home Assistant, do the following before submitting a bug report:
+如果集成持续报告“未找到该位置的结果”且无法添加到 Home Assistant，请在提交错误报告之前执行以下操作：
 
-1. Navigate to the [AirNow web services](https://docs.airnowapi.org/webservices) page and open the **By Zip Code or Lat/Long** current observations tool, which is the service the integration uses.
-2. Enter the same latitude/longitude and select `application/json` as the output format.
-3. Select **Build**, then **Run**.
+1. 前往 [AirNow web services](https://docs.airnowapi.org/webservices) 页面，打开 **By Zip Code or Lat/Long** 当前观测工具，这是该集成所使用的服务。
+2. 输入相同的纬度/经度，并选择 `application/json` 作为输出格式。
+3. 选择 **Build**，然后选择 **Run**。
 
-If the query returns a result other than `[]`, open a bug report and include the query result (you may sanitize the data to remove your latitude and longitude, but please do not remove any fields). This information will help a lot to figure out the source of the issue.
+如果查询返回的结果不是 `[]`，请提交错误报告并附上查询结果（您可以清理数据以移除您的纬度和经度，但请不要移除任何字段）。这些信息将极大地帮助找出问题的根源。
 
 {% note %}
-The EPA is retiring the older **By latitude/longitude** observation and forecast services on September 30, 2026. The AirNow integration now uses the replacement **By Zip Code or Lat/Long** service, so use that tool when checking a location.
+EPA 将于 2026 年 9 月 30 日停用较旧的 **By latitude/longitude** 观测和预报服务。AirNow 集成现在使用替代的 **By Zip Code or Lat/Long** 服务，因此在检查某个位置时请使用该工具。
 {% endnote %}
 
 {% note %}
-The AirNow API allows 500 data updates per hour, but since observations are only updated hourly, the default update rate is set to 2 per hour and should not trigger rate limiting. If you use this API key for other purposes, ensure the total request rate does not exceed 500 per hour.
+AirNow API 允许每小时 500 次数据更新，但由于观测数据每小时才更新一次，默认更新速率设置为每小时 2 次，不应触发速率限制。如果您将此 API 密钥用于其他用途，请确保总请求速率不超过每小时 500 次。
 {% endnote %}

@@ -1,131 +1,131 @@
 ---
-description: Instructions on how to integrate Airzone Cloud within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 Airzone Cloud 的说明。
 ha_release: 2023.6
 ha_domain: airzone_cloud
 ---
 
-This {% term integration %} interacts with the Cloud API of [Airzone devices](https://www.airzone.es/en/).
+此{% term integration %}与 [Airzone 设备](https://www.airzone.es/en/)的 Cloud API 交互。
 
 {% important %}
-Airzone charges a subscription to control some devices from outside your home. Local control stays free. When Home Assistant is on the same network as your Airzone device, this integration works without a subscription. Which devices need a subscription depends on your device. For details, refer to [Airzone support](https://support.airzonecontrol.com/aa/en/faqs/wird-sich-die-integration-mit-drittanbietersystemen-alexa-google-home-knx-bacnet-modbus-usw-mit-dem-neuen-modell-andern/).
+Airzone 对从家庭外部控制某些设备收取订阅费用。本地控制仍然免费。当 Home Assistant 与您的 Airzone 设备处于同一网络时，此集成无需订阅即可工作。哪些设备需要订阅取决于您的设备。详情请参阅 [Airzone 支持](https://support.airzonecontrol.com/aa/en/faqs/wird-sich-die-integration-mit-drittanbietersystemen-alexa-google-home-knx-bacnet-modbus-usw-mit-dem-neuen-modell-andern/)。
 
-If your device supports the local API, you can also use the [Airzone](/integrations/airzone/) integration, which doesn't use the cloud.
+如果您的设备支持本地 API，您也可以使用 [Airzone](/integrations/airzone/) 集成，它不使用云端。
 {% endimportant %}
 
-There are two main types of Airzone devices:
+Airzone 设备有两种主要类型：
 - [Aidoo](https://www.airzonecontrol.com/aa/en/control-solutions/aidoo/wi-fi/) / [Aidoo Pro](https://www.airzonecontrol.com/aa/en/control-solutions/aidoo/pro/)
-- [Easyzone (US)](https://www.airzonecontrol.com/aa/en/control-solutions/easyzone/) / [Flexa (EU)](https://www.airzonecontrol.com/ib/es/soluciones-de-control/flexa/)
+- [Easyzone（美国）](https://www.airzonecontrol.com/aa/en/control-solutions/easyzone/) / [Flexa（欧洲）](https://www.airzonecontrol.com/ib/es/soluciones-de-control/flexa/)
 
 ## Aidoo / Aidoo Pro
 
-These devices are Wi-Fi controllers that are normally connected to a single air conditioner split system.
+这些设备是 Wi-Fi 控制器，通常连接到单个分体式空调系统。
 
-## Easyzone (US) / Flexa (EU)
+## Easyzone（美国）/ Flexa（欧洲）
 
-These devices are connected to ducted air conditioners, motorized grilles, and individual thermostats for every room (zone). Therefore, with a single ducted air conditioning system, the user can turn on and off the air conditioner and set different desired temperatures in each room.
+这些设备连接到管道式空调、电动风口以及每个房间（区域）的独立恒温器。因此，通过单个管道式空调系统，用户可以开关空调，并在每个房间设置不同的期望温度。
 
-A typical Airzone HVAC system consists of a parent device and child devices. The [HVAC mode](/integrations/climate/#action-set-hvac-mode) can only be changed on the parent device. On child devices, you can only enable or disable the HVAC and adjust the desired temperature for that specific device.
+典型的 Airzone HVAC 系统由一个父设备和多个子设备组成。[HVAC 模式](/integrations/climate/#action-set-hvac-mode)只能在父设备上更改。在子设备上，您只能启用或禁用 HVAC，并调整该特定设备的期望温度。
 
-Note that multiple HVAC systems can be connected to the same Airzone web server. In this case, there will be one *parent zone* per HVAC system and there may also be *child zones* for each HVAC system.
+请注意，多个 HVAC 系统可以连接到同一个 Airzone Web 服务器。在这种情况下，每个 HVAC 系统将有一个*父区域*，并且每个 HVAC 系统还可能有*子区域*。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Username:
-  description: "Cloud API username"
+  description: "Cloud API 用户名"
 Password:
-  description: "Cloud API password"
+  description: "Cloud API 密码"
 {% endconfiguration_basic %}
 
-## Binary sensors
+## 二元传感器
 
-For each Airzone system (HVAC machine), the following *binary sensors* are created:
+对于每个 Airzone 系统（HVAC 机器），将创建以下*二元传感器*：
 
-| Condition           | Description                                               |
+| 条件                | 描述                                                      |
 | :------------------ | :-------------------------------------------------------- |
-| problems            | Indicates that the current system has errors or warnings. |
+| problems            | 指示当前系统存在错误或警告。                              |
 
-For each Airzone zone (thermostat), the following *binary sensors* are created:
+对于每个 Airzone 区域（恒温器），将创建以下*二元传感器*：
 
-| Condition           | Description                                             |
-| :------------------ | :------------------------------------------------------ |
-| air_quality_active  | Indicates that the air quality control is running.      |
-| problems            | Indicates that the current zone has errors or warnings. |
+| 条件                | 描述                                                      |
+| :------------------ | :-------------------------------------------------------- |
+| air_quality_active  | 指示空气质量控制正在运行。                                |
+| problems            | 指示当前区域存在错误或警告。                              |
 
 ## Climate
 
-For each Airzone Aidoo (HVAC Wi-Fi controller), a climate entity is created.
+对于每个 Airzone Aidoo（HVAC Wi-Fi 控制器），将创建一个 climate 实体。
 
-For each Airzone zone (thermostat), a climate entity is created.
+对于每个 Airzone 区域（恒温器），将创建一个 climate 实体。
 
-**HVAC mode can only be changed on a *parent zone*.**
+**HVAC 模式只能在*父区域*上更改。**
 
-*Child zones* can only enable/disable the current HVAC mode selected on the corresponding *parent zone*. Attempting to change the HVAC mode on a *child zone* will result in a Home Assistant error.
+*子区域*只能启用/禁用相应*父区域*上选择的当前 HVAC 模式。尝试在*子区域*上更改 HVAC 模式将导致 Home Assistant 报错。
 
 ## Select
 
-For each Airzone zone (thermostat), the following *selects* are created:
+对于每个 Airzone 区域（恒温器），将创建以下*选择器*：
 
-| Condition           | Description                                         |
+| 条件                | 描述                                                    |
+| :------------------ | :------------------------------------------------------ |
+| air_quality         | 选择所需的空气质量工作模式。                            |
+
+## 传感器
+
+对于每个 Airzone Aidoo（HVAC Wi-Fi 控制器），将创建以下*传感器*：
+
+| 条件                | 描述                                                |
 | :------------------ | :-------------------------------------------------- |
-| air_quality         | Selects the desired Air Quality working mode.       |
+| temperature         | 测量 HVAC 恒温器的温度。                            |
 
-## Sensors
+对于每个 Airzone 区域（恒温器），将创建以下*传感器*：
 
-For each Airzone Aidoo (HVAC Wi-Fi controller), the following *sensors* are created:
+| 条件                | 描述                                                          |
+| :------------------ | :------------------------------------------------------------ |
+| air_quality_index   | 指示当前区域的空气质量指数。                                  |
+| humidity            | 测量当前区域的相对湿度。                                      |
+| pm1                 | 直径小于 1&nbsp;µm 的颗粒物浓度。                             |
+| pm2_5               | 直径小于 2.5&nbsp;µm 的颗粒物浓度。                           |
+| pm10                | 直径小于 10&nbsp;µm 的颗粒物浓度。                            |
+| temperature         | 测量当前区域的温度。                                          |
 
-| Condition           | Description                                        |
-| :------------------ | :------------------------------------------------- |
-| temperature         | Measures the temperature from the HVAC thermostat. |
+对于每个 Airzone WebServer（HVAC Wi-Fi 控制器），将创建以下*传感器*：
 
-For each Airzone zone (thermostat), the following *sensors* are created:
-
-| Condition           | Description                                               |
-| :------------------ | :-------------------------------------------------------- |
-| air_quality_index   | Indicates the Air Quality Index in the current zone.      |
-| humidity            | Measures the relative humidity in the current zone.       |
-| pm1                 | Concentration of particles with a diameter of less than 1&nbsp;µm.   |
-| pm2_5               | Concentration of particles with a diameter of less than 2.5&nbsp;µm. |
-| pm10                | Concentration of particles with a diameter of less than 10&nbsp;µm.  |
-| temperature         | Measures the temperature in the current zone.             |
-
-For each Airzone WebServer (HVAC Wi-Fi controller), the following *sensors* are created:
-
-| Condition           | Description                                        |
-| :------------------ | :------------------------------------------------- |
-| rssi                | Wi-Fi RSSI.                                        |
+| 条件                | 描述                                                |
+| :------------------ | :-------------------------------------------------- |
+| rssi                | Wi-Fi RSSI。                                        |
 
 ## Switch
 
-For each Airzone zone (thermostat), a switch entity is created to turn the thermostat on or off (without changing the HVAC mode).
+对于每个 Airzone 区域（恒温器），将创建一个 switch 实体，用于打开或关闭恒温器（不更改 HVAC 模式）。
 
-## Water heater
+## 热水器
 
-For each Airzone device, a *water heater entity* is created if supported.
+对于每个支持的 Airzone 设备，将创建一个*热水器实体*。
 
-## Troubleshooting
+## 故障排除
 
-{% details "Setup fails with a 402 Payment Required error" %}
+{% details "设置失败并出现 402 Payment Required 错误" %}
 
-### Symptom: "402 Payment Required"
+### 症状："402 Payment Required"
 
-The integration can't connect to the Airzone Cloud API and reports an HTTP `402 Payment Required` error.
+集成无法连接到 Airzone Cloud API，并报告 HTTP `402 Payment Required` 错误。
 
-### Description
+### 描述
 
-Without a subscription, Airzone only allows this integration when Home Assistant and the Airzone device are on the same network. If your network uses IPv6, the Airzone Cloud API might not recognize that they're on the same network, and it returns this error.
+在没有订阅的情况下，只有当 Home Assistant 和 Airzone 设备处于同一网络时，Airzone 才允许使用此集成。如果您的网络使用 IPv6，Airzone Cloud API 可能无法识别它们处于同一网络，从而返回此错误。
 
-### Resolution
+### 解决方案
 
-- Make sure Home Assistant and the Airzone device are on the same network.
-- If your network uses IPv6, make Home Assistant connect to `m.airzonecloud.com` over IPv4, for example with a DNS rule in your router that doesn't return IPv6 addresses for that host. Don't turn off IPv6 on the Home Assistant host, because other integrations, such as Matter, need it.
-- If your device supports the local API, use the [Airzone](/integrations/airzone/) integration instead.
-- If the error continues, contact Airzone support to check your subscription.
+- 确保 Home Assistant 和 Airzone 设备处于同一网络。
+- 如果您的网络使用 IPv6，请让 Home Assistant 通过 IPv4 连接到 `m.airzonecloud.com`，例如在路由器中设置一条 DNS 规则，使该主机名不返回 IPv6 地址。不要在 Home Assistant 主机上关闭 IPv6，因为其他集成（如 Matter）需要它。
+- 如果您的设备支持本地 API，请改用 [Airzone](/integrations/airzone/) 集成。
+- 如果错误仍然存在，请联系 Airzone 支持以检查您的订阅。
 
 {% enddetails %}
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

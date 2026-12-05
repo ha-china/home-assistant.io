@@ -1,70 +1,70 @@
 ---
-description: Display the departures of buses, trains and ferries in Hamburg within Home Assistant.
+description: 在 Home Assistant 中显示汉堡的公交、火车和轮渡的出发信息。
 ha_release: 0.112
 ha_domain: hvv_departures
 ---
 
-The **HVV Departures** {% term integration %} will display the departures of buses, trains and ferries in Hamburg.
+**HVV Departures** {% term integration %} 集成将显示汉堡的公交、火车和轮渡的出发信息。
 
 {% include integrations/config_flow.md %}
 
 
-Need your API credentials? See [how to get the API credentials](#how-to-get-the-api-credentials).
+需要 API 凭据？请参阅[如何获取 API 凭据](#how-to-get-the-api-credentials)。
 
-## Options
+## 选项
 
-Menu: *Configuration* > *Integrations* > *Select your new integration* > *Press the cog in the upper left corner*
+菜单：*配置* > *集成* > *选择你的新集成* > *点击左上角的齿轮*
 
-- **select lines**: filter the departures on the station to only show departures for the selected lines.
-- **offset**: set this if you want to list the departures some minutes in the future, for example, if you live ten minutes away from the station.
-- **use realtime data**: enable this to include delay and cancellation information.
+- **select lines**：过滤车站的出发信息，仅显示所选线路的出发信息。
+- **offset**：如果你希望列出未来几分钟的出发信息，请设置此项，例如，如果你距离车站有十分钟路程。
+- **use realtime data**：启用此项以包含延误和取消信息。
 
-## Departure sensors
+## 出发传感器
 
-The integration creates one sensor for the departures at the selected station.
+该集成会为所选车站的出发信息创建一个传感器。
 
-### States
+### 状态
 
-The state is a timestamp representing the time for the next departure, not including delays.
+状态是一个时间戳，表示下一班车的出发时间，不包括延误。
 
-### Attributes
+### 属性
 
-| Attribute   | Description                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `line`      | Line number of the next departure                                                                                        |
-| `origin`    | The station where the transport started from                                                                             |
-| `direction` | The station where the transport ends                                                                                     |
-| `type`      | Type of the transportation, for example, `Bus` or `S`                                                                     |
-| `id`        | A unique identifier for the line. In most cases, `line` is sufficient to identify the line                               |
-| `delay`     | Real-time data about the delay of the transport in seconds. Add this to the departure time to get the real departure time |
-| `next`      | A list of the upcoming departures. Each element has the above attributes and `departure` containing the timestamp        |
+| 属性        | 描述                                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| `line`      | 下一班车的线路编号                                                                                         |
+| `origin`    | 交通工具的始发站                                                                                           |
+| `direction` | 交通工具的终点站                                                                                           |
+| `type`      | 交通工具的类型，例如 `Bus` 或 `S`                                                                          |
+| `id`        | 线路的唯一标识符。在大多数情况下，`line` 足以识别线路                                                      |
+| `delay`     | 关于交通工具延误的实时数据（以秒为单位）。将其加到出发时间上即可得到实际出发时间                           |
+| `next`      | 即将出发的班次列表。每个元素都具有上述属性，以及包含时间戳的 `departure`                                   |
 
-## Elevator sensors
+## 电梯传感器
 
-If the selected station has elevators, binary sensors will be available.
+如果所选车站有电梯，则可以使用二进制传感器。
 
-### States
+### 状态
 
-- OK (`off`): The elevator is working.
-- Problem (`on`): The elevator is out of order. See the cause attribute for more information.
+- OK（`off`）：电梯正常运行。
+- Problem（`on`）：电梯故障。有关更多信息，请参阅 cause 属性。
 
-### Attributes
+### 属性
 
-| Attribute       | Description                                                                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `cabin_width`   | Width of the elevator cabin                                                                                                                |
-| `cabin_length`  | Length of the elevator cabin                                                                                                               |
-| `door_width`    | Width of the elevator doors                                                                                                                |
-| `elevator_type` | Type of the elevator                                                                                                                       |
-| `button_type`   | Type of the elevator buttons, can be one of the following: <br/><ul><li>`BRAILLE`</li><li>`ACUSTIC`</li><li>`COMBI`</li><li>`UNKNOWN`</li> |
-| `cause`         | If the state of the sensor is `on` ("Problem"), the `cause` attribute may contain further information about the cause                      |
-| `lines`         | List of lines that can be reached using this elevator                                                                                      |
+| 属性            | 描述                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cabin_width`   | 电梯轿厢的宽度                                                                                                                              |
+| `cabin_length`  | 电梯轿厢的长度                                                                                                                              |
+| `door_width`    | 电梯门的宽度                                                                                                                                |
+| `elevator_type` | 电梯的类型                                                                                                                                  |
+| `button_type`   | 电梯按钮的类型，可以是以下之一：<br/><ul><li>`BRAILLE`</li><li>`ACUSTIC`</li><li>`COMBI`</li><li>`UNKNOWN`</li>                             |
+| `cause`         | 如果传感器状态为 `on`（"Problem"），则 `cause` 属性可能包含有关原因的更多信息                                                               |
+| `lines`         | 使用此电梯可以到达的线路列表                                                                                                                |
 
-## How to get the API credentials
+## 如何获取 API 凭据
 
-You have to apply for credentials via the HVV website. You can see their official guide [here](https://www.hvv.de/de/fahrplaene/abruf-fahrplaninfos/datenabruf) (the page is only available in German).
+你必须通过 HVV 网站申请凭据。你可以在[这里](https://www.hvv.de/de/fahrplaene/abruf-fahrplaninfos/datenabruf)查看他们的官方指南（该页面仅提供德语版本）。
 
-In your mail, tell them you are using your API credentials for use within Home Assistant. They will subsequently send your API credentials in a follow-up response.
-## Data
+在你的邮件中，告诉他们你将 API 凭据用于 Home Assistant。随后他们会在后续回复中发送你的 API 凭据。
+## 数据
 
-Data is provided by [HVV](https://www.hvv.de/).
+数据由 [HVV](https://www.hvv.de/) 提供。

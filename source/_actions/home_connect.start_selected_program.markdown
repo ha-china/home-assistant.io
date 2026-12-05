@@ -1,46 +1,46 @@
 ---
-title: "Start selected program"
+title: "启动已选程序"
 action: home_connect.start_selected_program
 domain: home_connect
-description: "Starts the program that is already selected on a Home Connect appliance."
+description: "启动 Home Connect 家电上已选择的程序。"
 related_actions:
   - home_connect.set_program_and_options
   - home_connect.change_setting
 ---
 
-Use this action to start the program that is already selected on a Home Connect appliance, for example to begin a cycle you set up earlier on the appliance itself. You can pass start-only options to apply them as the program begins. You can also use this action to update those start-only options on a program that is already active but waiting on a delayed start.
+使用此动作启动 Home Connect 家电上已选择的程序，例如开始您之前在设备本身上设置的洗涤程序。您可以传入仅限启动的选项，以便在程序开始时应用它们。您还可以使用此动作更新已激活但正在等待延迟启动的程序上的这些仅限启动的选项。
 
-If a program is currently running, the action starts that one again with your options. If nothing is running, it starts the program that is selected on the appliance.
+如果当前有程序正在运行，该动作会使用您的选项重新启动该程序。如果没有程序在运行，它会启动设备上已选择的程序。
 
 {% include actions/ui_header.md %}
 
-To start the selected program from an automation or a script:
+要从自动化或脚本中启动已选程序：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Home Connect: Start selected program**.
-6. Select the appliance you want to start.
-7. Optionally, set when the program should start or finish.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 从动作列表中搜索并选择 **Home Connect: 启动已选程序**。
+6. 选择您要启动的家电。
+7. 可选：设置程序应何时开始或结束。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device:
-  description: The Home Connect appliance whose selected program you want to start.
+  description: 您要启动其已选程序的 Home Connect 家电。
 Start in relative:
-  description: When the program should start, in seconds from now. For example, 9000 means in 2 hours and 30 minutes.
+  description: 程序应何时开始，以从现在起的秒数表示。例如，9000 表示 2 小时 30 分钟后。
   required: false
 Finish in relative:
-  description: When the program should end, in seconds from now. For example, 9000 means in 2 hours and 30 minutes.
+  description: 程序应何时结束，以从现在起的秒数表示。例如，9000 表示 2 小时 30 分钟后。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `home_connect.start_selected_program`. A basic example looks like this:
+在 YAML 中，此动作引用为 `home_connect.start_selected_program`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,44 +49,44 @@ action: |
     device_id: a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device ID of the Home Connect appliance whose selected program you want to start.
+  description: 您要启动其已选程序的 Home Connect 家电的设备 ID。
   required: true
   type: string
 b_s_h_common_option_start_in_relative:
-  description: When the program should start, in seconds from now. For example, 9000 means in 2 hours and 30 minutes.
+  description: 程序应何时开始，以从现在起的秒数表示。例如，9000 表示 2 小时 30 分钟后。
   required: false
   type: integer
 b_s_h_common_option_finish_in_relative:
-  description: When the program should end, in seconds from now. For example, 9000 means in 2 hours and 30 minutes.
+  description: 程序应何时结束，以从现在起的秒数表示。例如，9000 表示 2 小时 30 分钟后。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action only starts a program that is already selected. To choose a program first, use the [Set program and options](/actions/home_connect.set_program_and_options/) action.
-- The start and finish timing options are start-only. They are applied when the program begins, or when you update a program that is waiting on a delayed start.
+- 此动作只能启动已选择的程序。要首先选择程序，请使用 [设置程序和选项](/actions/home_connect.set_program_and_options/) 动作。
+- 开始和结束时间选项是仅限启动的选项。它们会在程序开始时应用，或者在您更新正在等待延迟启动的程序时应用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: start the selected program with a delayed finish
+### 自动化：启动已选程序并设置延迟结束
 
-Start whatever program is selected on your washer, set to finish in two hours so the laundry is ready when you get home.
+启动洗衣机上已选择的任何程序，并设置为两小时后结束，这样您到家时衣物就洗好了。
 
-- **Trigger**: State changed
-  - **Entity**: You person
-  - **To**: Away
-- **Action**: Home Connect: Start selected program
-  - **Finish in relative**: `7200` s
-  - **Device ID**: `a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6`
+- **触发器**：状态改变
+  - **实体**：You person
+  - **到**：Away
+- **动作**：Home Connect: 启动已选程序
+  - **Finish in relative**：`7200` 秒
+  - **设备 ID**：`a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

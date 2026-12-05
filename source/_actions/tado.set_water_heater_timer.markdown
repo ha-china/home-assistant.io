@@ -1,47 +1,47 @@
 ---
-title: "Set water heater timer"
+title: "设置热水器定时器"
 action: tado.set_water_heater_timer
 domain: tado
-description: "Turns on a Tado water heater for a set time."
+description: "将 Tado 热水器开启一段设定的时间。"
 related_actions:
   - tado.set_climate_timer
   - tado.set_climate_temperature_offset
   - tado.add_meter_reading
 ---
 
-The **Tado: Set water heater timer** action switches a Tado water heater on for a set time. This is the equivalent of a manual boost: the water heater runs for the period you choose and then returns to its schedule.
+**Tado: 设置热水器定时器** 动作会将 Tado 热水器开启一段设定的时间。这相当于一次手动增压：热水器会在你选择的时段内运行，然后恢复为原来的日程安排。
 
-You can optionally set the target temperature the water heater should reach during the boost.
+你可以选择性地设置热水器在增压期间应达到的目标温度。
 
 {% include actions/ui_header.md %}
 
-To set a water heater timer from an automation or a script:
+要从自动化或脚本中设置热水器定时器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Tado: Set water heater timer**.
-6. Under **Targets**, choose the water heater entities to control.
-7. Enter the **Time period**, and optionally a **Temperature**.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Tado: 设置热水器定时器**。
+6. 在 **目标** 下，选择要控制的热水器实体。
+7. 输入 **时间段**，以及可选的 **温度**。
+8. 选择 **保存**。
 
 {% include actions/targets.md domain="water_heater" %}
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Time period:
-  description: The length of time the boost should last, for example 01:30:00.
+  description: 增压应持续的时间长度，例如 01:30:00。
   required: true
 Temperature:
-  description: The target temperature to set the water heater to.
+  description: 要为热水器设置的目标温度。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `tado.set_water_heater_timer`. A basic example looks like this:
+在 YAML 中，请将此动作称为 `tado.set_water_heater_timer`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -52,18 +52,18 @@ action: |
     time_period: "01:30:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 time_period:
   description: >
-    The length of time the boost should last, for example 01:30:00.
+    增压应持续的时间长度，例如 01:30:00。
   required: true
   type: string
   default: "01:00:00"
 temperature:
   description: >
-    The target temperature to set the water heater to.
+    要为热水器设置的目标温度。
   required: false
   type: float
 {% endoptions_yaml %}

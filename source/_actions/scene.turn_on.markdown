@@ -1,42 +1,42 @@
 ---
-title: "Activate scene"
+title: "激活场景"
 action: scene.turn_on
 domain: scene
-description: "Activates a scene."
+description: "激活一个场景。"
 related_actions:
   - scene.apply
   - scene.create
   - scene.reload
 ---
 
-Use this action to activate a scene. A scene stores a set of states, such as which lights are on, how bright they are, and what color they have. Activating the scene puts all of those {% term entities %} back into the stored states in one step.
+使用此动作来激活一个场景。场景存储了一组状态，例如哪些灯是打开的、亮度如何以及是什么颜色。激活场景会将所有这些{% term entities %}一步恢复到存储的状态。
 
-There is no action to turn a scene off. A scene describes a moment you want to return to, not something that stays switched on. To go back, activate another scene or turn the entities off yourself.
+没有关闭场景的动作。场景描述的是你想要返回的一个时刻，而不是保持开启的东西。要返回，请激活另一个场景，或者自己关闭这些实体。
 
 {% include actions/ui_header.md %}
 
-To activate a scene from an automation or a script:
+要从自动化或脚本中激活场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the scene you want to activate.
-6. From the actions shown for that target, select **Activate scene**.
-7. _Optional_: set a **Transition** so the change happens gradually instead of instantly.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。它们在被其他东西调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择你想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择你想要激活的场景。
+6. 在该目标显示的动作中，选择 **Activate scene**。
+7. _可选_：设置一个 **Transition**，使变化逐渐发生而不是立即发生。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Transition:
-  description: How long, in seconds, the devices take to transition into the states defined in the scene.
+  description: 设备过渡到场景中定义的状态所需的时长（以秒为单位）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `scene.turn_on`. A basic example looks like this:
+在 YAML 中，此动作称为 `scene.turn_on`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -45,9 +45,9 @@ action: |
     entity_id: scene.romantic
 {% endexample %}
 
-This activates the `scene.romantic` scene.
+这会激活 `scene.romantic` 场景。
 
-To ease into the scene instead of switching instantly, add a transition:
+要让场景逐渐进入而不是立即切换，请添加一个过渡：
 
 {% example %}
 action: |
@@ -58,37 +58,37 @@ action: |
     transition: 2.5
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 transition:
-  description: How long, in seconds, the devices take to transition into the states defined in the scene.
+  description: 设备过渡到场景中定义的状态所需的时长（以秒为单位）。
   required: false
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- Transitions are only supported by lights, and the lights themselves must support them too. The scene doesn't have to consist only of lights to use a transition.
-- The scene state shows the time it was last activated. That makes it easy to check in the UI whether a scene ran.
-- To apply a set of states without creating a scene first, use [Apply scene](/actions/scene.apply/).
+- 只有灯支持过渡，而且灯本身也必须支持过渡。使用过渡时，场景不必只包含灯。
+- 场景状态会显示它上次被激活的时间。这样就可以在 UI 中轻松检查某个场景是否运行过。
+- 要应用一组状态而不先创建场景，请使用[应用场景（Apply scene）](/actions/scene.apply/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: activate a scene when someone comes home
+### 自动化：当有人回家时激活场景
 
-Set the living room to a welcoming look as soon as someone arrives.
+一旦有人到达，立即将客厅设置为温馨的样子。
 
-- **Trigger**: Zone entered
-  - **Target**: Paulus
-  - **Zone**: Home
-- **Action**: Activate scene
-  - **Target**: Romantic
-  - **Transition**: 2.5
+- **触发器**：进入地理位置区域（Zone entered）
+  - **目标**：Paulus
+  - **地理位置区域**：Home
+- **动作**：激活场景
+  - **目标**：Romantic
+  - **过渡**：2.5
 
 {% details "Show example YAML" %}
 

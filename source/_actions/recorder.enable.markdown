@@ -1,8 +1,8 @@
 ---
-title: "Enable Recorder"
+title: "启用 Recorder"
 action: recorder.enable
 domain: recorder
-description: "Resumes recording events and state changes to the database."
+description: "恢复将事件和状态变化记录到数据库。"
 related_actions:
   - recorder.disable
   - recorder.purge
@@ -10,42 +10,42 @@ related_actions:
   - recorder.get_statistics
 ---
 
-Use this action to resume saving events and state changes to the database after you stopped it with the [Disable Recorder](/actions/recorder.disable/) action. This is handy when a temporary period of not recording is over and you want your history to pick up again.
+使用此动作可以在您通过[禁用 Recorder](/actions/recorder.disable/)动作停止记录后，恢复将事件和状态变化保存到数据库。当临时的不记录期结束，您希望历史记录重新开始时，此功能非常实用。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To enable the recorder from an automation or a script:
+要从自动化或脚本中启用 recorder：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Recorder: Enable Recorder**.
-6. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 从动作列表中，搜索并选择 **Recorder: Enable Recorder**。
+6. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此动作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `recorder.enable`. A basic example looks like this:
+在 YAML 中，此动作写作 `recorder.enable`。一个基本示例如下：
 
 {% example %}
 action: |
   action: recorder.enable
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此动作没有任何选项。
 
-## Good to know
+## 了解更多
 
-- This action is the opposite of the [Disable Recorder](/actions/recorder.disable/) action. It only has an effect if recording was disabled earlier.
-- Events and state changes that happened while the recorder was disabled are not recovered. Only new activity is recorded from this point on.
+- 此动作与[禁用 Recorder](/actions/recorder.disable/)动作相反。只有在此前已禁用记录的情况下才会生效。
+- 在 recorder 被禁用期间发生的事件和状态变化不会被恢复。从此时起，只会记录新的活动。
 
 {% include actions/stuck.md %}
 

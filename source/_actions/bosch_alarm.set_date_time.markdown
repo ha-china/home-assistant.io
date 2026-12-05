@@ -1,42 +1,42 @@
 ---
-title: "Set date & time"
+title: "设置日期和时间"
 action: bosch_alarm.set_date_time
 domain: bosch_alarm
-description: "Sets the date and time on a Bosch alarm panel."
+description: "在 Bosch 报警主机上设置日期和时间。"
 ---
 
-Use this action to set the date and time on your Bosch alarm panel. When you do not provide a date and time, the current date and time of your Home Assistant instance are used.
+使用此动作在您的 Bosch 报警主机上设置日期和时间。当您不提供日期和时间时，将使用您 Home Assistant 实例当前的日期和时间。
 
-This is handy to keep the clock on your panel in sync, for example with an automation that updates it after a power outage or on a regular schedule.
+这非常方便，可以让主机上的时钟保持同步，例如通过自动化在停电后或按固定计划更新它。
 
 {% include actions/ui_header.md %}
 
-To set the panel date and time from an automation or a script:
+要从自动化或脚本中设置主机的日期和时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Bosch Alarm: Set date & time**.
-6. Select the **Config entry** of the panel to update. Optionally, set the **Date & time** you want.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在别处调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Bosch Alarm: Set date & time**。
+6. 选择要更新的主机的 **配置条目**。可选地，设置您想要的 **日期和时间**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，您不会被提示选择区域、设备、实体或标签。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Bosch alarm panel to update.
+  description: 要更新的 Bosch 报警主机。
   required: true
 Date & time:
-  description: The date and time to set. When not provided, the current date and time are used.
+  description: 要设置的日期和时间。未提供时，使用当前的日期和时间。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `bosch_alarm.set_date_time`. A basic example looks like this:
+在 YAML 中，将此动作引用为 `bosch_alarm.set_date_time`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,42 +46,42 @@ action: |
     datetime: "2025-05-01T12:00:00"
 {% endexample %}
 
-This sets the date and time on the selected panel to the given value.
+这会将所选主机的日期和时间设置为给定的值。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Bosch alarm panel to update.
+    要更新的 Bosch 报警主机。
   required: true
   type: string
 datetime:
   description: >
-    The date and time to set. The time zone of your Home Assistant instance
-    is assumed. When not provided, the current date and time are used.
+    要设置的日期和时间。假定使用您 Home Assistant 实例的时区。
+    未提供时，使用当前的日期和时间。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 须知
 
-- When you do not provide a date and time, the current date and time of your Home Assistant instance are used.
-- The time zone of your Home Assistant instance is assumed for the value you provide.
+- 当您不提供日期和时间时，将使用您 Home Assistant 实例当前的日期和时间。
+- 对于您提供的值，假定使用您 Home Assistant 实例的时区。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: keep the panel clock in sync
+### 自动化：保持主机时钟同步
 
-Bosch alarm panels can drift over time. This automation re-syncs the panel clock to your Home Assistant time every night, so the panel always shows the correct date and time. Because no date and time are provided, the current Home Assistant time is used.
+Bosch 报警主机可能会随时间漂移。此自动化每晚将主机时钟重新同步到您的 Home Assistant 时间，因此主机始终显示正确的日期和时间。由于未提供日期和时间，因此使用当前的 Home Assistant 时间。
 
-- **Trigger**: Time
-  - **At time**: `04:00`
-- **Action**: Bosch Alarm: Set date & time
+- **触发器**：时间
+  - **在时间**：`04:00`
+- **动作**：Bosch Alarm: Set date & time
 
-{% details "YAML example for syncing the panel clock every night" %}
+{% details "每晚同步主机时钟的 YAML 示例" %}
 
 {% example %}
 automation: |

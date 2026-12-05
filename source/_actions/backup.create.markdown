@@ -1,64 +1,64 @@
 ---
-title: "Create backup"
+title: "创建备份"
 action: backup.create
 domain: backup
-description: "Creates a basic local backup of your Home Assistant instance."
+description: "为您的 Home Assistant 实例创建一个基本的本地备份。"
 related_actions:
   - backup.create_automatic
 ---
 
-Use this action to create a quick local backup of your Home Assistant instance. It always includes your Home Assistant configuration and the database, and saves the backup to local storage.
+使用此操作可以为您的 Home Assistant 实例快速创建一个本地备份。它始终包含您的 Home Assistant 配置和数据库，并将备份保存到本地存储。
 
-This action is meant for simple, no-setup backups. If you want control over what goes into the backup, where it is stored, or whether it is protected with a password, configure [automatic backups](/common-tasks/general/backups/#setting-up-an-automatic-backup-process) and use the [Create automatic backup](/actions/backup.create_automatic/) action instead.
+此操作适用于简单的、无需设置的备份。如果您想控制备份的内容、存储位置，或者是否使用密码保护，请配置[自动备份](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)，并改用[创建自动备份](/actions/backup.create_automatic/)操作。
 
-This action is only available on [core and container installations](/installation/#about-installation-types). On Home Assistant Operating System and supervised installations, use [Create automatic backup](/actions/backup.create_automatic/).
+此操作仅在[核心（core）和容器（container）安装方式](/installation/#about-installation-types)上可用。在 Home Assistant Operating System 和 supervised 安装方式上，请使用[创建自动备份](/actions/backup.create_automatic/)。
 
 {% include actions/ui_header.md %}
 
-To create a backup from an automation or a script:
+要通过自动化或脚本创建备份：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Backup: Create backup**.
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Backup: Create backup**。
+6. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options.
+此操作没有任何选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `backup.create`. It takes no options:
+在 YAML 中，此操作引用为 `backup.create`。它不接受任何选项：
 
 {% example %}
 action: |
   action: backup.create
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options.
+此操作没有任何选项。
 
-## Good to know
+## 了解更多
 
-- The backup always includes your Home Assistant configuration and the database. It does not include add-ons or extra folders, and it is not protected with a password.
-- The backup is saved to local storage only. It is not uploaded anywhere.
-- Only administrators can run this action.
-- The backup runs in the background. The action returns right away, before the backup finishes.
+- 备份始终包含您的 Home Assistant 配置和数据库。它不包含加载项（add-on）或额外文件夹，也不会使用密码保护。
+- 备份仅保存到本地存储，不会上传到任何地方。
+- 只有管理员才能运行此操作。
+- 备份在后台运行。此操作会立即返回，而不会等待备份完成。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: a local backup on demand
+### 自动化：按需创建本地备份
 
-Add a button to your dashboard that creates a local backup whenever you select it, for example just before you try out a configuration change.
+在您的仪表盘中添加一个按钮，每当您选择它时就创建一个本地备份，例如在您尝试更改配置之前。
 
-- **Trigger**: State changed
-  - **Entity**: Create backup helper
-- **Action**: Backup: Create backup
+- **触发器**：状态改变
+  - **实体**：Create backup 辅助元素
+- **动作**：Backup: Create backup
 
 {% details "Show example YAML" %}
 
@@ -74,12 +74,12 @@ automation: |
 
 {% enddetails %}
 
-### Automation: a local backup every night
+### 自动化：每晚创建本地备份
 
-Keep a recent local copy by creating a backup at the same time every night.
+通过每晚在同一时间创建备份，保留一份较新的本地副本。
 
-- **Trigger**: Time: 03:00
-- **Action**: Backup: Create backup
+- **触发器**：时间：03:00
+- **动作**：Backup: Create backup
 
 {% details "Show example YAML" %}
 

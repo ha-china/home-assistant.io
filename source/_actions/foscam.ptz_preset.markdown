@@ -1,38 +1,38 @@
 ---
-title: "PTZ preset"
+title: "PTZ 预置位"
 action: foscam.ptz_preset
 domain: foscam
-description: "Moves a Foscam camera to a saved preset position."
+description: "将 Foscam 摄像头移动到已保存的预置位。"
 related_actions:
   - foscam.ptz
 ---
 
-Use this action to move a Foscam camera to a saved preset position from an automation or a script. This action is available for cameras that support pan, tilt, and zoom (PTZ) presets.
+使用此动作可从自动化或脚本中将 Foscam 摄像头移动到已保存的预置位。此动作适用于支持平移、倾斜和变焦（PTZ）预置位的摄像头。
 
 {% include actions/ui_header.md %}
 
-To move a camera to a preset from an automation or a script:
+要从自动化或脚本中将摄像头移动到预置位：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Foscam camera you want to move.
-6. From the actions shown for that target, under **Foscam**, select **PTZ preset**.
-7. Set the **Preset name** to move to.
-8. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标**（参见 [目标](#targets)）下，选择你要移动的 Foscam 摄像头。
+6. 从该目标显示的动作中，在 **Foscam** 下选择 **PTZ 预置位**。
+7. 设置要移动到的 **预置位名称**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
-Preset name:
-  description: The name of the preset to move to. Presets can be created in the official Foscam apps.
+预置位名称：
+  description: 要移动到的预置位名称。预置位可在官方 Foscam 应用中创建。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `foscam.ptz_preset`. A basic example looks like this:
+在 YAML 中，将此动作称为 `foscam.ptz_preset`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -43,23 +43,23 @@ action: |
     preset_name: "TopMost"
 {% endexample %}
 
-This moves the camera to the `TopMost` preset.
+这会将摄像头移动到 `TopMost` 预置位。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 preset_name:
-  description: The name of the preset to move to. Presets can be created in the official Foscam apps.
+  description: 要移动到的预置位名称。预置位可在官方 Foscam 应用中创建。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 须知
 
-- This action only works with Foscam cameras that support pan, tilt, and zoom (PTZ) presets.
-- Create presets in the official Foscam apps before using this action.
+- 此动作仅适用于支持平移、倾斜和变焦（PTZ）预置位的 Foscam 摄像头。
+- 使用此动作前，请先在官方 Foscam 应用中创建预置位。
 
 {% include actions/try_it.md %}
 

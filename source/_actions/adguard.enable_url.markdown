@@ -1,8 +1,8 @@
 ---
-title: "Enable URL"
+title: "启用 URL"
 action: adguard.enable_url
 domain: adguard
-description: "Enables a filter subscription in AdGuard Home."
+description: "启用 AdGuard Home 中的过滤订阅。"
 related_actions:
   - adguard.disable_url
   - adguard.add_url
@@ -11,35 +11,35 @@ related_actions:
   - adguard.pause_protection
 ---
 
-The **AdGuard Home: Enable URL** action switches on a filter subscription that was previously turned off. AdGuard Home starts blocking the domains on that list again, without you having to add the list from scratch.
+**AdGuard Home: Enable URL** 动作会开启一个之前被关闭的过滤订阅。AdGuard Home 将重新开始拦截该列表中的域名，而无需您从头重新添加列表。
 
-This pairs nicely with [Disable URL](/actions/adguard.disable_url/) to turn a blocklist on and off on a schedule, for example a stricter list that switches on during homework time or at bedtime.
+这与[禁用 URL](/actions/adguard.disable_url/) 搭配使用效果很好，可以按计划开启和关闭拦截列表，例如在写作业时间或就寝时间开启更严格的列表。
 
 {% include actions/ui_header.md %}
 
-To enable a filter subscription from an automation or a script:
+要从自动化或脚本中启用过滤订阅：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **AdGuard Home: Enable URL**.
-6. Enter the **URL** of the filter list you want to enable.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **AdGuard Home: Enable URL**。
+6. 输入要启用的过滤列表的 **URL**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 URL:
-  description: The filter subscription URL to enable.
+  description: 要启用的过滤订阅 URL。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `adguard.enable_url`. A basic example looks like this:
+在 YAML 中，此动作写作 `adguard.enable_url`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,35 +48,35 @@ action: |
     url: "https://www.example.com/filter/1.txt"
 {% endexample %}
 
-This switches the matching filter subscription back on.
+这会重新开启匹配的过滤订阅。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 url:
   description: >
-    The filter subscription URL to enable.
+    要启用的过滤订阅 URL。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- The list must already be added to AdGuard Home. To bring a brand-new list online, use [Add URL](/actions/adguard.add_url/) instead.
-- To apply the rules right away instead of waiting for the next scheduled update, follow this action with [Refresh](/actions/adguard.refresh/).
+- 该列表必须已经添加到 AdGuard Home 中。要让全新的列表上线，请改用[添加 URL](/actions/adguard.add_url/)。
+- 要立即应用规则而不是等待下一次计划更新，请在此动作之后执行[刷新](/actions/adguard.refresh/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: enable a stricter blocklist at bedtime
+### 自动化：在就寝时间启用更严格的拦截列表
 
-Switch on a stricter blocklist for the kids' devices every evening, and refresh AdGuard Home so it applies straight away.
+每天晚上为孩子们的设备开启更严格的拦截列表，并刷新 AdGuard Home 使其立即生效。
 
-- **Trigger**: Time, 20:00
-- **Action**: AdGuard Home: Enable URL, followed by AdGuard Home: Refresh
+- **触发器**：时间，20:00
+- **动作**：AdGuard Home: Enable URL，随后执行 AdGuard Home: Refresh
 
-{% details "YAML example for enabling a blocklist at bedtime" %}
+{% details "在就寝时间启用拦截列表的 YAML 示例" %}
 
 {% example %}
 automation: |

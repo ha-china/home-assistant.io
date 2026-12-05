@@ -1,48 +1,48 @@
 ---
-title: Prune build cache
+title: 清理构建缓存
 action: portainer.prune_build_cache
 domain: portainer
-description: "Removes the Docker build cache from a Portainer endpoint."
+description: "从 Portainer 端点中移除 Docker 构建缓存。"
 related_actions:
   - portainer.prune_images
 ---
 
-The **Prune build cache** action removes the Docker build cache from a Portainer endpoint to free up disk space. By default, all unused build cache is removed. You can limit the cleanup to dangling build cache, or to build cache that has not been used for a certain time.
+**清理构建缓存**动作会从 Portainer 端点中移除 Docker 构建缓存，以释放磁盘空间。默认情况下，所有未使用的构建缓存都会被移除。您可以将清理范围限制为悬空构建缓存，或限制为一定时间内未使用的构建缓存。
 
-Only administrators can use this action.
+只有管理员才能使用此动作。
 
 {% include actions/ui_header.md %}
 
-To prune the build cache from an automation or a script:
+要在自动化或脚本中清理构建缓存：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Portainer: Prune build cache**.
-6. Select the **Endpoint** to prune the build cache on.
-7. Optionally, turn off **All** to only prune dangling build cache, and set how long the build cache must have been unused.
-8. Select **Save**.
+1. 进入 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Portainer: Prune build cache**。
+6. 选择要清理构建缓存的**端点**。
+7. 可选：关闭**全部**以仅清理悬空构建缓存，并设置构建缓存必须未使用的时长。
+8. 选择**保存**。
 
-This action does not support targets. In the UI, you select the endpoint through the **Endpoint** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您通过**端点**字段选择端点，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Endpoint:
-  description: The endpoint to prune the build cache on.
+  description: 要清理构建缓存的端点。
   required: true
 All:
-  description: Prune all unused build cache. Turn this off to only prune dangling build cache. Turned on by default.
+  description: 清理所有未使用的构建缓存。关闭此项以仅清理悬空构建缓存。默认开启。
   required: false
 Until:
-  description: Only prune build cache that has not been used for at least this time duration. Build cache that was never used is always pruned. If not provided, build cache of any age is pruned.
+  description: 仅清理至少在此时间长度内未使用的构建缓存。从未使用过的构建缓存总是会被清理。如果未提供，则清理任何时间的构建缓存。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `portainer.prune_build_cache`:
+在 YAML 中，此动作引用为 `portainer.prune_build_cache`：
 
 {% example %}
 action: |
@@ -54,20 +54,20 @@ action: |
       hours: 24
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The ID of the endpoint device to prune the build cache on.
+  description: 要清理构建缓存的端点设备的 ID。
   required: true
   type: string
 all:
-  description: If true (default), prune all unused build cache. If false, only prune dangling build cache.
+  description: 如果为 true（默认），清理所有未使用的构建缓存。如果为 false，仅清理悬空构建缓存。
   required: false
   default: true
   type: boolean
 until:
-  description: "Only prune build cache that has not been used for at least this time duration, such as `hours: 24`. Build cache that was never used is always pruned. If not provided, build cache of any age is pruned."
+  description: "仅清理至少在此时间长度内未使用的构建缓存，例如 `hours: 24`。从未使用过的构建缓存总是会被清理。如果未提供，则清理任何时间的构建缓存。"
   required: false
   type: map
 {% endoptions_yaml %}
@@ -76,12 +76,12 @@ until:
 
 {% include actions/more_examples.md %}
 
-### Automation: clean up the build cache every week
+### 自动化：每周清理构建缓存
 
-This automation prunes build cache that has not been used for a week, so images you build regularly still build quickly.
+此自动化会清理一周内未使用的构建缓存，这样您定期构建的镜像仍能快速构建。
 
-- **Trigger**: A scheduled time
-- **Action**: Portainer: Prune build cache
+- **触发器**：计划时间
+- **动作**：Portainer: Prune build cache
 
 {% details "YAML example for weekly build cache cleanup" %}
 

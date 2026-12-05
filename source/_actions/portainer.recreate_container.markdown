@@ -1,50 +1,50 @@
 ---
-title: Recreate container
+title: 重新创建容器
 action: portainer.recreate_container
 domain: portainer
-description: "Recreates a container on a Portainer endpoint."
+description: "在 Portainer 端点上重新创建一个容器。"
 related_actions:
   - portainer.prune_images
 ---
 
-The **Portainer: Recreate container** action recreates a container on a Portainer endpoint. This is more disruptive than a restart, because the container is stopped, removed, and then created again with the same configuration. You can optionally pull the image first to update the container to the latest version.
+**Portainer: 重新创建容器**动作会在 Portainer 端点上重新创建一个容器。这比重启更具破坏性，因为容器会被停止、移除，然后使用相同的配置重新创建。您可以选择先拉取镜像，以将容器更新到最新版本。
 
 {% caution %}
-Recreating a container stops it, removes it, and creates it again. Any data that is not stored in a volume or bind mount is lost. Use this action with care.
+重新创建容器会停止它、移除它，然后重新创建它。任何未存储在卷（volume）或绑定挂载（bind mount）中的数据都将丢失。请谨慎使用此动作。
 {% endcaution %}
 
 {% include actions/ui_header.md %}
 
-To recreate a container from an automation or a script:
+要从自动化或脚本中重新创建容器：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Portainer: Recreate container**.
-6. Select the **Container** to recreate.
-7. Optionally, set a timeout and whether to pull the image first.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 如果您正在设置新的自动化，请在**当…时**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Portainer: 重新创建容器**。
+6. 选择要重新创建的**容器**。
+7. 可选：设置超时时间，以及是否先拉取镜像。
+8. 选择**保存**。
 
-This action does not support targets. In the UI, you select the container through the **Container** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您通过**容器**字段选择容器，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Container:
-  description: The container to recreate.
+  description: 要重新创建的容器。
   required: true
 Timeout:
-  description: The time to wait for the container to stop before killing it. If not provided, a default of 5 minutes is used.
+  description: 在强制终止容器之前等待其停止的时间。如果未提供，将使用默认值 5 分钟。
   required: false
 Pull image:
-  description: Pull the image before recreating the container. This can be used to update the container to the latest version of the image.
+  description: 在重新创建容器之前拉取镜像。这可用于将容器更新到镜像的最新版本。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `portainer.recreate_container`:
+在 YAML 中，此动作写作 `portainer.recreate_container`：
 
 {% example %}
 action: |
@@ -54,19 +54,19 @@ action: |
     pull_image: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 container_device_id:
-  description: The ID of the container device to recreate.
+  description: 要重新创建的容器设备的 ID。
   required: true
   type: string
 timeout:
-  description: "The time to wait for the container to stop before killing it, such as `minutes: 5`. If not provided, a default of 5 minutes is used."
+  description: "在强制终止容器之前等待其停止的时间，例如 `minutes: 5`。如果未提供，将使用默认值 5 分钟。"
   required: false
   type: map
 pull_image:
-  description: Whether to pull the image before recreating the container. This can be used to update the container to the latest version of the image.
+  description: 是否在重新创建容器之前拉取镜像。这可用于将容器更新到镜像的最新版本。
   required: false
   default: false
   type: boolean
@@ -76,13 +76,13 @@ pull_image:
 
 {% include actions/more_examples.md %}
 
-### Automation: update a container to the latest image
+### 自动化：将容器更新到最新镜像
 
-This automation recreates a container and pulls the latest image first, so the running container picks up a new release.
+此自动化会重新创建一个容器并先拉取最新镜像，使正在运行的容器获取新版本。
 
-- **Trigger**: Time
-  - **At time**: `04:30`
-- **Action**: Portainer: Recreate container
+- **触发器**：时间
+  - **在时间**：`04:30`
+- **动作**：Portainer: 重新创建容器
 
 {% details "YAML example for updating a container to the latest image" %}
 

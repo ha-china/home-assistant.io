@@ -1,0 +1,2 @@
+source/_integrations/denon_rs232.markdown
+source/_integrations/fully_kiosk.markdown

@@ -1,31 +1,31 @@
 ---
-title: "Press button"
+title: "按下按钮"
 action: button.press
 domain: button
-description: "Presses a button entity."
+description: "按下按钮实体。"
 ---
 
-Use this action when an integration exposes a button entity and you want an automation to press it for you. This is useful for tasks like restarting a device, starting an update, or running another one-time device action.
+当某个集成提供按钮实体，并且你希望自动化替你按下它时，请使用此动作。这适用于重启设备、启动更新或执行其他一次性设备操作等任务。
 
 {% include actions/ui_header.md %}
 
-To press a button from an automation or a script:
+要从自动化或脚本中按下按钮：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity you want to control.
-6. From the actions shown for that target, select **Press button**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果要设置新自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择要控制的对象。在 **按目标**（参见[目标](#targets)）下，选择要控制的区域、楼层、设备、标签或实体。
+6. 从该目标显示的动作中，选择 **按下按钮**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `button.press`. A basic example looks like this:
+在 YAML 中，将此动作称为 `button.press`。基本示例如下：
 
 {% example %}
 action: |
@@ -34,36 +34,36 @@ action: |
     entity_id: button.router_restart
 {% endexample %}
 
-This presses `button.router_restart`.
+这会按下 `button.router_restart`。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此动作除目标外没有其他 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 注意事项
 
-- This action only works with button entities.
-- If the button entity is `unavailable`, the action cannot run until the entity is available again.
-- Button actions do not take extra fields. You only need to select the target.
+- 此动作仅适用于按钮实体。
+- 如果按钮实体为 `unavailable`，则在实体再次可用之前，该动作无法运行。
+- 按钮动作不接受额外字段。你只需选择目标。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: restart a router when the internet is down
+### 自动化：互联网断开时重启路由器
 
-Use this automation to press a restart button after the internet connection has been down for a while.
+使用此自动化在互联网连接中断一段时间后按下重启按钮。
 
-- **Trigger**: State changed
-  - **Entity**: Internet connection sensor
-  - **To**: Off
-  - **For at least**: `00:10:00`
-- **Action**: Press button
-  - **Target**: Router restart button
+- **触发器**：状态变化
+  - **实体**：互联网连接传感器
+  - **变为**：关闭
+  - **持续时间至少**：`00:10:00`
+- **动作**：按下按钮
+  - **目标**：路由器重启按钮
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |
@@ -81,18 +81,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: run a firmware update overnight
+### 自动化：在夜间运行固件更新
 
-Use this automation when a device exposes an update button and you want to run it at a quiet time.
+当设备提供更新按钮，并且你希望在安静时段运行它时，请使用此自动化。
 
-- **Trigger**: Time: 03:00
-- **Condition**: State
-  - **Entity**: Garden controller firmware update
-  - **State**: On
-- **Action**: Press button
-  - **Target**: Garden controller update button
+- **触发器**：时间：03:00
+- **条件**：状态
+  - **实体**：花园控制器固件更新
+  - **状态**：开启
+- **动作**：按下按钮
+  - **目标**：花园控制器更新按钮
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

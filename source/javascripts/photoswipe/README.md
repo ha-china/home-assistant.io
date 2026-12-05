@@ -1,16 +1,14 @@
-PhotoSwipe 5.4.4 is vendored from the `photoswipe` npm package.
+PhotoSwipe 5.4.4 是从 `photoswipe` npm 包引入的。
 
-Files used by the website:
+网站使用的文件：
 
 - `source/javascripts/photoswipe/photoswipe-lightbox.esm.min.js`
 - `source/javascripts/photoswipe/photoswipe.esm.min.js`
 - `source/stylesheets/photoswipe/photoswipe.css`
 
-PhotoSwipe is licensed under the MIT license. See `LICENSE` in this directory
-and `source/stylesheets/photoswipe/LICENSE` for the stylesheet copy.
+PhotoSwipe 采用 MIT 许可证授权。请参阅本目录中的 `LICENSE` 以及 `source/stylesheets/photoswipe/LICENSE` 中的样式表副本。
 
-To update PhotoSwipe to a newer reviewed version, replace `5.4.4` with the
-target version and run:
+要将 PhotoSwipe 更新到较新的已审核版本，请将 `5.4.4` 替换为目标版本并运行：
 
 ```bash
 VERSION=5.4.4
@@ -28,5 +26,4 @@ cp ${TMP_DIR}/package/LICENSE source/javascripts/photoswipe/LICENSE
 cp ${TMP_DIR}/package/LICENSE source/stylesheets/photoswipe/LICENSE
 ```
 
-After updating the files, update `lightboxVersion` in
-`source/javascripts/image-lightbox.js`.
+更新文件后，请更新 `source/javascripts/image-lightbox.js` 中的 `lightboxVersion`。

@@ -1,38 +1,38 @@
 ---
-title: "Set input number value"
+title: "设置输入数字的值"
 action: input_number.set_value
 domain: input_number
-description: "Sets the value of an input number."
+description: "设置输入数字的值。"
 related_actions:
   - input_number.increment
   - input_number.decrement
 ---
 
-Use this action to set one or more input numbers to a specific value. An input number is a helper you can use in automations and scripts to store and control a numeric value, shown as a slider or a numeric input box.
+使用此动作将一个或多个输入数字设置为特定值。输入数字（input number）是一种辅助元素（helper），您可以在自动化和脚本中使用它来存储和控制数值，以滑块或数字输入框的形式显示。
 
 {% include actions/ui_header.md %}
 
-To set an input number value from an automation or a script:
+要从自动化或脚本中设置输入数字的值：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the input number you want to set.
-6. From the actions shown for that target, under **Input number**, select **Set input number value**.
-7. Enter the **Value** you want to set.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要设置的输入数字。
+6. 在该目标显示的动作中，在 **Input number** 下，选择 **Set input number value**。
+7. 输入您想要设置的 **Value**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Value:
-  description: The target value to set.
+  description: 要设置的目标值。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `input_number.set_value`. A basic example looks like this:
+在 YAML 中，此动作称为 `input_number.set_value`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,23 +43,23 @@ action: |
     value: 21
 {% endexample %}
 
-This sets the `input_number.target_temperature` helper to `21`.
+这会将 `input_number.target_temperature` 辅助元素设置为 `21`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 value:
-  description: The target value to set.
+  description: 要设置的目标值。
   required: true
   type: float
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The value must be within the `min` and `max` range you configured for the input number, and it follows the configured `step`.
-- If the input number has a device class, enter the value in the unit the state is shown in. Home Assistant converts it to the helper's own unit. For more information, see [Unit conversion](/integrations/input_number/#unit-conversion).
+- 该值必须位于您为输入数字配置的 `min` 和 `max` 范围内，并且遵循配置的 `step`。
+- 如果输入数字具有设备类别（device class），请以状态显示的单位输入该值。Home Assistant 会将其转换为辅助元素自身的单位。更多信息，请参见[单位转换](/integrations/input_number/#unit-conversion)。
 
 {% include actions/try_it.md %}
 

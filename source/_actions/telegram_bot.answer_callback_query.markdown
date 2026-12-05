@@ -1,44 +1,44 @@
 ---
-title: "Answer callback query"
+title: "应答回调查询"
 action: telegram_bot.answer_callback_query
 domain: telegram_bot
-description: "Responds to a button press on a Telegram inline keyboard."
+description: "应答在 Telegram 内联键盘上按下按钮的操作。"
 ---
 
-Use this action to respond when someone presses a button on an inline keyboard. The response shows as a short notification at the top of the chat, or as a pop-up alert. Telegram includes the callback query ID in the `telegram_callback` event, so you usually answer from an automation triggered by that event.
+当有人按下内联键盘上的按钮时，使用此动作进行应答。应答会以聊天顶部的简短通知或弹出式提醒的形式显示。Telegram 会在 `telegram_callback` 事件中包含回调查询 ID，因此你通常由该事件触发的自动化来应答。
 
 {% include actions/ui_header.md %}
 
-To answer a callback query from an automation or a script:
+要从自动化或脚本应答回调查询：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Telegram bot: Answer callback query**.
-6. Enter the **Message** and the **Callback query ID** and, optionally, other options.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新的自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他内容调用时运行。
+4. 在 **则执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Telegram bot: Answer callback query**。
+6. 输入 **消息** 和 **回调查询 ID**，以及可选的其他选项。
+7. 选择 **保存**。
 
-If you have more than one Telegram bot, set the **Config entry ID** to choose which bot answers. With a single bot, you can leave it empty.
+如果你有多个 Telegram 机器人，请设置 **配置条目 ID** 来选择由哪个机器人应答。只有一个机器人时，可以留空。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Message:
-  description: "The text to show to the person who pressed the button."
+  description: "要向按下按钮的人显示的文本。"
   required: true
 Callback query ID:
-  description: "The ID of the callback query to answer. It comes from the telegram_callback event."
+  description: "要应答的回调查询的 ID。它来自 telegram_callback 事件。"
   required: true
 Show alert:
-  description: "Show the message as a pop-up alert instead of a brief notification."
+  description: "将消息显示为弹出式提醒，而不是简短通知。"
 Config entry ID:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果有多个机器人，则为必填项。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `telegram_bot.answer_callback_query`:
+在 YAML 中，将此动作称为 `telegram_bot.answer_callback_query`：
 
 {% example %}
 action: |
@@ -48,24 +48,24 @@ action: |
     callback_query_id: "{{ trigger.event.data.id }}"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 message:
-  description: "The text to show to the person who pressed the button."
+  description: "要向按下按钮的人显示的文本。"
   required: true
   type: string
 callback_query_id:
-  description: "The ID of the callback query to answer. It comes from the telegram_callback event."
+  description: "要应答的回调查询的 ID。它来自 telegram_callback 事件。"
   required: true
   type: integer
 show_alert:
-  description: "Show the message as a pop-up alert instead of a brief notification."
+  description: "将消息显示为弹出式提醒，而不是简短通知。"
   required: false
   type: boolean
   default: false
 config_entry_id:
-  description: "The Telegram bot to use. Required if you have more than one bot."
+  description: "要使用的 Telegram 机器人。如果有多个机器人，则为必填项。"
   required: false
   type: string
 {% endoptions_yaml %}

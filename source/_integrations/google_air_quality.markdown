@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate Google Air Quality into Home Assistant.
+description: 将 Google Air Quality 集成到 Home Assistant 的说明。
 ha_release: 2025.12
 ha_domain: google_air_quality
 ---
 
-The **Google Air Quality** {% term integration %} provides Air quality data through the Google Air Quality API.
+**Google Air Quality** {% term integration %} 通过 Google Air Quality API 提供空气质量数据。
 
-## Prerequisites
+## 前提条件
 
-You need an API key. Follow the instructions [in the Google developer documentation](https://developers.google.com/maps/documentation/air-quality/get-api-key) for creating an API key.
-Additionally, you have to create a *Billing Account*. At the time of writing this documentation, Google allows 10,000 API calls per month for free.
+您需要一个 API 密钥。请按照[Google 开发者文档](https://developers.google.com/maps/documentation/air-quality/get-api-key)中的说明创建 API 密钥。
+此外，您还必须创建一个*结算账号*。在撰写本文档时，Google 每月允许免费调用 10,000 次 API。
 
 {% important %}
-This integration polls every 60 minutes. Here is an overview about how many API calls are performed per month in dependence of the amount of coordinates:
+此集成每 60 分钟轮询一次。以下是根据坐标数量每月执行的 API 调用次数概览：
 
-Coordinates | API calls per month
+坐标 | 每月 API 调用次数
 ----------- | -------------------
 1           | 800
 2           | 1,600
@@ -24,100 +24,100 @@ Coordinates | API calls per month
 10          | 8,000
 12          | 9,600
 
-Consider each restart of Home Assistant is an additional API call, per coordinate/entry.
+请注意，每次重启 Home Assistant 都会对每个坐标/条目产生一次额外的 API 调用。
 
-You can set up a [budget](https://cloud.google.com/billing/docs/how-to/budgets) for your billing account. This does not limit your costs, but you can get an alert when you reach the budget.
-You may want to set up [disable billing with notifications](https://cloud.google.com/billing/docs/how-to/disable-billing-with-notifications). This can still produce costs between incurring costs and receiving budget notifications.
+您可以为结算账号设置[预算](https://cloud.google.com/billing/docs/how-to/budgets)。这不会限制您的费用，但当达到预算时您可以收到提醒。
+您可能还想设置[通过通知停用结算](https://cloud.google.com/billing/docs/how-to/disable-billing-with-notifications)。在产生费用与收到预算通知之间，仍可能产生费用。
 
-Make sure to monitor the cost. If you make too many requests, you will be charged for it. The integration cannot monitor it for you.
+请务必监控费用。如果您发出过多请求，将会被收费。集成无法替您监控这一点。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 
-### Configuration parameters
+### 配置参数
 
 {% configuration_basic %}
 API key:
-  description: "The API key, which is described in the prerequisites."
+  description: "前提条件中所述的 API 密钥。"
 HTTP Referrer:
-  description: "Specify this only if the API key has a website application restriction."
+  description: "仅当 API 密钥设置了网站应用限制时才需要填写此项。"
 Name:
-  description: "A display name for this location, such as Home or Work."
+  description: "此位置的显示名称，例如 Home 或 Work。"
 Latitude:
-  description: "Latitude of your location."
+  description: "您所在位置的纬度。"
 Longitude:
-  description: "Longitude of your location."
+  description: "您所在位置的经度。"
 {% endconfiguration_basic %}
 
-#### Custom local air quality index
+#### 自定义本地空气质量指数
 
-If you want to set a custom local Air Quality Index (AQI) during the setup of the integration you can do this in this optional section.
+如果您想在设置集成时设置自定义的本地空气质量指数（AQI），可以在此可选部分中进行。
 {% configuration_basic %}
 Enable custom local AQI:
-  description: "Turn on to use a custom local AQI for this location."
+  description: "打开后，此位置将使用自定义的本地 AQI。"
 Country:
-  description: "The country of your location."
+  description: "您所在位置的国家。"
 Custom local AQI:
-  description: "The custom local AQI."
+  description: "自定义的本地 AQI。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-### Sensor
+### 传感器
 
-The integration will create the following sensors, if they are available for the selected region.
-For your local air quality you can find more details [here](https://developers.google.com/maps/documentation/air-quality/laqis)
+如果所选区域支持，集成将创建以下传感器。
+有关本地空气质量的更多详细信息，请参见[此处](https://developers.google.com/maps/documentation/air-quality/laqis)
 
-- **Universal Air Quality Index (UAQI)**  
-  *The global air quality index provided by Google. Ranges from 0 (worst) to 100 (best).*
+- **通用空气质量指数（UAQI）**  
+  *由 Google 提供的全球空气质量指数。范围从 0（最差）到 100（最佳）。*
 
-- **UAQI Category**  
-  *Descriptive category for UAQI. Possible values include: Excellent air quality, Good air quality, Moderate air quality, Low air quality, Poor air quality.*
+- **UAQI 类别**  
+  *UAQI 的描述性类别。可能的值包括：空气质量极佳、空气质量良好、空气质量中等、空气质量较差、空气质量糟糕。*
 
-- **UAQI Dominant Pollutant**  
-  *The pollutant that most significantly influences the UAQI value. Possible values include: PM2.5, PM10, Ozone (O₃), Nitrogen Dioxide (NO₂), Sulphur Dioxide (SO₂), Carbon Monoxide (CO)*
+- **UAQI 主要污染物**  
+  *对 UAQI 值影响最大的污染物。可能的值包括：PM2.5、PM10、臭氧（O₃）、二氧化氮（NO₂）、二氧化硫（SO₂）、一氧化碳（CO）*
 
-- **Local Air Quality Index**  
-  *A regionally calibrated AQI value.*
+- **本地空气质量指数**  
+  *按区域校准的 AQI 值。*
 
-- **Local Category**  
-  *Descriptive category for the local AQI. The values can differ from the ones set as UAQI Category.*
+- **本地类别**  
+  *本地 AQI 的描述性类别。其值可能与 UAQI 类别中设置的值不同。*
 
-- **Local Dominant Pollutant**  
-  *The pollutant that most significantly influences the local AQI. The values can differ from the ones set as UAQI Dominant Pollutant.*
+- **本地主要污染物**  
+  *对本地 AQI 影响最大的污染物。其值可能与 UAQI 主要污染物中设置的值不同。*
 
-- **Ammonia (CH₃)**  
-  *Ammonia concentration.*
+- **氨（CH₃）**  
+  *氨的浓度。*
 
-- **Benzene (C₆H₆)**  
-  *Benzene concentration.*
+- **苯（C₆H₆）**  
+  *苯的浓度。*
 
-- **Carbon Monoxide (CO)**  
-  *Carbon monoxide concentration.*
+- **一氧化碳（CO）**  
+  *一氧化碳的浓度。*
 
-- **Nitrogen Dioxide (NO₂)**  
-  *Nitrogen dioxide concentration.*
+- **二氧化氮（NO₂）**  
+  *二氧化氮的浓度。*
 
-- **Nitrogen Monoxide (NO)**  
-  *Nitrogen dioxide concentration.*
+- **一氧化氮（NO）**  
+  *二氧化氮的浓度。*
 
-- **Non-methane hydrocarbons (NMHC)**  
-  *Non-methane hydrocarbons concentration.*
+- **非甲烷总烃（NMHC）**  
+  *非甲烷总烃的浓度。*
 
-- **Ozone (O₃)**  
-  *Ground-level ozone concentration.*
+- **臭氧（O₃）**  
+  *地面臭氧的浓度。*
 
 - **PM2.5**  
-  *Particulate matter smaller than 2.5 µm in diameter.*
+  *直径小于 2.5 µm 的颗粒物。*
 
 - **PM10**  
-  *Particulate matter smaller than 10 µm in diameter.*
+  *直径小于 10 µm 的颗粒物。*
 
-- **Sulphur Dioxide (SO₂)**  
-  *Sulphur dioxide concentration.*
+- **二氧化硫（SO₂）**  
+  *二氧化硫的浓度。*
 
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

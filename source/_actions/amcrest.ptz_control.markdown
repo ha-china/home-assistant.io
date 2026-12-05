@@ -1,44 +1,44 @@
 ---
-title: PTZ control
+title: PTZ 控制
 action: amcrest.ptz_control
 domain: amcrest
-description: "Pans, tilts, or zooms an Amcrest or Dahua camera that supports PTZ."
+description: "对支持 PTZ 的 Amcrest 或 Dahua 摄像头进行平移、俯仰或变焦。"
 related_actions:
   - amcrest.goto_preset
   - amcrest.start_tour
   - amcrest.stop_tour
 ---
 
-With this action, you can pan, tilt, or zoom your Amcrest or Dahua camera, as long as the camera supports <abbr title="pan, tilt, and zoom">PTZ</abbr>.
+通过此动作，您可以对 Amcrest 或 Dahua 摄像头进行平移、俯仰或变焦，前提是摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>（平移、俯仰和变焦）。
 
 {% include actions/ui_header.md %}
 
-Prerequisites: You must have at least one camera configured with the built-in [Amcrest](/integrations/amcrest/) integration in your {% term "`configuration.yaml`" %} file.
+前提条件：您必须在 {% term "`configuration.yaml`" %} 文件中至少配置了一个使用内置 [Amcrest](/integrations/amcrest/) 集成的摄像头。
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Amcrest: PTZ control**.
-6. In **Entity**, select the camera you want to control.
-7. In the **Movement** field, select the direction you want the camera to move in.
-8. Optionally, set the **Travel time** to control how long the movement lasts.
-9. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Amcrest: PTZ control**。
+6. 在 **实体** 中，选择您要控制的摄像头。
+7. 在 **移动** 字段中，选择您希望摄像头移动的方向。
+8. 可选：设置 **移动时间** 以控制移动持续的时间。
+9. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Movement:
-  description: "The direction of the movement. One of `zoom_in`, `zoom_out`, `up`, `down`, `left`, `right`, `right_up`, `right_down`, `left_up`, or `left_down`."
+  description: "移动的方向。可以是 `zoom_in`、`zoom_out`、`up`、`down`、`left`、`right`、`right_up`、`right_down`、`left_up` 或 `left_down` 之一。"
 Travel time:
-  description: How long the movement lasts, in fractional seconds, from 0 to 1.
+  description: 移动持续的时间，以小数秒为单位，范围为 0 到 1。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `amcrest.ptz_control`. A basic example looks like this:
+在 YAML 中，此动作写作 `amcrest.ptz_control`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,17 +49,17 @@ action: |
     movement: up
 {% endexample %}
 
-This pans the `camera.driveway` camera up.
+这会将 `camera.driveway` 摄像头向上平移。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 movement:
-  description: "The direction of the movement. One of `zoom_in`, `zoom_out`, `up`, `down`, `left`, `right`, `right_up`, `right_down`, `left_up`, or `left_down`."
+  description: "移动的方向。可以是 `zoom_in`、`zoom_out`、`up`、`down`、`left`、`right`、`right_up`、`right_down`、`left_up` 或 `left_down` 之一。"
   required: true
   type: string
 travel_time:
-  description: How long the movement lasts, in fractional seconds, from 0 to 1.
+  description: 移动持续的时间，以小数秒为单位，范围为 0 到 1。
   required: false
   default: 0.2
   type: float
@@ -67,12 +67,12 @@ travel_time:
 
 {% include actions/targets.md domain="camera" entity_type="Amcrest camera" %}
 
-In the UI, this action has an **Entity** field instead of targets. There, you can select one camera. To use a device, an area, a floor, or a label as the target, select the three dots menu {% icon "mdi:dots-vertical" %} on the action, and then select **Edit in YAML**.
+在 UI 中，此动作使用 **实体** 字段而不是目标。在那里，您可以选择一个摄像头。要使用设备、区域、楼层或标签作为目标，请选择动作上的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **在 YAML 中编辑**。
 
-## Good to know
+## 了解更多
 
-- **Amcrest: PTZ control** only appears in the UI when at least one camera is configured with the built-in [Amcrest](/integrations/amcrest/) integration in your {% term "`configuration.yaml`" %} file.
-- If you added your Amcrest or Dahua camera through another integration, such as [ONVIF](/integrations/onvif/) or a third-party custom integration, **Amcrest: PTZ control** is not available. Use the PTZ action provided by that integration instead.
+- 只有当您的 {% term "`configuration.yaml`" %} 文件中至少配置了一个使用内置 [Amcrest](/integrations/amcrest/) 集成的摄像头时，**Amcrest: PTZ control** 才会出现在 UI 中。
+- 如果您通过其他集成（例如 [ONVIF](/integrations/onvif/) 或第三方自定义集成）添加了 Amcrest 或 Dahua 摄像头，则 **Amcrest: PTZ control** 不可用。请改用该集成提供的 PTZ 动作。
 
 {% include actions/try_it.md %}
 

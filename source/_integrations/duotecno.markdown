@@ -1,18 +1,18 @@
 ---
-description: Access and control your Duotecno nodes.
+description: 访问并控制您的 Duotecno 节点。
 ha_release: '2023.8'
 ha_domain: duotecno
 ---
 
-The **Duotecno** {% term integration %} can be used to control [Duotecno](https://www.duotecno.be/) nodes in Home Assistant.
+**Duotecno** {% term integration %} 可用于在 Home Assistant 中控制 [Duotecno](https://www.duotecno.be/) 节点。
 
-There is currently support for the following device types within Home Assistant:
+Home Assistant 目前支持以下设备类型：
 
-- Climate
-- Cover
-- Light
-- Switch
+- 气候
+- 窗帘
+- 灯光
+- 开关
 
 {% include integrations/config_flow.md %}
 
-The information needed is the connection info to your Smart Box.
+所需信息是连接到您的 Smart Box 的连接信息。

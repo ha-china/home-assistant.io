@@ -1,35 +1,35 @@
 ---
-title: "Play pin"
+title: "播放固定内容"
 action: openhome.invoke_pin
 domain: openhome
-description: "Starts playing content pinned on a Linn or OpenHome device."
+description: "开始播放 Linn 或 OpenHome 设备上固定的内容。"
 ---
 
-Use this action to start playing a pin on a Linn or OpenHome device. Pins are the presets you've saved on the device, such as a radio station or a playlist, so this is a quick way to start your favorite content from an automation or a script.
+使用此动作在 Linn 或 OpenHome 设备上开始播放固定内容（pin）。固定内容是您保存在设备上的预设，例如电台或播放列表，因此这是从自动化或脚本快速启动您喜爱内容的方法。
 
 {% include actions/ui_header.md %}
 
-To play a pin from an automation or a script:
+要从自动化或脚本播放固定内容：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the device you want to play the pin on.
-6. From the actions shown for that target, under **Linn / OpenHome**, select **Play pin**.
-7. Set the **Pin ID** of the content you want to play.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要在其上播放固定内容的设备。
+6. 在该目标显示的动作中，在 **Linn / OpenHome** 下，选择 **播放固定内容**。
+7. 设置您要播放的内容的 **固定内容 ID**。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Pin ID:
-  description: The ID of the pinned content to play.
+  description: 要播放的固定内容的 ID。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `openhome.invoke_pin`. A basic example looks like this:
+在 YAML 中，此动作写作 `openhome.invoke_pin`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,40 +40,40 @@ action: |
     pin: 1
 {% endexample %}
 
-This starts playing pin 1 on the bedroom Linn device.
+这将在卧室的 Linn 设备上开始播放固定内容 1。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 pin:
   description: >
-    The ID of the pinned content to play, between 0 and 1000.
+    要播放的固定内容的 ID，介于 0 到 1000 之间。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 须知
 
-- Pins are the presets stored on the device itself. Set them up in the Linn or OpenHome app, then refer to them here by their ID.
+- 固定内容是存储在设备本身上的预设。请在 Linn 或 OpenHome 应用中设置它们，然后在此处通过其 ID 引用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: play a morning radio pin on a button press
+### 自动化：按下按钮时播放晨间电台固定内容
 
-When you press a physical button, start your favorite radio pin on the kitchen device to ease into the morning.
+当您按下物理按钮时，在厨房设备上启动您喜爱的电台固定内容，轻松开启早晨。
 
-- **Trigger**: State changed
-  - **Entity**: Kitchen button sensor
-  - **To**: On
-- **Action**: Linn / OpenHome: Play pin
-  - **Target**: Linn kitchen media player
-  - **Pin ID**: `1`
+- **触发器**：状态改变
+  - **实体**：厨房按钮传感器
+  - **到**：On
+- **动作**：Linn / OpenHome：播放固定内容
+  - **目标**：Linn 厨房媒体播放器
+  - **固定内容 ID**：`1`
 
-{% details "YAML example for a morning radio pin" %}
+{% details "晨间电台固定内容的 YAML 示例" %}
 
 {% example %}
 automation: |

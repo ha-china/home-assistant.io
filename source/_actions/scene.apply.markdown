@@ -1,46 +1,46 @@
 ---
-title: "Apply scene"
+title: "应用场景"
 action: scene.apply
 domain: scene
-description: "Activates a set of entity states without defining a scene first."
+description: "无需先定义场景即可激活一组实体状态。"
 related_actions:
   - scene.turn_on
   - scene.create
 ---
 
-Use this action to put a group of {% term entities %} into the states you choose, without creating a scene first. You pass the entities and their target states directly to the action.
+使用此动作可以将一组{% term 实体 %}设置为你选择的状态，而无需先创建场景。你直接将实体及其目标状态传递给该动作。
 
-This is useful for one-off situations where you don't need a reusable scene, for example a lighting setup that only ever appears in a single automation.
+这适用于不需要可复用场景的一次性情况，例如只在单个自动化中出现过的灯光设置。
 
 {% include actions/ui_header.md %}
 
-To apply a set of states from an automation or a script:
+要从自动化或脚本中应用一组状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Apply scene**.
-6. In **Entities state**, list the entities and the state you want each of them to have.
-7. _Optional_: set a **Transition** so the change happens gradually instead of instantly.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **应用场景**。
+6. 在 **实体状态** 中，列出实体以及你希望每个实体具有的状态。
+7. _可选_：设置一个 **过渡时间**，使变化逐渐发生而不是立即发生。
+8. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You list the entities in the **Entities state** option instead.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。你需要在 **实体状态** 选项中列出实体。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entities state:
-  description: The entities and the state you want each of them to have. For each entity, set a state such as `on` or `off`, or set a state together with attributes such as brightness or color.
+  description: 实体以及你希望每个实体具有的状态。对于每个实体，设置一个状态，例如 `on` 或 `off`，或者设置一个状态以及诸如亮度或颜色等属性。
   required: true
 Transition:
-  description: How long, in seconds, the devices take to transition into the states you defined.
+  description: 设备过渡到你定义的状态所需的时间（以秒为单位）。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `scene.apply`. The `entities` option uses the same format as the `entities` option of a scene in your configuration:
+在 YAML 中，此动作称为 `scene.apply`。`entities` 选项使用的格式与配置中场景的 `entities` 选项相同：
 
 {% example %}
 action: |
@@ -56,41 +56,41 @@ action: |
         source: "HDMI 1"
 {% endexample %}
 
-This dims the TV back light, turns the ceiling light off, and switches the TV to the first HDMI input.
+这会调暗电视背光灯、关闭吸顶灯，并将电视切换到第一个 HDMI 输入。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entities:
-  description: A mapping of entity IDs to the state you want each of them to have. Use a plain value such as `"on"` for the state only, or a mapping with a `state` key and attributes such as `brightness` or `source`.
+  description: 实体 ID 到你希望每个实体具有的状态的映射。使用纯值（例如 `"on"`）仅表示状态，或使用包含 `state` 键以及诸如 `brightness` 或 `source` 等属性的映射。
   required: true
   type: map
 transition:
-  description: How long, in seconds, the devices take to transition into the states you defined.
+  description: 设备过渡到你定义的状态所需的时间（以秒为单位）。
   required: false
   type: float
 {% endoptions_yaml %}
 
-## Good to know
+## 谨慎须知
 
-- To see which attributes an entity accepts, go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-- Transitions are only supported by lights, and the lights themselves must support them too.
-- If you want a reusable scene that appears in the UI and can be activated from a dashboard, create a scene instead and use [Activate scene](/actions/scene.turn_on/).
+- 要查看实体接受哪些属性，请前往 {% my tools_states title="**设置** > **工具** > **状态**" %}。
+- 只有灯具支持过渡，且灯具本身也必须支持此功能。
+- 如果你想要一个出现在用户界面中并可以从仪表盘激活的可复用场景，请改为创建场景并使用[激活场景](/actions/scene.turn_on/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: set a movie lighting look when the TV turns on
+### 自动化：电视打开时设置观影灯光效果
 
-Dim the back light, switch the ceiling light off, and select the right TV input in a single step.
+一步完成调暗背光灯、关闭吸顶灯并选择正确的电视输入。
 
-- **Trigger**: Media player turned on
-  - **Target**: Sony Bravia TV
-- **Action**: Apply scene
-  - **Entities state**: TV back light, ceiling light, and TV and corresponding states (see YAML below)
+- **触发器**：媒体播放器已打开
+  - **目标**：Sony Bravia 电视
+- **动作**：应用场景
+  - **实体状态**：电视背光灯、吸顶灯和电视及对应的状态（参见下方 YAML）
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

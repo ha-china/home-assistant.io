@@ -1,6 +1,6 @@
 ---
 title: A Better Routeplanner (ABRP)
-description: Instructions on how to integrate A Better Routeplanner with Home Assistant.
+description: 有关如何将 A Better Routeplanner 与 Home Assistant 集成的说明。
 ha_categories:
   - vehicles_transport.cars_evs
 ha_release: 2026.11
@@ -27,129 +27,129 @@ related:
     title: Subaru
 ---
 
-The **A Better Routeplanner (ABRP)** {% term integration %} connects your ABRP account to Home Assistant, so you can monitor your electric vehicles in one place.
+**A Better Routeplanner (ABRP)** {% term integration %} 可将您的 ABRP 账户连接到 Home Assistant，让您能在一个地方监控您的电动汽车。
 
-## Use cases
+## 使用场景
 
-Use this integration to track battery level and range, then use that data in dashboards and automations.
+使用此集成来跟踪电池电量和续航里程，然后在仪表盘和自动化中使用这些数据。
 
-You can also send data from Home Assistant to ABRP with an action, for example the state of charge from your vehicle's own integration, so ABRP plans routes from the right starting point.
+您还可以通过动作将数据从 Home Assistant 发送到 ABRP，例如来自车辆自身集成的荷电状态，以便 ABRP 从正确的起点规划路线。
 
-## Supported devices
+## 支持的设备
 
-This integration works with electric vehicles supported by the [A Better Routeplanner](https://abetterrouteplanner.com/) cloud service and added to your ABRP garage.
+此集成适用于 [A Better Routeplanner](https://abetterrouteplanner.com/) 云服务支持且已添加到您的 ABRP 车库中的电动汽车。
 
-ABRP supports many models across brands like Tesla, Rivian, Hyundai, Kia, BMW, Audi, Mercedes-Benz, Ford, Volkswagen, Polestar, and Volvo.
+ABRP 支持 Tesla、Rivian、Hyundai、Kia、BMW、Audi、Mercedes-Benz、Ford、Volkswagen、Polestar 和 Volvo 等品牌的许多车型。
 
-The integration does not connect to your vehicle directly. It uses the telemetry ABRP already has for your vehicle.
+此集成不会直接连接到您的车辆。它使用 ABRP 已经拥有的您车辆的遥测数据。
 
-## Unsupported devices
+## 不支持的设备
 
-- Non-electric vehicles.
-- Vehicles that are not added to your ABRP garage.
+- 非电动汽车。
+- 未添加到您的 ABRP 车库中的车辆。
 
-## Prerequisites
+## 前提条件
 
-- An [A Better Routeplanner](https://abetterrouteplanner.com/) account.
-- At least one vehicle in your ABRP garage.
-- The [Home Assistant Link](/integrations/cloud/) integration loaded. It is included in `default_config:`, which is enabled by default. If you removed `default_config:` from your {% term "configuration.yaml" %}, add `cloud:` instead.
+- 一个 [A Better Routeplanner](https://abetterrouteplanner.com/) 账户。
+- 您的 ABRP 车库中至少有一辆车。
+- [Home Assistant Link](/integrations/cloud/) 集成已加载。它包含在 `default_config:` 中，而该配置默认启用。如果您从 {% term "configuration.yaml" %} 中移除了 `default_config:`，请改为添加 `cloud:`。
 
 {% include integrations/config_flow.md %}
 
-During setup, you sign in to ABRP and every vehicle in your ABRP garage is added to Home Assistant. Sign-in uses account linking provided by Home Assistant Link. This service is free and does not require a Home Assistant Link subscription, so you do not need API credentials or a developer app.
+在设置期间，您需要登录 ABRP，并且您的 ABRP 车库中的每辆车都会添加到 Home Assistant。登录使用 Home Assistant Link 提供的账户关联功能。此服务免费，且不需要 Home Assistant Link 订阅，因此您不需要 API 凭据或开发者应用。
 
-To monitor vehicles from more than one ABRP account, add the integration once for each account.
+要监控来自多个 ABRP 账户的车辆，请为每个账户添加一次集成。
 
-## Supported functionality
+## 支持的功能
 
-Each vehicle in your ABRP garage is added as one Home Assistant device.
+您的 ABRP 车库中的每辆车都会作为一个 Home Assistant 设备添加。
 
-Telemetry entities are added as data becomes available. If ABRP has not received a specific metric yet, that entity appears after the first update.
+遥测实体会在数据可用时添加。如果 ABRP 尚未收到某个特定指标，该实体会在首次更新后出现。
 
-### Device card model name
+### 设备卡片型号名称
 
-The device card shows a human-friendly vehicle name when ABRP has a catalog match. If no match is available, Home Assistant falls back to ABRP's raw type code identifier.
+当 ABRP 有目录匹配时，设备卡片会显示友好的车辆名称。如果没有匹配项，Home Assistant 会回退到 ABRP 的原始类型代码标识符。
 
-### Sensors
+### 传感器
 
-- **SoC**: Battery charge percentage. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
-- **SoE**: Estimated battery energy, shown in kilowatt-hours (kWh) by default. For details, refer to [State of charge and state of energy](#state-of-charge-and-state-of-energy).
-- **Range**: Estimated remaining driving range.
-- **Power**: Current charging or discharging power.
-- **HVAC power**: Power used by heating and air conditioning.
-- **Charging state**: Whether the vehicle is charging and how. Possible states are:
-- **Charging state**: Whether the vehicle is charging and how. For details, refer to [AC and DC charging](#ac-and-dc-charging). Possible states are:
-    - **Charging (AC)**: The vehicle is charging from an AC charger.
-    - **Charging (DC)**: The vehicle is charging from a DC fast charger.
-    - **Charging**: The vehicle is charging, but the charging type is unknown.
-    - **Plugged in**: The vehicle is connected to a charger but not charging.
-    - **Not charging**: The vehicle is not charging and is not reported as plugged in.
-- **Voltage**: Battery pack voltage.
-- **Current**: Battery pack current.
-- **Battery temperature**: Battery pack temperature.
-- **Minimum battery temperature**: Lowest battery cell temperature. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Maximum battery temperature**: Highest battery cell temperature. This sensor is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
-- **Cabin temperature**: Temperature inside the vehicle.
-- **External temperature**: Outside air temperature.
-- **Driving state**: The gear the vehicle is in. Possible states are:
+- **SoC**：电池电量百分比。有关详细信息，请参阅[荷电状态与能量状态](#state-of-charge-and-state-of-energy)。
+- **SoE**：估计的电池能量，默认以千瓦时（kWh）显示。有关详细信息，请参阅[荷电状态与能量状态](#state-of-charge-and-state-of-energy)。
+- **续航里程**：估计的剩余续航里程。
+- **功率**：当前充电或放电功率。
+- **HVAC 功率**：用于加热和空调的功率。
+- **充电状态**：车辆是否正在充电以及如何充电。可能的状态包括：
+- **充电状态**：车辆是否正在充电以及如何充电。有关详细信息，请参阅[交流充电和直流充电](#ac-and-dc-charging)。可能的状态包括：
+    - **充电（交流）**：车辆正在使用交流充电器充电。
+    - **充电（直流）**：车辆正在使用直流快充充电。
+    - **充电**：车辆正在充电，但充电类型未知。
+    - **已连接电源**：车辆已连接到充电器，但未充电。
+    - **未充电**：车辆未充电，且未报告为已插电。
+- **电压**：电池组电压。
+- **电流**：电池组电流。
+- **电池温度**：电池组温度。
+- **最低电池温度**：电池电芯的最低温度。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **最高电池温度**：电池电芯的最高温度。此传感器[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
+- **车内温度**：车辆内部温度。
+- **外部温度**：车外空气温度。
+- **驾驶状态**：车辆所处的挡位。可能的状态包括：
 
-    - **Park**
-    - **Reverse**
-    - **Neutral**
-    - **Drive**
-- **Odometer**: Total distance driven.
-- **Calibrated ref cons**: ABRP's calibrated [reference consumption](https://abrp.featurebase.app/articles/3305478-reference-consumption) for the vehicle, in energy per distance. A steady-state baseline tuned from live data, not real-time consumption.
-- **State of health**: Estimated battery health percentage.
-- **Battery capacity**: Estimated usable battery capacity.
+    - **驻车**
+    - **倒车**
+    - **空挡**
+    - **前进**
+- **里程表**：累计行驶距离。
+- **校准参考消耗量**：ABRP 为车辆校准后的[参考消耗量](https://abrp.featurebase.app/articles/3305478-reference-consumption)，以每单位距离的能量表示。这是根据实时数据调整的稳态基线，而不是实时消耗量。
+- **健康状态**：估计的电池健康百分比。
+- **电池容量**：估计的可用电池容量。
 
-#### State of charge and state of energy
+#### 荷电状态与能量状态
 
-The **SoC** and **SoE** sensors both describe how full your battery is, but they measure it in different ways.
+**SoC** 和 **SoE** 传感器都描述电池有多满，但测量方式不同。
 
-- **SoC** (state of charge) is the battery level as a percentage of the total usable battery. A value of `80` means the usable battery is 80% full.
-- **SoE** (state of energy) is the amount of energy left in the battery, in kilowatt-hours (kWh). A value of `45` means about 45 kWh is available.
+- **SoC**（荷电状态）是电池电量占可用电池总容量的百分比。值 `80` 表示可用电池已充满 80%。
+- **SoE**（能量状态）是电池中剩余的能量，以千瓦时（kWh）为单位。值 `45` 表示大约有 45 kWh 可用。
 
-Use **SoC** for simple battery-level automations, like a notification when the battery is low. Use **SoE** when you want the amount of energy instead of a percentage.
+对于简单的电池电量自动化，例如电量低时发送通知，请使用 **SoC**。当您想要能量数值而不是百分比时，请使用 **SoE**。
 
-ABRP reports these values from your vehicle's data source, so a vehicle might report one and not the other. A sensor appears after ABRP receives its first value.
+ABRP 从您车辆的数据源报告这些值，因此车辆可能报告其中一个而不报告另一个。传感器会在 ABRP 收到其第一个值后出现。
 
-#### AC and DC charging
+#### 交流充电和直流充电
 
-The **Charging state** sensor reports whether your vehicle is charging. When ABRP knows the charging type, the sensor also reports it.
+**充电状态**传感器报告您的车辆是否正在充电。当 ABRP 知道充电类型时，该传感器也会报告该类型。
 
-- **Charging (AC)**: The vehicle is charging with alternating current (AC), for example from a wall box or a public AC charge point. The vehicle's onboard charger converts AC to the DC power the battery needs.
-- **Charging (DC)**: The vehicle is charging with direct current (DC), from a DC fast charger. The charger supplies DC power directly to the battery.
-- **Charging**: The vehicle is charging, but ABRP does not know the charging type.
+- **充电（交流）**：车辆正在使用交流电（AC）充电，例如通过壁挂式充电盒或公共交流充电点。车辆的车载充电器将交流电转换为电池所需的直流电。
+- **充电（直流）**：车辆正在使用直流电（DC）充电，来自直流快充。充电器直接向电池提供直流电。
+- **充电**：车辆正在充电，但 ABRP 不知道充电类型。
 
-The other states, **Plugged in** and **Not charging**, do not describe a charging type. ABRP reports the state from your vehicle's data source, so the available states depend on what your vehicle shares.
+其他状态 **已连接电源** 和 **未充电** 并不描述充电类型。ABRP 从您车辆的数据源报告状态，因此可用状态取决于您的车辆共享的内容。
 
-You can use the charging state in automations, for example to be notified when your vehicle starts DC fast charging.
+您可以在自动化中使用充电状态，例如在车辆开始直流快充时收到通知。
 
-### Device tracker
+### 设备追踪器
 
-- **Location**: The last known GPS location of the vehicle. It is added when the vehicle first reports a position and is listed under **Diagnostic** on the device page.
+- **位置**：车辆最后已知的 GPS 位置。它在车辆首次报告位置时添加，并列在设备页面的 **诊断** 下。
 
-### Controls
+### 控制
 
-The integration does not control your vehicle. It does not provide vehicle control actions like start charging, stop charging, climate control, or lock and unlock.
+此集成不控制您的车辆。它不提供启动充电、停止充电、气候控制或上锁和解锁等车辆控制动作。
 
 {% include integrations/actions.md %}
 
-## A Better Routeplanner automation examples
+## A Better Routeplanner 自动化示例
 
-With your vehicle's battery data in Home Assistant, you can react to charge levels in your automations. Here are a few ideas to get you started.
+借助 Home Assistant 中的车辆电池数据，您可以在自动化中对电量水平作出反应。以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Notify when the battery drops below 20%
+### 自动化：电池电量低于 20% 时通知
 
-Get a notification on your phone when your vehicle's battery level drops below 20%, so you remember to charge it.
+当车辆电池电量低于 20% 时在手机上收到通知，以便记得充电。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: The SoC sensor of your vehicle
-  - **Below**: `20` 
-- **Action**: Send a notification message
-  - **Target**: My phone
+- **触发器**：数值状态跨越阈值
+  - **实体**：您车辆的 SoC 传感器
+  - **低于**：`20` 
+- **动作**：发送通知消息
+  - **目标**：我的手机
 
 {% details "YAML example for a low battery notification" %}
 
@@ -170,15 +170,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn off a charging outlet above 80%
+### 自动化：高于 80% 时关闭充电插座
 
-Stop charging once your vehicle's battery level goes above 80% by turning off the smart outlet or switch that powers your charger. The automation runs when the **SoC** value rises past 80, so a reading of exactly 80% does not turn off the outlet.
+当车辆电池电量超过 80% 后，通过关闭为充电器供电的智能插座或开关来停止充电。该自动化在 **SoC** 值升高超过 80 时运行，因此恰好 80% 的读数不会关闭插座。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: The SoC sensor of your vehicle
-  - **Above**: `80`
-- **Action**: Turn off switch
-  - **Target**: The switch for your charging outlet
+- **触发器**：数值状态跨越阈值
+  - **实体**：您车辆的 SoC 传感器
+  - **高于**：`80`
+- **动作**：关闭开关
+  - **目标**：充电插座的开关
 
 {% details "YAML example for turning off a charging outlet above 80%" %}
 
@@ -197,18 +197,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Send the state of charge from another integration to ABRP
+### 自动化：将来自另一个集成的荷电状态发送到 ABRP
 
-If your vehicle's own integration reports the battery level, forward it to ABRP every time it changes, so route planning always starts from the current value.
+如果车辆自身的集成报告电池电量，请在每次变化时将其转发给 ABRP，以便路线规划始终从当前值开始。
 
-- **Trigger**: State
-  - **Entity**: The battery level sensor from your vehicle's integration
-  - **To**: Any state (ignoring attribute changes)
-- **Condition**: Template
-  - **Value template**: {% raw %}`{{ is_number(trigger.to_state.state) }}`{% endraw %}
-- **Action**: Send telemetry
-  - **Vehicle**: Your vehicle in ABRP
-  - **State of charge**: {% raw %}`{{ trigger.to_state.state | float }}`{% endraw %}. The number field doesn't accept a template, so select **Edit in YAML** on the action to enter it.
+- **触发器**：状态
+  - **实体**：来自车辆集成的电池电量传感器
+  - **至**：任意状态（忽略属性变化）
+- **条件**：模板
+  - **值模板**：{% raw %}`{{ is_number(trigger.to_state.state) }}`{% endraw %}
+- **动作**：发送遥测
+  - **车辆**：您在 ABRP 中的车辆
+  - **荷电状态**：{% raw %}`{{ trigger.to_state.state | float }}`{% endraw %}。数字字段不接受模板，因此请在动作上选择 **在 YAML 中编辑** 来输入它。
 
 {% details "YAML example for sending the state of charge to ABRP" %}
 
@@ -231,97 +231,97 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-Telemetry is pushed from ABRP in near real time when ABRP receives vehicle updates. If the live stream connection drops, the integration reconnects automatically.
+当 ABRP 收到车辆更新时，遥测会从 ABRP 近实时推送。如果实时流连接断开，集成会自动重新连接。
 
-Each sensor shows the newest value ABRP has for your vehicle. Some telemetry, like power and voltage, only changes while your vehicle is actively reporting, usually while driving or charging.
+每个传感器显示 ABRP 拥有的您车辆的最新值。某些遥测（例如功率和电压）仅在您的车辆主动报告时变化，通常是在行驶或充电时。
 
-The device tracker updates when ABRP receives a new position for your vehicle.
+当 ABRP 收到您车辆的新位置时，设备追踪器会更新。
 
-The integration also checks your ABRP garage every hour. New vehicles, including vehicles shared with you, are added automatically, and their sensors appear when the vehicle first reports data. If you rename a vehicle in ABRP, its device name updates too, unless you renamed the device in Home Assistant. Vehicles that leave your garage are removed automatically. For details, see [Removing a vehicle](#removing-a-vehicle).
+该集成还会每小时检查您的 ABRP 车库。新车辆（包括与您共享的车辆）会自动添加，其传感器会在车辆首次报告数据时出现。如果您在 ABRP 中重命名车辆，其设备名称也会更新，除非您在 Home Assistant 中重命名了该设备。离开您车库的车辆会自动移除。有关详细信息，请参阅[移除车辆](#removing-a-vehicle)。
 
-## Known limitations
+## 已知限制
 
-### Vehicle controls
+### 车辆控制
 
-The integration does not control your vehicle. It can send telemetry to ABRP, but not commands to the vehicle. To send commands to your vehicle, use the manufacturer integration for your vehicle, such as [Tesla Fleet](/integrations/tesla_fleet/), [Volvo](/integrations/volvo/), [Renault](/integrations/renault/), [Nissan Leaf](/integrations/nissan_leaf/), or [Subaru](/integrations/subaru/). The available commands, like charging, climate control, or locking, depend on the manufacturer integration and your vehicle.
+此集成不控制您的车辆。它可以向 ABRP 发送遥测数据，但不能向车辆发送命令。要向您的车辆发送命令，请使用您车辆的制造商集成，例如 [Tesla Fleet](/integrations/tesla_fleet/)、[Volvo](/integrations/volvo/)、[Renault](/integrations/renault/)、[Nissan Leaf](/integrations/nissan_leaf/) 或 [Subaru](/integrations/subaru/)。可用命令（例如充电、气候控制或上锁）取决于制造商集成和您的车辆。
 
-### Telemetry availability
+### 遥测可用性
 
-Data freshness and accuracy depend on ABRP and your vehicle manufacturer data source. Which sensors a vehicle gets depends on the data ABRP receives for it, so some vehicles never get certain sensors. Some entities appear only after the first value is received.
+数据的新鲜度和准确性取决于 ABRP 和您车辆制造商的数据源。车辆获得哪些传感器取决于 ABRP 为其收到的数据，因此某些车辆永远不会获得某些传感器。某些实体仅在收到第一个值后出现。
 
-### Vehicle location
+### 车辆位置
 
-The location is shown as ABRP reports it. For vehicles without a direct connection to ABRP, the position can come from the ABRP phone app, so the device tracker shows your phone's location instead.
+位置按 ABRP 报告的方式显示。对于没有与 ABRP 直接连接的车辆，位置可能来自 ABRP 手机应用，因此设备追踪器会改为显示您手机的位置。
 
-### Vehicle make and model
+### 车辆品牌和型号
 
-If ABRP cannot provide the make and model for a vehicle, its device shows ABRP's raw vehicle type code instead. The hourly garage check updates the device when the make and model become available.
+如果 ABRP 无法提供车辆的品牌和型号，其设备会改为显示 ABRP 的原始车辆类型代码。当品牌和型号可用时，每小时的车库检查会更新设备。
 
-### Route planning
+### 路线规划
 
-Route planning details, like destinations and charging stops, are not exposed.
+路线规划详情（例如目的地和充电停靠点）不会公开。
 
-## Troubleshooting
+## 故障排除
 
-### A sensor is missing for one of my vehicles
+### 我的某辆车缺少一个传感器
 
-If a sensor is missing, ABRP has usually not received that metric yet.
+如果缺少某个传感器，通常是因为 ABRP 尚未收到该指标。
 
-To resolve this issue:
+要解决此问题：
 
-1. Drive the vehicle or start charging.
-2. Wait for ABRP to receive fresh telemetry.
-3. Check Home Assistant again. New entities are added automatically.
+1. 驾驶车辆或开始充电。
+2. 等待 ABRP 收到新的遥测数据。
+3. 再次检查 Home Assistant。新实体会自动添加。
 
-### Authentication errors
+### 身份验证错误
 
-If ABRP no longer accepts your sign-in, the entities become unavailable and Home Assistant asks you to sign in again.
+如果 ABRP 不再接受您的登录，实体会变为不可用，Home Assistant 会要求您重新登录。
 
-To resolve this issue:
+要解决此问题：
 
-1. Confirm you can log in to your account at the [A Better Routeplanner](https://abetterrouteplanner.com/) website.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-3. Under **Attention required**, select **Reconfigure** on the **A Better Routeplanner** card, then confirm.
-4. Sign in with the same ABRP account. If you sign in with a different account, re-authentication stops. To try again, select the three dots {% icon "mdi:dots-vertical" %} menu next to the entry, select **Reload**, then select **Reconfigure** again.
+1. 确认您可以在 [A Better Routeplanner](https://abetterrouteplanner.com/) 网站上登录您的账户。
+2. 转到 {% my integrations title="**Settings** > **Devices & services**" %}。
+3. 在 **需要处理** 下，在 **A Better Routeplanner** 卡片上选择 **重新配置**，然后确认。
+4. 使用同一个 ABRP 账户登录。如果您使用其他账户登录，重新身份验证会停止。要重试，请选择条目旁边的三点 {% icon "mdi:dots-vertical" %} 菜单，选择 **重新加载**，然后再次选择 **重新配置**。
 
-After you sign in, the integration reloads and your entities update again.
+登录后，集成会重新加载，您的实体会再次更新。
 
-### Setup stops with a message about default_config
+### 设置因有关 default_config 的消息而停止
 
-If setup stops and asks you to run Home Assistant with `default_config` enabled, the [Home Assistant Link](/integrations/cloud/) integration is not loaded. Add `default_config:` or `cloud:` to your {% term "configuration.yaml" %}, restart Home Assistant, and add the integration again.
+如果设置停止并要求您在启用 `default_config` 的情况下运行 Home Assistant，则表示 [Home Assistant Link](/integrations/cloud/) 集成未加载。将 `default_config:` 或 `cloud:` 添加到您的 {% term "configuration.yaml" %}，重启 Home Assistant，然后再次添加该集成。
 
-### Sensor states appear stale
+### 传感器状态似乎过时
 
-This is expected when a vehicle is parked and not reporting data. Each sensor keeps showing the newest value ABRP has.
+当车辆停放且未报告数据时，这是预期行为。每个传感器会继续显示 ABRP 拥有的最新值。
 
-Home Assistant shows the same data as the A Better Routeplanner app and website, so you can compare them. If the value looks just as old in ABRP, your vehicle has not sent fresh telemetry yet and there is nothing to fix in Home Assistant.
+Home Assistant 显示的数据与 A Better Routeplanner 应用和网站相同，因此您可以进行比较。如果该值在 ABRP 中看起来同样旧，则表示您的车辆尚未发送新的遥测数据，Home Assistant 中没有需要修复的内容。
 
-### Entities show as unavailable
+### 实体显示为不可用
 
-Entities become unavailable when the integration can no longer authenticate with ABRP. To fix this, follow the steps in [Authentication errors](#authentication-errors). If ABRP cannot be reached when Home Assistant starts, entities stay unavailable until the integration connects. It retries automatically. During an ordinary connection interruption, entities keep their latest values while the integration reconnects.
+当集成无法再与 ABRP 进行身份验证时，实体会变为不可用。要解决此问题，请按照[身份验证错误](#authentication-errors)中的步骤操作。如果 Home Assistant 启动时无法访问 ABRP，实体将保持不可用，直到集成连接成功。它会自动重试。在普通连接中断期间，实体会在集成重新连接时保留其最新值。
 
-If the issue continues, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), reproduce the issue, and include the logs in your issue report.
+如果问题仍然存在，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重现该问题，并在问题报告中包含日志。
 
-## Community notes
+## 社区说明
 
-If you need help, use the [Home Assistant Community forums](https://community.home-assistant.io/) and share debug logs and details when possible.
+如果您需要帮助，请使用 [Home Assistant 社区论坛](https://community.home-assistant.io/)，并在可能时分享调试日志和详细信息。
 
-## Removing the integration
+## 移除集成
 
-This integration follows the standard integration removal process.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}
 
-### Removing a vehicle
+### 移除车辆
 
-When a vehicle leaves your ABRP garage, Home Assistant removes its device and entities automatically. This happens when you remove the vehicle from your garage, or when the owner stops sharing it with you.
+当车辆离开您的 ABRP 车库时，Home Assistant 会自动移除其设备和实体。当您从车库中移除该车辆，或车主停止与您共享它时，就会发生这种情况。
 
-Home Assistant checks your garage when the integration loads and every hour after that, so removal can take up to about an hour. If ABRP cannot be reached during a check, nothing is removed.
+Home Assistant 会在集成加载时以及之后每小时检查您的车库，因此移除最多可能需要大约一小时。如果在检查期间无法访问 ABRP，则不会移除任何内容。
 
-If you removed all vehicles from your ABRP garage, Home Assistant does not remove them automatically. In that case, remove the integration entry for that ABRP account.
+如果您从 ABRP 车库中移除了所有车辆，Home Assistant 不会自动移除它们。在这种情况下，请移除该 ABRP 账户的集成条目。
 
-If you set up more than one ABRP account and a vehicle is shared with several of them, the vehicle is only removed from the account whose garage it left.
+如果您设置了多个 ABRP 账户，并且某辆车与其中多个账户共享，则该车辆只会从它离开车库的那个账户中移除。
 
-If the vehicle comes back to your garage, it is added again at the next garage check.
+如果该车辆回到您的车库，它会在下一次车库检查时再次添加。

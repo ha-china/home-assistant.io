@@ -1,39 +1,39 @@
 ---
-title: "Get device time"
+title: "获取设备时间"
 action: neopool.get_device_time
 domain: neopool
 response: required
-description: "Reads the controller's real-time clock and reports its drift from Home Assistant."
+description: "读取控制器的实时时钟，并报告其与 Home Assistant 时间的偏差。"
 related_actions:
   - neopool.set_device_time
 ---
 
-Use this action to read the wall-clock time from the controller's real-time clock and see how far it has drifted from Home Assistant. It reads the clock directly from the controller when you call it, so the drift is accurate regardless of the polling interval. The action returns a response and does not change the controller.
+使用此动作读取控制器实时时钟中的墙上时钟时间，并查看它与 Home Assistant 时间的偏差。调用此动作时会直接从控制器读取时钟，因此无论轮询间隔如何，偏差都是准确的。该动作会返回响应，且不会更改控制器。
 
 {% include actions/ui_header.md %}
 
-To get the device time from an automation or a script:
+要在自动化或脚本中获取设备时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **NeoPool: Get device time**.
-6. Optionally select the **Device** to read. With a single controller, you can leave it empty.
-7. In the **Response variable** field, enter a name to store the result in, such as `pool_time`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **NeoPool: Get device time**。
+6. 可选择要读取的 **Device**。如果只有一个控制器，可以留空。
+7. 在 **Response variable** 字段中，输入一个用于存储结果的名称，例如 `pool_time`。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The NeoPool controller to read. Optional when only one controller is configured.
+  description: 要读取的 NeoPool 控制器。仅配置了一个控制器时为可选。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `neopool.get_device_time`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `neopool.get_device_time`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -43,33 +43,33 @@ action: |
   response_variable: pool_time
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The NeoPool controller to read. Optional when only one controller is configured.
+    要读取的 NeoPool 控制器。仅配置了一个控制器时为可选。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the following fields:
+该动作返回以下字段：
 
-- `device_time`: The controller's clock as an ISO 8601 timestamp.
-- `ha_time`: The Home Assistant time the reading was compared against, rounded to whole seconds.
-- `drift_seconds`: The difference in seconds, positive when the controller is ahead of Home Assistant.
+- `device_time`：控制器时钟的时间，为 ISO 8601 时间戳。
+- `ha_time`：读取时用于对比的 Home Assistant 时间，精确到整秒。
+- `drift_seconds`：以秒为单位的差值，当控制器时间快于 Home Assistant 时为正值。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Keep the controller clock in sync
+### 保持控制器时钟同步
 
-The controller's real-time clock can drift over time. Instead of a fixed daily overwrite, this automation checks the drift once an hour and only corrects the clock when it exceeds a threshold you choose.
+控制器的实时时钟会随时间产生偏差。此自动化不是每天固定覆盖时钟，而是每小时检查一次偏差，仅在超过您选择的阈值时才校正时钟。
 
 {% details "YAML example for keeping the clock in sync" %}
 
@@ -95,7 +95,7 @@ automation: |
 
 {% enddetails %}
 
-Replace `abc123device456` with the device ID of your controller. If you only have one NeoPool controller, you can leave the `device_id` out of both actions. Raise or lower the `120` in the template to change how much drift you tolerate before the clock is corrected.
+将 `abc123device456` 替换为您控制器的设备 ID。如果您只有一个 NeoPool 控制器，可以在两个动作中都省略 `device_id`。调高或调低模板中的 `120` 可以更改校正时钟前可容忍的偏差大小。
 
 {% include actions/stuck.md %}
 

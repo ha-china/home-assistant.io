@@ -1,31 +1,31 @@
 ---
-description: Instructions on how to add Flock notifications to Home Assistant.
+description: 有关如何将 Flock 通知添加到 Home Assistant 的说明。
 ha_release: 0.71
 ha_domain: flock
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Flock** {% term integration %} uses [Flock.com](https://flock.com) to deliver notifications from Home Assistant.
+**Flock** {% term integration %} 集成使用 [Flock.com](https://flock.com) 从 Home Assistant 发送通知。
 
-## Setup
+## 设置
 
-Go to the [Flock.com Admin website](https://admin.flock.com/#!/webhooks) and create a new "Incoming Webhooks". Choose a channel to send the notifications from Home Assistant to, specify a name and press *Save and Generate URL*.
+前往 [Flock.com 管理网站](https://admin.flock.com/#!/webhooks) 并创建一个新的"Incoming Webhooks"。选择一个用于接收来自 Home Assistant 通知的频道，指定一个名称，然后按 *Save and Generate URL*。
 
 <p class='img'>
   <img src='/images/integrations/flock/flock-webhook.png' />
 </p> 
 
-You will need the last part of the URL which is the `access_token` for your room.
+您将需要 URL 的最后一部分，即您房间的 `access_token`。
 
 <p class='img'>
   <img src='/images/integrations/flock/new-webhook.png' />
 </p> 
 
-## Configuration
+## 配置
 
-To add Flock notifications to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Flock 通知添加到您的安装中，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -38,14 +38,14 @@ notify:
 
 {% configuration %}
 name:
-  description: "The optional parameter `name` allows multiple notifiers to be created. The notifier will bind to the `notify.NOTIFIER_NAME` action."
+  description: "可选参数 `name` 允许创建多个通知器（notifier）。该通知器将绑定到 `notify.NOTIFIER_NAME` 动作。"
   required: false
   type: string
   default: notify
 access_token:
-  description: The last part of the webhook URL.
+  description: Webhook URL 的最后一部分。
   required: true
   type: string
 {% endconfiguration %}
 
-To use notifications, please see the [getting started with automation page](/getting-started/automation/).
+要使用通知，请参阅[自动化入门页面](/getting-started/automation/)。

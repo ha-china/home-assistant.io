@@ -1,37 +1,37 @@
 ---
-title: "Get minute forecast"
+title: "获取逐分钟预报"
 action: openweathermap.get_minute_forecast
 domain: openweathermap
 response: required
-description: "Retrieves a minute-by-minute precipitation forecast for the next hour from OpenWeatherMap."
+description: "从 OpenWeatherMap 获取未来一小时的逐分钟降水预报。"
 ---
 
-Use this action to get a minute-by-minute precipitation forecast for the next hour, for example to decide whether to start the garden sprinklers or to send yourself a heads-up before rain arrives. It returns the forecasted rain or snow for each of the next 60 minutes as [response data](/docs/automation/action/#action-response-data).
+使用此动作获取未来一小时的逐分钟降水预报，例如用于决定是否启动花园洒水器，或在降雨来临前给自己发送提醒。它会返回未来 60 分钟每分钟的降雨或降雪预报，作为[响应数据](/docs/automation/action/#action-response-data)。
 
 {% important %}
-The minute forecast is only available when the OpenWeatherMap integration mode is set to `v3.0`. The action fails if the mode is set to `current`, `forecast`, or `air pollution`.
+逐分钟预报仅在 OpenWeatherMap 集成模式设置为 `v3.0` 时可用。如果模式设置为 `current`、`forecast` 或 `air pollution`，该动作将失败。
 {% endimportant %}
 
 {% include actions/ui_header.md %}
 
-To get a minute forecast from an automation or a script:
+要从自动化或脚本中获取逐分钟预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenWeatherMap: Get minute forecast**.
-6. Select the OpenWeatherMap weather entity you want the forecast for.
-7. In the **Response variable** field, enter a name to store the data in, such as `weather_forecast`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenWeatherMap: Get minute forecast**。
+6. 选择您想要获取预报的 OpenWeatherMap 天气实体。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `weather_forecast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `openweathermap.get_minute_forecast`. Because it returns data, you store the result in a response variable. A basic example looks like this:
+在 YAML 中，此动作写作 `openweathermap.get_minute_forecast`。由于它会返回数据，您需要将结果存储在响应变量中。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,22 +41,22 @@ action: |
   response_variable: weather_forecast
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/targets.md domain="weather" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the forecast for each targeted weather entity, keyed by its entity ID. For each entity, the response contains a `forecast` field with a list of 60 entries, one for each minute of the next hour. Each entry has the following fields:
+该动作会返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中包含 60 个条目的列表，对应未来一小时的每一分钟。每个条目具有以下字段：
 
-- `datetime`: the time of the forecasted conditions.
-- `precipitation`: the forecasted precipitation amount, in millimeters per hour.
+- `datetime`：预报状况的时间。
+- `precipitation`：预报的降水量，单位为毫米每小时。
 
-A trimmed example response looks like this:
+一个精简的响应示例如下：
 
 ```yaml
 weather.openweathermap:
@@ -69,11 +69,11 @@ weather.openweathermap:
       precipitation: 5.62
 ```
 
-## Good to know
+## 了解更多
 
-- The forecast covers the next 60 minutes, with one entry per minute.
-- A `precipitation` value of 0 means no rain or snow is expected for that minute.
-- The forecast is only as accurate as the data OpenWeatherMap provides for your location.
+- 预报覆盖接下来的 60 分钟，每分钟一个条目。
+- `precipitation` 值为 0 表示该分钟预计没有降雨或降雪。
+- 预报的准确性取决于 OpenWeatherMap 为您所在位置提供的数据。
 
 {% include actions/try_it.md %}
 

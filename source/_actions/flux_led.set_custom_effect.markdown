@@ -1,49 +1,49 @@
 ---
-title: "Set custom effect"
+title: "设置自定义效果"
 action: flux_led.set_custom_effect
 domain: flux_led
-description: "Sets a custom light effect on a Magic Home light."
+description: "在 Magic Home 灯上设置自定义灯光效果。"
 related_actions:
   - flux_led.set_zones
   - flux_led.set_music_mode
 ---
 
-The **Magic Home: Set custom effect** action plays a custom effect on a Magic Home light by cycling through a list of colors you provide. You control the colors, the effect speed, and how the light transitions from one color to the next.
+**Magic Home: 设置自定义效果**动作通过循环切换您提供的一组颜色，在 Magic Home 灯上播放自定义效果。您可以控制颜色、效果速度，以及灯光从一个颜色过渡到下一个颜色的方式。
 
-This lets you build your own effects beyond the built-in ones, for example a slow fade through your favorite colors or a fast strobe for a party.
+这让您可以构建内置效果之外的自定义效果，例如在您喜欢的颜色之间缓慢渐变，或为派对设置快速频闪。
 
 {% include actions/ui_header.md %}
 
-To set a custom effect from an automation or a script:
+要在自动化或脚本中设置自定义效果：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Magic Home: Set custom effect**.
-6. Under **Targets**, choose the lights to apply the effect to.
-7. Enter the **Colors**, and optionally a **Speed** and **Transition**.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **Magic Home: 设置自定义效果**。
+6. 在**目标**下，选择要应用效果的灯。
+7. 输入**颜色**，以及可选的**速度**和**过渡**。
+8. 选择**保存**。
 
 {% include actions/targets.md domain="light" %}
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Colors:
-  description: A list of up to 16 RGB colors to transition between in the effect.
+  description: 效果中用于过渡的最多 16 个 RGB 颜色的列表。
   required: true
 Speed:
-  description: The speed of the effect, from 1 to 100 percent.
+  description: 效果的速度，范围为 1 到 100 百分比。
   required: false
 Transition:
-  description: "How the light transitions between colors: gradual, jump, or strobe."
+  description: "灯光在颜色之间的过渡方式：渐变（gradual）、跳变（jump）或频闪（strobe）。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `flux_led.set_custom_effect`. A basic example looks like this:
+在 YAML 中，此动作引用为 `flux_led.set_custom_effect`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -59,22 +59,22 @@ action: |
     transition: "jump"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 colors:
   description: >
-    A list of up to 16 RGB colors to transition between in the effect.
+    效果中用于过渡的最多 16 个 RGB 颜色的列表。
   required: true
   type: list
 speed_pct:
   description: >
-    The speed of the effect, from 1 to 100 percent.
+    效果的速度，范围为 1 到 100 百分比。
   required: false
   type: integer
 transition:
   description: >
-    How the light transitions between colors: `gradual`, `jump`, or `strobe`.
+    灯光在颜色之间的过渡方式：`gradual`、`jump` 或 `strobe`。
   required: false
   type: string
 {% endoptions_yaml %}
@@ -83,12 +83,12 @@ transition:
 
 {% include actions/more_examples.md %}
 
-### Automation: slow green-to-white breathing effect when all lights should dim for energy saving
+### 自动化：当所有灯光需要调暗以节能时，实现缓慢的绿到白呼吸效果
 
-At 22:00, shift the LED strip to a slow two-color gradual effect cycling between a dim green and warm white, replacing a static full-brightness white that consumes more power. The low speed and limited color palette keep the effect gentle.
+在 22:00，将 LED 灯带切换为缓慢的双色渐变效果，在暗绿色和暖白色之间循环，以替代耗电更多的静态全亮度白色。低速度和有限的调色板使效果保持柔和。
 
-- **Trigger**: Time: 22:00
-- **Action**: Magic Home: Set custom effect
+- **触发器**：时间：22:00
+- **动作**：Magic Home: 设置自定义效果
 
 {% details "YAML example for slow and gradual effect of light cycling" %}
 

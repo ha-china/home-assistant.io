@@ -1,40 +1,40 @@
 ---
-title: "Trigger alarm"
+title: "触发警报"
 action: alarm_control_panel.alarm_trigger
 domain: alarm_control_panel
-description: "Manually trigger an alarm control panel. Optionally provide a code if your alarm panel requires one."
+description: "手动触发警报控制面板。如果您的警报面板需要密码，可以选择提供密码。"
 related_actions:
   - alarm_control_panel.alarm_disarm
 ---
 
-The **Trigger alarm** action manually triggers your alarm control panel. This is useful for testing your alarm setup to make sure the siren, notifications, and automations all respond correctly. You might also use it in an emergency scenario where you want to sound the alarm on demand.
+**触发警报**（Trigger alarm）动作会手动触发您的警报控制面板。这对于测试您的警报设置非常有用，可以确保警笛、通知和自动化都能正确响应。在紧急情况下，您也可以使用它按需发出警报。
 
-This action works with any alarm control panel {% term entity %} in Home Assistant that supports triggering.
+此动作适用于 Home Assistant 中任何支持触发的警报控制面板{% term 实体 %}。
 
 {% include actions/ui_header.md %}
 
-To trigger an alarm from an automation or a script:
+要在自动化或脚本中触发警报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the area your alarm panel is in (like your hallway or entryway). You can also select a floor, a device, a specific entity, or a label.
-6. From the actions shown for that target, select **Trigger alarm**.
-7. _Optional_: enter the **Code** if your alarm panel requires one.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**（When）部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**（Then do）部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**（By target）下（参见[目标](#targets)），选择您的警报面板所在的区域（例如走廊或入口）。您也可以选择楼层、设备、特定实体或标签。
+6. 从该目标显示的动作中，选择**触发警报**。
+7. _可选_：如果您的警报面板需要密码，请输入**密码**（Code）。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Code:
-  description: The code to trigger the alarm. Not every alarm panel requires a code for triggering.
+  description: 触发警报所需的密码。并非所有警报面板触发时都需要密码。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `alarm_control_panel.alarm_trigger`. A basic example looks like this:
+在 YAML 中，此动作写作 `alarm_control_panel.alarm_trigger`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,9 +43,9 @@ action: |
     entity_id: alarm_control_panel.home_alarm
 {% endexample %}
 
-This triggers `alarm_control_panel.home_alarm` without a code.
+这会在不带密码的情况下触发 `alarm_control_panel.home_alarm`。
 
-If your alarm panel requires a code, include it in the `data` section:
+如果您的警报面板需要密码，请将其包含在 `data` 部分中：
 
 {% example %}
 action: |
@@ -56,37 +56,37 @@ action: |
     code: "1234"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 code:
   description: >
-    The code to trigger the alarm. Not every alarm panel requires a code for triggering.
+    触发警报所需的密码。并非所有警报面板触发时都需要密码。
   required: false
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The **Trigger alarm** action works on any alarm control panel {% term entity %} in Home Assistant that supports triggering.
-- Triggering the alarm sets it to the triggered state, which typically sounds the siren and sends notifications. Use with care in a production setup.
-- Whether a code is required depends on your alarm panel and its configuration.
-- To silence the alarm after triggering, use [Disarm alarm](/actions/alarm_control_panel.alarm_disarm/).
+- **触发警报**动作适用于 Home Assistant 中任何支持触发的警报控制面板{% term 实体 %}。
+- 触发警报会将其设置为已触发状态，这通常会鸣响警笛并发送通知。在生产环境中使用时请谨慎。
+- 是否需要密码取决于您的警报面板及其配置。
+- 要在触发后使警报静音，请使用[解除警报](/actions/alarm_control_panel.alarm_disarm/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Action: trigger the alarm for testing
+### 动作：触发警报以进行测试
 
-Manually trigger the alarm to verify your siren and notification automations are working. Remember to disarm it again once you've confirmed everything works.
+手动触发警报以验证您的警笛和通知自动化是否正常工作。确认一切正常后，请记得再次解除警报。
 
-- **Action**: Trigger alarm
-  - **Target**: Home alarm
+- **动作**：触发警报
+  - **目标**：家庭警报
 
-{% details "YAML example for manually triggering the alarm" %}
+{% details "手动触发警报的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -97,17 +97,17 @@ action: |
 
 {% enddetails %}
 
-### Automation: trigger the alarm on a panic button press
+### 自动化：按下紧急按钮时触发警报
 
-Wire a physical button to trigger the alarm instantly. Keep the button in a discreet location so you have a quick way to sound the alarm in an emergency.
+连接一个物理按钮以立即触发警报。将按钮放置在隐蔽的位置，以便在紧急情况下能快速发出警报。
 
-- **Trigger**: State changed
-  - **Entity**: Panic button sensor
-  - **To**: On
-- **Action**: Trigger alarm
-  - **Target**: Home alarm
+- **触发器**：状态改变
+  - **实体**：紧急按钮传感器
+  - **到**：On
+- **动作**：触发警报
+  - **目标**：家庭警报
 
-{% details "YAML example for a panic button alarm trigger" %}
+{% details "紧急按钮触发警报的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -124,21 +124,21 @@ automation: |
 
 {% enddetails %}
 
-### Automation: trigger the alarm on smoke detection
+### 自动化：检测到烟雾时触发警报
 
-If a smoke sensor goes off while the alarm is not disarmed, trigger the alarm to sound the siren and alert you immediately.
+如果烟雾传感器在警报未解除时被触发，则触发警报以鸣响警笛并立即向您发出警报。
 
-- **Trigger**: State changed
-  - **Entity**: Smoke detector sensor
-  - **To**: Detected
-- **Condition**: Not
-  - **Condition**: State
-    - **Entity**: Home alarm
-    - **State**: Disarmed
-- **Action**: Trigger alarm
-  - **Target**: Home alarm
+- **触发器**：状态改变
+  - **实体**：烟雾探测器传感器
+  - **到**：Detected
+- **条件**：非
+  - **条件**：状态
+    - **实体**：家庭警报
+    - **状态**：Disarmed
+- **动作**：触发警报
+  - **目标**：家庭警报
 
-{% details "YAML example for triggering the alarm on smoke detection" %}
+{% details "检测到烟雾时触发警报的 YAML 示例" %}
 
 {% example %}
 automation: |

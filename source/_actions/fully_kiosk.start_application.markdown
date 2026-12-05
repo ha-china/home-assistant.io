@@ -1,44 +1,44 @@
 ---
-title: "Start application"
+title: "启动应用程序"
 action: fully_kiosk.start_application
 domain: fully_kiosk
-description: "Starts an application on the device running Fully Kiosk Browser."
+description: "在运行 Fully Kiosk Browser 的设备上启动应用程序。"
 related_actions:
   - fully_kiosk.load_url
   - fully_kiosk.set_config
 ---
 
-This action launches an Android app on the device running Fully Kiosk Browser.
+此动作会在运行 Fully Kiosk Browser 的设备上启动一个 Android 应用。
 
-You refer to the app by its package name, for example `de.ozerov.fully` for Fully Kiosk Browser itself.
+您可以通过应用的包名来引用它，例如 Fully Kiosk Browser 本身为 `de.ozerov.fully`。
 
 {% include actions/ui_header.md %}
 
-To start an application from an automation or a script:
+要从自动化或脚本中启动应用程序：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Fully Kiosk Browser: Start application**.
-6. Select the **Device ID** to start the application on.
-7. Enter the **Application** package name to start.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 来创建一个新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **Fully Kiosk Browser: Start application**。
+6. 选择要在其上启动应用程序的 **Device ID**。
+7. 输入要启动的 **Application** 包名。
+8. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Device ID:
-  description: The device running Fully Kiosk Browser to start the application on.
+  description: 运行 Fully Kiosk Browser 的设备，用于在其上启动应用程序。
   required: true
 Application:
-  description: The package name of the application to start.
+  description: 要启动的应用程序的包名。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fully_kiosk.start_application`:
+在 YAML 中，将此动作称为 `fully_kiosk.start_application`：
 
 {% example %}
 action: |
@@ -48,17 +48,17 @@ action: |
     application: "de.ozerov.fully"
 {% endexample %}
 
-This launches the Fully Kiosk Browser app on the selected device.
+这会在所选设备上启动 Fully Kiosk Browser 应用。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The device running Fully Kiosk Browser to start the application on.
+  description: 运行 Fully Kiosk Browser 的设备，用于在其上启动应用程序。
   required: true
   type: string
 application:
-  description: The package name of the application to start.
+  description: 要启动的应用程序的包名。
   required: true
   type: string
 {% endoptions_yaml %}

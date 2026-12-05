@@ -1,6 +1,6 @@
 ---
 title: Electrolux
-description: Instructions on how to set up the Electrolux official integration within Home Assistant.
+description: 在 Home Assistant 中设置 Electrolux 官方集成的说明。
 ha_release: 2026.12
 ha_iot_class: Cloud Push
 ha_codeowners:
@@ -26,286 +26,286 @@ ha_platforms:
 ha_quality_scale: bronze
 related:
   - url: https://developer.electrolux.one/documentation
-    title: Electrolux Group for Developers documentation
+    title: Electrolux Group 开发者文档
 ---
 
-The **Electrolux** {% term integration %} lets you connect and control your home appliances through the [official third-party API](https://developer.electrolux.one).
+**Electrolux** {% term integration %} 集成可让您通过[官方第三方 API](https://developer.electrolux.one) 连接和控制您的家用电器。
 
-[Electrolux Group](https://www.electroluxgroup.com/) is a global appliance manufacturer that designs and produces solutions for taste, care, and wellbeing experiences. The company develops and sells products under several consumer brands, including **Electrolux**, **AEG**, and **Frigidaire**.
+[Electrolux Group](https://www.electroluxgroup.com/) 是一家全球性的家电制造商，致力于设计和生产围绕美食、呵护与健康体验的解决方案。该公司以多个消费品牌开发和销售产品，包括 **Electrolux**、**AEG** 和 **Frigidaire**。
 
-## Use cases
+## 使用场景
 
-- Get a notification when the dishwasher or washing machine finishes.
-- Start the robot vacuum when everyone leaves the house.
-- Turn on the air purifier when the PM2.5 level rises.
+- 洗碗机或洗衣机完成工作时收到通知。
+- 当所有人都离开家时启动机器人吸尘器。
+- 当 PM2.5 水平升高时打开空气净化器。
 
-## Supported devices
+## 支持的设备
 
-The integration supports the following appliance types:
+该集成支持以下家电类型：
 
-- Dishwasher
-- Washer dryer
-- Washing machine
-- Dryer
-- Refrigerator
-- Hob
-- Hood
-- Oven
-- Air purifier
-- Air conditioner
-- Dehumidifier
-- Robot vacuum cleaner
+- 洗碗机
+- 洗烘一体机
+- 洗衣机
+- 干衣机
+- 冰箱
+- 灶具
+- 抽油烟机
+- 烤箱
+- 空气净化器
+- 空调
+- 除湿机
+- 机器人吸尘器
 
-## Prerequisites
+## 前提条件
 
-1. Log in to the [Electrolux Group for Developers](https://developer.electrolux.one/login) site using the same account you use in the Electrolux Group mobile apps.
-2. Go to the **Dashboard**.
-3. Create a new **API key**.
-4. Generate the **Access Token** and **Refresh Token**.
+1. 使用您在 Electrolux Group 移动应用中使用的同一账户登录 [Electrolux Group for Developers](https://developer.electrolux.one/login) 网站。
+2. 前往 **Dashboard**（仪表盘）。
+3. 创建一个新的 **API key**（API 密钥）。
+4. 生成 **Access Token**（访问令牌）和 **Refresh Token**（刷新令牌）。
 
-After you have these credentials, you can use them to set up the Electrolux integration in Home Assistant.
+获得这些凭据后，您就可以使用它们在 Home Assistant 中设置 Electrolux 集成。
 
 {% include integrations/config_flow.md %}
 
-Enter the following:
+输入以下内容：
 {% configuration_basic %}
 API key:
-    description: "Your developer API key from Electrolux Group for Developers."
+    description: "您在 Electrolux Group for Developers 上的开发者 API 密钥。"
 Access token:
-    description: "The access token provided by Electrolux Group for Developers to access your devices."
+    description: "由 Electrolux Group for Developers 提供的、用于访问您设备的访问令牌。"
 Refresh token:
-    description: "The refresh token used to renew your access token."
+    description: "用于更新访问令牌的刷新令牌。"
 {% endconfiguration_basic %}
 
-## Reconfiguring the integration
+## 重新配置集成
 
-If you need to replace your API key or tokens, you can reconfigure the integration without removing it.
+如果您需要更换 API 密钥或令牌，可以在不移除集成的情况下重新配置它。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select **Electrolux**.
-2. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Reconfigure**.
-3. On the [Electrolux Group for Developers](https://developer.electrolux.one/generateToken) site, generate a new access token and refresh token.
-4. Enter your **API key**, **Access token**, and **Refresh token**, then select **Submit**.
+1. 前往 {% my integrations title="**设置** > **设备与服务**" %}，然后选择 **Electrolux**。
+2. 在该条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **重新配置**。
+3. 在 [Electrolux Group for Developers](https://developer.electrolux.one/generateToken) 网站上，生成新的访问令牌和刷新令牌。
+4. 输入您的 **API key**（API 密钥）、**Access token**（访问令牌）和 **Refresh token**（刷新令牌），然后选择 **提交**。
 
-If your tokens stop working, Home Assistant asks you to reauthenticate.
-You enter the new credentials the same way.
+如果您的令牌失效，Home Assistant 会要求您重新进行身份验证。
+您可以按照相同的方式输入新的凭据。
 
-## Supported functionality
+## 支持的功能
 
-The **Electrolux** integration provides the following entities.
+**Electrolux** 集成提供以下实体。
 
 {% note %}
-Entity availability depends on the appliance type and model. Some entities may not be supported by certain appliances and could appear as unavailable or not appear at all.
+实体的可用性取决于家电类型和型号。某些实体可能不受特定家电支持，可能显示为不可用或根本不出现。
 {% endnote %}
 
-### Binary sensor
+### 二进制传感器（binary sensor）
 
-- **Connection state**
-  - **Description**: Reports if the appliance is connected to the network.
-  - **Available for appliance types**: All appliances.
-- **Drawer status**
-  - **Description**: Shows if the drawer of the appliance is open or closed.
-  - **Available for appliance types**: Hood.
-- **Auto switch off event**
-  - **Description**: The Auto Switch Off event indicates when the appliance can be automatically turned off.
-  - **Available for appliance types**: Hood.
-- **Charcoal filter**
-  - **Description**: Reports if charcoal filter is active.
-  - **Available for appliance types**: Hood.
-- **Zone 1 pot detected**, **Zone 2 pot detected**, and so on
-  - **Description**: Detects if there is a pot on the zone. There is one sensor for each zone.
-  - **Available for appliance types**: Hob.
-- **Door state**
-  - **Description**: Reports whether the door is open or closed.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher.
-  - **Remarks**: On double ovens, there is a sensor for each cavity: **Upper door state** and **Lower door state**.
-- **Fridge door**, **Freezer door**, and **Extra cavity door**
-  - **Description**: Reports whether the door of each compartment is open or closed.
-  - **Available for appliance types**: Refrigerator.
-- **UI lock mode**
-  - **Description**: Reports if the user interface is locked.
-  - **Available for appliance types**: Washing machine, Dryer, Washer dryer, Dishwasher, Refrigerator, Hob.
-- **Food probe state**
-  - **Description**: Reports whether the food probe is inserted or not.
-  - **Available for appliance types**: Oven.
-  - **Remarks**: On double ovens, there is a sensor for each cavity: **Upper food probe state** and **Lower food probe state**.
+- **连接状态**
+  - **描述**：报告家电是否已连接到网络。
+  - **适用的家电类型**：所有家电。
+- **抽屉状态**
+  - **描述**：显示家电的抽屉是打开还是关闭。
+  - **适用的家电类型**：抽油烟机。
+- **自动关机事件**
+  - **描述**：自动关机事件指示家电何时可以被自动关闭。
+  - **适用的家电类型**：抽油烟机。
+- **活性炭过滤器**
+  - **描述**：报告活性炭过滤器是否处于活动状态。
+  - **适用的家电类型**：抽油烟机。
+- **灶区 1 检测到锅具**、**灶区 2 检测到锅具**等
+  - **描述**：检测灶区上是否有锅具。每个灶区有一个传感器。
+  - **适用的家电类型**：灶具。
+- **门状态**
+  - **描述**：报告门是打开还是关闭。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机。
+  - **备注**：在双腔烤箱上，每个腔体都有一个传感器：**上门状态**和**下门状态**。
+- **冷藏室门**、**冷冻室门**和**额外腔体门**
+  - **描述**：报告每个隔间的门是打开还是关闭。
+  - **适用的家电类型**：冰箱。
+- **UI 锁定模式**
+  - **描述**：报告用户界面是否已锁定。
+  - **适用的家电类型**：洗衣机、干衣机、洗烘一体机、洗碗机、冰箱、灶具。
+- **食物探针状态**
+  - **描述**：报告食物探针是否已插入。
+  - **适用的家电类型**：烤箱。
+  - **备注**：在双腔烤箱上，每个腔体都有一个传感器：**上食物探针状态**和**下食物探针状态**。
 
-### Button
+### 按钮（button）
 
-This entity is used to control the appliance with the following actions:
+此实体用于通过以下操作控制家电：
 
-- **Appliance start**
-  - **Description**: Begin operation.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher.
-  - **Remarks**: On double ovens, there are buttons for each cavity: **Upper oven start** and **Lower oven start**.
-- **Appliance pause**
-  - **Description**: Temporarily pause operation.
-  - **Available for appliance types**: Washing machine, Dryer, Washer dryer, Dishwasher.
-- **Appliance resume**
-  - **Description**: Continue a paused operation.
-  - **Available for appliance types**: Washing machine, Dryer, Washer dryer, Dishwasher.
-- **Appliance stop**
-  - **Description**: Stop the appliance.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher.
-  - **Remarks**: On double ovens, there are buttons for each cavity: **Upper oven stop** and **Lower oven stop**.
+- **家电启动**
+  - **描述**：开始运行。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机。
+  - **备注**：在双腔烤箱上，每个腔体都有一个按钮：**上烤箱启动**和**下烤箱启动**。
+- **家电暂停**
+  - **描述**：暂时暂停运行。
+  - **适用的家电类型**：洗衣机、干衣机、洗烘一体机、洗碗机。
+- **家电恢复**
+  - **描述**：继续已暂停的运行。
+  - **适用的家电类型**：洗衣机、干衣机、洗烘一体机、洗碗机。
+- **家电停止**
+  - **描述**：停止家电。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机。
+  - **备注**：在双腔烤箱上，每个腔体都有一个按钮：**上烤箱停止**和**下烤箱停止**。
 
-### Climate
+### 气候（climate）
 
-Air conditioners are added as a climate entity.
-You can change the mode, set the target temperature, turn the air conditioner on or off, adjust the fan speed, and read the current temperature.
+空调会作为气候实体添加。
+您可以更改模式、设置目标温度、打开或关闭空调、调节风扇速度，以及读取当前温度。
 
-### Fan
+### 风扇（fan）
 
-- **Fan**
-  - **Description**: Allows turning on and off the air purifier, setting the fan speed, and setting the work mode of the air purifier.
-  - **Available for appliance types**: Air purifier.
+- **风扇**
+  - **描述**：允许打开和关闭空气净化器、设置风扇速度以及设置空气净化器的工作模式。
+  - **适用的家电类型**：空气净化器。
 
-### Humidifier
+### 加湿器（humidifier）
 
-Dehumidifiers are added as a humidifier entity.
-You can change the operating mode, set the target humidity, read the current humidity, and turn the dehumidifier on or off.
+除湿机会作为加湿器实体添加。
+您可以更改运行模式、设置目标湿度、读取当前湿度，以及打开或关闭除湿机。
 
-### Light
+### 灯光（light）
 
-- **Cavity light**
-  - **Description**: Turn the cavity light on or off.
-  - **Available for appliance types**: Oven.
-  - **Remarks**: On double ovens, there is a light for each cavity: **Upper cavity light** and **Lower cavity light**.
-- **Light**
-  - **Description**: Turn the hood light on or off, and change its color temperature and brightness.
-  - **Available for appliance types**: Hood.
+- **腔体灯**
+  - **描述**：打开或关闭腔体灯。
+  - **适用的家电类型**：烤箱。
+  - **备注**：在双腔烤箱上，每个腔体都有一盏灯：**上腔体灯**和**下腔体灯**。
+- **灯光**
+  - **描述**：打开或关闭抽油烟机灯，并更改其色温和亮度。
+  - **适用的家电类型**：抽油烟机。
 
-### Number
+### 数字（number）
 
-- **Target temperature**
-  - **Description**: Set or report the target temperature.
-  - **Available for appliance types**: Oven.
-  - **Remarks**: On double ovens, there is a number for each cavity: **Upper cavity target temperature** and **Lower cavity target temperature**.
-- **Fridge target temperature** and **Freezer target temperature**
-  - **Description**: Set or report the target temperature of the fridge or freezer compartment.
-  - **Available for appliance types**: Refrigerator.
+- **目标温度**
+  - **描述**：设置或报告目标温度。
+  - **适用的家电类型**：烤箱。
+  - **备注**：在双腔烤箱上，每个腔体都有一个数字实体：**上腔体目标温度**和**下腔体目标温度**。
+- **冷藏室目标温度**和**冷冻室目标温度**
+  - **描述**：设置或报告冷藏室或冷冻室隔间的目标温度。
+  - **适用的家电类型**：冰箱。
 
-### Select
+### 选择（select）
 
-- **Temperature**
-  - **Description**: Used to select or report the analog temperature setting.
-  - **Available for appliance types**: Washing machine, Washer dryer.
-- **Spin speed**
-  - **Description**: Used to select or report the spin speed.
-  - **Available for appliance types**: Washing machine, Washer dryer.
-- **Program**
-  - **Description**: Used to select or report the program.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher.
-- **Lower cavity program**
-  - **Description**: Used to select or report the program of the lower cavity on double ovens.
-  - **Available for appliance types**: Oven.
-- **Upper cavity program**
-  - **Description**: Used to select or report the program of the upper cavity on double ovens.
-  - **Available for appliance types**: Oven.
-- **Fan level**
-  - **Description**: Used to select the fan level, allowing to turn off the fan entirely.
-  - **Available for appliance types**: Hob, Hood.
-- **Hood state**
-  - **Description**: Used to select or report the current state of the hood.
-  - **Available for appliance types**: Hob.
-- **Sound tone**
-  - **Description**: Used to select the sound tone.
-  - **Available for appliance types**: Hob.
-- **Fan speed**
-  - **Description**: Used to select the fan speed; cannot be used to turn off the fan.
-  - **Available for appliance types**: Dehumidifier.
+- **温度**
+  - **描述**：用于选择或报告模拟温度设置。
+  - **适用的家电类型**：洗衣机、洗烘一体机。
+- **脱水转速**
+  - **描述**：用于选择或报告脱水转速。
+  - **适用的家电类型**：洗衣机、洗烘一体机。
+- **程序**
+  - **描述**：用于选择或报告程序。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机。
+- **下腔体程序**
+  - **描述**：用于选择或报告双腔烤箱下腔体的程序。
+  - **适用的家电类型**：烤箱。
+- **上腔体程序**
+  - **描述**：用于选择或报告双腔烤箱上腔体的程序。
+  - **适用的家电类型**：烤箱。
+- **风扇档位**
+  - **描述**：用于选择风扇档位，允许完全关闭风扇。
+  - **适用的家电类型**：灶具、抽油烟机。
+- **抽油烟机状态**
+  - **描述**：用于选择或报告抽油烟机的当前状态。
+  - **适用的家电类型**：灶具。
+- **提示音**
+  - **描述**：用于选择提示音。
+  - **适用的家电类型**：灶具。
+- **风扇速度**
+  - **描述**：用于选择风扇速度；不能用于关闭风扇。
+  - **适用的家电类型**：除湿机。
 
-### Sensor
+### 传感器（sensor）
 
-- **Air filter state**
-  - **Description**: Reports air filter status.
-  - **Available for appliance types**: Refrigerator.
-- **Appliance state**
-  - **Description**: Reports the current appliance state.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher, Hood, Hob.
-  - **Remarks**: On double ovens, there is a sensor for each cavity: **Upper cavity appliance state** and **Lower cavity appliance state**.
-- **Fridge appliance state**, **Freezer appliance state**, **Ice maker appliance state**, and **Extra cavity appliance state**
-  - **Description**: Reports the current state of each compartment.
-  - **Available for appliance types**: Refrigerator.
-- **Battery**
-  - **Description**: Reports the battery level.
-  - **Available for appliance types**: Robot vacuum cleaner.
-- **Current temperature**
-  - **Description**: Reports the current cavity temperature.
-  - **Available for appliance types**: Oven.
-  - **Remarks**: On double ovens, there is a sensor for each cavity: **Upper cavity current temperature** and **Lower cavity current temperature**.
-- **Cycle phase**
-  - **Description**: Reports the current wash/dry cycle phase.
-  - **Available for appliance types**: Washing machine, Dryer, Washer dryer, Dishwasher.
-- **End at**
-  - **Description**: Reports when the appliance will stop running.
-  - **Available for appliance types**: Washing machine, Dryer, Washer dryer, Dishwasher.
-  - **Remarks**: Disabled by default.
-- **Extra cavity target temperature**
-  - **Description**: Reports the target temperature of the extra cavity (flexible drawer).
-  - **Available for appliance types**: Refrigerator.
-- **Food probe temperature**
-  - **Description**: Reports food probe temperature.
-  - **Available for appliance types**: Oven.
-  - **Remarks**: On double ovens, there is a sensor for each cavity: **Upper food probe temperature** and **Lower food probe temperature**.
+- **空气过滤器状态**
+  - **描述**：报告空气过滤器状态。
+  - **适用的家电类型**：冰箱。
+- **家电状态**
+  - **描述**：报告家电的当前状态。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机、抽油烟机、灶具。
+  - **备注**：在双腔烤箱上，每个腔体都有一个传感器：**上腔体家电状态**和**下腔体家电状态**。
+- **冷藏室家电状态**、**冷冻室家电状态**、**制冰机家电状态**和**额外腔体家电状态**
+  - **描述**：报告每个隔间的当前状态。
+  - **适用的家电类型**：冰箱。
+- **电池**
+  - **描述**：报告电池电量。
+  - **适用的家电类型**：机器人吸尘器。
+- **当前温度**
+  - **描述**：报告腔体的当前温度。
+  - **适用的家电类型**：烤箱。
+  - **备注**：在双腔烤箱上，每个腔体都有一个传感器：**上腔体当前温度**和**下腔体当前温度**。
+- **运行阶段**
+  - **描述**：报告当前的洗涤/烘干阶段。
+  - **适用的家电类型**：洗衣机、干衣机、洗烘一体机、洗碗机。
+- **结束时间**
+  - **描述**：报告家电将何时停止运行。
+  - **适用的家电类型**：洗衣机、干衣机、洗烘一体机、洗碗机。
+  - **备注**：默认禁用。
+- **额外腔体目标温度**
+  - **描述**：报告额外腔体（灵活抽屉）的目标温度。
+  - **适用的家电类型**：冰箱。
+- **食物探针温度**
+  - **描述**：报告食物探针温度。
+  - **适用的家电类型**：烤箱。
+  - **备注**：在双腔烤箱上，每个腔体都有一个传感器：**上食物探针温度**和**下食物探针温度**。
 - **PM1**
-  - **Description**: Reports concentration of fine particles 1 µm or smaller.
-  - **Available for appliance types**: Air purifier.
+  - **描述**：报告直径 1 µm 及以下细颗粒物的浓度。
+  - **适用的家电类型**：空气净化器。
 - **PM2.5**
-  - **Description**: Reports concentration of fine particles 2.5 µm or smaller.
-  - **Available for appliance types**: Air purifier.
+  - **描述**：报告直径 2.5 µm 及以下细颗粒物的浓度。
+  - **适用的家电类型**：空气净化器。
 - **PM10**
-  - **Description**: Reports concentration of particles 10 µm or smaller.
-  - **Available for appliance types**: Air purifier.
-- **Remote control**
-  - **Description**: Reports the remote control status.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher, Hood, Hob.
-- **Zone 1 residual heat state**, **Zone 2 residual heat state**, and so on
-  - **Description**: Reports residual heat in the zone. There is one sensor for each zone.
-  - **Available for appliance types**: Hob.
-- **Running time**
-  - **Description**: Reports the amount of time the appliance has been running for.
-  - **Available for appliance types**: Oven.
-  - **Remarks**: Disabled by default. Shown in hours by default. On double ovens, there is a sensor for each cavity: **Upper cavity running time** and **Lower cavity running time**.
-- **Start at**
-  - **Description**: Reports when the appliance will start running.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher.
-  - **Remarks**: Disabled by default. On double ovens, there is a sensor for each cavity: **Upper cavity start at** and **Lower cavity start at**.
-- **Time left**
-  - **Description**: Reports the amount of time left until the appliance stops running.
-  - **Available for appliance types**: Oven, Washing machine, Dryer, Washer dryer, Dishwasher.
-  - **Remarks**: Disabled by default. Shown in hours by default. On double ovens, there is a sensor for each cavity: **Upper cavity time left** and **Lower cavity time left**.
+  - **描述**：报告直径 10 µm 及以下颗粒物的浓度。
+  - **适用的家电类型**：空气净化器。
+- **远程控制**
+  - **描述**：报告远程控制状态。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机、抽油烟机、灶具。
+- **灶区 1 余热状态**、**灶区 2 余热状态**等
+  - **描述**：报告灶区的余热。每个灶区有一个传感器。
+  - **适用的家电类型**：灶具。
+- **运行时间**
+  - **描述**：报告家电已运行的时间。
+  - **适用的家电类型**：烤箱。
+  - **备注**：默认禁用。默认以小时显示。在双腔烤箱上，每个腔体都有一个传感器：**上腔体运行时间**和**下腔体运行时间**。
+- **开始时间**
+  - **描述**：报告家电将何时开始运行。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机。
+  - **备注**：默认禁用。在双腔烤箱上，每个腔体都有一个传感器：**上腔体开始时间**和**下腔体开始时间**。
+- **剩余时间**
+  - **描述**：报告家电停止运行前的剩余时间。
+  - **适用的家电类型**：烤箱、洗衣机、干衣机、洗烘一体机、洗碗机。
+  - **备注**：默认禁用。默认以小时显示。在双腔烤箱上，每个腔体都有一个传感器：**上腔体剩余时间**和**下腔体剩余时间**。
 - **TVOC**
-  - **Description**: Reports total volatile organic compounds.
-  - **Available for appliance types**: Air purifier.
-- **Water filter state**
-  - **Description**: Reports water filter status.
-  - **Available for appliance types**: Refrigerator.
-- **Window notification**
-  - **Description**: Reports if a window needs to be opened.
-  - **Available for appliance types**: Hob.
+  - **描述**：报告总挥发性有机化合物。
+  - **适用的家电类型**：空气净化器。
+- **水过滤器状态**
+  - **描述**：报告水过滤器状态。
+  - **适用的家电类型**：冰箱。
+- **开窗提醒**
+  - **描述**：报告是否需要打开窗户。
+  - **适用的家电类型**：灶具。
 
-### Switch
+### 开关（switch）
 
-- **Child lock**
-  - **Description**: Enables the child lock function. This switch cannot be turned off remotely.
-  - **Available for appliance types**: Hob.
+- **童锁**
+  - **描述**：启用童锁功能。此开关无法远程关闭。
+  - **适用的家电类型**：灶具。
 
-### Vacuum
+### 吸尘器（vacuum）
 
-This entity lets you control Electrolux Group robot vacuum cleaners. You can start, stop, and pause cleaning, send the vacuum back to its charging dock, change the fan speed, and see the vacuum's current state.
+此实体可让您控制 Electrolux Group 机器人吸尘器。您可以启动、停止和暂停清扫，让吸尘器返回充电座，更改风扇速度，以及查看吸尘器的当前状态。
 
-On Pure i series (PUREi9), 700 (Gordias), and 800 (Cybele) robot vacuums, you can also clean specific areas.
+在 Pure i 系列（PUREi9）、700（Gordias）和 800（Cybele）机器人吸尘器上，您还可以清扫特定区域。
 
-## Data updates
+## 数据更新
 
-The integration receives updates from the Electrolux cloud as soon as they happen.
-Each time Home Assistant connects to the Electrolux cloud, for example after a restart, it adds new appliances from your account.
-It also removes devices for appliances that are no longer in your account.
+该集成会在 Electrolux 云端发生更新时立即接收更新。
+每次 Home Assistant 连接到 Electrolux 云端时（例如重启后），它都会添加您账户中的新家电。
+它还会移除已不在您账户中的家电对应的设备。
 
-## Known limitations
+## 已知限制
 
-- The Electrolux Group third-party API does not provide full parity with the mobile app. Some options or settings available in the app may be unavailable or limited in Home Assistant.
+- Electrolux Group 第三方 API 与移动应用并不完全一致。应用中可用的某些选项或设置在 Home Assistant 中可能不可用或受限。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

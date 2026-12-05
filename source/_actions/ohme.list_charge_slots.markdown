@@ -1,44 +1,44 @@
 ---
-title: "List charge slots"
+title: "列出充电时段"
 action: ohme.list_charge_slots
 domain: ohme
 response: required
-description: "Returns a list of charge slots."
+description: "返回充电时段列表。"
 related_actions:
   - ohme.set_price_cap
 ---
 
-The **Ohme: List charge slots** action fetches the charge slots from the plan that Ohme generated for your charger. Charge slots are only returned while a charge is in progress.
+**Ohme: 列出充电时段**动作会从 Ohme 为您的充电桩生成的充电计划中获取充电时段。只有在充电进行中时才会返回充电时段。
 
 {% include actions/ui_header.md %}
 
-To list charge slots from an automation or a script:
+要在自动化或脚本中列出充电时段：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Ohme: List charge slots**.
-6. Select the **Ohme account** to use.
-7. In the **Response variable** field, enter a name to store the result, for example `charge_slots`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Ohme: List charge slots**。
+6. 选择要使用的 **Ohme account**。
+7. 在 **Response variable** 字段中，输入一个名称来存储结果，例如 `charge_slots`。
+8. 选择 **Save**。
 
-This action does not support targets. Instead, you select the account through the **Ohme account** field.
+此动作不支持目标。您需要通过 **Ohme account** 字段来选择账户。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Ohme account:
-  description: The Ohme account to return charge slots for.
+  description: 要返回其充电时段的 Ohme 账户。
   required: true
 Response variable:
-  description: The name of the variable where the result will be stored. If not provided, the result won't be stored.
+  description: 用于存储结果的变量名称。如果未提供，结果将不会被存储。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ohme.list_charge_slots`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `ohme.list_charge_slots`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -48,36 +48,36 @@ action: |
   response_variable: charge_slots
 {% endexample %}
 
-This fetches the current charge slots for the account.
+这会获取该账户当前的充电时段。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The Ohme account to return charge slots for.
+    要返回其充电时段的 Ohme 账户。
   required: true
   type: string
 response_variable:
   description: >
-    The name of the variable where the result will be stored.
-    If not provided, the result won't be stored.
+    用于存储结果的变量名称。
+    如果未提供，结果将不会被存储。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `slots` list. Each charge slot includes the following fields:
+响应包含一个 `slots` 列表。每个充电时段包含以下字段：
 
-- `start`: The start date and time of the slot.
-- `end`: The end date and time of the slot.
-- `power`: The average power during the slot, in watts.
-- `energy`: The energy delivered during the slot, in watt-hours.
+- `start`：时段的开始日期和时间。
+- `end`：时段的结束日期和时间。
+- `power`：时段内的平均功率，单位为瓦。
+- `energy`：时段内输送的电能，单位为瓦时。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 slots:
@@ -95,14 +95,14 @@ slots:
 
 {% include actions/more_examples.md %}
 
-### Automation: log tonight's charge slots when the car plugs in
+### 自动化：汽车插入充电时记录今晚的充电时段
 
-Charge slots are only returned if a charge is in progress. This automation fires the moment the car is plugged in, fetches the planned charge slots, and sends them as a notification. With this automation you can confirm the charger has scheduled charging in the cheapest and lowest-carbon window without opening the app.
+只有在充电进行中时才会返回充电时段。此自动化会在汽车插入充电的那一刻触发，获取计划的充电时段，并将其作为通知发送。通过此自动化，您无需打开应用即可确认充电桩已在最便宜、碳排放最低的时间窗口安排了充电。
 
-- **Trigger**: State changed (sensor `sensor.ohme_home_pro_status` changes from `unplugged`)
-- **Action**: Ohme: List charge slots
-- **Action**: Send a notification message
-  - **Target**: My Device (`notify.my_device`)
+- **触发器**：状态改变（传感器 `sensor.ohme_home_pro_status` 从 `unplugged` 变化）
+- **动作**：Ohme: List charge slots
+- **动作**：发送通知消息
+  - **目标**：My Device（`notify.my_device`）
 
 {% details "YAML example for sending notification with car charge slots" %}
 

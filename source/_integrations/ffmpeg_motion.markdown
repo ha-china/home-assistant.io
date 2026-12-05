@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to integrate an FFmpeg-based motion binary sensor
+description: 关于如何集成基于 FFmpeg 的动态二进制传感器的说明
 ha_release: 0.27
 ha_domain: ffmpeg_motion
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **FFmpeg Motion** {% term integration %} allows you to use any video feed with [FFmpeg](https://www.ffmpeg.org/) for motion sensors in Home Assistant.
+**FFmpeg Motion** {% term integration %} 允许您在 Home Assistant 中使用任何带有 [FFmpeg](https://www.ffmpeg.org/) 的视频源作为动态传感器。
 
 {% note %}
 
-If the `ffmpeg` process is broken, the sensor will be unavailable. To control the FFmpeg process of the sensor, use the `ffmpeg.start`, `ffmpeg.stop`, and `ffmpeg.restart` actions.
+如果 `ffmpeg` 进程损坏，传感器将不可用。要控制传感器的 FFmpeg 进程，请使用 `ffmpeg.start`、`ffmpeg.stop` 和 `ffmpeg.restart` 动作。
 
 {% endnote %}
 
-## Motion
+## 动态检测
 
-FFmpeg doesn't have a motion detection filter, but can use a scene filter to detect a new scene/motion. You can set how much needs to change to detect motion with the option 'changes', the percent value of change between frames. If you want a really small value for 'changes', you can also add a denoise filter.
+FFmpeg 没有动态检测滤镜，但可以使用场景滤镜来检测新场景/动态。您可以通过 'changes' 选项设置检测动态所需的画面变化程度，该值为帧之间变化的百分比。如果您想为 'changes' 设置一个非常小的值，还可以添加一个降噪滤镜。
 
-## Configuration
+## 配置
 
-To add FFmpeg with motion detection to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中添加带有动态检测的 FFmpeg，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -33,55 +33,55 @@ binary_sensor:
 
 {% configuration %}
 input:
-  description: An FFmpeg-compatible input file, stream, or feed.
+  description: 与 FFmpeg 兼容的输入文件、流或视频源。
   required: true
   type: string
 name:
-  description: Override the name of your camera for the frontend.
+  description: 覆盖前端中摄像头的名称。
   required: false
   type: string
 initial_state:
-  description: Start `ffmpeg` with Home Assistant.
+  description: 随 Home Assistant 一起启动 `ffmpeg`。
   required: false
   type: boolean
   default: true
 changes:
-  description: How much needs to change between two frames to detect it as motion, value in percentage (a lower value is more sensitive).
+  description: 两帧之间需要变化多少才能检测为动态，以百分比表示（值越低越灵敏）。
   required: false
   type: integer
   default: 10
 reset:
-  description: The time to reset the state after no new motion is detected.
+  description: 在未检测到新动态后重置状态的时间。
   required: false
   type: integer
   default: 20
 repeat:
-  description: How many events need to be detected in *repeat_time* to trigger a motion, 0 repeats means deactivated.
+  description: 在 *repeat_time* 内需要检测到多少个事件才触发动态，0 表示禁用重复。
   required: false
   type: integer
   default: 0
 repeat_time:
-  description: The span of time *repeat* events need to occur in before triggering a motion, 0 seconds means deactivated.
+  description: 触发动态前 *repeat* 个事件需要发生的时间跨度，0 秒表示禁用。
   required: false
   type: integer
   default: 0
 extra_arguments:
-  description: Extra options to pass to `ffmpeg`, e.g., video denoise filtering.
+  description: 传递给 `ffmpeg` 的额外选项，例如视频降噪滤镜。
   required: false
   type: string
 {% endconfiguration %}
 
-To experiment with values (changes/100 is the scene value in `ffmpeg`):
+要试验这些值（changes/100 即 `ffmpeg` 中的场景值）：
 
 ```bash
 ffmpeg -i YOUR_INPUT -an -filter:v select=gt(scene\,0.1) -f framemd5 -
 ```
 
-If you are running into trouble with this sensor, please refer to the [troubleshooting section](/integrations/ffmpeg/#troubleshooting).
+如果您在使用此传感器时遇到问题，请参阅[故障排除部分](/integrations/ffmpeg/#troubleshooting)。
 
-### Tips
+### 提示
 
-- Use motion only in a custom area with [crop filter](https://ffmpeg.org/ffmpeg-filters.html#crop):
+- 仅在自定义区域内使用动态检测，配合[裁剪滤镜](https://ffmpeg.org/ffmpeg-filters.html#crop)：
 
 ```yaml
 extra_arguments: -filter:v "crop=100:100:12:34"

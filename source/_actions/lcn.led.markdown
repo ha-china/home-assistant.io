@@ -2,45 +2,45 @@
 title: "LED"
 action: lcn.led
 domain: lcn
-description: "Sets the LED state."
+description: "设置 LED 状态。"
 related_actions:
   - lcn.relays
   - lcn.pck
 ---
 
-This action sets the state of one of the LEDs on an LCN module. You can turn an LED on or off, or make it blink or flicker, which is handy for status indication.
+此动作用于设置 LCN 模块上某个 LED 的状态。您可以打开或关闭 LED，也可以让它闪烁或闪动，非常适合用于状态指示。
 
 {% include actions/ui_header.md %}
 
-To set the state of an LED from an automation or a script:
+要从自动化或脚本中设置 LED 的状态：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **LCN: LED**.
-6. Select the LCN module or group in the **Device** field, choose the **LED** port, and choose the **State**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **LCN: LED**。
+6. 在 **Device** 字段中选择 LCN 模块或分组，选择 **LED** 端口，然后选择 **State**。
+7. 选择 **Save**。
 
-This action does not support targets. Instead, you select the LCN module or group through the **Device** field.
+此动作不支持目标（target）。您需要通过 **Device** 字段来选择 LCN 模块或分组。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Device:
-  description: The LCN module or group to send the command to.
+  description: 要接收命令的 LCN 模块或分组。
   required: true
 LED:
-  description: "The LED port of the module, from `led1` to `led12`."
+  description: "模块的 LED 端口，从 `led1` 到 `led12`。"
   required: true
 State:
-  description: "The LED state to set. One of: `on`, `off`, `blink`, `flicker`."
+  description: "要设置的 LED 状态。可选值：`on`、`off`、`blink`、`flicker`。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `lcn.led`. A basic example looks like this:
+在 YAML 中，此动作写作 `lcn.led`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -51,24 +51,24 @@ action: |
     state: blink
 {% endexample %}
 
-This makes LED 6 of the selected module blink.
+这会使所选模块的 LED 6 闪烁。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the LCN module or group.
+    LCN 模块或分组的设备 ID。
   required: true
   type: string
 led:
   description: >
-    The LED port of the module, from `led1` to `led12`.
+    模块的 LED 端口，从 `led1` 到 `led12`。
   required: true
   type: string
 state:
   description: >
-    The LED state to set. See [States](/integrations/lcn/#states).
+    要设置的 LED 状态。参见 [States](/integrations/lcn/#states)。
   required: true
   type: string
 {% endoptions_yaml %}

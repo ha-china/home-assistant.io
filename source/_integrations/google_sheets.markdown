@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to use Google Sheets in Home Assistant.
+description: 在 Home Assistant 中使用 Google Sheets 的说明。
 ha_release: '2022.10'
 ha_domain: google_sheets
 api: Google Drive API
@@ -8,16 +8,16 @@ api2: Google Sheets API
 api2_link: https://console.cloud.google.com/apis/library/sheets.googleapis.com
 ---
 
-The **Google Sheets** {% term integration %} allows you to connect your [Google Drive](https://drive.google.com) to Home Assistant. The integration adds an action to allow you to append rows to a Sheets document. The idea is that you can store data on there for further processing. When you set up a config entry, your drive will have a new sheet called Home Assistant. You can then rename this to whatever you like.
+**Google Sheets** {% term integration %} 允许您将 [Google Drive](https://drive.google.com) 连接到 Home Assistant。该集成添加了一个动作，允许您向 Sheets 文档追加行。其理念是您可以在其中存储数据以供进一步处理。当您设置配置条目时，您的云端硬盘中将出现一个名为 Home Assistant 的新表格。您可以随后将其重命名为任意名称。
 
-**Note**:
-The integration currently only has access to that one document that is created during setup.
+**注意**：
+该集成目前只能访问设置过程中创建的那一个文档。
 
-## Prerequisites
+## 前提条件
 
-You need to configure developer credentials to allow Home Assistant to access your Google Account.
-These credentials are the same as the ones for [Nest](/integrations/nest), [YouTube](/integrations/youtube), and [Google Mail](/integrations/google_mail).
-These are not the same as *Device Auth* credentials previously recommended for [Google Calendar](/integrations/google).
+您需要配置开发者凭据，以允许 Home Assistant 访问您的 Google 账户。
+这些凭据与 [Nest](/integrations/nest)、[YouTube](/integrations/youtube) 和 [Google Mail](/integrations/google_mail) 所使用的凭据相同。
+它们与之前为 [Google Calendar](/integrations/google) 推荐的*设备授权*（Device Auth）凭据不同。
 
 
 {% include integrations/google_client_secret.md %}
@@ -28,12 +28,12 @@ These are not the same as *Device Auth* credentials previously recommended for [
 
 {% include integrations/actions.md %}
 
-## Troubleshooting
+## 故障排除
 
-If you have an error with your credentials you can delete them in the [Application Credentials](/integrations/application_credentials/) user interface.
+如果您的凭据出现错误，可以在[应用凭据](/integrations/application_credentials/)用户界面中删除它们。
 
-### Video tutorial
+### 视频教程
 
-This video tutorial explains how to set up the Google Sheets integration and how you can add data from Home Assistant to a Google Sheet.
+本视频教程讲解了如何设置 Google Sheets 集成，以及如何将 Home Assistant 中的数据添加到 Google Sheet。
 
 <lite-youtube videoid="hgGMgoxLYwo" videotitle="How to use Google Sheets in Home Assistant - TUTORIAL" posterquality="maxresdefault"></lite-youtube>

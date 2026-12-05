@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to integrate compensation sensors into Home Assistant.
+description: 关于如何将补偿传感器集成到 Home Assistant 的说明。
 ha_release: '2021.5'
 ha_domain: compensation
 ha_platforms:
@@ -8,36 +8,36 @@ ha_integration_type: helper
 ha_quality_scale: legacy
 ---
 
-The **Compensation** {% term integration %} consumes the {% term state %} from other {% term sensors %}. It exports the compensated value as state in a separate {% term entity %} and the following values as attributes: `entity_id` and `coefficients`. A single polynomial, linear by default, is fit to all data points provided.
+**补偿**（Compensation）{% term integration %}会读取其他{% term sensors %}的{% term state %}。它将补偿后的值作为状态导出到一个单独的{% term entity %}中，并将以下值作为属性导出：`entity_id` 和 `coefficients`。会对提供的所有数据点拟合一个多项式，默认为线性。
 
 {% include integrations/config_flow.md %}
 
-Further information about these configuration options can be found under the [YAML configuration](#yaml-configuration) section.
+有关这些配置选项的更多信息，请参阅 [YAML 配置](#yaml-configuration) 部分。
 
 {% configuration_basic %}
 Name:
-  description: The name the sensor should have.
+  description: 传感器应使用的名称。
 Entity:
-  description: The entity that provides the input.
+  description: 提供输入的实体。
 Data points:
-  description: "The collection of data point conversions. Set the uncompensated value and the compensated value per set."
+  description: "数据点转换的集合。为每一组设置未补偿的值和已补偿的值。"
 Attribute:
-  description: Attribute from the source to monitor/compensate. When omitted, the state value of the source will be used.
+  description: 要监视/补偿的源属性。省略时，将使用源的状态值。
 Degree:
-  description: "The degree of a polynomial. For example, Linear compensation (y = x + 3) has 1 degree, Quadratic compensation (y = x<sup>2</sup> + x + 3) has 2 degrees, and so on."
+  description: "多项式的阶数。例如，线性补偿（y = x + 3）的阶数为 1，二次补偿（y = x<sup>2</sup> + x + 3）的阶数为 2，依此类推。"
 Precision:
-  description: Defines the number of decimal places of the calculated sensor value.
+  description: 定义计算所得传感器值的小数位数。
 Unit of measurement:
-  description: Defines the units of measurement of the sensor, if any.
+  description: 定义传感器的测量单位（如果有）。
 Lower limit:
-  description: "Enables a lower limit for the sensor. The lower limit is defined by the data collection's data points, lowest the uncompensated value."
+  description: "为传感器启用下限。下限由数据集合中的数据点定义，即最低的未补偿值。"
 Upper limit:
-  description: "Enables an upper limit for the sensor. The upper limit is defined by the data collection's data points, greatest the uncompensated value."
+  description: "为传感器启用上限。上限由数据集合中的数据点定义，即最高的未补偿值。"
 {% endconfiguration_basic %}
 
-## YAML Configuration
+## YAML 配置
 
-To enable the compensation sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用补偿传感器，请将以下行添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -68,54 +68,54 @@ compensation:
 
 {% configuration %}
 attribute:
-  description: Attribute from the source to monitor/compensate. When omitted, the state value of the source will be used.
+  description: 要监视/补偿的源属性。省略时，将使用源的状态值。
   required: false
   type: string
 data_points:
-  description: "The collection of data point conversions with the format `[uncompensated_value, compensated_value]`, for example, `[1.0, 2.1]`. The number of required data points is equal to the polynomial `degree` + 1. For example, a linear compensation (with `degree: 1`) requires at least 2 data points."
+  description: "数据点转换的集合，格式为 `[uncompensated_value, compensated_value]`，例如 `[1.0, 2.1]`。所需的数据点数量等于多项式的 `degree` + 1。例如，线性补偿（`degree: 1`）至少需要 2 个数据点。"
   required: true
   type: list
 degree:
-  description: "The degree of a polynomial. For example, a linear compensation (y = x + 3) has 1 degree and a quadratic compensation (y = x<sup>2</sup> + x + 3) has 2 degrees."
+  description: "多项式的阶数。例如，线性补偿（y = x + 3）的阶数为 1，二次补偿（y = x<sup>2</sup> + x + 3）的阶数为 2。"
   required: false
   default: 1
   type: integer
 device_class:
-  description: Sets the [class of the device](/integrations/sensor#device-class), changing the device state and icon that is displayed on the frontend.
+  description: 设置[设备的类别](/integrations/sensor#device-class)，更改前端显示的设备状态和图标。
   required: false
   type: string
 lower_limit:
-  description: "Enables a lower limit for the sensor. The lower limit is defined by the data collections (`data_points`) lowest `uncompensated_value`. For example, if the lowest `uncompensated_value` value is `1.0` and the paired `compensated_value` is `0.0`, any `source` state less than `1.0` will produce a compensated state of `0.0`."
+  description: "为传感器启用下限。下限由数据集合（`data_points`）中最小的 `uncompensated_value` 定义。例如，如果最小的 `uncompensated_value` 值为 `1.0`，与之配对的 `compensated_value` 为 `0.0`，那么任何小于 `1.0` 的 `source` 状态都会产生 `0.0` 的补偿状态。"
   required: false
   type: boolean
   default: false
 name:
-  description: Name to use in the frontend.
+  description: 在前端中使用的名称。
   required: false
   type: string
 precision:
-  description: Defines the precision of the calculated values, through the argument of round().
+  description: 通过 round() 的参数定义计算值的精度。
   required: false
   default: 2
   type: integer
 source:
-  description: The entity to monitor/compensate.
+  description: 要监视/补偿的实体。
   required: true
   type: string
 state_class:
-  description: The [state_class](/integrations/sensor/#state-class) of the sensor.
+  description: 传感器的 [state_class](/integrations/sensor/#state-class)。
   required: false
   type: string
 unique_id:
-  description: An ID that uniquely identifies this sensor. Set this to a unique value to allow customization through the UI.
+  description: 唯一标识此传感器的 ID。将其设置为唯一值即可允许通过 UI 进行自定义。
   required: false
   type: string
 unit_of_measurement:
-  description: Defines the units of measurement of the sensor, if any. When a `device_class` is set, the unit must be one of the [units listed for that device class](/integrations/sensor/#list-of-available-device-classes).
+  description: 定义传感器的测量单位（如果有）。当设置了 `device_class` 时，单位必须是[该设备类别所列的单位](/integrations/sensor/#list-of-available-device-classes)之一。
   required: false
   type: string
 upper_limit:
-  description: "Enables an upper limit for the sensor. The upper limit is defined by the data collections (`data_points`) greatest `uncompensated_value`. For example, if the greatest `uncompensated_value` value is `5.0` and the paired `compensated_value` is `10.0`, any `source` state greater than `5.0` will produce a compensated state of `10.0`."
+  description: "为传感器启用上限。上限由数据集合（`data_points`）中最大的 `uncompensated_value` 定义。例如，如果最大的 `uncompensated_value` 值为 `5.0`，与之配对的 `compensated_value` 为 `10.0`，那么任何大于 `5.0` 的 `source` 状态都会产生 `10.0` 的补偿状态。"
   required: false
   type: boolean
   default: false

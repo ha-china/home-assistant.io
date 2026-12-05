@@ -1,37 +1,37 @@
 ---
-title: "Speedtest"
+title: "速度测试"
 action: iperf3.speedtest
 domain: iperf3
-description: "Runs an iperf3 speed test on demand."
+description: "按需运行 iperf3 速度测试。"
 ---
 
-Use this action to run an iperf3 speed test right away, instead of waiting for the next scheduled test. This is handy when you want an up-to-date measurement, for example to check your connection after making a network change.
+使用此动作可以立即运行 iperf3 速度测试，而无需等待下一次计划测试。当您想要获取最新测量结果时，这非常方便，例如在网络更改后检查您的连接。
 
 {% include actions/ui_header.md %}
 
-To run a speed test from an automation or a script:
+要从自动化或脚本中运行速度测试：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Iperf3: Speedtest**.
-6. Optionally, set the **Host** to test against a single configured server.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Iperf3: Speedtest**。
+6. 可选：设置 **主机** 以针对单个已配置的服务器进行测试。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Host:
-  description: The host name or IP address of a configured iperf3 server to test against. If left empty, the test runs against all configured servers.
+  description: 要测试的已配置 iperf3 服务器的主机名或 IP 地址。如果留空，则对所有已配置的服务器进行测试。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `iperf3.speedtest`. A basic example looks like this:
+在 YAML 中，此动作引用为 `iperf3.speedtest`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -40,38 +40,38 @@ action: |
     host: "iperf.he.net"
 {% endexample %}
 
-This runs a speed test against the `iperf.he.net` server.
+这将对 `iperf.he.net` 服务器运行速度测试。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 host:
   description: >
-    The host name or IP address of a configured iperf3 server to test against. If omitted,
-    the test runs against all configured servers.
+    要测试的已配置 iperf3 服务器的主机名或 IP 地址。如果省略，
+    则对所有已配置的服务器进行测试。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Leave the host empty to test every configured server at once.
-- This action is most useful when you've set a long scan interval and want a fresh result without waiting for the next automatic test.
+- 将主机留空可同时对所有已配置的服务器进行测试。
+- 当您设置了较长的扫描间隔，并希望在不等待下一次自动测试的情况下获得最新结果时，此动作最为有用。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: run a speed test after the router reboots
+### 自动化：路由器重启后运行速度测试
 
-When the router comes back online, run an iperf3 speed test so you have a fresh measurement of the connection.
+当路由器恢复在线时，运行 iperf3 速度测试，以便获得连接的最新测量结果。
 
-- **Trigger**: State changed
-  - **Entity**: Router online sensor
-  - **To**: On
-- **Action**: Iperf3: Speedtest
+- **触发器**：状态改变
+  - **实体**：路由器在线传感器
+  - **到**：On
+- **动作**：Iperf3: Speedtest
 
-{% details "YAML example for testing after a router reboot" %}
+{% details "路由器重启后测试的 YAML 示例" %}
 
 {% example %}
 automation: |

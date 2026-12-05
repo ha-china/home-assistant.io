@@ -2,40 +2,40 @@
 title: "PTZ"
 action: foscam.ptz
 domain: foscam
-description: "Pans or tilts a Foscam camera in a given direction."
+description: "将 Foscam 摄像头向指定方向平移或俯仰。"
 related_actions:
   - foscam.ptz_preset
 ---
 
-Use this action to pan or tilt a Foscam camera in a given direction from an automation or a script. This action is available for cameras that support pan, tilt, and zoom (PTZ).
+使用此动作（action）可以在自动化或脚本中让 Foscam 摄像头向指定方向平移或俯仰。此动作适用于支持平移、俯仰和变焦（PTZ）的摄像头。
 
 {% include actions/ui_header.md %}
 
-To move a camera from an automation or a script:
+要在自动化或脚本中移动摄像头：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Foscam camera you want to move.
-6. From the actions shown for that target, under **Foscam**, select **PTZ**.
-7. Select the **Movement** direction, and optionally set the **Travel time**.
-8. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要移动的 Foscam 摄像头。
+6. 在该目标显示的动作中，在 **Foscam** 下，选择 **PTZ**。
+7. 选择 **移动** 方向，并可选择设置 **移动时间**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Movement:
-  description: "The direction to move the camera: `up`, `down`, `left`, `right`, `top_left`, `top_right`, `bottom_left`, or `bottom_right`."
+  description: "移动摄像头的方向：`up`、`down`、`left`、`right`、`top_left`、`top_right`、`bottom_left` 或 `bottom_right`。"
   required: true
 Travel time:
-  description: How long the camera moves, in seconds, from 0 to 1. Defaults to 0.125.
+  description: 摄像头移动的时长（以秒为单位），范围为 0 到 1。默认为 0.125。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `foscam.ptz`. A basic example looks like this:
+在 YAML 中，此动作写作 `foscam.ptz`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,17 +46,17 @@ action: |
     movement: up
 {% endexample %}
 
-This tilts the camera upward.
+这会使摄像头向上俯仰。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 movement:
-  description: "The direction to move the camera: `up`, `down`, `left`, `right`, `top_left`, `top_right`, `bottom_left`, or `bottom_right`."
+  description: "移动摄像头的方向：`up`、`down`、`left`、`right`、`top_left`、`top_right`、`bottom_left` 或 `bottom_right`。"
   required: true
   type: string
 travel_time:
-  description: How long the camera moves, in seconds, from 0 to 1.
+  description: 摄像头移动的时长（以秒为单位），范围为 0 到 1。
   required: false
   type: float
   default: 0.125
@@ -64,9 +64,9 @@ travel_time:
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 了解更多
 
-- This action only works with Foscam cameras that support pan, tilt, and zoom (PTZ).
+- 此动作仅适用于支持平移、俯仰和变焦（PTZ）的 Foscam 摄像头。
 
 {% include actions/try_it.md %}
 

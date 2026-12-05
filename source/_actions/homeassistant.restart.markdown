@@ -1,53 +1,53 @@
 ---
-title: "Restart Home Assistant"
+title: "重启 Home Assistant"
 action: homeassistant.restart
 domain: homeassistant
-description: "Restarts Home Assistant after checking the configuration."
+description: "在检查配置后重启 Home Assistant。"
 related_actions:
   - homeassistant.stop
   - homeassistant.check_config
   - homeassistant.reload_all
 related:
   - docs: /common-tasks/general/restarting/#restarting-home-assistant
-    title: Restarting Home Assistant
+    title: 重启 Home Assistant
 ---
 
-Use this action to restart Home Assistant. Before it restarts, Home Assistant checks the configuration. If the check fails, the restart is canceled so you are not left with a broken setup. A common use is to apply changes that only take effect after a full restart.
+使用此动作来重启 Home Assistant。在重启之前，Home Assistant 会检查配置。如果检查失败，重启将被取消，以免您留下一个损坏的设置。一个常见的用途是应用那些只有在完全重启后才会生效的更改。
 
-You can also restart into safe mode, which starts Home Assistant without custom integrations and custom dashboard cards. This is useful when one of these is preventing Home Assistant from starting normally.
+您也可以重启进入安全模式，该模式会在不加载自定义集成和自定义仪表盘卡片的情况下启动 Home Assistant。当其中某一项导致 Home Assistant 无法正常启动时，这会很有用。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To restart Home Assistant from an automation or a script:
+要从自动化或脚本中重启 Home Assistant：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Home Assistant Core Integration: Restart Home Assistant**.
-6. To start without custom integrations and cards, turn on **Safe mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 搜索并选择 **Home Assistant Core Integration: Restart Home Assistant**。
+6. 要在不加载自定义集成和卡片的情况下启动，请打开 **Safe mode**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Safe mode:
-  description: Restart without custom integrations and custom dashboard cards.
+  description: 在不加载自定义集成和自定义仪表盘卡片的情况下重启。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `homeassistant.restart`. A basic example looks like this:
+在 YAML 中，此动作引用为 `homeassistant.restart`。一个基本示例如下所示：
 
 {% example %}
 action: |
   action: homeassistant.restart
 {% endexample %}
 
-To restart into safe mode:
+要重启进入安全模式：
 
 {% example %}
 action: |
@@ -56,20 +56,20 @@ action: |
     safe_mode: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 safe_mode:
-  description: Restart without custom integrations and custom dashboard cards.
+  description: 在不加载自定义集成和自定义仪表盘卡片的情况下重启。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If the configuration check fails, Home Assistant does not restart. Instead, it creates a persistent notification with the ID `persistent_notification.homeassistant_check_config`, and the logs show what failed the check.
-- To check the configuration without restarting, use the [Check Home Assistant configuration](/actions/homeassistant.check_config/) action.
+- 如果配置检查失败，Home Assistant 不会重启。相反，它会创建一个 ID 为 `persistent_notification.homeassistant_check_config` 的持久通知，并且日志中会显示检查失败的原因。
+- 要在不重启的情况下检查配置，请使用[检查 Home Assistant 配置](/actions/homeassistant.check_config/)动作。
 
 {% include actions/stuck.md %}
 

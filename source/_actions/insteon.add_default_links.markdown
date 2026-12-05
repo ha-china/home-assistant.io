@@ -1,42 +1,42 @@
 ---
-title: "Add default links"
+title: "添加默认链接"
 action: insteon.add_default_links
 domain: insteon
-description: "Adds the default links between a device and the Insteon Modem."
+description: "在设备与 Insteon 调制解调器之间添加默认链接。"
 related_actions:
   - insteon.add_all_link
   - insteon.delete_all_link
 ---
 
-The **Insteon: Add default links** action adds the default set of links between a device and the Insteon Modem (IM). These links let the modem and the device communicate properly.
+**Insteon: 添加默认链接** 动作会在设备与 Insteon 调制解调器 (IM) 之间添加一组默认链接。这些链接让调制解调器与设备能够正常通信。
 
-This is useful when a device is not responding as expected and you want to restore the standard links between it and the modem.
+当设备未按预期响应，且你希望恢复其与调制解调器之间的标准链接时，此动作非常有用。
 
 {% include actions/ui_header.md %}
 
-To add default links from an automation or a script:
+要从自动化或脚本中添加默认链接：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Insteon: Add default links**.
-6. Enter the **Entity** to link.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Insteon: 添加默认链接**。
+6. 输入要链接的 **实体**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此动作不支持目标。在 UI 中，不会提示你选择区域、设备、实体或标签。只有具有管理员权限的用户才能运行此动作。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity:
-  description: The device to add the default links for.
+  description: 要为其添加默认链接的设备。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `insteon.add_default_links`. A basic example looks like this:
+在 YAML 中，将此动作称为 `insteon.add_default_links`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -45,9 +45,9 @@ action: |
     entity_id: light.1a2b3c
 {% endexample %}
 
-This adds the default links between the given device and the modem.
+这会在指定设备与调制解调器之间添加默认链接。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:

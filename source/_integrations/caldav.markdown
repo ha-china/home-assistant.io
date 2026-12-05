@@ -1,35 +1,32 @@
 ---
-description: Instructions on how to integrate a WebDav calendar into Home Assistant.
+description: 将 WebDAV 日历集成到 Home Assistant 的说明。
 ha_release: '0.60'
 ha_domain: caldav
 related:
   - docs: /integrations/todo
-    title: To-do list integration documentation
+    title: 待办列表集成文档
   - docs: /integrations/#to-do-list
-    title: List of to-do list integrations
+    title: 待办列表集成列表
   - docs: /dashboards/todo-list/
-    title: To-do list card
+    title: 待办列表卡片
   - docs: /integrations/calendar
-    title: Calendar
+    title: 日历
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **CalDAV** {% term integration %} allows you to connect your WebDAV calendar to Home Assistant
-as one of these entity types:
+**CalDAV** {% term integration %} 允许您将 WebDAV 日历连接到 Home Assistant，作为以下实体（entity）类型之一：
 
-- A [calendar](/integrations/calendar) entity which can be used to trigger automations based on the start or end of an event using criteria such as the event name or description.
-- A [todo](/integrations/todo) entity which tracks the number of active items
-on the to-do list.
+- 一个[日历](/integrations/calendar)实体，可根据事件名称或描述等条件，基于事件的开始或结束来触发自动化（automation）。
+- 一个 [todo](/integrations/todo) 实体，用于跟踪待办列表中活跃项目的数量。
 
-The WebDAV entities are updated roughly every 15 minutes.
+WebDAV 实体大约每 15 分钟更新一次。
 
 {% include integrations/config_flow.md %}
 
-During the configuration flow you will be asked for the CalDAV server and credentials
-for it. An example CalDAV URL is `https://caldav.icloud.com/`.
+在配置流程中，系统会要求您提供 CalDAV 服务器及其凭据。CalDAV URL 的一个示例是 `https://caldav.icloud.com/`。
 
-This integration was tested against the following systems, but any other complying with the RFC4791 should work:
+此集成已在以下系统上测试通过，但任何其他符合 RFC4791 的系统应该也可以使用：
 
 - [Baikal](https://sabre.io/baikal/)
 - [iCloud Calendar](https://www.icloud.com/calendar/)
@@ -37,21 +34,21 @@ This integration was tested against the following systems, but any other complyi
 - [Owncloud](https://owncloud.org/)
 - [Synology Calendar](https://www.synology.com/en-us/dsm/feature/calendar)
 
-## Reconfiguration
+## 重新配置
 
-If your CalDAV server moves, your password changes, or you want to turn certificate checking on or off, you can update the integration without removing it:
+如果您的 CalDAV 服务器地址变更、密码更改，或者您想开启或关闭证书检查，您可以在不移除集成的情况下更新它：
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. Select the **CalDAV** integration card.
-3. Select the three dots menu {% icon "mdi:dots-vertical" %} of the account, and then select **Reconfigure**.
-4. Change the **URL** or **Verify SSL certificate** and enter the **Password** again.
-5. Select **Submit**.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 选择 **CalDAV** 集成卡片。
+3. 选择该账户的三点菜单 {% icon "mdi:dots-vertical" %}，然后选择 **重新配置**。
+4. 更改 **URL** 或 **验证 SSL 证书**，并再次输入 **密码**。
+5. 选择 **提交**。
 
-The username stays the same. To use another account, add the integration again.
+用户名保持不变。要使用其他账户，请重新添加该集成。
 
-## Manual configuration
+## 手动配置
 
-You may also manually add a WebDAV calendar in Home Assistant by adding the following section to your {% term "`configuration.yaml`" %} file. This method does not support to-do lists. 
+您也可以通过在 {% term "`configuration.yaml`" %} 文件中添加以下部分，在 Home Assistant 中手动添加 WebDAV 日历。此方法不支持待办列表。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 {% details "Manual configuration examples" %}
@@ -92,9 +89,9 @@ calendar:
     url: https://caldav.icloud.com
 ```
 
-All day events are not supported by default when configured using yaml.
+使用 yaml 配置时，默认不支持全天事件。
 
-The examples below create calendar entities that match specific search criteria.
+以下示例创建符合特定搜索条件的日历实体。
 
 ```yaml
 # Example configuration.yaml entry
@@ -112,51 +109,51 @@ calendar:
         search: "Warmup"
 ```
 
-This will create two entities for the calendar name Agenda: "HomeOffice" and "WarmupFlat" with events matching the regular expression specified in `search`. In custom calendars, events that last a whole day are taken into account.
+这将为名为 Agenda 的日历创建两个实体："HomeOffice" 和 "WarmupFlat"，其事件匹配 `search` 中指定的正则表达式。在自定义日历中，持续一整天的事件也会被考虑在内。
 
-If you use the `custom_calendars` option, only those calendars will be loaded. You cannot use `calendars` and `custom_calendars` in the same configuration.
+如果您使用 `custom_calendars` 选项，则只会加载这些日历。您不能在同一配置中同时使用 `calendars` 和 `custom_calendars`。
 
 {% configuration %}
 url:
   required: true
-  description: The full URL to your calendars.
+  description: 您的日历的完整 URL。
   type: string
 username:
   required: false
-  description: Username for authentication.
+  description: 用于身份验证的用户名。
   type: string
 password:
   required: false
-  description: Password for authentication.
+  description: 用于身份验证的密码。
   type: string
 calendars:
   required: false
-  description: List of the calendars to filter. Empty or absent means no filtering; that is, all calendars will be added. It cannot be used if the `custom_calendars` option is used.
+  description: 要筛选的日历列表。为空或省略表示不进行筛选；也就是说，将添加所有日历。如果使用了 `custom_calendars` 选项，则不能使用此项。
   type: list
 custom_calendars:
   required: false
-  description: Details on any custom calendars you want to create. Using this will only load the custom calendars supplied. No other calendars will load.
+  description: 您想创建的任何自定义日历的详细信息。使用此项将只加载所提供的自定义日历，不会加载其他日历。
   type: list
   keys:
     name:
       required: true
-      description: The name of your custom calendar.
+      description: 您的自定义日历的名称。
       type: string
     calendar:
       required: true
-      description: The source calendar to search on.
+      description: 要搜索的源日历。
       type: string
     search:
       required: true
-      description: Regular expression for filtering the events based on the content of their summary, description or location.
+      description: 根据事件的摘要、描述或位置内容筛选事件的正则表达式。
       type: string
 days:
   required: false
-  description: Number of days for the search for upcoming appointments.
+  description: 搜索即将到来的预约的天数。
   default: 1
   type: integer
 verify_ssl:
-  description: Verify the SSL certificate or not. If using self-signed certificates, this usually needs to be set to "False".
+  description: 是否验证 SSL 证书。如果使用自签名证书，通常需要将其设置为 "False"。
   required: false
   type: boolean
   default: true
@@ -164,48 +161,44 @@ verify_ssl:
 
 {% enddetails %}
 
-## Canceled events
+## 已取消的事件
 
-A CalDAV server keeps a canceled event in the calendar instead of deleting it. Home Assistant leaves it out: it doesn't appear in the calendar, doesn't change the state of the calendar entity, and doesn't trigger [calendar automations](/integrations/calendar/#automation).
+CalDAV 服务器会将已取消的事件保留在日历中而不是删除它。Home Assistant 会将其排除在外：它不会出现在日历中，不会改变日历实体的状态，也不会触发[日历自动化](/integrations/calendar/#automation)。
 
-## Calendar Event Automations
+## 日历事件自动化
 
-Individual Calendar *Events* can power automations such as:
+单个日历*事件*可以驱动如下自动化：
 
-- Turn on a light at the *start* of the event named *Front Yard Light*
-- Send a notification *5 minutes before the start of any event*
-- Stop the media player *30 minutes after* the *end* of the event named *Exercise*.
+- 在名为 *Front Yard Light* 的事件*开始*时打开灯
+- 在*任何事件开始前 5 分钟*发送通知
+- 在名为 *Exercise* 的事件*结束* *30 分钟后*停止媒体播放器。
 
-See [Calendar Automations](/integrations/calendar#automation) for an overview, and read more about [Calendar Trigger Variables](/docs/automation/trigger-data/#calendar-triggers) for the available information you can use in a condition or action such as the event `summary`, `description`, `location` and more.
+有关概述，请参阅[日历自动化](/integrations/calendar#automation)，并阅读有关[日历触发器变量](/docs/automation/trigger-data/#calendar-triggers)的更多信息，了解您可以在条件或动作中使用的信息，例如事件的 `summary`、`description`、`location` 等。
 
-## Calendar Entity Attributes
+## 日历实体属性
 
-The calendar entity has additional attributes related to a single next upcoming event.
+日历实体具有与下一个即将到来的单个事件相关的附加属性。
 
 {% tip %}
-Using the entity state and attributes is more error prone and less flexible than using Calendar Automations. The calendar entity itself may only track a single upcoming active event and can't handle multiple events with the same start time, or overlapping events.
+使用实体状态和属性比使用日历自动化更容易出错且灵活性更低。日历实体本身可能只能跟踪一个即将到来的活跃事件，无法处理具有相同开始时间的多个事件或重叠的事件。
 {% endtip %}
 
-- **offset_reached**: If set in the event title and parsed out will be on/off once the offset in the title in minutes is reached. So the title Very important meeting `!! -10` would trigger this attribute to be on 10 minutes before the event starts. This should be in the format of `HH:MM` or `MM`. This attribute is not available when configured from the UI.
-- **all_day**: `True/False` if this is an all day event. Will be `False` if there is no event found.
-- **message**: The event title with the `search` values extracted. So in the above example for `offset_reached` the message would be set to Very important meeting
-- **description**: The event description.
-- **location**: The event Location.
-- **start_time**: Start time of event.
-- **end_time**: End time of event.
+- **offset_reached**: 如果在事件标题中设置并被解析出来，一旦达到标题中以分钟为单位的偏移量，该属性将变为开/关。因此，标题 Very important meeting `!! -10` 会在事件开始前 10 分钟触发此属性变为开。其格式应为 `HH:MM` 或 `MM`。从 UI 配置时此属性不可用。
+- **all_day**: 如果这是全天事件，则为 `True/False`。如果未找到事件，则为 `False`。
+- **message**: 提取了 `search` 值后的事件标题。因此在上面的 `offset_reached` 示例中，message 将被设置为 Very important meeting
+- **description**: 事件描述。
+- **location**: 事件地点。
+- **start_time**: 事件开始时间。
+- **end_time**: 事件结束时间。
 
-## To-do Entity
+## 待办实体
 
-The todo entity is the number of incomplete items on the to-do list. See the
-[todo integration](/integrations/todo) documentation for details and available
-actions that can be used in automations.
+todo 实体表示待办列表中未完成项目的数量。详情以及可在自动化中使用的可用动作，请参阅 [todo 集成](/integrations/todo)文档。
 
-## Troubleshooting
+## 故障排除
 
 {% details "iCloud" %}
 
-You may be required to use [app specific passwords](https://support.apple.com/en-us/102654)
-to generate a new password for use by Home Assistant to avoid sharing your iCloud account
-password.
+您可能需要使用[应用专用密码](https://support.apple.com/en-us/102654)为 Home Assistant 生成一个新密码，以避免共享您的 iCloud 账户密码。
 
 {% enddetails %}

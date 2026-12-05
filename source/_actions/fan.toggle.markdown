@@ -1,34 +1,34 @@
 ---
-title: "Toggle fan"
+title: "切换风扇"
 action: fan.toggle
 domain: fan
-description: "Toggle a fan on or off."
+description: "切换风扇的开启或关闭状态。"
 related_actions:
   - fan.turn_on
   - fan.turn_off
 ---
 
-The **Toggle fan** action is useful when you want one control to flip a fan between on and off. Use it when the current state can vary and you want a single action that handles both directions.
+当你希望用一个控件在开启和关闭之间切换风扇时，**切换风扇**动作非常有用。当当前状态可能变化，而你希望用一个动作同时处理两种方向时，可以使用它。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're creating an automation, add a trigger in the **When** section.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the fan you want to control. You can also select an area, a floor, a device, or a label.
-6. From the actions shown for that target, select **Toggle fan**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你在创建自动化，请在 **当** 部分添加一个触发器。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你要控制的风扇。你也可以选择一个区域、楼层、设备或标签。
+6. 在该目标显示的动作中，选择 **切换风扇**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This action has no additional options beyond the target.
+除目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fan.toggle`. A basic example looks like this:
+在 YAML 中，此动作写作 `fan.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,33 +37,33 @@ action: |
     entity_id: fan.guest_room
 {% endexample %}
 
-This flips `fan.guest_room` from off to on, or from on to off.
+这会将 `fan.guest_room` 从关闭切换为开启，或从开启切换为关闭。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 小贴士
 
-- `fan.toggle` works with fan entities even if other fan features are not supported.
-- Because it flips the current state, it is best when you do not need to know in advance whether the fan is on or off.
-- If you need a specific result, use [Turn on fan](/actions/fan.turn_on/) or [Turn off fan](/actions/fan.turn_off/).
+- 即使不支持其他风扇功能，`fan.toggle` 也可以与风扇实体（entity）配合使用。
+- 由于它会切换当前状态，因此最适合你无需提前知道风扇是开还是关的情况。
+- 如果你需要特定的结果，请使用[打开风扇](/actions/fan.turn_on/)或[关闭风扇](/actions/fan.turn_off/)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: toggle the guest room fan at bedtime
+### 自动化：在就寝时间切换客房风扇
 
-If the fan is usually off at night but sometimes already running, a toggle lets one automation handle both cases.
+如果风扇在夜间通常是关闭的，但有时已经在运行，切换动作可以让一个自动化同时处理这两种情况。
 
-- **Trigger**: Time: 22:15
-- **Action**: Toggle fan
-  - **Target**: Guest room fan
+- **触发器**：时间：22:15
+- **动作**：切换风扇
+  - **目标**：客房风扇
 
-{% details "YAML example for a bedtime toggle" %}
+{% details "就寝时间切换的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -79,15 +79,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: toggle the patio fan when the deck light turns on
+### 自动化：当露台灯打开时切换露台风扇
 
-If you use the deck in the evening, the patio fan can follow the deck light with a single action.
+如果你在傍晚使用露台，露台风扇可以通过一个动作跟随露台灯。
 
-- **Trigger**: State changed: Deck light changes to on
-- **Action**: Toggle fan
-  - **Target**: Patio fan
+- **触发器**：状态改变：露台灯变为开启
+- **动作**：切换风扇
+  - **目标**：露台风扇
 
-{% details "YAML example for a patio fan toggle" %}
+{% details "露台风扇切换的 YAML 示例" %}
 
 {% example %}
 automation: |

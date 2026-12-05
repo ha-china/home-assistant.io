@@ -1,64 +1,64 @@
 ---
-description: Instructions on how to set up homee devices in Home Assistant.
+description: 在 Home Assistant 中设置 homee 设备的说明。
 ha_release: 2025.2
 ha_domain: homee
 ---
 
-[homee](https://hom.ee) is a smart home system, able to integrate various protocols such as Z-Wave, Zigbee, EnOcean, and more. The homee {% term integration %} will let you use the {% term devices %} from your homee in Home Assistant.
+[homee](https://hom.ee) 是一个智能家居系统，能够集成 Z-Wave、Zigbee、EnOcean 等多种协议。homee {% term integration %} 可让您在 Home Assistant 中使用 homee 的 {% term devices %}。
 
-## Prerequisites
+## 前提条件
 
-You need to create a new user in your homee app. Create a user that is only used by Home Assistant. For security reasons, it's recommended to:
+您需要在 homee 应用中创建一个新用户。请创建一个仅供 Home Assistant 使用的用户。出于安全原因，建议您：
 
-- Use a strong, unique password.
-- Restrict the user's permissions for what you want to do from Home Assistant.
-- Do not use this account for any other purpose.
+- 使用强而唯一的密码。
+- 根据您想从 Home Assistant 执行的操作，限制该用户的权限。
+- 不要将此账户用于任何其他用途。
 
-1. In your homee app, in the top-left corner, tap the menu button.
-2. On the top right of the opening menu, tap the gear {% icon "mdi:gear-outline" %} icon.
-3. Choose **Manage users**.
-4. Choose **Add user** and configure the desired values.
+1. 在 homee 应用中，点击左上角的菜单按钮。
+2. 在打开的菜单右上角，点击齿轮 {% icon "mdi:gear-outline" %} 图标。
+3. 选择 **Manage users**（管理用户）。
+4. 选择 **Add user**（添加用户）并配置所需的值。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: The IP Address of your homee.
+  description: 您的 homee 的 IP 地址。
 User:
-  description: The username you chose in the Prerequisites.
+  description: 您在前提条件中选择的用户名。
 Password:
-  description: The password for that user.
+  description: 该用户的密码。
 {% endconfiguration_basic %}
 
-Available devices will automatically show up in your Home Assistant installation.
-Devices you add in homee appear automatically in Home Assistant. If you remove a device from homee, it is also removed from Home Assistant.
+可用设备将自动显示在您的 Home Assistant 安装中。
+您在 homee 中添加的设备会自动出现在 Home Assistant 中。如果您从 homee 中移除设备，它也会从 Home Assistant 中移除。
 
-## Supported devices
+## 支持的设备
 
-The integration basically supports all devices that are working in homee. Since development relies on an unofficial and outdated description of the interface and reverse engineering, not all functions of a device may work as expected.
+该集成基本上支持所有在 homee 中正常工作的设备。由于开发依赖于一份非官方且过时的接口描述以及逆向工程，设备的部分功能可能无法按预期工作。
 
-A list of known devices and their status can be found in the [old custom integration's wiki](https://github.com/Taraman17/hass-homee/wiki).
-If you think a device is not correctly supported, see [below](#homee-device-not-working-as-expected).
+已知设备及其状态的列表可以在[旧自定义集成的 wiki](https://github.com/Taraman17/hass-homee/wiki) 中找到。
+如果您认为某个设备未得到正确支持，请参见[下文](#homee-device-not-working-as-expected)。
 
-## Unsupported devices
+## 不支持的设备
 
-Commands of the "Warema WMS Handsender" remote controls are not passed to the external API by the homee cube. Therefore these devices show up in Home Assistant, but have no function.
+homee cube 不会将 "Warema WMS Handsender" 遥控器的命令传递给外部 API。因此这些设备会显示在 Home Assistant 中，但没有任何功能。
 
-## Homeegrams (automations)
+## Homeegram（自动化）
 
-Homeegrams are {% term automations %} in homee. The integration implements them as {% term switches %} that the user can trigger and that momentarily turn on if the Homeegram is played in homee, so they can also be used as a {% term trigger %} in Home Assistant.
-Although turning off a Homeegram in HA can be triggered by the user, it is not supported and will raise an error.
-Only Homeegrams that perform at least two actions are enabled by default to avoid creating many low-value entities in your Home Assistant installation.
+Homeegram 是 homee 中的 {% term automations %}。该集成将它们实现为 {% term switches %}，用户可以触发它们，并且当 Homeegram 在 homee 中播放时它们会短暂开启，因此它们也可以用作 Home Assistant 中的 {% term trigger %}。
+虽然用户可以在 HA 中关闭 Homeegram，但这不受支持，并且会引发错误。
+默认情况下，仅启用至少执行两个动作的 Homeegram，以避免在您的 Home Assistant 安装中创建许多低价值的实体。
 
-## Limitations
+## 限制
 
-Changed values are reported from homee in defined time intervals and not always in realtime. For example, while a cover moves, the position is updated only every few seconds and intermediate states may be missed by Home Assistant.
+更改的值由 homee 在固定的时间间隔内上报，并不总是实时的。例如，当窗帘移动时，位置每隔几秒才更新一次，中间状态可能会被 Home Assistant 遗漏。
 
-## Examples
+## 示例
 
-### Use a Homeegram as trigger
+### 使用 Homeegram 作为触发器
 
-If you don't want to recreate your automations in Home Assistant, you can use your existing Homeegrams as trigger.
+如果您不想在 Home Assistant 中重新创建自动化，可以将现有的 Homeegram 用作触发器。
 
 ```YAML
 triggers:
@@ -73,38 +73,38 @@ actions:
       entity_id: cover.rolladen_arbeitszimmer
 ```
 
-## Data updates
+## 数据更新
 
-homee pushes changed values to Home Assistant over a WebSocket connection, so the integration doesn't {% term polling poll %}. Some values arrive at set intervals rather than the moment they change. For details, see [Limitations](#limitations).
+homee 通过 WebSocket 连接将更改的值推送到 Home Assistant，因此该集成不会 {% term polling poll %}。某些值是按固定间隔到达的，而不是在它们更改的那一刻。详情请参见[限制](#limitations)。
 
-## Troubleshooting
+## 故障排除
 
-First, see the general [Home Assistant troubleshooting guide](/docs/configuration/troubleshooting/).
+首先，请参阅通用的 [Home Assistant 故障排除指南](/docs/configuration/troubleshooting/)。
 
-The **homee** integration supports [debug logs and diagnostics](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics).
+**homee** 集成支持[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
-### homee device not working as expected
+### homee 设备未按预期工作
 
-Make sure, the {% term device %} works as expected in homee.
-If a homee device shows up in Home Assistant, but does not work as expected or is missing {% term entities %}, open a [report](https://github.com/home-assistant/core/issues) and attach error logs and the device's {% term diagnostics %} data.
+请确保该 {% term device %} 在 homee 中按预期工作。
+如果 homee 设备显示在 Home Assistant 中，但未按预期工作或缺少 {% term entities %}，请打开一个[报告](https://github.com/home-assistant/core/issues)，并附上错误日志和该设备的 {% term diagnostics %} 数据。
 
-### Integration not loading or homee device not showing up in HA
+### 集成未加载或 homee 设备未显示在 HA 中
 
-Check that the homee-user, used for Home Assistant, is allowed to see the device.
-If that is the case, open a [report](https://github.com/home-assistant/core/issues) and attach error logs and the diagnostic data of the {% term integration %}.
+请检查用于 Home Assistant 的 homee 用户是否有权限查看该设备。
+如果是这种情况，请打开一个[报告](https://github.com/home-assistant/core/issues)，并附上错误日志和该 {% term integration %} 的诊断数据。
 
-## Reconfiguration
+## 重新配置
 
-This integration supports reconfiguration, allowing you to change the IP address, even after a device has already been set up.
+此集成支持重新配置，即使在设备已经设置完成后，您也可以更改 IP 地址。
 
-### To start the reconfiguration
+### 开始重新配置
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the homee integration card.
-2. From the list of hubs, select the one you want to reconfigure.
-3. Next to the entry, select the three dots {% icon "mdi:dots-vertical" %} menu. Then, select **Reconfigure**.
+1. 转到 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 homee 集成卡片。
+2. 从集线器列表中，选择您要重新配置的那个。
+3. 在该条目旁边，选择三个点 {% icon "mdi:dots-vertical" %} 菜单。然后，选择 **Reconfigure**（重新配置）。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, and once the integration is removed, you can also remove the dedicated user from your homee.
+此集成遵循标准的集成移除流程，集成移除后，您还可以从 homee 中移除该专用用户。
 
 {% include integrations/remove_device_service.md %}

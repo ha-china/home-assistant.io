@@ -1,31 +1,31 @@
 ---
-title: "Identify"
+title: "识别"
 action: elgato.identify
 domain: elgato
-description: "Briefly blinks an Elgato Light to identify it or as a visual notification."
+description: "让 Elgato Light 短暂闪烁，以便识别它或将其用作视觉通知。"
 ---
 
-Use this action to briefly blink an Elgato Light. It was originally meant as a way to identify which light you are talking to, but it also works well as a visual notification, for example to flash a light when your doorbell is pressed.
+使用此操作可让 Elgato Light 短暂闪烁。它最初是为了让你确认正在与哪盏灯交互，但也可以很好地用作视觉通知，例如在门铃被按下时让灯闪烁。
 
 {% include actions/ui_header.md %}
 
-To identify a light from an automation or a script:
+要从自动化或脚本中识别一盏灯：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or entity you want to control.
-6. From the actions shown for that target, under **Elgato Light**, select **Identify**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择你想要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你想要控制的区域、楼层、设备、标签或实体。
+6. 在该目标显示的动作中，于 **Elgato Light** 下选择 **识别**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+此操作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `elgato.identify`. A basic example looks like this:
+在 YAML 中，将此操作引用为 `elgato.identify`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -34,35 +34,35 @@ action: |
     entity_id: light.elgato_key_light
 {% endexample %}
 
-This blinks `light.elgato_key_light`.
+这会让 `light.elgato_key_light` 闪烁。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+此操作除目标外没有其他 YAML 选项。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 须知
 
-- This action only works with Elgato Light entities.
-- If the light entity is `unavailable`, the action cannot run until the entity is available again.
-- The identify action does not take extra fields. You only need to select the target.
+- 此操作仅适用于 Elgato Light 实体。
+- 如果灯实体为 `unavailable`，则该操作无法运行，直到该实体再次可用。
+- 识别操作不接受额外字段。你只需选择目标。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: visual doorbell notification
+### 自动化：门铃视觉通知
 
-Briefly flash the Elgato Light when your doorbell is pressed.
+当门铃被按下时，让 Elgato Light 短暂闪烁。
 
-- **Trigger**: State changed
-  - **Entity**: Doorbell sensor
-  - **To**: On
-- **Action**: Elgato Light: Identify
-  - **Target**: Elgato Key Light
+- **触发器**：状态变化
+  - **实体**：门铃传感器
+  - **变为**：开
+- **动作**：Elgato Light：识别
+  - **目标**：Elgato Key Light
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

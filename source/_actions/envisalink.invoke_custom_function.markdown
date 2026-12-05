@@ -1,42 +1,42 @@
 ---
-title: "Invoke custom function"
+title: "调用自定义函数"
 action: envisalink.invoke_custom_function
 domain: envisalink
-description: "Triggers a PGM output on a DSC alarm panel."
+description: "在 DSC 报警面板上触发 PGM 输出。"
 related_actions:
   - envisalink.alarm_keypress
 ---
 
-Use this action to trigger a PGM (Programmable) output on a DSC alarm panel, for example to activate a relay or an auxiliary output wired to your panel.
+使用此动作在 DSC 报警面板上触发 PGM（可编程）输出，例如激活连接到面板的继电器或辅助输出。
 
 {% include actions/ui_header.md %}
 
-To trigger a PGM output from an automation or a script:
+要在自动化或脚本中触发 PGM 输出：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Envisalink: Invoke custom function**.
-6. Enter the **Partition** and the **PGM** output number to trigger.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **Envisalink: 调用自定义函数**。
+6. 输入要触发的 **分区** 和 **PGM** 输出编号。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Partition:
-  description: The alarm panel partition to trigger the PGM output on. This is typically 1.
+  description: 要在其上触发 PGM 输出的报警面板分区。通常为 1。
   required: true
 PGM:
-  description: The PGM output number to trigger on the alarm panel (1-4).
+  description: 要在报警面板上触发的 PGM 输出编号（1-4）。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `envisalink.invoke_custom_function`:
+在 YAML 中，此动作引用为 `envisalink.invoke_custom_function`：
 
 {% example %}
 action: |
@@ -46,40 +46,40 @@ action: |
     pgm: 2
 {% endexample %}
 
-This triggers PGM output 2 on partition 1.
+这将在分区 1 上触发 PGM 输出 2。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 partition:
-  description: The alarm panel partition to trigger the PGM output on. This is typically 1.
+  description: 要在其上触发 PGM 输出的报警面板分区。通常为 1。
   required: true
   type: string
 pgm:
-  description: The PGM output number to trigger on the alarm panel (1-4).
+  description: 要在报警面板上触发的 PGM 输出编号（1-4）。
   required: true
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 小贴士
 
-- This action only works with DSC panels.
-- You must set the alarm panel's `code` parameter in the integration configuration for this action to work.
+- 此动作仅适用于 DSC 面板。
+- 您必须在集成配置中设置报警面板的 `code` 参数，此动作才能正常工作。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: trigger an auxiliary output
+### 自动化：触发辅助输出
 
-Trigger a PGM output to activate an auxiliary output wired to your panel, for example a relay that opens a gate, when an input boolean is turned on.
+当输入布尔辅助元素被打开时，触发 PGM 输出以激活连接到面板的辅助输出，例如打开大门的继电器。
 
-- **Trigger**: State changed: Gate button turns on
-- **Action**: Envisalink: Invoke custom function
+- **触发器**：状态改变：大门按钮打开
+- **动作**：Envisalink: 调用自定义函数
   - **Partition**: `1`
   - **PGM**: `2`
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

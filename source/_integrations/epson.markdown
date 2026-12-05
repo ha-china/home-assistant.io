@@ -1,52 +1,52 @@
 ---
-description: Instructions on how to integrate Epson projector into Home Assistant.
+description: 将 Epson 投影仪集成到 Home Assistant 的说明。
 ha_release: 0.72
 ha_domain: epson
 ---
 
-The **Epson** {% term integration %} allows you to control a Epson projector from Home Assistant.
-**The device has to be turned on during initial configuration.**
-When you want to add a device for the first time, turn it on before following the integration steps.
+**Epson** {% term integration %} 集成（integration）允许您从 Home Assistant 控制 Epson 投影仪。
+**在初始配置期间，设备必须处于开机状态。**
+当您第一次添加设备时，请先将其开机，然后再按照集成步骤操作。
 
 {% include integrations/config_flow.md %}
 
-## Supported features
+## 支持的功能
 
-- turn on/off
-- set input
-- set/get color mode including high/low lamp
-- increase/decrease volume
-- mute/unmute audio
-- send next/previous track
+- 开机/关机
+- 设置输入源
+- 设置/获取色彩模式，包括高/低灯泡模式
+- 增大/减小音量
+- 静音/取消静音
+- 发送下一曲/上一曲
 
-## Supported devices
+## 支持的设备
 
-- Epson projectors supporting ESC/VP21 protocol.
+- 支持 ESC/VP21 协议的 Epson 投影仪。
 
-### Tested devices
+### 已测试的设备
 
 - Epson EH-TW5350
 - Epson EH-TW7000
-- Epson EH-TW9400W (shares platform with 7400/8400/9400(w))
+- Epson EH-TW9400W（与 7400/8400/9400(w) 共用同一平台）
 - Epson EH-TW3200
 - Epson Powerlite W39
 
-## Configuration
+## 配置
 
-This integration supports connecting to an Epson projector via LAN or Serial.
+此集成支持通过局域网（LAN）或串口连接 Epson 投影仪。
 
-### LAN connection
+### 局域网连接
 
-Connect the projector to your LAN and enter the IP address of the projector when prompted, selecting either HTTP or TCP depending on what the projector model supports.
-The iProjection app by Epson can be used to test if it is working.
+将投影仪连接到您的局域网，并在提示时输入投影仪的 IP 地址，根据投影仪型号支持的情况选择 HTTP 或 TCP。
+可以使用 Epson 的 iProjection 应用来测试连接是否正常。
 
-### Serial connection
+### 串口连接
 
-Connect projector directly to Home Assistant via a serial cable, or ser2net can be used as a Serial to network proxy.
+通过串口线将投影仪直接连接到 Home Assistant，或者可以使用 ser2net 作为串口到网络的代理。
 
-#### ser2net configuration
+#### ser2net 配置
 
-A ser2net configuration similar to below can be used to expose the projector connected to `/dev/ttyUSB0` on port `3629`.
+可以使用类似下面的 ser2net 配置，将连接到 `/dev/ttyUSB0` 的投影仪暴露在端口 `3629` 上。
 
 ```yaml
 connection: &con1
@@ -54,4 +54,4 @@ connection: &con1
   connector: serialdev,/dev/ttyUSB0,9600n81
 ```
 
-Then the projector can be added to the integration using  `socket://<ser2net_ip>:3629`.
+然后可以使用 `socket://<ser2net_ip>:3629` 将投影仪添加到集成中。

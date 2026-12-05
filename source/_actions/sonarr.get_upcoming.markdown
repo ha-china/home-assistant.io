@@ -1,48 +1,48 @@
 ---
-title: "Get upcoming"
+title: "获取即将播出的剧集"
 action: sonarr.get_upcoming
 domain: sonarr
 response: required
-description: "Retrieves upcoming episodes from the Sonarr calendar."
+description: "从 Sonarr 日历中检索即将播出的剧集。"
 related_actions:
   - sonarr.get_series
   - sonarr.get_episodes
   - sonarr.get_wanted
 ---
 
-Use this action to retrieve upcoming episodes from the calendar. Episodes are returned when their air date falls between today and today plus the number of days you specify.
+使用此动作从日历中检索即将播出的剧集。当剧集的播出日期介于今天和今天加上您指定的天数之间时，这些剧集就会被返回。
 
-For example, you can use the result to send yourself a weekly overview of what's coming up.
+例如，您可以使用结果给自己发送一份每周即将播出内容的概览。
 
 {% include actions/ui_header.md %}
 
-To get the upcoming episodes from an automation or a script:
+要在自动化（automation）或脚本（script）中获取即将播出的剧集：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Sonarr: Get upcoming**.
-6. Select the **Sonarr entry** to query and optionally set the number of **Days** to look ahead.
-7. In the **Response variable** field, enter a name to store the data in, such as `upcoming_data`.
-8. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Sonarr: Get upcoming**。
+6. 选择要查询的 **Sonarr entry**，并可选择设置向前查看的 **Days** 天数。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `upcoming_data`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域（area）、设备（device）、实体（entity）或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Sonarr entry:
-  description: The Sonarr config entry to query.
+  description: 要查询的 Sonarr 配置条目。
   required: true
 Days:
-  description: The number of days to look ahead for upcoming episodes. The valid range is 1 to 30. The default is 1.
+  description: 向前查看即将播出剧集的天数。有效范围为 1 到 30。默认值为 1。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `sonarr.get_upcoming`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作称为 `sonarr.get_upcoming`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -53,50 +53,50 @@ action: |
   response_variable: upcoming_data
 {% endexample %}
 
-This fetches the episodes airing in the next 7 days.
+这将获取未来 7 天内播出的剧集。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry_id:
-  description: The Sonarr config entry to query.
+  description: 要查询的 Sonarr 配置条目。
   required: true
   type: string
 days:
-  description: The number of days to look ahead for upcoming episodes. The valid range is 1 to 30.
+  description: 向前查看即将播出剧集的天数。有效范围为 1 到 30。
   required: false
   default: 1
   type: integer
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains an `episodes` key with a mapping of upcoming episodes keyed by series title and episode identifier, for example `Breaking Bad S01E01`. Each episode includes the following fields:
+响应包含一个 `episodes` 键，其中以剧集名称和剧集标识符为键的即将播出剧集的映射，例如 `Breaking Bad S01E01`。每个剧集包含以下字段：
 
-- `id`: Internal episode ID.
-- `series_id`: Internal Sonarr series ID.
-- `season_number`: Season number.
-- `episode_number`: Episode number.
-- `episode_identifier`: Formatted identifier, such as `S01E01`.
-- `title`: Episode title.
-- `air_date`: Air date in local time.
-- `air_date_utc`: Air date in UTC.
-- `overview`: Episode overview or description.
-- `has_file`: Whether the episode file exists.
-- `monitored`: Whether the episode is monitored.
-- `runtime`: Episode runtime in minutes.
-- `finale_type`: Finale type, if applicable, such as `series` or `season`.
-- `series_title`: Series title.
-- `series_year`: Series premiere year.
-- `series_tvdb_id`: Series TheTVDB ID.
-- `series_imdb_id`: Series IMDb ID.
-- `series_status`: Series status.
-- `network`: Network the series airs on.
-- `images`: Mapping of series image URLs by type, including poster, banner, fanart, and clearlogo.
+- `id`：内部剧集 ID。
+- `series_id`：内部 Sonarr 剧集 ID。
+- `season_number`：季数。
+- `episode_number`：集数。
+- `episode_identifier`：格式化的标识符，例如 `S01E01`。
+- `title`：剧集标题。
+- `air_date`：本地时间的播出日期。
+- `air_date_utc`：UTC 时间的播出日期。
+- `overview`：剧集概要或描述。
+- `has_file`：剧集文件是否存在。
+- `monitored`：该剧集是否被监控。
+- `runtime`：剧集时长（分钟）。
+- `finale_type`：结局类型（如适用），例如 `series` 或 `season`。
+- `series_title`：剧集名称。
+- `series_year`：剧集首播年份。
+- `series_tvdb_id`：剧集的 TheTVDB ID。
+- `series_imdb_id`：剧集的 IMDb ID。
+- `series_status`：剧集状态。
+- `network`：播出该剧集的电视网。
+- `images`：按类型分类的剧集图片 URL 映射，包括海报（poster）、横幅（banner）、同人图（fanart）和清晰标志（clearlogo）。
 
-A shortened example of the response looks like this:
+响应的简短示例如下：
 
 ```yaml
 episodes:

@@ -1,51 +1,51 @@
 ---
-title: "Generate image"
+title: "生成图像"
 action: ai_task.generate_image
 domain: ai_task
 response: required
-description: "Uses AI to generate an image from a set of instructions."
+description: "使用 AI 根据一组指令生成图像。"
 related_actions:
   - ai_task.generate_data
   - ai_task.clear_images
 ---
 
-The **Generate image** action uses AI to generate an image from a set of instructions, and returns information about the result as response data. The generated image is also saved in the first media directory, so you can browse it with the [Media source](/integrations/media_source/) integration.
+**生成图像**动作使用 AI 根据一组指令生成图像，并将结果信息作为响应数据返回。生成的图像还会保存到第一个媒体目录中，因此您可以通过[媒体源（Media source）](/integrations/media_source/)集成浏览它。
 
-This action does not support targets. Instead, you describe the image and, optionally, choose which AI task entity to run it on. When you leave the entity out, the preferred AI task entity is used.
+此动作不支持目标。您只需描述图像，并可选择在哪个 AI 任务实体（entity）上运行。如果不指定实体，则使用首选的 AI 任务实体。
 
 {% include actions/ui_header.md %}
 
-To generate an image from an automation or a script:
+要在自动化或脚本中生成图像：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Generate image**.
-6. Enter a **Task name** and the **Instructions**, and set any of the options you need.
-7. In the **Response variable** field, enter a name to store the result, for example, `generated_image`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择**生成图像**。
+6. 输入**任务名称**和**指令**，并根据需要设置选项。
+7. 在**响应变量**字段中，输入一个名称来存储结果，例如 `generated_image`。
+8. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Task name:
-  description: A name that identifies the type of task, such as "floor map" or "weather visualization".
+  description: 用于标识任务类型的名称，例如“平面图”或“天气可视化”。
   required: true
 Instructions:
-  description: The specific instructions that explain the image to generate.
+  description: 说明要生成图像的具体指令。
   required: true
 Entity ID:
-    description: The AI task entity to generate the image. This entity must support image generation.
+    description: 用于生成图像的 AI 任务实体。此实体必须支持图像生成。
     required: true
 Attachments:
-  description: A list of files to attach for the AI to use as references.
+  description: 供 AI 作为参考使用的附件文件列表。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ai_task.generate_image`. A basic example looks like this:
+在 YAML 中，此动作写作 `ai_task.generate_image`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -56,53 +56,53 @@ action: |
   response_variable: generated_image
 {% endexample %}
 
-This generates the image and stores the result in the `generated_image` response variable.
+这会生成图像并将结果存储在 `generated_image` 响应变量中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 task_name:
-  description: A name that identifies the type of task, such as "floor map" or "weather visualization".
+  description: 用于标识任务类型的名称，例如“平面图”或“天气可视化”。
   required: true
   type: string
 instructions:
-  description: The specific instructions that explain the image to generate.
+  description: 说明要生成图像的具体指令。
   required: true
   type: string
 entity_id:
   description: >
-    The AI task entity to run the task on. When not provided, the preferred AI
-    task entity is used.
+    用于运行任务的 AI 任务实体。未提供时，将使用首选的 AI
+    任务实体。
   required: false
   type: string
 attachments:
   description: >
-    A list of files to attach for the AI to use as references. Each attachment
-    is the output of the [Media selector](/docs/blueprint/selectors/#media-selector).
+    供 AI 作为参考使用的附件文件列表。每个附件都是
+    [媒体选择器（Media selector）](/docs/blueprint/selectors/#media-selector)的输出。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response data is a mapping with the following fields:
+响应数据是一个包含以下字段的映射：
 
-- `media_source_id`: The [Media source](/integrations/media_source/) content ID of the generated image.
-- `url`: The URL of the generated image, without the host part. The URL is only valid for one hour.
-- `revised_prompt`: The actual prompt used by the image model. Some models rewrite the instructions to add more detail or context.
-- `model`: The image model that was used to generate the image.
-- `mime_type`: The MIME type of the image.
-- `width`: The image width.
-- `height`: The image height.
-- `conversation_id`: The ID of the conversation used for the task.
+- `media_source_id`：生成图像的[媒体源（Media source）](/integrations/media_source/)内容 ID。
+- `url`：生成图像的 URL，不包含主机部分。该 URL 仅在一小时内有效。
+- `revised_prompt`：图像模型实际使用的提示词。某些模型会重写指令以添加更多细节或上下文。
+- `model`：用于生成图像的图像模型。
+- `mime_type`：图像的 MIME 类型。
+- `width`：图像宽度。
+- `height`：图像高度。
+- `conversation_id`：用于该任务的对话 ID。
 
-## Good to know
+## 温馨提示
 
-The image is saved in the first media directory and can be browsed with the [Media source](/integrations/media_source/) integration. Files are named using the format `{date}_{time}_{sanitized_task_name}.{ext}`, for example `2025-01-19_123456_home-security-camera.png`.
+图像保存在第一个媒体目录中，可以通过[媒体源（Media source）](/integrations/media_source/)集成浏览。文件使用 `{date}_{time}_{sanitized_task_name}.{ext}` 格式命名，例如 `2025-01-19_123456_home-security-camera.png`。
 
-Home Assistant doesn't delete these images on its own. To remove old ones, use the [Clear images](/actions/ai_task.clear_images/) action.
+Home Assistant 不会自行删除这些图像。要移除旧图像，请使用[清除图像](/actions/ai_task.clear_images/)动作。
 
 {% include actions/try_it.md %}
 

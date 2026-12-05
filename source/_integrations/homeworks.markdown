@@ -1,19 +1,19 @@
 ---
-description: How to use Lutron Homeworks Series 4 & 8 with Home Assistant.
+description: 如何在 Home Assistant 中使用 Lutron Homeworks Series 4 & 8。
 ha_release: 0.85
 ha_domain: homeworks
 ---
 
-[Lutron](https://www.lutron.com/) is an American lighting control company. The Lutron Homeworks Series 4 & 8 systems are relatively old (~2003), and use RS-232 connections to communicate with home automation systems. The `homeworks` integration in Home Assistant is responsible for communicating with the main controller for these systems. Communication is through an ethernet to serial converter (NPort, for example).
+[Lutron](https://www.lutron.com/) 是一家美国的照明控制公司。Lutron Homeworks Series 4 & 8 系统相对较老（约 2003 年），使用 RS-232 连接与家庭自动化系统通信。Home Assistant 中的 `homeworks` 集成负责与这些系统的主控制器通信。通信通过以太网转串口转换器（例如 NPort）进行。
 
-Only a subset of the Homeworks system is supported - lights and keypads.
+仅支持 Homeworks 系统的一部分——灯具和键盘面板。
 
-Lutron has created many systems over the years, each with their own unique interfacing protocol. There are three Homeworks systems - QS, Series 4 & 8, and original. This platform is only for Series 4 & 8.  There is another integration [lutron](/integrations/lutron/) which handles Lutron RadioRA 2 systems.
+Lutron 多年来创建了许多系统，每个系统都有自己独特的接口协议。Homeworks 系统有三种——QS、Series 4 & 8 和原始版本。此平台仅适用于 Series 4 & 8。还有另一个集成 [lutron](/integrations/lutron/) 用于处理 Lutron RadioRA 2 系统。
 
-Homeworks keypad buttons are momentary switches. The button is pressed and released, meaning that there is no "state".  Buttons generate `homeworks_button_press` and `homeworks_button_release` events. These events contain the "id", "name", and "button" of the button that was pressed.  "id" is derived from "name", and "button" is the number of the button on the keypad (starting at 1). It's also possible to add binary sensor entities which indicate if a keypad LED is lit and button entities which can be used to trigger the actions bound to a keypad button.
+Homeworks 键盘面板的按钮是瞬时开关。按钮被按下然后释放，这意味着没有“状态”。按钮会生成 `homeworks_button_press` 和 `homeworks_button_release` 事件。这些事件包含被按下按钮的“id”、“name”和“button”。“id”由“name”派生而来，“button”是按钮在键盘面板上的编号（从 1 开始）。还可以添加二进制传感器实体来指示键盘面板的 LED 是否点亮，以及按钮实体，用于触发绑定到键盘面板按钮的动作。
 
 {% include integrations/config_flow.md %}
 
-The protocol for automatically extracting device information from the controller isn't documented. Lights and keypads need to be added manually. This is done by configuring the integration after it has been added.
+从控制器自动提取设备信息的协议没有文档说明。灯具和键盘面板需要手动添加。这需要在添加集成后对其进行配置来完成。
 
 {% include integrations/actions.md %}

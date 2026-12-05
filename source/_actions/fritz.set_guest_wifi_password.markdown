@@ -1,46 +1,46 @@
 ---
-title: "Set guest Wi-Fi password"
+title: "设置访客 Wi-Fi 密码"
 action: fritz.set_guest_wifi_password
 domain: fritz
-description: "Sets a new password for the guest Wi-Fi on a FRITZ!Box."
+description: "为 FRITZ!Box 上的访客 Wi-Fi 设置新密码。"
 related_actions:
   - fritz.dial
 ---
 
-Use this action to set a new password for the guest Wi-Fi on your FRITZ!Box. This is handy when you want to rotate the guest password on a schedule, for example to generate a fresh password each week for visitors.
+使用此动作（action）为 FRITZ!Box 上的访客 Wi-Fi 设置新密码。当您想定期更换访客密码时，这非常实用，例如每周为访客生成一个新密码。
 
-You can provide your own password, or let the FRITZ!Box generate one for you.
+您可以提供自己的密码，也可以让 FRITZ!Box 为您生成一个。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% include actions/ui_header.md %}
 
-To set the guest Wi-Fi password from an automation or a script:
+要从自动化（automation）或脚本（script）中设置访客 Wi-Fi 密码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **FRITZ!Box Tools: Set guest Wi-Fi password**.
-6. Select the **FRITZ!Box device** to configure, and set any other options you want to use.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在动作列表中，搜索并选择 **FRITZ!Box Tools: Set guest Wi-Fi password**。
+6. 选择要配置的 **FRITZ!Box device**，并设置您想使用的其他选项。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 FRITZ!Box device:
-  description: The FRITZ!Box to configure.
+  description: 要配置的 FRITZ!Box。
 Password:
-  description: The new password for the guest Wi-Fi, between 8 and 63 characters. If you don't set one, a password is generated for you.
+  description: 访客 Wi-Fi 的新密码，长度在 8 到 63 个字符之间。如果您不设置，将为您生成一个密码。
   required: false
 Password length:
-  description: The length of the generated password, between 8 and 63 characters. Only used when you don't provide a password. Defaults to 12.
+  description: 生成的密码长度，在 8 到 63 个字符之间。仅在您不提供密码时使用。默认为 12。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `fritz.set_guest_wifi_password`. A basic example looks like this:
+在 YAML 中，此动作引用为 `fritz.set_guest_wifi_password`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,7 +49,7 @@ action: |
     device_id: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
 {% endexample %}
 
-This generates a new password of 12 characters. To set your own password, add it to the data:
+这会生成一个 12 个字符的新密码。要设置您自己的密码，请将其添加到 data 中：
 
 {% example %}
 action: |
@@ -59,27 +59,27 @@ action: |
     password: "MyGuestPassword"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
-  description: The FRITZ!Box to configure.
+  description: 要配置的 FRITZ!Box。
   required: true
   type: string
 password:
-  description: The new password for the guest Wi-Fi, between 8 and 63 characters. If you don't set one, a password is generated for you.
+  description: 访客 Wi-Fi 的新密码，长度在 8 到 63 个字符之间。如果您不设置，将为您生成一个密码。
   required: false
   type: string
 length:
-  description: The length of the generated password, between 8 and 63 characters. Only used when you don't provide a password. Defaults to 12.
+  description: 生成的密码长度，在 8 到 63 个字符之间。仅在您不提供密码时使用。默认为 12。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If you don't provide a password, the FRITZ!Box generates one of 12 characters by default. Use the password length option to change that length.
-- The password must be between 8 and 63 characters long.
+- 如果您不提供密码，FRITZ!Box 默认会生成一个 12 个字符的密码。您可以使用密码长度选项来更改该长度。
+- 密码长度必须在 8 到 63 个字符之间。
 
 {% include actions/stuck.md %}
 

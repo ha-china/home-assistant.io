@@ -1,63 +1,63 @@
 ---
-description: Instructions on setting up Philips Dynalite within Home Assistant.
+description: 在 Home Assistant 中设置 Philips Dynalite 的说明。
 ha_release: 0.106
 ha_domain: dynalite
 ---
 
-Philips Dynalite support is integrated into Home Assistant as a hub that can drive the light, switch, and cover platforms. 
+Philips Dynalite 支持已作为集线器（hub）集成到 Home Assistant 中，可驱动灯、开关和窗帘平台。
 
-There is currently support for the following device types within Home Assistant:
+目前 Home Assistant 中支持以下设备类型：
 
-- Lights
-- Switches
-- Covers
+- 灯
+- 开关
+- 窗帘
 
-A Philips Dynalite hub connects to the Dynet network, which is composed of areas, channels, and preset. 
+Philips Dynalite 集线器连接到 Dynet 网络，该网络由区域（area）、通道（channel）和预设（preset）组成。
 
-A Dynalite area typically (although not necessarily) defines some physical area, such as a room. 
+Dynalite 区域通常（但并非一定）定义某个物理区域，例如一个房间。
 
-Each area can have one or more channels that correspond to the different devices they control. A channel can relate to a dimmable light, or other devices.
+每个区域可以有一个或多个通道，分别对应其所控制的不同设备。一个通道可以关联一盏可调光灯或其他设备。
 
-Additionally, each area can have one or more presets that determine the behavior of all the channels, and sometimes trigger additional actions. Typically, preset '1' in an area means 'on', and preset '4' means 'off'. Additional presets could be used for scenes and dimming.
+此外，每个区域可以有一个或多个预设，用于决定所有通道的行为，有时还会触发额外动作。通常，区域中的预设“1”表示“开”，预设“4”表示“关”。其他预设可用于场景和调光。
 
 {% include integrations/config_flow.md %}
 
-## Setup
+## 设置
 
-Since Philips Dynalite has virtually no auto-discover capabilities, once it is added via the UI, it needs to be configured via Dynalite panel. Note that the panel is only available to "admin" level users.
+由于 Philips Dynalite 几乎没有自动发现能力，因此通过 UI 添加后，需要通过 Dynalite 面板进行配置。请注意，该面板仅对“admin”级别的用户可用。
 
-There are global setup parameters and advanced parameters that should normally be left as is. The most important part is defining the areas. Each area normally corresponds to a room or function. They have to be added manually via the UI and match the setup of the existing dynalite installation.
+其中包含全局设置参数和高级参数，通常应保持原样。最重要的部分是定义区域。每个区域通常对应一个房间或功能。必须通过 UI 手动添加它们，并与现有 Dynalite 安装的设置相匹配。
 
-## Initial configuration and discovery
+## 初始配置与发现
 
-Maybe the most difficult thing about a Dynalite system is finding out the areas and channel mapping. If you have them or have access to the Dynalite software and your configuration files, this could be easy,
-but in the likely case that your system was installed by an integrator, you will have to discover them on your own.
+也许 Dynalite 系统最困难的地方在于弄清区域和通道的映射关系。如果你拥有这些信息，或者能访问 Dynalite 软件和你的配置文件，这可能很容易，
+但在你的系统很可能由集成商安装的情况下，你就得自行发现它们。
 
-This is where the `autodiscover` option comes handy. If it is on, the component will track the Dynet network and every time a device is used, it will be added to Home Assistant. It will initially show as "Area 123 Channel 7", but you can then add it to your {% term "`configuration.yaml`" %} with the correct configuration.
+这正是 `autodiscover` 选项的用武之地。如果它处于开启状态，该组件将跟踪 Dynet 网络，每当某个设备被使用时，它就会被添加到 Home Assistant 中。它最初会显示为“Area 123 Channel 7”，但之后你可以将其以正确的配置添加到你的 {% term "`configuration.yaml`" %} 中。
 
-For example, you would go to your kitchen light and turn it on. Now you sign in to Home Assistant and see what the channel was. If there was more than one discovered (for example, someone turned off the living room lights), you can try one, turn it on and off in Home Assistant and see which light it affects.
+例如，你可以走到厨房灯前并将其打开。现在登录 Home Assistant，看看该通道是什么。如果发现了多个通道（例如有人关掉了客厅的灯），你可以尝试其中一个，在 Home Assistant 中将其打开和关闭，看看它影响的是哪盏灯。
 
-The initial process can be a bit time consuming and tedious, but it only has to be done once. Once you are done configuring, it is better to set `autodiscover` to `false`, since there are many "fake" channels and areas that the system uses for internal communication and you do not want to have visible.
+初始过程可能有点耗时且繁琐，但只需做一次。完成配置后，最好将 `autodiscover` 设置为 `false`，因为系统会使用许多“虚假”的通道和区域进行内部通信，而你不希望它们显示出来。
 
 {% include integrations/actions.md %}
 
-## Events
+## 事件
 
-### Event `dynalite_preset`
+### 事件 `dynalite_preset`
 
-Event `dynalite_preset` is fired every time a preset is selected in a given Dynalite area.
+每当在给定 Dynalite 区域中选择某个预设时，就会触发事件 `dynalite_preset`。
 
-| Field    | Description                           |
-| -------- | ------------------------------------- |
-| `host`   | Host IP of the Dynalite gateway       |
-| `area`   | Area number where preset was selected |
-| `preset` | The specific preset that was selected |
+| 字段     | 描述                         |
+| -------- | ---------------------------- |
+| `host`   | Dynalite 网关的主机 IP       |
+| `area`   | 选择预设所在的区域编号       |
+| `preset` | 所选的具体预设               |
 
-### Event `dynalite_packet`
+### 事件 `dynalite_packet`
 
-Event `dynalite_packet` is fired whenever there is a packet on the Dynalite network.
+每当 Dynalite 网络上有数据包时，就会触发事件 `dynalite_packet`。
 
-| Field    | Description                                                             |
+| 字段     | 描述                                                                    |
 | -------- | ----------------------------------------------------------------------- |
-| `host`   | Host IP of the Dynalite gateway                                         |
-| `packet` | List of integers representing the 8-byte packet, including the checksum |
+| `host`   | Dynalite 网关的主机 IP                                                  |
+| `packet` | 表示 8 字节数据包的整数列表，包括校验和                                 |

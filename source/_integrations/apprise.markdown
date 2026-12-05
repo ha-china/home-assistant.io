@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to use Apprise to send notifications from Home Assistant to more than 140 notification services.
+description: 有关如何使用 Apprise 将通知从 Home Assistant 发送到 140 多个通知服务的说明。
 ha_release: 0.101
 ha_domain: apprise
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The Apprise integration connects Home Assistant to [more than 140 notification services](https://appriseit.com/services/), including Amazon SNS, Discord, Telegram, Slack, Microsoft Teams, Twilio, and many more. A single Apprise configuration can route alerts to multiple services at once, so your automations stay simple and provider-independent.
+Apprise 集成将 Home Assistant 连接到[超过 140 个通知服务](https://appriseit.com/services/)，包括 Amazon SNS、Discord、Telegram、Slack、Microsoft Teams、Twilio 等等。单个 Apprise 配置可以同时将警报路由到多个服务，因此您的自动化保持简洁且不依赖于特定提供商。
 
-## Configuration
+## 配置
 
-To use Apprise notifications, add the following to your {% term "`configuration.yaml`" %} file and restart Home Assistant.
+要使用 Apprise 通知，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中，并重启 Home Assistant。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
-### Direct URL
+### 直接 URL
 
-The simplest setup. Add one or more Apprise URLs directly to your configuration. Visit the [Apprise services directory](https://appriseit.com/services/) to find the right URL format for your service:
+最简单的设置方式。将一个或多个 Apprise URL 直接添加到您的配置中。访问 [Apprise 服务目录](https://appriseit.com/services/)以查找适合您服务的 URL 格式：
 
 ```yaml
 notify:
@@ -25,7 +25,7 @@ notify:
     url: YOUR_APPRISE_URL
 ```
 
-You can pass a list to notify multiple services at once:
+您可以传入一个列表来同时通知多个服务：
 
 ```yaml
 notify:
@@ -36,11 +36,11 @@ notify:
       - YOUR_SECOND_URL
 ```
 
-Every service listed under `url` is always notified together on every action call. If you need to selectively notify different services depending on the situation, use the configuration file approach instead, which supports tag-based targeting.
+`url` 下列出的每个服务在每次动作调用时都会一起收到通知。如果您需要根据情况选择性地通知不同的服务，请改用配置文件方式，它支持基于标签的定向通知。
 
-### Configuration file
+### 配置文件
 
-To notify multiple services or use tag-based routing, store your service URLs in a separate file and reference it:
+要通知多个服务或使用基于标签的路由，请将您的服务 URL 存储在一个单独的文件中并引用它：
 
 ```yaml
 notify:
@@ -49,7 +49,7 @@ notify:
     config: /config/apprise.yml
 ```
 
-Then create `/config/apprise.yml` and list your services:
+然后创建 `/config/apprise.yml` 并列出您的服务：
 
 ```yaml
 # /config/apprise.yml
@@ -60,9 +60,9 @@ urls:
       tag: email
 ```
 
-### Remote Apprise API
+### 远程 Apprise API
 
-If you run a self-hosted [Apprise API](https://appriseit.com/api/) instance, you can point the `config` option directly to it. This is useful when you manage multiple Home Assistant installations and want to keep your notification services defined in one place:
+如果您运行自托管的 [Apprise API](https://appriseit.com/api/) 实例，可以将 `config` 选项直接指向它。当您管理多个 Home Assistant 安装并希望将通知服务定义集中在一处时，这非常有用：
 
 ```yaml
 notify:
@@ -71,34 +71,31 @@ notify:
     config: https://apprise.example.com/get/YOUR_PROFILE_KEY
 ```
 
-You can also use `url` and `config` together in the same entry, and you can define as many services as you like in either option. For details on YAML and plain text configuration file formats, see the [Apprise configuration documentation](https://appriseit.com/config/).
+您还可以在同一个条目中同时使用 `url` 和 `config`，并且可以在任一选项中定义任意数量的服务。有关 YAML 和纯文本配置文件格式的详细信息，请参阅 [Apprise 配置文档](https://appriseit.com/config/)。
 
-## Configuration options
+## 配置选项
 
 {% configuration %}
 name:
-  description: The notifier will bind to the action `notify.NAME`.
+  description: 通知器将绑定到动作 `notify.NAME`。
   required: false
   type: string
   default: notify
 url:
   description: >-
-    One or more Apprise URLs pointing to notification services. Accepts a
-    single URL string or a list of URL strings. All listed services are
-    notified on every call.
+    一个或多个指向通知服务的 Apprise URL。接受单个 URL 字符串或 URL 字符串列表。所有列出的服务在每次调用时都会收到通知。
   required: false
   type: list
 config:
   description: >-
-    A path or URL pointing to an Apprise configuration file or a remote
-    Apprise API endpoint.
+    指向 Apprise 配置文件或远程 Apprise API 端点的路径或 URL。
   required: false
   type: string
 {% endconfiguration %}
 
-## Sending a notification
+## 发送通知
 
-Once Home Assistant restarts, use the notify service you defined to send notifications from an automation:
+Home Assistant 重启后，使用您定义的通知服务从自动化中发送通知：
 
 ```yaml
 - action: notify.NOTIFIER_NAME
@@ -107,9 +104,9 @@ Once Home Assistant restarts, use the notify service you defined to send notific
     message: "Front door camera triggered."
 ```
 
-### Tag-based targeting
+### 基于标签的定向
 
-When you use a configuration file, you can assign tags to your services and use the `target` field to control who receives each message. By default, Apprise only notifies services that have no tags assigned. Use `target` to reach tagged services:
+使用配置文件时，您可以为服务分配标签，并使用 `target` 字段来控制谁接收每条消息。默认情况下，Apprise 只通知未分配标签的服务。使用 `target` 来触达带有标签的服务：
 
 ```yaml
 - action: notify.NOTIFIER_NAME
@@ -118,11 +115,11 @@ When you use a configuration file, you can assign tags to your services and use 
     target: "security"
 ```
 
-How multiple tags combine in `target`:
+`target` 中多个标签的组合方式：
 
-- A list sends to every service tagged with _any_ of the listed values (OR logic).
-- A space-separated string sends only to services that carry _all_ of the listed tags (AND logic).
-- The reserved tag `all` notifies every service, whether tagged or not.
+- 列表会发送到带有列表中_任意_值标签的每个服务（OR 逻辑）。
+- 空格分隔的字符串只发送到带有_所有_列出标签的服务（AND 逻辑）。
+- 保留标签 `all` 会通知每个服务，无论是否带有标签。
 
 ```yaml
 # OR logic: notify anything tagged "security" or "family"
@@ -142,9 +139,9 @@ How multiple tags combine in `target`:
     target: "security family"
 ```
 
-## Troubleshooting
+## 故障排除
 
-If notifications are not sending, enable debug logging for the Apprise component in your {% term "`configuration.yaml`" %}:
+如果通知未发送，请在您的 {% term "`configuration.yaml`" %} 中为 Apprise 组件启用调试日志：
 
 ```yaml
 logger:
@@ -153,4 +150,4 @@ logger:
     homeassistant.components.apprise: debug
 ```
 
-After restarting, your Home Assistant logs will show which configuration files Apprise loads, how it resolves tags, and whether each notification dispatches successfully. This makes it easy to spot invalid URLs or connectivity issues.
+重启后，您的 Home Assistant 日志将显示 Apprise 加载了哪些配置文件、它如何解析标签，以及每条通知是否成功分发。这使您可以轻松发现无效的 URL 或连接问题。

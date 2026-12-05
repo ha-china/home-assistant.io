@@ -1,35 +1,35 @@
 ---
-title: "Toggle via remote"
+title: "通过遥控器切换"
 action: remote.toggle
 domain: remote
-description: "Sends the toggle command through a remote entity."
+description: "通过遥控器实体发送切换命令。"
 related_actions:
   - remote.turn_on
   - remote.turn_off
   - remote.send_command
 ---
 
-The **Toggle via remote** action sends the toggle command through a remote {% term entity %}. Use it when the controlled device uses the same command for on and off.
+**通过遥控器切换**（Toggle via remote）动作通过遥控器{% term entity %}发送切换命令。当受控设备使用相同的命令进行开启和关闭时，可以使用此动作。
 
 {% include actions/ui_header.md %}
 
-To toggle something from an automation or a script:
+要在自动化或脚本中切换某个设备：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), pick the remote entity, device, area, floor, or label that should send the command.
-6. From the actions shown for that target, select **Toggle via remote**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create** 来新建一个。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择应发送命令的遥控器实体、设备、区域、楼层或标签。
+6. 在该目标显示的动作中，选择 **Toggle via remote**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional UI options.
+此动作没有额外的界面选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `remote.toggle`. A basic example looks like this:
+在 YAML 中，此动作写作 `remote.toggle`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,32 +38,32 @@ action: |
     entity_id: remote.living_room
 {% endexample %}
 
-This sends the toggle command through `remote.living_room`.
+这会通过 `remote.living_room` 发送切换命令。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options.
+此动作没有额外的 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- The action targets remote entities.
-- Toggle commands change state based on the device's current state. If you need a predictable on or off result, use [Turn on via remote](/actions/remote.turn_on/) or [Turn off via remote](/actions/remote.turn_off/) when your remote supports them.
-- If the remote is unavailable, Home Assistant cannot send the command.
+- 此动作以遥控器实体为目标。
+- 切换命令会根据设备当前的状态来改变状态。如果您需要可预测的开启或关闭结果，当您的遥控器支持时，请使用[通过遥控器开启](/actions/remote.turn_on/)或[通过遥控器关闭](/actions/remote.turn_off/)。
+- 如果遥控器不可用，Home Assistant 将无法发送命令。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: toggle the media system from a dashboard button
+### 自动化：从仪表盘按钮切换媒体系统
 
-When a user-created {% term helper %} button, created separately, is pressed, toggle the living room remote.
+当用户单独创建的{% term helper %}按钮被按下时，切换客厅遥控器。
 
-- **Trigger**: State changed
-  - **Entity**: Media toggle (`input_button.media_toggle`)
-- **Action**: Toggle via remote
-  - **Target**: Living room remote
+- **触发器**：状态改变
+  - **实体**：Media toggle（`input_button.media_toggle`）
+- **动作**：Toggle via remote
+  - **目标**：客厅遥控器
 
 {% details "YAML example for toggling a remote from a helper button" %}
 
@@ -81,15 +81,15 @@ automation: |
 
 {% enddetails %}
 
-### Automation: toggle a remote when someone enters a zone
+### 自动化：当有人进入某个地理区域时切换遥控器
 
-When a person enters the cinema zone, toggle the projector remote.
+当有人进入影院地理区域（zone）时，切换投影仪遥控器。
 
-- **Trigger**: Zone entered
-  - **Target**: Paulus
-  - **Zone**: Cinema
-- **Action**: Toggle via remote
-  - **Target**: Projector remote
+- **触发器**：进入地理区域
+  - **目标**：Paulus
+  - **地理区域**：Cinema
+- **动作**：Toggle via remote
+  - **目标**：投影仪遥控器
 
 {% details "YAML example for toggling a remote from a zone trigger" %}
 

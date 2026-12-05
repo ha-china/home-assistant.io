@@ -1,59 +1,59 @@
 ---
-title: "Update a reward"
+title: "更新奖励"
 action: habitica.update_reward
 domain: habitica
 response: optional
-description: "Updates an existing custom reward for your Habitica character."
+description: "更新你的 Habitica 角色现有的自定义奖励。"
 ---
 
-Use this action to update a specific custom reward for the selected Habitica character.
+使用此动作可以更新所选 Habitica 角色的某个自定义奖励。
 
 {% include actions/ui_header.md %}
 
-To update a reward from an automation or a script:
+要从自动化或脚本中更新奖励：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Habitica: Update a reward**.
-6. Select the **Config entry** of the character and the **Task name** of the reward to update. Then set the values you want to change.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开一个现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在别的内容调用它们时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中，搜索并选择 **Habitica: 更新奖励**。
+6. 选择角色的 **配置条目** 以及要更新的奖励的 **任务名称**。然后设置你想要更改的值。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在界面中，不会提示你选择区域、设备、实体或标签。
 
-## Options in the UI
+## 界面中的选项
 
 {% options_ui %}
-Select character:
-  description: The Habitica character that owns the reward.
+选择角色:
+  description: 拥有该奖励的 Habitica 角色。
   required: true
-Task name:
-  description: The reward to update by name, task ID, or alias.
+任务名称:
+  description: 要更新的奖励，可通过名称、任务 ID 或别名指定。
   required: true
-Rename:
-  description: The new title for the reward.
+重命名:
+  description: 奖励的新标题。
   required: false
-Notes:
-  description: The new notes for the reward.
+备注:
+  description: 奖励的新备注。
   required: false
-Cost:
-  description: The cost of the reward in gold.
+花费:
+  description: 奖励的金币花费。
   required: false
-Add tags:
-  description: Add tags to the reward. If a tag does not exist yet, it is created.
+添加标签:
+  description: 为奖励添加标签。如果标签尚不存在，则会创建它。
   required: false
-Remove tags:
-  description: Remove tags from the reward.
+移除标签:
+  description: 从奖励中移除标签。
   required: false
-Task alias:
-  description: "An alias to use instead of the name or task ID. Only dashes, underscores, and alphanumeric characters are supported. The alias must be unique among all your tasks."
+任务别名:
+  description: "用于代替名称或任务 ID 的别名。仅支持短横线、下划线和字母数字字符。该别名在你的所有任务中必须唯一。"
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `habitica.update_reward`:
+在 YAML 中，将此动作称为 `habitica.update_reward`：
 
 {% example %}
 action: |
@@ -64,49 +64,48 @@ action: |
     cost: 75
 {% endexample %}
 
-## Options in YAML
+## YAML 中的选项
 
 {% options_yaml %}
 config_entry:
-  description: The Habitica character that owns the reward.
+  description: 拥有该奖励的 Habitica 角色。
   required: true
   type: string
 task:
   description: >
-    The reward to update by name, task ID, or alias.
+    要更新的奖励，可通过名称、任务 ID 或别名指定。
   required: true
   type: string
 rename:
-  description: The new title for the reward.
+  description: 奖励的新标题。
   required: false
   type: string
 notes:
-  description: The new notes for the reward.
+  description: 奖励的新备注。
   required: false
   type: string
 cost:
-  description: The cost of the reward in gold.
+  description: 奖励的金币花费。
   required: false
   type: float
 tag:
   description: >
-    Add tags to the reward. If a tag does not exist yet, it is created.
+    为奖励添加标签。如果标签尚不存在，则会创建它。
   required: false
   type: [string, list]
 remove_tag:
-  description: Remove tags from the reward.
+  description: 从奖励中移除标签。
   required: false
   type: [string, list]
 alias:
   description: >
-    An alias to use instead of the name or task ID. Only dashes, underscores,
-    and alphanumeric characters are supported. The alias must be unique among
-    all your tasks.
+    用于代替名称或任务 ID 的别名。仅支持短横线、下划线和字母数字字符。
+    该别名在你的所有任务中必须唯一。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 

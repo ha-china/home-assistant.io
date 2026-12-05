@@ -1,159 +1,159 @@
 ---
-description: Instructions on how to integrate Homematic IP devices with Home Assistant.
+description: 将 Homematic IP 设备与 Home Assistant 集成的说明。
 ha_release: 0.66
 ha_domain: homematicip_cloud
 ---
 
-The **HomematicIP Cloud** {% term integration %} connects Home Assistant to the [Homematic IP](https://www.homematic-ip.com/) cloud, the same cloud the Homematic IP app uses. The devices and groups of your Homematic IP installation appear in Home Assistant, and their changes arrive as soon as the cloud reports them.
+**HomematicIP Cloud** {% term integration %} 集成将 Home Assistant 连接到 [Homematic IP](https://www.homematic-ip.com/) 云端，即 Homematic IP 应用所使用的同一云端。您的 Homematic IP 安装中的设备和分组会出现在 Home Assistant 中，一旦云端报告变更，这些变更就会立即到达。
 
-## Supported devices
+## 支持的设备
 
-The integration works with Homematic IP devices that are paired with a Homematic IP access point or a Home Control Unit (`HmIP-HCU1`). The lists below group the devices by the type of entity they create. A single physical device often creates entities of several types: a wall thermostat appears under *Climate*, *Sensors*, and *Binary sensors*. If your device isn't listed, see [Report a new device or a missing value](#report-a-new-device-or-a-missing-value).
+该集成适用于已与 Homematic IP 接入点（access point）或 Home Control Unit（`HmIP-HCU1`）配对的 Homematic IP 设备。下面的列表按设备所创建的实体类型进行分组。一个物理设备通常会创建多种类型的实体：墙面恒温器会同时出现在 *Climate*、*Sensors* 和 *Binary sensors* 之下。如果您的设备未列出，请参阅[报告新设备或缺失的值](#report-a-new-device-or-a-missing-value)。
 
-Groups you set up in the Homematic IP app appear as well: heating groups as climate entities, switching groups as switches, shutter groups as covers, and security groups as binary sensors.
+您在 Homematic IP 应用中设置的分组也会出现：供暖分组显示为 climate 实体，开关分组显示为 switch，百叶窗分组显示为 cover，安防分组显示为 binary sensor。
 
 ### Alarm control panel
 
-- Combined alarm control panel with internal and external security zones (`HmIP-SecurityZone`)
+- 带内部和外部安防区域的组合报警控制面板（`HmIP-SecurityZone`）
 
 ### Binary sensors
 
-- Access point cloud connection and arming blocked (`HmIP-HAP`, `HmIP-HAP-B1`, `HmIP-HAP2`)
-- Window and door contacts, including the rotary handle sensor (`HmIP-SWDO`, `HmIP-SWDO-PL`, `HmIP-SWDO-I`, `HmIP-SWDM`, `HmIP-SWDM-B2`, `HmIP-SRH`)
-- Contact interfaces (`HmIP-FCI1`, `HmIP-FCI6`, `HmIP-SCI`)
-- Smoke detectors (`HmIP-SWSD`, `HmIP-SWSD-2`)
-- Motion and presence sensors (`HmIP-SMI`, `HmIP-SMI55`, `HmIPW-SMI55`, `HmIP-SMO`, `HmIP-SMO-A`, `HmIP-SMO230-A`, `HmIP-SPI`, `HmIPW-SPI`)
-- Acceleration, tilt, and vibration sensors (`HmIP-SAM`, `HmIP-STV`, `ELV-SH-CTV`, `ELV-SH-TACO`)
-- Rain sensor (`HmIP-SRD`)
-- Water sensor (`HmIP-SWD`)
-- Storm, sunshine, and rain of the weather sensors (`HmIP-SWO-B`, `HmIP-SWO-PL`, `HmIP-SWO-PR`)
-- Water alarm of the water stop and supply unit (`HmIP-WSS`, `HmIP-WSS-GB`)
-- Pluggable power supply monitoring (`HmIP-PMFS`)
-- Wired input modules, 16 and 32 channels (`HmIPW-DRI16`, `HmIPW-DRI32`)
-- Low battery of battery-powered devices, including the alarm sirens (`HmIP-ASIR`, `HmIP-ASIR-O`, `HmIP-ASIR-B1`)
-- Full Flush Lock Controller glass-break and lock state sensors (`HmIP-FLC`)
-- Door lock sensor (`HmIP-DLS`)
-- Heating output of wall thermostats, shown when the thermostat's switching output is enabled (`HmIP-BWTH`, `HmIP-WGT`, `HmIP-WGT-A`, `HmIP-WGTC`)
+- 接入点云连接和布防受阻（`HmIP-HAP`、`HmIP-HAP-B1`、`HmIP-HAP2`）
+- 门窗触点，包括旋转把手传感器（`HmIP-SWDO`、`HmIP-SWDO-PL`、`HmIP-SWDO-I`、`HmIP-SWDM`、`HmIP-SWDM-B2`、`HmIP-SRH`）
+- 触点接口（`HmIP-FCI1`、`HmIP-FCI6`、`HmIP-SCI`）
+- 烟雾探测器（`HmIP-SWSD`、`HmIP-SWSD-2`）
+- 运动和存在传感器（`HmIP-SMI`、`HmIP-SMI55`、`HmIPW-SMI55`、`HmIP-SMO`、`HmIP-SMO-A`、`HmIP-SMO230-A`、`HmIP-SPI`、`HmIPW-SPI`）
+- 加速度、倾斜和振动传感器（`HmIP-SAM`、`HmIP-STV`、`ELV-SH-CTV`、`ELV-SH-TACO`）
+- 雨水传感器（`HmIP-SRD`）
+- 水浸传感器（`HmIP-SWD`）
+- 天气传感器的风暴、日照和雨水（`HmIP-SWO-B`、`HmIP-SWO-PL`、`HmIP-SWO-PR`）
+- 断水供水装置的水报警（`HmIP-WSS`、`HmIP-WSS-GB`）
+- 可插拔电源监控（`HmIP-PMFS``）
+- 有线输入模块，16 和 32 通道（`HmIPW-DRI16`、`HmIPW-DRI32`）
+- 电池供电设备的低电量，包括报警警笛（`HmIP-ASIR`、`HmIP-ASIR-O`、`HmIP-ASIR-B1`）
+- Full Flush Lock Controller 的玻璃破碎和锁状态传感器（`HmIP-FLC`）
+- 门锁传感器（`HmIP-DLS`）
+- 墙面恒温器的供暖输出，在恒温器的开关输出启用时显示（`HmIP-BWTH`、`HmIP-WGT`、`HmIP-WGT-A`、`HmIP-WGTC`）
 
 ### Buttons
 
-- Wall-mounted garage door controller (`HmIP-WGC`)
-- Full Flush Lock Controller door opener (`HmIP-FLC`)
-- Full Flush Door Controller door opener (`HmIP-FDC`)
-- Identify, which makes the device signal its location, on devices that support it
+- 壁挂式车库门控制器（`HmIP-WGC`）
+- Full Flush Lock Controller 的开门器（`HmIP-FLC`）
+- Full Flush Door Controller 的开门器（`HmIP-FDC`）
+- 识别（Identify），使设备发出信号指示其位置，适用于支持该功能的设备
 
 ### Climate
 
-The integration creates one climate entity per room as a Homematic IP heating group (`HmIP-HeatingGroup`). The group reads temperature and humidity from any of the following devices in that room and drives the floor heating or radiator actuators behind it:
+该集成为每个房间创建一个 climate 实体，作为 Homematic IP 供暖分组（`HmIP-HeatingGroup`）。该分组从该房间内以下任意设备读取温度和湿度，并驱动其后的地暖或散热器执行器：
 
-- Wall thermostats (`HmIP-WTH`, `HmIP-WTH-1`, `HmIP-WTH-2`, `HmIP-WTH-B`, `HmIPW-WTH`, `HmIP-BWTH`, `HmIP-BWTH-24`, `HmIP-WGT`, `HmIP-WGT-A`, `HmIP-WGTC`, `ALPHA-IP-RBG`, `ALPHA-IP-RBGa`)
-- Radiator thermostats (`HmIP-eTRV`, `HmIP-eTRV-2`, `HmIP-eTRV-2-UK`, `HmIP-eTRV-2-B`, `HmIP-eTRV-2-B1`, `HmIP-eTRV-3`, `HmIP-eTRV-C`, `HmIP-eTRV-CL`, `HmIP-eTRV-E`, `HmIP-eTRV-F`)
-- Temperature and humidity sensors (`HmIP-STH`, `HmIP-STHD`)
+- 墙面恒温器（`HmIP-WTH`、`HmIP-WTH-1`、`HmIP-WTH-2`、`HmIP-WTH-B`、`HmIPW-WTH`、`HmIP-BWTH`、`HmIP-BWTH-24`、`HmIP-WGT`、`HmIP-WGT-A`、`HmIP-WGTC`、`ALPHA-IP-RBG`、`ALPHA-IP-RBGa`）
+- 散热器恒温器（`HmIP-eTRV`、`HmIP-eTRV-2`、`HmIP-eTRV-2-UK`、`HmIP-eTRV-2-B`、`HmIP-eTRV-2-B1`、`HmIP-eTRV-3`、`HmIP-eTRV-C`、`HmIP-eTRV-CL`、`HmIP-eTRV-E`、`HmIP-eTRV-F`）
+- 温度和湿度传感器（`HmIP-STH`、`HmIP-STHD`）
 
-Floor heating actuators are operated through the climate group (`HMIP-FAL230-C6`, `HMIP-FAL230-C10`, `HMIP-FAL24-C6`, `HMIP-FAL24-C10`, `HMIP-FALMOT-C8`, `HMIP-FALMOT-C12`, `HmIPW-FALMOT-C12`).
+地暖执行器通过 climate 分组操作（`HMIP-FAL230-C6`、`HMIP-FAL230-C10`、`HMIP-FAL24-C6`、`HMIP-FAL24-C10`、`HMIP-FALMOT-C8`、`HMIP-FALMOT-C12`、`HmIPW-FALMOT-C12`）。
 
 ### Covers
 
-- Shutter actuators (`HmIP-BROLL`, `HmIP-FROLL`)
-- Blind actuators (`HmIP-BBL`, `HmIP-FBL`, `HMIP-DRBLI4`, `HmIPW-DRBL4`)
-- Garage door modules (`HmIP-MOD-TM`, `HMIP-MOD-HO`)
-- Hunter Douglas and Erfal window blinds (`HMIP-HDM1`)
+- 百叶窗执行器（`HmIP-BROLL`、`HmIP-FROLL`）
+- 窗帘执行器（`HmIP-BBL`、`HmIP-FBL`、`HMIP-DRBLI4`、`HmIPW-DRBL4`）
+- 车库门模块（`HmIP-MOD-TM`、`HMIP-MOD-HO`）
+- Hunter Douglas 和 Erfal 窗帘（`HMIP-HDM1`）
 
 ### Events
 
-- Button presses of remote controls, wall-mounted buttons, and other devices with push-buttons (`HmIP-RC8`, `HmIP-MOD-RC8`, `HmIP-WRC2`, `HmIPW-WRC2`, `HmIP-WRC6`, `HmIP-WRC6-230`, `HmIPW-WRC6`, `HmIP-WRCC2`, `HmIP-WRCR`, `HmIP-BRC2`, `HmIP-KRC4`, `HmIP-KRCA`, `HmIP-KRC-K`, `HmIP-DBB`, `HmIP-WGC`, `HmIP-WGS`, `HmIP-SMI55`, `ELV-SH-CRC`), see [Button events](#button-events)
-- Doorbell events for devices that expose a `DOOR_BELL_INPUT` channel, like `HmIP-DSD-PCB` and `HmIP-DBB`
+- 遥控器、壁挂式按钮及其他带按键设备的按钮按下（`HmIP-RC8`、`HmIP-MOD-RC8`、`HmIP-WRC2`、`HmIPW-WRC2`、`HmIP-WRC6`、`HmIP-WRC6-230`、`HmIPW-WRC6`、`HmIP-WRCC2`、`HmIP-WRCR`、`HmIP-BRC2`、`HmIP-KRC4`、`HmIP-KRCA`、`HmIP-KRC-K`、`HmIP-DBB`、`HmIP-WGC`、`HmIP-WGS`、`HmIP-SMI55`、`ELV-SH-CRC`），请参阅[按钮事件](#button-events)
+- 暴露 `DOOR_BELL_INPUT` 通道的设备的门铃事件，例如 `HmIP-DSD-PCB` 和 `HmIP-DBB`
 
 ### Fans
 
-- Wall-mounted universal actuator, as a ventilation actuator (`HmIP-WUA`)
+- 壁挂式通用执行器，作为通风执行器（`HmIP-WUA`）
 
 ### Lights
 
-- Dimming actuators (`HmIP-BDT`, `HmIP-FDT`, `HmIP-PDT`, `HmIP-DRDI3`)
-- Universal dimmer with push-button (`HmIP-UDI-PB2`)
-- Light strip and RGBW controllers (`HmIP-LSC`, `HmIP-RGBW`); the `HmIP-LSC` also supports color temperature
-- Switch actuators with signal lamp or meter (`HmIP-BSL`, `HmIP-BSM`)
-- Status lights of wall-mounted remote controls (`HmIP-WRC6-230`, `HmIPW-WRC6`)
-- Light of the combination signalling device (`HmIP-MP3P`)
-- Wired dimmer module, 3 channels (`HmIPW-DRD3`)
+- 调光执行器（`HmIP-BDT`、`HmIP-FDT`、`HmIP-PDT`、`HmIP-DRDI3`）
+- 带按键的通用调光器（`HmIP-UDI-PB2`）
+- 灯带和 RGBW 控制器（`HmIP-LSC`、`HmIP-RGBW`）；`HmIP-LSC` 还支持色温
+- 带信号灯或电表的开关执行器（`HmIP-BSL`、`HmIP-BSM`）
+- 壁挂式遥控器的状态灯（`HmIP-WRC6-230`、`HmIPW-WRC6`）
+- 组合信号装置的灯（`HmIP-MP3P`）
+- 有线调光模块，3 通道（`HmIPW-DRD3`）
 
 ### Locks
 
-- Door lock drives (`HmIP-DLD`, `HmIP-DLP`)
+- 门锁驱动（`HmIP-DLD`、`HmIP-DLP`）
 
-The Full Flush Lock Controller (`HmIP-FLC`) has no lock entity. Its lock state is a binary sensor, and its door opener is a button.
+Full Flush Lock Controller（`HmIP-FLC`）没有 lock 实体。其锁状态是一个 binary sensor，其开门器是一个 button。
 
 ### Sensors
 
-- Access point duty cycle (`HmIP-HAP`, `HmIP-HAP-B1`, `HmIP-HAP2`)
-- Access point client role, the role of Home Assistant in the Homematic IP user management, shown after setup or a reauthentication (`HmIP-HAP`, `HmIP-HAP-B1`, `HmIP-HAP2`)
-- Wall thermostats (`HmIP-WTH`, `HmIP-WTH-1`, `HmIP-WTH-2`, `HmIP-WTH-B`, `HmIPW-WTH`, `HmIP-BWTH`, `HmIP-WGT`, `HmIP-WGT-A`, `HmIP-WGTC`, `ALPHA-IP-RBG`, `ALPHA-IP-RBGa`)
-- Radiator thermostats (`HmIP-eTRV`, `HmIP-eTRV-2`, `HmIP-eTRV-3`, `HmIP-eTRV-C`, `HmIP-eTRV-CL`, `HmIP-eTRV-E`, `HmIP-eTRV-F`)
-- Temperature and humidity sensors (`HmIP-STH`, `HmIP-STHD`, `HmIP-STHO`, `HmIP-STHO-A`, `ELV-SH-CTH`)
-- External temperature sensors with two probes (`HmIP-STE2-PCB`, `ELV-SH-PTI2`)
-- Weather sensors, with temperature, humidity, illuminance, wind, and rain (`HmIP-SWO-B`, `HmIP-SWO-PL`, `HmIP-SWO-PR`)
-- Light sensor, outdoor (`HmIP-SLO`)
-- Motion and presence sensors, illuminance (`HmIP-SMI`, `HmIP-SMI55`, `HmIPW-SMI55`, `HmIP-SMO`, `HmIP-SMO230-A`, `HmIP-SPI`, `HmIPW-SPI`)
-- Passage sensor with direction recognition (`HmIP-SPDR`)
-- Window state of the rotary handle sensor (`HmIP-SRH`)
-- Tilt angle and tilt state of the tilt and vibration sensors (`HmIP-STV`, `ELV-SH-CTV`, `ELV-SH-TACO`)
-- Power and energy of switch actuators with a meter (`HmIP-PSM`, `HmIP-PSM-CH`, `HmIP-PSM-IT`, `HmIP-PSM-UK`, `HmIP-PSM-PE`, `HmIP-PSMCO`, `HmIP-BSM`, `HmIP-BSM-I`, `HmIP-FSM`, `HmIP-FSM16`, `HmIP-USBSM`)
-- Energy and gas meter interface (`HmIP-ESI`)
-- Floor heating actuators, valve positions and valve adaptation state (`HmIP-FAL230-C6`, `HmIP-FAL230-C10`, `HmIP-FAL24-C6`, `HmIP-FAL24-C10`, `HmIP-FALMOT-C8`, `HmIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
-- Valve state of motorized floor heating actuators (`HmIP-FALMOT-C8`, `HmIP-FALMOT-C12`, `HmIPW-FALMOT-C12`)
-- Smoke detector dirt level (`HmIP-SWSD-2`)
-- Fine dust sensor (`HmIP-SFD`)
-- Soil moisture sensor (`ELV-SH-SMSI`)
-- Ultrasonic distance sensor interface, distance and height (`ELV-SH-DUSI`)
-- Carbon dioxide sensors (`HmIP-SCTH230`, `HmIP-WGTC`, `HmIPW-SCTHD`)
-- Water flow and volume of the smart watering actuator (`ELV-SH-WSM`)
-- Water flow of the water stop and supply unit (`HmIP-WSS`, `HmIP-WSS-GB`)
+- 接入点占空比（`HmIP-HAP`、`HmIP-HAP-B1`、`HmIP-HAP2`）
+- 接入点客户端角色，即 Home Assistant 在 Homematic IP 用户管理中的角色，在设置或重新认证后显示（`HmIP-HAP`、`HmIP-HAP-B1`、`HmIP-HAP2`）
+- 墙面恒温器（`HmIP-WTH`、`HmIP-WTH-1`、`HmIP-WTH-2`、`HmIP-WTH-B`、`HmIPW-WTH`、`HmIP-BWTH`、`HmIP-WGT`、`HmIP-WGT-A`、`HmIP-WGTC`、`ALPHA-IP-RBG`、`ALPHA-IP-RBGa`）
+- 散热器恒温器（`HmIP-eTRV`、`HmIP-eTRV-2`、`HmIP-eTRV-3`、`HmIP-eTRV-C`、`HmIP-eTRV-CL`、`HmIP-eTRV-E`、`HmIP-eTRV-F`）
+- 温度和湿度传感器（`HmIP-STH`、`HmIP-STHD`、`HmIP-STHO`、`HmIP-STHO-A`、`ELV-SH-CTH`）
+- 带两个探头的外部温度传感器（`HmIP-STE2-PCB`、`ELV-SH-PTI2`）
+- 天气传感器，包含温度、湿度、照度、风力和雨水（`HmIP-SWO-B`、`HmIP-SWO-PL`、`HmIP-SWO-PR`）
+- 光照传感器，室外型（`HmIP-SLO`）
+- 运动和存在传感器，照度（`HmIP-SMI`、`HmIP-SMI55`、`HmIPW-SMI55`、`HmIP-SMO`、`HmIP-SMO230-A`、`HmIP-SPI`、`HmIPW-SPI`）
+- 带方向识别的通行传感器（`HmIP-SPDR`）
+- 旋转把手传感器的窗户状态（`HmIP-SRH`）
+- 倾斜和振动传感器的倾斜角度和倾斜状态（`HmIP-STV`、`ELV-SH-CTV`、`ELV-SH-TACO`）
+- 带电表的开关执行器的功率和能量（`HmIP-PSM`、`HmIP-PSM-CH`、`HmIP-PSM-IT`、`HmIP-PSM-UK`、`HmIP-PSM-PE`、`HmIP-PSMCO`、`HmIP-BSM`、`HmIP-BSM-I`、`HmIP-FSM`、`HmIP-FSM16`、`HmIP-USBSM`）
+- 能量和燃气表接口（`HmIP-ESI`）
+- 地暖执行器，阀位和阀门适配状态（`HmIP-FAL230-C6`、`HmIP-FAL230-C10`、`HmIP-FAL24-C6`、`HmIP-FAL24-C10`、`HmIP-FALMOT-C8`、`HmIP-FALMOT-C12`、`HmIPW-FALMOT-C12`）
+- 电动地暖执行器的阀门状态（`HmIP-FALMOT-C8`、`HmIP-FALMOT-C12`、`HmIPW-FALMOT-C12`）
+- 烟雾探测器污垢程度（`HmIP-SWSD-2`）
+- 细粉尘传感器（`HmIP-SFD`）
+- 土壤湿度传感器（`ELV-SH-SMSI`）
+- 超声波距离传感器接口，距离和高度（`ELV-SH-DUSI`）
+- 二氧化碳传感器（`HmIP-SCTH230`、`HmIP-WGTC`、`HmIPW-SCTHD`）
+- 智能浇灌执行器的水流量和水量（`ELV-SH-WSM`）
+- 断水供水装置的水流量（`HmIP-WSS`、`HmIP-WSS-GB`）
 
 ### Sirens
 
-- Combination signalling device, with its sounds and volume (`HmIP-MP3P`)
+- 组合信号装置，包含其声音和音量（`HmIP-MP3P`）
 
 ### Switches
 
-- Pluggable switches and meters (`HmIP-PS`, `HmIP-PSM`, `HmIP-PSM-CH`, `HmIP-PSM-IT`, `HmIP-PSM-UK`, `HmIP-PSM-PE`, `HmIP-PSMCO`, `HmIP-USBSM`)
-- Flush-mount switch actuators and meters (`HmIP-FSM`, `HmIP-FSM16`)
-- Switch actuators with push-button input, flush-mount (`HmIP-FSI6`, `HmIP-FSI16`)
-- Switch actuator for brand switches with meter, flush-mount (`HmIP-BSM-I`)
-- Open collector module receiver, 8 channels (`HmIP-MOD-OC8`)
-- Multi-IO box (`HmIP-MIOB`)
-- Switch circuit boards (`HmIP-PCBS`, `HmIP-PCBS2`, `HmIP-PCBS-BAT`)
-- Switch actuator for heating systems, 2 channels (`HmIP-WHS2`)
-- Wired switch actuators, 4 and 8 channels (`HmIPW-DRS4`, `HmIPW-DRS8`)
-- Wired inbound and outbound module, 6 channels (`HmIPW-FIO6`)
-- DIN rail switch actuators (`HMIP-DRSI1`, `HMIP-DRSI4`)
-- Switch actuator, 2 channels (`ELV-SH-BS2`)
-- Switch box, 8 channels (`ELV-SH-SB8`)
-- Switchable power supply, 25 W (`ELV-SH-SPS25`)
-- Switching output of wall thermostats and wall-mounted devices (`HmIP-WGT`, `HmIP-WGT-A`, `HmIP-WGTC`, `HmIP-WGS`, `HmIP-WRC6-230`, `HmIP-FWI`, `HmIP-SCTH230`, `HmIP-SMO230-A`)
+- 可插拔开关和电表（`HmIP-PS`、`HmIP-PSM`、`HmIP-PSM-CH`、`HmIP-PSM-IT`、`HmIP-PSM-UK`、`HmIP-PSM-PE`、`HmIP-PSMCO`、`HmIP-USBSM`）
+- 嵌入式开关执行器和电表（`HmIP-FSM`、`HmIP-FSM16`）
+- 带按键输入的嵌入式开关执行器（`HmIP-FSI6`、`HmIP-FSI16`）
+- 带电表的品牌开关用开关执行器，嵌入式（`HmIP-BSM-I`）
+- 集电极开路模块接收器，8 通道（`HmIP-MOD-OC8`）
+- 多 IO 盒（`HmIP-MIOB`）
+- 开关电路板（`HmIP-PCBS`、`HmIP-PCBS2`、`HmIP-PCBS-BAT`）
+- 供暖系统用开关执行器，2 通道（`HmIP-WHS2`）
+- 有线开关执行器，4 和 8 通道（`HmIPW-DRS4`、`HmIPW-DRS8`）
+- 有线输入输出模块，6 通道（`HmIPW-FIO6`）
+- DIN 导轨开关执行器（`HMIP-DRSI1`、`HMIP-DRSI4`）
+- 开关执行器，2 通道（`ELV-SH-BS2`）
+- 开关盒，8 通道（`ELV-SH-SB8`）
+- 可开关电源，25 W（`ELV-SH-SPS25`）
+- 墙面恒温器和壁挂式设备的开关输出（`HmIP-WGT`、`HmIP-WGT-A`、`HmIP-WGTC`、`HmIP-WGS`、`HmIP-WRC6-230`、`HmIP-FWI`、`HmIP-SCTH230`、`HmIP-SMO230-A`）
 
 ### Valves
 
-- Smart watering actuator (`ELV-SH-WSM`)
-- Water stop and supply unit (`HmIP-WSS`, `HmIP-WSS-GB`)
+- 智能浇灌执行器（`ELV-SH-WSM`）
+- 断水供水装置（`HmIP-WSS`、`HmIP-WSS-GB`）
 
 ### Weather
 
-- Weather sensors, basic, plus, and pro (`HmIP-SWO-B`, `HmIP-SWO-PL`, `HmIP-SWO-PR`)
+- 天气传感器，基础版、增强版和专业版（`HmIP-SWO-B`、`HmIP-SWO-PL`、`HmIP-SWO-PR`）
 
-## Prerequisites
+## 前提条件
 
-- A Homematic IP access point or a Home Control Unit (`HmIP-HCU1`), set up in the Homematic IP app.
-- The access point ID (SGTIN), printed on the back of the access point.
-- The PIN of the access point, if you set one in the Homematic IP app.
+- 一个 Homematic IP 接入点或 Home Control Unit（`HmIP-HCU1`），已在 Homematic IP 应用中设置。
+- 接入点 ID（SGTIN），印在接入点背面。
+- 接入点的 PIN 码（如果您在 Homematic IP 应用中设置了的话）。
 
-During setup, Home Assistant asks for the access point ID and the PIN, then asks you to press the blue button on the access point. On a Home Control Unit, press the button on top of the device before you start, and finish the setup within 5 minutes.
+在设置过程中，Home Assistant 会要求输入接入点 ID 和 PIN 码，然后要求您按下接入点上的蓝色按钮。对于 Home Control Unit，请在开始之前按下设备顶部的按钮，并在 5 分钟内完成设置。
 
 {% include integrations/config_flow.md %}
 
-## Manual configuration
+## 手动配置
 
-Instead of the UI, you can add an access point in your {% term "`configuration.yaml`" %} file. Generate an authentication token with the `hmip_generate_auth_token` command of the [homematicip](https://pypi.org/project/homematicip/) Python package, then add the access point:
+除了通过 UI，您还可以在 {% term "`configuration.yaml`" %} 文件中添加接入点。使用 [homematicip](https://pypi.org/project/homematicip/) Python 包的 `hmip_generate_auth_token` 命令生成认证令牌，然后添加接入点：
 
 ```yaml
 homematicip_cloud:
@@ -167,65 +167,65 @@ homematicip_cloud:
 {% configuration %}
 name:
   required: false
-  description: Name to identify your access point, used as a prefix for your device names.
+  description: 用于标识您的接入点的名称，用作设备名称的前缀。
   type: string
 accesspoint:
   required: true
-  description: The access point ID (Serialized Global Trade Item Number, or SGTIN).
+  description: 接入点 ID（Serialized Global Trade Item Number，即 SGTIN）。
   type: string
 authtoken:
   required: true
-  description: "Authentication token generated with `hmip_generate_auth_token`."
+  description: "使用 `hmip_generate_auth_token` 生成的认证令牌。"
   type: string
 {% endconfiguration %}
 
-## Supported functionality
+## 支持的功能
 
-### Devices and groups
+### 设备和分组
 
-Devices and groups you add or remove in the Homematic IP app are mirrored into Home Assistant. Groups appear and disappear immediately. Devices disappear immediately and appear after about 30 seconds. Name a new device in the Homematic IP app within that time, otherwise Home Assistant uses a default name based on the device type. You can rename the device in Home Assistant later.
+您在 Homematic IP 应用中添加或删除的设备和分组会镜像到 Home Assistant。分组会立即出现和消失。设备会立即消失，并在大约 30 秒后出现。请在该时间内为 Homematic IP 应用中的新设备命名，否则 Home Assistant 会使用基于设备类型的默认名称。您之后可以在 Home Assistant 中重命名该设备。
 
-### Alarm system
+### 报警系统
 
-Newer Homematic IP alarm systems refuse to arm while a window is open or a device is unreachable. Home Assistant then reports an error naming those devices, and the **Arming blocked** binary sensor of the access point turns on. It only follows the commands sent from Home Assistant and stays on until the next one goes through.
+较新的 Homematic IP 报警系统在窗户打开或设备不可达时会拒绝布防。此时 Home Assistant 会报告一个错误并指出这些设备，接入点的 **Arming blocked** binary sensor 会开启。它只遵循从 Home Assistant 发送的命令，并保持开启直到下一条命令通过。
 
-To arm the alarm system anyway, use the [`homematicip_cloud.arm_anyway`](/actions/homematicip_cloud.arm_anyway/) action. It arms the alarm system in the `away` or `home` mode and leaves the sensors that block it unmonitored.
+若仍要布防报警系统，请使用 [`homematicip_cloud.arm_anyway`](/actions/homematicip_cloud.arm_anyway/) 动作。它会以 `away` 或 `home` 模式布防报警系统，并使阻止布防的传感器不受监控。
 
-### Door locks and door openers
+### 门锁和开门器
 
-To control the `HmIP-DLD` door lock drive or the door openers of the `HmIP-FLC` and `HmIP-FDC`, allow Home Assistant to do so under **Access Control** in the Homematic IP app.
+要控制 `HmIP-DLD` 门锁驱动或 `HmIP-FLC` 和 `HmIP-FDC` 的开门器，请在 Homematic IP 应用的 **Access Control** 下允许 Home Assistant 进行控制。
 
-The door opener is a button entity. If the access authorization has a PIN, use the `homematicip_cloud.pull_latch` action with its `pin` field instead, because the button cannot pass a PIN.
+开门器是一个 button 实体。如果开门授权设有 PIN 码，请改用带 `pin` 字段的 `homematicip_cloud.pull_latch` 动作，因为按钮无法传递 PIN 码。
 
-### Button events
+### 按钮事件
 
-Devices with physical buttons have an event entity for each button. It reports a short release (`short_release`), a long press (`long_press`), and a long release (`long_release`), which you can use to trigger automations.
+带物理按钮的设备为每个按钮提供一个 event 实体。它会报告短按释放（`short_release`）、长按（`long_press`）和长按释放（`long_release`），您可以用它们来触发自动化。
 
 {% important %}
-If a button is directly paired to an actuator in the Homematic IP app (*Direct Device Connection*, called *Direktverknüpfung* in the German app), the cloud doesn't see the press, so Home Assistant can't react to it either. To use the button in Home Assistant, either remove the direct pairing in the Homematic IP app, or add an automation in the Homematic IP app that references the button. The cloud then forwards the press to Home Assistant.
+如果某个按钮在 Homematic IP 应用中直接与执行器配对（*Direct Device Connection*，在德语应用中称为 *Direktverknüpfung*），云端看不到该按下操作，因此 Home Assistant 也无法对其做出反应。要在 Home Assistant 中使用该按钮，请要么在 Homematic IP 应用中移除直接配对，要么在 Homematic IP 应用中添加一个引用该按钮的自动化。之后云端会将按下操作转发给 Home Assistant。
 {% endimportant %}
 
 {% note %}
-All actions that operate on the access point accept an optional `accesspoint_id` parameter (Serialized Global Trade Item Number, or SGTIN). If your installation has only one access point, you can leave this out. With multiple access points, you can find the ID at the top of the integration page or printed on the back of the access point.
+所有对接入点进行操作的动作都接受一个可选的 `accesspoint_id` 参数（Serialized Global Trade Item Number，即 SGTIN）。如果您的安装中只有一个接入点，可以省略此参数。如果有多个接入点，您可以在集成页面顶部找到该 ID，或查看印在接入点背面的 ID。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## HomematicIP Cloud automation examples
+## HomematicIP Cloud 自动化示例
 
-The buttons, sensors, and actuators of your Homematic IP installation can control any device in Home Assistant, and the other way around. Here are a few ideas to get you started.
+您的 Homematic IP 安装中的按钮、传感器和执行器可以控制 Home Assistant 中的任何设备，反之亦然。以下是一些帮助您入门的想法。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: Toggle a light with a button
+### 自动化：用按钮切换灯光
 
-Toggle a light when you briefly press a button.
+当您短暂按下按钮时切换灯光。
 
-- **Trigger**: Event received
-  - **Target**: The event entity of your button
-  - **Event type**: **Short release**
-- **Action**: Toggle light
-  - **Target**: Your light
+- **触发器**：收到事件
+  - **目标**：您按钮的 event 实体
+  - **事件类型**：**Short release**
+- **动作**：切换灯光
+  - **目标**：您的灯
 
 {% details "YAML example for toggling a light with a button" %}
 
@@ -247,9 +247,9 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Activate a scene with a double press
+### 自动化：通过双击激活场景
 
-The cloud delivers a double press as two `short_release` events. After the first one, wait half a second for the second.
+云端将双击作为两个 `short_release` 事件传递。在第一个事件之后，等待半秒以接收第二个。
 
 {% details "YAML example for activating a scene with a double press" %}
 
@@ -280,9 +280,9 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Dim a light while holding a button
+### 自动化：按住按钮时调暗灯光
 
-The button reports `long_press` while you hold it and `long_release` when you let go. Dim the light step by step until the release arrives.
+按钮在您按住时报告 `long_press`，在您松开时报告 `long_release`。逐步调暗灯光，直到收到释放事件。
 
 {% details "YAML example for dimming a light while holding a button" %}
 
@@ -314,18 +314,18 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Shut off the water when a leak is detected
+### 自动化：检测到漏水时切断水源
 
-Close the water stop and supply unit as soon as a water sensor detects water, and send a notification.
+一旦水浸传感器检测到水，立即关闭断水供水装置，并发送通知。
 
-- **Trigger**: State
-  - **Entity**: Your water sensor
-  - **To**: **Wet**
-- **Actions**:
-  - **Close valve**
-    - **Target**: Your water stop and supply unit
-  - **Send a notification message**
-    - **Target**: Your phone
+- **触发器**：状态
+  - **实体**：您的水浸传感器
+  - **到**：**Wet**
+- **动作**：
+  - **关闭阀门**
+    - **目标**：您的断水供水装置
+  - **发送通知消息**
+    - **目标**：您的手机
 
 {% details "YAML example for shutting off the water on a leak" %}
 
@@ -349,40 +349,40 @@ automation: |
 
 {% enddetails %}
 
-## Data updates
+## 数据更新
 
-Home Assistant keeps a connection to the Homematic IP cloud open and receives every change as it happens, without {% term polling %}. If the connection drops, all entities become unavailable until it is back. Home Assistant then loads the current state of all devices again.
+Home Assistant 保持与 Homematic IP 云端的连接，实时接收每一次变更，无需 {% term polling %}。如果连接中断，所有实体将变为不可用，直到连接恢复。之后 Home Assistant 会重新加载所有设备的当前状态。
 
-The cloud limits how many requests an IP address may send. If it throttles your address, the Homematic IP app shows a notice as well, and Home Assistant waits until the throttling is over before it connects again.
+云端限制一个 IP 地址可以发送的请求数量。如果它对您的地址进行了限流，Homematic IP 应用也会显示一条通知，Home Assistant 会等待限流结束后再重新连接。
 
-## Known limitations
+## 已知限制
 
-- The `HmIP-DLD` door lock drive works only without a PIN. Make sure no PIN is set for the device in the Homematic IP app.
-- The door opener buttons cannot pass a PIN. Use the `homematicip_cloud.pull_latch` action instead.
-- Presses of buttons that are directly paired to an actuator do not reach Home Assistant.
-- There is no double-press event. A double press arrives as two `short_release` events.
+- `HmIP-DLD` 门锁驱动只能在无 PIN 码的情况下工作。请确保在 Homematic IP 应用中未为该设备设置 PIN 码。
+- 开门器按钮无法传递 PIN 码。请改用 `homematicip_cloud.pull_latch` 动作。
+- 直接与执行器配对的按钮的按下操作不会到达 Home Assistant。
+- 没有双击事件。双击会作为两个 `short_release` 事件到达。
 
-## Report a new device or a missing value
+## 报告新设备或缺失的值
 
-If a device shows up in the Homematic IP app but not in Home Assistant, or a value is missing, the [homematicip Python library](https://github.com/hahn-th/homematicip-rest-api) that the integration uses most likely does not support it yet.
+如果某个设备出现在 Homematic IP 应用中但未出现在 Home Assistant 中，或者某个值缺失，那么该集成所使用的 [homematicip Python 库](https://github.com/hahn-th/homematicip-rest-api)很可能尚不支持它。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}, open the **HomematicIP Cloud** integration, and select **Download diagnostics**. Device IDs, labels, locations, and tokens are replaced with placeholders, so you can share the file publicly.
-2. Open a [new issue](https://github.com/hahn-th/homematicip-rest-api/issues/new) on the library repository, name the device model and what you use it for, and attach the diagnostics file.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，打开 **HomematicIP Cloud** 集成，然后选择 **Download diagnostics**。设备 ID、标签、位置和令牌会被替换为占位符，因此您可以公开分享该文件。
+2. 在该库的仓库中打开一个[新 issue](https://github.com/hahn-th/homematicip-rest-api/issues/new)，说明设备型号及其用途，并附上诊断文件。
 
-Support for a device lands in the library first and reaches Home Assistant with a later release.
+对某个设备的支持会先进入该库，并在之后的版本中到达 Home Assistant。
 
-## Troubleshooting
+## 故障排除
 
-### Home Assistant cannot control a lock or door opener
+### Home Assistant 无法控制门锁或开门器
 
-Allow Home Assistant to control the device under **Access Control** in the Homematic IP app. For the `HmIP-DLD`, also make sure that no PIN is set.
+请在 Homematic IP 应用的 **Access Control** 下允许 Home Assistant 控制该设备。对于 `HmIP-DLD`，还请确保未设置 PIN 码。
 
-### All entities are unavailable
+### 所有实体都不可用
 
-Home Assistant has lost the connection to the Homematic IP cloud. Check whether the Homematic IP app still reaches your devices. If the setup shows that the cloud is throttling your IP address, wait until the time in the message has passed, Home Assistant then reconnects by itself.
+Home Assistant 已失去与 Homematic IP 云端的连接。请检查 Homematic IP 应用是否仍能访问您的设备。如果设置页面显示云端正在对您的 IP 地址进行限流，请等待消息中显示的时间过去，之后 Home Assistant 会自行重新连接。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

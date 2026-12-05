@@ -1,48 +1,48 @@
 ---
-title: "Add a package"
+title: "添加包裹"
 action: seventeentrack.add_package
 domain: seventeentrack
-description: "Adds a package to 17Track by tracking number."
+description: "通过跟踪号将包裹添加到 17Track。"
 related_actions:
   - seventeentrack.get_packages
   - seventeentrack.archive_package
 ---
 
-The **17TRACK: Add a package** action adds a package to your 17Track account by its tracking number, so 17Track starts following it for you.
+**17TRACK: Add a package** 动作会通过跟踪号将包裹添加到您的 17Track 账户，让 17Track 开始为您跟踪该包裹。
 
-This is handy when you want to start tracking a shipment straight from Home Assistant, for example from an automation that reads tracking numbers out of your order confirmation emails.
+当您想直接从 Home Assistant 开始跟踪某个货运包裹时，这个功能非常实用，例如通过一个从订单确认邮件中读取跟踪号的自动化。
 
 {% include actions/ui_header.md %}
 
-To add a package from an automation or a script:
+要从自动化或脚本中添加包裹：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **17TRACK: Add a package**.
-6. Select the **17Track service**, then enter the **Package tracking number to add** and a **Package friendly name**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **17TRACK: Add a package**。
+6. 选择 **17Track 服务**，然后输入 **Package tracking number to add** 和 **Package friendly name**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you select the 17Track service through the **17Track service** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在用户界面中，您通过 **17Track 服务** 字段来选择 17Track 服务，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 17Track service:
-  description: The 17Track service to add the package to.
+  description: 要将包裹添加到的 17Track 服务。
   required: true
 Package tracking number to add:
-  description: The tracking number of the package to add.
+  description: 要添加的包裹的跟踪号。
   required: true
 Package friendly name:
-  description: The friendly name to give the package.
+  description: 要为包裹设置的友好名称。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `seventeentrack.add_package`. A basic example looks like this:
+在 YAML 中，此动作引用为 `seventeentrack.add_package`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -53,48 +53,48 @@ action: |
     package_friendly_name: "Example package"
 {% endexample %}
 
-This adds the package to 17Track under the given friendly name.
+这会以给定的友好名称将包裹添加到 17Track。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The ID of the 17Track service config entry to add the package to.
+    要将包裹添加到的 17Track 服务配置条目的 ID。
   required: true
   type: string
 package_tracking_number:
   description: >
-    The tracking number of the package to add.
+    要添加的包裹的跟踪号。
   required: true
   type: string
 package_friendly_name:
   description: >
-    The friendly name to give the package.
+    要为包裹设置的友好名称。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 背景知识
 
-- Combine this action with dashboard {% term helpers %} to create an automation that adds a package to 17Track when you enter the new package data from the dashboard:
-  - Create an [input text](/integrations/input_text/) helper for each of the following required fields: **Package tracking number to add**, **Package friendly name** and **17Track service**, and then add them to a new card in your dashboard.
-  - Since the value of **17Track service** (`config_entry_id`) never changes once set, you can pre-fill it in the helper and leave it fixed. Only the first two helpers need to be filled in each time you want to add a package.
-  - You can also create an [input button](/integrations/input_button/) helper and add it as the trigger of your automation, as described in the [automation example for tracking a package by entering all package data in dashboard helpers](/actions/seventeentrack.add_package/#automation-track-a-package-by-entering-all-package-data-in-dashboard-helpers).
+- 将此动作与仪表盘 {% term helpers %} 结合使用，可以创建一个自动化，当您在仪表盘中输入新包裹数据时，自动将包裹添加到 17Track：
+  - 为以下每个必填字段创建一个 [input text](/integrations/input_text/) 辅助元素：**Package tracking number to add**、**Package friendly name** 和 **17Track 服务**，然后将它们添加到仪表盘的新卡片中。
+  - 由于 **17Track 服务**（`config_entry_id`）的值一旦设置就不会改变，您可以在辅助元素中预先填写并保持固定。每次添加包裹时，只需填写前两个辅助元素。
+  - 您还可以创建一个 [input button](/integrations/input_button/) 辅助元素，并将其添加为自动化的触发器，具体请参阅[通过在仪表盘辅助元素中输入所有包裹数据来跟踪包裹的自动化示例](/actions/seventeentrack.add_package/#automation-track-a-package-by-entering-all-package-data-in-dashboard-helpers)。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: track a package by entering the tracking number in a dashboard helper
+### 自动化：通过在仪表盘辅助元素中输入跟踪号来跟踪包裹
 
-When a helper that holds a new tracking number changes, add that package to 17Track.
+当保存新跟踪号的辅助元素发生变化时，将该包裹添加到 17Track。
 
-- **Trigger**: State changed
-  - **Entity**: Tracking number (`input_text.tracking_number`)
-- **Action**: 17TRACK: Add a package
+- **触发器**：状态改变
+  - **实体**：Tracking number（`input_text.tracking_number`）
+- **动作**：17TRACK: Add a package
 
-{% details "YAML example for adding a package using a text helper" %}
+{% details "使用文本辅助元素添加包裹的 YAML 示例" %}
 
 {% example %}
 automation: |
@@ -112,20 +112,20 @@ automation: |
 
 {% enddetails %}
 
-### Automation: track a package by entering all package data in dashboard helpers
+### 自动化：通过在仪表盘辅助元素中输入所有包裹数据来跟踪包裹
 
-Enter the tracking number and friendly name of a new package in a dedicated card on your dashboard and then press a button to start this automation. The automation reads the two text helpers that were added and, if the tracking number is not empty, passes the values as data to the **17TRACK: Add a package** action. After that, it clears the input fields for the next use.
+在仪表盘的专用卡片中输入新包裹的跟踪号和友好名称，然后按下按钮启动此自动化。自动化会读取已添加的两个文本辅助元素，如果跟踪号不为空，则将这些值作为数据传递给 **17TRACK: Add a package** 动作。之后，它会清空输入字段以备下次使用。
 
-- **Trigger**: State changed
-  - **Entity**: Add package to 17Track (`input_button.add_package_to_17track`)
-- **Condition**: Template
-- **Action**: 17TRACK: Add a package
-- **Action**: Input text: Set input text value
-  - **Target**: Package tracking number
-- **Action**: Input text: Set input text value
-  - **Target**: Package friendly name
+- **触发器**：状态改变
+  - **实体**：Add package to 17Track（`input_button.add_package_to_17track`）
+- **条件**：Template
+- **动作**：17TRACK: Add a package
+- **动作**：Input text: Set input text value
+  - **目标**：Package tracking number
+- **动作**：Input text: Set input text value
+  - **目标**：Package friendly name
 
-{% details "YAML example for adding a package using dashboard helpers" %}
+{% details "使用仪表盘辅助元素添加包裹的 YAML 示例" %}
 
 {% example %}
 automation: |

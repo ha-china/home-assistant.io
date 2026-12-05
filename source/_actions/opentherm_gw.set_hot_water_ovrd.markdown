@@ -1,42 +1,42 @@
 ---
-title: "Set hot water override"
+title: "设置生活热水覆盖"
 action: opentherm_gw.set_hot_water_ovrd
 domain: opentherm_gw
-description: "Sets the domestic hot water enable option on the gateway."
+description: "在网关上设置生活热水启用选项。"
 related_actions:
   - opentherm_gw.set_hot_water_setpoint
 ---
 
-The **OpenTherm Gateway: Set hot water override** action sets the domestic hot water enable option on your OpenTherm Gateway. If the boiler is configured to let the room unit control when to keep a small amount of water preheated, this action can influence that behavior.
+**OpenTherm Gateway: Set hot water override**（设置生活热水覆盖）动作会在您的 OpenTherm Gateway 上设置生活热水启用选项。如果锅炉已配置为由室内温控器控制何时保持少量水的预热状态，此动作可以影响该行为。
 
 {% include actions/ui_header.md %}
 
-To set the hot water override from an automation or a script:
+要在自动化或脚本中设置生活热水覆盖：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Set hot water override**.
-6. Enter the **Gateway ID** and the **Domestic hot water override**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Set hot water override**。
+6. 输入 **Gateway ID** 和 **Domestic hot water override**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
 Domestic hot water override:
-  description: "The override state. Use `0` or `1` to enable the override in off or on state, or `A` to disable the override."
+  description: "覆盖状态。使用 `0` 或 `1` 将覆盖启用为关闭或开启状态，或使用 `A` 禁用覆盖。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.set_hot_water_ovrd`. A basic example looks like this:
+在 YAML 中，此动作引用为 `opentherm_gw.set_hot_water_ovrd`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,20 +46,20 @@ action: |
     dhw_override: "1"
 {% endexample %}
 
-This enables the domestic hot water override in the on state.
+这会将生活热水覆盖启用为开启状态。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，即配置期间指定的 ID。
   required: true
   type: string
 dhw_override:
   description: >
-    The override state. Use `0` or `1` to enable the override in off or
-    on state, or `A` to disable the override.
+    覆盖状态。使用 `0` 或 `1` 将覆盖启用为关闭或
+    开启状态，或使用 `A` 禁用覆盖。
   required: true
   type: string
 {% endoptions_yaml %}

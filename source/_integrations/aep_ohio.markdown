@@ -1,5 +1,5 @@
 ---
-description: Get energy usage from AEP Ohio using the Opower integration
+description: 使用 Opower 集成从 AEP Ohio 获取能源使用情况
 ha_release: 2023.8
 ha_domain: aep_ohio
 ---

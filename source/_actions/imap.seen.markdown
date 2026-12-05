@@ -1,42 +1,42 @@
 ---
-title: Mark message as seen
+title: 将邮件标记为已读
 action: imap.seen
 domain: imap
-description: "Marks an IMAP email message as seen."
+description: "将 IMAP 电子邮件标记为已读（seen）。"
 related_actions:
   - imap.move
   - imap.delete
   - imap.fetch
 ---
 
-The **IMAP: Mark message as seen** action marks an email message on your IMAP server as seen (read). It is meant to run in an automation after an `imap_content` event, using the entry and the message `uid` from the event data.
+**IMAP: 将邮件标记为已读**动作会将您 IMAP 服务器上的一封电子邮件标记为已读（seen）。它设计用于在自动化中、在 `imap_content` 事件之后运行，使用事件数据中的条目和消息 `uid`。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **IMAP: Mark message as seen**.
-6. Select the **Config entry** and provide the message **UID**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**来新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **IMAP: 将邮件标记为已读**。
+6. 选择**配置条目**并提供消息的 **UID**。
+7. 选择**保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Instead, you select the IMAP config entry.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签，而是由您选择 IMAP 配置条目。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The IMAP config entry that holds the message.
+  description: 存放该消息的 IMAP 配置条目。
 UID:
-  description: The UID of the message to mark as seen. You can find it in the message's event data.
+  description: 要标记为已读的消息的 UID。您可以在该消息的事件数据中找到它。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `imap.seen`. A basic example looks like this:
+在 YAML 中，此动作写作 `imap.seen`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -46,24 +46,24 @@ action: |
     uid: "{{ trigger.event.data['uid'] }}"
 {% endexample %}
 
-This marks the message from the triggering event as seen.
+这会将来自触发事件的消息标记为已读。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry:
-  description: The ID of the IMAP config entry that holds the message. In UI mode, you can select the entry from a list. In YAML mode, you find the entry ID.
+  description: 存放该消息的 IMAP 配置条目的 ID。在 UI 模式下，您可以从列表中选择该条目。在 YAML 模式下，您需要找到条目 ID。
   required: true
   type: string
 uid:
-  description: The UID of the message to mark as seen. You can find it in the message's event data.
+  description: 要标记为已读的消息的 UID。您可以在该消息的事件数据中找到它。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- When you have more than one IMAP config entry, filter the triggering events by `entry` so the correct messages are processed.
+- 当您有多个 IMAP 配置条目时，请按 `entry` 过滤触发事件，以便处理正确的消息。
 
 {% include actions/try_it.md %}
 

@@ -1,22 +1,22 @@
 ---
-description: Instructions on how to set up date/time entities within Home Assistant.
+description: 在 Home Assistant 中设置日期/时间实体的说明。
 ha_release: '2023.6'
 ha_domain: datetime
 ---
 
-The **Date/Time** {% term integration %} is built for the controlling and monitoring of timestamps on devices.
+**日期/时间**（Date/Time）{% term integration %} 用于控制和监控设备上的时间戳。
 
 {% include integrations/building_block_integration.md %}
 
-If you are looking for a way to create a Date/Time entity, please take a look at the [Date/Time helper](/integrations/input_datetime).
+如果您正在寻找创建日期/时间实体的方法，请查看[日期/时间辅助元素](/integrations/input_datetime)。
 
-## Date/time states
+## 日期/时间状态
 
-The state of a date/time entity is the actual date and time value. The state value is in UTC, in the format YYYY-MM-DDTHH:MM:SS+00:00. For example, `2020-01-01T12:00:00+00:00`. The Home Assistant interface shows the date and time in your local date and time format.
+日期/时间实体的状态是实际的日期和时间值。状态值采用 UTC 格式 YYYY-MM-DDTHH:MM:SS+00:00。例如，`2020-01-01T12:00:00+00:00`。Home Assistant 界面会以您本地的日期和时间格式显示日期和时间。
 
-In addition, the entity can have the following states. Each item shows the interface label, followed by the stored state:
+此外，该实体还可以具有以下状态。每一项都显示界面标签，后跟存储的状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **不可用**（`unavailable`）：实体当前不可用。
+- **未知**（`unknown`）：状态尚不清楚。
 
 {% include integrations/actions.md %}

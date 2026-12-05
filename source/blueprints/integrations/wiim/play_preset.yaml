@@ -1,27 +1,27 @@
 blueprint:
-  name: Play a WiiM preset on a schedule
-  description: Play a selected WiiM preset every day at a configured time.
+  name: 按计划播放 WiiM 预设
+  description: 每天在配置的时间播放选定的 WiiM 预设。
   domain: automation
   author: Linkplay2020
   homeassistant:
     min_version: 2026.4.0
   input:
     wiim_player:
-      name: WiiM media player
-      description: The WiiM media player that should play the preset.
+      name: WiiM 媒体播放器
+      description: 应播放该预设的 WiiM 媒体播放器。
       selector:
         entity:
           filter:
             - integration: wiim
               domain: media_player
     preset_id:
-      name: Preset ID
-      description: The numeric ID of the WiiM preset to play.
+      name: 预设 ID
+      description: 要播放的 WiiM 预设的数字 ID。
       selector:
         text:
     play_time:
-      name: Play time
-      description: The time at which the preset should start each day.
+      name: 播放时间
+      description: 每天应开始播放预设的时间。
       selector:
         time:
 

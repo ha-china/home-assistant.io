@@ -1,43 +1,43 @@
 ---
-title: "Fetch connections"
+title: "获取连接"
 action: swiss_public_transport.fetch_connections
 domain: swiss_public_transport
 response: required
-description: "Fetches a list of upcoming connections from Swiss public transport."
+description: "从瑞士公共交通获取即将到来的连接列表。"
 ---
 
-Use this action to fetch a list of upcoming connections for one of your configured Swiss public transport instances. Each instance represents a specific start and destination, so the action returns the next departures for that route.
+使用此动作可为您已配置的某个瑞士公共交通实例获取即将到来的连接列表。每个实例代表一个特定的起点和终点，因此该动作会返回该路线的下一次出发信息。
 
-For example, you can read out the next train departure on a dashboard or send it in a notification.
+例如，您可以在仪表盘上读取下一班火车的出发时间，或通过通知发送它。
 
 {% include actions/ui_header.md %}
 
-To fetch connections from an automation or a script:
+要从自动化或脚本中获取连接：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Swiss public transport: Fetch connections**.
-6. Select the **Instance** to fetch connections for. Optionally, set a **Limit** for the number of connections to return.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Swiss public transport: Fetch connections**。
+6. 选择要获取连接的 **实例**。可选地，设置返回连接数量的 **限制**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Instance:
-  description: The Swiss public transport instance to fetch connections for.
+  description: 要获取连接的瑞士公共交通实例。
   required: true
 Limit:
-  description: The number of connections to fetch.
+  description: 要获取的连接数量。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `swiss_public_transport.fetch_connections`. A basic example looks like this:
+在 YAML 中，此动作写作 `swiss_public_transport.fetch_connections`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,44 +48,44 @@ action: |
   response_variable: connections
 {% endexample %}
 
-This fetches the next three connections for the selected instance.
+这将为所选实例获取接下来的三个连接。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
   description: >
-    The Swiss public transport instance to fetch connections for.
+    要获取连接的瑞士公共交通实例。
   required: true
   type: string
 limit:
   description: >
-    The number of connections to fetch, between 1 and 15.
+    要获取的连接数量，介于 1 到 15 之间。
   required: false
   type: integer
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns a `connections` list. Each connection includes the following information:
+该动作返回一个 `connections` 列表。每个连接包含以下信息：
 
-- `departure`: The departure time of the connection.
-- `duration`: The travel duration, in seconds.
-- `platform`: The platform the connection departs from.
-- `remaining_time`: The time remaining until departure.
-- `start`: The name of the start station.
-- `destination`: The name of the destination station.
-- `train_number`: The train number of the connection.
-- `transfers`: The number of transfers along the way.
-- `delay`: The departure delay, in minutes.
-- `line`: The line name of the connection.
+- `departure`：连接的出发时间。
+- `duration`：行程时长，单位为秒。
+- `platform`：连接出发的站台。
+- `remaining_time`：距出发的剩余时间。
+- `start`：起始站名称。
+- `destination`：终点站名称。
+- `train_number`：连接的车次编号。
+- `transfers`：沿途换乘次数。
+- `delay`：出发延误，单位为分钟。
+- `line`：连接的线路名称。
 
-## Good to know
+## 其他须知
 
-- When you do not set a limit, the action returns three connections.
-- This action only works with connections. For a stationboard, use [Fetch departures](/actions/swiss_public_transport.fetch_departures/) instead.
+- 当您未设置限制时，该动作返回三个连接。
+- 此动作仅适用于连接。如需车站时刻表，请改用 [Fetch departures](/actions/swiss_public_transport.fetch_departures/)。
 
 {% include actions/try_it.md %}
 

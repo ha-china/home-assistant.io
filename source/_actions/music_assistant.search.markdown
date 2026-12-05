@@ -1,57 +1,57 @@
 ---
-title: "Search Music Assistant"
+title: "搜索 Music Assistant"
 action: music_assistant.search
 domain: music_assistant
 response: required
-description: "Performs a global search on the Music Assistant library and all providers."
+description: "在 Music Assistant 资料库及所有提供方上执行全局搜索。"
 related_actions:
   - music_assistant.get_library
   - music_assistant.play_media
 ---
 
-Use this action to search the Music Assistant library and all connected providers at once. This gives you programmatic access to the full catalog of your music providers, which you can use to build a dashboard where any track can be found and played.
+使用此动作可同时搜索 Music Assistant 资料库及所有已连接的提供方。这使你可以通过编程方式访问音乐提供方的完整目录，从而构建一个可以查找并播放任意曲目的仪表盘。
 
-This action does not change anything on a player.
+此动作不会对播放器进行任何更改。
 
 {% include actions/ui_header.md %}
 
-To search from an automation or a script:
+要从自动化或脚本中进行搜索：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Music Assistant: Search Music Assistant**.
-6. Fill in the options you want to use.
-7. In the **Response variable** field, enter a name to store the movie data in, such as `search_results`.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Music Assistant: Search Music Assistant**。
+6. 填写你要使用的选项。
+7. 在 **响应变量** 字段中，输入一个用于存储影片数据的名称，例如 `search_results`。
+8. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. You select the Music Assistant instance through the **Music Assistant instance** option instead.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。你可以改为通过 **Music Assistant 实例** 选项来选择 Music Assistant 实例。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Music Assistant instance:
-  description: The Music Assistant instance to perform the search on.
+  description: 要执行搜索的 Music Assistant 实例。
 Search name:
-  description: The name or title to search for.
+  description: 要搜索的名称或标题。
 Media type(s):
-  description: "The type of content to search for, such as artist, album, track, radio, or playlist. All types when omitted."
+  description: "要搜索的内容类型，例如艺术家、专辑、曲目、电台或播放列表。省略时为所有类型。"
 Artist name:
-  description: When specifying a track or album name in the search name field, you can optionally restrict results by this artist name.
+  description: 在搜索名称字段中指定曲目或专辑名称时，可以选择按此艺术家名称限制结果。
 Album name:
-  description: When specifying a track name in the search name field, you can optionally restrict results by this album name.
+  description: 在搜索名称字段中指定曲目名称时，可以选择按此专辑名称限制结果。
 Limit:
-  description: The maximum number of items to return per media type.
+  description: 每种媒体类型返回的最大条目数。
 Only library items:
-  description: Only include results that are in the library.
+  description: 仅包含资料库中的结果。
 Username:
-  description: Search in the library of this Music Assistant user. If the specified user has provider filtering configured, the results will be filtered accordingly.
+  description: 在此 Music Assistant 用户的资料库中搜索。如果指定用户配置了提供方过滤，结果将相应地进行过滤。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `music_assistant.search`. A basic example looks like this:
+在 YAML 中，此动作写作 `music_assistant.search`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -62,50 +62,50 @@ action: |
   response_variable: search_results
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry_id:
-  description: The ID of the Music Assistant instance to perform the search on. Select the instance from the dropdown in the visual editor, then switch to YAML to read the value.
+  description: 要执行搜索的 Music Assistant 实例的 ID。在可视化编辑器的下拉菜单中选择实例，然后切换到 YAML 读取该值。
   required: true
   type: string
 name:
-  description: The name or title to search for.
+  description: 要搜索的名称或标题。
   required: true
   type: string
 media_type:
-  description: "The type of content to search for. One or more of: `artist`, `album`, `audiobook`, `playlist`, `podcast`, `track`, or `radio`. All types when omitted."
+  description: "要搜索的内容类型。以下一项或多项：`artist`、`album`、`audiobook`、`playlist`、`podcast`、`track` 或 `radio`。省略时为所有类型。"
   required: false
   type: [string, list]
 artist:
-  description: When specifying a track or album name in the `name` field, you can optionally restrict results by this artist name.
+  description: 在 `name` 字段中指定曲目或专辑名称时，可以选择按此艺术家名称限制结果。
   required: false
   type: string
 album:
-  description: When specifying a track name in the `name` field, you can optionally restrict results by this album name.
+  description: 在 `name` 字段中指定曲目名称时，可以选择按此专辑名称限制结果。
   required: false
   type: string
 limit:
-  description: The maximum number of items to return per media type.
+  description: 每种媒体类型返回的最大条目数。
   required: false
   type: integer
   default: 5
 library_only:
-  description: Only include results that are in the library.
+  description: 仅包含资料库中的结果。
   required: false
   type: boolean
   default: false
 username:
-  description: Search in the library of this Music Assistant user. If the specified user has provider filtering configured, the results will be filtered accordingly.
+  description: 在此 Music Assistant 用户的资料库中搜索。如果指定用户配置了提供方过滤，结果将相应地进行过滤。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns lists of matching items, grouped by media type: `artists`, `albums`, `tracks`, `playlists`, `radio`, `audiobooks`, and `podcasts`. Each item includes details such as its name and URI, which you can pass to the [Play media](/actions/music_assistant.play_media/) action.
+此动作返回按媒体类型分组的匹配条目列表：`artists`、`albums`、`tracks`、`playlists`、`radio`、`audiobooks` 和 `podcasts`。每个条目包含其名称和 URI 等详细信息，你可以将其传递给[播放媒体](/actions/music_assistant.play_media/)动作。
 
 {% include actions/stuck.md %}
 

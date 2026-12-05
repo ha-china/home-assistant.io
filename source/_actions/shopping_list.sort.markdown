@@ -1,57 +1,57 @@
 ---
-title: "Sort shopping list"
+title: "排序购物清单"
 action: shopping_list.sort
 domain: shopping_list
-description: "Sorts all items by name in the shopping list."
+description: "按名称对购物清单中的所有条目进行排序。"
 related_actions:
   - shopping_list.add_item
   - shopping_list.complete_all
 ---
 
-Use this action to sort every item on your shopping list by name. A common use is to keep a long list tidy and predictable, so related items end up next to each other and are easier to find while you shop.
+使用此操作可以按名称对购物清单中的所有条目进行排序。一个常见的用途是让较长的清单保持整洁且可预测，这样相关条目会排在一起，购物时更容易找到。
 
 {% include actions/ui_header.md %}
 
-To sort the list from an automation or a script:
+要从自动化（automation）或脚本（script）中对清单进行排序：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Shopping list: Sort shopping list**.
-6. To sort from Z to A instead of A to Z, turn on **Sort reverse**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新的自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器（trigger）。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **购物清单：排序购物清单**。
+6. 如果要从 Z 到 A 排序而不是从 A 到 Z，请开启 **反向排序**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Sort reverse:
-  description: Sort the list in reverse (descending) order, from Z to A. By default, the list is sorted from A to Z.
+  description: 以相反（降序）顺序对清单进行排序，从 Z 到 A。默认情况下，清单按从 A 到 Z 排序。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `shopping_list.sort`. A basic example looks like this:
+在 YAML 中，此操作写作 `shopping_list.sort`。一个基本示例如下：
 
 {% example %}
 action: |
   action: shopping_list.sort
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 reverse:
-  description: Sort the list in reverse (descending) order, from Z to A. By default, the list is sorted from A to Z.
+  description: 以相反（降序）顺序对清单进行排序，从 Z 到 A。默认情况下，清单按从 A 到 Z 排序。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Sorting orders items by name. It does not separate completed items from items you still need.
+- 排序会按名称对条目进行排序。它不会将已完成的条目与您仍需要的条目分开。
 
 {% include actions/stuck.md %}
 

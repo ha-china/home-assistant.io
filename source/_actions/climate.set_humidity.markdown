@@ -1,38 +1,38 @@
 ---
-title: "Set thermostat target humidity"
+title: "设置恒温器目标湿度"
 action: climate.set_humidity
 domain: climate
-description: "Sets the target humidity of a climate device."
+description: "设置气候设备的目标湿度。"
 related_actions:
   - climate.set_temperature
   - climate.set_hvac_mode
 ---
 
-Use this action to set the target humidity of a climate device, for example to keep a room at a comfortable humidity level.
+使用此动作设置气候设备（climate device）的目标湿度，例如将房间保持在舒适的湿度水平。
 
 {% include actions/ui_header.md %}
 
-To set the target humidity from an automation or a script:
+要在自动化或脚本中设置目标湿度：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the climate device you want to control.
-6. From the actions shown for that target, select **Set thermostat target humidity**.
-7. Set the **Humidity** you want to apply.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要控制的气候设备。
+6. 在该目标显示的动作中，选择 **Set thermostat target humidity**。
+7. 设置您想要应用的 **Humidity**。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Humidity:
-  description: The target humidity as a percentage.
+  description: 以百分比表示的目标湿度。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `climate.set_humidity`. A basic example looks like this:
+在 YAML 中，此动作写作 `climate.set_humidity`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,37 +43,37 @@ action: |
     humidity: 50
 {% endexample %}
 
-This sets the target humidity of `climate.living_room` to 50 percent.
+这会将 `climate.living_room` 的目标湿度设置为 50%。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 humidity:
-  description: The target humidity as a percentage.
+  description: 以百分比表示的目标湿度。
   required: true
   type: integer
 {% endoptions_yaml %}
 
 {% include actions/targets.md %}
 
-## Good to know
+## 了解更多
 
-- This action only works with climate devices that support setting a target humidity.
+- 此动作仅支持支持设置目标湿度的气候设备。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: raise humidity when the air gets dry
+### 自动化：空气干燥时提高湿度
 
-Set a climate device to a higher target humidity when the measured humidity drops too low.
+当测得的湿度过低时，将气候设备设置为更高的目标湿度。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Living room humidity
-  - **Below**: `35`
-- **Action**: Set thermostat target humidity
-  - **Target**: Living room thermostat
-  - **Humidity**: 50
+- **触发器**：数值状态越过阈值
+  - **实体**：客厅湿度
+  - **低于**：`35`
+- **动作**：设置恒温器目标湿度
+  - **目标**：客厅恒温器
+  - **湿度**：50
 
 {% details "Show example YAML" %}
 

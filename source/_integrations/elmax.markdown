@@ -1,14 +1,11 @@
 ---
-description: Instructions on how to integrate Elmax panels within Home Assistant.
+description: 如何在 Home Assistant 中集成 Elmax 面板的说明。
 ha_release: 2022.2
 ha_domain: elmax
 ---
 
-The **Elmax** {% term integration %} enables Home Assistant integration with 
-[ELMAX](https://www.elmaxsrl.it/) control panels. Elmax panels are 
-domotic systems focused on intrusion detection and home surveillance.
+**Elmax** {% term integration %} 可让 Home Assistant 与 [ELMAX](https://www.elmaxsrl.it/) 控制面板集成。Elmax 面板是专注于入侵检测和家庭监控的家居自动化系统。
 
-The current integration is capable of controlling domotic switches 
-and actuators connected to the Elmax panels.
+当前集成能够控制连接到 Elmax 面板的家居自动化开关和执行器。
 
 {% include integrations/config_flow.md %}

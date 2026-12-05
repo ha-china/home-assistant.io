@@ -1,39 +1,39 @@
 ---
-title: "Play media"
+title: "播放媒体"
 action: media_extractor.play_media
 domain: media_extractor
-description: "Extracts a media URL and plays it on a media player."
+description: "提取媒体 URL 并在媒体播放器上播放。"
 ---
 
-Use this action to extract a playable stream URL from a supported media page and send it to a media player.
+使用此动作从受支持的媒体页面提取可播放的流 URL，并将其发送到媒体播放器。
 
 {% include actions/ui_header.md %}
 
-To extract and play media from an automation or a script:
+要从自动化或脚本中提取并播放媒体：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the media player.
-6. From the actions shown for that target, under **Media extractor**, select **Play media**.
-7. Enter the media URL and content type.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择媒体播放器。
+6. 在该目标显示的动作中，在 **Media extractor** 下，选择 **Play media**。
+7. 输入媒体 URL 和内容类型。
+8. 选择 **Save**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Media content ID:
-  description: The URL of the media to extract and play.
+  description: 要提取并播放的媒体的 URL。
   required: true
 Media content type:
-  description: "The type of media, such as **MUSIC**, **TVSHOW**, **VIDEO**, **EPISODE**, **CHANNEL**, or **PLAYLIST MUSIC**."
+  description: "媒体类型，例如 **MUSIC**、**TVSHOW**、**VIDEO**、**EPISODE**、**CHANNEL** 或 **PLAYLIST MUSIC**。"
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `media_extractor.play_media`. A basic example looks like this:
+在 YAML 中，此动作引用为 `media_extractor.play_media`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -45,27 +45,27 @@ action: |
     media_content_type: video
 {% endexample %}
 
-This extracts the media URL and plays it on `media_player.living_room`.
+这会提取媒体 URL 并在 `media_player.living_room` 上播放。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 media_content_id:
-  description: The URL of the media to extract and play.
+  description: 要提取并播放的媒体的 URL。
   required: true
   type: string
 media_content_type:
-  description: "The type of media, such as `music`, `tvshow`, `video`, `episode`, `channel`, or `playlist`."
+  description: "媒体类型，例如 `music`、`tvshow`、`video`、`episode`、`channel` 或 `playlist`。"
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="media_player" %}
 
-## Good to know
+## 了解更多
 
-- Media extractor does not transcode streams. It selects a stream that matches the requested query.
-- Some media services work better if you provide a cookie file, as described on the Media extractor integration page.
+- Media extractor 不会转码流。它会选择与所请求查询匹配的流。
+- 某些媒体服务在提供 cookie 文件时效果更好，如 Media extractor 集成页面所述。
 
 {% include actions/stuck.md %}
 

@@ -1,27 +1,27 @@
 ---
-description: Instructions on how to integrate a fail2ban sensor into Home Assistant.
+description: 将 fail2ban 传感器集成到 Home Assistant 的说明。
 ha_release: 0.57
 ha_domain: fail2ban
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Fail2Ban** {% term integration %} allows for IPs banned by [fail2ban](https://www.fail2ban.org/wiki/index.php/Main_Page) to be displayed in the Home Assistant frontend.
+**Fail2Ban** {% term integration %} 集成允许将在 [fail2ban](https://www.fail2ban.org/wiki/index.php/Main_Page) 中被封禁的 IP 显示在 Home Assistant 前端中。
 
 {% important %}
-This integration is only available on {% term "Home Assistant Container" %} . Unfortunately, it cannot be used with {% term "Home Assistant Operating System" %}.
+此集成仅适用于 {% term "Home Assistant Container" %}。遗憾的是，它无法与 {% term "Home Assistant Operating System" %} 一起使用。
 {% endimportant %}
 
 {% important %}
 
-Your system must have `fail2ban` installed and correctly configured for this sensor to work. In addition, the `fail2ban` log file must be mounted to the Home Assistant container to be able to read it.
+您的系统必须安装并正确配置 `fail2ban`，此传感器才能工作。此外，必须将 `fail2ban` 日志文件挂载到 Home Assistant 容器中才能读取它。
 
 {% endimportant %}
 
-## Configuration
+## 配置
 
-To enable this sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用此传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -35,34 +35,34 @@ sensor:
 
 {% configuration %}
 jails:
-  description: List of configured jails you want to display.
+  description: 要显示的已配置 jail 的列表。
   required: true
   type: list
 name:
-  description: Name of the sensor.
+  description: 传感器的名称。
   required: false
   type: string
   default: fail2ban
 file_path:
-  description: Path to the fail2ban log.
+  description: fail2ban 日志的路径。
   required: false
   type: string
   default: /var/log/fail2ban.log
 {% endconfiguration %}
 
-### Fail2Ban with Docker
+### Docker 环境下的 Fail2Ban
 
 {% important %}
 
-These steps assume you already have the Home Assistant Docker running behind NGINX and that it is externally accessible. It also assumes the Docker is running with the `--net='host'` flag.
+这些步骤假设您已经在 NGINX 后面运行 Home Assistant Docker，并且可以从外部访问。同时还假设 Docker 使用 `--net='host'` 标志运行。
 
 {% endimportant %}
 
-For those of us using Docker, the above tutorial may not be sufficient. The following steps specifically outline how to set up `fail2ban` and Home Assistant when running Home Assistant within a Docker behind NGINX. The setup this was tested on was an unRAID server using the [SWAG](https://github.com/linuxserver/docker-swag) from linuxserver.io.
+对于我们这些使用 Docker 的用户来说，上面的教程可能还不够。以下步骤专门介绍了在 NGINX 后面的 Docker 中运行 Home Assistant 时，如何设置 `fail2ban` 和 Home Assistant。此设置在 unRAID 服务器上使用 linuxserver.io 的 [SWAG](https://github.com/linuxserver/docker-swag) 进行了测试。
 
-#### Set HTTP logger
+#### 设置 HTTP 日志记录器
 
-In your {% term "`configuration.yaml`" %} file, add the following to the `logger` integration to ensure that Home Assistant prints failed login attempts to the log.
+在您的 {% term "`configuration.yaml`" %} 文件中，向 `logger` 集成添加以下内容，以确保 Home Assistant 将失败的登录尝试打印到日志中。
 
 ```yaml
 logger:
@@ -70,11 +70,11 @@ logger:
     homeassistant.components.http.ban: warning
 ```
 
-#### Edit the `jail.local` file
+#### 编辑 `jail.local` 文件
 
-Next, we need to edit the `jail.local` file that is included with the Let's Encrypt Docker linked above. Note, for this tutorial, we'll only be implementing the `[hass-iptables]` jail.
+接下来，我们需要编辑上面链接的 Let's Encrypt Docker 中附带的 `jail.local` 文件。注意，在本教程中，我们只实现 `[hass-iptables]` jail。
 
-Edit `/mnt/user/appdata/letsencrypt/fail2ban/jail.local` and append the following to the end of the file:
+编辑 `/mnt/user/appdata/letsencrypt/fail2ban/jail.local` 并将以下内容追加到文件末尾：
 
 ```txt
 [hass-iptables]
@@ -85,9 +85,9 @@ logpath = /hass/home-assistant.log
 maxretry = 5
 ```
 
-#### Create a filter for the Home Assistant jail
+#### 为 Home Assistant jail 创建过滤器
 
-Now we need to create a filter for `fail2ban` so that it can properly parse the log. This is done with a `failregex`.  Create a file called `hass.local` within the `filter.d` directory in `/mnt/user/appdata/letsencrypt/fail2ban` and add the following:
+现在我们需要为 `fail2ban` 创建一个过滤器，以便它能够正确解析日志。这是通过 `failregex` 完成的。在 `/mnt/user/appdata/letsencrypt/fail2ban` 的 `filter.d` 目录中创建一个名为 `hass.local` 的文件，并添加以下内容：
 
 ```txt
 [INCLUDES]
@@ -102,35 +102,35 @@ ignoreregex =
 datepattern = ^%%Y-%%m-%%d %%H:%%M:%%S
 ```
 
-#### Map log file directories
+#### 映射日志文件目录
 
-First, we need to make sure that fail2ban log can be passed to Home Assistant and that the Home Assistant log can be passed to fail2ban. When starting the Let's Encrypt Docker, you need to add the following argument (adjust paths based on your setup):
+首先，我们需要确保 fail2ban 日志可以传递给 Home Assistant，并且 Home Assistant 日志可以传递给 fail2ban。启动 Let's Encrypt Docker 时，您需要添加以下参数（根据您的设置调整路径）：
 
 ```txt
 /mnt/user/appdata/home-assistant:/hass
 ```
 
-This will map the Home Assistant configuration directory to the Let's Encrypt Docker, allowing `fail2ban` to parse the log for failed login attempts.
+这会将 Home Assistant 配置目录映射到 Let's Encrypt Docker，使 `fail2ban` 能够解析日志中的失败登录尝试。
 
-Now do the same for the Home Assistant Docker, but this time we'll be mapping the `fail2ban` log directory to Home Assistant so that the fail2ban sensor can read that log:
+现在对 Home Assistant Docker 执行相同的操作，但这次我们将把 `fail2ban` 日志目录映射到 Home Assistant，以便 fail2ban 传感器可以读取该日志：
 
 ```txt
 /mnt/user/appdata/letsencrypt/log/fail2ban:/fail2ban
 ```
 
 
-#### Send client IP to Home Assistant
+#### 将客户端 IP 发送给 Home Assistant
 
-By default, the IP address that Home Assistant sees will be that of the container (something like `172.17.0.16`).  What this means is that for any failed login attempt, assuming you have correctly configured `fail2ban`, the Docker IP will be logged as banned, but the originating IP is still allowed to make attempts. We need `fail2ban` to recognize the originating IP to properly ban it.
+默认情况下，Home Assistant 看到的 IP 地址将是容器的 IP（类似于 `172.17.0.16`）。这意味着对于任何失败的登录尝试，假设您已正确配置 `fail2ban`，被记录为封禁的将是 Docker 的 IP，而原始 IP 仍然可以继续尝试。我们需要 `fail2ban` 识别原始 IP 才能正确封禁它。
 
-First, we have to add the following to the NGINX configuration file located in `/mnt/user/appdata/letsencrypt/nginx/site-confs/default`.
+首先，我们必须将以下内容添加到位于 `/mnt/user/appdata/letsencrypt/nginx/site-confs/default` 的 NGINX 配置文件中。
 
 ```bash
 proxy_set_header X-Real-IP $remote_addr;
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 ```
 
-This snippet should be added within your Home Assistant configuration, so you have something like the following:
+此代码段应添加在您的 Home Assistant 配置中，因此您会得到类似以下的内容：
 
 ```bash
 server {
@@ -158,13 +158,13 @@ server {
 }
 ```
 
-Once that's added to the NGINX configuration, allow Home Assistant to parse the `X-Forwarded-For` header. Go to {% my network title="**Settings** > **System** > **Network**" %}. In the **HTTP server** section, turn on **Trust X-Forwarded-For** and add the IP address or CIDR network of the NGINX reverse proxy to **Trusted proxies**.
+将其添加到 NGINX 配置后，允许 Home Assistant 解析 `X-Forwarded-For` 标头。转到 {% my network title="**Settings** > **System** > **Network**" %}。在 **HTTP server** 部分，打开 **Trust X-Forwarded-For**，并将 NGINX 反向代理的 IP 地址或 CIDR 网络添加到 **Trusted proxies** 中。
 
-At this point, once the Let's Encrypt and Home Assistant containers are restarted, Home Assistant should be correctly logging the originating IP of any failed login attempt. Once that's done and verified, we can move on to the final step.
+至此，在重启 Let's Encrypt 和 Home Assistant 容器后，Home Assistant 应该能够正确记录任何失败登录尝试的原始 IP。完成并验证后，我们可以进行最后一步。
 
-#### Add the fail2ban sensor
+#### 添加 fail2ban 传感器
 
-Now that we've correctly set everything up for Docker, we can add our sensors to {% term "`configuration.yaml`" %} with the following:
+现在我们已经为 Docker 正确完成了所有设置，可以使用以下内容将传感器添加到 {% term "`configuration.yaml`" %} 中：
 
 ```yaml
 sensor:
@@ -174,15 +174,15 @@ sensor:
     file_path: /fail2ban/fail2ban.log
 ```
 
-Assuming you've followed all of the steps, you should have one fail2ban sensor, `sensor.fail2ban_hassiptables`, within your front-end.
+假设您已遵循所有步骤，您应该会在前端看到一个 fail2ban 传感器：`sensor.fail2ban_hassiptables`。
 
-### Other debug tips
+### 其他调试提示
 
-If, after following these steps, you're unable to get the `fail2ban` sensor working, here are some other steps you can take that may help:
+如果在遵循这些步骤后，您仍无法使 `fail2ban` 传感器正常工作，可以尝试以下一些可能有帮助的步骤：
 
-- Add `logencoding = utf-8` to the `[hass-iptables]` entry
-- Ensure the `failregex` you added to `filter.d/hass.local` matches the output within `home-assistant.log`
-- Try changing the datepattern in `filter.d/hass/local` by adding the following entry (change the datepattern to fit your needs). [source](https://github.com/fail2ban/fail2ban/issues/174)
+- 在 `[hass-iptables]` 条目中添加 `logencoding = utf-8`
+- 确保您添加到 `filter.d/hass.local` 的 `failregex` 与 `home-assistant.log` 中的输出相匹配
+- 尝试通过添加以下条目来更改 `filter.d/hass/local` 中的 datepattern（根据您的需要调整 datepattern）。[来源](https://github.com/fail2ban/fail2ban/issues/174)
     ```txt
     [Init]
     datepattern = ^%%Y-%%m-%%d %%H:%%M:%%S

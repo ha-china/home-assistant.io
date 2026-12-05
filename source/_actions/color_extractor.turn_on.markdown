@@ -1,49 +1,49 @@
 ---
-title: "Turn on"
+title: "打开"
 action: color_extractor.turn_on
 domain: color_extractor
-description: "Sets a light to the predominant color found in an image provided by URL or file path."
+description: "将灯光设置为从 URL 或文件路径提供的图像中提取的主色调。"
 related_actions:
   - color_extractor.get_color
 ---
 
-The **ColorExtractor: Turn on** action extracts the predominant color from an image and turns on one or more lights set to that color. You provide the image as a web URL or as a file on the system running Home Assistant, and the action picks the most dominant color and applies it as the light's RGB color.
+**ColorExtractor: 打开** 动作会从图像中提取主色调，并打开一个或多个设置为该颜色的灯光。您可以通过网页 URL 或运行 Home Assistant 的系统上的文件路径提供图像，动作会选取最显著的颜色并将其应用为灯光的 RGB 颜色。
 
-Because this action then calls [`light.turn_on`](/actions/light.turn_on/), you can also pass any valid `light.turn_on` options, such as `brightness_pct` or `transition`. The `rgb_color` is set for you from the extracted color.
+由于此动作随后会调用 [`light.turn_on`](/actions/light.turn_on/)，您还可以传入任何有效的 `light.turn_on` 选项，例如 `brightness_pct` 或 `transition`。`rgb_color` 会根据提取的颜色自动设置。
 
-## Prerequisites
+## 前提条件
 
-Before using this action, make sure any external URLs are added to [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) and any local file paths are added to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs). Without this, the action cannot access the image and returns an error.
+在使用此动作之前，请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
 
 {% include actions/ui_header.md %}
 
-To turn on a light with an extracted color from an automation or a script:
+要在自动化或脚本中使用提取的颜色打开灯光：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the area, floor, device, label, or light entity you want to control.
-6. From the actions shown for that target, under **ColorExtractor**, select **Turn on**.
-7. Enter either an **Image URL** or an **Image path**, and set any of the options you need.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要控制的区域、楼层、设备、标签或灯光实体。
+6. 在该目标显示的动作中，在 **ColorExtractor** 下，选择 **打开**。
+7. 输入 **图像 URL** 或 **图像路径**，并根据需要设置任何选项。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Image URL:
-  description: The URL of the image to extract the color from. The URL must be allowed in `allowlist_external_urls`. Cannot be combined with an image path.
+  description: 要从中提取颜色的图像的 URL。该 URL 必须在 `allowlist_external_urls` 中被允许。不能与图像路径同时使用。
   required: false
 Image path:
-  description: The full system path to the image to extract the color from. The path must be allowed in `allowlist_external_dirs`. Cannot be combined with an image URL.
+  description: 要从中提取颜色的图像的完整系统路径。该路径必须在 `allowlist_external_dirs` 中被允许。不能与图像 URL 同时使用。
   required: false
 {% endoptions_ui %}
 
-Provide either an image URL or an image path. You cannot use both in the same action call.
+请提供图像 URL 或图像路径之一。在同一次动作调用中不能同时使用两者。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `color_extractor.turn_on`. A basic example looks like this:
+在 YAML 中，此动作称为 `color_extractor.turn_on`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -54,50 +54,50 @@ action: |
     color_extract_url: "https://www.example.com/images/logo.png"
 {% endexample %}
 
-This extracts the predominant color from the image and turns on `light.shelf_leds` set to that color.
+这会从图像中提取主色调，并将 `light.shelf_leds` 设置为该颜色后打开。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 color_extract_url:
   description: >
-    The URL of the image to extract the color from. The URL must be allowed
-    in `allowlist_external_urls`. Cannot be combined with `color_extract_path`.
+    要从中提取颜色的图像的 URL。该 URL 必须在
+    `allowlist_external_urls` 中被允许。不能与 `color_extract_path` 同时使用。
   required: false
   type: string
 color_extract_path:
   description: >
-    The full system path to the image to extract the color from. The path
-    must be allowed in `allowlist_external_dirs`. Cannot be combined with
-    `color_extract_url`.
+    要从中提取颜色的图像的完整系统路径。该路径
+    必须在 `allowlist_external_dirs` 中被允许。不能与
+    `color_extract_url` 同时使用。
   required: false
   type: string
 {% endoptions_yaml %}
 
-Provide either `color_extract_url` or `color_extract_path`. The two options are mutually exclusive and cannot be used together.
+请提供 `color_extract_url` 或 `color_extract_path` 之一。这两个选项互斥，不能同时使用。
 
 {% include actions/targets.md domain="light" %}
 
-## Good to know
+## 温馨提示
 
-- Make sure any external URL is added to [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls) and any local file path is added to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs). Otherwise, the action cannot access the image and returns an error.
-- You can pass any [`light.turn_on`](/actions/light.turn_on/) options along with this action, such as `brightness_pct` or `transition`. The RGB color is always set from the extracted color.
+- 请确保将所有外部 URL 添加到 [`allowlist_external_urls`](/integrations/homeassistant/#allowlist_external_urls)，并将所有本地文件路径添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs)。否则，动作将无法访问图像并返回错误。
+- 您可以在使用此动作的同时传入任何 [`light.turn_on`](/actions/light.turn_on/) 选项，例如 `brightness_pct` 或 `transition`。RGB 颜色始终根据提取的颜色设置。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: match shelf lights to Chromecast album art
+### 自动化：让架子灯光与 Chromecast 专辑封面匹配
 
-Use this automation to set your shelf lights to the predominant color of the album art whenever it changes on a Chromecast.
+使用此自动化，当 Chromecast 上的专辑封面发生变化时，将您的架子灯光设置为专辑封面的主色调。
 
-- **Trigger**: State changed
-  - **Entity**: Chromecast media player
-- **Action**: ColorExtractor: Turn on
-  - **Target**: Shelf lights
-  - **Image URL**: The Chromecast album art
+- **触发器**：状态改变
+  - **实体**：Chromecast 媒体播放器
+- **动作**：ColorExtractor: 打开
+  - **目标**：架子灯光
+  - **图像 URL**：Chromecast 专辑封面
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

@@ -1,42 +1,42 @@
 ---
-title: "Save video"
+title: "保存视频"
 action: blink.save_video
 domain: blink
-description: "Saves the last recorded video clip of a Blink camera to a local file."
+description: "将 Blink 摄像头最近录制的视频片段保存到本地文件。"
 related_actions:
   - blink.save_recent_clips
   - blink.record
   - blink.trigger_camera
 ---
 
-The **Blink: Save video** action saves the last recorded video clip of a Blink camera to a local file.
+**Blink: Save video** 动作会将 Blink 摄像头最近录制的视频片段保存到本地文件。
 
-This is handy when you want to keep a copy of a clip on your own system instead of relying on Blink's servers, for example to save the latest recording when motion is detected.
+当您想在自己的系统上保留片段副本，而不是依赖 Blink 的服务器时，这个功能非常实用，例如在检测到移动时保存最新录像。
 
 {% include actions/ui_header.md %}
 
-To save a video from an automation or a script:
+要通过自动化或脚本保存视频：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the Blink camera whose last clip you want to save.
-6. From the actions shown for that target, under **Blink**, select **Save video**.
-7. Enter the **File name** where the clip is saved.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 选择您要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择您要保存其最近片段的 Blink 摄像头。
+6. 在该目标显示的动作中，在 **Blink** 下，选择 **保存视频**。
+7. 输入片段保存位置的 **文件名**。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 File name:
-  description: The full path to the file where the clip is saved.
+  description: 片段保存文件的完整路径。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `blink.save_video`. A basic example looks like this:
+在 YAML 中，此动作写作 `blink.save_video`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -47,40 +47,40 @@ action: |
     filename: "/config/www/blink_front_door.mp4"
 {% endexample %}
 
-This saves the last recorded clip of `camera.blink_front_door` to `/config/www/blink_front_door.mp4`.
+这会将 `camera.blink_front_door` 最近录制的片段保存到 `/config/www/blink_front_door.mp4`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 filename:
-  description: The full path to the file where the clip is saved.
+  description: 片段保存文件的完整路径。
   required: true
   type: string
 {% endoptions_yaml %}
 
 {% include actions/targets.md domain="camera" %}
 
-## Good to know
+## 注意事项
 
-- The path in `filename` must be inside a directory that Home Assistant is allowed to write to. By default, the `www` folder in your configuration directory and each configured [media directory](/integrations/homeassistant/#media_dirs) are allowed, so a path like `/config/www/blink.mp4` or `/media/blink.mp4` works without extra setup. To save somewhere else, such as `/tmp`, add that directory to [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) in the [`homeassistant:`](/integrations/homeassistant/) section of your {% term "`configuration.yaml`" %} file.
-- Keep a minimum of 5 seconds between sequential Blink actions. Calls made too quickly after each other can be throttled and ignored.
+- `filename` 中的路径必须位于 Home Assistant 允许写入的目录内。默认情况下，配置目录中的 `www` 文件夹以及每个已配置的[媒体目录](/integrations/homeassistant/#media_dirs)都是允许的，因此像 `/config/www/blink.mp4` 或 `/media/blink.mp4` 这样的路径无需额外设置即可使用。若要保存到其他位置（例如 `/tmp`），请在 {% term "`configuration.yaml`" %} 文件的 [`homeassistant:`](/integrations/homeassistant/) 部分将该目录添加到 [`allowlist_external_dirs`](/integrations/homeassistant/#allowlist_external_dirs) 中。
+- 连续的 Blink 动作之间请至少间隔 5 秒。调用过快可能会被限流并忽略。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: save the latest clip when motion is detected
+### 自动化：检测到移动时保存最新片段
 
-When motion is detected, save the last recorded clip locally with the date and time in the filename, so each recording is kept as a separate file.
+当检测到移动时，将最近录制的片段保存到本地，并在文件名中包含日期和时间，这样每次录像都会保存为单独的文件。
 
-- **Trigger**: State changed
-  - **Entity**: Blink front door motion detected sensor
-  - **To**: Detected
-- **Action**: Blink: Save video
-  - **Target**: Front door camera
-  - **File name**: a path that includes the current date and time
+- **触发器**：状态改变
+  - **实体**：Blink 前门移动检测传感器
+  - **到**：Detected
+- **动作**：Blink: Save video
+  - **目标**：前门摄像头
+  - **文件名**：包含当前日期和时间的路径
 
-{% details "YAML example for saving Blink video on motion" %}
+{% details "检测到移动时保存 Blink 视频的 YAML 示例" %}
 
 {% example %}
 automation: |

@@ -1,99 +1,99 @@
 ---
-description: Instructions on how to integrate CentriConnect/MyPropane monitors into Home Assistant.
+description: 将 CentriConnect/MyPropane 监控器集成到 Home Assistant 的说明。
 ha_release: 2026.6
 ha_domain: centriconnect
 ---
 
-**CentriConnect/MyPropane** {% term integration %} allows you to monitor the level and status of propane tanks equipped with [centriconnect.com](https://www.centriconnect.com/) monitoring devices from within Home Assistant. You can then set up automations based on that information.
+**CentriConnect/MyPropane** {% term integration %} 集成允许您在 Home Assistant 中监控配备 [centriconnect.com](https://www.centriconnect.com/) 监控设备的丙烷罐的液位和状态。然后，您可以基于这些信息设置自动化。
 
-## Supported devices
+## 支持的设备
 
-The following devices are known to be supported by the integration:
+以下设备已知可被该集成支持：
 
-- MyPropane Tank Monitor (Above Ground)
-- MyPropane Tank Monitor (Under Ground)
+- MyPropane Tank Monitor（地上式）
+- MyPropane Tank Monitor（地下式）
 
-## Prerequisites
+## 前提条件
 
-To use this integration, you need to register your tank monitor with CentriConnect and create an account.
+要使用此集成，您需要在 CentriConnect 注册您的罐体监控器并创建一个账户。
 
-1. Make note of the full **Device ID** and **Device Authentication Code** printed on the setup card.
-1. Download the **MyPropane** app and connect by scanning the QR code on the back of your tank monitor.
-1. Follow the steps to create an account and register the device.
-1. Select **Account** from the main menu.
-1. Copy or write down your **User ID**.
+1. 记下设置卡上印制的完整**设备 ID** 和**设备认证码**。
+1. 下载 **MyPropane** 应用，并通过扫描罐体监控器背面的二维码进行连接。
+1. 按照步骤创建账户并注册设备。
+1. 从主菜单中选择**账户**。
+1. 复制或记下您的**用户 ID**。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Device ID:
-    description: "The unique identifier for your tank monitor. You can find it on the back of the device or on the setup card."
+    description: "您的罐体监控器的唯一标识符。您可以在设备背面或设置卡上找到它。"
 Device Authentication Code:
-    description: "The secret authentication code for the device. It is only located on the setup card."
+    description: "设备的机密认证码。它仅位于设置卡上。"
 User ID:
-    description: "The unique identifier for your CentriConnect/MyPropane account. You can find it in the Account settings in the app."
+    description: "您的 CentriConnect/MyPropane 账户的唯一标识符。您可以在应用的账户设置中找到它。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The **CentriConnect/MyPropane** integration provides the following entities:
+**CentriConnect/MyPropane** 集成提供以下实体：
 
-### Sensors
+### 传感器
 
-- **Alert Status**
-  - **Description**: The alert status of the tank level with respect to the configured alert levels.
-  - **Possible Values**: 'No Alert', 'Low Level', 'Critical Level'
-  - **Remarks**: Alert levels are configured in the app and when the tank level falls below those levels this value is updated.
+- **警报状态**
+  - **描述**：罐体液位相对于所配置警报水平的警报状态。
+  - **可能的值**：'No Alert'、'Low Level'、'Critical Level'
+  - **备注**：警报水平在应用中配置，当罐体液位低于这些水平时，此值会更新。
 
-- **Altitude**
-  - **Description**: Current altitude of the device in meters above sea level.
-  - **Remarks**: Disabled by default.
+- **海拔**
+  - **描述**：设备当前的海拔高度（米，高于海平面）。
+  - **备注**：默认禁用。
 
-- **Battery**
-  - **Description**: Current battery percentage of the device.
-  - **Remarks**: Battery is charged by the solar panel, if the battery is low, check to make sure the solar panel is clean and the device is oriented towards the sun.
+- **电池**
+  - **描述**：设备当前的电池电量百分比。
+  - **备注**：电池由太阳能板充电，如果电池电量低，请检查太阳能板是否清洁，以及设备是否朝向太阳。
 
-- **Battery Voltage**
-  - **Description**: Current battery voltage in volts
-  - **Remarks**: Disabled by default. Usually between 3.5V and 4.05V.
+- **电池电压**
+  - **描述**：当前电池电压（伏特）
+  - **备注**：默认禁用。通常在 3.5V 到 4.05V 之间。
 
-- **Device Temperature**
-  - **Description**: Current temperature measured by the device in °F
-  - **Remarks**: [Disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity). Not particularly useful as a thermometer since the value updates 2-3 times per day.
+- **设备温度**
+  - **描述**：设备测量的当前温度（°F）
+  - **备注**：[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。作为温度计并不是特别有用，因为该值每天仅更新 2-3 次。
 
-- **LTE Signal Level**
-  - **Description**: Current cellular signal level as a percentage
-  - **Remarks**: -
+- **LTE 信号水平**
+  - **描述**：当前蜂窝信号水平（百分比）
+  - **备注**：-
 
-- **LTE Signal Strength**
-  - **Description**: Current cellular signal strength in dBm
-  - **Remarks**: Disabled by default. Usually between -140 dBm and -70 dBm.
+- **LTE 信号强度**
+  - **描述**：当前蜂窝信号强度（dBm）
+  - **备注**：默认禁用。通常在 -140 dBm 到 -70 dBm 之间。
 
-- **Solar Level**
-  - **Description**: Current solar power level as a percentage
-  - **Remarks**: -
+- **太阳能水平**
+  - **描述**：当前太阳能功率水平（百分比）
+  - **备注**：-
 
-- **Solar Voltage**
-  - **Description**: Current solar power in volts
-  - **Remarks**: Disabled by default. Usually between 0V and 2.86V.
+- **太阳能电压**
+  - **描述**：当前太阳能功率（伏特）
+  - **备注**：默认禁用。通常在 0V 到 2.86V 之间。
 
-- **Tank Level**
-  - **Description**: Current tank level as a percentage
-  - **Remarks**: This is the sensor you're looking for.
+- **罐体液位**
+  - **描述**：当前罐体液位（百分比）
+  - **备注**：这就是您要找的传感器。
 
-- **Tank Remaining Volume**
-  - **Description**: Estimated remaining volume of fluid/gas in the tank
-  - **Remarks**: Tank Level multiplied by Tank Size. The units of this sensor reflect the units provided for the tank size during device registration.
+- **罐体剩余容量**
+  - **描述**：罐中液体/气体的估计剩余容量
+  - **备注**：罐体液位乘以罐体大小。此传感器的单位反映了设备注册时为罐体大小提供的单位。
 
-- **Tank Size**
-  - **Description**: The total volume of the tank. Provided during device registration.
-  - **Remarks**: The units of this sensor reflect the units provided during device registration.
+- **罐体大小**
+  - **描述**：罐体的总容量。在设备注册时提供。
+  - **备注**：此传感器的单位反映了设备注册时提供的单位。
 
-## Examples
+## 示例
 
-### Display the current tank level as a gauge
+### 以仪表盘形式显示当前罐体液位
 
-The example below uses the common [gauge card](/dashboards/gauge/) in the {% term frontend %} to show the tank level with colored severity bands.
+下面的示例使用 {% term frontend %} 中常见的[仪表盘卡片](/dashboards/gauge/)，以带颜色的严重程度区间显示罐体液位。
 
 ```yaml
 type: gauge
@@ -107,22 +107,22 @@ severity:
   red: 0
 ```
 
-## Data updates
+## 数据更新
 
-The **CentriConnect/MyPropane** integration {% term polling polls %} data from the API every 6 hours.
+**CentriConnect/MyPropane** 集成每 6 小时通过 {% term polling polling %} 从 API 获取一次数据。
 
-## Known limitations
+## 已知限制
 
-The tank monitor only provides new data 2-3 times a day so more frequent polling is not configurable.
+罐体监控器每天仅提供 2-3 次新数据，因此无法配置更频繁的轮询。
 
-This integration exposes all the data provided in the API but not all data about the tank configuration shown in the app is exposed in the API.
+此集成公开了 API 中提供的所有数据，但应用中显示的并非所有关于罐体配置的数据都在 API 中公开。
 
-## Troubleshooting
+## 故障排除
 
-Before reporting an issue, enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics) and restart the integration.
-As soon as the issue recurs, stop the debug logging again (_a download of the debug log file will start automatically_).
-Additionally, download the {% term diagnostics %} data. Once you have collected the debug log and the diagnostics data, include them in the issue report.
+在报告问题之前，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)并重启该集成。
+一旦问题再次出现，请再次停止调试日志记录（_调试日志文件将自动开始下载_）。
+此外，请下载 {% term diagnostics %} 诊断数据。收集好调试日志和诊断数据后，请将它们包含在问题报告中。
 
-## Removing the integration
+## 移除集成
 
 {% include integrations/remove_device_service.md %}

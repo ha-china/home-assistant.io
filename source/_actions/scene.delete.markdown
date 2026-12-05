@@ -1,35 +1,35 @@
 ---
-title: "Delete scene"
+title: "删除场景"
 action: scene.delete
 domain: scene
-description: "Deletes a scene that was created on the fly."
+description: "删除一个临时创建的场景。"
 related_actions:
   - scene.create
   - scene.turn_on
   - scene.reload
 ---
 
-Use this action to remove a scene that was created with the [Create scene](/actions/scene.create/) action. This is useful when you no longer need a temporary scene and want to keep your list of scenes tidy.
+使用此动作可以删除通过[创建场景](/actions/scene.create/)动作创建的场景。当您不再需要一个临时场景，并希望保持场景列表整洁时，此功能非常有用。
 
 {% include actions/ui_header.md %}
 
-To delete a scene from an automation or a script:
+要从自动化或脚本中删除场景：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the scene you want to delete.
-6. From the actions shown for that target, select **Delete scene**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 选择您想要控制的对象。在**按目标**下（参见[目标](#targets)），选择您想要删除的场景。
+6. 在该目标显示的动作中，选择**删除场景**。
+7. 选择**保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `scene.delete`. A basic example looks like this:
+在 YAML 中，此动作写作 `scene.delete`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -38,21 +38,21 @@ action: |
     entity_id: scene.my_scene
 {% endexample %}
 
-This removes the `scene.my_scene` scene.
+这将删除 `scene.my_scene` 场景。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md %}
 
-## Good to know
+## 背景知识
 
-- This action only works on scenes created with [Create scene](/actions/scene.create/). For any other scene, the action fails, and you see the error where you ran the action:
-  - For a scene from the scene editor or from YAML: **The scene scene.my_scene is not created with action `scene.create`.**
-  - For a scene from another integration, such as Hue: **scene.my_scene is not a valid entity ID of a scene.**
-- To remove a scene that you created in the scene editor, refer to [Deleting a scene](/docs/scene/#deleting-a-scene).
-- To remove a scene defined in YAML, remove it from your configuration and run [Reload scenes](/actions/scene.reload/).
+- 此动作仅适用于通过[创建场景](/actions/scene.create/)创建的场景。对于任何其他场景，该动作会失败，并且您会在运行动作的地方看到错误：
+  - 对于来自场景编辑器或 YAML 的场景：**The scene scene.my_scene is not created with action `scene.create`.**
+  - 对于来自其他集成（如 Hue）的场景：**scene.my_scene is not a valid entity ID of a scene.**
+- 要删除您在场景编辑器中创建的场景，请参阅[删除场景](/docs/scene/#deleting-a-scene)。
+- 要删除在 YAML 中定义的场景，请将其从您的配置中移除，然后运行[重新加载场景](/actions/scene.reload/)。
 
 {% include actions/try_it.md %}
 

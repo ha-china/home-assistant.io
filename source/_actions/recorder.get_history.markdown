@@ -1,8 +1,8 @@
 ---
-title: "Get Recorder history"
+title: "获取 Recorder 历史记录"
 action: recorder.get_history
 domain: recorder
-description: "Retrieves state history for one or more entities."
+description: "检索一个或多个实体的状态历史记录。"
 related_actions:
   - recorder.get_statistics
   - recorder.purge
@@ -11,47 +11,47 @@ related_actions:
   - recorder.disable
 ---
 
-Use this action to retrieve recorded state history for one or more entities over a time period. This is handy when an automation or script needs raw historical state transitions, for example to detect sequences, calculate durations, or apply custom logic based on past states.
+使用此动作可以检索一个或多个实体在一段时间内的已记录状态历史。当自动化或脚本需要原始的历史状态转换时，这非常有用，例如用于检测序列、计算持续时间，或基于过去的状态应用自定义逻辑。
 
-This action returns its result in a response variable, which you can use in later steps of the same automation or script.
+此动作将结果返回到响应变量中，您可以在同一自动化或脚本的后续步骤中使用它。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此动作。
 
 {% note %}
-History is retrieved from the recorder database and is subject to your recorder retention period ([`purge_keep_days`](/integrations/recorder/#purge_keep_days), which defaults to 10 days).
+历史记录从 recorder 数据库中检索，并受您的 recorder 保留期限限制（[`purge_keep_days`](/integrations/recorder/#purge_keep_days)，默认为 10 天）。
 {% endnote %}
 
 {% include actions/ui_header.md %}
 
-To get history from an automation or a script:
+要从自动化或脚本中获取历史记录：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Get Recorder history**.
-6. Set the options you want to use.
-7. In **Response variable**, enter a variable name to store the result, for example `entity_history`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 从动作列表中搜索并选择 **Get Recorder history**。
+6. 设置您想要使用的选项。
+7. 在 **Response variable** 中，输入一个变量名来存储结果，例如 `entity_history`。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entities:
-  description: The entities to return history for.
+  description: 要返回历史记录的实体。
 Start time:
-  description: The start of the period to return history for.
+  description: 返回历史记录的时间段的开始时间。
 End time:
-  description: The end of the period to return history for. If omitted, returns all history from the start time onward.
+  description: 返回历史记录的时间段的结束时间。如果省略，则返回从开始时间起的所有历史记录。
   required: false
 Allow truncation:
-  description: Truncate the returned history instead of raising an error when an entity exceeds the limit of recorded state changes. The limit applies to recorded state changes, not returned segments.
+  description: 当实体超过已记录状态更改的限制时，截断返回的历史记录而不是引发错误。该限制适用于已记录的状态更改，而不是返回的片段。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `recorder.get_history`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `recorder.get_history`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -65,39 +65,39 @@ action: |
   response_variable: entity_history
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
-  description: The entity IDs to return history for.
+  description: 要返回历史记录的实体 ID。
   required: true
   type: list
 start_time:
-  description: The start time for the history query, such as 2025-10-06 11:00:00. Must be in the past.
+  description: 历史记录查询的开始时间，例如 2025-10-06 11:00:00。必须是过去的时间。
   required: true
   type: string
 end_time:
-  description: The end time for the history query. If omitted, returns all history from the start time onward.
+  description: 历史记录查询的结束时间。如果省略，则返回从开始时间起的所有历史记录。
   required: false
   type: string
 allow_truncation:
-  description: Truncate the returned history instead of raising an error when an entity exceeds the limit of recorded state changes. The limit applies to recorded state changes, not returned segments.
+  description: 当实体超过已记录状态更改的限制时，截断返回的历史记录而不是引发错误。该限制适用于已记录的状态更改，而不是返回的片段。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
-The action returns a nested `history` mapping containing only entities and time spans with available recorded history. Each entity contains a list of state segments:
+此动作返回一个嵌套的 `history` 映射，其中仅包含有可用已记录历史的实体和时间跨度。每个实体包含一个状态片段列表：
 
-- `start`: The start timestamp of the state segment (ISO 8601 UTC).
-- `end`: The end timestamp of the state segment (ISO 8601 UTC).
-- `state`: The state value during this segment.
+- `start`：状态片段的开始时间戳（ISO 8601 UTC）。
+- `end`：状态片段的结束时间戳（ISO 8601 UTC）。
+- `state`：此片段期间的状态值。
 
-When `allow_truncation: true` is enabled, the response also includes a `truncated` list containing the entity IDs of any entities whose recorded history was truncated (or an empty list if none were truncated).
+当启用 `allow_truncation: true` 时，响应还会包含一个 `truncated` 列表，其中包含其已记录历史被截断的实体的实体 ID（如果没有实体被截断，则为空列表）。
 
-An example of the response looks like this:
+响应示例如下：
 
 ```yaml
 history:
@@ -114,14 +114,14 @@ history:
       state: "idle"
 ```
 
-## Good to know
+## 须知
 
-- Consecutive duplicate states: Consecutive duplicate state values recorded across Home Assistant restarts or frequent sensor reports are merged into a continuous state span.
-- Timestamp clamping: If an entity had a state established before `start_time`, its `start` timestamp is clamped to `start_time` so all returned segments fit cleanly within the requested window.
-- Limit and truncation: Each entity is capped at 1,000 records. To prevent automations from silently acting on partial data, the action raises an error by default if the database query exceeds 1,000 recorded changes. When `allow_truncation: true` is set, results are truncated at the limit, which may cover only an earlier portion of the requested time window and result in fewer than 1,000 segments after duplicate states are merged.
-- Force updates: Entities that use [`force_update`](https://contributors.home-assistant.io/core/entities/state-updates/#force-update) record a row on every update, even if their state does not change. They reach the limit sooner than their returned history suggests, which can result in a lot fewer than 1,000 returned segments.
-- Attributes: Only state values are returned; state attributes are not included.
-- Statistics vs. state history: To retrieve periodic aggregated statistics (such as min, max, mean, or sum) rather than raw state transitions, use the [`recorder.get_statistics`](/actions/recorder.get_statistics/) action instead.
+- 连续重复状态：在 Home Assistant 重启或频繁的传感器报告期间记录的连续重复状态值会被合并为一个连续的状态跨度。
+- 时间戳钳制：如果实体在 `start_time` 之前就已建立状态，其 `start` 时间戳会被钳制为 `start_time`，以便所有返回的片段都整齐地落在请求的时间窗口内。
+- 限制与截断：每个实体的上限为 1,000 条记录。为防止自动化在部分数据上静默运行，如果数据库查询超过 1,000 条已记录更改，此动作默认会引发错误。当设置 `allow_truncation: true` 时，结果会在限制处被截断，这可能仅覆盖请求时间窗口的较早部分，并且在合并重复状态后导致少于 1,000 个片段。
+- 强制更新：使用 [`force_update`](https://contributors.home-assistant.io/core/entities/state-updates/#force-update) 的实体在每次更新时都会记录一行，即使其状态没有变化。它们会比其返回的历史记录所显示的更早达到限制，这可能导致返回的片段远少于 1,000 个。
+- 属性：仅返回状态值；不包含状态属性。
+- 统计数据与状态历史：要检索周期性聚合的统计数据（例如最小值、最大值、平均值或总和）而不是原始状态转换，请改用 [`recorder.get_statistics`](/actions/recorder.get_statistics/) 动作。
 
 {% include actions/stuck.md %}
 

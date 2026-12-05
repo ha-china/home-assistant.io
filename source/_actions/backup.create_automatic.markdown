@@ -1,64 +1,64 @@
 ---
-title: "Create automatic backup"
+title: "创建自动备份"
 action: backup.create_automatic
 domain: backup
-description: "Creates a backup using your configured automatic backup settings."
+description: "使用你已配置的自动备份设置创建备份。"
 related_actions:
   - backup.create
 ---
 
-Use this action to create a backup using the settings you already configured for automatic backups. It backs up exactly what your scheduled backups do, including the same add-ons, folders, password, location, and retention, but it runs whenever you call it.
+使用此动作，按照你已为自动备份配置好的设置来创建备份。它会完全按照计划备份的内容进行备份，包括相同的加载项、文件夹、密码、位置和保留策略，但它会在你调用时运行。
 
-This is handy when you want an extra backup on your own schedule, on top of the built-in automatic backup, or right before you make a big change. You set up what goes into the backup once under {% my backup title="**Settings** > **System** > **Backups**" %}, in **Backup settings**, and this action reuses it.
+当你想在自定的时间额外备份一次、在内置自动备份之外再加一层保障，或在做出重大更改之前先备份，这个动作就很有用。你只需在 {% my backup title="**设置** > **系统** > **备份**" %} 的 **备份设置** 中配置一次备份内容，此动作便会沿用这些设置。
 
-This action is available on all installation types.
+此动作适用于所有安装类型。
 
 {% include actions/ui_header.md %}
 
-To create a backup from an automation or a script:
+要从自动化或脚本创建备份：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Backup: Create automatic backup**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索并选择 **备份：创建自动备份**。
+6. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
-This action has no options. It uses your configured backup settings.
+此动作没有选项。它使用你已配置的备份设置。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `backup.create_automatic`. It takes no options:
+在 YAML 中，将此动作引用为 `backup.create_automatic`。它不接受任何选项：
 
 {% example %}
 action: |
   action: backup.create_automatic
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options. It uses your configured backup settings.
+此动作没有选项。它使用你已配置的备份设置。
 
-## Good to know
+## 须知
 
-- This action follows everything you set under **Backup settings**, so it uploads to the same locations, applies the same password, and respects the same retention as your scheduled backups.
-- Only administrators can run this action.
-- The backup runs in the background. The action returns right away, before the backup finishes.
+- 此动作遵循你在 **备份设置** 中设置的所有内容，因此它会上传到相同的位置、应用相同的密码，并遵循与计划备份相同的保留策略。
+- 只有管理员才能运行此动作。
+- 备份在后台运行。此动作会立即返回，无需等待备份完成。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: an extra backup every night
+### 自动化：每晚额外备份一次
 
-The built-in automatic backup already runs on a schedule. If you want a second safety copy at a different time, for example right before your nightly maintenance routine, you can trigger one yourself.
+内置自动备份已按计划运行。如果你希望在其他时间再获得一份安全副本，例如在每晚维护例程之前，你可以自行触发一次备份。
 
-- **Trigger**: Time: 04:00
-- **Action**: Backup: Create automatic backup
+- **触发器**：时间：04:00
+- **动作**：备份：创建自动备份
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |
@@ -72,16 +72,16 @@ automation: |
 
 {% enddetails %}
 
-### Automation: a fresh backup before a Home Assistant update
+### 自动化：在 Home Assistant 更新前创建新备份
 
-When a new Home Assistant update appears, create a fresh backup right away. That way you always have a recent backup to fall back on before you install the update.
+当出现新的 Home Assistant 更新时，立即创建一份新备份。这样在安装更新之前，你始终有一份最近的备份可以回退。
 
-- **Trigger**: State changed
-  - **Entity**: Home Assistant core update
-  - **To**: On
-- **Action**: Backup: Create automatic backup
+- **触发器**：状态改变
+  - **实体**：Home Assistant core update
+  - **变为**：开
+- **动作**：备份：创建自动备份
 
-{% details "Show example YAML" %}
+{% details "显示示例 YAML" %}
 
 {% example %}
 automation: |

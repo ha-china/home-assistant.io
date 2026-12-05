@@ -1,45 +1,45 @@
 ---
-title: "Boost hotwater"
+title: "提升热水"
 action: hive.boost_hot_water
 domain: hive
-description: "Turns the boost on or off for a Hive hot water tank for a set time."
+description: "在设定的时间内开启或关闭 Hive 热水箱的增压功能。"
 related_actions:
   - hive.boost_heating_on
   - hive.boost_heating_off
 ---
 
-The **Hive: Boost hotwater** action turns the boost on or off for a Hive hot water tank. When you turn the boost on, the hot water runs for the time you choose and then returns to its schedule.
+**Hive: Boost hotwater** 动作可开启或关闭 Hive 热水箱的增压功能。开启增压后，热水会在你选择的时间内持续运行，然后恢复为原有日程。
 
 {% include actions/ui_header.md %}
 
-To boost hot water from an automation or a script:
+要从自动化或脚本中提升热水：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Hive: Boost hotwater**.
-6. Select the hot water tank under **Entity**.
-7. Select the **Mode** and **Time period**.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们会在被其他对象调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Hive: Boost hotwater**。
+6. 在 **Entity** 下选择热水箱。
+7. 选择 **Mode** 和 **Time period**。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Entity:
-  description: The Hive hot water tank to boost.
+  description: 要提升的 Hive 热水箱。
   required: true
 Mode:
-  description: Whether to turn the boost on or off.
+  description: 开启还是关闭增压。
   required: true
 Time period:
-  description: The time period for the boost, for example `01:30:00`.
+  description: 增压的持续时间，例如 `01:30:00`。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `hive.boost_hot_water`. A basic example looks like this:
+在 YAML 中，将此动作称为 `hive.boost_hot_water`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -50,29 +50,29 @@ action: |
     time_period: "01:30:00"
 {% endexample %}
 
-This boosts `water_heater.hot_water` for one and a half hours.
+这会将 `water_heater.hot_water` 提升一个半小时。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The entity ID of the Hive hot water tank to boost.
+    要提升的 Hive 热水箱的实体 ID。
   required: true
   type: string
 on_off:
   description: >
-    Whether to turn the boost on or off. One of `on` or `off`.
+    开启还是关闭增压。取值为 `on` 或 `off`。
   required: true
   type: string
 time_period:
   description: >
-    The time period for the boost, for example `01:30:00`.
+    增压的持续时间，例如 `01:30:00`。
   required: true
   type: string
 {% endoptions_yaml %}
 
-This action does not support targets. Specify the hot water tank with `entity_id` in the `data` section instead.
+此动作不支持目标。请改用 `data` 部分中的 `entity_id` 指定热水箱。
 
 {% include actions/try_it.md %}
 

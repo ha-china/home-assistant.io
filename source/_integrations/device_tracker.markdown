@@ -1,61 +1,61 @@
 ---
-description: Instructions on how to set up device tracking within Home Assistant.
+description: 在 Home Assistant 中设置设备追踪的说明。
 ha_release: 0.7
 ha_domain: device_tracker
 related:
   - docs: /integrations/person/
-    title: Person
+    title: 人员
   - docs: /integrations/zone/
-    title: Zone
+    title: 地理位置区域
 ---
 
-The device tracker allows you to track devices in Home Assistant. This can happen by querying your wireless router or by having applications push location info.
+设备追踪器（device tracker）允许你在 Home Assistant 中追踪设备。这可以通过查询你的无线路由器，或由应用程序推送位置信息来实现。
 
 {% include integrations/building_block_integration.md %}
 
-To set up device tracking, add an integration that provides `device_tracker` entities, like the [Home Assistant Companion app](/integrations/mobile_app/) for phone-based location tracking or a router-based integration such as [Ubiquiti UniFi](/integrations/unifi/). You can connect device trackers to [person](/integrations/person/) entities and use them with [zones](/integrations/zone/) for automations that react when people or tracked devices enter or leave a place.
+要设置设备追踪，请添加一个提供 `device_tracker` 实体的集成，例如用于手机位置追踪的 [Home Assistant Companion 应用](/integrations/mobile_app/)，或基于路由器的集成，如 [Ubiquiti UniFi](/integrations/unifi/)。你可以将设备追踪器连接到[人员](/integrations/person/)实体，并与[地理位置区域](/integrations/zone/)一起使用，以创建在人员或被追踪设备进入或离开某个地点时作出反应的自动化。
 
-## Device tracker states
+## 设备追踪器状态
 
-A device tracker can have the following states. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write templates or edit automations in YAML, use the stored state.
+设备追踪器可以具有以下状态。每一项都显示了你在 Home Assistant 界面中看到的标签，其后是 Home Assistant 存储的状态。如果你编写模板或在 YAML 中编辑自动化，请使用存储的状态。
 
-- The name of the smallest [zone](/integrations/zone/) the device is currently in. The interface shows the same name.
-- **Home** (`home`): The device is in the [home zone](/integrations/zone#home-zone).
-- **Away** (`not_home`): The device is not in any zone.
+- 设备当前所在的最小[地理位置区域](/integrations/zone/)的名称。界面显示相同的名称。
+- **Home**（`home`）：设备位于[家庭区域](/integrations/zone#home-zone)内。
+- **Away**（`not_home`）：设备不在任何区域内。
 
-In addition, the entity can have the following states:
+此外，该实体还可能具有以下状态：
 
-- **Unavailable** (`unavailable`): The entity is currently unavailable.
-- **Unknown** (`unknown`): The state is not yet known.
+- **Unavailable**（`unavailable`）：实体当前不可用。
+- **Unknown**（`unknown`）：状态尚不清楚。
 
-### Zones
+### 地理位置区域
 
-The state attribute `in_zones` is a list of all zones a device is in, sorted by size with the smallest zone first.
+状态属性 `in_zones` 是设备所在的所有地理位置区域的列表，按大小排序，最小的区域排在最前面。
 
-### Coordinates
+### 坐标
 
-If an exact location is known and shared, a device tracker will have the state attributes `latitude`, `longitude`, and optionally `gps_accuracy` in meters.
+如果已知并共享了精确位置，设备追踪器将具有状态属性 `latitude`、`longitude`，以及可选的以米为单位的 `gps_accuracy`。
 
-### Type of device tracker
+### 设备追踪器的类型
 
-Device trackers can either track the exact position of a device, for example with GPS, or track whether the device is connected to a fixed device, such as a Wi-Fi router or Bluetooth beacon.
+设备追踪器既可以追踪设备的精确位置（例如通过 GPS），也可以追踪设备是否连接到某个固定设备，例如 Wi-Fi 路由器或蓝牙信标。
 
-#### Position trackers
+#### 位置追踪器
 
-Device trackers that track the position of a device, for example with GPS or another GNSS, have the `tracking_type` state attribute set to `position`.
+追踪设备位置的设备追踪器（例如通过 GPS 或其他 GNSS）的状态属性 `tracking_type` 被设置为 `position`。
 
-#### Connection trackers
+#### 连接追踪器
 
-Device trackers that track whether a device is connected to a fixed device have the `tracking_type` state attribute set to `connection`. Connection device trackers assume the device is in their associated zone when connected. The default associated zone is the [home zone](/integrations/zone#home-zone), but you can [customize](/docs/configuration/customizing-entities/) the device tracker to use a different zone.
+追踪设备是否连接到某个固定设备的设备追踪器，其状态属性 `tracking_type` 被设置为 `connection`。连接型设备追踪器假定设备在连接时位于其关联的地理位置区域内。默认关联的区域是[家庭区域](/integrations/zone#home-zone)，但你可以[自定义](/docs/configuration/customizing-entities/)设备追踪器以使用其他区域。
 
-### Legacy device trackers
+### 旧版设备追踪器
 
-Some integrations provide an older device tracker model which do not have the `tracking_type` or `in_zones` state attributes. These device trackers are scheduled for removal in the first half of 2027.
+一些集成提供较旧的设备追踪器模型，它们没有 `tracking_type` 或 `in_zones` 状态属性。这些设备追踪器计划于 2027 年上半年移除。
 
-## Automating tracked devices
+## 自动化被追踪的设备
 
-The recommended path for presence automations is to connect tracked devices to [person](/integrations/person/) entities and use [zone triggers](/integrations/zone/#list-of-triggers). A person can combine multiple trackers, such as a phone and a router-based tracker, into one presence state.
+实现在场自动化的推荐方式是将被追踪的设备连接到[人员](/integrations/person/)实体，并使用[地理位置区域触发器](/integrations/zone/#list-of-triggers)。人员可以将多个追踪器（例如手机和基于路由器的追踪器）合并为一个在场状态。
 
-Zone triggers can also target a device tracker entity directly, such as `device_tracker.phone`. They can run an automation when a person or tracked device enters or leaves a zone. For example, you can turn on lights when you arrive home or send a notification when a tracked device leaves a school zone.
+地理位置区域触发器也可以直接针对设备追踪器实体，例如 `device_tracker.phone`。它们可以在人员或被追踪设备进入或离开某个区域时运行自动化。例如，你可以在到家时打开灯光，或在被追踪的设备离开学校区域时发送通知。
 
-If you need to react to the raw state of one device tracker entity, use a [State changed trigger](/triggers/state/). Device tracker states depend on the integration that provides the entity. GPS-based trackers can report zones or custom location names, while router-based trackers usually report `home` or `not_home`.
+如果你需要对单个设备追踪器实体的原始状态作出反应，请使用[状态变化触发器](/triggers/state/)。设备追踪器的状态取决于提供该实体的集成。基于 GPS 的追踪器可以报告区域或自定义位置名称，而基于路由器的追踪器通常报告 `home` 或 `not_home`。

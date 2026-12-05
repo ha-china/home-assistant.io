@@ -1,37 +1,37 @@
 ---
-title: Get Z-Wave parameter
+title: 获取 Z-Wave 参数
 action: isy994.get_zwave_parameter
 domain: isy994
-description: "Requests a Z-Wave device parameter through the ISY."
+description: "通过 ISY 请求 Z-Wave 设备参数。"
 related_actions:
   - isy994.set_zwave_parameter
 ---
 
-With this action, you can request a Z-Wave device parameter through the ISY. The parameter value is returned as an entity attribute named `ZW#`, where `#` is the parameter number.
+通过此动作，您可以经由 ISY 请求 Z-Wave 设备参数。参数值将作为名为 `ZW#` 的实体属性返回，其中 `#` 是参数编号。
 
 {% include actions/ui_header.md %}
 
-To use this action in an automation or script:
+要在自动化或脚本中使用此动作：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the ISY Z-Wave entity you want to query.
-6. From the actions shown for that target, under **Universal Devices ISY/IoX**, select **Get Z-Wave parameter**.
-7. In the **Parameter** field, enter the parameter number you want to retrieve.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标](#targets)），选择您想要查询的 ISY Z-Wave 实体。
+6. 在该目标显示的动作中，在 **Universal Devices ISY/IoX** 下，选择 **Get Z-Wave parameter**。
+7. 在 **Parameter** 字段中，输入您想要获取的参数编号。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Parameter:
-  description: The parameter number to retrieve from the device.
+  description: 要从设备获取的参数编号。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `isy994.get_zwave_parameter`. A basic example looks like this:
+在 YAML 中，此动作写作 `isy994.get_zwave_parameter`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -42,13 +42,13 @@ action: |
     parameter: 8
 {% endexample %}
 
-This requests parameter 8 from the `switch.garage_door` Z-Wave device.
+这将从 `switch.garage_door` Z-Wave 设备请求参数 8。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 parameter:
-  description: The parameter number to retrieve from the device.
+  description: 要从设备获取的参数编号。
   required: true
   type: integer
 {% endoptions_yaml %}
@@ -56,17 +56,17 @@ parameter:
 <a id="targets"></a>
 <a id="targets-of-the-action"></a>
 
-## Targets of the action
+## 动作的目标
 
-This action requires a target. The target is the object of the action. You can point the action at a single {% term entity %}, a device, an area, a floor, or a label, and Home Assistant runs the action on every matching ISY entity behind that target. The entity must be an ISY Z-Wave node.
+此动作需要一个目标。目标是动作的作用对象。您可以将动作指向单个{% term 实体 %}、设备、区域、楼层或标签，Home Assistant 会在该目标背后的每个匹配的 ISY 实体上运行动作。该实体必须是 ISY Z-Wave 节点。
 
-- **Entity**: one specific ISY Z-Wave entity, such as `switch.garage_door`.
-- **Device**: every ISY Z-Wave entity that belongs to a device.
-- **Area**: every ISY Z-Wave entity in a room or area.
-- **Floor**: every ISY Z-Wave entity on a floor.
-- **Label**: every ISY Z-Wave entity that shares a label.
+- **实体**：一个特定的 ISY Z-Wave 实体，例如 `switch.garage_door`。
+- **设备**：属于某个设备的所有 ISY Z-Wave 实体。
+- **区域**：某个房间或区域中的所有 ISY Z-Wave 实体。
+- **楼层**：某个楼层上的所有 ISY Z-Wave 实体。
+- **标签**：共享某个标签的所有 ISY Z-Wave 实体。
 
-You can also select different target types in one action. For example, you can add a specific entity and an area as targets in the same action to run the action on both of them at once.
+您还可以在一个动作中选择不同的目标类型。例如，您可以在同一个动作中添加一个特定实体和一个区域作为目标，以便同时对两者运行动作。
 
 {% include actions/try_it.md %}
 

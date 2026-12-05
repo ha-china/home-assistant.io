@@ -1,22 +1,18 @@
 blueprint:
-  name: easyEnergy low price notification
+  name: easyEnergy 低电价通知
   description: >
-    Send a notification when the current electricity usage price drops below
-    your chosen threshold. It runs once when the price crosses below the
-    threshold, rather than on every price update. Enabling the automation
-    while the price is already below the threshold does not send a notification.
-    It can also run when price data becomes available again with a value
-    below the threshold.
+    当当前用电价格低于您设定的阈值时发送通知。它只在价格跌破阈值时运行一次，
+    而不是在每次价格更新时都运行。如果在价格已低于阈值的情况下启用该自动化，
+    则不会发送通知。当价格数据重新可用且数值低于阈值时，它也可以运行。
   domain: automation
   author: klaasnicolaas
 
   input:
     price_sensor:
-      name: Current electricity usage price
+      name: 当前用电价格
       description: >
-        Select the Current hour sensor on the easyEnergy
-        Energy market price - Usage device. Its unit is EUR/kWh.
-        Do not select a return, gas, next-hour, or daily summary sensor.
+        选择 easyEnergy 的“能源市场价格 - 用电”设备上的“当前小时”传感器。
+        其单位为 EUR/kWh。请不要选择回馈、燃气、下一小时或每日汇总传感器。
       selector:
         entity:
           filter:
@@ -24,11 +20,10 @@ blueprint:
               domain: sensor
 
     price_threshold:
-      name: Price threshold
+      name: 价格阈值
       description: >
-        Run when the price drops below this value in EUR/kWh.
-        The sensor price includes VAT but excludes energy tax and purchase
-        costs. Negative thresholds are supported.
+        当价格低于此值（单位为 EUR/kWh）时运行。
+        传感器价格包含增值税，但不包含能源税和采购成本。支持负数阈值。
       default: 0.15
       selector:
         number:
@@ -37,8 +32,8 @@ blueprint:
           unit_of_measurement: EUR/kWh
 
     notification_entity:
-      name: Notification destination
-      description: The notification entity to send the low price message to.
+      name: 通知目标
+      description: 用于发送低电价消息的通知实体。
       selector:
         entity:
           filter:
@@ -54,7 +49,7 @@ actions:
     target:
       entity_id: !input notification_entity
     data:
-      title: "Low energy price"
+      title: "低电价"
       message: >
-        The current electricity usage price is
-        {{ trigger.to_state.state }} EUR/kWh.
+        当前用电价格为
+        {{ trigger.to_state.state }} EUR/kWh。

@@ -1,5 +1,5 @@
 ---
-description: Instructions on how to set up Alpha Vantage within Home Assistant.
+description: 在 Home Assistant 中设置 Alpha Vantage 的说明。
 ha_release: '0.60'
 ha_domain: alpha_vantage
 related:
@@ -7,9 +7,9 @@ related:
     title: Configuration file
 ---
 
-The **Alpha Vantage** {% term integration %} uses [Alpha Vantage](https://www.alphavantage.co) to monitor the stock market. This platform also provides detail about exchange rates.
+**Alpha Vantage** {% term integration %} 使用 [Alpha Vantage](https://www.alphavantage.co) 来监控股票市场。此平台还提供汇率相关的详细信息。
 
-To enable the `alpha_vantage` platform, add the following lines to your {% term "`configuration.yaml`" %} file.
+要启用 `alpha_vantage` 平台，请将以下代码行添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -26,61 +26,61 @@ sensor:
         to: EUR
 ```
 
-Either a symbol or a foreign exchange must be configured, otherwise you will not get any data.
+必须配置股票代码或外汇，否则您将无法获取任何数据。
 
 {% configuration %}
 api_key:
-  description: "The API Key from [Alpha Vantage](https://www.alphavantage.co)."
+  description: "来自 [Alpha Vantage](https://www.alphavantage.co) 的 API 密钥。"
   required: true
   type: string
 symbols:
-  description: List of stock market symbols for given companies.
+  description: 给定公司的股票市场代码列表。
   required: false
   type: map
   keys:
     name:
-      description: The name of the sensor to use for the frontend.
+      description: 前端使用的传感器名称。
       required: false
       type: string
     currency:
-      description: The name of the sensor to use for the frontend.
+      description: 前端使用的传感器名称。
       required: false
       type: string
       default: USD
     symbol:
-      description: The stock market symbol for the given company.
+      description: 给定公司的股票市场代码。
       required: true
       type: string
 foreign_exchange:
-  description: List of currencies.
+  description: 货币列表。
   type: map
   required: false
   keys:
     name:
-      description: The name of the sensor to use for the frontend.
+      description: 前端使用的传感器名称。
       required: false
       type: string
     from:
-      description: The source currency.
+      description: 源货币。
       required: true
       type: string
     to:
-      description: The target currency.
+      description: 目标货币。
       required: true
       type: string
 {% endconfiguration %}
 
-## API information
+## API 信息
 
-Alpha Vantage offers two tiers of the API key, one free and one paid for. If you are using the free version, you will be limited to twenty-five queries per day. The sensor polls every 5 minutes, so you will only get data for the first two hours per day. This can be configured using the `scan_interval` variable. To find the necessary symbols, you can use the search function of the API. For example, try [this SYMBOL_SEARCH query](https://www.alphavantage.co/query?function=SYMBOL_SEARCH&apikey=<your-api-key>&keywords=IBM).
+Alpha Vantage 提供两种 API 密钥层级，一种免费，一种付费。如果您使用的是免费版本，每天将限制为二十五次查询。该传感器每 5 分钟轮询一次，因此您每天只能获取前两小时的数据。这可以通过 `scan_interval` 变量进行配置。要查找所需的代码，您可以使用 API 的搜索功能。例如，试试[这个 SYMBOL_SEARCH 查询](https://www.alphavantage.co/query?function=SYMBOL_SEARCH&apikey=<your-api-key>&keywords=IBM)。
 
-The paid version starts at 75 queries per minute, increasing ticker quantity quite a bit.
+付费版本起步为每分钟 75 次查询，代码数量可相应大幅增加。
 
-## Examples
+## 示例
 
-In this section you find some real-life examples of how to use this sensor.
+在本节中，您将找到一些使用此传感器的实际示例。
 
-### Google and the exchange rate for Bitcoin
+### Google 以及比特币的汇率
 
 ```yaml
 sensor:

@@ -1,40 +1,40 @@
 ---
-title: "Send command"
+title: "发送命令"
 action: ps4.send_command
 domain: ps4
-description: "Emulates a button press on a PlayStation 4."
+description: "模拟按下 PlayStation 4 上的按钮。"
 ---
 
-The **Sony PlayStation 4: Send command** action emulates a button press on a PlayStation 4. It mimics the buttons available in the PS4 Second Screen App, so you can navigate the console from an automation or a script. These are not the buttons on a DualShock 4 controller.
+**Sony PlayStation 4: Send command**（发送命令）动作会模拟按下 PlayStation 4 上的按钮。它模拟了 PS4 Second Screen App 中可用的按钮，因此您可以通过自动化或脚本来操作主机。这些并非 DualShock 4 手柄上的按钮。
 
 {% include actions/ui_header.md %}
 
-To send a command from an automation or a script:
+要从自动化或脚本发送命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Sony PlayStation 4: Send command**.
-6. Select the **Entity** of your PlayStation 4 and the **Command** to send.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Sony PlayStation 4: Send command**。
+6. 选择您的 PlayStation 4 的 **实体** 以及要发送的 **命令**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, use the **Entity** field to choose which PlayStation 4 to send the command to.
+此动作不支持目标。在用户界面中，请使用 **实体** 字段来选择要向哪台 PlayStation 4 发送命令。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The PlayStation 4 to send the command to.
+  description: 要向其发送命令的 PlayStation 4。
   required: true
 Command:
-  description: The button to press.
+  description: 要按下的按钮。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ps4.send_command`. A basic example looks like this:
+在 YAML 中，此动作写作 `ps4.send_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,36 +44,35 @@ action: |
     command: ps
 {% endexample %}
 
-This presses the PS (PlayStation) button on `media_player.ps4`.
+这会按下 `media_player.ps4` 上的 PS（PlayStation）按钮。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The entity ID, or list of entity IDs, of the PlayStation 4 to send the
-    command to.
+    要向其发送命令的 PlayStation 4 的实体 ID 或实体 ID 列表。
   required: true
   type: string
 command:
-  description: The button to press.
+  description: 要按下的按钮。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-The **Command** accepts one of the following values, each emulating a button:
+**命令** 接受以下值之一，每个值模拟一个按钮：
 
-- `up`: Swipe up
-- `down`: Swipe down
-- `left`: Swipe left
-- `right`: Swipe right
-- `enter`: Enter
-- `back`: Back
-- `option`: Option
-- `ps`: PS (PlayStation)
-- `ps_hold`: PS hold (long press)
+- `up`：向上滑动
+- `down`：向下滑动
+- `left`：向左滑动
+- `right`：向右滑动
+- `enter`：确认
+- `back`：返回
+- `option`：Option
+- `ps`：PS（PlayStation）
+- `ps_hold`：长按 PS
 
 {% include actions/try_it.md %}
 

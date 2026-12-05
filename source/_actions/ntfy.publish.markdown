@@ -1,8 +1,8 @@
 ---
-title: "Publish notification"
+title: "发布通知"
 action: ntfy.publish
 domain: ntfy
-description: "Publish a notification to a ntfy topic. Optionally customize message content and appearance with priority, links, attachments, tags, emojis, and more."
+description: "向 ntfy 主题发布一条通知。可选地通过优先级、链接、附件、标签、表情符号等自定义消息内容和外观。"
 since: "2025.10"
 related_actions:
   - notify.send_message
@@ -10,170 +10,170 @@ related_actions:
   - ntfy.delete
 ---
 
-The **ntfy: Publish notification** action publishes a notification message to a **ntfy** topic.
+**ntfy: 发布通知**动作会向 **ntfy** 主题发布一条通知消息。
 
-With the **ntfy: Publish notification** action you can take full advantage of the **ntfy** service’s capabilities. You can customize the message content and appearance with priority, links, attachments, tags, emojis, and more.
+通过 **ntfy: 发布通知**动作，您可以充分利用 **ntfy** 服务的各项功能。您可以通过优先级、链接、附件、标签、表情符号等自定义消息内容和外观。
 
 {% include actions/ui_header.md %}
 
-To send a notification from an automation or a script:
+要从自动化或脚本中发送通知：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **ntfy: Publish notification**.
-6. Under **Targets**, select the topics you want to notify (see [Targets](#targets)).
-7. _Optional_: Customize message priority, incorporate emojis, or add interactive elements like URLs, attachments, and action buttons.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **ntfy: 发布通知**。
+6. 在 **目标** 下，选择您想要通知的主题（参见[目标](#targets)）。
+7. _可选_：自定义消息优先级、添加表情符号，或添加 URL、附件和操作按钮等交互元素。
+8. 选择 **保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Title:
-  description: Title for your notification message.
+  description: 通知消息的标题。
   required: false
 Message:
-  description: Your notification message. Defaults to the string `triggered` if no value is provided.
+  description: 您的通知消息。如果未提供值，则默认为字符串 `triggered`。
   required: false
 Format as Markdown:
-  description: Enable Markdown formatting for the message body. See the [Markdown guide](https://www.markdownguide.org/basic-syntax/) for syntax details.
+  description: 为消息正文启用 Markdown 格式。语法详情请参阅 [Markdown 指南](https://www.markdownguide.org/basic-syntax/)。
   required: false
 Tags/Emojis:
-  description: Add tags or emojis to the notification. Emojis (using shortcodes like `smile`) will appear in the notification title or message. Other tags will be displayed below the notification content.
+  description: 为通知添加标签或表情符号。表情符号（使用 `smile` 等短代码）将显示在通知标题或消息中。其他标签将显示在通知内容下方。
   required: false
 Message priority:
-  description: All messages have a priority that defines how urgently your phone notifies you, depending on the configured vibration patterns, notification sounds, and visibility in the notification drawer or pop-over.
+  description: 所有消息都有一个优先级，它根据配置的振动模式、通知声音以及在通知栏或弹出窗口中的可见性，决定您的手机通知您的紧急程度。
   required: false
 Click URL:
-  description: URL that is opened when the notification is clicked.
+  description: 点击通知时打开的 URL。
   required: false
 Delay delivery:
-  description: Set a delay for message delivery. Minimum delay is 10 seconds, maximum is 3 days.
+  description: 设置消息发送的延迟。最小延迟为 10 秒，最大为 3 天。
   required: false
 Attachment URL:
-  description: Attach images or other files by URL.
+  description: 通过 URL 附加图片或其他文件。
   required: false
 Attach local file:
-  description: Attach images or other files by uploading from a local file, camera, text-to-speech, or image media source. When selecting a camera entity, a snapshot of the current view will be captured and attached to the notification.
+  description: 通过从本地文件、摄像头、文本转语音或图片媒体来源上传来附加图片或其他文件。选择摄像头实体（entity）时，将捕获当前视图的快照并附加到通知中。
   required: false
 Attachment filename:
-  description: Specify a custom filename for the attachment, including the file extension (for example, `snapshot.jpg`). If not provided, the filename defaults to _attachment_ (for example, `attachment.jpg`).
+  description: 为附件指定自定义文件名，包括文件扩展名（例如 `snapshot.jpg`）。如果未提供，文件名默认为 _attachment_（例如 `attachment.jpg`）。
   required: false
 Forward to email:
-  description: Specify the address to forward the notification to, for example `mail@example.com`.
+  description: 指定转发通知的地址，例如 `mail@example.com`。
   required: false
 Phone call:
-  description: Phone number to call and read the message out loud using text-to-speech. Requires ntfy Pro and prior phone number verification.
+  description: 用于拨打电话并使用文本转语音朗读消息的电话号码。需要 ntfy Pro 并事先验证电话号码。
   required: false
 Icon URL:
-  description: Include an icon that will appear next to the text of the notification. Only JPEG and PNG images are supported.
+  description: 包含一个将显示在通知文本旁边的图标。仅支持 JPEG 和 PNG 图片。
   required: false
 Action buttons:
-  description: Up to three actions (**[Open website/app](#open-a-website-or-app)**, **[Send Android broadcast](#send-android-broadcast)**, **[Send HTTP request](#send-http-request)**, or **[Copy to clipboard](#copy-to-clipboard)**) can be added as buttons below the notification. Actions are executed when the corresponding button is tapped or clicked.
+  description: 最多可以在通知下方添加三个操作按钮（**[打开网站/应用](#open-a-website-or-app)**、**[发送 Android 广播](#send-android-broadcast)**、**[发送 HTTP 请求](#send-http-request)** 或 **[复制到剪贴板](#copy-to-clipboard)**）。当点击或轻点相应按钮时，操作将被执行。
   required: false
 Sequence ID:
-  description: Enter a message or sequence ID to update an existing notification, or specify a sequence ID to reference later when updating, clearing (mark as read and dismiss), or deleting a notification.
+  description: 输入消息或序列 ID 以更新现有通知，或指定一个序列 ID 以便稍后在更新、清除（标记为已读并关闭）或删除通知时引用。
   required: false
 {% endoptions_ui %}
 
 {% note %}
 
-All parameters are optional. If **message** is left empty, the notification will use the default text: `triggered`. If **priority** is not specified, the default priority (3) will be used.
+所有参数都是可选的。如果 **message** 留空，通知将使用默认文本：`triggered`。如果未指定 **priority**，将使用默认优先级（3）。
 
 {% endnote %}
 
 {% tip %}
 
-Check out the [emoji reference](https://docs.ntfy.sh/emojis/) for a full list of supported emoji shortcodes.
+查看[表情符号参考](https://docs.ntfy.sh/emojis/)以获取受支持的表情符号短代码完整列表。
 
 {% endtip %}
 
-#### Action button options
+#### 操作按钮选项
 
-##### Open a website or app
+##### 打开网站或应用
 
 {% options_ui %}
 Action type:
-  description: Select **Open website/app** to open a website or app when the button is clicked or tapped.
+  description: 选择 **打开网站/应用**，以便在点击或轻点按钮时打开网站或应用。
   required: true
 Label:
-  description: Label of the action button in the notification.
+  description: 通知中操作按钮的标签。
   required: true
 URL:
-  description: URL to open when action is tapped.
+  description: 轻点操作时打开的 URL。
   required: true
 Clear:
-  description: Clear notification after action button is tapped.
+  description: 轻点操作按钮后清除通知。
   required: false
 {% endoptions_ui %}
 
-##### Send HTTP request
+##### 发送 HTTP 请求
 
 {% options_ui %}
 Action type:
-  description: Select **Send HTTP request** to send an HTTP request when the button is clicked or tapped.
+  description: 选择 **发送 HTTP 请求**，以便在点击或轻点按钮时发送 HTTP 请求。
   required: true
 Label:
-  description: Label of the action button in the notification.
+  description: 通知中操作按钮的标签。
   required: true
 URL:
-  description: URL to which the HTTP request will be sent.
+  description: HTTP 请求将发送到的 URL。
   required: true
 HTTP method:
-  description: HTTP method to use for request, default is `POST`.
+  description: 请求使用的 HTTP 方法，默认为 `POST`。
   required: false
 HTTP headers:
-  description: HTTP headers to pass in request (key-value pairs).
+  description: 请求中传递的 HTTP 标头（键值对）。
   required: false
 HTTP body:
-  description: Payload to send in the HTTP body.
+  description: 在 HTTP 正文中发送的有效载荷。
   required: false
 Clear:
-  description: Clear notification after action button is tapped.
+  description: 轻点操作按钮后清除通知。
   required: false
 {% endoptions_ui %}
 
-##### Send Android broadcast
+##### 发送 Android 广播
 
 {% options_ui %}
 Action type:
-  description: Select **Send Android broadcast** to send an Android broadcast intent when the button is clicked or tapped.
+  description: 选择 **发送 Android 广播**，以便在点击或轻点按钮时发送 Android 广播 intent。
   required: true
 Label:
-  description: Label of the action button in the notification.
+  description: 通知中操作按钮的标签。
   required: true
 Intent:
-  description: Android intent name. Defaults to `io.heckel.ntfy.USER_ACTION`.
+  description: Android intent 名称。默认为 `io.heckel.ntfy.USER_ACTION`。
   required: false
 Intent extras:
-  description: Android intent extras (key-value pairs).
+  description: Android intent 附加数据（键值对）。
   required: false
 Clear:
-  description: Clear notification after action button is tapped.
+  description: 轻点操作按钮后清除通知。
   required: false
 {% endoptions_ui %}
 
-##### Copy to clipboard
+##### 复制到剪贴板
 
 {% options_ui %}
 Action type:
-  description: Select **Copy to clipboard** to copy a given value to the clipboard when the button is clicked or tapped.
+  description: 选择 **复制到剪贴板**，以便在点击或轻点按钮时将给定值复制到剪贴板。
   required: true
 Label:
-  description: Label of the action button in the notification.
+  description: 通知中操作按钮的标签。
   required: true
 Value:
-  description: Value to copy to the clipboard.
+  description: 要复制到剪贴板的值。
   required: true
 Clear:
-  description: Clear notification after action button is tapped.
+  description: 轻点操作按钮后清除通知。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ntfy.publish`. A basic example looks like this:
+在 YAML 中，此动作称为 `ntfy.publish`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -182,210 +182,210 @@ action: |
     entity_id: notify.mytopic
 {% endexample %}
 
-This sends a notification to the topic `mytopic` with the message content `triggered`.
+这会向主题 `mytopic` 发送一条内容为 `triggered` 的通知。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 title:
   description: >
-    Title for your notification message.
+    通知消息的标题。
   required: false
   type: string
 message:
   description: >
-    Your notification message. Defaults to the string `triggered` if no value is provided.
+    您的通知消息。如果未提供值，则默认为字符串 `triggered`。
   required: false
   type: string
 markdown:
   description: >
-    Set to true to enable Markdown formatting for the message body.
+    设置为 true 以启用消息正文的 Markdown 格式。
   required: false
   type: boolean
   default: false
 tags:
   description: >
-    Add tags or emojis to the notification. A list of strings representing tags or emoji codes.
+    为通知添加标签或表情符号。表示标签或表情符号代码的字符串列表。
   required: false
   type: list
 priority:
   description: >
-    The priority of the notification (1 = minimum, 2 = low, 3 = default, 4 = high, 5 = maximum).
+    通知的优先级（1 = 最低，2 = 低，3 = 默认，4 = 高，5 = 最高）。
   required: false
   type: integer
 click:
   description: >
-    URL that is opened when the notification is clicked.
+    点击通知时打开的 URL。
   required: false
   type: string
 delay:
   description: >
-    Set a delay for message delivery. The minimum delay is 10 seconds, and the maximum delay is 3 days.
+    设置消息发送的延迟。最小延迟为 10 秒，最大延迟为 3 天。
   required: false
   type: map
 attach:
   description: >
-    Attach images or other files by URL.
+    通过 URL 附加图片或其他文件。
   required: false
   type: string
 attach_file:
   description: >
-    Attach images or other files by uploading from a local file, camera, text-to-speech, or image media source. When selecting a camera entity, a snapshot of the current view will be captured and attached to the notification.
+    通过从本地文件、摄像头、文本转语音或图片媒体来源上传来附加图片或其他文件。选择摄像头实体（entity）时，将捕获当前视图的快照并附加到通知中。
   required: false
   type: map
 filename:
   description: >
-    Custom filename for the attachment, including the file extension.
+    附件的自定义文件名，包括文件扩展名。
   required: false
   type: string
 email:
   description: >
-    The email address to forward the notification to.
+    转发通知的电子邮件地址。
   required: false
   type: string
 call:
   description: >
-    Phone number to call and read the message out loud using text-to-speech.
+    用于拨打电话并使用文本转语音朗读消息的电话号码。
   required: false
   type: string
 icon:
   description: >
-    URL of an icon that will appear next to the text of the notification.
+    将显示在通知文本旁边的图标的 URL。
   required: false
   type: string
 actions:
   description: >
-    Up to three actions (**[`view`](#action-view)**, **[`broadcast`](#action-broadcast)**, **[`http`](#action-http)**, or **[`copy`](#action-copy)**) can be added as buttons below the notification. Actions are executed when the corresponding button is tapped or clicked.
+    最多可以在通知下方添加三个操作按钮（**[`view`](#action-view)**、**[`broadcast`](#action-broadcast)**、**[`http`](#action-http)** 或 **[`copy`](#action-copy)**）。当点击或轻点相应按钮时，操作将被执行。
   required: false
   type: list
 sequence_id:
   description: >
-    A message or sequence ID to update an existing notification, or to reference later when updating, clearing, or deleting a notification.
+    用于更新现有通知的消息或序列 ID，或稍后在更新、清除或删除通知时引用的序列 ID。
   required: false
   type: string
 {% endoptions_yaml %}
 
-#### Action button options in YAML
+#### YAML 中的操作按钮选项
 
-##### Action `view`
+##### 动作 `view`
 
 {% options_yaml %}
 type:
   description: >
-    Enter `view` to open a website or app when the button is clicked or tapped.
+    输入 `view` 以在点击或轻点按钮时打开网站或应用。
   required: true
   type: string
 label:
   description: >
-    Label of the action button in the notification.
+    通知中操作按钮的标签。
   required: true
   type: string
 url:
   description: >
-    Label of the action button in the notification.
+    通知中操作按钮的标签。
   required: true
   type: string
 clear:
   description: >
-    Clear notification after action button is tapped.
+    轻点操作按钮后清除通知。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-##### Action `http`
+##### 动作 `http`
 
 {% options_yaml %}
 type:
   description: >
-    Enter `http` to send an HTTP request when the button is clicked or tapped.
+    输入 `http` 以在点击或轻点按钮时发送 HTTP 请求。
   required: true
   type: string
 label:
   description: >
-    Label of the action button in the notification.
+    通知中操作按钮的标签。
   required: true
   type: string
 url:
   description: >
-    URL to which the HTTP request will be sent.
+    HTTP 请求将发送到的 URL。
   required: true
   type: string
 method:
   description: >
-    HTTP method to use for request, default is `POST`.
+    请求使用的 HTTP 方法，默认为 `POST`。
   required: false
   type: string
 headers:
   description: >
-    Additional HTTP headers as key-value pairs to send with the HTTP request.
+    随 HTTP 请求一起发送的附加 HTTP 标头（键值对）。
   required: false
   type: map
 body:
   description: >
-    The body of the HTTP.
+    HTTP 的正文。
   required: false
   type: string
 clear:
   description: >
-    Clear notification after action button is tapped.
+    轻点操作按钮后清除通知。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-##### Action `broadcast`
+##### 动作 `broadcast`
 
 {% options_yaml %}
 type:
   description: >
-    Enter `broadcast` to send an Android broadcast intent when the button is clicked or tapped.
+    输入 `broadcast` 以在点击或轻点按钮时发送 Android 广播 intent。
   required: true
   type: string
 label:
   description: >
-    Label of the action button in the notification.
+    通知中操作按钮的标签。
   required: true
   type: string
 intent:
   description: >
-    Android intent to send when the `broadcast` action is triggered. Defaults to `io.heckel.ntfy.USER_ACTION`.
+    触发 `broadcast` 动作时发送的 Android intent。默认为 `io.heckel.ntfy.USER_ACTION`。
   required: false
   type: string
 extras:
   description: >
-    Extras to include in the intent as key-value pairs.
+    以键值对形式包含在 intent 中的附加数据。
   required: false
   type: map
 clear:
   description: >
-    Clear notification after action button is tapped.
+    轻点操作按钮后清除通知。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-##### Action `copy`
+##### 动作 `copy`
 
 {% options_yaml %}
 type:
   description: >
-    Enter `copy` to copy a given value to the clipboard when the button is clicked or tapped.
+    输入 `copy` 以在点击或轻点按钮时将给定值复制到剪贴板。
   required: true
   type: string
 label:
   description: >
-    Label of the action button in the notification.
+    通知中操作按钮的标签。
   required: true
   type: string
 value:
   description: >
-    Value to copy to the clipboard.
+    要复制到剪贴板的值。
   required: true
   type: string
 clear:
   description: >
-    Clear notification after action button is tapped.
+    轻点操作按钮后清除通知。
   required: false
   type: boolean
   default: false
@@ -397,18 +397,18 @@ clear:
 
 {% include actions/more_examples.md %}
 
-### Action: send a notification with a camera snapshot
+### 动作：发送带有摄像头快照的通知
 
-You can send a notification with a camera snapshot, for example when someone rings the doorbell.
+您可以发送带有摄像头快照的通知，例如当有人按门铃时。
 
-- **Action**: ntfy: Publish notification
-  - **Target**: ntfy topic
-  - **Title**: `Someone is at the door`
-  - **Attach local file**: Select Demo camera (`camera.demo_camera`) in the media picker
-  - **Attachment filename**: `camera-snapshot.jpg`
-  - **Tags/Emojis**: `bellhop_bell`
+- **动作**：ntfy: 发布通知
+  - **目标**：ntfy 主题
+  - **标题**：`Someone is at the door`
+  - **附加本地文件**：在媒体选择器中选择 Demo 摄像头（`camera.demo_camera`）
+  - **附件文件名**：`camera-snapshot.jpg`
+  - **标签/表情符号**：`bellhop_bell`
 
-{% details "YAML example for a notification with a camera snapshot" %}
+{% details "带有摄像头快照的通知的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -427,22 +427,22 @@ action: |
 
 {% enddetails %}
 
-### Action: send a dead man's switch notification
+### 动作：发送“死人开关”通知
 
-This action sends a notification that will only be delivered after a specified delay, acting as a so-called dead man's switch.
+此动作发送一条仅在指定延迟后才会送达的通知，充当所谓的“死人开关”（dead man's switch）。
 
-To reset the timer (for example, after a successful daily check-in), you must send the notification again. This cancels the previously scheduled notification and starts a new 24-hour countdown.
+要重置计时器（例如，在每日成功签到后），您必须再次发送该通知。这会取消之前安排的通知，并开始新的 24 小时倒计时。
 
-- **Action**: ntfy: Publish notification
-  - **Target**: ntfy topic
-  - **Title**: `Dead Man's Switch Activated`
-  - **Message**: `I haven't checked in for 24 hours. Please check on me.`
-  - **Message priority**: Maximum
-  - **Delay delivery**: `24:00:00`
-  - **Sequence ID**: `dead-mans-switch-check-in`
-  - **Tags/Emojis**: `warning`, `skull`
+- **动作**：ntfy: 发布通知
+  - **目标**：ntfy 主题
+  - **标题**：`Dead Man's Switch Activated`
+  - **消息**：`I haven't checked in for 24 hours. Please check on me.`
+  - **消息优先级**：最高
+  - **延迟发送**：`24:00:00`
+  - **序列 ID**：`dead-mans-switch-check-in`
+  - **标签/表情符号**：`warning`、`skull`
 
-{% details "YAML example for a dead man's switch" %}
+{% details "死人开关的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -463,20 +463,20 @@ action: |
 
 {% enddetails %}
 
-### Action: send a notification to open a URL
+### 动作：发送打开 URL 的通知
 
-This action sends a notification with an action button that, when tapped, opens a specific URL. For example, you can send an alert that includes a direct link to a relevant dashboard or camera feed.
+此动作发送一条带有操作按钮的通知，轻点该按钮时会打开特定 URL。例如，您可以发送一条警报，其中包含指向相关仪表盘或摄像头画面的直接链接。
 
-- **Action**: ntfy: Publish notification
-  - **Target**: ntfy topic
-  - **Message**: `The garage door has been open for 10 minutes.`
-  - **Action buttons**:
-    - **Action type**: Open website/app
-    - **Label**: `View Garage Camera`
-    - **Clear notification** enabled
-    - **URL**: `http://homeassistant.local/lovelace/garage`
+- **动作**：ntfy: 发布通知
+  - **目标**：ntfy 主题
+  - **消息**：`The garage door has been open for 10 minutes.`
+  - **操作按钮**：
+    - **动作类型**：打开网站/应用
+    - **标签**：`View Garage Camera`
+    - 启用 **清除通知**
+    - **URL**：`http://homeassistant.local/lovelace/garage`
 
-{% details "YAML example for a notification with a button to open a URL" %}
+{% details "带有打开 URL 按钮的通知的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -494,20 +494,20 @@ action: |
 
 {% enddetails %}
 
-### Action: send a notification to trigger a webhook
+### 动作：发送触发 webhook 的通知
 
-This action sends a notification that can trigger a webhook or another automation via an HTTP request. For example, you can create a "Party Mode" button that, when tapped, tells Home Assistant to run a script.
+此动作发送一条可以通过 HTTP 请求触发 webhook 或其他自动化的通知。例如，您可以创建一个“派对模式”按钮，轻点该按钮时，告诉 Home Assistant 运行一个脚本。
 
-- **Action**: ntfy: Publish notification
-  - **Target**: ntfy topic
-  - **Message**: `The party is starting!`
-  - **Action buttons**:
-    - **Action type**: Send HTTP request
-    - **Label**: `Start Party Mode`
-    - **URL**: `http://homeassistant.local/api/webhook/party-mode-webhook`
-    - **HTTP method**: POST
+- **动作**：ntfy: 发布通知
+  - **目标**：ntfy 主题
+  - **消息**：`The party is starting!`
+  - **操作按钮**：
+    - **动作类型**：发送 HTTP 请求
+    - **标签**：`Start Party Mode`
+    - **URL**：`http://homeassistant.local/api/webhook/party-mode-webhook`
+    - **HTTP 方法**：POST
 
-{% details "YAML example for a notification with a button to trigger a webhook" %}
+{% details "带有触发 webhook 按钮的通知的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -525,20 +525,20 @@ action: |
 
 {% enddetails %}
 
-### Action: send a notification to copy text to the clipboard
+### 动作：发送复制文本到剪贴板的通知
 
-This action sends a notification that allows you to copy a value to the clipboard. This is useful for sharing temporary information like guest Wi-Fi passwords or access codes.
+此动作发送一条允许您将值复制到剪贴板的通知。这对于共享临时信息（如访客 Wi-Fi 密码或访问码）非常有用。
 
-- **Action**: ntfy: Publish notification
-  - **Target**: ntfy topic
-  - **Title**: `Guest Wi-Fi Password`
-  - **Message**: `Here is the guest Wi-Fi password for today.`
-  - **Action buttons**:
-    - **Action type**: Copy to clipboard
-    - **Label**: `Copy Password`
-    - **Value**: `GuestPass1234!`
+- **动作**：ntfy: 发布通知
+  - **目标**：ntfy 主题
+  - **标题**：`Guest Wi-Fi Password`
+  - **消息**：`Here is the guest Wi-Fi password for today.`
+  - **操作按钮**：
+    - **动作类型**：复制到剪贴板
+    - **标签**：`Copy Password`
+    - **值**：`GuestPass1234!`
 
-{% details "YAML example for a notification with a copy to clipboard button" %}
+{% details "带有复制到剪贴板按钮的通知的 YAML 示例" %}
 
 {% example %}
 action: |
@@ -556,19 +556,19 @@ action: |
 
 {% enddetails %}
 
-### Action: send a notification to start sleep tracking
+### 动作：发送开始睡眠追踪的通知
 
-This action sends a notification that can trigger an Android broadcast intent to start sleep tracking in Sleep as Android.
+此动作发送一条可以触发 Android 广播 intent 的通知，以在 Sleep as Android 中开始睡眠追踪。
 
-- **Action**: ntfy: Publish notification
-  - **Target**: ntfy topic
-  - **Message**: `Time for bed?`
-  - **Action buttons**:
-    - **Action type**: Send Android broadcast
-    - **Label**: `Start sleep tracking`
-    - **Intent**: `com.urbandroid.sleep.START_SLEEP_TRACK`
+- **动作**：ntfy: 发布通知
+  - **目标**：ntfy 主题
+  - **消息**：`Time for bed?`
+  - **操作按钮**：
+    - **动作类型**：发送 Android 广播
+    - **标签**：`Start sleep tracking`
+    - **Intent**：`com.urbandroid.sleep.START_SLEEP_TRACK`
 
-{% details "YAML example for a notification with a button to trigger an Android broadcast" %}
+{% details "带有触发 Android 广播按钮的通知的 YAML 示例" %}
 
 {% example %}
 action: |

@@ -1,13 +1,13 @@
 ---
-description: Home Assistant Connect ZBT-1 provides hardware information for the hardware configuration page.
+description: Home Assistant Connect ZBT-1 为硬件配置页面提供硬件信息。
 ha_release: 2022.9
 ha_domain: homeassistant_sky_connect
 ---
 
-The **Home Assistant Connect ZBT-1** {% term integration %} provides hardware information for the hardware configuration page.
+**Home Assistant Connect ZBT-1** {% term integration %} 为硬件配置页面提供硬件信息。
 
-For documentation on the Home Assistant Connect ZBT-1, please visit the [documentation page](https://support.nabucasa.com/hc/categories/24734620813469).
+有关 Home Assistant Connect ZBT-1 的文档，请访问[文档页面](https://support.nabucasa.com/hc/categories/24734620813469)。
 
-## Configuration
+## 配置
 
-This integration is not user configurable.
+此集成（integration）不支持用户配置。

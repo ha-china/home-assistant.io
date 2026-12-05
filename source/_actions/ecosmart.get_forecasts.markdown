@@ -1,43 +1,43 @@
 ---
-title: "Get price forecast"
+title: "获取价格预测"
 action: ecosmart.get_forecasts
 domain: ecosmart
 response: required
-description: "Retrieves the wholesale price forecast for a New Zealand connection point from ecosmart."
+description: "从 ecosmart 获取新西兰某个接入点（connection point）的批发价格预测。"
 ---
 
-Use this action to retrieve the forecast wholesale price for the half hours ahead at one of your connection points. The forecast comes from the market's published price schedules, so how far ahead it reaches changes during the day, and it is a forecast, not a promise of the price you will pay.
+使用此动作可以获取你的某个接入点（connection point）未来半小时时段的批发价格预测。该预测来自市场公布的价格计划，因此其可预测的时间跨度在一天中会有所变化，而且它只是预测，并非对你实际支付价格的承诺。
 
-For example, you can use the result to start a heat pump or charge a battery in the cheapest forecast half hour.
+例如，你可以利用该结果，在预测价格最便宜的半小时启动热泵或为电池充电。
 
-The action asks the ecosmart API each time it runs, and each run counts against the same per-minute request allowance as the spot price sensor. Run it when you need a fresh forecast, for example every 30 minutes when the short schedule is republished, rather than every minute.
+此动作每次运行时都会请求 ecosmart API，且每次运行都会计入与现货价格传感器相同的每分钟请求限额。请在需要最新预测时运行它，例如在短期价格计划重新发布的每 30 分钟运行一次，而不是每分钟运行。
 
 {% include actions/ui_header.md %}
 
-To get the price forecast from an automation or a script:
+要在自动化或脚本中获取价格预测：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **ecosmart: Get price forecast**.
-6. Select the **Connection point** to forecast. Each connection point on your key is its own device, named after the ICP number on your bill.
-7. In the **Response variable** field, enter a name to store the forecast in, such as `forecast`. You'll use this name to read the forecast in later steps.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果你正在创建新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **ecosmart: Get price forecast**。
+6. 选择要预测的 **Connection point**。密钥上的每个接入点都是一个独立的设备，以你账单上的 ICP 编号命名。
+7. 在 **Response variable** 字段中，输入一个用于存储预测的名称，例如 `forecast`。你将在后续步骤中使用此名称来读取预测。
+8. 选择 **Save**。
 
-This action does not support targets. You choose the connection point in its own field instead of by area, entity, or label.
+此动作不支持目标。你需要在其专属字段中选择接入点，而不是通过区域、实体或标签来选择。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Connection point:
-  description: The connection point (ICP) to get the price forecast for. Each ICP on your key is its own device, named after the ICP number on your bill. Prices are set per grid exit point, so connection points that share one get the same forecast.
+  description: 要获取价格预测的接入点（ICP）。密钥上的每个 ICP 都是一个独立的设备，以你账单上的 ICP 编号命名。价格按电网退出点（grid exit point）设定，因此共享同一电网退出点的接入点会获得相同的预测。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `ecosmart.get_forecasts`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作写作 `ecosmart.get_forecasts`。请将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -47,32 +47,31 @@ action: |
   response_variable: forecast
 {% endexample %}
 
-This fetches the price forecast for that connection point. The easiest way to get the device ID is to pick the connection point in the UI editor and then switch to YAML.
+这会获取该接入点的价格预测。获取设备 ID 最简单的方法是在 UI 编辑器中选择接入点，然后切换到 YAML。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The ID of the connection point (ICP) device to get the price forecast
-    for.
+    要获取价格预测的接入点（ICP）设备的 ID。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains `forecasts`: a list of forecast half hours, earliest first. It is empty when no forecast is published for your grid exit point. How far ahead it reaches changes during the day and is usually far less than a week.
+响应包含 `forecasts`：一个预测半小时时段的列表，按时间从早到晚排序。当你的电网退出点没有发布预测时，该列表为空。其可预测的时间跨度在一天中会有所变化，通常远小于一周。
 
-Each forecast half hour includes the following fields:
+每个预测的半小时时段包含以下字段：
 
-- `start_time`: The start of the half hour, in UTC.
-- `price`: The forecast wholesale price in cents per kWh including GST, the same unit as the spot price sensor. It can be negative.
-- `price_excl_gst`: The same price excluding GST.
+- `start_time`：半小时时段的开始时间，采用 UTC。
+- `price`：预测批发价格，单位为每千瓦时美分（含 GST），与现货价格传感器使用相同的单位。该值可以为负数。
+- `price_excl_gst`：相同价格，但不含 GST。
 
-A shortened example of the response looks like this:
+响应的简化示例如下：
 
 ```yaml
 forecasts:

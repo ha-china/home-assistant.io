@@ -1,16 +1,14 @@
 ---
-description: Instructions on how to integrate EnergyZero within Home Assistant.
+description: 有关如何在 Home Assistant 中集成 EnergyZero 的说明。
 ha_release: 2023.2
 ha_domain: energyzero
 ---
 
-The **EnergyZero** {% term integration %} integrates the [EnergyZero](https://www.energyzero.nl/) API platform with Home Assistant.
+**EnergyZero** {% term integration %} 集成将 [EnergyZero](https://www.energyzero.nl/) API 平台与 Home Assistant 集成在一起。
 
-The integration makes it possible to retrieve the dynamic energy/gas prices
-from EnergyZero to gain insight into the price trend of the day and
-to adjust your consumption accordingly.
+该集成可以从 EnergyZero 获取动态电价/燃气价格，帮助您了解当天的价格走势，并据此调整您的用电量。
 
-Partners who are a reseller from EnergyZero:
+作为 EnergyZero 经销商的合作伙伴：
 
 - [ANWB Energie](https://www.anwb.nl/huis/energie/anwb-energie)
 - [Energie van Ons](https://www.energie.vanons.org)
@@ -25,83 +23,81 @@ Partners who are a reseller from EnergyZero:
 
 {% configuration_basic %}
 Electricity price interval:
-  description: "Select **Hourly** (the default) for electricity prices per hour or **Quarter-hourly** for prices per 15 minutes."
+  description: "电价按小时显示请选择 **Hourly**（默认），按 15 分钟显示请选择 **Quarter-hourly**。"
 {% endconfiguration_basic %}
 
-The selected interval applies to today's and tomorrow's market and all-in electricity prices and their sensors. Changing this option automatically reloads the integration. Gas prices and the polling interval are unaffected.
+所选的时间间隔适用于今天和明天的市场电价与全包电价及其传感器。更改此选项会自动重新加载集成。燃气价格和轮询间隔不受影响。
 
-The [Get energy prices action](/actions/energyzero.get_energy_prices/) has its own **Price type** and **Interval** options. It defaults to hourly market prices, regardless of the interval selected here.
+[Get energy prices 动作](/actions/energyzero.get_energy_prices/) 有自己的 **Price type** 和 **Interval** 选项。无论此处选择的时间间隔如何，它默认返回每小时的市场价格。
 
-## Use cases
+## 使用场景
 
-Use the [energy dashboard](/energy) to track costs with these sensors:
+使用[能源仪表盘](/energy)通过这些传感器跟踪费用：
 
-- **Current all-in price**: Electricity costs based on EnergyZero's all-in prices
-- **Current market price**: Only the market component of your electricity costs
-- **Current hour**: Gas costs based on the gas market price
+- **Current all-in price**：基于 EnergyZero 全包价格的电费
+- **Current market price**：仅电费中的市场成分
+- **Current hour**：基于燃气市场价格的燃气费用
 
-To show prices in a dashboard chart, use one of the actions with a [template sensor](#prices-sensor-with-response-data).
+要在仪表盘图表中显示价格，请使用带有[模板传感器](#prices-sensor-with-response-data)的动作之一。
 
-## Data updates
+## 数据更新
 
-The integration will poll the EnergyZero API every 10 minutes to update the data in Home Assistant.
+该集成每 10 分钟轮询一次 EnergyZero API，以更新 Home Assistant 中的数据。
 
-## Known limitations
+## 已知限制
 
-Market prices include VAT but exclude energy tax and purchase costs. Gas sensors provide market prices only.
+市场价格包含增值税（VAT），但不包含能源税和采购成本。燃气传感器仅提供市场价格。
 
-The all-in electricity sensors use EnergyZero's rates. If your contract uses different rates, you can calculate your own price with a [template sensor](#all-in-price-sensor). There is no option to configure contract rates in the integration.
+全包电价传感器使用 EnergyZero 的费率。如果您的合同使用不同的费率，可以使用[模板传感器](#all-in-price-sensor)自行计算价格。集成中没有配置合同费率的选项。
 
-## Sensors
+## 传感器
 
-The EnergyZero integration creates several sensor entities for both gas and electricity prices.
+EnergyZero 集成为燃气和电价创建多个传感器实体。
 
-### Electricity market price
+### 电力市场价格
 
-Every day around **14:00 UTC time**, the new electricity prices are published for the following day.
+每天 **UTC 时间 14:00** 左右，会发布次日的电力价格。
 
-The market electricity sensors provide:
+市场电价传感器提供：
 
-- **Current market price** and **Next market price**
-- **Average market price** for the day
-- **Minimum market price** for the day
-- **Maximum market price** for the day
+- **Current market price** 和 **Next market price**
+- 当天的 **Average market price**
+- 当天的 **Minimum market price**
+- 当天的 **Maximum market price**
 - **Highest market price time**
 - **Lowest market price time**
 - **Market percentage of maximum**
 - **Market periods priced equal or lower**
 
-The **Current market price** sensor shows the price for the current electricity price period. The **Next market price** sensor shows the price one hour or 15 minutes ahead, depending on the selected **Electricity price interval**.
+**Current market price** 传感器显示当前电价时段的价格。**Next market price** 传感器显示一小时或 15 分钟后的价格，具体取决于所选的 **Electricity price interval**。
 
-The **Market periods priced equal or lower** sensor counts today's price periods priced at or below the current market price. It reports a count without units.
+**Market periods priced equal or lower** 传感器统计今天价格低于或等于当前市场价格的价格时段数量。它报告一个无单位的计数。
 
-Existing market sensors keep their entity IDs, so your automations and templates continue to work with the renamed sensors.
+现有的市场传感器保留其实体 ID，因此您的自动化和模板在传感器重命名后仍可继续使用。
 
-### All-in electricity price
+### 全包电价
 
-The integration also provides five sensors for the all-in electricity prices from EnergyZero, including VAT:
+该集成还提供五个传感器，用于显示 EnergyZero 包含增值税的全包电价：
 
 - **Current all-in price**
 - **Next all-in price**
-- **Average all-in price** for the day
-- **Minimum all-in price** for the day
-- **Maximum all-in price** for the day
+- 当天的 **Average all-in price**
+- 当天的 **Minimum all-in price**
+- 当天的 **Maximum all-in price**
 
-The current and next prices follow the same interval as the market sensors. Both sets of sensors appear on the **Electricity price** device.
+当前和下一个价格与市场传感器遵循相同的时间间隔。这两组传感器都显示在 **Electricity price** 设备上。
 
-### Gas market price
+### 燃气市场价格
 
-For the dynamic gas prices, only entities are created that display the
-`current` and `next hour` price because the price is always fixed for
-24 hours; new prices are published every morning at **05:00 UTC time**.
+对于动态燃气价格，由于价格在 24 小时内始终固定，因此仅创建显示 `current` 和 `next hour` 价格的实体；新价格每天早上 **UTC 时间 05:00** 发布。
 
 {% include integrations/actions.md %}
 
-## Examples
+## 示例
 
-### Automation: Run an action when the electricity price is low
+### 自动化：当电价较低时运行动作
 
-This example runs an action when the current electricity price drops below €0.10/kWh.
+此示例在当前电价低于 €0.10/kWh 时运行动作。
 
 ```yaml
 alias: "EnergyZero low electricity price"
@@ -117,9 +113,9 @@ actions:
       message: "The current electricity price is below €0.10/kWh."
 ```
 
-### Automation: Run an action at the lowest price time
+### 自动化：在最低价格时刻运行动作
 
-This example runs an action when the lowest electricity price time for today is reached.
+此示例在到达今天的最低电价时刻时运行动作。
 
 ```yaml
 alias: "EnergyZero lowest electricity price time"
@@ -134,17 +130,17 @@ actions:
       message: "The lowest electricity price time for today has started."
 ```
 
-## Templates
+## 模板
 
-You can optionally create template sensors to display the prices in a chart or to calculate an electricity price using your own contract rates.
+您可以选择创建模板传感器，以便在图表中显示价格，或使用自己的合同费率计算电价。
 
-### Prices sensor with response data
+### 带响应数据的价格传感器
 
-To use the response data from the actions, you can create a template sensor that updates every hour.
+要使用动作的响应数据，您可以创建一个每小时更新的模板传感器。
 
-The `energyzero.get_energy_prices` action returns one entry per hourly electricity price period. The `energyzero.get_gas_prices` action returns one entry for each 24-hour gas price period.
+`energyzero.get_energy_prices` 动作为每个小时的电价时段返回一个条目。`energyzero.get_gas_prices` 动作为每个 24 小时的燃气价格时段返回一个条目。
 
-Each price entry contains `price`, `timestamp`, `start`, and `end`. `start` is inclusive and `end` is exclusive. For backwards compatibility, `timestamp` is equal to `start`.
+每个价格条目包含 `price`、`timestamp`、`start` 和 `end`。`start` 为包含边界，`end` 为不包含边界。为了向后兼容，`timestamp` 等于 `start`。
 
 ```yaml
 template:
@@ -165,15 +161,15 @@ template:
           prices: '{{ prices }}'
 ```
 
-### All-in price sensor
+### 全包价格传感器
 
-For EnergyZero's all-in price, use **Current all-in price** directly. If your contract uses different rates, this optional template adds your energy tax and purchase costs to **Current market price**.
+对于 EnergyZero 的全包价格，请直接使用 **Current all-in price**。如果您的合同使用不同的费率，此可选模板会将您的能源税和采购成本加到 **Current market price** 上。
 
-Before using the template:
+使用模板之前：
 
-- Replace both `PUT_HERE_THE_PRICE` values with your rates per kWh, including VAT.
-- Use your **Current market price** entity ID as the base to avoid adding costs twice.
-- Choose a `unique_id` that is not already used by another template sensor.
+- 将两个 `PUT_HERE_THE_PRICE` 值替换为您每千瓦时的费率（含增值税）。
+- 使用您的 **Current market price** 实体 ID 作为基础，以避免重复添加成本。
+- 选择一个尚未被其他模板传感器使用的 `unique_id`。
 
 ```yaml
 template:
@@ -190,8 +186,8 @@ template:
           {{ (current_price + energy_tax + purch_costs) | round(2) }}
 ```
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal steps. If you also use the template sensors, you need to remove them manually.
+此集成遵循标准的集成移除步骤。如果您还使用了模板传感器，则需要手动删除它们。
 
 {% include integrations/remove_device_service.md %}

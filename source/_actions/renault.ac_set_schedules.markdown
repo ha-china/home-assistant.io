@@ -1,41 +1,41 @@
 ---
-title: "Update A/C schedule"
+title: "更新空调时间表"
 action: renault.ac_set_schedules
 domain: renault
-description: "Updates the air conditioning schedules of a Renault vehicle."
+description: "更新 Renault 车辆的空调时间表。"
 related_actions:
   - renault.ac_start
   - renault.ac_cancel
 ---
 
-Use this action to update the air conditioning schedules of a Renault vehicle, so the cabin is ready at the times you choose. You can update one or more schedules in a single call.
+使用此动作更新 Renault 车辆的空调时间表，让车内在您选择的时间达到适宜温度。您可以在一次调用中更新一个或多个时间表。
 
-Air conditioning control may require an active subscription, such as the *Pack EV Remote Control*, and is not available on all vehicles.
+空调控制可能需要有效的订阅，例如 *Pack EV Remote Control*，并且并非所有车辆都支持。
 
 {% include actions/ui_header.md %}
 
-To update the air conditioning schedules from an automation or a script:
+要从自动化或脚本中更新空调时间表：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for the action **Renault: Update A/C schedule** and select it.
-6. Select the vehicle in the **Vehicle** field and enter the **Schedules**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当…时** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 搜索动作 **Renault: Update A/C schedule** 并选择它。
+6. 在 **车辆** 字段中选择车辆，并输入 **时间表**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Vehicle:
-  description: The Renault vehicle to send the command to.
+  description: 要向其发送命令的 Renault 车辆。
 Schedules:
-  description: One or more schedules to set. See [Good to know](#good-to-know) for the structure.
+  description: 要设置的一个或多个时间表。结构请参见[须知](#good-to-know)。
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `renault.ac_set_schedules`. A basic example looks like this:
+在 YAML 中，此动作引用为 `renault.ac_set_schedules`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,28 +49,28 @@ action: |
           readyAtTime: "T12:00Z"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 vehicle:
-  description: The ID of the Renault vehicle to send the command to.
+  description: 要向其发送命令的 Renault 车辆 ID。
   required: true
   type: string
 schedules:
-  description: One or more schedules to set. See [Good to know](#good-to-know) for the structure.
+  description: 要设置的一个或多个时间表。结构请参见[须知](#good-to-know)。
   required: true
   type: list
 {% endoptions_yaml %}
 
-This action does not support targets. Select the vehicle through the **Vehicle** field.
+此动作不支持目标。请通过 **车辆** 字段选择车辆。
 
-## Good to know
+## 须知
 
-The `schedules` option takes one or more schedules, which are all set in the same call. Each schedule is a mapping with the following keys:
+`schedules` 选项接受一个或多个时间表，它们会在同一次调用中全部设置。每个时间表是一个包含以下键的映射：
 
-- `id`: Required. The schedule number, from 1 to 5, depending on the vehicle.
-- `activated`: Optional. Whether the schedule is active. If you leave it out, the current setting is kept.
-- `monday` to `sunday`: Optional. The schedule for each day. If you leave a day out, its current setting is kept. If you set a day to an empty value, its setting is cleared. When you set a day, it must contain a `readyAtTime` key in UTC, in the `THH:MMZ` format.
+- `id`：必填。时间表编号，根据车辆不同，范围为 1 到 5。
+- `activated`：可选。该时间表是否启用。如果省略，则保留当前设置。
+- `monday` 到 `sunday`：可选。每天的时间表。如果省略某一天，则保留其当前设置。如果将某一天设置为空值，则清除其设置。设置某一天时，必须包含一个 UTC 时间的 `readyAtTime` 键，格式为 `THH:MMZ`。
 
 ```yaml
 - id: 1

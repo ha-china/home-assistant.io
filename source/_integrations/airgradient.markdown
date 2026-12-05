@@ -1,136 +1,133 @@
 ---
-description: Instructions on how to set up AirGradient devices in Home Assistant.
+description: 在 Home Assistant 中设置 AirGradient 设备的说明。
 ha_release: 2024.6
 ha_domain: airgradient
 works_with:
   - local
 ---
 
-The **AirGradient** {% term integration %} will fetch data from your [AirGradient devices](https://www.airgradient.com/).
-AirGradient creates indoor, outdoor, and portable air quality monitors that enable you to know if the air quality is healthy or not. They measure metrics such as PM2.5, CO2, TVOCs, and NOx. Both the software and hardware are open-source, allowing you to customize or extend the device functionality.
+**AirGradient** {% term integration %} 将从您的 [AirGradient 设备](https://www.airgradient.com/)获取数据。
+AirGradient 打造室内、室外和便携式空气质量监测仪，让您了解空气质量是否健康。它们测量 PM2.5、CO2、TVOC 和 NOx 等指标。软件和硬件均为开源，允许您自定义或扩展设备功能。
 
-## Use cases
+## 使用场景
 
-- Monitor indoor and outdoor air quality.
-- Warn to open windows when CO2 levels are too high.
-- Control ventilation systems based on air quality.
+- 监测室内和室外空气质量。
+- 当 CO2 水平过高时提醒开窗。
+- 根据空气质量控制通风系统。
 
-## Works with Home Assistant certified devices
+## 适用于 Home Assistant 认证设备
 
 {% include integrations/device_list.html brand="airgradient" %}
 
 {% important %}
-Devices using the legacy local API require [firmware](https://www.airgradient.com/documentation/firmwares) version 3.1.1 or later to be set up or discovered by Home Assistant. This minimum version does not apply to the portable monitor, AirGradient Go.
+使用旧版本地 API 的设备需要 [固件](https://www.airgradient.com/documentation/firmwares) 版本 3.1.1 或更高版本才能被 Home Assistant 设置或发现。此最低版本要求不适用于便携式监测仪 AirGradient Go。
 {% endimportant %}
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Host:
-  description: "The IP address or hostname for your AirGradient device."
+  description: "AirGradient 设备的 IP 地址或主机名。"
 {% endconfiguration_basic %}
 
-## Supported functionality
+## 支持的功能
 
-The following entities are available depending on your device model and the features it supports.
+根据您的设备型号及其支持的功能，可以使用以下实体。
 
-### Available sensors
+### 可用传感器
 
-The integration will fetch data from each device. The following sensors are supported:
+集成将从每台设备获取数据。支持以下传感器：
 
-- Carbon dioxide
-- Humidity
-- Nitrogen index
-- PM0.3 count
-- PM1 density
-- PM2.5 density
-- PM10 density
-- Raw nitrogen
-- Raw total volatile organic compounds
-- Raw PM2.5
-- Signal strength
-- Temperature
-- Total volatile organic compounds index
-- Battery percentage
-- Battery voltage ([disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity))
-- Input voltage (disabled by default)
-- PM0.5 particle count (disabled by default)
-- PM1 particle count (disabled by default)
-- PM2.5 particle count (disabled by default)
-- PM5 particle count (disabled by default)
-- PM10 particle count (disabled by default)
+- 二氧化碳
+- 湿度
+- 氮氧化物指数
+- PM0.3 计数
+- PM1 密度
+- PM2.5 密度
+- PM10 密度
+- 原始氮氧化物
+- 原始总挥发性有机化合物
+- 原始 PM2.5
+- 信号强度
+- 温度
+- 总挥发性有机化合物指数
+- 电池电量百分比
+- 电池电压（[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)）
+- 输入电压（默认禁用）
+- PM0.5 颗粒物计数（默认禁用）
+- PM1 颗粒物计数（默认禁用）
+- PM2.5 颗粒物计数（默认禁用）
+- PM5 颗粒物计数（默认禁用）
+- PM10 颗粒物计数（默认禁用）
 
-Input voltage measures the charging input voltage; it does not indicate whether the battery is charging.
+输入电压测量的是充电输入电压；它并不表示电池是否正在充电。
 
-Several configuration entities are available as sensors to use in automations when you control the device via the AirGradient dashboard instead of locally:
+当您通过 AirGradient 仪表盘而非本地方式控制设备时，有几个配置实体可作为传感器用于自动化：
 
-- CO2 automatic baseline calibration days
-- NOx learning offset
-- Total volatile organic compounds learning offset
-- Data used for the LED bar
-- LED bar brightness
-- Display temperature unit
-- Display PM standard
-- Display brightness
+- CO2 自动基线校准天数
+- NOx 学习偏移量
+- 总挥发性有机化合物学习偏移量
+- LED 灯条使用的数据
+- LED 灯条亮度
+- 显示温度单位
+- 显示 PM 标准
+- 显示亮度
 
-### Available configuration entities
+### 可用配置实体
 
-The integration provides a few configuration entities to customize the device experience.
-Set **Configuration source** to **Local** to access the supported settings and calibration or test buttons. The configuration source selector itself remains available when the source is set to **Cloud**.
-The following entities are supported:
+集成提供了一些配置实体，用于自定义设备体验。
+将**配置来源**设置为**本地**即可访问支持的设置以及校准或测试按钮。当来源设置为**云端**时，配置来源选择器本身仍然可用。
+支持以下实体：
 
-- Display temperature unit
-- Display brightness
-- LED bar brightness
-- Requesting CO2 calibration
-- Requesting LED bar test
-- Toggling sharing metrics with AirGradient
-- Configuration source
-- Data used for the LED bar
-- Display PM standard
-- Altitude unit
-- Measurement interval
-- CO2 automatic baseline calibration days
-- NOx learning offset
-- Total volatile organic compounds learning offset
-- GPS mode
-- Front LED brightness
-- Back LED brightness
-- Touch LED intensity
-- Buzzer
-- Cloud connection
+- 显示温度单位
+- 显示亮度
+- LED 灯条亮度
+- 请求 CO2 校准
+- 请求 LED 灯条测试
+- 切换是否与 AirGradient 共享数据
+- 配置来源
+- LED 灯条使用的数据
+- 显示 PM 标准
+- 海拔单位
+- 测量间隔
+- CO2 自动基线校准天数
+- NOx 学习偏移量
+- 总挥发性有机化合物学习偏移量
+- GPS 模式
+- 前置 LED 亮度
+- 后置 LED 亮度
+- 触摸 LED 强度
+- 蜂鸣器
+- 云端连接
 
-On devices with a **Cloud connection** setting, turning it off disables cloud communication while keeping the local connection to Home Assistant available.
+在具有**云端连接**设置的设备上，将其关闭会禁用云端通信，同时保持与 Home Assistant 的本地连接可用。
 
-### Updates
+### 更新
 
-The AirGradient integration provides an update entity that checks for firmware updates for your AirGradient device.
-To install the update, the device needs to be rebooted.
+AirGradient 集成提供一个更新实体，用于检查 AirGradient 设备的固件更新。
+要安装更新，需要重启设备。
 
-## Data updates
+## 数据更新
 
-This integration uses local {% term polling %}, meaning it checks for changes to all entities by regularly communicating with the AirGradient device.
+此集成使用本地 {% term polling %}，即通过与 AirGradient 设备定期通信来检查所有实体的变化。
 
-The **Measurement interval** setting controls how often the device takes measurements (1 to 3600 seconds). Home Assistant continues to retrieve the latest measurements every minute, regardless of this setting.
+**测量间隔**设置控制设备进行测量的频率（1 到 3600 秒）。无论此设置如何，Home Assistant 仍会每分钟获取最新测量数据。
 
-The integration will retrieve data from the device every minute.
+集成将每分钟从设备获取一次数据。
 
-The integration checks for firmware updates every hour.
+集成每小时检查一次固件更新。
 
-## Actions
+## 动作
 
-This integration does not provide additional actions. All actions available
-for this integration are provided by their respective entities.
+此集成不提供额外的动作。此集成可用的所有动作均由其各自的实体提供。
 
-## Examples
+## 示例
 
-The following examples show how to use the AirGradient integration in Home
-Assistant automations. These examples are just a starting point, and you can
-use them as inspiration to create your own automations.
+以下示例展示了如何在 Home Assistant 自动化中使用 AirGradient 集成。这些示例仅作为起点，您可以以此为灵感创建自己的自动化。
 
-### Notify when the CO2 level is too high
+### CO2 水平过高时通知
 
-The following example sends a notification to your mobile device when the CO2 level exceeds 1000 ppm.
+以下示例在 CO2 水平超过 1000 ppm 时向您的移动设备发送通知。
 
 
 ```yaml
@@ -153,20 +150,20 @@ automation:
 ```
 
 
-## Known limitations
+## 已知限制
 
-The AirGradient integration currently has the following limitations:
-- The update entity is not able to install updates automatically. You will need to reboot the device manually after installing the update.
+AirGradient 集成目前有以下限制：
+- 更新实体无法自动安装更新。安装更新后，您需要手动重启设备。
 
-## Troubleshooting
+## 故障排除
 
-If you're experiencing issues with your AirGradient integration, try these general troubleshooting steps:
+如果您在使用 AirGradient 集成时遇到问题，请尝试以下常规故障排除步骤：
 
-1. Make sure your AirGradient is powered on and properly connected to your home network.
-2. If the integration shows as unavailable, try restarting both your AirGradient and Home Assistant.
+1. 确保您的 AirGradient 已通电并正确连接到家庭网络。
+2. 如果集成显示为不可用，请尝试同时重启您的 AirGradient 和 Home Assistant。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal, no extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}

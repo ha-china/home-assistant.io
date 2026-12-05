@@ -1,44 +1,44 @@
 ---
-title: "Pause watering"
+title: "暂停浇水"
 action: rachio.pause_watering
 domain: rachio
-description: "Pauses any currently running zones or schedules."
+description: "暂停当前正在运行的分区或计划。"
 related_actions:
   - rachio.resume_watering
   - rachio.stop_watering
   - rachio.start_watering
 ---
 
-Use this action to pause any currently running zones or schedules. This action is not available if only a Generation 1 controller is on the account, as those controllers do not support pause or resume.
+使用此动作暂停当前正在运行的分区或计划。如果账户中只有 Generation 1 控制器，则此动作不可用，因为那些控制器不支持暂停或恢复。
 
 {% include actions/ui_header.md %}
 
-To pause watering from an automation or a script:
+要从自动化或脚本中暂停浇水：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Rachio: Pause watering**.
-6. Optionally, enter the **Devices** to pause and the **Duration**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Rachio: Pause watering**。
+6. 可选：输入要暂停的 **Devices** 和 **Duration**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Devices:
-  description: Name of the controller to pause. Defaults to all controllers on the account when left empty.
+  description: 要暂停的控制器的名称。留空时默认为账户中的所有控制器。
   required: false
 Duration:
-  description: How long to pause, in minutes. Must be between 1 and 60. Defaults to 60 minutes.
+  description: 暂停时长，以分钟为单位。必须在 1 到 60 之间。默认为 60 分钟。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `rachio.pause_watering`. A basic example looks like this:
+在 YAML 中，此动作写作 `rachio.pause_watering`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -48,21 +48,20 @@ action: |
     duration: 30
 {% endexample %}
 
-This pauses the Main House controller for 30 minutes.
+这会将 Main House 控制器暂停 30 分钟。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 devices:
   description: >
-    Name of the controller to pause. Defaults to all controllers on the account
-    when left empty.
+    要暂停的控制器的名称。留空时默认为账户中的所有控制器。
   required: false
   type: string
 duration:
   description: >
-    How long to pause, in minutes. Must be between 1 and 60. Defaults to 60
-    minutes.
+    暂停时长，以分钟为单位。必须在 1 到 60 之间。默认为 60
+    分钟。
   required: false
   type: integer
   default: 60

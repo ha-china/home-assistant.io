@@ -1,36 +1,36 @@
 ---
-title: "Set auto-off"
+title: "设置自动关闭"
 action: switcher_kis.set_auto_off
 domain: switcher_kis
-description: "Sets the auto-off time for a Switcher power device."
+description: "设置 Switcher 电力设备的自动关闭时间。"
 ---
 
-Use this action to set the auto-off time for a Switcher power device. Once the auto-off time is reached, the device turns itself off.
+使用此动作设置 Switcher 电力设备的自动关闭时间。一旦达到自动关闭时间，设备就会自行关闭。
 
 {% include actions/ui_header.md %}
 
-To set the auto-off time from an automation or a script:
+要从自动化或脚本设置自动关闭时间：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Switcher: Set auto-off**.
-6. Select what you want to control. Under **By target** (see [Targets](#targets)), select your Switcher device.
-7. Enter the **Auto-off** time.
-8. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果要设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他对象调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **Switcher: Set auto-off**。
+6. 选择你要控制的对象。在 **按目标** 下（参见[目标](#targets)），选择你的 Switcher 设备。
+7. 输入 **自动关闭** 时间。
+8. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Auto-off:
-  description: The auto-off time as a period of hours and minutes, for example, 02:30 for two and a half hours.
+  description: 自动关闭时间，以小时和分钟表示的时长，例如 02:30 表示两个半小时。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `switcher_kis.set_auto_off`. A basic example looks like this:
+在 YAML 中，将此动作称为 `switcher_kis.set_auto_off`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -41,15 +41,15 @@ action: |
     auto_off: "02:30"
 {% endexample %}
 
-This sets the device to turn itself off after two hours and 30 minutes.
+这会将设备设置为在两小时 30 分钟后自行关闭。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 auto_off:
   description: >
-    The auto-off time as a period of hours and minutes, for example, "02:30"
-    for two and a half hours.
+    自动关闭时间，以小时和分钟表示的时长，例如 "02:30"
+    表示两个半小时。
   required: true
   type: string
 {% endoptions_yaml %}

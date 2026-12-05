@@ -1,34 +1,34 @@
 ---
-title: "Restore"
+title: "恢复"
 action: monoprice.restore
 domain: monoprice
-description: "Restores one or more Monoprice amplifier zones to a previously saved state."
+description: "将一个或多个 Monoprice 功放区域恢复到之前保存的状态。"
 related_actions:
   - monoprice.snapshot
 ---
-Use this action to return one or more zones on your Monoprice 6-Zone Amplifier to a state you saved earlier with the [Snapshot](/actions/monoprice.snapshot/) action. It is most useful after playing a doorbell or notification sound, so each zone goes back to whatever it was doing before.
+使用此动作将 Monoprice 6 区域功放上的一个或多个区域恢复到您之前通过[快照（Snapshot）](/actions/monoprice.snapshot/)动作保存的状态。它在播放门铃或通知声音后最为有用，这样每个区域都能回到之前正在做的事情。
 
-Restoring brings back the power status, mute status, volume level, and selected source for each targeted zone.
+恢复操作会还原每个目标区域的电源状态、静音状态、音量级别以及所选音源。
 
 {% include actions/ui_header.md %}
 
-To restore a snapshot from an automation or a script:
+要从自动化或脚本中恢复快照：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what you want to control. Under **By target** (see [Targets](#targets)), select the zones you want to restore.
-6. From the actions shown for that target, under **Monoprice 6-Zone Amplifier**, select **Restore**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您想要控制的对象。在 **By target** 下（参见[目标（Targets）](#targets)），选择您想要恢复的区域。
+6. 在该目标显示的动作中，在 **Monoprice 6-Zone Amplifier** 下，选择 **Restore**。
+7. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no additional options beyond the target.
+除了目标之外，此动作没有其他附加选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `monoprice.restore`. A basic example looks like this:
+在 YAML 中，此动作写作 `monoprice.restore`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,32 +37,32 @@ action: |
     entity_id: media_player.living_room
 {% endexample %}
 
-This restores `media_player.living_room` to its saved state.
+这会将 `media_player.living_room` 恢复到其保存的状态。
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no additional YAML options beyond the target.
+除了目标之外，此动作没有其他附加 YAML 选项。
 
 {% include actions/targets.md domain="media_player" %}
 
-- This action only works on zones that have a snapshot saved with the [Snapshot](/actions/monoprice.snapshot/) action.
-- Restoring brings back the power status, mute status, volume level, and source for each targeted zone.
-- Editing the sources from the integration options removes any snapshot you saved, so there is nothing left to restore.
+- 此动作仅适用于已通过[快照（Snapshot）](/actions/monoprice.snapshot/)动作保存了快照的区域。
+- 恢复操作会还原每个目标区域的电源状态、静音状态、音量级别以及音源。
+- 从集成选项中编辑音源会删除您保存的所有快照，因此将没有任何内容可供恢复。
 
 {% include actions/try_it.md %}
 
 {% include actions/more_examples.md %}
 
-### Automation: play a doorbell sound and resume playback
+### 自动化：播放门铃声音并恢复播放
 
-Save the state of a zone, play a notification sound, and then restore the zone afterward.
+保存某个区域的状态，播放通知声音，然后恢复该区域。
 
-- **Trigger**: State changed: Doorbell button is pressed
-- **Action**: Monoprice 6-Zone Amplifier: Snapshot
-  - **Target**: Living room
-- **Action**: Play the doorbell sound
-- **Action**: Monoprice 6-Zone Amplifier: Restore
-  - **Target**: Living room
+- **触发器**：状态改变：门铃按钮被按下
+- **动作**：Monoprice 6-Zone Amplifier: Snapshot
+  - **目标**：客厅
+- **动作**：播放门铃声音
+- **动作**：Monoprice 6-Zone Amplifier: Restore
+  - **目标**：客厅
 
 {% details "YAML example for doorbell announcement on the living room speakers" %}
 

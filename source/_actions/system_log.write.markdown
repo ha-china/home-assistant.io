@@ -1,45 +1,45 @@
 ---
-title: "Write to system log"
+title: "写入系统日志"
 action: system_log.write
 domain: system_log
-description: "Writes a custom entry to the Home Assistant system log."
+description: "向 Home Assistant 系统日志写入自定义条目。"
 related_actions:
   - system_log.clear
 ---
 
-The **System Log: Write to system log** action adds your own entry to the system log. This is handy for debugging automations: you can record that a certain step ran, or log a message at a chosen severity so it stands out in your logs.
+**系统日志：写入系统日志** 动作会向系统日志添加你自己的条目。这对于调试自动化非常方便：你可以记录某个步骤已经运行，或者以选定的严重级别记录一条消息，让它在日志中更加醒目。
 
 {% include actions/ui_header.md %}
 
-To write to the system log from an automation or a script:
+要从自动化或脚本写入系统日志：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **System Log: Write to system log**.
-6. Enter the **Message**, and optionally a **Level** and a **Logger**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择 **创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在 **当** 部分添加触发器。脚本不需要触发器。它们会在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 在搜索框中搜索并选择 **系统日志：写入系统日志**。
+6. 输入 **消息**，并可选填写 **级别** 和 **记录器**。
+7. 选择 **保存**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在 UI 中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Message:
-  description: The message to write to the log.
+  description: 要写入日志的消息。
   required: true
 Level:
-  description: The severity to log the message at. One of debug, info, warning, error, or critical. Defaults to error.
+  description: 记录消息时使用的严重级别。可为 debug、info、warning、error 或 critical 之一。默认为 error。
   required: false
 Logger:
-  description: The logger name to write the message under. Defaults to homeassistant.components.system_log.external.
+  description: 用于写入消息的记录器名称。默认为 homeassistant.components.system_log.external。
   required: false
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_log.write`. A basic example looks like this:
+在 YAML 中，将此动作称为 `system_log.write`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -49,26 +49,26 @@ action: |
     level: error
 {% endexample %}
 
-This writes the message `Something went wrong` to the log at the error level.
+这会将消息 `Something went wrong` 以 error 级别写入日志。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 message:
   description: >
-    The message to write to the log.
+    要写入日志的消息。
   required: true
   type: string
 level:
   description: >
-    The severity to log the message at. One of debug, info, warning,
-    error, or critical.
+    记录消息时使用的严重级别。可为 debug、info、warning、
+    error 或 critical 之一。
   required: false
   type: string
   default: error
 logger:
   description: >
-    The logger name to write the message under.
+    用于写入消息的记录器名称。
   required: false
   type: string
   default: homeassistant.components.system_log.external

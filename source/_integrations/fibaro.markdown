@@ -1,32 +1,32 @@
 ---
-description: Instructions on how to set up Fibaro Home Center and Yubii Home within Home Assistant.
+description: 在 Home Assistant 中设置 Fibaro Home Center 和 Yubii Home 的说明。
 ha_release: 0.83
 ha_domain: fibaro
 ---
 
-The **Fibaro** {% term integration %} allows you to connect Home Assistant to Fibaro Home Center, Nice Yubii Home, or a Zooz Z-Box Hub, enabling control and monitoring of connected devices and scene execution. Home Assistant uses a local connection to the hub.
+**Fibaro** {% term integration %} 允许您将 Home Assistant 连接到 Fibaro Home Center、Nice Yubii Home 或 Zooz Z-Box Hub，从而实现对已连接设备的控制和监控，以及场景的执行。Home Assistant 使用本地连接连接到集线器。
 
-## Supported hub models
+## 支持的集线器型号
 
-Fibaro Home Center 2, Home Center Lite, Home Center 3, Home Center 3 Lite, Nice Yubii Home, Yubii Home Pro, and Zooz Z-Box Hub.
+Fibaro Home Center 2、Home Center Lite、Home Center 3、Home Center 3 Lite、Nice Yubii Home、Yubii Home Pro 和 Zooz Z-Box Hub。
 
-## Features
+## 功能
 
-1. Control devices connected to the hub and synchronize the state of the devices (see platforms for supported devices and capabilities).
-2. Entities are automatically added when configuring the Fibaro integration and upon restart of Home Assistant when changed in the Fibaro hub.
-3. Support for multiple hubs.
-4. Activate scenes defined in the Fibaro hub.
-5. Use event entities to trigger your Home Assistant automations based on a button press event on a device.
+1. 控制连接到集线器的设备并同步设备的状态（支持哪些设备及其功能请参见各平台）。
+2. 在配置 Fibaro 集成时会自动添加实体（entity），当 Fibaro 集线器中的设备发生变化后，Home Assistant 重启时也会自动添加。
+3. 支持多个集线器。
+4. 可以激活在 Fibaro 集线器中定义的场景。
+5. 使用事件实体，基于设备上的按钮按下事件来触发您的 Home Assistant 自动化（automation）。
 
 {% include integrations/config_flow.md %} 
 
 {% tip %}
 
-It is recommended to assign a static IP address to your Fibaro controller. This ensures that it won't change its IP address, so you won't have to change the `url` if the controller reboots and comes up with a different IP address. See your router's manual for details on how to set this up. If you need the MAC address of your Fibaro, check the label on the bottom.
+建议为您的 Fibaro 控制器分配一个静态 IP 地址。这样可以确保其 IP 地址不会改变，因此即使控制器重启后使用了不同的 IP 地址，您也无需更改 `url`。有关如何设置的详细信息，请参阅路由器的说明书。如果您需要 Fibaro 的 MAC 地址，请查看设备底部的标签。
 
 {% endtip %}
 
-## Supported platforms
+## 支持的平台
 
 - Binary sensor
 - Climate
@@ -38,11 +38,11 @@ It is recommended to assign a static IP address to your Fibaro controller. This 
 - Sensor
 - Switch
 
-## Troubleshooting
+## 故障排除
 
-### Enable events on Z-Wave devices
+### 在 Z-Wave 设备上启用事件
 
-The event platform uses the central scene events sent by Z-Wave devices.
-This works out of the box for switch devices.
+事件平台使用 Z-Wave 设备发送的中央场景事件。
+对于开关设备，这可以开箱即用。
 
-For relay devices with switches or inputs to connect a switch, you often need to change the Z-Wave parameter 'Scenes sent' because the events are usually disabled by default.
+对于带有用于连接开关的开关或输入端的继电器设备，您通常需要更改 Z-Wave 参数“Scenes sent”，因为这些事件默认通常是禁用的。

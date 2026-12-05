@@ -1,33 +1,33 @@
 ---
-title: "Get 15-minute forecast"
+title: "获取 15 分钟预报"
 action: foreca.get_15_minute_forecast
 domain: foreca
 response: required
-description: "Retrieves the Foreca forecast in 15-minute steps for the next three hours."
+description: "以 15 分钟为步长获取未来三小时的 Foreca 预报。"
 ---
 
-Use this action to get a detailed forecast for the next three hours in 15-minute steps, for example to time a run or a bike ride between showers, or to warn about snow starting in the next hour. Home Assistant forecasts go no finer than hourly, so this action returns the 15-minute forecast as [response data](/docs/automation/action/#action-response-data).
+使用此动作以 15 分钟为步长获取未来三小时的详细预报，例如用于在阵雨之间安排跑步或骑行的时间，或在未来一小时内开始下雪时发出提醒。Home Assistant 的预报最细只到每小时，因此此动作以[响应数据](/docs/automation/action/#action-response-data)的形式返回 15 分钟预报。
 
 {% include actions/ui_header.md %}
 
-To get a 15-minute forecast from an automation or a script:
+要从自动化或脚本中获取 15 分钟预报：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Select what data you want to read. Under **By target** (see [Targets](#targets)), pick the Foreca weather entity of the location you want the forecast for. You can also select an area, a device, or a label.
-6. From the actions shown for that target, select **Get 15-minute forecast**.
-7. In the **Response variable** field, enter a name to store the data in, such as `nowcast`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 选择您要读取的数据。在 **By target** 下（参见[目标](#targets)），选择您想要预报的位置所对应的 Foreca 天气实体。您也可以选择一个区域、设备或标签。
+6. 在该目标显示的动作中，选择 **Get 15-minute forecast**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `nowcast`。
+8. 选择 **Save**。
 
-### Options in the UI
+### UI 中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `foreca.get_15_minute_forecast`. Because it returns data, you store the result in a response variable. A basic example looks like this:
+在 YAML 中，此动作写作 `foreca.get_15_minute_forecast`。由于它会返回数据，您需要将结果存储在一个响应变量中。一个基本示例如下：
 
 {% example %}
 action: |
@@ -37,25 +37,25 @@ action: |
   response_variable: nowcast
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
-This action has no options beyond the target.
+此动作除目标外没有其他选项。
 
 {% include actions/targets.md domain="weather" entity_type="Foreca weather entity" example="weather.home" %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The action returns the forecast for each targeted weather entity, keyed by its entity ID. For each entity, the response contains a `forecast` field with a list of up to 12 entries, one for each 15 minutes of the next three hours. An entry that the API returns without a valid time is left out, so the list can be shorter. Values are in the weather entity's units. Each entry has the fields of an hourly entry of [`weather.get_forecasts`](/actions/weather.get_forecasts/), except precipitation, plus the following:
+此动作会返回每个目标天气实体的预报，以其实体 ID 作为键。对于每个实体，响应包含一个 `forecast` 字段，其中是一个最多 12 条的列表，对应未来三小时中每 15 分钟的一条数据。API 返回的没有有效时间的条目会被省略，因此列表可能会更短。数值使用天气实体的单位。每个条目包含 [`weather.get_forecasts`](/actions/weather.get_forecasts/) 每小时条目的字段（降水除外），外加以下字段：
 
-- `precipitation_rate`: the precipitation rate, in the precipitation unit per hour.
-- `snow_rate`: the rate at which snow builds up, in the precipitation unit per hour.
-- `precipitation_type`: `rain`, `mixed`, or `snow`.
-- `thunderstorm_probability`: the probability of thunder, in percent.
-- `visibility`: the visibility, in the visibility unit.
+- `precipitation_rate`：降水速率，单位为每小时降水单位。
+- `snow_rate`：积雪速率，单位为每小时降水单位。
+- `precipitation_type`：`rain`、`mixed` 或 `snow`。
+- `thunderstorm_probability`：雷暴概率，以百分比表示。
+- `visibility`：能见度，以能见度单位表示。
 
-A trimmed example response looks like this:
+一个精简的响应示例如下：
 
 {% example %}
 output: |
@@ -75,9 +75,9 @@ output: |
         visibility: 10.0
 {% endexample %}
 
-## Good to know
+## 注意事项
 
-- Each call requests fresh data from the Foreca Weather API, one request for every Foreca weather entity it targets, and each request counts toward your plan's daily request limit. Calling the action every few minutes around the clock can use more requests than the regular updates do.
+- 每次调用都会从 Foreca Weather API 请求最新数据，每个目标 Foreca 天气实体会产生一个请求，且每个请求都会计入您套餐的每日请求限额。全天候每隔几分钟调用一次此动作，所消耗的请求数可能会超过常规更新。
 
 {% include actions/try_it.md %}
 

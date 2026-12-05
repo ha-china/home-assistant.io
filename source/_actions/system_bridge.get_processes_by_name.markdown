@@ -1,43 +1,43 @@
 ---
-title: "Get processes by name"
+title: "按名称获取进程"
 action: system_bridge.get_processes_by_name
 domain: system_bridge
 response: required
-description: "Gets the running processes from a System Bridge server that match a name."
+description: "从 System Bridge 服务器获取名称匹配的运行进程。"
 related_actions:
   - system_bridge.get_process_by_id
 ---
 
-The **System Bridge: Get processes by name** action returns a count and a list of the running processes on a System Bridge server whose name matches the name you provide.
+**System Bridge: 按名称获取进程** 动作会返回 System Bridge 服务器上名称与您提供的名称相匹配的运行进程的数量和列表。
 
 {% include actions/ui_header.md %}
 
-To get processes by name from an automation or a script:
+要从自动化或脚本中按名称获取进程：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **System Bridge: Get processes by name**.
-6. Select the **Bridge** server and enter the process **Name**.
-7. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create** 以开始创建一个新的。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中，搜索并选择 **System Bridge: 按名称获取进程**。
+6. 选择 **Bridge** 服务器并输入进程 **Name**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you select the System Bridge server through the **Bridge** field instead of choosing an area, device, entity, or label.
+此动作不支持目标。在 UI 中，您通过 **Bridge** 字段选择 System Bridge 服务器，而不是选择区域、设备、实体或标签。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Bridge:
-  description: The System Bridge server to talk to.
+  description: 要与之通信的 System Bridge 服务器。
   required: true
 Name:
-  description: The name of the process to get.
+  description: 要获取的进程名称。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `system_bridge.get_processes_by_name`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作引用为 `system_bridge.get_processes_by_name`。将结果存储在响应变量中，以便您可以在后续步骤中使用它：
 
 {% example %}
 action: |
@@ -48,30 +48,29 @@ action: |
   response_variable: result
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 bridge:
-  description: The device ID of the System Bridge server to talk to.
+  description: 要与之通信的 System Bridge 服务器的设备 ID。
   required: true
   type: string
 name:
-  description: The name of the process to get.
+  description: 要获取的进程名称。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains the following fields:
+响应包含以下字段：
 
-- `count`: The number of matching processes.
-- `processes`: A list of the matching processes. Each process includes the
-  same fields as the [Get process by ID](/actions/system_bridge.get_process_by_id/) response.
+- `count`：匹配的进程数量。
+- `processes`：匹配进程的列表。每个进程包含与 [按 ID 获取进程](/actions/system_bridge.get_process_by_id/) 响应相同的字段。
 
-An example of the response looks like this:
+响应示例如下所示：
 
 ```yaml
 count: 1

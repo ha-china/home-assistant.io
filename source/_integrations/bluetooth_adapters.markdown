@@ -1,11 +1,11 @@
 ---
-description: Bluetooth Adapters provides access to local and remote Bluetooth Adapters
+description: 蓝牙适配器提供对本地和远程蓝牙适配器的访问
 ha_release: 2023.2
 ha_domain: bluetooth_adapters
 ---
 
-Bluetooth Adapters provides access to local and remote Bluetooth Adapters to integrations that use Bluetooth.
+蓝牙适配器（Bluetooth Adapters）为使用蓝牙的集成提供对本地和远程蓝牙适配器的访问。
 
-## Configuration
+## 配置
 
-This integration is not user configurable.
+此集成不可由用户配置。

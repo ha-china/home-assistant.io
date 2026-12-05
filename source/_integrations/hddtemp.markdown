@@ -1,25 +1,25 @@
 ---
-description: Instructions on how to integrate hard drive temperature information into Home Assistant.
+description: 将硬盘温度信息集成到 Home Assistant 中的说明。
 ha_release: 0.32
 ha_domain: hddtemp
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **hddtemp** {% term integration %} is using the data provided by [HDDTemp](https://savannah.nongnu.org/projects/hddtemp).
+**hddtemp** {% term integration %} 使用 [HDDTemp](https://savannah.nongnu.org/projects/hddtemp) 提供的数据。
 
-## Setup
+## 设置
 
-It required that `hddtemp` is started or running in daemon mode on a local or remote system.
+需要 `hddtemp` 在本地或远程系统上以守护进程模式启动或运行。
 
 ```bash
 hddtemp -dF
 ```
 
-## Configuration
+## 配置
 
-To set up a HDDTemp to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在您的安装中设置 HDDTemp，请将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -32,22 +32,22 @@ sensor:
 
 {% configuration %}
 name:
-  description: Friendly name to use for the frontend.
+  description: 在前端使用的友好名称。
   required: false
   default: HD Temperature
   type: string
 host:
-  description: Host where `hddtemp` is running.
+  description: `hddtemp` 运行的主机。
   required: false
   default: localhost
   type: string
 port:
-  description: Port that is used by `hddtemp`.
+  description: `hddtemp` 使用的端口。
   required: false
   default: 7634
   type: integer
 disks:
-  description: "Disk to be monitored. Example: `/dev/sda1`."
+  description: "要监控的磁盘。例如：`/dev/sda1`。"
   required: false
   type: list
 {% endconfiguration %}

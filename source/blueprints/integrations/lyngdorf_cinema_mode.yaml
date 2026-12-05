@@ -1,82 +1,80 @@
 blueprint:
-  name: Lyngdorf cinema mode
+  name: Lyngdorf 影院模式
   description: >
-    Switch a Lyngdorf processor to a chosen RoomPerfect voicing while a chosen
-    source is selected, the processor is on, and it is actually receiving both
-    video and audio. Return to another voicing as soon as any of that stops
-    being true. Because it waits for a detected signal, the voicing follows what
-    is really on screen rather than merely which input is selected.
+    当选定的信号源被选中、处理器处于开启状态、并且确实同时接收到视频和音频时，
+    将 Lyngdorf 处理器切换到选定的 RoomPerfect 声音模式。一旦上述任一条件不再成立，
+    立即返回另一个声音模式。由于它会等待检测到的信号，因此声音模式跟随的是屏幕上
+    实际播放的内容，而不仅仅是选择了哪个输入。
   domain: automation
   author: fishloa
 
   input:
     media_player_entity:
-      name: Media player
-      description: The Lyngdorf zone to watch.
+      name: 媒体播放器
+      description: 要监视的 Lyngdorf 区域。
       selector:
         entity:
           filter:
             - integration: lyngdorf
               domain: media_player
     source_name:
-      name: Source
+      name: 信号源
       description: >
-        The source used for watching, as named on the processor, for example
-        Sky.
+        用于观看的信号源，以处理器上的名称为准，例如 Sky。
       selector:
         text:
     video_information_entity:
-      name: Video information
-      description: The video information sensor, used to detect a video signal.
+      name: 视频信息
+      description: 视频信息传感器，用于检测视频信号。
       selector:
         entity:
           filter:
             - integration: lyngdorf
               domain: sensor
     audio_information_entity:
-      name: Audio information
-      description: The audio information sensor, used to detect an audio signal.
+      name: 音频信息
+      description: 音频信息传感器，用于检测音频信号。
       selector:
         entity:
           filter:
             - integration: lyngdorf
               domain: sensor
     voicing_entity:
-      name: Voicing
-      description: The RoomPerfect voicing select.
+      name: 声音模式
+      description: RoomPerfect 声音模式选择器。
       selector:
         entity:
           filter:
             - integration: lyngdorf
               domain: select
     voicing_active:
-      name: Voicing while watching
+      name: 观看时的声音模式
       description: >
-        The voicing to select while that source is playing, for example
-        Action+Movie. It must be one of the options the voicing select offers.
+        该信号源播放时要选择的声音模式，例如 Action+Movie。
+        它必须是声音模式选择器提供的选项之一。
       selector:
         text:
     voicing_inactive:
-      name: Voicing otherwise
+      name: 其他情况下的声音模式
       description: >
-        The voicing to return to the rest of the time, for example Neutral.
+        其余时间要返回的声音模式，例如 Neutral。
       selector:
         text:
     no_video_values:
-      name: No video
+      name: 无视频
       description: >
-        What the video information sensor reports when nothing is arriving.
-        Matched if the sensor value contains any of these.
+        没有信号到达时视频信息传感器报告的内容。
+        如果传感器值包含其中任意一项即视为匹配。
       default:
         - No video
       selector:
         text:
           multiple: true
     no_audio_values:
-      name: No audio
+      name: 无音频
       description: >
-        What the audio information sensor reports when nothing is arriving.
-        Matched if the sensor value contains any of these.
+        没有信号到达时音频信息传感器报告的内容。
+        如果传感器值包含其中任意一项即视为匹配。
       default:
         - No Information
       selector:

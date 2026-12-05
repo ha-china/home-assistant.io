@@ -1,20 +1,20 @@
 ---
-description: Instructions on how to integrate BT Smart Hub router into Home Assistant.
+description: 将 BT Smart Hub 路由器集成到 Home Assistant 的说明。
 ha_release: 0.82
 ha_domain: bt_smarthub
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-This {% term integration %} offers presence detection by looking at connected devices to a [BT Smart Hub](https://en.wikipedia.org/wiki/BT_Smart_Hub) based router.
-This router is sometimes referred to as the BT Home Hub 6.
+本{% term integration %}通过查看连接到基于 [BT Smart Hub](https://en.wikipedia.org/wiki/BT_Smart_Hub) 的路由器的设备来提供在线检测（presence detection）。
+该路由器有时也被称为 BT Home Hub 6。
 
-It has been reported that the Plusnet Hub Two also works with this integration.
+据反馈，Plusnet Hub Two 也可以与本集成配合使用。
 
-## Configuration
+## 配置
 
-To use a BT Smart Hub router in your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要在你的安装中使用 BT Smart Hub 路由器，请将以下内容添加到你的 {% term "`configuration.yaml`" %} 文件中。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,14 +25,14 @@ device_tracker:
 
 {% configuration %}
 host:
-  description: The IP address of your router
+  description: 路由器的 IP 地址
   default: 192.168.1.254
   required: false
   type: string
 smarthub_model:
-  description: The model of your BT Smarthub 1 or 2. If this option is omitted, it will attempt to detect the hub model.
+  description: 你的 BT Smarthub 1 或 2 的型号。如果省略此选项，将尝试自动检测集线器型号。
   required: false
   type: integer
 {% endconfiguration %}
 
-See the [device tracker integration page](/integrations/device_tracker/) for instructions on how to configure the people to be tracked.
+有关如何配置要跟踪的人员的说明，请参阅[设备跟踪器集成页面](/integrations/device_tracker/)。

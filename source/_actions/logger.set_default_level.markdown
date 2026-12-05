@@ -1,38 +1,38 @@
 ---
-title: "Set logger default level"
+title: "设置记录器默认级别"
 action: logger.set_default_level
 domain: logger
-description: "Sets the default log level for loggers without an explicit level."
+description: "为没有显式级别的记录器设置默认日志级别。"
 related_actions:
   - logger.set_level
 ---
 
-Use this action to set the default log level. This level applies to integrations that don't have a log level of their own. This is handy when you want to see more or less detail in your logs across the board, for example raising everything to debug while you investigate a problem.
+使用此操作来设置默认日志级别。该级别适用于没有自己日志级别的集成。当您希望全面查看日志中更多或更少细节时，这非常方便，例如在排查问题时将所有内容提升到 debug 级别。
 
-Only users with administrator rights can run this action.
+只有拥有管理员权限的用户才能运行此操作。
 
 {% include actions/ui_header.md %}
 
-To set the default log level from an automation or a script:
+要从自动化或脚本中设置默认日志级别：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the list of actions, search for and select **Logger: Set logger default level**.
-6. Set the **Level** you want to use as the default.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或者选择 **创建自动化** > **创建新自动化**。
+3. 如果您正在设置新的自动化，请在 **当** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **然后执行** 部分，选择 **添加动作**。
+5. 从动作列表中，搜索并选择 **Logger: Set logger default level**。
+6. 设置您想要用作默认值的 **级别**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Level:
-  description: "The default severity level for integrations without their own level. One of: debug, info, warning, error, fatal, or critical."
+  description: "没有自己级别的集成所使用的默认严重性级别。可选值：debug、info、warning、error、fatal 或 critical。"
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `logger.set_default_level`. A basic example looks like this:
+在 YAML 中，此操作引用为 `logger.set_default_level`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -41,20 +41,20 @@ action: |
     level: info
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 level:
-  description: "The default severity level for integrations without their own level. One of: debug, info, warning, error, fatal, or critical."
+  description: "没有自己级别的集成所使用的默认严重性级别。可选值：debug、info、warning、error、fatal 或 critical。"
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- A log level sets the minimum severity that gets logged. You see messages at that level and every more severe level, and less severe messages are hidden. From least to most severe, the levels are `debug`, `info`, `warning`, `error`, and `critical`. `fatal` is another name for `critical`. For example, `info` logs info, warning, error, and critical messages, but not debug messages. For more details, see [log levels](/integrations/logger/#log-levels).
-- This level applies only to integrations that don't have a specific level set. To set the level for one or more specific integrations, use the [Set logger level](/actions/logger.set_level/) action.
-- The default level resets when you restart Home Assistant, unless you set a default in your configuration.
+- 日志级别设置了会被记录的最低严重性。您会看到该级别以及每个更严重级别的消息，而较不严重的消息则被隐藏。从最不严重到最严重，级别依次为 `debug`、`info`、`warning`、`error` 和 `critical`。`fatal` 是 `critical` 的另一个名称。例如，`info` 会记录 info、warning、error 和 critical 消息，但不会记录 debug 消息。更多详情，请参阅[日志级别](/integrations/logger/#log-levels)。
+- 此级别仅适用于没有设置特定级别的集成。要为一个或多个特定集成设置级别，请使用[设置记录器级别](/actions/logger.set_level/)操作。
+- 当您重启 Home Assistant 时，默认级别会重置，除非您在配置中设置了默认值。
 
 {% include actions/stuck.md %}
 

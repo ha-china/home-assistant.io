@@ -1,34 +1,34 @@
 ---
-description: Instructions on how to set up Philips Hue Bluetooth lights within Home Assistant.
+description: 在 Home Assistant 中设置 Philips Hue 蓝牙灯的说明。
 ha_release: 2025.12
 ha_domain: hue_ble
 ---
 
-The **Hue BLE** {% term integration %} allows you to control your Philips Hue Bluetooth lights with Home Assistant.
+**Hue BLE** {% term integration %} 集成允许您通过 Home Assistant 控制 Philips Hue 蓝牙灯。
 
-## Prerequisites
+## 前提条件
 
-Before trying to connect your light(s) to Home Assistant, you must put the light(s) into pairing mode, there are two ways to achieve this.
+在尝试将灯连接到 Home Assistant 之前，您必须将灯置于配对模式，有两种方法可以实现。
 
-### Alexa/Google pairing mode
+### Alexa/Google 配对模式
 
-The Hue app can put lights in pairing mode using the pair to voice assistant feature. This allows you to keep controlling the lights using the Hue app as well as Home Assistant.
+Hue 应用可以使用配对到语音助手功能将灯置于配对模式。这样您可以继续使用 Hue 应用以及 Home Assistant 控制灯。
 
-1. In the Philips Hue app ([Android](https://play.google.com/store/apps/details?id=com.philips.lighting.hue2), [iOS](https://apps.apple.com/us/app/philips-hue/id1055281310)), go to **Settings** > **Voice Assistants** > **Amazon Alexa** or **Google Home** > **Make Discoverable**.
-2. Once the light is in pairing mode, you can connect to it to Home Assistant. 
-3. To view the discovered lights, in Home Assistant, go to {% my integrations title="**Settings** > **Devices & services**" %}. They are shown in the **Discovered** section.
+1. 在 Philips Hue 应用（[Android](https://play.google.com/store/apps/details?id=com.philips.lighting.hue2)、[iOS](https://apps.apple.com/us/app/philips-hue/id1055281310)）中，前往 **Settings** > **Voice Assistants** > **Amazon Alexa** 或 **Google Home** > **Make Discoverable**。
+2. 灯进入配对模式后，您可以将其连接到 Home Assistant。
+3. 要查看发现的灯，请在 Home Assistant 中前往 {% my integrations title="**Settings** > **Devices & services**" %}。它们会显示在 **Discovered** 部分。
 
-### Factory reset
+### 恢复出厂设置
 
-[Factory resetting](https://www.philips-hue.com/en-us/support/article/how-to-factory-reset-philips-hue-lights/000004) a Hue light automatically puts it in pairing mode. It can be directly connected to by Home Assistant without using the Hue app.
+[恢复出厂设置](https://www.philips-hue.com/en-us/support/article/how-to-factory-reset-philips-hue-lights/000004) Hue 灯会自动将其置于配对模式。Home Assistant 可以直接连接它，无需使用 Hue 应用。
 
 {% include integrations/config_flow.md %}
 
-## Supported models
+## 支持的型号
 
-This {% term integration %} is tested to work with the following models:
+此 {% term integration %} 集成经测试可与以下型号配合使用：
 
-| Model number | Product name                                     |
+| 型号 | 产品名称                                     |
 |--------------|--------------------------------------------------|
 | LCA004       | Hue White and Color 800                          |
 | LCA006       | Hue White and Color 1100                         |
@@ -39,26 +39,26 @@ This {% term integration %} is tested to work with the following models:
 | LWA031       | Hue White 1600                                   |
 | LTO002       | Hue White ambiance filament globe bulb           |
 | LOM007       | Hue Smart Plug EU                                |
-| Unknown      | Hue White and Color Ambiance Infuse ceiling lamp |
-| Unknown      | Hue White and Color Ambiance Go portable accent light  |
+| 未知      | Hue White and Color Ambiance Infuse ceiling lamp |
+| 未知      | Hue White and Color Ambiance Go portable accent light  |
 
-The **Philips Hue BLE** integration has been designed to work with other models as well. If you have a different model and it is working, please let us know.
+**Philips Hue BLE** 集成的设计也支持其他型号。如果您有其他型号并且可以正常工作，请告诉我们。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal. No extra steps are required.
+此集成遵循标准的集成移除流程，无需额外步骤。
 
 {% include integrations/remove_device_service.md %}
 
 
-## Known limitations
+## 已知限制
 
-If you [factory reset](https://www.philips-hue.com/en-us/support/article/how-to-factory-reset-philips-hue-lights/000004) a Hue light it will be discovered as a new device even if it was previously connected to Home Assistant or ignored. This is because the Bluetooth address of Hue lights is randomly generated and changes if the light is factory reset.
+如果您对 Hue 灯[恢复出厂设置](https://www.philips-hue.com/en-us/support/article/how-to-factory-reset-philips-hue-lights/000004)，即使它之前已连接到 Home Assistant 或被忽略，它也会被发现为新设备。这是因为 Hue 灯的蓝牙地址是随机生成的，恢复出厂设置后会改变。
 
-Hue lights connected using Zigbee are still discoverable and controllable by this integration, even if they are connected to another Zigbee network or bound to a Zigbee switch. This means you can use Zigbee and Bluetooth at the same time. This can be done by pairing the light to the Zigbee hub or switch and then using the Hue app to connect to the light over Bluetooth using the QR code on the side of the light and then using the Alexa/Google pairing steps described above.
+通过 Zigbee 连接的 Hue 灯仍然可以被此集成发现和控制，即使它们已连接到其他 Zigbee 网络或绑定到 Zigbee 开关。这意味着您可以同时使用 Zigbee 和蓝牙。具体做法是先将灯与 Zigbee 网关或开关配对，然后使用 Hue 应用通过灯侧面的二维码通过蓝牙连接到灯，再按照上述 Alexa/Google 配对步骤操作。
 
-This integration requires an active Bluetooth connection to control lights which not all Bluetooth adapters can provide. See the [Bluetooth documentation](/integrations/bluetooth/) for more information about which adapters can provide an active connection.
+此集成需要活动的蓝牙连接来控制灯，并非所有蓝牙适配器都能提供。有关哪些适配器可以提供活动连接的更多信息，请参阅[蓝牙文档](/integrations/bluetooth/)。
 
-If the connection to the light is lost for a significant period of time the integration will not re-attempt to connect to the light and a restart or reload of the integration must be performed for the light to become available again.
+如果与灯的连接在较长时间内丢失，集成将不会重新尝试连接该灯，必须重启或重新加载集成才能使灯再次可用。
 
-If you have multiple Bluetooth adapters/proxies only the adapter/proxy which was used to pair to the light during setup will be able to control the light. If this adapter/proxy becomes unavailable you will not be able to use a different adapter/proxy to control the light without setting it up again. Home Assistant automatically uses the adapter/proxy with the strongest signal, if for whatever reason this is not the adapter/proxy the light was set up with, it will not be able to connect. It is possible to resolve this by pairing the light to multiple proxies by making other proxies unavailable and re-setting up the light until all desired proxies are paired to the light, this requires the use of the Alexa/Google pairing mode setup.
+如果您有多个蓝牙适配器/代理，只有设置期间用于与灯配对的适配器/代理才能控制该灯。如果此适配器/代理不可用，您将无法使用其他适配器/代理来控制该灯，除非重新设置。Home Assistant 会自动使用信号最强的适配器/代理，如果由于某种原因这不是设置灯时所用的适配器/代理，它将无法连接。可以通过让其他代理不可用并重新设置灯，直到所有所需的代理都与灯配对，从而将灯与多个代理配对来解决此问题，这需要使用 Alexa/Google 配对模式设置。

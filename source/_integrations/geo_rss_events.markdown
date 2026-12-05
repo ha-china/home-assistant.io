@@ -1,30 +1,30 @@
 ---
-description: Instructions on how to set up GeoRSS sensors within Home Assistant.
+description: 在 Home Assistant 中设置 GeoRSS 传感器的说明。
 ha_release: 0.55
 ha_domain: geo_rss_events
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **GeoRSS** {% term integration %} retrieves events from a GeoRSS feed and shows information of those events filtered by distance to Home Assistant's location and grouped by category.
+**GeoRSS** {% term integration %} 会从 GeoRSS 信息源中获取事件，并显示这些事件的信息，按与 Home Assistant 所在位置的距离进行过滤，并按类别分组。
 
-This {% term integration %} is particularly useful if events occur unexpectedly in the vicinity of the home while the GeoRSS feed also contains many events representing distant unrelated entries. Typical examples are bush fires alerts or earthquakes.
+当家庭附近意外发生事件，而 GeoRSS 信息源中又包含许多代表远处无关条目的事件时，此 {% term integration %} 尤其有用。典型的例子是森林火灾警报或地震。
 
 <p class='img'>
   <img src='/images/screenshots/geo-rss-incidents-group-screenshot.png' />
 </p>
 
-The reference point for comparing the distance is by default defined by `latitude` and `longitude` in the basic configuration.
+用于比较距离的参考点默认由基本配置中的 `latitude` 和 `longitude` 定义。
 
-Only entries of the feed are considered that define a location as `point` or `polygon` in *georss.org* format or as *WGS84 latitude/longitude*.
+仅会考虑信息源中以 *georss.org* 格式定义为 `point` 或 `polygon`，或以 *WGS84 latitude/longitude* 形式定义位置的条目。
 
-The data is updated every 5 minutes.
+数据每 5 分钟更新一次。
 
-## Configuration
+## 配置
 
-To enable the GeoRSS events sensor, add the following lines to your {% term "`configuration.yaml`" %} file.
-This is an example configuration showing bush fire incidents from the NSW Rural Fire Service.
+要启用 GeoRSS 事件传感器，请将以下几行添加到您的 {% term "`configuration.yaml`" %} 文件中。
+这是一个示例配置，显示来自 NSW Rural Fire Service 的森林火灾事件。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -42,44 +42,44 @@ sensor:
 
 {% configuration %}
 url:
-  description: Full URL of the GeoRSS feed.
+  description: GeoRSS 信息源的完整 URL。
   required: true
   type: string
 name:
-  description: Name of the sensor used in generating the entity id.
+  description: 传感器的名称，用于生成实体 id。
   required: false
   type: string
   default: Event Service
 latitude:
-  description: Latitude of the coordinates around which events are considered.
+  description: 事件考虑范围的中心坐标纬度。
   required: false
   type: string
   default: Latitude defined in your `configuration.yaml`
 longitude:
-  description: Longitude of the coordinates around which events are considered.
+  description: 事件考虑范围的中心坐标经度。
   required: false
   type: string
   default: Longitude defined in your `configuration.yaml`
 radius:
-  description: The distance in kilometers around the Home Assistant's coordinates in which events are considered.
+  description: 以 Home Assistant 坐标为中心、考虑事件的距离范围（单位：公里）。
   required: false
   type: string
   default: 20km
 categories:
-  description: List of event category names found in the GeoRSS feed. A separate sensor is created for each category defined.
+  description: GeoRSS 信息源中事件类别名称的列表。每个定义的类别都会创建一个单独的传感器。
   required: false
   type: list
   default: Default is to join events from all categories into an 'Any' category.
 unit_of_measurement:
-  description: The type of events found in the GeoRSS feed.
+  description: 在 GeoRSS 信息源中找到的事件类型。
   required: false
   type: string
   default: Events
 {% endconfiguration %}
 
-## Example Feeds
+## 信息源示例
 
-### Bush Fire Alerts
+### 森林火灾警报
 
 ```yaml
 sensor:
@@ -99,7 +99,7 @@ sensor:
     url: https://www.esa.act.gov.au/feeds/currentincidents.xml
 ```
 
-### Earthquake Alerts
+### 地震警报
 
 ```yaml
 sensor:

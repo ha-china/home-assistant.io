@@ -1,43 +1,43 @@
 ---
-title: "Get movies"
+title: "获取电影"
 action: radarr.get_movies
 domain: radarr
 response: required
-description: "Gets all movies in Radarr with their details and status."
+description: "获取 Radarr 中的所有电影及其详细信息和状态。"
 related_actions:
   - radarr.get_queue
 ---
 
-Use this action to get all movies in your Radarr library, including their details and status.
+使用此动作获取 Radarr 媒体库中的所有电影，包括它们的详细信息和状态。
 
-For example, you can use the result to build a notification listing your monitored movies.
+例如，你可以使用结果构建一个通知，列出你正在监控的电影。
 
 {% include actions/ui_header.md %}
 
-To get the movies from an automation or a script:
+要从自动化或脚本中获取电影：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Radarr: Get movies**.
-6. Select the **Radarr entry** to get the movies from. This is the Radarr connection you set up in Home Assistant. If you added more than one Radarr server, pick the one whose library you want.
-7. In the **Response variable** field, enter a name to store the movie data in, such as `movies`. You'll use this name to read the movies in later steps.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果你正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Radarr: Get movies**。
+6. 选择要从中获取电影的 **Radarr entry**。这是你在 Home Assistant 中设置的 Radarr 连接。如果你添加了多个 Radarr 服务器，请选择你想要其媒体库的那一个。
+7. 在 **Response variable** 字段中，输入一个用于存储电影数据的名称，例如 `movies`。你将在后续步骤中使用此名称来读取电影。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示你选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Radarr entry:
-  description: The Radarr config entry to get the movies from. This is the Radarr connection you set up in Home Assistant. If you added more than one Radarr server, pick the one whose library you want.
+  description: 要从中获取电影的 Radarr 配置条目。这是你在 Home Assistant 中设置的 Radarr 连接。如果你添加了多个 Radarr 服务器，请选择你想要其媒体库的那一个。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `radarr.get_movies`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，将此动作引用为 `radarr.get_movies`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -47,38 +47,38 @@ action: |
   response_variable: movies
 {% endexample %}
 
-This fetches all movies in your Radarr library.
+这将获取 Radarr 媒体库中的所有电影。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entry_id:
   description: >
-    The Radarr config entry to get the movies from. This is the Radarr connection you set up in Home Assistant. If you added more than one Radarr server, pick the one whose library you want.
+    要从中获取电影的 Radarr 配置条目。这是你在 Home Assistant 中设置的 Radarr 连接。如果你添加了多个 Radarr 服务器，请选择你想要其媒体库的那一个。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains a `movies` mapping, keyed by movie title. Each movie includes the following fields:
+响应包含一个 `movies` 映射，以电影标题为键。每部电影包含以下字段：
 
-- `id`: The internal Radarr movie ID.
-- `title`: The movie title.
-- `year`: The release year.
-- `tmdb_id`: The Movie Database (TMDB) ID.
-- `imdb_id`: The Internet Movie Database (IMDb) ID.
-- `status`: The movie status, such as `released` or `announced`.
-- `monitored`: Whether the movie is monitored.
-- `has_file`: Whether the movie file exists.
-- `size_on_disk`: The size of the movie files in bytes.
-- `path`: The path where the movie is stored.
-- `movie_file_count`: The number of movie files.
-- `images`: A mapping of image URLs by type, such as poster or fanart.
+- `id`：Radarr 内部电影 ID。
+- `title`：电影标题。
+- `year`：发行年份。
+- `tmdb_id`：The Movie Database（TMDB）ID。
+- `imdb_id`：Internet Movie Database（IMDb）ID。
+- `status`：电影状态，例如 `released` 或 `announced`。
+- `monitored`：是否正在监控该电影。
+- `has_file`：电影文件是否存在。
+- `size_on_disk`：电影文件的大小（以字节为单位）。
+- `path`：电影存储的路径。
+- `movie_file_count`：电影文件的数量。
+- `images`：按类型（例如海报或同人图）分类的图片 URL 映射。
 
-A shortened example of the response looks like this:
+响应的简短示例如下：
 
 ```yaml
 movies:

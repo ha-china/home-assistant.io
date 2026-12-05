@@ -1,62 +1,62 @@
 ---
-description: Instructions on how to use the HTML5 push notifications platform from Home Assistant.
+description: 关于如何在 Home Assistant 中使用 HTML5 推送通知平台的说明。
 ha_release: 0.27
 ha_domain: html5
 related:
   - url: https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API
-    title: MDN Notifications API documentation
+    title: MDN Notifications API 文档
   - url: https://support.google.com/webmasters/answer/9008080#domain_name_verification
-    title: Domain name verification
+    title: 域名验证
 ---
 
-The **HTML5 Push Notifications** {% term integration %} lets you receive push notifications in supported browsers.
+**HTML5 推送通知**{% term integration %}集成（integration）让您可以在支持的浏览器中接收推送通知。
 
-## Supported platforms
+## 支持的平台
 
-The following platforms are known to support web push notifications:
+以下平台已知支持 Web 推送通知：
 
-- On desktop (Windows/macOS/Linux) and Android: Chrome/Chromium, Firefox, Edge, Brave, Opera, Vivaldi.
-- Since iOS / iPadOS 16.4, for installed web apps (PWAs).
+- 在桌面端（Windows/macOS/Linux）和 Android 上：Chrome/Chromium、Firefox、Edge、Brave、Opera、Vivaldi。
+- 自 iOS / iPadOS 16.4 起，适用于已安装的 Web 应用（PWA）。
 
-## Prerequisites
+## 前提条件
 
-- In Brave on desktop, open `brave://settings/privacy` or go to **Settings > Privacy and Security**, and ensure that **Use Google services for push messaging** is enabled.
-- Your Home Assistant instance must be reachable from outside your local network over HTTPS, or you must be able to complete an alternative [Domain Name Verification Method](https://support.google.com/webmasters/answer/9008080#domain_name_verification) for the domain used by Home Assistant.
-- If using a reverse proxy, HTTP Basic Authentication must be temporarily disabled to allow registering or unregistering push notifications. It can be re-enabled afterwards.
-- Your Home Assistant setup must use a valid SSL/TLS certificate. This does not need to be configured directly in Home Assistant (for example, it can be handled by NGINX in front of Home Assistant). See [Enabling HTML5 Push Notifications behind an NGINX reverse proxy with authentication](#enabling-html5-push-notifications-behind-an-nginx-reverse-proxy-with-authentication).
-- You must accept the notification permission prompt in your browser.
+- 在桌面版 Brave 中，打开 `brave://settings/privacy` 或前往 **设置 > 隐私和安全**，确保已启用 **使用 Google 服务进行推送消息**。
+- 您的 Home Assistant 实例必须能够通过 HTTPS 从本地网络外部访问，或者您必须能够为 Home Assistant 使用的域名完成替代的[域名验证方法](https://support.google.com/webmasters/answer/9008080#domain_name_verification)。
+- 如果使用反向代理，必须暂时禁用 HTTP 基本认证（HTTP Basic Authentication），以便注册或注销推送通知。之后可以重新启用。
+- 您的 Home Assistant 设置必须使用有效的 SSL/TLS 证书。这不需要直接在 Home Assistant 中配置（例如，可以由 Home Assistant 前面的 NGINX 处理）。请参阅[在带认证的 NGINX 反向代理后启用 HTML5 推送通知](#enabling-html5-push-notifications-behind-an-nginx-reverse-proxy-with-authentication)。
+- 您必须在浏览器中接受通知权限提示。
 
 {% include integrations/config_flow.md %}
 
 {% configuration_basic %}
 Email:
-    description: "Email address used for contact information. This address is included in the metadata of every notification."
+    description: "用于联系信息的电子邮件地址。此地址会包含在每条通知的元数据中。"
 VAPID private key:
-    description: "Private key used for push notification authentication. If omitted, a key will be generated automatically."
+    description: "用于推送通知认证的私钥。如果省略，将自动生成一个密钥。"
 {% endconfiguration_basic %}
 
-### Setting up your browser
+### 设置您的浏览器
 
-Assuming you have already configured the platform:
+假设您已经配置好了该平台：
 
 {% my profile_browser badge %}
 
-1. In [a supported browser](#supported-platforms), go to {% my profile_browser title="**User profile** > **This browser**" %}.
-   - To open your profile in Home Assistant, select your name at the bottom of the sidebar. Then select **This browser**.
-2. Assuming you have met all the [requirements](#prerequisites) above, you should see a **Receive notifications** toggle.
-   - If the toggle is greyed out, make sure you are viewing Home Assistant via its external HTTPS address. 
-   - Also, make sure you have added the {% my integrations title="**HTML5 Push Notifications**" domain="html5" %} integration to Home Assistant.
-3. Turn on the toggle and name the device.
-4. Within a few seconds, you should be prompted to allow notifications from Home Assistant.
-5. Assuming you accept, that's all there is to it!
+1. 在[受支持的浏览器](#supported-platforms)中，前往 {% my profile_browser title="**用户资料** > **此浏览器**" %}。
+   - 要在 Home Assistant 中打开您的个人资料，请选择侧边栏底部的您的名字。然后选择 **此浏览器**。
+2. 假设您已满足上述所有[要求](#prerequisites)，您应该会看到一个 **接收通知** 开关。
+   - 如果开关呈灰色不可用，请确保您是通过其外部 HTTPS 地址访问 Home Assistant 的。
+   - 另外，请确保您已将 {% my integrations title="**HTML5 推送通知**" domain="html5" %} 集成添加到 Home Assistant。
+3. 打开该开关并为设备命名。
+4. 几秒钟内，系统应该会提示您允许来自 Home Assistant 的通知。
+5. 假设您接受了，就大功告成了！
 
-**Note:** If you aren't prompted for a device name when enabling notifications, open the `html5_push_registrations.conf` file in your configuration directory. You will see a new entry for the browser you just added. Rename it from `unnamed device` to a name of your choice, which will make it easier to identify later. _Do not change anything else in this file!_ You need to restart Home Assistant after making any changes to the file.
+**注意：** 如果在启用通知时没有提示您输入设备名称，请打开配置目录中的 `html5_push_registrations.conf` 文件。您会看到刚刚添加的浏览器对应的新条目。将其从 `unnamed device` 重命名为您选择的名称，以便日后更容易识别。_不要更改此文件中的任何其他内容！_ 对文件进行任何更改后，您需要重启 Home Assistant。
 
-## Supported functionality
+## 支持的功能
 
-### Notifiers
+### 通知器
 
-The **HTML5 Push Notifications** {% term integration %} will add a notify {% term entity %} for your configured device. To send a notification, you can use the **Notify: Send message** (`notify.send_message`) {% term action %}. For more customizable notifications, you can use the [**HTML5 Push Notifications: Send message** (`html5.send_message`)](/actions/html5.send_message/) action instead. For further instructions on how to use **HTML5 Push Notifications** in automations, please see the [getting started with automation page](/getting-started/automation/).
+**HTML5 推送通知**{% term integration %}集成会为您配置的设备添加一个 notify {% term entity %}实体（entity）。要发送通知，您可以使用 **Notify: Send message**（`notify.send_message`）{% term action %}动作（action）。如需更可自定义的通知，您可以改用 [**HTML5 Push Notifications: Send message**（`html5.send_message`）](/actions/html5.send_message/)动作。有关在自动化（automation）中使用 **HTML5 推送通知** 的更多说明，请参阅[自动化入门页面](/getting-started/automation/)。
 
 {% example %}
 action: |
@@ -68,27 +68,27 @@ action: |
     entity_id: notify.my_desktop
 {% endexample %}
 
-### Events
+### 事件
 
-The **HTML5 Push Notifications** {% term integration %} creates an **event** {% term entity %} for each configured device. Home Assistant will update the event state whenever a notification is:
+**HTML5 推送通知**{% term integration %}集成为每个已配置的设备创建一个 **event**（事件）{% term entity %}实体。每当通知发生以下情况时，Home Assistant 都会更新事件状态：
 
-- `received`: The notification arrives on the device.
-- `clicked`: The recipient interacts with the notification.
-- `closed`: The notification is dismissed without interaction.
+- `received`：通知到达设备。
+- `clicked`：接收者与通知进行了交互。
+- `closed`：通知在未交互的情况下被关闭。
 
-Each event includes **state attributes** that provide additional context:
+每个事件都包含提供额外上下文的 **状态属性**：
 
-- `tag`: The identifier of the notification.
-- `action`: The identifier of the action, if the recipient selected an action button in the notification.
-- Any extra data that was included in the payload of the notification.
+- `tag`：通知的标识符。
+- `action`：动作的标识符（如果接收者在通知中选择了动作按钮）。
+- 通知负载中包含的任何额外数据。
 
 {% include integrations/actions.md %}
 
-## Enabling HTML5 Push Notifications behind an NGINX reverse proxy with authentication
+## 在带认证的 NGINX 反向代理后启用 HTML5 推送通知
 
-If your Home Assistant instance is behind an NGINX reverse proxy with authentication enabled, device events may fail to reach Home Assistant. This happens because the authentication token used by the HTML5 Push Notifications integration may not pass through the proxy correctly.
+如果您的 Home Assistant 实例位于启用了认证的 NGINX 反向代理之后，设备事件可能无法到达 Home Assistant。这是因为 HTML5 推送通知集成使用的认证令牌可能无法正确通过代理。
 
-To allow callback requests from devices, add the following location block to your NGINX configuration:
+要允许来自设备的回调请求，请将以下 location 块添加到您的 NGINX 配置中：
 
 ```bash
 location /api/notify.html5/callback {
@@ -102,31 +102,31 @@ location /api/notify.html5/callback {
 }
 ```
 
-This configuration allows requests to the callback endpoint to bypass `htpasswd` authentication, while still requiring the `Authorization` HTTP header to be present.
+此配置允许对回调端点的请求绕过 `htpasswd` 认证，同时仍要求存在 `Authorization` HTTP 头。
 
-If callbacks still do not work, explicitly forward the Authorization header to Home Assistant by adding:
+如果回调仍然无法工作，请通过添加以下内容将 Authorization 头显式转发给 Home Assistant：
 
 ```bash
     proxy_set_header Authorization $http_authorization;
     proxy_pass_header Authorization;
 ```
 
-## Data updates
+## 数据更新
 
-The **HTML5 Push Notifications** integration sends notifications to target devices through push messaging services, while events from devices are pushed directly to your Home Assistant instance.
+**HTML5 推送通知**集成通过推送消息服务向目标设备发送通知，而来自设备的事件则直接推送到您的 Home Assistant 实例。
 
-## Known limitations
+## 已知限制
 
-Supported features can vary depending on the browser and platform you are using. Refer to the [MDN Notifications API documentation](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API#browser_compatibility) for a detailed overview of compatibility across environments.
+支持的功能可能因您使用的浏览器和平台而异。有关各环境兼容性的详细概述，请参阅 [MDN Notifications API 文档](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API#browser_compatibility)。
 
-## Troubleshooting
+## 故障排除
 
-The **HTML5 Push Notifications** integration relies on an active internet connection for sending notifications and receiving events. If you encounter issues, verify that your network connection is stable and your Home Assistant instance is reachable from the internet.
+**HTML5 推送通知**集成依赖活动的互联网连接来发送通知和接收事件。如果遇到问题，请验证您的网络连接是否稳定，以及您的 Home Assistant 实例是否可以从互联网访问。
 
-In any case, when reporting an issue, please enable [debug logging](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics), restart the integration, and as soon as the issue reoccurs, stop the debug logging again (_download of debug log file will start automatically_). If you have collected the debug log, provide it with the issue report.
+无论如何，在报告问题时，请启用[调试日志](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)，重启该集成，一旦问题再次出现，立即停止调试日志（_调试日志文件将自动开始下载_）。如果您已收集了调试日志，请将其与问题报告一起提供。
 
-## Removing the integration
+## 移除集成
 
-This integration follows standard integration removal.
+此集成遵循标准的集成移除流程。
 
 {% include integrations/remove_device_service.md %}

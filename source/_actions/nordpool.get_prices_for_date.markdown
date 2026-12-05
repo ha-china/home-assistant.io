@@ -1,56 +1,56 @@
 ---
-title: "Get prices for date"
+title: "获取指定日期的价格"
 action: nordpool.get_prices_for_date
 domain: nordpool
 response: required
-description: "Retrieves the prices for a specific date."
+description: "检索特定日期的价格。"
 related_actions:
   - nordpool.get_price_indices_for_date
 ---
 
-The integration entities provide price information only for the current date. The **Nord Pool: Get prices for date** action retrieves prices for any date within the last two months or for tomorrow.
+集成实体仅提供当前日期的价格信息。**Nord Pool: Get prices for date** 动作可检索过去两个月内任意日期或明天的价格。
 
-For example, you can use the result in a trigger-based template sensor.
+例如，您可以在基于触发器的模板传感器中使用该结果。
 
 {% include actions/ui_header.md %}
 
-To get prices for a date from an automation or a script:
+要从自动化或脚本中获取某个日期的价格：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Nord Pool: Get prices for date**.
-6. Select the **Config entry** and the **Date**. Optionally, set the **Areas** and **Currency**.
-7. In the **Response variable** field, enter a name to store the data in, such as `price_for_date`.
-8. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Nord Pool: Get prices for date**。
+6. 选择 **Config entry** 和 **Date**。可选地，设置 **Areas** 和 **Currency**。
+7. 在 **Response variable** 字段中，输入一个用于存储数据的名称，例如 `price_for_date`。
+8. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Config entry:
-  description: The Nord Pool configuration entry to use for this action.
+  description: 此动作要使用的 Nord Pool 配置条目。
   required: true
 Date:
-  description: The date to get prices for. Only dates from two months in the past to one day in the future are allowed.
+  description: 要获取价格的日期。仅允许从过去两个月到未来一天的日期。
   required: true
 Areas:
-  description: One or multiple market areas to get prices for. If left empty, the areas from the configuration entry are used.
+  description: 要获取价格的一个或多个市场区域。如果留空，则使用配置条目中的区域。
   required: false
 Currency:
-  description: The currency to get prices in. If left empty, the currency from the configuration entry is used.
+  description: 获取价格所用的货币。如果留空，则使用配置条目中的货币。
   required: false
 {% endoptions_ui %}
 
 {% note %}
-The public API only provides past pricing information for up to two months. Although Nord Pool operates in the CET/CEST timezone, all data is returned in UTC. Tomorrow's prices are typically released around 13:00 CET/CEST. Requesting them earlier returns an error.
+公共 API 仅提供最多过去两个月的历史价格信息。尽管 Nord Pool 运行在 CET/CEST 时区，但所有数据均以 UTC 返回。明天的价格通常在 CET/CEST 时间 13:00 左右发布，提前请求会返回错误。
 {% endnote %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `nordpool.get_prices_for_date`. Store the result in a response variable so you can use it in later steps:
+在 YAML 中，此动作引用为 `nordpool.get_prices_for_date`。将结果存储在响应变量中，以便在后续步骤中使用：
 
 {% example %}
 action: |
@@ -65,47 +65,44 @@ action: |
     response_variable: price_for_date
 {% endexample %}
 
-This fetches the prices for the given date in the SE3 and SE4 areas, in Swedish krona.
+这将以瑞典克朗获取 SE3 和 SE4 区域在指定日期的价格。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 config_entry:
   description: >
-    The Nord Pool configuration entry to use for this action.
+    此动作要使用的 Nord Pool 配置条目。
   required: true
   type: string
 date:
   description: >
-    The date to get prices for. Only dates from two months in the past to one
-    day in the future are allowed.
+    要获取价格的日期。仅允许从过去两个月到未来一天的日期。
   required: true
   type: date
 areas:
   description: >
-    One or multiple market areas to get prices for. If left empty, the areas
-    from the configuration entry are used.
+    要获取价格的一个或多个市场区域。如果留空，则使用配置条目中的区域。
   required: false
   type: list
 currency:
   description: >
-    The currency to get prices in. If left empty, the currency from the
-    configuration entry is used.
+    获取价格所用的货币。如果留空，则使用配置条目中的货币。
   required: false
   type: string
 {% endoptions_yaml %}
 
-## Response data
+## 响应数据
 
 {% include actions/response.md %}
 
-The response contains one entry per requested area. Each area holds a list of price intervals with the following fields:
+响应中每个请求的区域包含一个条目。每个区域包含一个价格区间列表，具有以下字段：
 
-- `start`: The start date and time of the interval, in UTC.
-- `end`: The end date and time of the interval, in UTC.
-- `price`: The price for the interval, in the requested currency per MWh.
+- `start`: 区间的开始日期和时间，UTC 时间。
+- `end`: 区间的结束日期和时间，UTC 时间。
+- `price`: 该区间的价格，以请求的货币每 MWh 计。
 
-A shortened example of the response looks like this:
+响应的简短示例如下：
 
 ```yaml
 SE3:

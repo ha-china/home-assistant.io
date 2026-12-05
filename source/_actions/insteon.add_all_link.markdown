@@ -1,47 +1,47 @@
 ---
-title: "Add All-Link"
+title: "添加 All-Link"
 action: insteon.add_all_link
 domain: insteon
-description: "Puts the Insteon Modem into All-Linking mode to link a device."
+description: "将 Insteon 调制解调器置于 All-Linking 模式以链接设备。"
 related_actions:
   - insteon.delete_all_link
   - insteon.add_default_links
 ---
 
-The **Insteon: Add All-Link** action puts the Insteon Modem (IM) into All-Linking mode so you can link a device to it. The modem can be linked as a controller or as a responder.
+**Insteon: Add All-Link** 动作会将 Insteon 调制解调器（IM）置于 All-Linking 模式，以便您将设备链接到它。调制解调器可以作为控制器（controller）或响应器（responder）进行链接。
 
-This is useful when you want to manually build an All-Link between the modem and a device, for example to extend or repair the links that let your Insteon devices talk to each other.
+当您想要在调制解调器和设备之间手动建立 All-Link 时，此功能非常有用，例如用于扩展或修复让您的 Insteon 设备相互通信的链接。
 
-After starting this action, complete the link on the device: if the modem is a controller, put it into linking mode and then press the SET button on the device. If the modem is a responder, press the SET button on the device and then put the modem into linking mode.
+启动此动作后，请在设备上完成链接：如果调制解调器是控制器，请将其置于链接模式，然后按下设备上的 SET 按钮。如果调制解调器是响应器，请先按下设备上的 SET 按钮，然后将调制解调器置于链接模式。
 
 {% include actions/ui_header.md %}
 
-To start All-Linking mode from an automation or a script:
+要从自动化或脚本中启动 All-Linking 模式：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Insteon: Add All-Link**.
-6. Enter the **Group** number and choose the **Mode**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Insteon: Add All-Link**。
+6. 输入 **Group** 编号并选择 **Mode**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label. Only users with administrator rights can run this action.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。只有拥有管理员权限的用户才能运行此动作。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Group:
-  description: The All-Link group number.
+  description: All-Link 组编号。
   required: true
 Mode:
-  description: The linking mode of the Insteon Modem, either `controller` or `responder`.
+  description: Insteon 调制解调器的链接模式，为 `controller` 或 `responder`。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `insteon.add_all_link`. A basic example looks like this:
+在 YAML 中，此动作称为 `insteon.add_all_link`。一个基本示例如下所示：
 
 {% example %}
 action: |
@@ -51,19 +51,19 @@ action: |
     mode: controller
 {% endexample %}
 
-This puts the modem into All-Linking mode as a controller for group 1.
+这会将调制解调器置于组 1 的控制器 All-Linking 模式。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 group:
   description: >
-    The All-Link group number.
+    All-Link 组编号。
   required: true
   type: integer
 mode:
   description: >
-    The linking mode of the Insteon Modem. Set to `controller` or `responder`.
+    Insteon 调制解调器的链接模式。设置为 `controller` 或 `responder`。
   required: true
   type: string
 {% endoptions_yaml %}

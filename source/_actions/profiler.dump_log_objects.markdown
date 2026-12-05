@@ -1,41 +1,41 @@
 ---
-title: "Dump log objects"
+title: "转储日志对象"
 action: profiler.dump_log_objects
 domain: profiler
-description: "Logs the representation of objects of a given type in memory."
+description: "将内存中给定类型的对象的表示形式记录到日志中。"
 related_actions:
   - profiler.start_log_objects
   - profiler.stop_log_objects
   - profiler.start_log_object_sources
 ---
 
-Use this action to investigate objects in memory. When [Start logging objects](/actions/profiler.start_log_objects/) highlights the growth of a collection of objects in memory, this action helps you investigate it. The representation of each object that matches the given **Type** is logged.
+使用此动作来调查内存中的对象。当[开始记录对象](/actions/profiler.start_log_objects/)显示内存中某组对象在增长时，此动作可以帮助你进行调查。每个与给定**类型**匹配的对象的表示形式都会被记录到日志中。
 
-This action requires an administrator account.
+此动作需要管理员账户。
 
 {% include actions/ui_header.md %}
 
-To dump log objects from an automation or a script:
+要从自动化或脚本中转储日志对象：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. Search for and select **Profiler: Dump log objects**.
-6. Set the **Type** of object to dump to the log.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择**创建自动化** > **创建新自动化**。
+3. 如果你正在设置新的自动化，请在**当**部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 搜索并选择 **Profiler: Dump log objects**。
+6. 设置要转储到日志中的对象的**类型**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Type:
-  description: The type of object to dump to the log.
+  description: 要转储到日志中的对象类型。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `profiler.dump_log_objects`. A basic example looks like this:
+在 YAML 中，此动作写作 `profiler.dump_log_objects`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,22 +44,22 @@ action: |
     type: RenderInfo
 {% endexample %}
 
-This logs the representation of every `RenderInfo` object in memory.
+这会将内存中每个 `RenderInfo` 对象的表示形式记录到日志中。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 type:
-  description: The type of object to dump to the log.
+  description: 要转储到日志中的对象类型。
   required: true
   type: string
 {% endoptions_yaml %}
 
-This action does not support targets.
+此动作不支持目标。
 
-## Good to know
+## 了解更多
 
-This action is useful for investigating the state of objects in memory. For example, if your system has templates that render too frequently, you can find which templates are the source of the problem by dumping the `Template` objects:
+此动作可用于调查内存中对象的状态。例如，如果你的系统中有渲染过于频繁的模板，你可以通过转储 `Template` 对象来找出哪些模板是问题的根源：
 
 ```yaml
 action: profiler.dump_log_objects

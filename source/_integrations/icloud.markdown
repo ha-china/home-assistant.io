@@ -1,124 +1,124 @@
 ---
-description: Instructions on how to use iCloud to track devices in Home Assistant.
+description: 有关如何在 Home Assistant 中使用 iCloud 追踪设备的说明。
 ha_release: '0.10'
 ha_domain: icloud
 ---
 
-The **Apple iCloud** {% term integration %} allows you to detect presence using the [iCloud](https://www.icloud.com/) service. iCloud allows users to track their location on iOS devices.
+**Apple iCloud** {% term integration %} 集成允许您通过 [iCloud](https://www.icloud.com/) 服务检测是否在家。iCloud 允许用户在 iOS 设备上追踪自己的位置。
 
-There is currently support for the following platforms within Home Assistant:
+目前 Home Assistant 支持以下平台：
 
-- [Binary sensor](#binary-sensor)
-- [Button](#button)
-- [Calendar](#calendar)
-- [Device tracker](#device-tracker)
-- [Sensor](#sensor)
-- [To-do list](#to-do-list)
+- [二进制传感器](#binary-sensor)
+- [按钮](#button)
+- [日历](#calendar)
+- [设备追踪器](#device-tracker)
+- [传感器](#sensor)
+- [待办事项列表](#to-do-list)
 
-It does require that your devices are registered with the [Find My](https://www.apple.com/icloud/find-my/) service.
+它要求您的设备已在 [Find My](https://www.apple.com/icloud/find-my/) 服务中注册。
 
 {% include integrations/config_flow.md %}
 
 {% warning %}
-You may receive recurring emails and notifications from Apple stating that someone has logged into your account if the integration is improperly configured. If this occurs, select `Don't Allow` on your iOS device and reconfigure the Integration Credentials when prompted.
+如果集成配置不当，您可能会收到 Apple 反复发来的电子邮件和通知，提示有人登录了您的账户。如果发生这种情况，请在您的 iOS 设备上选择 `Don't Allow`，并在收到提示时重新配置集成凭据。
 
-For the notification, press "Allow", then "OK".
+对于通知，请按“允许”，然后按“好”。
 {% endwarning %}
 
-To prevent excessive battery drainage, a dynamic interval is used for each individual device instead of a fixed interval for all devices linked to one account. The dynamic interval is based on the current zone of a device, the distance towards home and the battery level of the device.
+为防止电池过度消耗，系统会为每台设备使用动态间隔，而不是为同一账户关联的所有设备使用固定间隔。动态间隔基于设备当前所在的地理位置区域（zone）、与家的距离以及设备的电池电量。
 
-If you remove a device from your Apple Account, or Apple otherwise stops listing it, Home Assistant removes the device and all of its entities automatically the next time the account updates. If the device is listed again later, it returns with the area, name, labels and entity settings it had before.
+如果您从 Apple 账户中移除某台设备，或者 Apple 不再列出该设备，Home Assistant 会在账户下次更新时自动移除该设备及其所有实体。如果该设备之后再次被列出，它会以之前的区域、名称、标签和实体设置恢复。
 
-## Two-factor authentication
+## 双重认证
 
-Use your regular Apple Account password when setting up the integration. If Apple requires two-factor authentication, Home Assistant asks you to enter the six-digit verification code displayed on one of your trusted Apple devices or sent to your trusted phone number.
+设置集成时请使用您的常规 Apple 账户密码。如果 Apple 要求双重认证（two-factor authentication），Home Assistant 会要求您输入在您某台受信任的 Apple 设备上显示的、或发送到您受信任电话号码的六位验证码。
 
-If you do not receive a verification code, select **Request a new verification code** in the verification step to ask Apple to send another code.
+如果您没有收到验证码，请在验证步骤中选择**请求新的验证码**，让 Apple 再发送一个验证码。
 
-## In case of troubleshooting
+## 故障排查
 
-Delete the integration's configuration (most likely in `/config/.storage/icloud`), then retry.
+删除集成的配置（最有可能位于 `/config/.storage/icloud`），然后重试。
 
-## Configuration options
+## 配置选项
 
-The integration provides the following configuration options:
+该集成提供以下配置选项：
 
 {% configuration_basic %}
 Include completed reminders:
-  description: Fetch completed reminders as well as unfinished ones. Defaults to `false`.
+  description: 同时获取已完成的提醒和未完成的提醒。默认为 `false`。
 {% endconfiguration_basic %}
 
-## Platforms
+## 平台
 
-### Binary sensor
+### 二进制传感器
 
-The iCloud integration adds the following binary sensors for each device on your Apple Account. Some binary sensors are only added if the device supports them.
+iCloud 集成为您 Apple 账户上的每台设备添加以下二进制传感器。某些二进制传感器只有在设备支持时才会添加。
 
-- **Online**: Whether the device can currently be reached.
-- **Lost mode**: Whether Lost Mode is turned on.
-- **Low power mode**: Whether Low Power Mode is turned on.
-- **Activation lock**: Whether Activation Lock is turned on.
-- **Location services**: Whether location services are turned on.
-- **Location current**: Shows **Problem** when Apple flags the last known location as outdated, and **OK** otherwise. Only added for devices that report a location.
-- **Location accurate**: Shows **Problem** when Apple flags the last known location as inaccurate, and **OK** otherwise. Only added for devices that report a location.
-- **Wipe in progress**: Whether an erase is currently running on the device.
-- **Remote lock**: Whether Apple has accepted a remote lock that has not been applied to the device yet.
-- **Locating**: Whether the device is being located right now. The integration asks Apple for a location on every update, so this entity is on most of the time and is [disabled by default](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+- **在线**：设备当前是否可以联系到。
+- **丢失模式**：丢失模式是否已开启。
+- **低电量模式**：低电量模式是否已开启。
+- **激活锁**：激活锁是否已开启。
+- **定位服务**：定位服务是否已开启。
+- **位置当前**：当 Apple 将最后已知位置标记为过时时显示**问题**，否则显示**正常**。仅为报告位置的设备添加。
+- **位置精确**：当 Apple 将最后已知位置标记为不精确时显示**问题**，否则显示**正常**。仅为报告位置的设备添加。
+- **正在抹除**：设备当前是否正在执行抹除操作。
+- **远程锁定**：Apple 是否已接受尚未应用到设备上的远程锁定请求。
+- **正在定位**：设备当前是否正在被定位。该集成在每次更新时都会向 Apple 请求位置，因此该实体大部分时间处于开启状态，并且[默认禁用](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
-### Button
+### 按钮
 
-The iCloud integration adds a button for each device that can play a sound.
+iCloud 集成为每台可以播放声音的设备添加一个按钮。
 
-- **Play sound**: Plays the Lost device sound on the device, which is useful for finding a misplaced device. The device rings even when it is set to **Mute** or **Do not disturb**.
+- **播放声音**：在设备上播放“查找设备”的声音，有助于找到放错位置的设备。即使设备被设置为**静音**或**勿扰模式**，设备也会响铃。
 
-### Calendar
+### 日历
 
-The iCloud integration adds a calendar entity for each of your iCloud calendars, showing the event in progress or the next one due. Calendars are read-only, so events cannot be created or edited from Home Assistant.
+iCloud 集成为您的每个 iCloud 日历添加一个日历实体，显示正在进行的事件或下一个即将开始的事件。日历为只读，因此无法从 Home Assistant 创建或编辑事件。
 
-### Device tracker
+### 设备追踪器
 
-The iCloud integration will track available devices on your iCloud account.
+iCloud 集成将追踪您 iCloud 账户上的可用设备。
 
-### Sensor
+### 传感器
 
-The iCloud integration adds the following sensors for each device on your Apple Account. Some sensors are only added if the device supports them.
+iCloud 集成为您 Apple 账户上的每台设备添加以下传感器。某些传感器只有在设备支持时才会添加。
 
-- **Battery**: The battery level of the device.
-- **Battery status**: Whether the battery is charging, full, or not charging.
-- **Status**: The status Apple reports for the device, such as online, offline, or pending.
-- **Owner**: The family member the device belongs to, or the owner of the Apple Account if you did not set up the integration with family sharing.
-- **Last located**: When the device was last located.
-- **Location type**: How the location was determined, such as GPS, Wi-Fi, or cellular.
-- **Location accuracy**: How accurate the location is, in meters.
-- **Altitude**: The altitude of the location, in meters.
-- **Floor**: The floor level of the location, where Apple reports one.
-- **Last locked**: When the device was last locked.
-- **Last lost**: When the device was last put into Lost Mode.
-- **Last wiped**: When the device was last erased.
+- **电池**：设备的电池电量。
+- **电池状态**：电池是正在充电、已充满还是未充电。
+- **状态**：Apple 报告的设备状态，例如在线、离线或待定。
+- **所有者**：设备所属的家庭成员，如果您未通过家庭共享设置集成，则为 Apple 账户的所有者。
+- **最后定位时间**：设备最后一次被定位的时间。
+- **位置类型**：位置的确定方式，例如 GPS、Wi-Fi 或蜂窝网络。
+- **位置精度**：位置的精确程度，单位为米。
+- **海拔**：位置的海拔高度，单位为米。
+- **楼层**：位置的楼层，仅当 Apple 报告时才有。
+- **最后锁定时间**：设备最后一次被锁定的时间。
+- **最后丢失时间**：设备最后一次被置于丢失模式的时间。
+- **最后抹除时间**：设备最后一次被抹除的时间。
 
-The location sensors are only added for devices that report a location, and the lock, Lost Mode, and erase sensors only for devices that support those features. The **Floor**, **Last locked**, **Last lost**, and **Last wiped** entities are disabled by default.
+位置传感器仅为报告位置的设备添加，而锁定、丢失模式和抹除传感器仅为支持相应功能的设备添加。**楼层**、**最后锁定时间**、**最后丢失时间**和**最后抹除时间**实体默认禁用。
 
-### To-do list
+### 待办事项列表
 
-The iCloud integration adds a to-do list entity for each of your Apple Reminders lists. You can add, edit, complete, and delete reminders, including their due date and notes. Changes sync back to your Apple devices. By default, only unfinished reminders are fetched. To also fetch completed reminders, enable **Include completed reminders** in the [configuration options](#configuration-options).
+iCloud 集成为您的每个 Apple 提醒事项列表添加一个待办事项列表实体。您可以添加、编辑、完成和删除提醒，包括其截止日期和备注。更改会同步回您的 Apple 设备。默认情况下，仅获取未完成的提醒。要同时获取已完成的提醒，请在[配置选项](#configuration-options)中启用**Include completed reminders**。
 
-Reminder groups hold other lists rather than reminders, so they do not appear as to-do lists. Home Assistant to-do lists are flat, so subtasks appear as regular items rather than nested under a parent. They are listed directly below the reminder they belong to, the way you see them in Reminders on your Apple devices.
+提醒分组包含的是其他列表而非提醒，因此它们不会显示为待办事项列表。Home Assistant 的待办事项列表是扁平的，因此子任务会显示为普通项目，而不是嵌套在父任务之下。它们会直接列在所属提醒的下方，就像您在 Apple 设备上的“提醒事项”中看到的那样。
 
 {% note %}
-If you have [Advanced Data Protection](https://support.apple.com/en-us/102651) turned on, your reminders are end-to-end encrypted and Home Assistant cannot read them yet. Those reminders are left out of the to-do list, so a list can look shorter in Home Assistant than it does on your Apple devices.
+如果您开启了[高级数据保护](https://support.apple.com/en-us/102651)，您的提醒事项将进行端到端加密，Home Assistant 暂时无法读取它们。这些提醒事项不会包含在待办事项列表中，因此列表在 Home Assistant 中可能看起来比在您的 Apple 设备上要短。
 {% endnote %}
 
 {% include integrations/actions.md %}
 
-## Media source
+## 媒体源
 
-iCloud photo albums and shared streams are displayed in the media browser, "Media" > "iCloud". This will display a list of configured iCloud accounts, selecting the account will give a choice of "Albums" and "Shared Streams". Selection of these will give a list of available photo albums, and selecting these will display the current contents of the album.
+iCloud 相册和共享相簿流会显示在媒体浏览器中的“媒体” > “iCloud”下。这里会显示已配置的 iCloud 账户列表，选择账户后可以选择“相册”或“共享相簿流”。选择后会显示可用的照片相册列表，再选择相册即可显示该相册的当前内容。
 
-## Diagnostics
+## 诊断
 
-The integration provides [diagnostics](/docs/configuration/troubleshooting/#download-diagnostics) to help with troubleshooting. There are two downloads:
+该集成提供[诊断](/docs/configuration/troubleshooting/#download-diagnostics)功能以帮助排查问题。有两种下载：
 
-- The integration download contains the account information and the data Apple reports for every device.
-- Each device page has its own download, containing the data Apple reports for that device. For devices Apple no longer reports, the download falls back to the account information.
+- 集成下载包含账户信息以及 Apple 为每台设备报告的数据。
+- 每个设备页面都有自己的下载，包含 Apple 为该设备报告的数据。对于 Apple 不再报告的设备，下载内容会回退为账户信息。
 
-Your username and password, device and personal identifiers, location coordinates, family member names, and the Lost Mode contact number and message are redacted. The device name is kept so you can tell the downloads apart.
+您的用户名和密码、设备和个人标识符、位置坐标、家庭成员姓名，以及丢失模式的联系电话和消息都会被脱敏。设备名称会保留，以便您区分不同的下载内容。

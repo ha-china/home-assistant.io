@@ -1,40 +1,40 @@
 ---
-title: Add password
+title: 添加密码
 action: switchbot.add_password
 domain: switchbot
-description: "Adds a password to a SwitchBot Keypad Vision device."
+description: "为 SwitchBot Keypad Vision 设备添加密码。"
 ---
 
-The **SwitchBot Bluetooth: Add password** action adds a password to a SwitchBot Keypad Vision device. After you add it, the password can be used to unlock the linked device on the keypad.
+**SwitchBot 蓝牙：添加密码**动作为 SwitchBot Keypad Vision 设备添加密码。添加后，该密码可用于在键盘上解锁关联的设备。
 
-The password must be 6 to 12 digits long.
+密码长度必须为 6 到 12 位数字。
 
 {% include actions/ui_header.md %}
 
-To add a password from an automation or a script:
+要从自动化或脚本中添加密码：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create** to start a new one.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **SwitchBot Bluetooth: Add password**.
-6. Select the **Device** and enter the **Password**.
-7. Select **Save**.
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 打开现有的自动化或脚本，或选择**创建**以新建一个。
+3. 如果您正在设置新的自动化，请在**当**部分添加触发器。脚本不需要触发器。
+4. 在**然后执行**部分，选择**添加动作**。
+5. 在搜索框中搜索并选择 **SwitchBot 蓝牙：添加密码**。
+6. 选择**设备**并输入**密码**。
+7. 选择**保存**。
 
-### Options in the UI
+### UI 中的选项
 
 {% options_ui %}
 Device:
-  description: The Keypad Vision device to add the password to.
+  description: 要添加密码的 Keypad Vision 设备。
   required: true
 Password:
-  description: A 6 to 12 digit password.
+  description: 一个 6 到 12 位数字的密码。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `switchbot.add_password`. A basic example looks like this:
+在 YAML 中，此动作引用为 `switchbot.add_password`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -44,27 +44,27 @@ action: |
     password: "123456"
 {% endexample %}
 
-This adds the password `123456` to the selected Keypad Vision device.
+这会向所选的 Keypad Vision 设备添加密码 `123456`。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 device_id:
   description: >
-    The device ID of the Keypad Vision device to add the password to.
+    要添加密码的 Keypad Vision 设备的设备 ID。
   required: true
   type: string
 password:
   description: >
-    A 6 to 12 digit password.
+    一个 6 到 12 位数字的密码。
   required: true
   type: string
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- This action is available on SwitchBot Keypad Vision devices.
-- The password must be 6 to 12 digits long.
+- 此动作适用于 SwitchBot Keypad Vision 设备。
+- 密码长度必须为 6 到 12 位数字。
 
 {% include actions/try_it.md %}
 

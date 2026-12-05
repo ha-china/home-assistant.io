@@ -1,29 +1,29 @@
 ---
-description: Instructions on how to integrate an OwnTone server into Home Assistant.
+description: 将 OwnTone 服务器集成到 Home Assistant 的说明。
 ha_release: '0.110'
 ha_domain: forked_daapd
 ---
 
-The **OwnTone** {% term integration %} allows you to control your [OwnTone (previously forked-daapd)](https://github.com/owntone/owntone-server) server from Home Assistant. This integration can control the OwnTone outputs (zones) with limited playback control (play/pause, previous/next track) and media info support. Playlist manipulation is not supported.
+**OwnTone** {% term integration %} 允许您从 Home Assistant 控制 [OwnTone（之前称为 forked-daapd）](https://github.com/owntone/owntone-server) 服务器。该集成可以控制 OwnTone 的输出（区域），支持有限的播放控制（播放/暂停、上一曲/下一曲）以及媒体信息支持。不支持播放列表操作。
 
-## Requirements
+## 要求
 
-The OwnTone integration requires an OwnTone server built with libwebsockets enabled, version >= 27.0.
+OwnTone 集成需要一个启用了 libwebsockets 的 OwnTone 服务器，版本 >= 27.0。
 
 {% include integrations/config_flow.md %}
 
-## Outputs
+## 输出
 
-Once the OwnTone integration is set up, outputs will automatically be loaded from the server and added to Home Assistant in real-time.
+OwnTone 集成设置完成后，输出将从服务器自动加载，并实时添加到 Home Assistant 中。
 
-## Pipes
+## 管道
 
-As OwnTone supports playing audio input via a pipe, this integration supports the forwarding of basic player controls (play, pause, next track, previous track) directly to the pipe's source. Currently, only the pipe source librespot-java is supported. To use this, configure your OwnTone server to autostart pipes and name your librespot-java pipe "librespot-java" (accompanying metadata is also supported through OwnTone via a metadata pipe named "librespot-java.metadata"). The OwnTone integration will find the librespot-java pipe in the database and will set it up as a source.
+由于 OwnTone 支持通过管道（pipe）播放音频输入，该集成支持将基本播放器控制（播放、暂停、下一曲、上一曲）直接转发到管道的源。目前仅支持管道源 librespot-java。要使用此功能，请将您的 OwnTone 服务器配置为自动启动管道，并将您的 librespot-java 管道命名为 "librespot-java"（通过名为 "librespot-java.metadata" 的元数据管道，还可以支持随附的元数据）。OwnTone 集成将在数据库中找到 librespot-java 管道，并将其设置为源。
 
-## Playlists
+## 播放列表
 
-The OwnTone integration will treat playlists in the database as sources. The number of playlists shown as sources can be set in the integration's configuration options.
+OwnTone 集成会将数据库中的播放列表视为源。可以在集成的配置选项中设置显示为源的播放列表数量。
 
 ## Spotify
 
-The OwnTone integration supports media browsing via the [Spotify integration](/integrations/spotify). However, to play Spotify content, your OwnTone instance must be logged in with Spotify. This can be done through OwnTone's own web interface. For more details, see [OwnTone's notes on Spotify](https://owntone.github.io/owntone-server/integrations/spotify/#spotify). You should log in with the same Spotify account for both the OwnTone server and the Home Assistant [Spotify integration](/integrations/spotify).
+OwnTone 集成支持通过 [Spotify 集成](/integrations/spotify) 进行媒体浏览。但是，要播放 Spotify 内容，您的 OwnTone 实例必须已登录 Spotify。这可以通过 OwnTone 自己的网页界面完成。更多详情，请参阅 [OwnTone 关于 Spotify 的说明](https://owntone.github.io/owntone-server/integrations/spotify/#spotify)。您应该为 OwnTone 服务器和 Home Assistant 的 [Spotify 集成](/integrations/spotify) 登录同一个 Spotify 账户。

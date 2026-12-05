@@ -1,5 +1,5 @@
 ---
-description: Enable the Home Assistant Link integration.
+description: 启用 Home Assistant Link 集成。
 ha_categories:
   - ai_voice.speech
   - other_ecosystems
@@ -7,34 +7,34 @@ ha_release: '0.60'
 ha_domain: cloud
 related:
   - url: https://support.nabucasa.com/hc/categories/24734619902749
-    title: Home Assistant Link user documentation
+    title: Home Assistant Link 用户文档
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Setting up a voice Assistant with Home Assistant Link
+    title: 使用 Home Assistant Link 设置语音助手
 ---
 
-The Home Assistant Link allows you to quickly integrate your local Home Assistant with various cloud services, such as the following:
+Home Assistant Link 可让你快速将本地 Home Assistant 与各种云服务集成，例如以下服务：
 
 - [Amazon Alexa](https://support.nabucasa.com/hc/articles/25619363899677)
 - [Google Home](https://support.nabucasa.com/hc/articles/25619376817053)
-- [Secure remote access](https://support.nabucasa.com/hc/sections/26496346499997)
-- [Speech-to-text](https://support.nabucasa.com/hc/articles/29718084245149)
-- [Text-to-speech](https://support.nabucasa.com/hc/articles/25619386304541)
-- [Offsite backup location](https://support.nabucasa.com/hc/sections/26353804834973)
-- [Webhooks support](https://support.nabucasa.com/hc/articles/25619382358685)
-- [Better WebRTC](https://support.nabucasa.com/hc/articles/25619464018461) for camera streaming
+- [安全远程访问](https://support.nabucasa.com/hc/sections/26496346499997)
+- [语音转文本](https://support.nabucasa.com/hc/articles/29718084245149)
+- [文本转语音](https://support.nabucasa.com/hc/articles/25619386304541)
+- [异地备份位置](https://support.nabucasa.com/hc/sections/26353804834973)
+- [Webhook 支持](https://support.nabucasa.com/hc/articles/25619382358685)
+- [更好的 WebRTC](https://support.nabucasa.com/hc/articles/25619464018461)，用于摄像头流式传输
 
-## Configuration
+## 配置
 
-This {% term integration %} is by default enabled, unless you've disabled or removed the [`default_config:`](/integrations/default_config/) line from your configuration. If that is the case, the following example shows you how to enable this integration manually:
+此 {% term integration %} 默认已启用，除非你已禁用或从配置中移除 [`default_config:`](/integrations/default_config/) 行。如果是这种情况，以下示例展示了如何手动启用此集成：
 
 ```yaml
 # Example configuration.yaml entry to enable the Home Assistant Link integration
 cloud:
 ```
 
-Documentation of further configuration possibilities are located at [NabuCasa](https://www.nabucasa.com/config/)
+有关更多配置可能性的文档位于 [NabuCasa](https://www.nabucasa.com/config/)
 
-Once activated, go to the configuration panel in Home Assistant, create an account, and log in. If you are not seeing the **Settings** panel, make sure you have the following option enabled in your {% term "`configuration.yaml`" %} file.
+激活后，转到 Home Assistant 中的配置面板，创建账户并登录。如果你没有看到 **设置** 面板，请确保你的 {% term "`configuration.yaml`" %} 文件中启用了以下选项。
 
 ```yaml
 config:
@@ -42,20 +42,20 @@ config:
 
 {% include integrations/actions.md %}
 
-## Home Assistant Link automation examples
+## Home Assistant Link 自动化示例
 
-With the remote access actions, you decide when your Home Assistant is reachable from outside your home.
+借助远程访问动作，你可以决定你的 Home Assistant 何时可从家外访问。
 
 {% include docs/paste_yaml_tip.md %}
 
-### Automation: turn on remote access when you leave home
+### 自动化：离开家时开启远程访问
 
-Only open up remote access when you actually need it. This automation turns it on when you leave home.
+仅在你真正需要时开启远程访问。此自动化会在你离开家时将其开启。
 
-- **Trigger**: Zone left
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: Home Assistant Link: Enable Home Assistant Link remote access
+- **触发器**：离开区域
+  - **目标**：你
+  - **区域**：家
+- **动作**：Home Assistant Link：启用 Home Assistant Link 远程访问
 
 {% details "YAML example for turning on remote access when you leave" %}
 
@@ -74,14 +74,14 @@ automation: |
 
 {% enddetails %}
 
-### Automation: turn off remote access when you get home
+### 自动化：到家时关闭远程访问
 
-When you're home, you reach Home Assistant on your local network. This automation turns remote access off when you arrive.
+当你在家时，你通过本地网络访问 Home Assistant。此自动化会在你到家时关闭远程访问。
 
-- **Trigger**: Zone entered
-  - **Target**: You
-  - **Zone**: Home
-- **Action**: Home Assistant Link: Disable Home Assistant Link remote access
+- **触发器**：进入区域
+  - **目标**：你
+  - **区域**：家
+- **动作**：Home Assistant Link：禁用 Home Assistant Link 远程访问
 
 {% details "YAML example for turning off remote access when you get home" %}
 

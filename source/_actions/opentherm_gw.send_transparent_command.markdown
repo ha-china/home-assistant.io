@@ -1,47 +1,47 @@
 ---
-title: "Send transparent command"
-action: opentherm_gw.send_transparent_command
+title: "发送透明命令"
+action: openterm_gw.send_transparent_command
 domain: opentherm_gw
-description: "Sends a custom OpenTherm Gateway command through a transparent interface."
+description: "通过透明接口向 OpenTherm Gateway 发送自定义命令。"
 ---
 
-The **OpenTherm Gateway: Send transparent command** action sends a custom [command](https://otgw.tclcode.com/firmware.html) directly to your OpenTherm Gateway through a transparent interface.
+**OpenTherm Gateway: Send transparent command**（发送透明命令）动作通过透明接口直接向您的 OpenTherm Gateway 发送自定义[命令](https://otgw.tclcode.com/firmware.html)。
 
 {% warning %}
-Improper use of this action may impair the performance of your central heating system.
+不当使用此动作可能会影响您中央供暖系统的性能。
 {% endwarning %}
 
 {% include actions/ui_header.md %}
 
-To send a transparent command from an automation or a script:
+要从自动化或脚本中发送透明命令：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **OpenTherm Gateway: Send transparent command**.
-6. Enter the **Gateway ID**, the **Command**, and the **Argument**.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在创建新的自动化，请在 **When** 部分添加触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **OpenTherm Gateway: Send transparent command**。
+6. 输入 **Gateway ID**、**Command** 和 **Argument**。
+7. 选择 **Save**。
 
-This action does not support targets. In the UI, you are not prompted to choose an area, device, entity, or label.
+此动作不支持目标。在用户界面中，系统不会提示您选择区域、设备、实体或标签。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Gateway ID:
-  description: The ID of the OpenTherm Gateway, as specified during configuration.
+  description: OpenTherm Gateway 的 ID，与配置期间指定的相同。
   required: true
 Command:
-  description: The command to send to the OpenTherm Gateway.
+  description: 要发送给 OpenTherm Gateway 的命令。
   required: true
 Argument:
-  description: The argument of the command to send to the OpenTherm Gateway.
+  description: 要发送给 OpenTherm Gateway 的命令的参数。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `opentherm_gw.send_transparent_command`. A basic example looks like this:
+在 YAML 中，此动作引用为 `opentherm_gw.send_transparent_command`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -52,24 +52,24 @@ action: |
     transp_arg: "23:59"
 {% endexample %}
 
-This sends the `SC` command with the given argument to the selected gateway.
+这会向所选网关发送带有给定参数的 `SC` 命令。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 gateway_id:
   description: >
-    The ID of the OpenTherm Gateway, as specified during configuration.
+    OpenTherm Gateway 的 ID，与配置期间指定的相同。
   required: true
   type: string
 transp_cmd:
   description: >
-    The command to send to the OpenTherm Gateway.
+    要发送给 OpenTherm Gateway 的命令。
   required: true
   type: string
 transp_arg:
   description: >
-    The argument of the command to send to the OpenTherm Gateway.
+    要发送给 OpenTherm Gateway 的命令的参数。
   required: true
   type: string
 {% endoptions_yaml %}

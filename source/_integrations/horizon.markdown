@@ -1,15 +1,15 @@
 ---
-description: Instructions how to integrate the Unitymedia Horizon HD Recorder into Home Assistant.
+description: 将 Unitymedia Horizon HD Recorder 集成到 Home Assistant 的说明。
 ha_release: 0.72
 ha_domain: horizon
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Unitymedia Horizon HD Recorder** {% term integration %} allows you to control a [Unitymedia](https://www.unitymedia.de) Horizon HD Recorder from Home Assistant.
+**Unitymedia Horizon HD Recorder** {% term integration %} 允许您从 Home Assistant 控制 [Unitymedia](https://www.unitymedia.de) Horizon HD Recorder。
 
-To add a Horizon HD Recorder to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将 Horizon HD Recorder 添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -21,19 +21,19 @@ media_player:
 
 {% configuration %}
   host:
-    description: The hostname or address of the device.
+    description: 设备的主机名或地址。
     required: true
     type: string
   port:
-    description: The port of the device to connect to.
+    description: 要连接的设备端口。
     required: false
     type: integer
   name:
-    description: The name of the device used in the frontend.
+    description: 在前端中使用的设备名称。
     required: false
     type: string
 {% endconfiguration %}
 
-#### Preparation of the Horizon HD Recorder
+#### Horizon HD Recorder 的准备工作
 
-The Home Networking ("Heimnetzwerk") service needs to be enabled at the settings menu of the Horizon receiver. Once you have set up the Media Library ("Medienbibliothek"), we can determine whether the device is turned on or off. Without this, the integration will fail to start.
+需要在 Horizon 接收机的设置菜单中启用家庭网络（"Heimnetzwerk"）服务。设置好媒体库（"Medienbibliothek"）后，我们就可以判断设备是开启还是关闭状态。否则，该集成将无法启动。
