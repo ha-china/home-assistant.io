@@ -1,42 +1,42 @@
 ---
 title: "macOS"
-description: "Run Home Assistant on your Mac, in a virtual machine."
+description: "在 Mac 上的虚拟机中运行 Home Assistant。"
 installation_type: macos
 ---
 {% comment %}
 The VirtualBox tab comes from source/_includes/installation/vm/virtualbox.md.
 {% endcomment %}
 
-On a Mac, Home Assistant runs in a virtual machine. Your Mac keeps running macOS, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+在 Mac 上，Home Assistant 运行在虚拟机中。您的 Mac 继续运行 macOS，而 {% term "Home Assistant Operating System" %} 在其旁边的虚拟机中运行。
 
-## Install Home Assistant Operating System
+## 安装 Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+前提条件：
 
-- VirtualBox on your Mac.
-  - If VirtualBox doesn't support your Mac and you have experience with virtual machines, you can try [UTM](https://mac.getutm.app/) instead.
+- Mac 上的 VirtualBox。
+  - 如果 VirtualBox 不支持您的 Mac，并且您有使用虚拟机的经验，可以尝试使用 [UTM](https://mac.getutm.app/) 代替。
 
-### Download the appropriate image
+### 下载合适的镜像
 
-Download the image that matches the chip of your Mac:
+下载与您 Mac 芯片匹配的镜像：
 
-- [VirtualBox (Intel chip)][vdi] (.vdi)
-- [VirtualBox (Apple silicon chip)][vdi_aarch64] (.vdi)
+- [VirtualBox（Intel 芯片）][vdi] (.vdi)
+- [VirtualBox（Apple silicon 芯片）][vdi_aarch64] (.vdi)
 
-After downloading the image, unzip the image before continuing.
+下载镜像后，请先解压镜像再继续。
 
-### Create and configure the virtual machine
+### 创建并配置虚拟机
 
-When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
+创建虚拟机时，请根据预期的工作负载分配内存和 CPU 资源。如果工作负载增加，您可以稍后增加这些资源。
 
-The virtual machine needs at least the following resources:
+虚拟机至少需要以下资源：
 
-- Memory: 2 GB of RAM
-- Processors: 2 vCPUs
+- 内存：2 GB RAM
+- 处理器：2 个 vCPU
 
-To create the virtual machine, follow these steps:
+要创建虚拟机，请按照以下步骤操作：
 
 {% tabbed_block %}
 
@@ -44,17 +44,17 @@ To create the virtual machine, follow these steps:
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### 启动您的虚拟机
 
-1. Start the virtual machine.
-   - Result: The Home Assistant Operating System starts. This can take a few minutes.
-2. In the browser of your Mac, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+1. 启动虚拟机。
+   - 结果：Home Assistant Operating System 启动。这可能需要几分钟时间。
+2. 在 Mac 的浏览器中，访问 <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>。
 
 {% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
+如果您的网络配置较为严格，可能需要通过 <a href="http://homeassistant" target="_blank">homeassistant</a> 或 `http://X.X.X.X`（将 X.X.X.X 替换为您虚拟机的 IP 地址）访问 Home Assistant。
 {% endnote %}
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+在 Home Assistant Operating System 安装完成并可访问后，您可以继续进行入门引导（onboarding）。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 

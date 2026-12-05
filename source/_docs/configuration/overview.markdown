@@ -1,49 +1,49 @@
 ---
-title: "Configuring Home Assistant"
-description: "An overview of how you set up your Home Assistant: your home information, people and users, entities and helpers, remote access, and the YAML configuration."
+title: "配置 Home Assistant"
+description: "如何设置 Home Assistant 的概览：家庭信息、人员和用户、实体和辅助元素、远程访问以及 YAML 配置。"
 related:
   - docs: /docs/configuration/basic/
-    title: Home information
+    title: 家庭信息
   - docs: /docs/configuration/
-    title: The configuration.yaml file
+    title: configuration.yaml 文件
 ---
 
-These pages explain how to set up your Home Assistant: the details of your home, the people who use it, how your entities are named and shown, and how you reach your Home Assistant from outside your home. You find most of these settings in the UI, under **Settings**. Some integrations and settings also use YAML, which is optional for most setups.
+这些页面介绍如何设置您的 Home Assistant：家庭的详细信息、使用它的人员、实体的命名和显示方式，以及如何从家外访问您的 Home Assistant。您可以在 UI 的 **设置** 下找到其中大部分设置。一些集成和设置也会使用 YAML，这对大多数设置来说是可选的。
 
-## Your home and the people in it
+## 您的家庭和家庭成员
 
-- [Home information](/docs/configuration/basic/): Your home's name, location, time zone, and units of measurement.
-- [Network](/docs/configuration/network/): The hostname, IP address, and Wi-Fi network settings of your system.
-- [People and user configuration](/docs/configuration/user-configuration/): Your own profile, and the people who use your Home Assistant.
+- [家庭信息](/docs/configuration/basic/)：您家庭的名称、位置、时区和计量单位。
+- [网络](/docs/configuration/network/)：系统的主机名、IP 地址和 Wi-Fi 网络设置。
+- [人员和用户配置](/docs/configuration/user-configuration/)：您自己的个人资料，以及使用您的 Home Assistant 的人员。
 
-## Entities and helpers
+## 实体和辅助元素
 
-- [Customizing entities](/docs/configuration/customizing-entities/): Rename or hide entities, and change their icons or other properties.
-- [Helpers](/docs/configuration/helpers/): Entities that you create yourself, such as a toggle, a timer, or a sensor that combines other sensors.
+- [自定义实体](/docs/configuration/customizing-entities/)：重命名或隐藏实体，并更改它们的图标或其他属性。
+- [辅助元素](/docs/configuration/helpers/)：您自己创建的实体，例如开关、定时器，或组合其他传感器的传感器。
 
-## Remote access and security
+## 远程访问和安全
 
-- [Remote access to Home Assistant](/docs/configuration/remote/): Ways to reach your Home Assistant from outside your home network.
-- [Securing your Home Assistant](/docs/configuration/securing/): Settings and practices that keep your Home Assistant secure.
+- [远程访问 Home Assistant](/docs/configuration/remote/)：从家庭网络之外访问您的 Home Assistant 的方法。
+- [保护您的 Home Assistant](/docs/configuration/securing/)：确保 Home Assistant 安全的设置和做法。
 
-## YAML configuration
+## YAML 配置
 
-Some integrations and settings are set up in the `configuration.yaml` file instead of the UI. You only need these pages if you edit this file.
+一些集成和设置是在 `configuration.yaml` 文件中配置的，而不是在 UI 中。只有当您编辑此文件时才需要这些页面。
 
-- [The configuration.yaml file](/docs/configuration/): When you need it, where to find it, and how to edit it safely.
-- [YAML syntax](/docs/configuration/yaml/): The rules you need to know to edit YAML by hand.
-- [Storing secrets in YAML](/docs/configuration/secrets/): Keep passwords and API keys in a separate `secrets.yaml` file.
-- [Splitting up the configuration](/docs/configuration/splitting_configuration/): Split `configuration.yaml` into smaller files.
-- [Packages](/docs/configuration/packages/): Bundle related YAML configuration from several integrations into one file.
-- [Entity component platform options](/docs/configuration/platform_options/): Shared entity options, such as the polling interval.
+- [configuration.yaml 文件](/docs/configuration/)：何时需要它、在哪里找到它，以及如何安全地编辑它。
+- [YAML 语法](/docs/configuration/yaml/)：手动编辑 YAML 时需要了解的规则。
+- [在 YAML 中存储密钥](/docs/configuration/secrets/)：将密码和 API 密钥保存在单独的 `secrets.yaml` 文件中。
+- [拆分配置](/docs/configuration/splitting_configuration/)：将 `configuration.yaml` 拆分为更小的文件。
+- [软件包](/docs/configuration/packages/)：将来自多个集成的相关 YAML 配置打包到一个文件中。
+- [实体组件平台选项](/docs/configuration/platform_options/)：共享的实体选项，例如轮询间隔。
 
-## How Home Assistant works
+## Home Assistant 的工作原理
 
-- [Entities and domains](/docs/configuration/entities_domains/): How devices, sensors, and services appear as entities, grouped by domain.
-- [State and state object](/docs/configuration/state_object/): What the state of an entity contains.
-- [Events](/docs/configuration/events/): How parts of Home Assistant tell each other that something has happened.
-- [Long-term statistics](/docs/configuration/long-term-statistics/): How Home Assistant keeps trends for sensors over months and years.
+- [实体和域](/docs/configuration/entities_domains/)：设备、传感器和服务如何以实体（entity）的形式呈现，并按域分组。
+- [状态和状态对象](/docs/configuration/state_object/)：实体的状态包含哪些内容。
+- [事件](/docs/configuration/events/)：Home Assistant 的各部分如何相互告知发生了某些事情。
+- [长期统计](/docs/configuration/long-term-statistics/)：Home Assistant 如何在数月和数年内保存传感器的趋势数据。
 
-## Troubleshooting
+## 故障排除
 
-- [Troubleshooting configuration](/docs/configuration/troubleshooting/): Find and fix problems in your configuration, turn on debug logging, and download diagnostics.
+- [配置故障排除](/docs/configuration/troubleshooting/)：查找并修复配置中的问题、开启调试日志记录以及下载诊断信息。

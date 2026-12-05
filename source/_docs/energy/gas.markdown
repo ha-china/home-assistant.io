@@ -1,50 +1,50 @@
 ---
-title: "Integrating your gas usage"
-description: "Learn how to add information about your gas usage to Home Assistant home energy management."
+title: "集成您的燃气用量"
+description: "了解如何将您的燃气用量信息添加到 Home Assistant 家庭能源管理中。"
 ---
 
-Some homes are connected to gas. Gas is being used to heat water, cook and heat up the home.
+有些家庭连接了燃气。燃气用于加热水、烹饪和为房屋供暖。
 
-Home Assistant allows you to track your gas usage and easily compare it against your energy usage for the same period of time.
+Home Assistant 允许您跟踪燃气用量，并轻松地将其与同一时间段的能源用量进行比较。
 
-## Individual gas devices
+## 单个燃气设备
 
-Similar to tracking individual energy devices, Home Assistant supports tracking gas usage of individual devices. This feature allows you to monitor gas consumption from specific appliances in your home, such as heat pumps.
+与跟踪单个能源设备类似，Home Assistant 支持跟踪单个设备的燃气用量。此功能允许您监控家中特定设备（例如热泵）的燃气消耗。
 
-You can create hierarchies of gas devices by setting one device as an "upstream device" of another. This prevents double-counting when you have, for example, a main gas meter and individual device meters. For more details on setting up device hierarchies and preventing double-counting, see the [individual devices documentation](/docs/energy/individual-devices/).
+您可以通过将一个设备设置为另一个设备的“上游设备”来创建燃气设备的层级结构。这样可以避免重复计算，例如当您有一个主燃气表和各个设备的分表时。有关设置设备层级结构和避免重复计算的更多详细信息，请参阅[单个设备文档](/docs/energy/individual-devices/)。
 
-## Hardware
+## 硬件
 
-Home Assistant needs a source that measures the amount of gas being consumed. How this is measured depends on your installation. For homes connected to a gas grid, the gas meter is usually the best source for this data. For off-grid setups, such as gas supplied from a tank or cylinders, this can be a different measurement source.
+Home Assistant 需要一个测量燃气消耗量的数据源。测量方式取决于您的安装情况。对于连接到燃气管网的家庭，燃气表通常是此数据的最佳来源。对于非管网供应的情况，例如由储罐或气瓶供气，则可能是其他测量来源。
 
-### Connect to your meter
+### 连接到您的燃气表
 
-If your home is connected to a gas grid, the best way to get this data is usually directly from the gas meter that sits between your house and the grid. In certain countries, these meters support standardized local readout methods or provide gas consumption information via the electricity meter.
+如果您的家庭连接到燃气管网，获取此数据的最佳方式通常是直接从位于您的房屋与管网之间的燃气表读取。在某些国家/地区，这些燃气表支持标准化的本地读取方式，或通过电表提供燃气消耗信息。
 
-#### Connect using a P1 port
+#### 使用 P1 端口连接
 
-The P1 port is a standardized port on electricity meters in the Netherlands, Belgium and Luxembourg which also provides gas consumption information. A P1 reader can connect to this port and receive real-time information.
+P1 端口是荷兰、比利时和卢森堡电表上的标准化端口，它也提供燃气消耗信息。P1 读取器可以连接到此端口并接收实时信息。
 
-We have worked with creator [Marcel Zuidwijk](https://www.zuidwijk.com) to develop [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/). It's an affordable P1 reader powered by [ESPHome](https://esphome.io) that will seamlessly integrate this information in Home Assistant. It is being sold on [his website](https://www.zuidwijk.com/product/slimmelezer-plus/) and the firmware is open source [on GitHub](https://github.com/zuidwijk/dsmr).
+我们与创作者 [Marcel Zuidwijk](https://www.zuidwijk.com) 合作开发了 [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/)。这是一款由 [ESPHome](https://esphome.io) 驱动的高性价比 P1 读取器，可以将这些信息无缝集成到 Home Assistant 中。它在其[网站](https://www.zuidwijk.com/product/slimmelezer-plus/)上销售，固件在 [GitHub](https://github.com/zuidwijk/dsmr) 上开源。
 
-![Photo of SlimmeLezer attached to a smart electricity meter](/images/docs/energy/slimmelezer.jpg)
+![SlimmeLezer 连接到智能电表的照片](/images/docs/energy/slimmelezer.jpg)
 
-#### Read the gas meter using an AI-on-the-edge-device
+#### 使用 AI-on-the-edge-device 读取燃气表
 
-[AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) is a project running on an ESP32-CAM and can be fully integrated into Home Assistant using the Home Assistant Discovery Functionality of MQTT. It digitalizes your gas/water/electricity meter display and provides its data in various ways.
+[AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以使用 MQTT 的 Home Assistant Discovery 功能完全集成到 Home Assistant 中。它将您的燃气/水/电表显示数字化，并以多种方式提供其数据。
 
-![Photo of the AI-on-the-edge-device Workflow](/images/docs/energy/ai-on-the-edge-device.jpg)
+![AI-on-the-edge-device 工作流程的照片](/images/docs/energy/ai-on-the-edge-device.jpg)
 
-#### Read the gas meter using a magnetometer
+#### 使用磁力计读取燃气表
 
-[Diaphragm/bellows gas meters](https://en.wikipedia.org/wiki/Gas_meter#Diaphragm/bellows_meters) are the most common type of gas meter, seen in almost all residential installations, and their movement can frequently be observed with a magnetometer. The [QMC5883L](https://esphome.io/components/sensor/qmc5883l/) and [HMC5883L](https://esphome.io/components/sensor/hmc5883l/) are common and inexpensive options that ESPHome supports. A project that makes it easy to use these magnetometers and calibrate them is [this water-gas-meter project on GitHub](https://github.com/tronikos/esphome-magnetometer-water-gas-meter).
+[膜式/波纹管燃气表](https://en.wikipedia.org/wiki/Gas_meter#Diaphragm/bellows_meters)是最常见的燃气表类型，几乎出现在所有住宅安装中，其运动通常可以用磁力计观测到。[QMC5883L](https://esphome.io/components/sensor/qmc5883l/) 和 [HMC5883L](https://esphome.io/components/sensor/hmc5883l/) 是 ESPHome 支持的常见且廉价的选择。[GitHub 上的这个水表燃气表项目](https://github.com/tronikos/esphome-magnetometer-water-gas-meter)让使用这些磁力计并进行校准变得容易。
 
-#### Reading the meter wirelessly via RTL-SDR
+#### 通过 RTL-SDR 无线读取燃气表
 
 {% include energy/rtl_sdr.md %}
 
-#### Read the gas meter using a reed switch
+#### 使用干簧管读取燃气表
 
-Some diaphragm gas meters include a rotating magnet that can be detected externally. If your meter exposes this magnetic pulse, a reed switch or magnetic sensor can be used to count rotations and calculate gas consumption.
+一些膜式燃气表包含一个可在外部检测到的旋转磁铁。如果您的燃气表暴露出这种磁脉冲，可以使用干簧管或磁性传感器来计算旋转次数并计算燃气消耗量。
 
-Community DIY projects such as [Zigbee Gas Counter for nRF52840](https://github.com/IgnacioHR/ZigbeeGasCounterNCS) use this approach to build a battery-powered Zigbee gas counter that works with Zigbee2MQTT and Home Assistant. The device keeps an internal cumulative counter, which helps avoid data loss if Home Assistant or the Zigbee coordinator is temporarily unavailable.
+诸如 [Zigbee Gas Counter for nRF52840](https://github.com/IgnacioHR/ZigbeeGasCounterNCS) 之类的社区 DIY 项目使用这种方法构建了可与 Zigbee2MQTT 和 Home Assistant 配合使用的电池供电 Zigbee 燃气计数器。该设备保留内部累计计数器，这有助于在 Home Assistant 或 Zigbee 协调器暂时不可用时避免数据丢失。

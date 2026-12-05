@@ -1,12 +1,12 @@
 ---
-title: "System detected untrusted content"
-description: "More information on why untrusted content marks an installation as unhealthy."
+title: "系统检测到不受信任的内容"
+description: "有关不受信任的内容为何将安装标记为不健康的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-Home Assistant detected untrusted code. It looks like someone/something injected not signed images or code into your Home Assistant system.
+Home Assistant 检测到不受信任的代码。似乎有人/某些东西向您的 Home Assistant 系统注入了未签名的镜像或代码。
 
-## The solution
+## 解决方案
 
-Please make sure your network is not affected by an intruder. We recommend reinstalling your installation and make sure only authorized persons have access to your instance.
+请确保您的网络没有受到入侵者的影响。我们建议重新安装您的系统，并确保只有经过授权的人员才能访问您的实例。

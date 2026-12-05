@@ -1,37 +1,37 @@
 ---
 type: card
-title: "Webpage card"
-sidebar_label: Webpage
-description: "The webpage card allows you to embed your favorite webpage right into Home Assistant."
+title: "网页卡片"
+sidebar_label: 网页
+description: "网页卡片允许您将喜爱的网页直接嵌入到 Home Assistant 中。"
 related:
   - docs: /dashboards/dashboards/#webpage-dashboard
-    title: Webpage dashboard
+    title: 网页仪表盘
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The webpage card allows you to embed your favorite webpage right into Home Assistant. You can also embed files stored in your `<config-directory>/www` folder and reference them using `/local/<file>`.
+网页卡片允许您将喜爱的网页直接嵌入到 Home Assistant 中。您还可以嵌入存储在 `<config-directory>/www` 文件夹中的文件，并使用 `/local/<file>` 来引用它们。
 
-The webpage card is used on the [Webpage dashboard](/dashboards/dashboards/#webpage-dashboard).
+网页卡片用于[网页仪表盘](/dashboards/dashboards/#webpage-dashboard)。
 
 <p class='img'>
   <img width="500" src='/images/dashboards/iframe.png' alt='Windy weather radar as Webpage'>
-  Windy weather radar as webpage.
+  以网页形式显示的 Windy 天气雷达。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
-Note that not every webpage can be embedded due to security restrictions that some sites have in place. These restrictions are enforced by your browser and prevent embedding them into a Home Assistant dashboard.
+请注意，由于某些网站设置了安全限制，并非每个网页都可以被嵌入。这些限制由您的浏览器强制执行，以防止将它们嵌入到 Home Assistant 仪表盘中。
 
 {% important %}
-You can't embed sites using HTTP if you are using HTTPS for your Home Assistant.
+如果您的 Home Assistant 使用 HTTPS，则无法嵌入使用 HTTP 的网站。
 {% endimportant %}
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -40,40 +40,40 @@ type:
   type: string
 url:
   required: true
-  description: Website URL.
+  description: 网站 URL。
   type: string
 aspect_ratio:
   required: false
-  description: 'Forces the height of the image to be a ratio of the width. Valid formats: Height percentage value (`23%`) or ratio expressed with colon or "x" separator (`16:9` or `16x9`). For a ratio, the second element can be omitted and will default to "1" (`1.78` equals `1.78:1`).'
+  description: '强制将高度设为宽度的一定比例。有效格式：高度百分比值（`23%`）或使用冒号或 "x" 分隔符表示的比例（`16:9` 或 `16x9`）。对于比例，第二个元素可以省略，默认为 "1"（`1.78` 等于 `1.78:1`）。'
   type: string
   default: "50%"
 allow_open_top_navigation:
   required: false
-  description: 'Allow the user to open iframe content links by opening the default browser in the Home Assistant mobile app. It is false by default because it adds allow-top-navigation-by-user-activation on the iframe sandbox attribute which is less secure. So set it to true if you need it and are confident with the iframe content.'
+  description: '允许用户在 Home Assistant 移动应用中通过打开默认浏览器来打开 iframe 内容链接。默认为 false，因为它会在 iframe 的 sandbox 属性上添加 allow-top-navigation-by-user-activation，安全性较低。因此，如果您需要此功能并且信任 iframe 内容，请将其设置为 true。'
   type: boolean
   default: false
 hide_background:
   required: false
-  description: 'Hide the card background, making it transparent. This removes the background color, box-shadow, and border. Useful for pages which allow transparent backgrounds so the iframe can blend into the dashboard view.'
+  description: '隐藏卡片背景，使其变为透明。这会移除背景颜色、阴影和边框。对于允许透明背景的页面非常有用，这样 iframe 可以融入仪表盘视图。'
   type: boolean
   default: false
 title:
   required: false
-  description: The card title.
+  description: 卡片标题。
   type: string
 allow:
   required: false
-  description: The [Permissions Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy#iframes) of the iframe, that is, the value of the [`allow`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#allow) attribute.
+  description: iframe 的[权限策略（Permissions Policy）](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy#iframes)，即 [`allow`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#allow) 属性的值。
   type: string
   default: "fullscreen"
 disable_sandbox:
   required: false
-  description: Disables the [sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#attr-sandbox) attribute of the iframe, for example when viewing PDFs in Chrome. This is less secure and should only be used if you trust the content of the iframe.
+  description: 禁用 iframe 的 [sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe#attr-sandbox) 属性，例如在 Chrome 中查看 PDF 时。这会降低安全性，仅在您信任 iframe 内容时才应使用。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: iframe

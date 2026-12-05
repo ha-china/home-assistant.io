@@ -1,23 +1,23 @@
 ---
-title: "Ignored job conditions"
-description: "More information on why ignoring job conditions marks the installation as unsupported."
+title: "已忽略的任务条件"
+description: "有关忽略任务条件为何会将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-You have turned on the setting to ignore job conditions. Home Assistant has a built-in protection mechanism that detects if the system is working as expected. Ignoring job conditions disables this protection.
+你开启了忽略任务条件的设置。Home Assistant 内置了一种保护机制，用于检测系统是否按预期运行。忽略任务条件会禁用此保护。
 
-If the system is not working as expected, certain tasks can result in breaking the system.
+如果系统未按预期运行，某些任务可能会导致系统损坏。
 
-## The solution
+## 解决方法
 
-To solve this you need to re-enable the protection mechanism by removing all the ignored conditions by using the command-line interface (CLI):
+要解决此问题，你需要通过命令行界面（CLI）移除所有已忽略的条件，从而重新启用保护机制：
 
 ```bash
 ha jobs reset
 ```
 
-When you have removed all of them, restart the Supervisor.
+移除所有条件后，请重启 Supervisor。
 
 ```bash
 ha supervisor restart

@@ -1,27 +1,27 @@
 ---
-title: "Shopping list card"
-description: "The shopping list card allows you to add, edit, check-off, and clear items from your shopping list."
-description: "The panel view shows a single card in the full width of the screen."
+title: "购物清单卡片"
+description: "购物清单卡片允许您添加、编辑、勾选和清除购物清单中的项目。"
+description: "面板视图在全屏宽度内显示单个卡片。"
 related:
   - docs: /integrations/todo/
-    title: To-do list integration
+    title: 待办事项列表集成
   - docs: /integrations/local_todo/
-    title: Local to-do integration
+    title: 本地待办事项集成
 ---
 
-Note: the shopping list card is no longer available as a card to add from the user interface. Use the [to-do list card](/dashboards/todo-list/) instead.
+注意：购物清单卡片已不再作为可从用户界面添加的卡片提供。请改用[待办事项列表卡片](/dashboards/todo-list/)。
 
-The shopping list card allows you to add, edit, check-off, and clear items from your shopping list.
+购物清单卡片允许您添加、编辑、勾选和清除购物清单中的项目。
 
-Setup of the [shopping list integration](/integrations/shopping_list/) is required.
+需要先设置[购物清单集成](/integrations/shopping_list/)。
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -30,17 +30,17 @@ type:
   type: string
 title:
   required: false
-  description: Title of shopping list.
+  description: 购物清单的标题。
   type: string
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Title example:
+标题示例：
 
 ```yaml
 type: shopping-list

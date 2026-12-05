@@ -1,42 +1,42 @@
 ---
 title: "Windows"
-description: "Run Home Assistant on your Windows computer, in a virtual machine."
+description: "在 Windows 计算机上通过虚拟机运行 Home Assistant。"
 installation_type: windows
 ---
 {% comment %}
 The VirtualBox tab comes from source/_includes/installation/vm/virtualbox.md.
 {% endcomment %}
 
-On a Windows computer, Home Assistant runs in a virtual machine. Your computer keeps running Windows, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
+在 Windows 计算机上，Home Assistant 运行在虚拟机中。您的计算机继续运行 Windows，而 {% term "Home Assistant Operating System" %} 在其旁边的虚拟机中运行。
 
-If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
+如果您想将计算机专用于 Home Assistant，请改为直接在其上安装 Home Assistant Operating System。具体步骤请参阅 [Generic x86-64](/installation/generic-x86-64/)。
 
-## Install Home Assistant Operating System
+## 安装 Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+前提条件：
 
-- A supported hypervisor on your Windows computer: VirtualBox, VMware Workstation, or Hyper-V.
+- Windows 计算机上受支持的虚拟机管理程序（hypervisor）：VirtualBox、VMware Workstation 或 Hyper-V。
 
-### Download the appropriate image
+### 下载合适的镜像
 
 - [VirtualBox][vdi] (.vdi)
 - [VMware Workstation][vmdk] (.vmdk)
 - [Hyper-V][vhdx] (.vhdx)
 
-After downloading the image, unzip the image before continuing.
+下载镜像后，请先解压镜像再继续。
 
-### Create and configure the virtual machine
+### 创建并配置虚拟机
 
-When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
+创建虚拟机时，请根据预期的工作负载分配内存和 CPU 资源。如果工作负载增加，您可以稍后增加这些资源。
 
-The virtual machine needs at least the following resources:
+虚拟机至少需要以下资源：
 
-- Memory: 2 GB of RAM
-- Processors: 2 vCPUs
+- 内存：2 GB RAM
+- 处理器：2 个 vCPU
 
-To create the virtual machine, follow the instructions for the hypervisor you use:
+要创建虚拟机，请按照您所使用的虚拟机管理程序的说明操作：
 
 {% tabbed_block %}
 
@@ -44,62 +44,62 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 - title: VMware Workstation
   content: |
-    1. Start VMware Workstation and select **Create a New Virtual Machine**.
-       - Note: the exact name and location of the settings below depend on the VMware version. This procedure is based on version 17.
-    2. Select **I will install the operating system later**, then select **Linux** > **Other Linux 5.x kernel 64-bit**.
-    3. Give the VM a name, `home-assistant`, and define an easy to reach storage location, such as `C:\home-assistant`.
-    4. Specify the disk size and select **Store virtual disk as a single file**.
-    5. Select **Customize Hardware**.
-    6. Define the amount of memory and the number of cores the VM is allowed to use.
-    7. Remove the **New CD/DVD** entry. It will not be used.
-    8. Connect an Ethernet cable and make sure it is connected to your network.
-    9. Under **Network adapter**, select **Bridged: Connected directly to the physical network**.
-       - Make sure **Replicate physical network connection state** is not selected.
-       - Select **Configure Adapters**.
-       - Make sure all virtual adapters and Bluetooth devices are deselected.
-       - Select your host network adapter. Most likely, this is one of the first 2 checkboxes in the list:
-         - Select the one for Ethernet.
-         - The exact names of these adapters depend on your hardware.
-    10. At the end of the wizard, select **Finish**.
+    1. 启动 VMware Workstation，选择 **Create a New Virtual Machine**（创建新虚拟机）。
+       - 注意：以下设置的确切名称和位置取决于 VMware 版本。此步骤基于版本 17。
+    2. 选择 **I will install the operating system later**（稍后安装操作系统），然后选择 **Linux** > **Other Linux 5.x kernel 64-bit**。
+    3. 为虚拟机命名，例如 `home-assistant`，并指定一个易于访问的存储位置，例如 `C:\home-assistant`。
+    4. 指定磁盘大小，并选择 **Store virtual disk as a single file**（将虚拟磁盘存储为单个文件）。
+    5. 选择 **Customize Hardware**（自定义硬件）。
+    6. 定义虚拟机允许使用的内存量和核心数。
+    7. 删除 **New CD/DVD** 条目。它不会被使用。
+    8. 连接以太网电缆，并确保其已连接到您的网络。
+    9. 在 **Network adapter**（网络适配器）下，选择 **Bridged: Connected directly to the physical network**（桥接：直接连接到物理网络）。
+       - 确保未选中 **Replicate physical network connection state**（复制物理网络连接状态）。
+       - 选择 **Configure Adapters**（配置适配器）。
+       - 确保取消选中所有虚拟适配器和蓝牙设备。
+       - 选择您的主机网络适配器。很可能是列表中前 2 个复选框之一：
+         - 选择以太网对应的那个。
+         - 这些适配器的确切名称取决于您的硬件。
+    10. 在向导结束时，选择 **Finish**（完成）。
 
-      ## Edit the VM settings
+      ## 编辑虚拟机设置
 
-      11. In Windows Explorer, go to the storage location of your newly created VM, for example under `C:\home-assistant`.
-      12. Delete the `home-assistant.vmdk` file.
-      13. In the `Downloads` folder, find the `haos_ova-xx.x.vmdk` file.
-         - If you haven't unzipped the archive, unzip it.
-         - Within the folder, find the `.vmdk` file and rename it to `home-assistant.vmdk`.
-         - Paste the file (not the unzipped folder) into the `C:\home-assistant` folder.
-      14. Locate the **Advanced** settings under the **Options** tab and change the **Firmware type** to **UEFI**.
-      15. Now continue with the next step to start your VM.
-         - If you see a message about side channel mitigations, select **OK**.
-         - If you see a message stating that the `.vmdk` file could not be found, in step 13, you likely pasted the folder, not the file. Repeat step 13.
+      11. 在 Windows 资源管理器中，转到您新建虚拟机的存储位置，例如 `C:\home-assistant` 下。
+      12. 删除 `home-assistant.vmdk` 文件。
+      13. 在 `Downloads` 文件夹中，找到 `haos_ova-xx.x.vmdk` 文件。
+         - 如果您尚未解压压缩包，请先解压。
+         - 在文件夹中找到 `.vmdk` 文件，并将其重命名为 `home-assistant.vmdk`。
+         - 将该文件（而不是解压后的文件夹）粘贴到 `C:\home-assistant` 文件夹中。
+      14. 在 **Options**（选项）选项卡下找到 **Advanced**（高级）设置，并将 **Firmware type**（固件类型）更改为 **UEFI**。
+      15. 现在继续下一步以启动您的虚拟机。
+         - 如果看到关于侧信道缓解（side channel mitigations）的消息，请选择 **OK**（确定）。
+         - 如果看到提示找不到 `.vmdk` 文件的消息，说明您在第 13 步中很可能粘贴的是文件夹而不是文件。请重复第 13 步。
 
 - title: Hyper-V
   content: |
-    ⚠️ Hyper-V does not have USB support.
+    ⚠️ Hyper-V 不支持 USB。
 
-    1. Create a new virtual machine.
-    2. Select **Generation 2**.
-    3. Under **Connection**, select an **External** virtual switch.
-       - If you don't have one, create it in Hyper-V Manager under **Virtual Switch Manager**.
-    4. Select **Use an existing virtual hard disk** and select the VHDX file from above.
+    1. 创建一个新的虚拟机。
+    2. 选择 **Generation 2**（第 2 代）。
+    3. 在 **Connection**（连接）下，选择一个 **External**（外部）虚拟交换机。
+       - 如果没有，请在 Hyper-V 管理器的 **Virtual Switch Manager**（虚拟交换机管理器）中创建一个。
+    4. 选择 **Use an existing virtual hard disk**（使用现有虚拟硬盘），并选择上面的 VHDX 文件。
 
-    After creation, go to **Settings** > **Security** and deselect **Enable Secure Boot**.
+    创建完成后，转到 **Settings**（设置）> **Security**（安全），取消选中 **Enable Secure Boot**（启用安全启动）。
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### 启动您的虚拟机
 
-1. Start the virtual machine.
-   - Result: The Home Assistant Operating System starts. This can take a few minutes.
-2. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+1. 启动虚拟机。
+   - 结果：Home Assistant Operating System 启动。这可能需要几分钟时间。
+2. 在您计算机的浏览器中，转到 <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>。
 
 {% note %}
-If you are running an older Windows version or have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
+如果您运行的是较旧版本的 Windows，或者网络配置较为严格，您可能需要通过 <a href="http://homeassistant" target="_blank">homeassistant</a> 或 `http://X.X.X.X`（将 X.X.X.X 替换为您虚拟机的 IP 地址）访问 Home Assistant。
 {% endnote %}
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+Home Assistant Operating System 已安装并可访问后，您可以继续进行入门引导（onboarding）。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 

@@ -1,31 +1,31 @@
 ---
-title: "Define variables"
+title: "定义变量"
 building_block: variables
 category: variables
-description: "Set variables that the next steps of the automation or script can use."
+description: "设置自动化或脚本后续步骤可以使用的变量。"
 related_building_blocks:
   - if
   - choose
 ---
 
-The **Define variables** building block sets variables that templates in the next steps can use. Use it when you want to give a value a clear name, or calculate a value once and use it in several steps. For variables that the whole script can use, refer to [script variables](/integrations/script/#variables).
+**定义变量**构建模块会设置变量，供后续步骤中的模板使用。当你想为某个值起一个清晰的名称，或者只需计算一次并在多个步骤中使用时，可以使用它。关于整个脚本都可以使用的变量，请参考[脚本变量](/integrations/script/#variables)。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建模块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Define variables**.
-   - Result: The building block opens in YAML.
-4. Under `variables`, enter each variable as a name and a value, for example, `brightness: 100`.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往**脚本**标签页并选择该脚本。
+2. 在自动化的**然后执行**部分，或脚本的**序列**部分，选择**添加动作**。
+3. 选择**模块**，然后选择**定义变量**。
+   - 结果：该构建模块将以 YAML 形式打开。
+4. 在 `variables` 下，以名称和值的形式输入每个变量，例如 `brightness: 100`。
+5. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This building block has no options in the UI. You enter the variables in YAML.
+此构建模块在用户界面中没有选项。你需要以 YAML 形式输入变量。
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建模块
 
-In YAML, use `variables`. This example sets two variables, and uses them in the next step:
+在 YAML 中，使用 `variables`。此示例设置了两个变量，并在下一步中使用它们：
 
 {% example %}
 action: |
@@ -43,7 +43,7 @@ action: |
       brightness: "{{ brightness }}"
 {% endexample %}
 
-The value of a variable can be a template:
+变量的值可以是一个模板：
 
 {% example %}
 action: |
@@ -58,7 +58,7 @@ action: |
       message: "{{ blind_state_message }}"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 variables:
@@ -67,16 +67,16 @@ variables:
   type: map
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- If a variable with the same name was defined earlier, **Define variables** changes its value. This also works from inside another building block, such as **If-then**.
-- If no variable with that name was defined earlier, the variable is available in the rest of the automation or script run.
+- 如果之前已定义过同名变量，**定义变量**会更改其值。这在其他构建模块（如**如果-那么**）内部也同样有效。
+- 如果之前没有定义过该名称的变量，则该变量在本次自动化或脚本运行的其余部分中可用。
 
-## Examples
+## 示例
 
-### Script: Count the people who are home
+### 脚本：统计在家的人数
 
-This script starts with `people` set to `0`. If Paulus is home, a **Define variables** step inside **If-then** adds 1. After the **If-then**, `people` still has the new value.
+此脚本开始时将 `people` 设置为 `0`。如果 Paulus 在家，**如果-那么**内部的**定义变量**步骤会将其加 1。在**如果-那么**之后，`people` 仍保留新值。
 
 {% details "YAML example" %}
 

@@ -1,31 +1,31 @@
 ---
 type: card
-title: "Plant status card"
-sidebar_label: Plant status
-description: "The plant status card is for all the lovely botanists out there."
+title: "植物状态卡片"
+sidebar_label: 植物状态
+description: "植物状态卡片献给所有可爱的植物学家。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The plant status card is for all the lovely botanists out there.
+植物状态卡片献给所有可爱的植物学家。
 
 <p class='img'>
-<img src='/images/dashboards/plant_card.png' alt='Screenshot of the plant status card'>
-Screenshot of the plant status card.
+<img src='/images/dashboards/plant_card.png' alt='植物状态卡片的截图'>
+植物状态卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项均可通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当你使用 YAML 模式，或只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -34,22 +34,22 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of `plant` domain. For more information, see the [`plant` integration](/integrations/plant).
+  description: `plant` 域的实体 ID。有关更多信息，请参阅 [`plant` 集成](/integrations/plant)。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Entity name
+  default: 实体名称
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任意已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 
-### Example
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: plant-status

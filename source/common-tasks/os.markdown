@@ -1,108 +1,108 @@
 ---
-title: "Common tasks - Home Assistant Operating System"
-description: "Tasks specific to Home Assistant Operating System installations, such as updating the OS, working with network storage, and accessing the underlying system."
+title: "常见任务 - Home Assistant Operating System"
+description: "针对 Home Assistant Operating System 安装的特定任务，例如更新操作系统、使用网络存储以及访问底层系统。"
 installation: os
 installation_name: "Operating System"
 related:
   - docs: /docs/configuration/
 ---
-This section will provide guides to some common tasks and information which you will need in order to run, maintain, and edit your Home Assistant OS system. For further details on any particular subject, make sure to refer to the documentation for specific apps (formerly known as add-ons) or topics listed here.
+本节将提供一些常见任务的指南，以及运行、维护和编辑 Home Assistant OS 系统所需的信息。有关任何特定主题的更多详细信息，请务必参阅此处列出的特定应用（apps，以前称为加载项）或主题的文档。
 
 {% include common-tasks/file_access.md %}
 
-## Backup
+## 备份
 
-To learn how to back up the system or how to restore a system from a backup, refer to the backup documentation under [common tasks](/common-tasks/general/backups/).
+要了解如何备份系统或如何从备份恢复系统，请参阅[常见任务](/common-tasks/general/backups/)下的备份文档。
 
-### Alternative: Creating a backup using the Home Assistant Command Line Interface
+### 替代方法：使用 Home Assistant 命令行界面创建备份
 
-In general, to create or restore from a backup, follow the steps described under [common tasks](/common-tasks/general/backups/). However, if you have the {% term "Home Assistant Operating System" %} installed, you can also create a backup from the command line. Follow these steps:
+一般来说，要创建备份或从备份恢复，请按照[常见任务](/common-tasks/general/backups/)中描述的步骤操作。但是，如果您安装了 {% term "Home Assistant Operating System" %}，也可以从命令行创建备份。请按照以下步骤操作：
 
-1. `ha backups list` - lists backups and their slugnames
-2. `ha backups restore slugname` - restores a specific backup
-3. `ha backups new --name nameofbackup` - create a backup
+1. `ha backups list` - 列出备份及其 slug 名称
+2. `ha backups restore slugname` - 恢复特定备份
+3. `ha backups new --name nameofbackup` - 创建备份
 
-For additional information about command line usage, use the `ha help` command or refer to the [Home Assistant Command Line documentation](/common-tasks/os/#home-assistant-via-the-command-line).
+有关命令行用法的更多信息，请使用 `ha help` 命令或参阅 [Home Assistant 命令行文档](/common-tasks/os/#home-assistant-via-the-command-line)。
 
-## Updating Home Assistant
+## 更新 Home Assistant
 
-If you have the {% term "Home Assistant Operating System" %} installed, you receive update notifications from different components:
+如果您安装了 {% term "Home Assistant Operating System" %}，您会收到来自不同组件的更新通知：
 
 - {% term "Home Assistant Operating System" %}
 - {% term "Home Assistant Supervisor" %}
 - {% term "Home Assistant Core" %}
-- {% term "Apps" %}, if you have any installed
+- {% term "应用" %}（如果您安装了任何应用）
 
-Each of these components needs to be updated separately.
+这些组件中的每一个都需要单独更新。
 
-To update apps, integrations, and devices, to install several updates at once, or to skip an update, refer to [Updating Home Assistant, apps, and devices](/common-tasks/general/updating/).
+要更新应用、集成和设备，一次性安装多个更新，或跳过某个更新，请参阅[更新 Home Assistant、应用和设备](/common-tasks/general/updating/)。
 
-### Updating the Home Assistant Operating System
+### 更新 Home Assistant Operating System
 
-Updates of the {% term "Home Assistant Operating System" %} are independent of other updates. They do not trigger repair issues and are usually backward-compatible.
+{% term "Home Assistant Operating System" %} 的更新独立于其他更新。它们不会触发修复问题，并且通常向后兼容。
 
-#### Prerequisites
+#### 前提条件
 
-- [Back up your installation](/common-tasks/general/backups/).
-  - Make sure the backup is stored on a [backup location](/common-tasks/general/backups/#defining-backup-locations) outside of the device where Home Assistant is installed.
-    - For example, if Home Assistant is installed on [Home Assistant Green](/green), make sure it is stored on [Home Assistant Link](/common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link) or another location.
-  - So that you can [restore from that backup](/common-tasks/general/backups/#restoring-a-backup) in case there is an issue with the system.
+- [备份您的安装](/common-tasks/general/backups/)。
+  - 确保备份存储在安装 Home Assistant 的设备之外的[备份位置](/common-tasks/general/backups/#defining-backup-locations)。
+    - 例如，如果 Home Assistant 安装在 [Home Assistant Green](/green) 上，请确保备份存储在 [Home Assistant Link](/common-tasks/general/backups/#about-the-backup-storage-on-home-assistant-link) 或其他位置。
+  - 以便在系统出现问题时可以[从该备份恢复](/common-tasks/general/backups/#restoring-a-backup)。
 
-#### To update the Home Assistant Operating System
+#### 更新 Home Assistant Operating System
 
 {% tabbed_block %}
 
-- title: Using the UI
+- title: 使用 UI
   content: |
 
-    1. Go to {% my config title="**Settings**" %}.
-    2. At the top, select the **Home Assistant Operating System** update.
-       - Troubleshooting: If you don't see the update:
-         - In the top-right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Check for updates**.
-         - Go to {% my updates title="**Settings** > **System** > **Updates**" %}, and select the update there.
-    3. To create a backup before the update, turn on the backup option. Depending on your backup settings, it's called **Automatic backup before update** or **Create manual backup before update**.
-    4. Select **Update**.
-    5. Check {% my repairs title="**Settings** > **System** > **Repairs**" %} and {% my logs title="**Settings** > **System** > **Logs**" %} for issues with your configuration that you need to address.
+    1. 前往 {% my config title="**设置**" %}。
+    2. 在顶部，选择 **Home Assistant Operating System** 更新。
+       - 故障排除：如果您没有看到更新：
+         - 在右上角，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **检查更新**。
+         - 前往 {% my updates title="**设置** > **系统** > **更新**" %}，并在那里选择更新。
+    3. 要在更新前创建备份，请打开备份选项。根据您的备份设置，它被称为 **更新前自动备份** 或 **更新前创建手动备份**。
+    4. 选择 **更新**。
+    5. 检查 {% my repairs title="**设置** > **系统** > **修复**" %} 和 {% my logs title="**设置** > **系统** > **日志**" %}，查看需要处理的配置问题。
    
-- title: Using the CLI
+- title: 使用 CLI
   content: |
 
     ```bash
     ha os update
     ```
 
-    _This updates to the latest version. If you want to update to a specific version instead, use `ha os update --version 18.3`._
+    _这会更新到最新版本。如果您想更新到特定版本，请使用 `ha os update --version 18.3`。_
 
 {% endtabbed_block %}
 
-{% details "Changing the boot slot used during the update" %}
+{% details "更改更新期间使用的启动槽位" %}
 
-#### About boot slots used during the update
+#### 关于更新期间使用的启动槽位
 
-The {% term "Home Assistant Operating System" %} uses two boot slots. On first installation, boot slot A is used. After that, on each Operating System update, the other boot slot is updated and reboot is triggered. On that reboot, the system boots from the other boot slot (A ➝ B ➝ A,...). When booting fails, the system automatically uses the previous boot slot, so that it boots from the last working operating system.
+{% term "Home Assistant Operating System" %} 使用两个启动槽位。首次安装时使用启动槽位 A。之后，每次操作系统更新时，另一个启动槽位会被更新并触发重启。在该次重启时，系统从另一个启动槽位启动（A ➝ B ➝ A，...）。当启动失败时，系统会自动使用之前的启动槽位，从而从上一个正常工作的操作系统启动。
 
-#### Changing the boot slot used
+#### 更改所使用的启动槽位
 
-You can manually define that the previous boot slot is used. This can be useful in cases where the system boots but something still seems wrong. For example, when the device is no longer correctly detected or you see another issue that might be related to the latest update of the operating system.
+您可以手动定义使用之前的启动槽位。这在系统能够启动但某些地方似乎仍有问题的情况下会很有用。例如，当设备不再被正确检测到，或者您看到可能与操作系统最新更新相关的其他问题时。
 
-1. To check which boot slot is currently in use and what OS versions are installed in the individual slots, in the Home Assistant command line, enter the following command:
+1. 要检查当前正在使用哪个启动槽位以及各个槽位中安装了哪些操作系统版本，请在 Home Assistant 命令行中输入以下命令：
 
     ```bash
     ha os info
     ```
 
-2. To change the boot slot, enter the following command:
-   - This will boot into the other (previous) OS version.
+2. 要更改启动槽位，请输入以下命令：
+   - 这将启动到另一个（之前的）操作系统版本。
 
     ```bash
     ha os boot-slot other
     ```
 
-Alternatively, if the Operating Systems runs on a platform that uses the GRUB bootloader, a boot menu is presented early in the boot. The alternative boot slot can be selected here, marking it active for future boots if the following boot attempt is successful.
+或者，如果操作系统运行在使用 GRUB 引导加载程序的平台，启动过程中会较早出现一个启动菜单。可以在此处选择替代的启动槽位，如果随后的启动尝试成功，它将被标记为以后启动的活动槽位。
 
 {% enddetails %}
 
-### Updating Home Assistant Core
+### 更新 Home Assistant Core
 
 {% include common-tasks/update.md %}
 
@@ -110,17 +110,17 @@ Alternatively, if the Operating Systems runs on a platform that uses the GRUB bo
 {% include common-tasks/lost_password.md %}
 {% include common-tasks/configuration_check.md %}
 
-## Home Assistant versions
+## Home Assistant 版本
 
-To see which version your system is running, go to {% my info title="**Settings** > **About**" %}.
+要查看您的系统正在运行哪个版本，请前往 {% my info title="**设置** > **关于**" %}。
 
-### Feature preview
+### 功能预览
 
-If you want to preview upcoming features, you can enable preview under {% my labs title="**Settings** > **System** > **Labs**" %}.
+如果您想预览即将推出的功能，可以在 {% my labs title="**设置** > **系统** > **Labs**" %} 下启用预览。
 
-**Labs** allows you to preview selected features that are stable but are still being fine-tuned. Preview is different from installing a beta or development version, which are used for development and testing.
+**Labs** 允许您预览已稳定但仍在微调中的精选功能。预览不同于安装测试版或开发版，后者用于开发和测试。
 
-For more information, refer to the [Labs documentation](/integrations/labs).
+更多信息，请参阅 [Labs 文档](/integrations/labs)。
 
 {% include common-tasks/beta_version.md %}
 {% include common-tasks/development_version.md %}

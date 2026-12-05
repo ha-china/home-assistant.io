@@ -1,14 +1,14 @@
 ---
 title: "Systemd"
-description: "More information on why systemd marks the installation as unsupported."
+description: "有关 systemd 将安装标记为不受支持的原因的更多信息。"
 ---
 
-## The issue
+## 问题
 
-The Supervisor uses systemd over DBus to control the Host system and get information.
-Without systemd, we miss a lot of information and functionality.
+Supervisor 通过 DBus 使用 systemd 来控制主机系统并获取信息。
+如果没有 systemd，我们将缺失大量信息和功能。
 
-## The solution
+## 解决方案
 
-You need to reinstall the host running the Supervisor with one of the supported
-operating systems, [see instructions here](/more-info/unsupported/os).
+您需要使用一种受支持的操作系统重新安装运行 Supervisor 的主机，
+[请参阅此处的说明](/more-info/unsupported/os)。

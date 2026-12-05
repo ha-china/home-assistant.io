@@ -1,6 +1,6 @@
-<h1>Awaken<br><span class="line2">your home</span></h1>
+<h1>唤醒<br><span class="line2">你的家</span></h1>
 <p class="lead">
-  Open source home automation that puts local control and privacy first. Powered by a worldwide community of tinkerers and DIY enthusiasts.
+  开源的家庭自动化，将本地控制与隐私放在首位。由全球的折腾爱好者和 DIY 爱好者社区共同驱动。
 </p>
 
 {%- assign integration_count = 0 -%}
@@ -11,10 +11,10 @@
 {%- endfor -%}
 
 <div class='hero-buttons'>
-  <a href='/installation/' class="primary">Get started <iconify-icon inline icon='mdi:arrow-right'></iconify-icon></a>
+  <a href='/installation/' class="primary">开始使用 <iconify-icon inline icon='mdi:arrow-right'></iconify-icon></a>
   <div>
-    <a href='https://demo.home-assistant.io' target='_blank'>View live demos</a>
-    <a href='/integrations/'>Browse {{ integration_count | minus: 1 | divided_by: 100 | times: 100 }}+ integrations</a>
+    <a href='https://demo.home-assistant.io' target='_blank'>查看在线演示</a>
+    <a href='/integrations/'>浏览 {{ integration_count | minus: 1 | divided_by: 100 | times: 100 }}+ 个集成</a>
    {%- comment -%}
     Subtracting 1 forces a conservative buffer so milestones only flip over 
     after safely exceeding the baseline (e.g., 1600 stays at 1500+ until 1601).
@@ -26,8 +26,8 @@
   <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/#the-top-open-source-projects-by-contributors" target="_blank" class="">
     <div class="hero-github-top-project">
       <img src="/images/frontpage/hero-github-logo.svg" alt="GitHub logo"/>
-      <img src="/images/frontpage/hero-trophy.svg" alt="Top open source project trophy"/>
-      <p><strong>Top open source project</strong> by contributors in 2025</p>
+      <img src="/images/frontpage/hero-trophy.svg" alt="顶级开源项目奖杯"/>
+      <p><strong>2025 年贡献者最多的</strong>顶级开源项目</p>
     </div>
   </a>
 

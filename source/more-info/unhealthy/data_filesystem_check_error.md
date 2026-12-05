@@ -1,32 +1,32 @@
 ---
-title: "Filesystem check failed on the data partition"
-description: "More information on what to do when a filesystem check fails on the Home Assistant data partition."
+title: "数据分区上的文件系统检查失败"
+description: "有关 Home Assistant 数据分区上的文件系统检查失败时该如何处理的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-At every boot, Home Assistant checks the integrity of its storage partitions. This check did not complete successfully on the data partition. This can mean the filesystem is corrupted, in which case files may be missing, unreadable, or in an inconsistent state. After an unexpected power loss, the check can also be interrupted during boot without anything being damaged.
+每次启动时，Home Assistant 都会检查其存储分区的完整性。此次检查在数据分区上未能成功完成。这可能意味着文件系统已损坏，在这种情况下，文件可能会丢失、无法读取或处于不一致的状态。在意外断电后，该检查也可能在启动过程中被中断，而没有任何内容受到损坏。
 
-The data partition stores your configuration, automations, apps, and backups. This is most commonly caused by an unexpected power loss or a failing storage device (such as an SD card, USB drive, or eMMC).
+数据分区存储着您的配置、自动化、应用和备份。这种情况最常见的原因是意外断电或存储设备（如 SD 卡、USB 驱动器或 eMMC）出现故障。
 
-## The solution
+## 解决方法
 
-Try rebooting your system first. If the check was only interrupted, it runs again and the issue goes away. The filesystem check may also be able to repair minor corruption automatically on the next boot attempt. You can reboot by going to {% my hardware title="**Settings** > **System** > **Hardware**" %}, opening the menu in the top right corner, and selecting **Reboot system**.
+请先尝试重启您的系统。如果检查只是被中断了，它会再次运行，问题就会消失。文件系统检查也可能在下次启动尝试时自动修复轻微的损坏。您可以通过前往 {% my hardware title="**Settings** > **System** > **Hardware**" %}，打开右上角的菜单并选择 **Reboot system** 来重启系统。
 
-If the system is still accessible after rebooting, create a full [backup][backups] immediately and download it to another device before doing anything else.
+如果重启后系统仍然可以访问，请立即创建完整的[备份][backups]，并在执行任何其他操作之前将其下载到另一台设备上。
 
 {% my supervisor_backups badge %}
 
-If the issue persists, you can wipe and reformat the data disk from the local terminal (a monitor and keyboard connected to your Home Assistant device) by running the command below. Note that this deletes all user data, automatically reboots your system, and reinstalls the Home Assistant components, so you will need to restore from a backup afterwards. If the underlying cause is a failing storage device, this may not resolve the issue permanently.
+如果问题仍然存在，您可以从本地终端（连接到 Home Assistant 设备的显示器和键盘）运行以下命令来擦除并重新格式化数据磁盘。请注意，这会删除所有用户数据、自动重启您的系统并重新安装 Home Assistant 组件，因此之后您需要从备份中恢复。如果根本原因是存储设备出现故障，这可能无法永久解决问题。
 
 ```bash
 ha os datadisk wipe
 ```
 
-If the data partition is on a failing physical device, move it to a new one before restoring your backup. You can do this from {% my storage title="**Settings** > **System** > **Storage**" %}.
+如果数据分区所在的物理设备出现故障，请在恢复备份之前将其迁移到新设备上。您可以通过 {% my storage title="**Settings** > **System** > **Storage**" %} 来完成此操作。
 
-Once the data partition is ready, restore from your backup.
+数据分区准备就绪后，即可从备份中恢复。
 
 [backups]: /common-tasks/general/backups/
 
-To reduce the risk of this happening in the future, always shut down Home Assistant cleanly rather than cutting power, and keep regular backups stored on a separate device.
+为了降低将来发生这种情况的风险，请始终以正常方式关闭 Home Assistant 而不是直接切断电源，并定期将备份保存在单独的设备上。

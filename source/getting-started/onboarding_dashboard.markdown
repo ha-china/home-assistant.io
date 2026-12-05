@@ -1,135 +1,135 @@
 ---
-title: "Introduction to dashboards"
-description: "Dashboards are how you see and control your smart home in Home Assistant. Build them visually, no coding required."
+title: "仪表盘简介"
+description: "仪表盘是您在 Home Assistant 中查看和控制智能家居的方式。可视化构建，无需编写代码。"
 ---
 
-Dashboards are how you see and control your smart home in Home Assistant. They are made up of cards and views, and you can build them visually with drag and drop, so no coding is required.
+仪表盘是您在 Home Assistant 中查看和控制智能家居的方式。它们由卡片和视图组成，您可以通过拖放以可视化方式构建，因此无需编写代码。
 
-## Types of dashboards
+## 仪表盘的类型
 
-In the left sidebar, you see the names of different dashboards. Home Assistant comes with [different dashboard types](/dashboards/dashboards/) out of the box, such as:
+在左侧边栏中，您会看到不同仪表盘的名称。Home Assistant 开箱即用自带[多种仪表盘类型](/dashboards/dashboards/)，例如：
 
-- Overview
-- Energy
-- Map
-- Activity
-- History
-- To-do lists
+- 概览
+- 能源
+- 地图
+- 活动
+- 历史
+- 待办事项列表
 
-## Elements of a dashboard
+## 仪表盘的元素
 
-The main elements of a dashboard are cards and views.
+仪表盘的主要元素是卡片和视图。
 
-A card is an element of the User Interface that shows information about a smart {% term device %}, a {% term service %}, or an {% term entity %} and even allows you to control them, depending on the [category of the card](/dashboards/cards/#card-categories). For more information on cards and how to edit them, refer to the [Cards](/dashboards/cards/) page.
+卡片是用户界面中的一个元素，用于显示有关智能 {% term device %}、{% term service %} 或 {% term entity %} 的信息，甚至允许您控制它们，具体取决于[卡片的类别](/dashboards/cards/#card-categories)。有关卡片以及如何编辑它们的更多信息，请参阅[卡片](/dashboards/cards/)页面。
 
-A view is a tab inside a dashboard that displays cards in a specific layout. The layout is determined by the view type. A dashboard can have one or many views and, for each view, you can choose the cards that you want to display, and in which view type. For more information on views and how to edit them, refer to the [Views](/dashboards/views/) page.
+视图是仪表盘内的一个标签页，以特定布局显示卡片。布局由视图类型决定。仪表盘可以有一个或多个视图，对于每个视图，您可以选择要显示的卡片以及使用的视图类型。有关视图以及如何编辑它们的更多信息，请参阅[视图](/dashboards/views/)页面。
 
-The cards in the following screenshot are displayed in a [sections view](/dashboards/sections/) of a dashboard. In the upper menu bar, each icon represents a different tab, that is, a view.
+以下截图中的卡片显示在仪表盘的[分区视图](/dashboards/sections/)中。在上方的菜单栏中，每个图标代表一个不同的标签页，即一个视图。
 
 <p class='img'>
     <img src="/images/dashboards/sections_view.png" alt="A fully populated dashboard in sections view layout"/>
-    A fully populated dashboard in the sections view layout
+    以分区视图布局显示的完整仪表盘
 </p>
 
-## First contact with the Overview dashboard
+## 初识概览仪表盘
 
-The **Overview** [dashboard](/dashboards/) is the first page you see after the [onboarding process](/getting-started/onboarding).
+**概览**[仪表盘](/dashboards/)是您在[引导流程](/getting-started/onboarding)之后看到的第一个页面。
 
-If you just onboarded, your dashboard will be nearly empty. It has the [sections view](/dashboards/sections/) layout and shows cards for devices that were detected automatically.
+如果您刚刚完成引导，您的仪表盘几乎是空的。它采用[分区视图](/dashboards/sections/)布局，并显示自动检测到的设备的卡片。
 
-The following cards appear automatically on your **Overview** dashboard:
+以下卡片会自动出现在您的**概览**仪表盘上：
 
-- An [entities](/dashboards/entities/) card of the person defined as the Home Assistant owner. It presents the name and the {% term state %} of the person.
-  - You can track whether a person is present or not and create automations based on that. For example, turn down the heating when everyone has left home. For more information on automations based on presence, start with [presence detection](/getting-started/presence-detection/).
-- A [weather forecast](/dashboards/weather-forecast/) card of the weather for your location, if you provided it during onboarding.
+- 一个[实体（entities）](/dashboards/entities/)卡片，显示被定义为 Home Assistant 所有者的人员。它显示该人员的姓名和 {% term state %}。
+  - 您可以跟踪人员是否在家，并基于此创建自动化。例如，当所有人都离开家时调低暖气。有关基于在场的自动化的更多信息，请从[在场检测](/getting-started/presence-detection/)开始。
+- 一个[天气预报](/dashboards/weather-forecast/)卡片，显示您所在位置的天气（如果您在引导过程中提供了位置信息）。
 
-Your dashboard may look quite different, depending on the smart devices that you have at home. For example, if you have the following devices, they will be detected:
+您的仪表盘可能看起来大不相同，这取决于您家中的智能设备。例如，如果您有以下设备，它们将被检测到：
 
-- A smart speaker connected to Wi-Fi, such as a Sonos speaker.
-  - Result: a [media control](/dashboards/media-control/) card will be displayed on your **Overview** dashboard.
-- Bluetooth temperature sensors and a Bluetooth module in Home Assistant.
-  - Result: [entities](/dashboards/entities/) cards will be shown on your **Overview** dashboard.
-  - Note that, if your Home Assistant does not have a Bluetooth module yet, the Bluetooth devices that you have in your home won't be shown automatically.
-- Light sensors.
-  - Result: [entities](/dashboards/entities/) cards will be shown on your **Overview** dashboard with the status of some lights.
+- 连接到 Wi-Fi 的智能音箱，例如 Sonos 音箱。
+  - 结果：您的**概览**仪表盘上将显示一个[媒体控制](/dashboards/media-control/)卡片。
+- 蓝牙温度传感器和 Home Assistant 中的蓝牙模块。
+  - 结果：您的**概览**仪表盘上将显示[实体（entities）](/dashboards/entities/)卡片。
+  - 请注意，如果您的 Home Assistant 尚未有蓝牙模块，您家中的蓝牙设备将不会自动显示。
+- 光照传感器。
+  - 结果：您的**概览**仪表盘上将显示[实体（entities）](/dashboards/entities/)卡片，其中包含一些灯的状态。
 
-If your Home Assistant has other controllers, such as a [Zigbee](/integrations/zha/) or a [Z-Wave](/integrations/zwave_js/) controller, and you have Zigbee or Z-Wave devices, these could be detected and shown on the **Overview** dashboard. There you will have cards representing control elements that allow you, for example, to:
+如果您的 Home Assistant 有其他控制器，例如 [Zigbee](/integrations/zha/) 或 [Z-Wave](/integrations/zwave_js/) 控制器，并且您有 Zigbee 或 Z-Wave 设备，这些设备可能会被检测到并显示在**概览**仪表盘上。在那里，您会看到代表控制元素的卡片，例如，允许您：
 
-- Change the ventilation.
-- Change the color of the lights.
-- Turn on a smart TV and start YouTube.
+- 调节通风。
+- 更改灯光的颜色。
+- 打开智能电视并启动 YouTube。
 
-However, these devices usually need to be paired first.
+不过，这些设备通常需要先进行配对。
 
-## Creating a new dashboard
+## 创建新仪表盘
 
-The default **Overview** dashboard updates automatically when you add new devices. However, once you start editing the default dashboard, it no longer updates automatically. For this reason, we start here by adding a new dashboard. This lets us keep the default **Overview** dashboard.
+默认的**概览**仪表盘会在您添加新设备时自动更新。但是，一旦您开始编辑默认仪表盘，它就不再自动更新。因此，我们在这里从添加一个新仪表盘开始。这样我们可以保留默认的**概览**仪表盘。
 
-Follow the steps in [Creating a new dashboard](/dashboards/dashboards/#creating-a-new-dashboard).
+按照[创建新仪表盘](/dashboards/dashboards/#creating-a-new-dashboard)中的步骤操作。
 
-## Editing cards in a new dashboard
+## 在新仪表盘中编辑卡片
 
-This section describes how to edit cards in a recently created dashboard, namely how to:
+本节介绍如何在最近创建的仪表盘中编辑卡片，即如何：
 
-- Change the details of a weather forecast card.
-- Add a new weather forecast card.
-- Change the position of cards.
+- 更改天气预报卡片的详细信息。
+- 添加一个新的天气预报卡片。
+- 更改卡片的位置。
 
-1. Open your new dashboard. It might not have much on it yet.
-   - If you have smart home devices in your home, some may have been connected automatically.
-   - Some cards are there by default, such as the weather forecast card, and a card for the person who set up the system.
+1. 打开您的新仪表盘。它上面可能还没有太多内容。
+   - 如果您家中有智能家居设备，其中一些可能已自动连接。
+   - 有些卡片是默认存在的，例如天气预报卡片，以及一个显示设置系统的人员的卡片。
 
-2. To edit the weather forecast card, for example, select it and then select the cogwheel {% icon "mdi:cog-outline" %}.
-3. Change any of the units or other details, such as name and icon, if you like.
-   - Do not change the **Entity ID**.
-   - Once you are done, select **Update**.
+2. 例如，要编辑天气预报卡片，请选中它，然后选择齿轮图标 {% icon "mdi:cog-outline" %}。
+3. 根据需要更改任何单位或其他详细信息，例如名称和图标。
+   - 不要更改**实体 ID**。
+   - 完成后，选择**更新**。
 
-4. For the next activities, you need to edit your dashboard. In the top right of the screen, select the {% icon "mdi:pencil" %} button.
-5. In the **Edit dashboard** dialog, go to the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Take control**.
-   - Note that, by editing the dashboard, you are taking control over it. The dashboard will no longer update automatically when new {% term entities %} or dashboard components are available. You can't revert this. However, you can create a new default dashboard.
-   - Read the text in the dialog and if you agree, select **Take control**.
+4. 对于接下来的操作，您需要编辑您的仪表盘。在屏幕右上角，选择 {% icon "mdi:pencil" %} 按钮。
+5. 在**编辑仪表盘**对话框中，转到三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**接管控制**。
+   - 请注意，编辑仪表盘意味着您正在接管它的控制权。当有新的 {% term entities %} 或仪表盘组件可用时，仪表盘将不再自动更新。此操作无法撤销。不过，您可以创建一个新的默认仪表盘。
+   - 阅读对话框中的文本，如果您同意，请选择**接管控制**。
 
-6. Now you can add a new card for this weather {% term service %}.
-   - Select the weather forecast card again, go to the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Service info**.
-   - Under **Sensors**, select **Add to dashboard**.
-   - In the **Choose a view** dialog, select your dashboard from the dropdown list, and then select **Next**.
-   - In the suggestion dialog, select **Pick different card**.
+6. 现在您可以为这个天气 {% term service %} 添加一个新卡片。
+   - 再次选择天气预报卡片，转到三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**服务信息**。
+   - 在**传感器**下，选择**添加到仪表盘**。
+   - 在**选择视图**对话框中，从下拉列表中选择您的仪表盘，然后选择**下一步**。
+   - 在建议对话框中，选择**选择其他卡片**。
 
-7. On the **By card** tab of the dialog, select the **Weather forecast** card.
-8. In the **Weather forecast card configuration** dialog:
-   - Select the details to be shown on the card, and then select **Save**.
-   - Go back to the edit window, and select **Done**.
-   - Result: You see the new weather forecast card on the dashboard.
+7. 在对话框的**按卡片**标签页中，选择**天气预报**卡片。
+8. 在**天气预报卡片配置**对话框中：
+   - 选择要在卡片上显示的详细信息，然后选择**保存**。
+   - 返回编辑窗口，选择**完成**。
+   - 结果：您会在仪表盘上看到新的天气预报卡片。
 
-9. If you want to delete the other weather forecast card from the dashboard:
-   - In the top right corner, select the {% icon "mdi:pencil" %} button to go back to the edit mode.
-   - Do not select the card. Go to the three dots {% icon "mdi:dots-vertical" %} menu in the lower right corner of the card, and then select **Delete**.
+9. 如果您想从仪表盘中删除另一个天气预报卡片：
+   - 在右上角，选择 {% icon "mdi:pencil" %} 按钮以返回编辑模式。
+   - 不要选中该卡片。转到卡片右下角的三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**删除**。
 
-10. Finally, to move the weather forecast card to the top left corner:
-    - On the bottom of the card, select the number or use the minus button to enter `1`.
-    - Change the number on the other cards, if you want to move them around.
-    - When you are done, in the top right corner, select **Done**.
+10. 最后，要将天气预报卡片移动到左上角：
+    - 在卡片底部，选择数字或使用减号按钮输入 `1`。
+    - 如果您想移动其他卡片，请更改它们上面的数字。
+    - 完成后，在右上角选择**完成**。
 
-11. If you want to change the configuration of another card, select the {% icon "mdi:pencil" %} button again, and then select **Edit** on the card.
+11. 如果您想更改另一个卡片的配置，请再次选择 {% icon "mdi:pencil" %} 按钮，然后在该卡片上选择**编辑**。
 
-Congratulations! You have completed your first dashboard customization.
+恭喜！您已经完成了第一次仪表盘自定义。
 
-## Learning more about dashboards
+## 进一步了解仪表盘
 
-If you want to learn more about dashboards, views, and cards, take a look at these topics:
+如果您想进一步了解仪表盘、视图和卡片，请查看以下主题：
 
-1. Take a look at the [introduction to dashboards](/dashboards/) and learn about [dashboard types](/dashboards/dashboards).
-2. Learn more about [view types](/dashboards/views/)
-3. Learn how to [add cards](/dashboards/cards/#adding-cards-to-your-dashboard) to a view.
+1. 查看[仪表盘简介](/dashboards/)并了解[仪表盘类型](/dashboards/dashboards)。
+2. 进一步了解[视图类型](/dashboards/views/)
+3. 学习如何向视图[添加卡片](/dashboards/cards/#adding-cards-to-your-dashboard)。
 
-## Next step: integrations
+## 下一步：集成
 
-To continue with this tutorial, select the button below to learn about {% term integrations %}.
+要继续本教程，请选择下面的按钮以了解 {% term integrations %}。
 
 {% include getting-started/next_step.html step="Integrations" link="/getting-started/integration/" %}
 
-## Related topics
+## 相关主题
 
-- [Dashboards](/dashboards/)
-- [Views](/dashboards/views/)
-- [Add cards to views](/dashboards/cards/#adding-cards-to-your-dashboard)
+- [仪表盘](/dashboards/)
+- [视图](/dashboards/views/)
+- [向视图添加卡片](/dashboards/cards/#adding-cards-to-your-dashboard)

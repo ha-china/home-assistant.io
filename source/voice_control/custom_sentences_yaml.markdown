@@ -1,19 +1,19 @@
 ---
-title: "Setting up custom sentences in configuration.yaml"
+title: "在 configuration.yaml 中设置自定义句子"
 related:
   - docs: /voice_control/aliases/
-    title: Create aliases
+    title: 创建别名
   - docs: /actions/set_conversation_response/
-    title: Set conversation response action
+    title: 设置对话响应动作
   - docs: /triggers/conversation/
-    title: Sentence triggers
+    title: 句子触发器
   - docs: /triggers/conversation/#sentence-wildcards
-    title: Sentence wildcards
+    title: 句子通配符
   - url: https://contributors.home-assistant.io/core/internals/built-in-intents/
-    title: View existing intents
+    title: 查看现有意图
 ---
 
-Intents and sentences may be added in the [`conversation`](/integrations/conversation/) config in your `configuration.yaml` file:
+可以在 `configuration.yaml` 文件的 [`conversation`](/integrations/conversation/) 配置中添加意图（intent）和句子：
 
 
 ```yaml
@@ -25,9 +25,9 @@ conversation:
 ```
 
 
-This extends the default English sentences for the `HassTurnOn` intent, allowing you to say "activate the kitchen lights" as well as "turn on the kitchen lights".
+这扩展了 `HassTurnOn` 意图的默认英语句子，使您除了可以说“打开厨房的灯”之外，还可以说“激活厨房的灯”。
 
-New intents can also be added, with their responses and actions defined using the [`intent_script`](/integrations/intent_script/) integration:
+也可以添加新的意图，并使用 [`intent_script`](/integrations/intent_script/) 集成来定义其响应和动作：
 
 
 ```yaml
@@ -44,13 +44,13 @@ intent_script:
 ```
 
 
-Besides a text response, `intent_script` can trigger any `action` available in Home Assistant, such as calling a service or firing an event.
+除了文本响应之外，`intent_script` 还可以触发 Home Assistant 中可用的任何 `action`（动作），例如调用服务或触发事件。
 
-## Setting up sentences in the config directory
+## 在配置目录中设置句子
 
-More customization can be done in Home Assistant's `config` directory. YAML files in `config/custom_sentences/en`, for example, will be loaded when English sentences (language code `en`) are requested.
+还可以在 Home Assistant 的 `config` 目录中进行更多自定义。例如，`config/custom_sentences/en` 中的 YAML 文件将在请求英语句子（语言代码 `en`）时被加载。
 
-The following example creates a new `SetVolume` intent that changes the volume on one of two media players:
+以下示例创建了一个新的 `SetVolume` 意图，用于更改两个媒体播放器之一的音量：
 
 
 ```yaml
@@ -76,7 +76,7 @@ lists:
 ```
 
 
-As mentioned above, you can then use the `intent_script` integration to implement an action and provide a response for `SetVolume`:
+如上所述，您随后可以使用 `intent_script` 集成为 `SetVolume` 实现动作并提供响应：
 
 
 ```yaml
@@ -93,9 +93,9 @@ intent_script:
 ```
 
 
-## Customizing responses
+## 自定义响应
 
-Responses for existing intents can be customized as well in `config/custom_sentences/<language>`:
+现有意图的响应也可以在 `config/custom_sentences/<language>` 中进行自定义：
 
 
 ```yaml
@@ -108,8 +108,8 @@ responses:
 ```
 
 
-## Related devices and installation tutorials
+## 相关设备和安装教程
 
-- [Custom sentences main page](/voice_control/custom_sentences)
-- [$13 voice assistant for Home Assistant](/voice_control/thirteen-usd-voice-remote/)
-- [S3-BOX-3 voice assistant](/voice_control/s3_box_voice_assistant/)
+- [自定义句子主页面](/voice_control/custom_sentences)
+- [13 美元的 Home Assistant 语音助手](/voice_control/thirteen-usd-voice-remote/)
+- [S3-BOX-3 语音助手](/voice_control/s3_box_voice_assistant/)

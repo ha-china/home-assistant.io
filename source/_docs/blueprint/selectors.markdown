@@ -1,83 +1,76 @@
 ---
-title: "Selectors"
-description: "Documentation on available selectors."
+title: "选择器"
+description: "关于可用选择器的文档。"
 ---
 
-Selectors can be used to specify what values are accepted for a blueprint
-input. The selector also defines how the input is shown in the user interface.
+选择器可用于指定蓝图（blueprint）输入接受哪些值。选择器还定义了该输入在用户界面中的显示方式。
 
-Some selectors can, for example, show a toggle button to turn something
-on or off, while another select can filter a list of devices to show
-only devices that have motion-sensing capabilities.
+例如，某些选择器可以显示一个开关按钮来打开或关闭某项功能，而另一些选择器可以筛选设备列表，只显示具有运动感应能力的设备。
 
-Having good selectors set on your blueprint automation inputs makes a
-blueprint easier to use from the UI.
+为蓝图自动化输入设置合适的选择器，可以让蓝图在 UI 中更易于使用。
 
-The following selectors are currently available:
+目前可用的选择器如下：
 
-- [Action selector](#action-selector)
-- [App selector](#app-selector)
-- [Area selector](#area-selector)
-- [Attribute selector](#attribute-selector)
-- [Assist pipeline selector](#assist-pipeline-selector)
-- [Backup location selector](#backup-location-selector)
-- [Boolean selector](#boolean-selector)
-- [Choose selector](#choose-selector)
-- [Color temperature selector](#color-temperature-selector)
-- [Condition selector](#condition-selector)
-- [Config entry selector](#config-entry-selector)
-- [Constant selector](#constant-selector)
-- [Conversation agent selector](#conversation-agent-selector)
-- [Country selector](#country-selector)
-- [Date selector](#date-selector)
-- [Date \& time selector](#date--time-selector)
-- [Device selector](#device-selector)
-- [Device class selector](#device-class-selector)
-- [Duration selector](#duration-selector)
-- [Entity selector](#entity-selector)
-- [Floor selector](#floor-selector)
-- [Icon selector](#icon-selector)
-- [Label selector](#label-selector)
-- [Language selector](#language-selector)
-- [Location selector](#location-selector)
-- [Media selector](#media-selector)
-- [Number selector](#number-selector)
-- [Object selector](#object-selector)
-- [QR code selector](#qr-code-selector)
-- [RGB color selector](#rgb-color-selector)
-- [Select selector](#select-selector)
-- [State selector](#state-selector)
-- [State class selector](#state-class-selector)
-- [Statistic selector](#statistic-selector)
-- [Target selector](#target-selector)
-- [Template selector](#template-selector)
-- [Text selector](#text-selector)
-- [Theme selector](#theme-selector)
-- [Time selector](#time-selector)
-- [Trigger selector](#trigger-selector)
-  - [Example - Merging with existing triggers](#example---merging-with-existing-triggers)
-- [Unit of measurement selector](#unit-of-measurement-selector)
+- [动作选择器](#action-selector)
+- [应用选择器](#app-selector)
+- [区域选择器](#area-selector)
+- [属性选择器](#attribute-selector)
+- [Assist 管道选择器](#assist-pipeline-selector)
+- [备份位置选择器](#backup-location-selector)
+- [布尔选择器](#boolean-selector)
+- [Choose 选择器](#choose-selector)
+- [色温选择器](#color-temperature-selector)
+- [条件选择器](#condition-selector)
+- [配置条目选择器](#config-entry-selector)
+- [常量选择器](#constant-selector)
+- [对话代理选择器](#conversation-agent-selector)
+- [国家选择器](#country-selector)
+- [日期选择器](#date-selector)
+- [日期和时间选择器](#date--time-selector)
+- [设备选择器](#device-selector)
+- [设备类别选择器](#device-class-selector)
+- [时长选择器](#duration-selector)
+- [实体选择器](#entity-selector)
+- [楼层选择器](#floor-selector)
+- [图标选择器](#icon-selector)
+- [标签选择器](#label-selector)
+- [语言选择器](#language-selector)
+- [位置选择器](#location-selector)
+- [媒体选择器](#media-selector)
+- [数字选择器](#number-selector)
+- [对象选择器](#object-selector)
+- [二维码选择器](#qr-code-selector)
+- [RGB 颜色选择器](#rgb-color-selector)
+- [Select 选择器](#select-selector)
+- [状态选择器](#state-selector)
+- [状态类别选择器](#state-class-selector)
+- [统计选择器](#statistic-selector)
+- [目标选择器](#target-selector)
+- [模板选择器](#template-selector)
+- [文本选择器](#text-selector)
+- [主题选择器](#theme-selector)
+- [时间选择器](#time-selector)
+- [触发器选择器](#trigger-selector)
+  - [示例 - 与现有触发器合并](#example---merging-with-existing-triggers)
+- [计量单位选择器](#unit-of-measurement-selector)
 
-Interactive demos of each of these selectors can be found on the
-[Home Assistant contributors website](https://contributors.home-assistant.io/design/components/selector/).
+每个选择器的交互式演示可以在 [Home Assistant 贡献者网站](https://contributors.home-assistant.io/design/components/selector/)上找到。
 
-If no selector is defined, a text input for a single line will be shown.
+如果未定义选择器，则会显示一个单行文本输入框。
 
-## Action selector
+## 动作选择器
 
-The action selector allows you to input one or more sequences of actions.
-On the user interface, the action part of the visual automation editor will be shown.
-The value of the input will contain a list of actions to perform.
+动作选择器允许你输入一个或多个动作序列。在用户界面上，将显示可视化自动化编辑器中的动作部分。输入的值将包含要执行的动作列表。
 
-![Screenshot of an action selector](/images/blueprints/selector-action.png)
+![动作选择器截图](/images/blueprints/selector-action.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键名。
 
 ```yaml
 action:
 ```
 
-The output of this selector is a list of actions. For example:
+此选择器的输出是一个动作列表。例如：
 
 ```yaml
 # Example action selector output result
@@ -87,41 +80,33 @@ The output of this selector is a list of actions. For example:
   metadata: {}
 ```
 
-## App selector
+## 应用选择器
 
-This can only be used on a {% term "Home Assistant Operating System" %} installation. For {% term "Home Assistant Container" %} installations, an error will be displayed.
+此选择器只能在 {% term "Home Assistant Operating System" %} 安装上使用。对于 {% term "Home Assistant Container" %} 安装，将显示错误。
 
-The app selector (formerly known as add-on selector) allows you to input an app slug.
-On the user interface, it will list all installed Home Assistant apps and use the slug of the
-selected app.
+应用选择器（以前称为加载项选择器）允许你输入应用的 slug。在用户界面上，它将列出所有已安装的 Home Assistant 应用，并使用所选应用的 slug。
 
-![Screenshot of an app selector](/images/blueprints/selector-apps.png)
+![应用选择器截图](/images/blueprints/selector-apps.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键名。
 
 ```yaml
 # Example app selector
 app:
 ```
 
-The output of this selector is the slug of the selected app.
-For example: `core_ssh`.
+此选择器的输出是所选应用的 slug。
+例如：`core_ssh`。
 
-## Area selector
+## 区域选择器
 
-The area selector shows an area finder that can pick a single or multiple areas
-based on the selector configuration. The value of the input will be the area ID,
-or a list of area IDs, based on if `multiple` is set to `true`.
+区域选择器显示一个区域查找器，可以根据选择器配置选择单个或多个区域。输入的值将是区域 ID，或区域 ID 列表，具体取决于 `multiple` 是否设置为 `true`。
 
-An area selector can filter the list of areas, based on properties of the devices
-and entities that are assigned to those areas. For example, the areas list could
-be limited to areas with entities provided by the [ZHA](/integrations/zha)
-integration.
+区域选择器可以根据分配给这些区域的设备和实体的属性来筛选区域列表。例如，区域列表可以限制为具有由 [ZHA](/integrations/zha) 集成提供的实体的区域。
 
-In its most basic form, this selector doesn't require any options, which will show
-all areas.
+在其最基本的形式中，此选择器不需要任何选项，这将显示所有区域。
 
-![Screenshot of an area selector](/images/blueprints/selector-area.png)
+![区域选择器截图](/images/blueprints/selector-area.png)
 
 ```yaml
 area:
@@ -130,92 +115,76 @@ area:
 {% configuration area %}
 device:
   description: >
-    When device options are provided, the list of areas is filtered by areas
-    that at least provide one device that matches the given conditions. Can be
-    either an object or a list of objects.
+    当提供设备选项时，区域列表将被筛选为至少提供一个符合给定条件的设备的区域。可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of areas that
-        provide devices by the set integration domain, for example,
-        [`zha`](/integrations/zha).
+        可以设置为集成域名。将提供设备的区域列表限制为所设置的集成域名，例如
+        [`zha`](/integrations/zha)。
       type: string
       required: false
     manufacturer:
       description: >
-        When set, it limits the list of areas that provide devices by the set
-        manufacturer name.
+        设置后，它将提供设备的区域列表限制为所设置的制造商名称。
       type: string
       required: false
     model:
       description: >
-        When set, it limits the list of areas that provide devices that have
-        the set model.
+        设置后，它将提供设备的区域列表限制为具有所设置型号的设备。
       type: string
       required: false
     model_id:
       description: >
-        When set, the list of areas is limited to areas with devices that have
-        the set model ID.
+        设置后，区域列表将限制为具有所设置型号 ID 的设备的区域。
       type: string
       required: false
 entity:
   description: >
-    When entity options are provided, the list of areas is filtered by areas
-    that at least provide one entity that matches the given conditions. Can be
-    either a object or a list of object.
+    当提供实体选项时，区域列表将被筛选为至少提供一个符合给定条件的实体的区域。可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of areas that
-        provide entities by the set integration domain, for example,
-        [`zha`](/integrations/zha).
+        可以设置为集成域名。将提供实体的区域列表限制为所设置的集成域名，例如
+        [`zha`](/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        Limits the list of areas that provide entities of a certain [domain(s)](/docs/configuration/entities_domains/#domains),
-        for example, [`light`](/integrations/light) or
-        [`binary_sensor`](/integrations/binary_sensor). Can be either a string
-        with a single domain, or a list of string domains to limit the selection to.
+        将提供特定[域名](/docs/configuration/entities_domains/#domains)实体的区域列表进行限制，
+        例如 [`light`](/integrations/light) 或
+        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域名的字符串，或字符串域名列表，以限制选择范围。
       type: [string, list]
       required: false
     device_class:
       description: >
-        Limits the list of areas to areas that have entities with a certain
-        [device class](/integrations/homeassistant/#device-class), for example, `motion` or `window`. Can be either a string
-        with a single device_class, or a list of string device_class to limit
-        the selection to.
+        将区域列表限制为具有特定[设备类别](/integrations/homeassistant/#device-class)实体的区域，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，或字符串 device_class 列表，以限制选择范围。
       type: [device_class, list]
       required: false
     supported_features:
       description: >
-        Limits the list of areas to areas that have entities with a certain
-        supported feature, for example, `light.LightEntityFeature.TRANSITION` or `climate.ClimateEntityFeature.TARGET_TEMPERATURE`. Should be a list of features.
-        For a list of supported features for each entity type, refer to the [entity documentation](https://contributors.home-assistant.io/core/entities/entity-class/).
+        将区域列表限制为具有特定支持功能的实体的区域，例如 `light.LightEntityFeature.TRANSITION` 或 `climate.ClimateEntityFeature.TARGET_TEMPERATURE`。应为功能列表。
+        有关每种实体类型支持的功能列表，请参阅[实体文档](https://contributors.home-assistant.io/core/entities/entity-class/)。
       type: list
       required: false
 multiple:
   description: >
-    Allows selecting multiple areas. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个区域。如果设置为 `true`，此选择器的结果值将是一个列表而不是单个字符串值。
   type: boolean
   default: false
   required: false
 reorder:
   description: >
-    Allows reordering of areas (only applies if `multiple` is set to `true`).
+    允许对区域进行重新排序（仅在 `multiple` 设置为 `true` 时适用）。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is the area ID, or (in case `multiple` is set to
-`true`) a list of area IDs.
+此选择器的输出是区域 ID，或（当 `multiple` 设置为 `true` 时）区域 ID 列表。
 
 ```yaml
 # Example area selector output result, when multiple is set to false
@@ -226,10 +195,9 @@ living_room
 - kitchen
 ```
 
-### Example area selectors <!-- omit from toc -->
+### 区域选择器示例 <!-- omit from toc -->
 
-An example area selector only shows areas that provide one or more lights or
-switches provided by the [ZHA](/integrations/zha) integration.
+一个区域选择器示例，仅显示提供一个或多个由 [ZHA](/integrations/zha) 集成提供的灯或开关的区域。
 
 ```yaml
 area:
@@ -240,9 +208,7 @@ area:
       - switch
 ```
 
-Another example uses the area selector, which only shows areas that provide one
-or more remote controls provided by the [deCONZ](/integrations/deconz)
-integration. Multiple areas can be selected.
+另一个示例使用区域选择器，仅显示提供一个或多个由 [deCONZ](/integrations/deconz) 集成提供的遥控器的区域。可以选择多个区域。
 
 ```yaml
 area:
@@ -253,82 +219,71 @@ area:
       model: TRADFRI remote control
 ```
 
-## Attribute selector
+## 属性选择器
 
-The attributes selector shows a list of state attributes from a provided entity
-of which one can be selected.
+属性选择器显示来自所提供实体的状态属性列表，可以从中选择一个。
 
-This allows for selecting, for example, the "Effect" attribute from a light entity, or the
-"Next dawn" attribute from the `sun` entity.
+例如，这允许从灯实体中选择“Effect”（效果）属性，或从 `sun` 实体中选择“Next dawn”（下次黎明）属性。
 
-![Screenshot of an attribute selector](/images/blueprints/selector-attribute.png)
+![属性选择器截图](/images/blueprints/selector-attribute.png)
 
 {% configuration attribute %}
 entity_id:
-  description: The entity ID of which a state attribute can be selected from.
+  description: 可从中选择状态属性的实体 ID。
   type: string
   required: true
 {% endconfiguration %}
 
-The output of this selector is the selected attribute key (not the translated or
-prettified name shown in the frontend).
-For example: `next_dawn`.
+此选择器的输出是所选属性的键（而不是前端显示的翻译后或美化的名称）。
+例如：`next_dawn`。
 
-## Assist pipeline selector
+## Assist 管道选择器
 
-The assist pipeline selector shows all available assist pipelines (assistants) of which one can be selected.
+Assist 管道选择器显示所有可用的 Assist 管道（助手），可以从中选择一个。
 
-![Screenshot of an assist pipeline selector](/images/blueprints/selector-assist-pipeline.png)
+![Assist 管道选择器截图](/images/blueprints/selector-assist-pipeline.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键名。
 
 ```yaml
 assist_pipeline:
 ```
 
-## Backup location selector
+## 备份位置选择器
 
-This can only be used on an installation with a {% term "Home Assistant Operating System" %}. For {% term "Home Assistant Container" %} installations, an error
+此选择器只能在带有 {% term "Home Assistant Operating System" %} 的安装上使用。对于 {% term "Home Assistant Container" %} 安装，将显示错误。
 
-will be displayed.
+备份位置选择器显示备份可以存放的位置列表，具体取决于你在[存储](https://my.home-assistant.io/redirect/storage/)中配置的内容。
 
-The backup location selector shows a list of places a backup could go, depending
-on what you have configured in [storage](https://my.home-assistant.io/redirect/storage/).
+![Assist 管道选择器截图](/images/blueprints/selector-backup-location.png)
 
-![Screenshot of an assist pipeline selector](/images/blueprints/selector-backup-location.png)
-
-The output of this selector is the name of the selected network storage. It may
-also be the value `/backup`, if the user chooses to use the local data disk option
-instead of one of the configured network storage locations.
+此选择器的输出是所选网络存储的名称。如果用户选择使用本地数据磁盘选项而不是已配置的网络存储位置之一，也可能是值 `/backup`。
 
 ```yaml
 backup_location:
 ```
 
-## Boolean selector
+## 布尔选择器
 
-The boolean selector shows a toggle that allows you to turn on or off
-the selected option.
+布尔选择器显示一个开关，允许你打开或关闭所选选项。
 
-![Screenshot of a boolean selector](/images/blueprints/selector-boolean.png)
+![布尔选择器截图](/images/blueprints/selector-boolean.png)
 
-The boolean selector is suitable for adding feature switches
-to, for example, blueprints.
+布尔选择器适合为例如蓝图添加功能开关。
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键名。
 
 ```yaml
 boolean:
 ```
 
-The output of this selector is `true` when the toggle is on, `false` otherwise.
+此选择器的输出在开关打开时为 `true`，否则为 `false`。
 
-## Choose selector
+## Choose 选择器
 
-The choose selector allows you to present multiple selectors to the user for a
-single field, and the user can pick a desired selector and enter a value using that selection.
+Choose 选择器允许你为单个字段向用户呈现多个选择器，用户可以选择所需的选择器并使用该选择输入值。
 
-![Screenshot of a choose selector](/images/blueprints/selector-choose.png)
+![Choose 选择器截图](/images/blueprints/selector-choose.png)
 
 ```yaml
 choose:
@@ -336,20 +291,16 @@ choose:
 {% configuration choose %}
 choices:
   description: >
-    A dictionary of choices for the choose option. Each key in the
-    dictionary represents one selector choice, and the string value of the
-    key will be displayed in the selector picker. Each entry is itself
-    another dictionary, with one mandatory key of "selector", and the value
-    of that key is any other valid selector definition.
+    用于 choose 选项的选项字典。字典中的每个键代表一个选择器选项，键的字符串值将显示在选择器选择器中。每个条目本身又是另一个字典，包含一个必需的键 "selector"，该键的值是任何其他有效的选择器定义。
   type: map
   required: true
 {% endconfiguration %}
 
-The output of a choose selector is an object with one key called 'active_choice' representing which selector was chosen, and one key per selector choice representing the value entered for that choice.
+Choose 选择器的输出是一个对象，其中包含一个名为 'active_choice' 的键，表示选择了哪个选择器，以及每个选择器选项对应的一个键，表示为该选项输入的值。
 
-### Example choose selector <!-- omit from toc -->
+### Choose 选择器示例 <!-- omit from toc -->
 
-An example choose selector that allows user to either select an icon from a dropdown, or enter an arbitrary template.
+一个 Choose 选择器示例，允许用户从下拉列表中选择图标，或输入任意模板。
 
 ```yaml
 choose:
@@ -362,7 +313,7 @@ choose:
         template: {}
 ```
 
-Following this example, if the user entered a value in both selectors, but submitted with 'Icon' option selected, the output might be:
+按照此示例，如果用户在两个选择器中都输入了值，但在选中 'Icon' 选项的情况下提交，则输出可能是：
 
 ```yaml
 active_choice: Icon
@@ -370,11 +321,11 @@ Icon: mdi:light
 Template: "{{ something else }}"
 ```
 
-## Color temperature selector
+## 色温选择器
 
-The color temperature selector allows you to select a color temperature from a gradient using a slider.
+色温选择器允许你使用滑块从渐变中选择色温。
 
-![Screenshot of the Color temperature selector](/images/blueprints/selector-color-temp.png)
+![色温选择器截图](/images/blueprints/selector-color-temp.png)
 
 ```yaml
 color_temp:
@@ -382,41 +333,39 @@ color_temp:
 
 {% configuration color_temp %}
 unit:
-  description: The chosen unit for the color temperature. This can be either `kelvin` or `mired`. `mired` is the default for historical reasons.
+  description: 色温所选的单位。可以是 `kelvin` 或 `mired`。由于历史原因，默认为 `mired`。
   type: string
   required: false
   default: mired
 min:
-  description: The minimum color temperature in the chosen unit.
+  description: 所选单位下的最小色温。
   type: integer
   default: 2700 for kelvin 153 for mired
   required: false
 max:
-  description: The maximum color temperature in the chosen unit.
+  description: 所选单位下的最大色温。
   type: integer
   default: 6500 for kelvin 500 for mired
   required: false
 {% endconfiguration %}
 
-When `unit` is `kelvin`, `min` and `max` are the default slider bounds. They apply when no targeted entity reports `min_color_temp_kelvin` and `max_color_temp_kelvin`. Otherwise the slider uses the range those entities report.
+当 `unit` 为 `kelvin` 时，`min` 和 `max` 是默认的滑块边界。当没有目标实体报告 `min_color_temp_kelvin` 和 `max_color_temp_kelvin` 时，它们将生效。否则，滑块将使用这些实体报告的范围。
 
-The output of this selector is the number representing the chosen color temperature for the unit used.
+此选择器的输出是表示所选单位下所选色温的数字。
 
-## Condition selector
+## 条件选择器
 
-The condition selector allows you to input one or more conditions.
-On the user interface, the condition part of the automation editor will be shown.
-The value of the input will contain a list of conditions.
+条件选择器允许你输入一个或多个条件。在用户界面上，将显示自动化编辑器中的条件部分。输入的值将包含一个条件列表。
 
-![Screenshot of an condition selector](/images/blueprints/selector-condition.png)
+![条件选择器截图](/images/blueprints/selector-condition.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键名。
 
 ```yaml
 condition:
 ```
 
-The output of this selector is a list of conditions. For example:
+此选择器的输出是一个条件列表。例如：
 
 ```yaml
 # Example condition selector output result
@@ -425,13 +374,11 @@ The output of this selector is a list of conditions. For example:
   below: 20
 ```
 
-## Config entry selector
+## 配置条目选择器
 
-The config entry selector allows you to select an integration
-configuration entry. The selector returns the entry ID of the selected
-integration configuration entry.
+配置条目选择器允许你选择一个集成配置条目。该选择器返回所选集成配置条目的条目 ID。
 
-![Screenshot of the Configuration entry selector](/images/blueprints/selector-config-entry.png)
+![配置条目选择器截图](/images/blueprints/selector-config-entry.png)
 
 ```yaml
 config_entry:
@@ -439,29 +386,24 @@ config_entry:
 
 {% configuration config_entry %}
 integration:
-  description: Limits the list of selectable configuration entries to a single integration domain.
+  description: 将可选配置条目的列表限制为单个集成域名。
   type: string
   required: false
 {% endconfiguration %}
 
-The output of this selector is the entry ID of the config entry, for example, `6b68b250388cbe0d620c92dd3acc93ec`.
+此选择器的输出是配置条目的条目 ID，例如 `6b68b250388cbe0d620c92dd3acc93ec`。
 
-## Constant selector
-
-The constant selector, when used in an optional setting, shows a toggle that allows
-you to enable the selected option.
-This is similar to the [boolean selector](#boolean-selector), the difference
-is that the constant selector has no value when it's not enabled.
+## 常量选择器
+常量选择器（constant selector）在用于可选设置时，会显示一个开关，允许您启用所选选项。
+这类似于[布尔选择器](#boolean-selector)，区别在于常量选择器在未启用时没有值。
 
 {% note %}
-A constant selector is only useful in a context where selectors may be designated as
-optional, such as in an action schema or script field. It is not recommended for blueprints
-because they do not have optional inputs, so the selector cannot be toggled.
+常量选择器仅在可以选择器设为可选的上下文中才有用，例如动作（action）模式或脚本字段。不建议在蓝图中使用，因为蓝图没有可选输入，因此该选择器无法切换。
 {% endnote %}
 
-![Screenshot of a constant selector](/images/blueprints/selector-constant.png)
+![常量选择器截图](/images/blueprints/selector-constant.png)
 
-The selector's value must be configured, and optionally, a label.
+必须配置该选择器的值，还可以选择配置一个标签。
 
 ```yaml
 constant:
@@ -469,15 +411,15 @@ constant:
   label: Enabled
 ```
 
-The output of this selector is the configured value when the toggle is on, it has no output otherwise.
+该选择器的输出在开关打开时为配置的值，否则没有输出。
 
-## Conversation agent selector
+## 对话代理选择器
 
-The conversation agent selector allows picking a conversation agent.
+对话代理选择器允许选择一个对话代理（conversation agent）。
 
-![Screenshot of a conversation agent selector](/images/blueprints/selector-conversation-agent.png)
+![对话代理选择器截图](/images/blueprints/selector-conversation-agent.png)
 
-The selector has 1 option, `language`. This filters the conversation agents shown, depending on the language.
+该选择器有 1 个选项：`language`。它会根据语言筛选显示的对话代理。
 
 ```yaml
 conversation_agent:
@@ -486,19 +428,19 @@ conversation_agent:
 
 {% configuration conversation_agent %}
 language:
-  description: Limits the list of conversation agents to those supporting the specified language.
+  description: 将对话代理列表限制为支持指定语言的对话代理。
   type: string
   required: false
 {% endconfiguration %}
 
-The output of this selector is the ID of the conversation agent.
+该选择器的输出是对话代理的 ID。
 
 
-## Country selector
+## 国家选择器
 
-The country selector allows a user to pick a country from a list of countries.
+国家选择器允许用户从国家列表中选择一个国家。
 
-![Screenshot of a country selector](/images/blueprints/country_selector.png)
+![国家选择器截图](/images/blueprints/country_selector.png)
 
 ```yaml
 country:
@@ -506,66 +448,57 @@ country:
 
 {% configuration entity %}
 countries:
-  description: A list of countries to pick from, this should be ISO 3166 country codes.
+  description: 可供选择的国家列表，应为 ISO 3166 国家代码。
   type: list
-  default: The available countries in the Home Assistant frontend
+  default: Home Assistant 前端中可用的国家
   required: false
 no_sort:
   description: >
-    Should the options be sorted by name, if set to true, the order of the provided countries is kept.
+    是否按名称对选项排序；如果设置为 true，则保持所提供国家的顺序。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is an ISO 3166 country code.
+该选择器的输出是一个 ISO 3166 国家代码。
 
-## Date selector
+## 日期选择器
 
-The date selector shows a date input that allows you to specify a date.
+日期选择器显示一个日期输入，允许您指定一个日期。
 
-![Screenshot of the Date selector](/images/blueprints/selector-date.png)
+![日期选择器截图](/images/blueprints/selector-date.png)
 
-This selector does not have any other options; therefore, it only has its key.
+该选择器没有其他选项；因此它只有其键。
 
 ```yaml
 date:
 ```
 
-The output of this selector will contain the date in Year-Month-Day
-(`YYYY-MM-DD`) format, for example, `2022-02-22`.
+该选择器的输出将包含“年-月-日”（`YYYY-MM-DD`）格式的日期，例如 `2022-02-22`。
 
-## Date & time selector
+## 日期和时间选择器
 
-The date selector shows a date and time input that allows you to specify a
-date with a specific time.
+日期选择器显示一个日期和时间输入，允许您指定一个带有具体时间的日期。
 
-![Screenshot of the Date & time selector](/images/blueprints/selector-datetime.png)
+![日期和时间选择器截图](/images/blueprints/selector-datetime.png)
 
-This selector does not have any other options; therefore, it only has its key.
+该选择器没有其他选项；因此它只有其键。
 
 ```yaml
 datetime:
 ```
 
-The output of this selector will contain the date in Year-Month-Day
-(`YYYY-MM-DD`) format and the time in 24-hour format, for example:
-`2022-02-22 13:30:00`.
+该选择器的输出将包含“年-月-日”（`YYYY-MM-DD`）格式的日期和 24 小时制的时间，例如：`2022-02-22 13:30:00`。
 
-## Device selector
+## 设备选择器
 
-The device selector shows a device finder that can pick a single or multiple
-devices based on the selector configuration. The value of the input will contain
-the device ID or a list of device IDs, based on if `multiple` is set to `true`.
+设备选择器显示一个设备查找器，可以根据选择器配置选择单个或多个设备。输入的值将包含设备 ID 或设备 ID 列表，具体取决于 `multiple` 是否设置为 `true`。
 
-A device selector can filter the list of devices, based on things like the
-manufacturer, model, or model ID of the device, the entities the device provides or based
-on the domain that provided the device.
+设备选择器可以根据设备的制造商、型号或型号 ID、设备提供的实体，或提供设备的集成域（domain）来筛选设备列表。
 
-![Screenshot of a device selector](/images/blueprints/selector-device.png)
+![设备选择器截图](/images/blueprints/selector-device.png)
 
-In its most basic form, this selector doesn't require any options, which will show
-all devices.
+在其最基本的形式中，该选择器不需要任何选项，此时将显示所有设备。
 
 ```yaml
 device:
@@ -574,84 +507,73 @@ device:
 {% configuration device %}
 entity:
   description: >
-    When entity options are provided, the list of devices is filtered by devices
-    that at least provide one entity that matches the given conditions. Can be
-    either an object or a list of objects.
+    当提供实体选项时，设备列表将被筛选为至少提供一个符合给定条件的实体的设备。
+    可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of devices that
-        provide entities by the set integration domain, for example,
-        [`zha`](/integrations/zha).
+        可以设置为集成域。将提供实体的设备列表限制为所设置集成域的设备，例如
+        [`zha`](/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        Limits the list of devices that provide entities of a certain [domain(s)](/docs/configuration/entities_domains/#domains),
-        for example, [`light`](/integrations/light) or
-        [`binary_sensor`](/integrations/binary_sensor). Can be either a string
-        with a single domain, or a list of string domains to limit the selection
-        to.
+        将提供某种[域](/docs/configuration/entities_domains/#domains)实体的设备列表进行限制，例如
+        [`light`](/integrations/light) 或
+        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，
+        或用于限制选择的字符串域列表。
       type: string
       required: false
     device_class:
       description: >
-        Limits the list of devices to devices that have entities with a certain
-        [device class](/integrations/homeassistant/#device-class), for example, `motion` or `window`. Can be either a string
-        with a single device_class, or a list of string device_class to limit
-        the selection to.
+        将设备列表限制为具有某种[设备类别](/integrations/homeassistant/#device-class)实体的设备，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
+        或用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
     supported_features:
       description: >
-        Limits the list of devices to devices that have entities with a certain
-        supported feature, for example, `light.LightEntityFeature.TRANSITION` or `climate.ClimateEntityFeature.TARGET_TEMPERATURE`. Should be a list of features.
-        For a list of supported features for each entity type, refer to the [entity documentation](https://contributors.home-assistant.io/core/entities/entity-class/).
+        将设备列表限制为具有某种受支持功能实体的设备，例如 `light.LightEntityFeature.TRANSITION` 或 `climate.ClimateEntityFeature.TARGET_TEMPERATURE`。应为功能列表。
+        有关每种实体类型受支持功能的列表，请参阅[实体文档](https://contributors.home-assistant.io/core/entities/entity-class/)。
       type: list
       required: false
 filter:
   description: >
-    When filter options are provided, the list of devices is filtered by devices
-    that at least provide one entity that matches the given conditions. Can be either
-    an object or a list of objects.
+    当提供筛选选项时，设备列表将被筛选为至少提供一个符合给定条件的实体的设备。
+    可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of devices to devices
-        provided by the set integration domain.
+        可以设置为集成域。将设备列表限制为所设置集成域提供的设备。
       type: string
       required: false
     manufacturer:
       description: >
-        When set, it limits the list of devices to devices provided by the set
-        manufacturer name.
+        设置后，将设备列表限制为所设置制造商名称提供的设备。
       type: string
       required: false
     model:
       description: >
-        When set, it limits the list of devices to devices that have the set model.
+        设置后，将设备列表限制为具有所设置型号的设备。
       type: string
       required: false
     model_id:
       description: >
-        When set, the list of devices is limited to devices that have the set model ID.
+        设置后，设备列表将限制为具有所设置型号 ID 的设备。
       type: string
       required: false
 multiple:
   description: >
-    Allows selecting multiple devices. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个设备。如果设置为 `true`，该选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is the device ID, or (in case `multiple` is set to
-`true`) a list of devices IDs.
+该选择器的输出是设备 ID，或（当 `multiple` 设置为 `true` 时）设备 ID 列表。
 
 ```yaml
 # Example device selector output result, when multiple is set to false
@@ -662,15 +584,15 @@ faadde5365842003e8ca55267fe9d1f4
 - 3da77cb054352848b9544d40e19de562
 ```
 
-### Example device selector <!-- omit from toc -->
+### 设备选择器示例 <!-- omit from toc -->
 
-An example entity selector that, will only show devices that are:
+一个实体选择器示例，它只显示满足以下条件的设备：
 
-- Provided by the [deCONZ](/integrations/deconz) integration.
-- Are a Philips Hue Remote of Model RWL021.
-- Provide a battery [sensor](/integrations/sensor).
+- 由 [deCONZ](/integrations/deconz) 集成提供。
+- 是型号为 RWL021 的 Philips Hue 遥控器。
+- 提供电量[传感器](/integrations/sensor)。
 
-And this is what is looks like in YAML:
+它在 YAML 中的样子如下：
 
 ```yaml
 device:
@@ -683,14 +605,14 @@ device:
       device_class: battery
 ```
 
-## Device class selector
+## 设备类别选择器
 
-The device class selector lets you select one or more device classes.
-The selector returns a single device class, or a list of device classes if `multiple` is set to `true`.
+设备类别选择器允许您选择一个或多个设备类别。
+该选择器返回单个设备类别，或（当 `multiple` 设置为 `true` 时）设备类别列表。
 
-![Screenshot of a device class selector](/images/blueprints/selector-device-class.png)
+![设备类别选择器截图](/images/blueprints/selector-device-class.png)
 
-This selector requires an entity domain is configured that supports the `device_class` attribute, for example `sensor`.
+该选择器要求配置一个支持 `device_class` 属性的实体域，例如 `sensor`。
 
 ```yaml
 device_class:
@@ -700,37 +622,33 @@ device_class:
 {% configuration device_class %}
 domain:
   description: >
-    The [domain](/docs/configuration/entities_domains/#domains) for which to select device classes,
-    for example, [`sensor`](/integrations/sensor) or
-    [`binary_sensor`](/integrations/binary_sensor). The domain must support the `device_class` property.
+    用于选择设备类别的[域](/docs/configuration/entities_domains/#domains)，
+    例如 [`sensor`](/integrations/sensor) 或
+    [`binary_sensor`](/integrations/binary_sensor)。该域必须支持 `device_class` 属性。
   type: string
   required: true
 multiple:
   description: >
-    Allows selecting multiple devices. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个设备。如果设置为 `true`，该选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   default: false
   required: false
 context:
   description: >
-    Limits the selectable device classes based on the value of another input
-    in the same blueprint or form. Each key refers to the name of that input.
+    根据同一蓝图或表单中另一个输入的值来限制可选的设备类别。每个键对应该输入的名称。
   type: map
   required: false
   keys:
     filter_unit_of_measurement:
       description: >
-        The name of an input that uses a [unit of measurement selector](#unit-of-measurement-selector).
-        Device classes that do not support the selected unit are listed last
-        and cannot be selected. If exactly one device class supports the unit
-        and no device class is selected yet, it is selected.
+        使用[测量单位选择器](#unit-of-measurement-selector)的输入名称。
+        不支持所选单位的设备类别将列在最后且无法选择。如果恰好只有一个设备类别支持该单位
+        且尚未选择任何设备类别，则会自动选中它。
       type: string
       required: false
 {% endconfiguration %}
 
-The output of this selector is the device class, or (in case `multiple` is set to
-`true`) a list of device classes.
+该选择器的输出是设备类别，或（当 `multiple` 设置为 `true` 时）设备类别列表。
 
 ```yaml
 # Example device class selector output result, when multiple is set to false
@@ -741,12 +659,12 @@ temperature
 - humidity
 ```
 
-## Duration selector
+## 时长选择器
 
-The duration selector lets you select a time duration.
-This can be helpful, for example, for delays or offsets.
+时长选择器允许您选择一个时间时长。
+例如，这对于延迟或偏移量会很有帮助。
 
-![Screenshot of the Duration selector](/images/blueprints/selector-duration.png)
+![时长选择器截图](/images/blueprints/selector-duration.png)
 
 ```yaml
 duration:
@@ -754,29 +672,29 @@ duration:
 
 {% configuration attribute %}
 enable_day:
-  description: When `true`, the duration selector will allow selecting days.
+  description: 当为 `true` 时，时长选择器将允许选择天数。
   type: boolean
   default: false
   required: false
 enable_second:
-  description: When `true`, the duration selector will allow selecting seconds.
+  description: 当为 `true` 时，时长选择器将允许选择秒数。
   type: boolean
   default: true
   required: false
 enable_millisecond:
-  description: When `true`, the duration selector will allow selecting milliseconds.
+  description: 当为 `true` 时，时长选择器将允许选择毫秒数。
   type: boolean
   default: false
   required: false
 mode:
-  description: "Whether the duration can be negative. `positive` only lets you enter positive durations. `signed` provides a picker showing values that can go both ways, like a time correction. `offset` lets you choose between **No offset**, **Before**, and **After**, and then enter the duration. Offset suits times relative to an event, like sunrise or the start of a calendar event."
+  description: "时长是否可以为负。`positive` 只允许输入正时长。`signed` 提供一个选择器，显示可以双向变化的值，例如时间校正。`offset` 允许您在**无偏移**、**之前**和**之后**之间选择，然后输入时长。偏移适合相对于某个事件的时间，例如日出或日历事件的开始。"
   type: string
   default: positive
   required: false
 {% endconfiguration %}
 
-The output of this selector is a mapping of the time values the user selected.
-For example:
+该选择器的输出是用户所选时间值的映射。
+例如：
 
 ```yaml
 days: 1 # Only when enable_day is set to true
@@ -786,7 +704,7 @@ seconds: 15 # Only when enable_second is set to true (default)
 milliseconds: 500 # Only when enable_millisecond was set to true
 ```
 
-With the `signed` and `offset` modes, a negative duration, or an offset before the event, has negative values. Choosing **No offset** gives a duration of zero.
+在 `signed` 和 `offset` 模式下，负时长或事件之前的偏移量为负值。选择**无偏移**将得到零时长。
 
 ```yaml
 # Example output for 30 minutes before the event
@@ -795,21 +713,15 @@ minutes: -30
 seconds: 0
 ```
 
-## Entity selector
+## 实体选择器
 
-The entity selector shows an entity finder that can pick a single entity or a
-list of entities based on the selector configuration. The value of the input
-will contain the entity ID, or list of entity IDs, based on if `multiple` is
-set to `true`.
+实体选择器显示一个实体查找器，可以根据选择器配置选择单个实体或实体列表。输入的值将包含实体 ID 或实体 ID 列表，具体取决于 `multiple` 是否设置为 `true`。
 
-An entity selector can filter the list of entities, based on things like the
-manufacturer, model, or model ID of the device the entity belongs to, the
-device class, the domain of the entity, or the domain that provided the entity.
+实体选择器可以根据实体所属设备的制造商、型号或型号 ID、设备类别、实体的域，或提供实体的域来筛选实体列表。
 
-![Screenshot of an entity selector](/images/blueprints/selector-entity.png)
+![实体选择器截图](/images/blueprints/selector-entity.png)
 
-In its most basic form, this selector doesn't require any options, which will show
-all entities.
+在其最基本的形式中，该选择器不需要任何选项，此时将显示所有实体。
 
 ```yaml
 entity:
@@ -817,102 +729,88 @@ entity:
 
 {% configuration entity %}
 exclude_entities:
-  description: List of entity IDs to exclude from the selectable list.
+  description: 要从可选列表中排除的实体 ID 列表。
   type: list
   required: false
 include_entities:
-  description: List of entity IDs to limit the selectable list to.
+  description: 将可选列表限制为的实体 ID 列表。
   type: list
   required: false
 filter:
   description: >
-    When filter options are provided, the entities are limited by entities
-    that at least match the given conditions. Can be either an object or a list of objects.
+    当提供筛选选项时，实体将被限制为至少符合给定条件的实体。可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of entities to entities
-        provided by the set integration domain, for example,
-        [`matter`](/integrations/matter). An entity and the device it belongs to can be
-        provided by different integrations, so this option only filters by the
-        entity's integration. To filter by the device's integration, use the
-        `integration` option under `device` instead.
+        可以设置为集成域。将实体列表限制为所设置集成域提供的实体，例如
+        [`matter`](/integrations/matter)。实体与其所属设备可以由不同的集成提供，因此此选项仅按实体的集成进行筛选。要按设备的集成进行筛选，请改用
+        `device` 下的 `integration` 选项。
       type: string
       required: false
     device:
       description: >
-        Filters the entities by properties of the device they belong to.
+        按实体所属设备的属性筛选实体。
       type: map
       required: false
       keys:
         integration:
           description: >
-            Can be set to an integration domain. Limits the list of entities to
-            entities that belong to devices provided by the set integration
-            domain, for example, [`hue`](/integrations/hue). This filters by the
-            integration that provides the device, which can differ from the
-            integration that provides the entity itself.
+            可以设置为集成域。将实体列表限制为属于所设置集成域提供的设备的实体，例如
+            [`hue`](/integrations/hue)。这按提供设备的集成进行筛选，该集成可能与提供实体本身的集成不同。
           type: string
           required: false
         manufacturer:
           description: >
-            When set, it limits the list of entities to entities that belong to
-            devices provided by the set manufacturer name.
+            设置后，将实体列表限制为属于所设置制造商名称提供的设备的实体。
           type: string
           required: false
         model:
           description: >
-            When set, it limits the list of entities to entities that belong to
-            devices that have the set model.
+            设置后，将实体列表限制为属于具有所设置型号的设备的实体。
           type: string
           required: false
         model_id:
           description: >
-            When set, the list of entities is limited to entities that belong to
-            devices that have the set model ID.
+            设置后，实体列表将限制为属于具有所设置型号 ID 的设备的实体。
           type: string
           required: false
     domain:
       description: >
-        Limits the list of entities to entities of a certain [domain(s)](/docs/configuration/entities_domains/#domains), for example,
-        [`light`](/integrations/light) or
-        [`binary_sensor`](/integrations/binary_sensor). Can be either a string
-        with a single domain, or a list of string domains to limit the selection
-        to.
+        将实体列表限制为某种[域](/docs/configuration/entities_domains/#domains)的实体，例如
+        [`light`](/integrations/light) 或
+        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，
+        或用于限制选择的字符串域列表。
       type: [string, list]
       required: false
     device_class:
       description: >
-        Limits the list of entities to entities that have a certain [device class](/integrations/homeassistant/#device-class),
-        for example, `motion` or `window`. Can be either a string with a single device_class,
-        or a list of string device_class to limit the selection to.
+        将实体列表限制为具有某种[设备类别](/integrations/homeassistant/#device-class)的实体，
+        例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
+        或用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
     supported_features:
       description: >
-        Limits the list of entities to entities that have a certain
-        supported feature, for example, `light.LightEntityFeature.TRANSITION` or `climate.ClimateEntityFeature.TARGET_TEMPERATURE`. Should be a list of features.
+        将实体列表限制为具有某种受支持功能的实体，例如 `light.LightEntityFeature.TRANSITION` 或 `climate.ClimateEntityFeature.TARGET_TEMPERATURE`。应为功能列表。
       type: list
       required: false
 multiple:
   description: >
-    Allows selecting multiple entities. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个实体。如果设置为 `true`，该选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   default: false
   required: false
 reorder:
   description: >
-    Allows reordering of entities (only applies if `multiple` is set to `true`).
+    允许对实体重新排序（仅在 `multiple` 设置为 `true` 时适用）。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is the entity ID, or (in case `multiple` is set to
-`true`) a list of entity IDs.
+该选择器的输出是实体 ID，或（当 `multiple` 设置为 `true` 时）实体 ID 列表。
 
 ```yaml
 # Example entity selector output result, when multiple is set to false
@@ -923,16 +821,15 @@ light.living_room
 - light.kitchen
 ```
 
-### Example entity selector <!-- omit from toc -->
+### 实体选择器示例 <!-- omit from toc -->
+一个实体选择器示例，仅显示满足以下条件的实体：
 
-An example entity selector that shows only entities that are:
+- 由 [Hue](/integrations/hue) 集成提供。
+- 来自 [Binary sensor](/integrations/binary_sensor) 域。
+- 已将自身呈现为运动设备类别的设备。
+- 允许选择一个或多个实体。
 
-- Provided by the [Hue](/integrations/hue) integration.
-- From the [Binary sensor](/integrations/binary_sensor) domain.
-- Have presented themselves as devices of a motion device class.
-- Allows selecting one or more entities.
-
-And this is what it looks like in YAML:
+它在 YAML 中的样子如下：
 
 ```yaml
 entity:
@@ -944,13 +841,12 @@ entity:
 ```
 
 {% tip %}
-Integration filters aren't reliable for devices that can connect through
-multiple integrations, such as Matter or Zigbee.
-To reliably target specific hardware, combine the filter with
-`device.manufacturer`, `device.model`, or `device.model_id`.
+对于可以通过多个集成（如 Matter 或 Zigbee）连接的设备，集成过滤器并不可靠。
+要可靠地定位特定硬件，请将该过滤器与
+`device.manufacturer`、`device.model` 或 `device.model_id` 结合使用。
 {% endtip %}
 
-Filter for a specific device using the device filter:
+使用设备过滤器筛选特定设备：
 
 ```yaml
 entity:
@@ -961,21 +857,17 @@ entity:
         model: BILRESA dual button
 ```
 
-## Floor selector
+## 楼层选择器
 
-The floor selector shows a floor finder that can pick
-floors based on the selector configuration. The value of the input will be the
-floor ID. If `multiple` is set to `true`, the value is a list of floor IDs.
+楼层选择器显示一个楼层查找器，可以根据选择器配置选择楼层。输入的值将是楼层 ID。如果 `multiple` 设置为 `true`，则值是楼层 ID 的列表。
 
-A floor selector can filter the list of floors based on the properties of the
-devices and entities assigned to the areas on those floors.
-For example, the floor list could be limited to floors with entities
-provided by the [ZHA](/integrations/zha) integration, based on the areas they are in.
+楼层选择器可以根据分配给这些楼层上区域的设备和实体的属性来筛选楼层列表。
+例如，楼层列表可以限制为根据实体所在区域、由 [ZHA](/integrations/zha) 集成提供实体的楼层。
 
-In its most basic form, this selector doesn't require any options.
-It will show all floors.
+在其最基本的形式中，此选择器不需要任何选项。
+它将显示所有楼层。
 
-![Screenshot of a floor selector](/images/blueprints/selector-floor.png)
+![楼层选择器截图](/images/blueprints/selector-floor.png)
 
 ```yaml
 floor:
@@ -984,87 +876,73 @@ floor:
 {% configuration floor %}
 device:
   description: >
-    When device options are provided, the list of floors is filtered by floors
-    that have at least one device matching the given conditions. Can be
-    either an object or a list of objects.
+    当提供设备选项时，楼层列表将被筛选为至少拥有一个符合给定条件的设备的楼层。可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of floors that
-        have devices by this integration domain. For example,
-        [`zha`](/integrations/zha).
+        可以设置为集成域。将楼层列表限制为拥有此集成域设备的楼层。例如，
+        [`zha`](/integrations/zha)。
       type: string
       required: false
     manufacturer:
       description: >
-        When set, the list only includes floors that have devices by the set
-        manufacturer name.
+        设置后，列表仅包含拥有所设置制造商名称设备的楼层。
       type: string
       required: false
     model:
       description: >
-        When set, the list only includes floors that have devices which have
-        the set model.
+        设置后，列表仅包含拥有所设置型号设备的楼层。
       type: string
       required: false
     model_id:
       description: >
-        When set, the list only includes floors with devices that have
-        the set model ID.
+        设置后，列表仅包含拥有所设置型号 ID 设备的楼层。
       type: string
       required: false
 entity:
   description: >
-    When entity options are provided, the list only includes floors
-    that at least have one entity that matches the given conditions. Can be
-    either an object or a list of objects.
+    当提供实体选项时，列表仅包含至少拥有一个符合给定条件的实体的楼层。可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits the list of floors that
-        have entities by the set integration domain. For example,
-        [`zha`](/integrations/zha).
+        可以设置为集成域。将楼层列表限制为拥有所设置集成域实体的楼层。例如，
+        [`zha`](/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        When set, the list only includes floors that have entities of certain [domains](/docs/configuration/entities_domains/#domains),
-        for example, [`light`](/integrations/light) or
-        [`binary_sensor`](/integrations/binary_sensor). Can be either a string
-        with a single domain, or a list of string domains to limit the selection to.
+        设置后，列表仅包含拥有特定[域](/docs/configuration/entities_domains/#domains)实体的楼层，
+        例如 [`light`](/integrations/light) 或
+        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，
+        或用于限制选择的字符串域列表。
       type: [string, list]
       required: false
     device_class:
       description: >
-        When set, the list only includes floors that have entities with a certain
-        [device class](/integrations/homeassistant/#device-class), for example, `motion` or `window`. Can be either a string
-        with a single device_class, or a list of string device_class to limit
-        the selection.
+        设置后，列表仅包含拥有特定[设备类别](/integrations/homeassistant/#device-class)实体的楼层，例如 `motion` 或 `window`。可以是包含单个 device_class 的字符串，
+        或用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
     supported_features:
       description: >
-        When set, the list only includes floors that have entities with a certain
-        supported feature, for example, `light.LightEntityFeature.TRANSITION`
-        or `climate.ClimateEntityFeature.TARGET_TEMPERATURE`. Should be a list
-        of features.
+        设置后，列表仅包含拥有特定受支持功能实体的楼层，例如 `light.LightEntityFeature.TRANSITION`
+        或 `climate.ClimateEntityFeature.TARGET_TEMPERATURE`。应为功能列表。
       type: list
       required: false
 multiple:
   description: >
-    Allows selecting multiple floors. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个楼层。如果设置为 `true`，此选择器的结果值将是列表而不是单个字符串值。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is the floor ID, or (in case `multiple` is set to
-`true`) a list of floor IDs.
+此选择器的输出是楼层 ID，或（当 `multiple` 设置为
+`true` 时）楼层 ID 列表。
 
 ```yaml
 # Example floor selector output result, when multiple is set to false
@@ -1075,10 +953,9 @@ first_floor
 - second_floor
 ```
 
-### Example floor selectors <!-- omit from toc -->
+### 楼层选择器示例 <!-- omit from toc -->
 
-An example floor selector only shows floors that have one or more lights or
-switches provided by the [ZHA](/integrations/zha) integration.
+一个楼层选择器示例，仅显示拥有一个或多个由 [ZHA](/integrations/zha) 集成提供的灯或开关的楼层。
 
 ```yaml
 floor:
@@ -1089,9 +966,8 @@ floor:
       - switch
 ```
 
-Another example using the floor selector, which only shows floors that
-have one or more remote controls provided by the [deCONZ](/integrations/deconz)
-integration. Multiple floors can be selected.
+另一个使用楼层选择器的示例，仅显示拥有一个或多个由 [deCONZ](/integrations/deconz)
+集成提供的遥控器的楼层。可以选择多个楼层。
 
 ```yaml
 floor:
@@ -1102,9 +978,9 @@ floor:
       model: TRADFRI remote control
 ```
 
-## Icon selector
+## 图标选择器
 
-The icon selector shows an icon picker that allows you to select an icon.
+图标选择器显示一个图标选择器，允许您选择一个图标。
 
 ```yaml
 icon:
@@ -1112,24 +988,22 @@ icon:
 
 {% configuration entity %}
 placeholder:
-  description: Placeholder icon to show, when no icon is selected.
+  description: 未选择图标时显示的占位图标。
   type: string
   required: false
 {% endconfiguration %}
 
-The output of this selector is a string containing the selected icon,
-for example: `mdi:bell`.
+此选择器的输出是一个包含所选图标的字符串，
+例如：`mdi:bell`。
 
-## Label selector
+## 标签选择器
 
-The label selector shows a label finder that can pick labels. The value of the
-input is the label ID. If `multiple` is set to `true`, the value is a list
-of label IDs.
+标签选择器显示一个标签查找器，可以选择标签。输入的值是标签 ID。如果 `multiple` 设置为 `true`，则值是标签 ID 的列表。
 
-![Screenshot of the label selector](/images/blueprints/selector-label.png)
+![标签选择器截图](/images/blueprints/selector-label.png)
 
-In its most basic form, this selector doesn't require any options.
-It will show all labels.
+在其最基本的形式中，此选择器不需要任何选项。
+它将显示所有标签。
 
 ```yaml
 label:
@@ -1138,15 +1012,14 @@ label:
 {% configuration text %}
 multiple:
   description: >
-    Allows selecting multiple labels. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个标签。如果设置为 `true`，此选择器的结果值将是列表而不是单个字符串值。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is the label ID, or (in case `multiple` is set to
-`true`) a list of label IDs.
+此选择器的输出是标签 ID，或（当 `multiple` 设置为
+`true` 时）标签 ID 列表。
 
 ```yaml
 # Example label selector output result, when multiple is set to false
@@ -1157,11 +1030,11 @@ energy_saving
 - christmas_decorations
 ```
 
-## Language selector
+## 语言选择器
 
-The language selector allows a user to pick a language from a list of languages.
+语言选择器允许用户从语言列表中选择一种语言。
 
-![Screenshot of an language selector](/images/blueprints/selector-language.png)
+![语言选择器截图](/images/blueprints/selector-language.png)
 
 ```yaml
 language:
@@ -1169,33 +1042,31 @@ language:
 
 {% configuration entity %}
 languages:
-  description: A list of languages to pick from, this should be RFC 5646 languages codes.
+  description: 可供选择的语言列表，应为 RFC 5646 语言代码。
   type: list
-  default: The available languages in the Home Assistant frontend
+  default: Home Assistant 前端中可用的语言
   required: false
 native_name:
   description: >
-    Should the name of the languages be shown in the language of the user, or in the language itself.
+    语言的名称应以用户的语言显示，还是以语言本身显示。
   type: boolean
   default: false
   required: false
 no_sort:
   description: >
-    Should the options be sorted by name, if set to true, the order of the provided languages is kept.
+    选项是否按名称排序，如果设置为 true，则保持所提供语言的顺序。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is an RFC 5646 language code.
+此选择器的输出是一个 RFC 5646 语言代码。
 
-## Location selector
+## 位置选择器
 
-The location selector allow a user to pick a location from a map and returns
-the matching longitude and latitude coordinators. Optionally it supports
-selecting the radius of the location.
+位置选择器允许用户从地图上选择一个位置，并返回匹配的经纬度坐标。它还支持选择位置的半径。
 
-![Screenshot of the Location selector](/images/blueprints/selector-location.png)
+![位置选择器截图](/images/blueprints/selector-location.png)
 
 ```yaml
 location:
@@ -1203,21 +1074,19 @@ location:
 
 {% configuration entity %}
 icon:
-  description: An optional icon to show on the map.
+  description: 在地图上显示的可选图标。
   type: string
   required: false
 radius:
   description: >
-    Allow selecting the radius of the location. If enabled, the radius will
-    be returned in meters.
+    允许选择位置的半径。如果启用，半径将以米为单位返回。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is a mapping containing the latitude and longitude
-of the selected location, and, if enabled, the radius.
-For example:
+此选择器的输出是一个映射，包含所选位置的纬度和经度，以及（如果启用）半径。
+例如：
 
 ```yaml
 latitude: 50.935
@@ -1225,25 +1094,21 @@ longitude: 6.95
 radius: 500 # Only provided when radius was set to true.
 ```
 
-## Media selector
+## 媒体选择器
 
-The media selector is a powerful selector that allows a user to easily select
-media to play on a media device. Media can be a lot of things, for example,
-cameras, local media, text-to-speech, Home Assistant Dashboards, and many more.
+媒体选择器是一个强大的选择器，允许用户轻松选择要在媒体设备上播放的媒体。媒体可以是很多东西，例如摄像头、本地媒体、文本转语音、Home Assistant 仪表盘等等。
 
-You are prompted to select the device used to play media. Once the device is selected, the media selector only shows media that is suitable for this device.
+系统会提示您选择用于播放媒体的设备。一旦选择了设备，媒体选择器将仅显示适合该设备的媒体。
 
-![Screenshot of the Media selector](/images/blueprints/selector-media.png)
+![媒体选择器截图](/images/blueprints/selector-media.png)
 
-To ask the user to select a media device and suitable media, you can use the
-media selector without any options:
+要让用户选择媒体设备和合适的媒体，您可以使用不带任何选项的媒体选择器：
 
 ```yaml
 media:
 ```
 
-You can also use the media selector with an optional `accept` filter to limit the
-media types that can be selected. The user will not be asked to pick a device.
+您还可以使用带有可选 `accept` 过滤器的媒体选择器，以限制可以选择的媒体类型。用户将不会被要求选择设备。
 
 ```yaml
 media:
@@ -1251,10 +1116,7 @@ media:
     - image/*
 ```
 
-When `accept` is set, you can also set `image_upload` to let the user upload an
-image from their device instead of browsing the media that is already available
-to Home Assistant. The uploaded image is stored by Home Assistant and selected
-automatically, and the user can clear their choice to upload a different image.
+当设置了 `accept` 时，您还可以设置 `image_upload`，让用户从其设备上传图片，而不是浏览 Home Assistant 已有的媒体。上传的图片由 Home Assistant 存储并自动选中，用户可以清除其选择以上传其他图片。
 
 ```yaml
 media:
@@ -1266,31 +1128,26 @@ media:
 {% configuration media %}
 accept:
   description: >
-    List of media types the user is allowed to select.
+    允许用户选择的媒体类型列表。
   type: list
   required: false
 image_upload:
   description: >
-    Show an upload field instead of a media browser, allowing the user to upload
-    an image from their device. Requires a non-empty `accept`.
+    显示上传字段而不是媒体浏览器，允许用户从其设备上传图片。需要非空的 `accept`。
   type: boolean
   required: false
   default: false
 multiple:
   description: >
-    Allows selecting multiple media items. If set to `true`, the resulting value of
-    this selector will be a list instead of a single object.
+    允许选择多个媒体项。如果设置为 `true`，此选择器的结果值将是列表而不是单个对象。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of the media selector is a mapping or list of mappings with information about
-the selected media device and the selected media to play. There is also
-metadata, which is used by the frontend and should not be used in the
-backend.
+媒体选择器的输出是一个映射或映射列表，包含有关所选媒体设备和所选要播放媒体的信息。还有元数据，它由前端使用，不应在后端使用。
 
-Example output:
+输出示例：
 
 ```yaml
 entity_id: media_player.living_room
@@ -1310,7 +1167,7 @@ metadata:
         media-source://tts/cloud?message=TTS+Message&language=en-US
 ```
 
-Example output if accept filter is used. Note that the `entity_id` is not present:
+使用 accept 过滤器时的输出示例。请注意，`entity_id` 不存在：
 
 ```yaml
 media_content_id: media-source://tts/cloud?message=TTS+Message&language=en-US
@@ -1329,7 +1186,7 @@ metadata:
         media-source://tts/cloud?message=TTS+Message&language=en-US
 ```
 
-Example output when `multiple` is set to `true` (a list of media objects):
+当 `multiple` 设置为 `true` 时的输出示例（媒体对象列表）：
 
 ```yaml
 - media_content_id: media-source://media_source/local/image1.jpg
@@ -1343,19 +1200,16 @@ Example output when `multiple` is set to `true` (a list of media objects):
 ```
 
 
-## Number selector
+## 数字选择器
 
-The number selector shows either a number input or a slider input, that allows
-the user to specify a numeric value. The value of the input will contain
-the select value.
+数字选择器显示数字输入或滑块输入，允许用户指定一个数值。输入的值将包含所选的值。
 
-![Screenshot of a number selector](/images/blueprints/selector-number.png)
+![数字选择器截图](/images/blueprints/selector-number.png)
 
-On the user interface, the input can either be in a slider or number mode.
-Both modes limit the user input by a minimum and maximum value, and can
-have a unit of measurement to go with it.
+在用户界面上，输入可以是滑块模式或数字模式。
+两种模式都通过最小值和最大值限制用户输入，并且可以带有计量单位。
 
-In its most basic form, this selector requires a minimum and maximum value:
+在其最基本的形式中，此选择器需要最小值和最大值：
 
 ```yaml
 number:
@@ -1365,44 +1219,42 @@ number:
 
 {% configuration number %}
 min:
-  description: The minimum user-settable number value.
+  description: 用户可设置的最小数字值。
   type: [integer, float]
   required: false
 max:
-  description: The maximum user-settable number value.
+  description: 用户可设置的最大数字值。
   type: [integer, float]
   required: false
 step:
-  description: The step size of the number value. Set to `"any"` to allow any number.
+  description: 数字值的步长。设置为 `"any"` 以允许任何数字。
   type: [integer, float, "any"]
   required: false
   default: 1
 unit_of_measurement:
-  description: Unit of measurement in which the number value is expressed in.
+  description: 数字值所使用的计量单位。
   type: string
   required: false
 mode:
-  description: This can be either `box` or `slider` mode.
+  description: 可以是 `box` 或 `slider` 模式。
   type: string
   required: false
-  default: slider if min and max are set, otherwise box
+  default: 设置了 min 和 max 时为 slider，否则为 box
 translation_key:
   description: >
-    Allows translations provided by an integration where `translation_key`
-    is the translation key that is providing the unit_of_measurement string
-    translation. See the documentation on
-    [Backend Localization](https://contributors.home-assistant.io/core/integrations/translations/#selectors)
-    for more information.
+    允许使用集成提供的翻译，其中 `translation_key`
+    是提供 unit_of_measurement 字符串翻译的翻译键。有关更多信息，请参阅
+    [后端本地化](https://contributors.home-assistant.io/core/integrations/translations/#selectors)
+    文档。
   type: string
   required: false
 {% endconfiguration %}
 
-The output of this selector is a number, for example: `42`
+此选择器的输出是一个数字，例如：`42`
 
-### Example number selectors <!-- omit from toc -->
+### 数字选择器示例 <!-- omit from toc -->
 
-An example number selector that allows a user a percentage, directly in a
-regular number input box.
+一个数字选择器示例，允许用户在常规数字输入框中直接输入百分比。
 
 ```yaml
 number:
@@ -1411,10 +1263,8 @@ number:
   unit_of_measurement: "%"
 ```
 
-A more visual variant of this example could be achieved using a slider.
-This can be helpful for things like allowing the user to select a
-brightness level of lights. Additionally, this example changes the brightness
-in incremental steps of 10%.
+此示例的一个更具视觉效果的变体可以使用滑块实现。
+这对于允许用户选择灯光的亮度级别等场景很有帮助。此外，此示例以 10% 的增量步长更改亮度。
 
 ```yaml
 number:
@@ -1425,21 +1275,21 @@ number:
   mode: slider
 ```
 
-## Object selector
+## 对象选择器
 
-The object selector can be used to input arbitrary data in YAML form. This is useful for lists and dictionaries containing data for actions, for example. The value of the input will contain the provided data.
+对象选择器可用于以 YAML 形式输入任意数据。这对于包含动作数据的列表和字典等很有用。输入的值将包含所提供的数据。
 
-When used without options, the selector will accept any valid YAML content, such as objects, arrays, strings, or other YAML types. The input box is displayed as an editor with syntax highlighting.
+在不带选项使用时，选择器将接受任何有效的 YAML 内容，例如对象、数组、字符串或其他 YAML 类型。输入框显示为带有语法高亮的编辑器。
 
-![Screenshot of an object selector](/images/blueprints/selector-object.png)
+![对象选择器截图](/images/blueprints/selector-object.png)
 
 ```yaml
 object:
 ```
 
-When used with `fields` specified, the selector will force the object to be in this format by displaying a form.
+当指定了 `fields` 使用时，选择器将通过显示表单强制对象采用此格式。
 
-![Screenshot of an object selector](/images/blueprints/selector-object-schema.png)
+![对象选择器截图](/images/blueprints/selector-object-schema.png)
 
 ```yaml
 object:
@@ -1458,80 +1308,78 @@ object:
           unit_of_measurement: "%"
 ```
 
-The output of this selector is a YAML object.
+此选择器的输出是一个 YAML 对象。
 
 {% configuration object %}
 fields:
   description: >
-    List of fields of the object.
+    对象的字段列表。
   type: map
   required: false
   keys:
     default:
-      description: The value used to pre-populate this field when adding a new object.
+      description: 添加新对象时用于预填充此字段的值。
       required: false
       type: any
     label:
-      description: The label of the field
+      description: 字段的标签
       required: false
       type: string
     required:
-      description: If set to true, the field must be present.
+      description: 如果设置为 true，则该字段必须存在。
       required: false
       default: false
       type: boolean
     selector:
-      description: The selector to use for this field. It can be any available selector.
+      description: 用于此字段的选择器。可以是任何可用的选择器。
       required: true
       type: string
 label_field:
   description: >
-    The field to use as a label. By default, it will be the first field defined. This option is only used if `fields` option set.
+    用作标签的字段。默认情况下，它将是定义的第一个字段。此选项仅在使用 `fields` 选项时使用。
   type: string
   required: false
 description_field:
   description: >
-    The field to use as a description. This option is only used if `fields` option set.
+    用作描述的字段。此选项仅在使用 `fields` 选项时使用。
   type: string
   required: false
 translation_key:
   description: >
-    Allows translations provided by an integration where `translation_key`
-    is the translation key that is providing the selector option strings
-    translation. See the documentation on
-    [Backend Localization](https://contributors.home-assistant.io/core/integrations/translations/#selectors)
-    for more information.
+    允许使用集成提供的翻译，其中 `translation_key`
+    是提供选择器选项字符串翻译的翻译键。有关更多信息，请参阅
+    [后端本地化](https://contributors.home-assistant.io/core/integrations/translations/#selectors)
+    文档。
   type: string
   required: false
 multiple:
   description: >
-    Allows adding multiple objects. If set to `true`, the resulting value of this selector will be a list instead of a single YAML object. This option is only used if `fields` option set.
+    允许添加多个对象。如果设置为 `true`，此选择器的结果值将是列表而不是单个 YAML 对象。此选项仅在使用 `fields` 选项时使用。
   type: boolean
   required: false
   default: false
 {% endconfiguration %}
 
-## QR code selector
+## 二维码选择器
+QR 码选择器会显示一个 QR 码。它没有返回值。
 
-The QR code selector shows a QR code. It has no return value.
+![QR 码选择器截图](/images/blueprints/selector-qr-code.png)
 
-![Screenshot of a QR code selector](/images/blueprints/selector-qr-code.png)
-
-The QR code's data must be configured, and optionally, the scale, and error correction level can be set.
-The scale makes the QR code bigger or smaller.
+必须配置 QR 码的数据，此外还可以选择设置缩放比例和纠错级别。
+缩放比例可以让 QR 码变大或变小。
 
 {% configuration qr_code %}
 data:
-  description: The data that should be represented in the QR code.
+  description: 应在 QR 码中表示的数据。
   type: any
   required: true
 scale:
-  description: The scale factor to use, this will make the QR code bigger or smaller.
+  description: 要使用的缩放因子，这会让 QR 码变大或变小。
   type: integer
   required: false
   default: 4
 error_correction_level:
-  description: The error correction level of the QR code, with a higher error correction level the QR code can be scanned even when some pieces are missing. Can be "low", "medium", "quartile" or "high".
+  description: QR 码的纠错级别，纠错级别越高，即使 QR 码缺少部分内容也仍然可以被扫描。可以是 "low"、"medium"、"quartile" 或 "high"。
   type: string
   required: false
   default: medium
@@ -1544,28 +1392,27 @@ qr_code:
   error_correction_level: quartile
 ```
 
-## RGB color selector
+## RGB 颜色选择器
 
-The RGB color selector allows you to select a color from a color picker
-from the user interface, and returns the RGB color value.
+RGB 颜色选择器允许您从用户界面的颜色选择器中选择一种颜色，并返回 RGB 颜色值。
 
-![Screenshot of the RGB Color selector](/images/blueprints/selector-color-rgb.png)
+![RGB 颜色选择器截图](/images/blueprints/selector-color-rgb.png)
 
 ```yaml
 color_rgb:
 ```
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键。
 
-The output of this selector is a list with the three (RGB) color value, for example: `[255, 0, 0]`.
+此选择器的输出是一个包含三个（RGB）颜色值的列表，例如：`[255, 0, 0]`。
 
-## Select selector
+## Select 选择器
 
-The select selector shows a list of available options from which the user can choose. The value of the input contains the value of the selected option. Only a single option can be selected at a time.
+select 选择器显示一个可用选项列表，用户可以从中选择。输入的值包含所选选项的值。一次只能选择一个选项。
 
-![Screenshot of a select selector](/images/blueprints/selector-select.png)
+![select 选择器截图](/images/blueprints/selector-select.png)
 
-The selector requires a list of options that the user can choose from.
+此选择器需要一个用户可以从中选择的选项列表。
 
 ```yaml
 select:
@@ -1578,51 +1425,42 @@ select:
 {% configuration select %}
 options:
   description: >
-    List of options that the user can choose from. Small lists (5 items or less), are displayed as radio buttons. When more items are added, a dropdown list is used.
+    用户可以从中选择的选项列表。较小的列表（5 项或更少）会显示为单选按钮。当添加更多项目时，则使用下拉列表。
   type: list
   required: true
 multiple:
   description: >
-    Allows selecting multiple options. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个选项。如果设置为 `true`，此选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   required: false
   default: false
 custom_value:
   description: >
-    Allows the user to enter and select a custom value (or multiple custom values
-    in addition to the listed options if `multiple` is set to `true`).
+    允许用户输入并选择自定义值（如果 `multiple` 设置为 `true`，则除了列出的选项之外还可以输入多个自定义值）。
   type: boolean
   required: false
   default: false
 mode:
   description: >
-    This can be either `list` (radio buttons) or `dropdown` (combobox) mode.
-    When not specified, small lists (5 items or less), are displayed as
-    radio buttons. When more items are added, a dropdown list is used. If
-    `custom_value` is `true`, this setting will be ignored and the frontend
-    will use a `dropdown` input.
+    可以是 `list`（单选按钮）或 `dropdown`（下拉组合框）模式。未指定时，较小的列表（5 项或更少）会显示为单选按钮。当添加更多项目时，则使用下拉列表。如果 `custom_value` 为 `true`，则此设置将被忽略，前端将使用 `dropdown` 输入。
   type: string
   required: false
 translation_key:
   description: >
-    Allows translations provided by an integration where `translation_key`
-    is the translation key that is providing the selector option strings
-    translation. See the documentation on
-    [Backend Localization](https://contributors.home-assistant.io/core/integrations/translations/#selectors)
-    for more information.
+    允许使用由集成提供的翻译，其中 `translation_key` 是为选择器选项字符串提供翻译的翻译键。更多信息请参阅
+    [后端本地化](https://contributors.home-assistant.io/core/integrations/translations/#selectors)
+    文档。
   type: string
   required: false
 sort:
   description: >
-    Display options in alphabetical order.
+    按字母顺序显示选项。
   type: boolean
   required: false
   default: false
 {% endconfiguration %}
 
-Alternatively, a mapping can be used for the options. When you want to return
-a different value compared to how it is displayed to the user.
+或者，可以为选项使用映射。当您希望返回的值与其向用户显示的方式不同时可以使用。
 
 ```yaml
 select:
@@ -1638,71 +1476,64 @@ select:
 {% configuration select_map %}
 options:
   description: >
-    List of options that the user can choose from. Small lists (5 items or less), are displayed as radio buttons. When more items are added, a dropdown list is used.
+    用户可以从中选择的选项列表。较小的列表（5 项或更少）会显示为单选按钮。当添加更多项目时，则使用下拉列表。
   type: map
   required: true
   keys:
     label:
-      description: The description to show in the UI for this item.
+      description: 在用户界面中为此项目显示的描述。
       required: true
       type: string
     value:
-      description: The value to return when this label is selected.
+      description: 选择此标签时要返回的值。
       required: true
       type: string
 {% endconfiguration %}
 
-When `multiple` is `false`, the output of this selector is the string of
-the selected option value. When selecting `Green` in the last example,
-it returns: `g`, in the first example it would return `Green`.
+当 `multiple` 为 `false` 时，此选择器的输出是所选选项值的字符串。在最后一个示例中选择 `Green` 时，它返回：`g`；在第一个示例中它将返回 `Green`。
 
-When `multiple` is `true`, the output of this selector is the list of selected
-option values. In this case, if `Green` was selected, in the first example it
-would return ["Green"] and in the last example it returns ["g"].
+当 `multiple` 为 `true` 时，此选择器的输出是所选选项值的列表。在这种情况下，如果选择了 `Green`，在第一个示例中它将返回 ["Green"]，在最后一个示例中它返回 ["g"]。
 
-## State selector
+## 状态选择器
 
-The state selector shows a list of states for a provided entity of which
-one or more can be selected.
+状态选择器显示所提供实体的状态列表，可以选择其中一个或多个。
 
-![Screenshot of a state selector](/images/blueprints/selector-state.png)
+![状态选择器截图](/images/blueprints/selector-state.png)
 
 {% configuration state %}
 entity_id:
-  description: The entity ID of which an state can be selected from.
+  description: 可从中选择状态的实体 ID。
   type: string
   required: false
 hide_states:
-  description: The states to exclude from the list of options
+  description: 要从选项列表中排除的状态
   type: list
   required: false
 multiple:
   description: >
-    Allows selecting multiple states. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个状态。如果设置为 `true`，此选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   default: false  
 {% endconfiguration %}
 
-The output of this selector is the select state (not the translated or
-prettified name shown in the frontend), or a list of states if `multiple` is true.
+此选择器的输出是所选状态（而不是前端显示的翻译后或美化的名称），如果 `multiple` 为 true，则为状态列表。
 
-For example: `heat_cool`.
+例如：`heat_cool`。
 
-## State class selector
+## 状态类选择器
 
-The state class selector lets you select one or more sensor state classes.
-The selector returns a single state class, or a list of state classes if `multiple` is set to `true`.
+状态类选择器允许您选择一个或多个传感器状态类（state class）。
+此选择器返回单个状态类，如果 `multiple` 设置为 `true`，则返回状态类列表。
 
-![Screenshot of a state class selector](/images/blueprints/selector-state-class.png)
+![状态类选择器截图](/images/blueprints/selector-state-class.png)
 
-This selector shows all available sensor state classes:
+此选择器显示所有可用的传感器状态类：
 
 ```yaml
 state_class:
 ```
 
-This selector limits selectable state classes to the measurement state classes.
+此选择器将可选状态类限制为测量（measurement）状态类。
 
 ```yaml
 state_class:
@@ -1714,20 +1545,18 @@ state_class:
 {% configuration state_class %}
 multiple:
   description: >
-    Allows selecting multiple state classes. If set to `true`, the resulting value of
-    this selector will be a list instead of a single string value.
+    允许选择多个状态类。如果设置为 `true`，此选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   default: false
   required: false
 state_classes:
   description: >
-    Limits the selectable [state classes](/integrations/sensor/#state-class) to the state classes supplied. When not configured, all available state classes are selectable.
+    将可选的[状态类](/integrations/sensor/#state-class)限制为所提供的状态类。未配置时，所有可用的状态类均可选择。
   type: list
   required: false
 {% endconfiguration %}
 
-The output of this selector is the state class, or (in case `multiple` is set to
-`true`) a list of state classes.
+此选择器的输出是状态类，或者（当 `multiple` 设置为 `true` 时）状态类列表。
 
 ```yaml
 # Example state class selector output result, when multiple is set to false
@@ -1738,41 +1567,32 @@ measurement
 - total_increasing
 ```
 
-## Statistic selector
+## 统计选择器
 
-The statistic selector selects the statistic ID of an entity that records
-{% term "Long-term statistics" %}. It may resemble an entity ID (like `sensor.temperature`),
-or an external statistic ID (like `external:temperature`).
+统计选择器选择记录{% term "Long-term statistics" %}的实体的统计 ID。它可能类似于实体 ID（如 `sensor.temperature`），或外部统计 ID（如 `external:temperature`）。
 
-![Screenshot of a statistic selector](/images/blueprints/selector-statistic.png)
+![统计选择器截图](/images/blueprints/selector-statistic.png)
 
 {% configuration statistic %}
 multiple:
   description: >
-    If set to true, the selector returns a list of statistic IDs.
+    如果设置为 true，选择器将返回统计 ID 列表。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is a string representing a statistic ID, or
-a list of statistic IDs if `multiple` is set to `true`.
+此选择器的输出是表示统计 ID 的字符串，如果 `multiple` 设置为 `true`，则为统计 ID 列表。
 
-## Target selector
+## 目标选择器
 
-The target selector is a rather special selector, allowing the user to select
-targeted entities, devices, or areas for actions. The value of
-the input will contain a special target format, that is accepted by
-actions.
+目标选择器是一个相当特殊的选择器，允许用户为动作选择目标实体、设备或区域。输入的值将包含一种特殊的目标格式，动作可以接受该格式。
 
-The selectable targets can be filtered, based on entity or device properties.
-Areas are only selectable as a target, if some entities or devices match
-those properties in those areas.
+可以根据实体或设备属性来筛选可选目标。只有当某些实体或设备在这些区域中匹配这些属性时，这些区域才可以作为目标被选择。
 
-![Screenshot of a target selector](/images/blueprints/selector-target.png)
+![目标选择器截图](/images/blueprints/selector-target.png)
 
-In its most basic form, this selector does not require any options, which will allow the
-user to target any entity, device or area available in the system.
+在其最基本的形式中，此选择器不需要任何选项，这将允许用户以系统中可用的任何实体、设备或区域为目标。
 
 ```yaml
 target:
@@ -1781,48 +1601,41 @@ target:
 {% configuration target %}
 entity:
   description: >
-    When entity options are provided, the targets are limited by entities
-    that at least match the given conditions. Can be either an object or a list
-    of objects.
+    当提供实体选项时，目标将限制为至少匹配给定条件的实体。可以是对象或对象列表。
   type: list
   required: false
   keys:
     integration:
       description: >
-        Can be set to an integration domain. Limits targets to entities
-        provided by the set integration domain, for example,
-        [`zha`](/integrations/zha).
+        可以设置为集成域名。将目标限制为由所设置集成域名提供的实体，例如
+        [`zha`](/integrations/zha)。
       type: string
       required: false
     domain:
       description: >
-        Limits the targets to entities of a certain [domain(s)](/docs/configuration/entities_domains/#domains),
-        for example, [`light`](/integrations/light) or
-        [`binary_sensor`](/integrations/binary_sensor). Can be either a
-        with a single domain, or a list of string domains to limit the
-        selection to.
+        将目标限制为某个[域](/docs/configuration/entities_domains/#domains)的实体，例如
+        [`light`](/integrations/light) 或
+        [`binary_sensor`](/integrations/binary_sensor)。可以是包含单个域的字符串，或者是用于限制选择的字符串域列表。
       type: [string, list]
       required: false
     device_class:
       description: >
-        Limits the targets to entities with a certain [device class](/integrations/homeassistant/#device-class), for example,
-        `motion` or `window`. Can be either a string with a single device_class,
-        or a list of string device_class to limit the selection to.
+        将目标限制为具有某个[设备类](/integrations/homeassistant/#device-class)的实体，例如
+        `motion` 或 `window`。可以是包含单个 device_class 的字符串，或者是用于限制选择的字符串 device_class 列表。
       type: [device_class, list]
       required: false
     supported_features:
       description: >
-        Limits the targets to entities with a certain supported feature, for example,
-        `light.LightEntityFeature.TRANSITION` or `climate.ClimateEntityFeature.TARGET_TEMPERATURE`. Should be a list of features.
-        For a list of supported features for each entity type, refer to the [entity documentation](https://contributors.home-assistant.io/core/entities/entity-class/).
+        将目标限制为具有某个受支持功能的实体，例如
+        `light.LightEntityFeature.TRANSITION` 或 `climate.ClimateEntityFeature.TARGET_TEMPERATURE`。应为功能列表。
+        有关每种实体类型受支持功能的列表，请参阅[实体文档](https://contributors.home-assistant.io/core/entities/entity-class/)。
       type: list
       required: false
 {% endconfiguration %}
 
 {% important %}
 
-Targets are meant to be used with the `target` property of an action in
-a script sequence. For example:
+目标旨在与脚本序列中动作的 `target` 属性一起使用。例如：
 
 ```yaml
 actions:
@@ -1830,14 +1643,13 @@ actions:
     target: !input lights
 ```
 
-When someone sets up the blueprint, they can exclude some targets. The input then contains an `exclude` block. Pass the input to `target` as a whole, as in the example above. A template that reads only parts of the input, such as `lights.entity_id`, ignores the `exclude` block. The action then also runs on the excluded entities.
+当有人设置蓝图时，他们可以排除某些目标。此时输入中会包含一个 `exclude` 块。请像上面的示例那样，将输入整体传递给 `target`。只读取输入部分内容的模板（例如 `lights.entity_id`）会忽略 `exclude` 块。这样动作也会在已排除的实体上运行。
 
 {% endimportant %}
 
-### Example target selectors <!-- omit from toc -->
+### 目标选择器示例 <!-- omit from toc -->
 
-An example target selector that only shows targets that at least provide one
-or more lights, provided by the [ZHA](/integrations/zha) integration.
+一个目标选择器示例，它只显示至少提供一个或多个灯的目标，这些灯由 [ZHA](/integrations/zha) 集成提供。
 
 ```yaml
 target:
@@ -1846,27 +1658,27 @@ target:
       domain: light
 ```
 
-## Template selector
+## 模板选择器
 
-The template selector can be used to input a Jinja2 template. This is useful when a fixed value is not enough and the input needs to reference entity states, respond to conditions, or perform calculations.
+模板选择器可用于输入 Jinja2 模板。当固定值不够用，而输入需要引用实体状态、响应条件或执行计算时，这会很有用。
 
-![Screenshot of an template selector](/images/blueprints/selector-template.png)
+![模板选择器截图](/images/blueprints/selector-template.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键。
 
 ```yaml
 template:
 ```
 
-The output of this selector is a template string.
+此选择器的输出是一个模板字符串。
 
-## Text selector
+## 文本选择器
 
-The text selector can be used to enter a text string. It can also be used to enter a list of text strings; if `multiple` is set to `true`. The value of the input will contain the selected text. This can be used in shopping lists, for example.
+文本选择器可用于输入文本字符串。如果 `multiple` 设置为 `true`，它也可用于输入文本字符串列表。输入的值将包含所选文本。例如，这可以用于购物清单。
 
-![Screenshot of text selectors](/images/blueprints/selector-text.png)
+![文本选择器截图](/images/blueprints/selector-text.png)
 
-Unless `multiline` is set to `true`, this selector behaves exactly like if no selector at all was specified, and will display a single line text input box on the user interface.
+除非 `multiline` 设置为 `true`，否则此选择器的行为与完全没有指定选择器时完全相同，并将在用户界面上显示单行文本输入框。
 
 ```yaml
 text:
@@ -1874,50 +1686,49 @@ text:
 
 {% configuration text %}
 multiline:
-  description: Set to true to display the input as a multi-line text box on the user interface.
+  description: 设置为 true 以在用户界面上将输入显示为多行文本框。
   type: boolean
   default: false
   required: false
 prefix:
-  description: An optional prefix to show before the text input box.
+  description: 在文本输入框之前显示的可选前缀。
   type: string
   required: false
 suffix:
-  description: An optional suffix to show after the text input box.
+  description: 在文本输入框之后显示的可选后缀。
   type: string
   required: false
 type:
   description: >
-    The type of input. This supplies the [HTML `type` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types),
-    which controls how the browser displays and validates the field. A subset of types available to the attribute are supported,
-    since some are handled by other selectors. Possible types are:
-    `color`, `date`, `datetime-local`, `email`, `month`, `number`, `password`, `search`, `tel`, `text`, `time`, `url`, `week`.
+    输入的类型。它提供 [HTML `type` 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types)，
+    该属性控制浏览器如何显示和验证该字段。支持该属性可用类型的一个子集，
+    因为有些类型由其他选择器处理。可能的类型有：
+    `color`、`date`、`datetime-local`、`email`、`month`、`number`、`password`、`search`、`tel`、`text`、`time`、`url`、`week`。
   type: string
   default: text
   required: false
 autocomplete:
   description: >
-    Guides the browser on the type of information which should automatically fill the field.
-    This supplies the [HTML `autocomplete` attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete).
-    Any value supported by the HTML attribute is valid.
+    指导浏览器应自动填充该字段的信息类型。
+    它提供 [HTML `autocomplete` 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete)。
+    HTML 属性支持的任何值均有效。
   type: string
   required: false
 multiple:
   description: >
-    Allows adding list of text strings. If set to `true`, the resulting value of this selector will be a list instead of a single string value.
+    允许添加文本字符串列表。如果设置为 `true`，此选择器的结果值将是一个列表，而不是单个字符串值。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector is a single string value.
+此选择器的输出是单个字符串值。
 
-## Theme selector
+## 主题选择器
 
-The theme selector allows for selecting a theme from the available themes
-installed in Home Assistant.
+主题选择器允许从 Home Assistant 中已安装的可用主题中选择一个主题。
 
-![Screenshot of the Theme selector](/images/blueprints/selector-theme.png)
+![主题选择器截图](/images/blueprints/selector-theme.png)
 
 ```yaml
 theme:
@@ -1925,46 +1736,45 @@ theme:
 
 {% configuration theme %}
 include_default:
-  description: Includes Home Assistant default theme in the list.
+  description: 在列表中包含 Home Assistant 默认主题。
   type: boolean
   default: false
   required: false
 {% endconfiguration %}
 
-The output of this selector will contain the selected theme, for example:
-`waves_dark`.
+此选择器的输出将包含所选主题，例如：
+`waves_dark`。
 
-## Time selector
+## 时间选择器
 
-The time selector shows a time input that allows you to specify a time
-of the day.
+时间选择器显示一个时间输入框，允许您指定一天中的某个时间。
 
-![Screenshot of a time selector](/images/blueprints/selector-time.png)
+![时间选择器截图](/images/blueprints/selector-time.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键。
 
 ```yaml
 time:
 ```
 
-The output of this selector will contain the time in 24-hour format,
-for example, `23:59:59`.
+此选择器的输出将包含 24 小时制格式的时间，
+例如 `23:59:59`。
 
-## Trigger selector
+## 触发器选择器
 
-The triggers selector allows you to input one or more triggers.
-On the user interface, the trigger part of the automation editor is shown.
-The value of the input contains a list of triggers.
+触发器选择器允许您输入一个或多个触发器。
+在用户界面上，会显示自动化编辑器的触发器部分。
+输入的值包含一个触发器列表。
 
-![Screenshot of an trigger selector](/images/blueprints/selector-trigger.png)
+![触发器选择器截图](/images/blueprints/selector-trigger.png)
 
-This selector does not have any other options; therefore, it only has its key.
+此选择器没有其他选项；因此，它只有其键。
 
 ```yaml
 trigger:
 ```
 
-The output of this selector is a list of triggers. For example:
+此选择器的输出是一个触发器列表。例如：
 
 ```yaml
 # Example trigger selector output result
@@ -1973,9 +1783,8 @@ The output of this selector is a list of triggers. For example:
   below: 20
 ```
 
-### Example - Merging with existing triggers
-
-If the trigger(s) should exist within a blueprint that already has some default triggers defined, and an additional customizable trigger should be merged, you need to use the `- triggers` syntax in the blueprint.
+### 示例 - 与现有触发器合并
+如果触发器（trigger）需要存在于一个已经定义了一些默认触发器的蓝图中，并且需要合并一个额外的可自定义触发器，则需要在蓝图中使用 `- triggers` 语法。
 
 ```yaml
 # Example trigger selector
@@ -1989,18 +1798,18 @@ triggers:
   [...]
 ```
 
-## Unit of measurement selector
+## 单位选择器
 
-The unit of measurement selector lets you select a unit of measurement, such as `°C` or `kWh`.
-The selector returns a single unit of measurement, or no value if no unit is selected.
+单位选择器允许您选择一个计量单位，例如 `°C` 或 `kWh`。
+该选择器返回单个计量单位，如果未选择任何单位则不返回值。
 
-This selector shows all available units, and also accepts a custom unit:
+此选择器显示所有可用单位，并且也接受自定义单位：
 
 ```yaml
 unit_of_measurement:
 ```
 
-This selector limits selectable units to the units of the `temperature` sensor device class.
+此选择器将可选单位限制为 `temperature` 传感器设备类别的单位。
 
 ```yaml
 unit_of_measurement:
@@ -2011,48 +1820,41 @@ unit_of_measurement:
 {% configuration unit_of_measurement %}
 device_classes:
   description: >
-    Limits the selectable units to the units supported by the
-    [sensor device classes](/integrations/sensor/#device-class) supplied.
-    A device class that does not use a unit, such as `date` or `enum`, only
-    allows selecting no unit. When not configured, or when a device class does
-    not limit its units, such as `monetary`, any unit is selectable.
+    将可选单位限制为所提供的[传感器设备类别](/integrations/sensor/#device-class)支持的单位。
+    不使用单位的设备类别（例如 `date` 或 `enum`）只允许不选择任何单位。
+    未配置时，或者当设备类别不限制其单位时（例如 `monetary`），任何单位均可选择。
   type: [string, list]
   required: false
 state_classes:
   description: >
-    Limits the selectable units to the units supported by the
-    [sensor state classes](#state-class-selector) supplied. When combined with
-    `device_classes`, only units that match both are selectable. When not
-    configured, or when a state class does not limit its units, such as
-    `measurement` or `total`, any unit is selectable.
+    将可选单位限制为所提供的[传感器状态类别](#state-class-selector)支持的单位。
+    当与 `device_classes` 组合使用时，只有同时匹配两者的单位才可选择。
+    未配置时，或者当状态类别不限制其单位时（例如 `measurement` 或 `total`），任何单位均可选择。
   type: [string, list]
   required: false
 context:
   description: >
-    Limits the selectable units based on the value of another input in the
-    same blueprint or form. Each key refers to the name of that input.
+    根据同一蓝图或表单中另一个输入的值来限制可选单位。每个键指向该输入的名称。
   type: map
   required: false
   keys:
     filter_device_class:
       description: >
-        The name of an input that uses a [device class selector](#device-class-selector).
-        The selectable units are limited to the units of the selected device class.
+        使用[设备类别选择器](#device-class-selector)的输入的名称。
+        可选单位被限制为所选设备类别的单位。
       type: string
       required: false
     filter_state_class:
       description: >
-        The name of an input that uses a [state class selector](#state-class-selector).
-        The selectable units are limited to the units of the selected state class.
+        使用[状态类别选择器](#state-class-selector)的输入的名称。
+        可选单位被限制为所选状态类别的单位。
       type: string
       required: false
 {% endconfiguration %}
 
-### Example unit of measurement selector
+### 单位选择器示例
 
-This blueprint example limits the selectable units to the device class and
-state class selected in the other inputs of the blueprint, and the selectable
-device classes to the selected unit:
+此蓝图示例将可选单位限制为在蓝图其他输入中所选的设备类别和状态类别，并将可选设备类别限制为所选单位：
 
 ```yaml
 blueprint:
@@ -2077,7 +1879,7 @@ blueprint:
             filter_state_class: state_class
 ```
 
-The output of this selector is the unit of measurement.
+此选择器的输出是计量单位。
 
 ```yaml
 # Example unit of measurement selector output result

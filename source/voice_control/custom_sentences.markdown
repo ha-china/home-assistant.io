@@ -1,53 +1,53 @@
 ---
-title: "Adding a custom sentence to trigger an automation"
+title: "添加自定义句子以触发自动化"
 related:
   - docs: /voice_control/aliases/
-    title: Create aliases
+    title: 创建别名
   - docs: /actions/set_conversation_response/
-    title: Set conversation response action
+    title: 设置对话响应动作
   - docs: /triggers/conversation/
-    title: Sentence triggers
+    title: 句子触发器
   - docs: /triggers/conversation/#sentence-wildcards
-    title: Sentence wildcards
+    title: 句子通配符
   - docs: voice_control/custom_sentences_yaml
-    title: Customize responses
+    title: 自定义响应
   - url: https://contributors.home-assistant.io/core/internals/built-in-intents/
-    title: View existing intents
+    title: 查看现有意图
 ---
 
-You may add your own sentences to the intent recognizer by either extending an [existing intent](https://contributors.home-assistant.io/core/internals/built-in-intents/) or creating a new one. You may also [customize responses](/voice_control/custom_sentences_yaml#customizing-responses) for existing intents.
+您可以通过扩展现有[意图（intent）](https://contributors.home-assistant.io/core/internals/built-in-intents/)或创建新意图，向意图识别器添加自己的句子。您还可以为现有意图[自定义响应](/voice_control/custom_sentences_yaml#customizing-responses)。
 
-## Prerequisites
+## 前提条件
 
-### Prerequisites
+### 前提条件
 
-You need a working Assist configuration. If you haven't done so yet, check [Assist's starting page](/voice_control/) to get you ready with your setup.
+您需要一个可正常工作的 Assist 配置。如果您还没有完成配置，请查看 [Assist 起步页面](/voice_control/)，为您的设置做好准备。
 
 
-### To add a custom sentence to trigger an automation
+### 添加自定义句子以触发自动化
 
-This is the easiest method to get started with custom sentences for automations.
+这是开始使用自定义句子触发自动化的最简单方法。
 
-1. Under **{% my automations title="Settings > Automations & Scenes" %}**, in the bottom right corner, select **Create automation**.
-2. In the **Trigger** drop-down menu, select **Sentence**.
-3. Enter one or more sentences that you would like to trigger an automation.
-   - Do not use punctuation.
-   - You can add multiple sentences. They will then all trigger that automation.
-   ![Add a custom sentence](/images/assist/sentence_trigger_01.png)
-4. To add a custom response, select **Add action**. Scroll all the way down and select **Other actions**.
-   - Then, select **Set conversation response**.
-     ![Set conversation response](/images/assist/assist_set-conversation-response.png)
-5. In the text field, enter the response you want to hear from Assist and select **Save**.
+1. 在 **{% my automations title="Settings > Automations & Scenes" %}** 下，点击右下角的 **创建自动化**。
+2. 在 **触发器** 下拉菜单中，选择 **句子**。
+3. 输入一个或多个您希望触发自动化的句子。
+   - 不要使用标点符号。
+   - 您可以添加多个句子，它们都将触发该自动化。
+   ![添加自定义句子](/images/assist/sentence_trigger_01.png)
+4. 要添加自定义响应，请选择 **添加动作**。一直向下滚动，选择 **其他动作**。
+   - 然后，选择 **设置对话响应**。
+     ![设置对话响应](/images/assist/assist_set-conversation-response.png)
+5. 在文本框中，输入您希望从 Assist 听到的响应，然后选择 **保存**。
 
-   ![Enter the response text](/images/assist/assist_set-conversation-response_02.png)  
+   ![输入响应文本](/images/assist/assist_set-conversation-response_02.png)  
 
-   - You can also use [wildcards](/triggers/conversation/#sentence-wildcards). For example, the trigger:
+   - 您还可以使用[通配符](/triggers/conversation/#sentence-wildcards)。例如，触发器：
 
       ```yaml
       play {album} by {artist}
       ```
 
-      could have the response:
+      可以有如下响应：
 
 
       ```yaml
@@ -55,22 +55,22 @@ This is the easiest method to get started with custom sentences for automations.
       ```
 
 
-   - For more details, refer to the [**Set conversation response**](/actions/set_conversation_response/) action.
+   - 更多详情，请参考 [**设置对话响应**](/actions/set_conversation_response/) 动作。
  
-6. To test the automation, go to **Overview** and in the top right corner, open Assist.
-   - Enter one of the sentences.
-7. If it did not work out, checkout the [troubleshooting](/voice_control/troubleshooting/) section.
-   - One of the causes could be that the device you're targeting has not been exposed to Assist.
-8. Pick up your voice control device and speak the custom sentence.
-   - Your automation should now be triggered.
+6. 要测试该自动化，请前往 **概览**，并在右上角打开 Assist。
+   - 输入其中一个句子。
+7. 如果没有成功，请查看[故障排除](/voice_control/troubleshooting/)部分。
+   - 原因之一可能是您所针对的设备尚未暴露给 Assist。
+8. 拿起您的语音控制设备，说出自定义句子。
+   - 您的自动化现在应该已被触发。
 
-### Setting up custom sentences in configuration.yaml
-To set up custom sentences in your configuration file follow [this tutorial](/voice_control/custom_sentences_yaml/).
+### 在 configuration.yaml 中设置自定义句子
+要在配置文件中设置自定义句子，请按照[此教程](/voice_control/custom_sentences_yaml/)操作。
 
 
-## Related devices and installation tutorials
+## 相关设备和安装教程
 
-- [$13 voice assistant for Home Assistant](/voice_control/thirteen-usd-voice-remote/)
-- [S3-BOX-3 voice assistant](/voice_control/s3_box_voice_assistant/)
-- [Assist for Apple](/voice_control/apple/)
-- [Assist for Android](/voice_control/android/)
+- [13 美元的 Home Assistant 语音助手](/voice_control/thirteen-usd-voice-remote/)
+- [S3-BOX-3 语音助手](/voice_control/s3_box_voice_assistant/)
+- [适用于 Apple 的 Assist](/voice_control/apple/)
+- [适用于 Android 的 Assist](/voice_control/android/)

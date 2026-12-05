@@ -1,5 +1,5 @@
-{%- if include.type == "function" -%}{% icon "mdi:function" %} {% term function %}
-{%- elsif include.type == "filter" -%}{% icon "mdi:filter-outline" %} {% term filter %}
-{%- elsif include.type == "test" -%}{% icon "mdi:test-tube" %} {% term test %}
+{%- if include.type == "function" -%}{% icon "mdi:function" %} {% term 函数 %}
+{%- elsif include.type == "filter" -%}{% icon "mdi:filter-outline" %} {% term 筛选器 %}
+{%- elsif include.type == "test" -%}{% icon "mdi:test-tube" %} {% term 测试 %}
 {%- else -%}{{ include.type }}
 {%- endif -%}

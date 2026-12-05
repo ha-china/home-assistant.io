@@ -1,24 +1,24 @@
 ---
 type: card
-title: "Entity filter card"
-sidebar_label: Entity filter
-description: "The entity filter card allows you to define a list of entities that you want to track only when in a certain state. Very useful for showing lights that you forgot to turn off or show a list of people only when they're at home. "
+title: "实体筛选卡片"
+sidebar_label: 实体筛选
+description: "实体筛选卡片允许您定义一个实体列表，仅当它们处于特定状态时才进行跟踪。非常适合显示您忘记关闭的灯，或仅当人们在家时显示人员列表。"
 ---
 
-The entity filter card allows you to define a list of entities that you want to track only when in a certain state. Very useful for showing lights that you forgot to turn off or show a list of people only when they're at home.
+实体筛选卡片允许您定义一个实体列表，仅当它们处于特定状态时才进行跟踪。非常适合显示您忘记关闭的灯，或仅当人们在家时显示人员列表。
 
 <p class='img'>
-<img src='/images/dashboards/entity_filter.png' alt='Screenshot of the entity filter card'>
-Screenshot of the entity filter card.
+<img src='/images/dashboards/entity_filter.png' alt='实体筛选卡片的截图'>
+实体筛选卡片的截图。
 </p>
 
-This type of card can also be used together with other cards that allow multiple entities, allowing you to use [glance](/dashboards/glance/) or [picture-glance](/dashboards/picture-glance/). By default, it uses the [entities](/dashboards/entities/) card model.
+这种类型的卡片也可以与其他支持多个实体的卡片一起使用，例如 [glance](/dashboards/glance/) 或 [picture-glance](/dashboards/picture-glance/)。默认情况下，它使用 [entities](/dashboards/entities/) 卡片模型。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-This card can only be configured in YAML.
+此卡片只能通过 YAML 进行配置。
 
 {% configuration %}
 type:
@@ -27,79 +27,79 @@ type:
   type: string
 entities:
   required: true
-  description: A list of entity IDs or `entity` objects, see below.
+  description: 实体 ID 或 `entity` 对象的列表，见下文。
   type: list
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).*
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。*
   type: list
 state_filter:
   required: false
-  description: (legacy) List of strings representing states or filters to check. See [available legacy filters](#legacy-state-filters).*
+  description: （旧版）表示状态或要检查的过滤器的字符串列表。参见[可用的旧版过滤器](#legacy-state-filters)。*
   type: list
 card:
   required: false
-  description: Extra options to pass down to the card rendering the result.
+  description: 传递给渲染结果的卡片的额外选项。
   type: map
   default: entities card
 show_empty:
   required: false
-  description: Allows hiding of card when no entities returned by filter.
+  description: 当过滤器未返回任何实体时，允许隐藏卡片。
   type: boolean
   default: true
 {% endconfiguration %}
 
-*one is required (`conditions` or `state_filter`)
+*必须提供其中一个（`conditions` 或 `state_filter`）
 
-### Options for entities
+### 实体的选项
 
-If you define entities as objects instead of strings (by adding `entity:` before entity ID), you can add more customization and configurations:
+如果您将实体定义为对象而不是字符串（通过在实体 ID 前添加 `entity:`），则可以添加更多自定义和配置：
 
 {% configuration %}
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 type:
   required: false
-  description: "Sets a custom card type: `custom:my-custom-card`."
+  description: "设置自定义卡片类型：`custom:my-custom-card`。"
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity.
+  description: 覆盖实体的默认名称。
   type: string
 icon:
   required: false
-  description: Overwrites icon or entity picture. You can use any icon from [Material Design Icons](https://pictogrammers.com/library/mdi/). Prefix the icon name with `mdi:`, ie `mdi:home`.
+  description: 覆盖图标或实体图片。您可以使用 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中的任何图标。在图标名称前加上 `mdi:` 前缀，例如 `mdi:home`。
   type: string
   default: Entity domain icon
 secondary_info:
   required: false
-  description: "Show additional info. Values: `entity-id`, `last-changed`."
+  description: "显示附加信息。取值：`entity-id`、`last-changed`。"
   type: string
 format:
   required: false
-  description: "How the state should be formatted. Currently only used for timestamp sensors. Valid values are: `relative`, `total`, `date`, `time` and `datetime`."
+  description: "状态应如何格式化。目前仅用于时间戳传感器。有效值为：`relative`、`total`、`date`、`time` 和 `datetime`。"
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).*
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。*
   type: list
 state_filter:
   required: false
-  description: (legacy) List of strings representing states or filters to check. See [available legacy filters](#legacy-state-filters).*
+  description: （旧版）表示状态或要检查的过滤器的字符串列表。参见[可用的旧版过滤器](#legacy-state-filters)。*
   type: list
 {% endconfiguration %}
 
-*only one filter will be applied: `conditions` or `state_filter` if `conditions` is not present
+*只会应用一个过滤器：如果不存在 `conditions`，则使用 `conditions` 或 `state_filter`
 
-## Conditions options
+## 条件选项
 
-You can specify multiple `conditions`, in which case the entity will be displayed if it matches every condition.
+您可以指定多个 `conditions`，在这种情况下，实体只有在满足所有条件时才会显示。
 
-### State
+### 状态
 
-Tests if an entity has a specified state.
+测试实体是否具有指定的状态。
 
 ```yaml
 type: entity-filter
@@ -139,23 +139,23 @@ condition:
   type: string
 state:
   required: false
-  description: Entity state or ID to be equal to this value. Can contain an array of states.*
+  description: 实体状态或 ID 等于此值。可以包含一个状态数组。*
   type: [list, string]
 state_not:
   required: false
-  description: Entity state or ID to not be equal to this value. Can contain an array of states.*
+  description: 实体状态或 ID 不等于此值。可以包含一个状态数组。*
   type: [list, string]
 entity:
   required: false
-  description: An optional entity ID to be used for testing the state condition. If not provided, the state of the entity being displayed is tested.
+  description: 用于测试状态条件的可选实体 ID。如果未提供，则测试所显示实体的状态。
   type: string
 {% endconfiguration %}
 
-*one is required (`state` or `state_not`)
+*必须提供其中一个（`state` 或 `state_not`）
 
-### Numeric state
+### 数值状态
 
-Tests if an entity state matches the thresholds.
+测试实体状态是否匹配阈值。
 
 ```yaml
 type: entity-filter
@@ -176,23 +176,23 @@ condition:
   type: string
 above:
   required: false
-  description: Entity state or ID to be above this value.*
+  description: 实体状态或 ID 高于此值。*
   type: string
 below:
   required: false
-  description: Entity state or ID to be below this value.*
+  description: 实体状态或 ID 低于此值。*
   type: string
 entity:
   required: false
-  description: An optional entity ID to be used for testing the numeric state condition. If not provided, the numeric state of the entity being displayed is tested.
+  description: 用于测试数值状态条件的可选实体 ID。如果未提供，则测试所显示实体的数值状态。
   type: string
 {% endconfiguration %}
 
-*at least one is required (`above` or `below`), both are also possible for values between.
+*至少需要提供其中一个（`above` 或 `below`），也可以同时提供两者以匹配介于两者之间的值。
 
-### Screen
+### 屏幕
 
-Specify the visibility of the entity per screen size. Some screen size presets are available in the UI but you can use any CSS media query you want in YAML.
+指定实体在不同屏幕尺寸下的可见性。UI 中提供了一些屏幕尺寸预设，但在 YAML 中您可以使用任何想要的 CSS 媒体查询。
 
 ```yaml
 type: entity-filter
@@ -212,13 +212,13 @@ condition:
   type: string
 media_query:
   required: true
-  description: Media query to check which screen size are allowed to display the entity.
+  description: 用于检查允许显示实体的屏幕尺寸的媒体查询。
   type: string
 {% endconfiguration %}
 
-### User
+### 用户
 
-Specify the visibility of the entity per user.
+指定实体对不同用户的可见性。
 
 ```yaml
 type: entity-filter
@@ -239,13 +239,13 @@ condition:
   type: string
 users:
   required: true
-  description: User ID that can see the entity (unique hex value found on the Users configuration page).
+  description: 可以看到该实体的用户 ID（在用户配置页面找到的唯一十六进制值）。
   type: list
 {% endconfiguration %}
 
 ### And
 
-Specify that both conditions must be met.
+指定必须同时满足两个条件。
 
 ```yaml
 type: entity-filter
@@ -270,13 +270,13 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}
 
 ### Or
 
-Specify that at least one of the conditions must be met.
+指定至少满足其中一个条件。
 
 ```yaml
 type: entity-filter
@@ -301,15 +301,15 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。参见[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}
 
-## Legacy state filters
+## 旧版状态过滤器
 
-### String filter
+### 字符串过滤器
 
-Show only active switches or lights in the house.
+仅显示家中处于活动状态的开关或灯。
 
 ```yaml
 type: entity-filter
@@ -322,7 +322,7 @@ state_filter:
   - "on"
 ```
 
-Show only people that are at home using [glance](/dashboards/glance/):
+使用 [glance](/dashboards/glance/) 仅显示在家的人员：
 
 ```yaml
 type: entity-filter
@@ -338,36 +338,36 @@ card:
 ```
 
 <p class='img'>
-  <img src='/images/dashboards/entity_filter_glance.png' alt='Entity filter combined with glance card'>
-  Entity filter combined with glance card.
+  <img src='/images/dashboards/entity_filter_glance.png' alt='实体筛选与 glance 卡片结合使用'>
+  实体筛选与 glance 卡片结合使用。
 </p>
 
-You can also specify multiple `state_filter` conditions, in which case the entity will be displayed if it matches any condition.
+您还可以指定多个 `state_filter` 条件，在这种情况下，实体只要满足任一条件就会显示。
 
-If you define `state_filter` as objects instead of strings, you can add more customization to your filter, as described below.
+如果您将 `state_filter` 定义为对象而不是字符串，则可以为过滤器添加更多自定义，如下所述。
 
-### Operator filter
+### 运算符过滤器
 
-Tests if an entity state correspond to the applied `operator`.
+测试实体状态是否与所应用的 `operator` 相符。
 
 {% configuration condition_operator %}
 value:
   required: true
-  description: String representing the state.
+  description: 表示状态的字符串。
   type: string
 operator:
   required: true
-  description: Operator to use in the comparison. Can be `==`, `<=`, `<`, `>=`, `>`, `!=`, `in`, `not in`, or `regex`.
+  description: 比较中使用的运算符。可以是 `==`、`<=`、`<`、`>=`、`>`、`!=`、`in`、`not in` 或 `regex`。
   type: string
 attribute:
   required: false
-  description: Attribute of the entity to use instead of the state.
+  description: 要使用的实体属性，代替状态。
   type: string
 {% endconfiguration %}
 
-#### Examples
+#### 示例
 
-Displays everyone who is at home or at work.
+显示所有在家或在工作的人。
 
 ```yaml
 type: entity-filter
@@ -385,7 +385,7 @@ card:
   title: Who's at work or home
 ```
 
-Specify filter for a single entity.
+为单个实体指定过滤器。
 
 ```yaml
 type: entity-filter
@@ -403,7 +403,7 @@ entities:
         attribute: humidity
 ```
 
-Use a regex filter against entity attributes. This regex filter below looks for expressions that are 1 digit in length and where the number is between 0-7 (so show holidays today or in the next 7 days) and displays those holidays as entities in the Entity Filter card.
+对实体属性使用正则表达式过滤器。下面的正则表达式过滤器查找长度为 1 位数字且数值在 0-7 之间的表达式（即显示今天或未来 7 天内的假期），并将这些假期作为实体显示在实体筛选卡片中。
 
 ```yaml
 type: entity-filter

@@ -1,141 +1,141 @@
 ---
-title: "Dashboard cards"
-description: "Cards are the building blocks of a Home Assistant dashboard. Each card shows information from your home or lets you control a device, and you add them with a single tap."
+title: "仪表盘卡片"
+description: "卡片是 Home Assistant 仪表盘的构建模块。每张卡片显示您家中的信息或让您控制设备，只需轻点一下即可添加。"
 related:
   - docs: /dashboards/actions/
-    title: Card tap actions
+    title: 卡片点按动作
   - docs: /dashboards/features/
-    title: Card features
+    title: 卡片功能
   - docs: /dashboards/header-footer/
-    title: Card header and footer widgets
+    title: 卡片页眉和页脚小部件
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
   - docs: /dashboards/views/
-    title: Views
+    title: 视图
   - docs: /dashboards/
-    title: Introduction to dashboards
+    title: 仪表盘简介
 ---
 
-Each dashboard is made up of cards. Cards display information and let you control your devices. You can arrange them freely across views, resize them in the [Sections view](/dashboards/sections/) layout, and configure actions, features, and conditional visibility.
+每个仪表盘都由卡片组成。卡片显示信息并让您控制设备。您可以在各个视图之间自由排列它们，在[分区视图（Sections view）](/dashboards/sections/)布局中调整它们的大小，并配置动作、功能和条件可见性。
 
 <p class='img'>
 <img src='/images/getting-started/lovelace.png' alt='Screenshot of the masonry view with different types of cards'>
-Screenshot of the masonry view with different types of cards.
+不同类型卡片的瀑布流（masonry）视图截图。
 </p>
 
-## Card categories
+## 卡片类别
 
-There are several different card types, each with their own configuration options. They can be categorized in terms of their function:
+有几种不同的卡片类型，每种都有自己的配置选项。可以按其功能进行分类：
 
-- **Specific to a device type or service**: [alarm](/dashboards/alarm-panel/), [light](/dashboards/light/), [humidifier](/dashboards/humidifier/), [thermostat](/dashboards/thermostat/), [plant status](/dashboards/plant-status/), [media control](/dashboards/media-control/), [weather forecast](/dashboards/weather-forecast/), [to-do list](/dashboards/todo-list/), [shopping list](/dashboards/shopping-list/), [timer list](/dashboards/timer-list/), [map](/dashboards/map/), [activity](/dashboards/logbook/), [calendar](/dashboards/calendar/)
-- **Grouping other cards**: [vertical stack](/dashboards/vertical-stack/), [horizontal stack](/dashboards/horizontal-stack/), [grid](/dashboards/grid/)
-- **Logic function**: [conditional](/dashboards/conditional/), [entity filter](/dashboards/entity-filter/)
-- **Display generic data**: [sensor](/dashboards/sensor/), [history graph](/dashboards/history-graph/), [statistic](/dashboards/statistic/), [statistics graph](/dashboards/statistics-graph/), [energy](/dashboards/energy/), [gauge](/dashboards/gauge/), [clock](/dashboards/clock/), [Markdown](/dashboards/markdown/), [webpage](/dashboards/iframe/)
-- **Control devices and entities**: [button](/dashboards/button/), [entity](/dashboards/entity/), [shortcut](/dashboards/shortcut/)
-- **Display data and control entities**: [tile](/dashboards/tile/), [alert](/dashboards/alert/), [heading](/dashboards/heading/), [entities](/dashboards/entities/), [glance](/dashboards/glance/), [area](/dashboards/area/), [picture](/dashboards/picture/), [picture entity](/dashboards/picture-entity/), [picture elements](/dashboards/picture-elements/), [picture glance](/dashboards/picture-glance/)
+- **特定于设备类型或服务**：[警报](/dashboards/alarm-panel/)、[灯光](/dashboards/light/)、[加湿器](/dashboards/humidifier/)、[温控器](/dashboards/thermostat/)、[植物状态](/dashboards/plant-status/)、[媒体控制](/dashboards/media-control/)、[天气预报](/dashboards/weather-forecast/)、[待办事项列表](/dashboards/todo-list/)、[购物清单](/dashboards/shopping-list/)、[计时器列表](/dashboards/timer-list/)、[地图](/dashboards/map/)、[活动](/dashboards/logbook/)、[日历](/dashboards/calendar/)
+- **对其他卡片进行分组**：[垂直堆叠](/dashboards/vertical-stack/)、[水平堆叠](/dashboards/horizontal-stack/)、[网格](/dashboards/grid/)
+- **逻辑功能**：[条件](/dashboards/conditional/)、[实体筛选](/dashboards/entity-filter/)
+- **显示通用数据**：[传感器](/dashboards/sensor/)、[历史图表](/dashboards/history-graph/)、[统计](/dashboards/statistic/)、[统计图表](/dashboards/statistics-graph/)、[能源](/dashboards/energy/)、[仪表](/dashboards/gauge/)、[时钟](/dashboards/clock/)、[Markdown](/dashboards/markdown/)、[网页](/dashboards/iframe/)
+- **控制设备和实体**：[按钮](/dashboards/button/)、[实体](/dashboards/entity/)、[快捷方式](/dashboards/shortcut/)
+- **显示数据并控制实体**：[磁贴](/dashboards/tile/)、[警报](/dashboards/alert/)、[标题](/dashboards/heading/)、[实体列表](/dashboards/entities/)、[概览](/dashboards/glance/)、[区域](/dashboards/area/)、[图片](/dashboards/picture/)、[图片实体](/dashboards/picture-entity/)、[图片元素](/dashboards/picture-elements/)、[图片概览](/dashboards/picture-glance/)
 
-## Adding cards to your dashboard
+## 向仪表盘添加卡片
 
-A card can be added to a dashboard directly from the view where you want to have it.
+可以直接在您想要放置卡片的视图中将卡片添加到仪表盘。
 
-1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
-2. Select your dashboard from the list.
-3. If your dashboard has multiple [views](/dashboards/views/), select the view to which you want to add a card.
-4. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
-5. Depending on your dashboard view layout:
-   - For Sections layout, select {% icon "mdi:plus" %} in the section (bottom left).
+1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
+2. 从列表中选择您的仪表盘。
+3. 如果您的仪表盘有多个[视图](/dashboards/views/)，请选择要向其中添加卡片的视图。
+4. 在屏幕右上角，选择编辑 {% icon "mdi:edit" %} 按钮。
+5. 根据您的仪表盘视图布局：
+   - 对于分区（Sections）布局，在该分区（左下角）中选择 {% icon "mdi:plus" %}。
      ![Add card in sections layout](/images/dashboards/add_card_sections_layout.png)
-   - For other layout types (such as Masonry, Panel, or Sidebar), in the bottom right of the view, select **Add card**.
+   - 对于其他布局类型（例如瀑布流、面板或侧边栏），在视图右下角选择 **添加卡片**。
      ![Add card in masonry layout](/images/dashboards/add_card_masonary_layout.png)
-6. There are three methods to add a card:
-   - **By entity**.
-        - Select the entities from the list.
-        - Then, select the card you want from the preview.
-        - If you can't see your entity, check the **Unassigned** section. Entities that are not assigned to an area are listed there.
+6. 有三种添加卡片的方法：
+   - **按实体**。
+        - 从列表中选择实体。
+        - 然后，从预览中选择您想要的卡片。
+        - 如果您看不到您的实体，请检查 **未分配** 部分。未分配到区域的实体会列在那里。
         ![Screenshot add cards by entity](/images/dashboards/dashboard_add-by-entity_02.png)
-   - **By card**:
-        - Browse the list of available cards.
-        - If you are using the **Sections** view, try the **Tile** card in the **Suggested cards** section.
+   - **按卡片**：
+        - 浏览可用卡片的列表。
+        - 如果您使用的是 **分区** 视图，请在 **建议的卡片** 部分尝试 **磁贴** 卡片。
         ![Add card by Card type dialog](/images/blog/2024-03-dashboard-chapter-1/sections-add-card-by-card.png)
-   - From a copied card: If you copied a card, **Paste card** is shown at the bottom left of the dialog. Select it to add the card. The same works for badges when you add a badge.
-7. If you want this card to be visible only to specific users or under a certain condition, you can [define those conditions](#showing-or-hiding-a-card-or-badge-conditionally).
-8. If you are adding this card to a [sections view](/dashboards/sections/), on the **Layout** tab, you can [resize the card](#resizing-a-card).
-9. Customize your card:
-   - [customize the displayed name](/dashboards/naming/).
-   - [define card actions](/dashboards/actions/).
-   - [define header and footer](/dashboards/header-footer/)
-   - [customize features](/dashboards/features/#customizing-features).
-   - Not all cards support these elements. Refer to the documentation of the specific card type.
-10. In the top right of the screen, select **Done** to save the changes of the view.
+   - 从复制的卡片：如果您复制了卡片，对话框左下角会显示 **粘贴卡片**。选择它即可添加卡片。添加徽章（badge）时同样适用。
+7. 如果您希望此卡片仅对特定用户可见或在特定条件下可见，您可以[定义这些条件](#showing-or-hiding-a-card-or-badge-conditionally)。
+8. 如果您要将此卡片添加到[分区视图](/dashboards/sections/)，在 **布局** 选项卡上，您可以[调整卡片大小](#resizing-a-card)。
+9. 自定义您的卡片：
+   - [自定义显示的名称](/dashboards/naming/)。
+   - [定义卡片动作](/dashboards/actions/)。
+   - [定义页眉和页脚](/dashboards/header-footer/)
+   - [自定义功能](/dashboards/features/#customizing-features)。
+   - 并非所有卡片都支持这些元素。请参阅特定卡片类型的文档。
+10. 在屏幕右上角，选择 **完成** 以保存视图的更改。
 
-## Adding a device to your dashboard
+## 向仪表盘添加设备
 
-This method is useful, for example, if you are on the page of a device and want to add all its entities to a dashboard in one step, instead of adding them card by card.
+此方法很有用，例如，当您在设备页面上并希望一步将其所有实体添加到仪表盘，而不是逐张卡片添加时。
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-2. On the integration card of interest, select **Devices** or select the **Devices** tab.
-   - If there are multiple devices, select the device from the list.
-3. Next to **Related**, select **Add to…** and then **Add to a dashboard**.
-4. Select the dashboard, the view, and then select **Next**.
-5. Set the options in the **Device section configuration** dialog and select **Save**, or select **Add to dashboard**, depending on the type of the selected view.
-   - In a [sections view](/dashboards/sections/), a **Device** section for this device is added. It stays up to date when the device gets new entities.
-   - In other views, an **Entities** card is added.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+2. 在您感兴趣的集成卡片上，选择 **设备** 或选择 **设备** 选项卡。
+   - 如果有多个设备，请从列表中选择该设备。
+3. 在 **相关** 旁边，选择 **添加到…**，然后选择 **添加到仪表盘**。
+4. 选择仪表盘、视图，然后选择 **下一步**。
+5. 在 **设备分区配置** 对话框中设置选项并选择 **保存**，或选择 **添加到仪表盘**，具体取决于所选视图的类型。
+   - 在[分区视图](/dashboards/sections/)中，会为此设备添加一个 **设备** 分区。当设备获得新实体时，它会保持更新。
+   - 在其他视图中，会添加一个 **实体列表** 卡片。
 
-## Showing or hiding a card or badge conditionally
+## 有条件地显示或隐藏卡片或徽章
 
-You can choose to show or hide certain cards or [badges](/dashboards/badges/) based on different conditions. You can use conditions about the person viewing the dashboard and their device, such as **User**, **Screen**, **Location**, and **Time**. You can also use the same conditions as in automations, such as **Entity state**, **Template**, **Sun**, **Zone**, and **Device**. The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
+您可以选择根据不同条件显示或隐藏某些卡片或[徽章](/dashboards/badges/)。您可以使用与查看仪表盘的人及其设备相关的条件，例如 **用户**、**屏幕**、**位置** 和 **时间**。您还可以使用与自动化中相同的条件，例如 **实体状态**、**模板**、**太阳**、**地理位置区域** 和 **设备**。[可用条件](/dashboards/conditional/#conditions-options)与条件卡片使用的条件相同。
 
-1. On the **Visibility** tab, select **Add condition**.
-   - Troubleshooting: Don't see a **Visibility** tab?
-     - It is not available inside nested cards: vertical stack, horizontal stack, and grid card
-2. Select the type of condition, and enter the parameters.
-   - If you define multiple conditions, the card or badge is only shown when all conditions are met.
-   - If you did not define any conditions, the card or badge is always shown to all users.
-3. To change the order of the conditions, drag a condition by its handle {% icon "mdi:drag-horizontal-variant" %}.
-4. Check the result before you save.
-   - At the top of the tab, **Current visibility** shows whether the card or badge would be shown right now.
-   - Each condition shows whether it passes right now, for example **Condition passes** or **Condition did not pass**.
-5. Select **Save**.
+1. 在 **可见性** 选项卡上，选择 **添加条件**。
+   - 故障排除：看不到 **可见性** 选项卡？
+     - 它在嵌套卡片中不可用：垂直堆叠、水平堆叠和网格卡片
+2. 选择条件类型，并输入参数。
+   - 如果您定义了多个条件，则只有当所有条件都满足时才会显示卡片或徽章。
+   - 如果您没有定义任何条件，则卡片或徽章始终对所有用户显示。
+3. 要更改条件的顺序，请通过其手柄 {% icon "mdi:drag-horizontal-variant" %} 拖动条件。
+4. 保存前检查结果。
+   - 在选项卡顶部，**当前可见性** 显示卡片或徽章现在是否会显示。
+   - 每个条件都会显示它现在是否通过，例如 **条件通过** 或 **条件未通过**。
+5. 选择 **保存**。
 
-## Resizing a card
+## 调整卡片大小
 
-In [sections view](/dashboards/sections/), you can resize cards. Each card has a recommended size, which it keeps until you change it. Follow these steps:
+在[分区视图](/dashboards/sections/)中，您可以调整卡片大小。每张卡片都有一个推荐大小，在您更改之前会一直保持。请按照以下步骤操作：
 
-1. On the **Layout** tab, turn off **Use recommended size**. Below the switch, you can see the recommended size of the card, for example **6 columns × 2 rows**.
+1. 在 **布局** 选项卡上，关闭 **使用推荐大小**。在开关下方，您可以看到卡片的推荐大小，例如 **6 列 × 2 行**。
 
    ![Screenshot of the Layout tab in the card dialog](/images/dashboards/card_resize.png)
 
-   - Troubleshooting: Don't see a **Layout** tab?
-     - It is not available inside nested cards: vertical stack, horizontal stack, and grid card
-     - It is not available on the picture elements card.
-2. Use the grid size picker to adjust the number of columns and rows the card occupies.
-3. If you want to set the width with more precision, select **Enter precise mode** ({% icon "mdi:grid-large" %}) in the upper-left corner of the grid. To leave precise mode, select the button again. In the example below, all cards were resized using precise mode.
+   - 故障排除：看不到 **布局** 选项卡？
+     - 它在嵌套卡片中不可用：垂直堆叠、水平堆叠和网格卡片
+     - 它在图片元素卡片上不可用。
+2. 使用网格大小选择器调整卡片占用的列数和行数。
+3. 如果您想更精确地设置宽度，请在网格左上角选择 **进入精确模式**（{% icon "mdi:grid-large" %}）。要退出精确模式，请再次选择该按钮。在下面的示例中，所有卡片都是使用精确模式调整大小的。
 
    ![Screenshot of a section with cards resized using precise mode](/images/dashboards/precise-mode-example.png)
 
-4. To make the card as tall as its content, enable **Fit height to content**.
-5. To make the card always fill the section, whatever its width, enable **Full width**.
-6. Select **Save**.
+4. 要使卡片与其内容一样高，请启用 **高度适应内容**。
+5. 要使卡片始终填满分区（无论其宽度如何），请启用 **全宽**。
+6. 选择 **保存**。
 
-## Revert resizing of a card
+## 恢复卡片大小调整
 
-If you previously [resized](#resizing-a-card) a card in the [sections view](/dashboards/sections/), and you don't like the new size, you can go back to the recommended size of the card. Follow these steps:
+如果您之前在[分区视图](/dashboards/sections/)中[调整](#resizing-a-card)了卡片大小，但不喜欢新的大小，您可以恢复到卡片的推荐大小。请按照以下步骤操作：
 
-1. On the **Layout** tab, turn on **Use recommended size**.
-2. Select **Save**.
+1. 在 **布局** 选项卡上，打开 **使用推荐大小**。
+2. 选择 **保存**。
 
-## Card actions, features, header and footer widgets
+## 卡片动作、功能、页眉和页脚小部件
 
-Some cards have support for [tap actions](/dashboards/actions/). These actions define what will happen when you tap or hold on an object within a card.
+一些卡片支持[点按动作](/dashboards/actions/)。这些动作定义了当您点按或长按卡片中的对象时会发生什么。
 
-Some cards have support for [features](/dashboards/features/). These widgets add quick controls to the card. Supported features depend on the card and entity capabilities. Multiple features can be added to a single card.
+一些卡片支持[功能](/dashboards/features/)。这些小部件为卡片添加快速控制。支持的功能取决于卡片和实体的能力。可以为单张卡片添加多个功能。
 
 <p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="Screenshot of tile cards with features.">
-Screenshot of tile cards with features.
+带有功能的磁贴卡片截图。
 </p>
 
-Some cards have support for [header and footer widgets](/dashboards/header-footer/). These widgets fill up the entire available space in a card.
+一些卡片支持[页眉和页脚小部件](/dashboards/header-footer/)。这些小部件会填满卡片中所有可用空间。
 
 <p class='img'><img src='/images/dashboards/header-footer/screenshot-picture-buttons.png' alt="Screenshot of an entities card with a picture header.">
-Screenshot of an entities card with a picture header and buttons footer.
+带有图片页眉和按钮页脚的实体列表卡片截图。
 </p>

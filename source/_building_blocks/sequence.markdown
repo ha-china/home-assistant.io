@@ -1,30 +1,30 @@
 ---
-title: "Run in sequence"
+title: "按顺序运行"
 building_block: sequence
 category: running_together
-description: "Group actions that run one after the other."
+description: "将依次运行的动作组合在一起。"
 related_building_blocks:
   - parallel
 ---
 
-The **Run in sequence** building block groups actions that run one after the other. Each action starts after the previous one has finished. Use it to keep related actions together, so you can collapse them in the editor, or to run a group of actions in order inside [**Run in parallel**](/building-blocks/parallel/).
+**按顺序运行**构建块将依次运行的动作组合在一起。每个动作在上一个动作完成后才开始运行。使用它可以将相关动作保持在一起，以便在编辑器中折叠它们，或者在[**并行运行**](/building-blocks/parallel/)中按顺序运行一组动作。
 
-## Using this building block from the user interface
+## 从用户界面使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Run in sequence**.
-4. Inside the building block, select **Add action**, and add the actions of the group.
-5. Optional: To give the group a name, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往**脚本**标签页并选择该脚本。
+2. 在自动化的**然后执行**部分，或脚本的**序列**部分，选择**添加动作**。
+3. 选择**构建块**，然后选择**按顺序运行**。
+4. 在构建块内部，选择**添加动作**，并添加该组的动作。
+5. 可选：要为该组命名，请选择**菜单** {% icon "mdi:dots-vertical" %} > **重命名**。
+6. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This building block has no options. You add the actions inside it.
+此构建块没有选项。您只需在其中添加动作。
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `sequence` with a list of actions. To give the group a name, add an `alias`:
+在 YAML 中，使用 `sequence` 加上一个动作列表。要为该组命名，请添加一个 `alias`：
 
 {% example %}
 action: |
@@ -38,7 +38,7 @@ action: |
         entity_id: siren.noise_maker
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 sequence:
@@ -47,31 +47,31 @@ sequence:
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 值得了解的信息
 
-- The actions of an automation or script already run one after the other. **Run in sequence** doesn't change that. It helps you organize them.
+- 自动化或脚本中的动作本身就已经是依次运行的。**按顺序运行**不会改变这一点。它只是帮助您组织这些动作。
 
-## Examples
+## 示例
 
-### Automation: Turn on devices, then send notifications
+### 自动化：打开设备，然后发送通知
 
-When motion is detected, this automation runs two groups of actions: one that turns on devices, and one that sends notifications. The groups and their actions run one after the other, four actions in total.
+当检测到移动时，此自动化会运行两组动作：一组打开设备，另一组发送通知。这些组及其动作依次运行，总共四个动作。
 
-- **Trigger**: State changed
-  - **Entity**: `binary_sensor.motion`
-  - **To**: On
-- **Action**: Run in sequence, renamed to `Turn on devices`
-  - **Action**: Turn on light
-    - **Target**: Ceiling light (`light.ceiling`)
-  - **Action**: Turn on siren
-    - **Target**: Noise maker (`siren.noise_maker`)
-- **Action**: Run in sequence, renamed to `Send notifications`
-  - **Action**: Send a notification message
-    - **Target**: Person 1 device (`notify.person1_device`)
-    - **Message**: `The motion sensor was triggered!`
-  - **Action**: Send a notification message
-    - **Target**: Person 2 device (`notify.person2_device`)
-    - **Message**: `Oh oh, someone triggered the motion sensor...`
+- **触发器**：状态改变
+  - **实体**：`binary_sensor.motion`
+  - **变为**：On
+- **动作**：按顺序运行，重命名为 `Turn on devices`
+  - **动作**：打开灯
+    - **目标**：吸顶灯（`light.ceiling`）
+  - **动作**：打开警报器
+    - **目标**：噪音发生器（`siren.noise_maker`）
+- **动作**：按顺序运行，重命名为 `Send notifications`
+  - **动作**：发送通知消息
+    - **目标**：人员 1 的设备（`notify.person1_device`）
+    - **消息**：`The motion sensor was triggered!`
+  - **动作**：发送通知消息
+    - **目标**：人员 2 的设备（`notify.person2_device`）
+    - **消息**：`Oh oh, someone triggered the motion sensor...`
 
 {% details "YAML example" %}
 

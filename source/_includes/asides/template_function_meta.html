@@ -7,10 +7,10 @@
 
 <section class="aside-module grid__item one-whole lap-one-half">
   <div class='section'>
-    <h2 class="h1 title epsilon">{% icon "mdi:code-braces" %} Function: <code>{{ page.function_name }}</code></h2>
+    <h2 class="h1 title epsilon">{% icon "mdi:code-braces" %} 函数：<code>{{ page.function_name }}</code></h2>
 
     <div class='section'>
-      {% icon "mdi:format-list-bulleted-type" %}&nbsp;Available as:
+      {% icon "mdi:format-list-bulleted-type" %}&nbsp;可用形式：
       <ul>
         {%- for type in page.available_as -%}
         <li>{% include template_functions/available_type.html type=type %}</li>
@@ -20,7 +20,7 @@
 
     {%- if page.aliases -%}
     <div class='section'>
-      {% icon "mdi:alpha-a-box-outline" %}&nbsp;Also known as:
+      {% icon "mdi:alpha-a-box-outline" %}&nbsp;又称：
       <ul>
         {%- for alias in page.aliases -%}
         <li><code>{{ alias }}</code></li>
@@ -31,32 +31,32 @@
 
     <div class='section'>
       {%- if page.limited -%}
-        {% icon "mdi:check-circle-outline" %}&nbsp;Available in <a href="/docs/templating/limited-templates/">limited templates</a>
+        {% icon "mdi:check-circle-outline" %}&nbsp;可在<a href="/docs/templating/limited-templates/">受限模板</a>中使用
       {%- else -%}
-        {% icon "mdi:close-circle-outline" %}&nbsp;Not available in <a href="/docs/templating/limited-templates/">limited templates</a>
+        {% icon "mdi:close-circle-outline" %}&nbsp;不可在<a href="/docs/templating/limited-templates/">受限模板</a>中使用
       {%- endif -%}
     </div>
 
     {%- if page.return_type -%}
     <div class='section'>
-      {% icon "mdi:keyboard-return" %}&nbsp;Returns: {% include template_functions/return_type.html type=page.return_type %}
+      {% icon "mdi:keyboard-return" %}&nbsp;返回：{% include template_functions/return_type.html type=page.return_type %}
     </div>
     {%- endif -%}
 
     {%- if page.since -%}
     <div class='section'>
-      {% icon "mdi:history" %}&nbsp;Since Home Assistant {{ page.since }}
+      {% icon "mdi:history" %}&nbsp;自 Home Assistant {{ page.since }} 起可用
     </div>
     {%- endif -%}
 
     {%- if page.deprecated_in_favor_of -%}
     <div class='section'>
-      {% icon "mdi:alert" %}&nbsp;<strong>Deprecated.</strong> Use <a href="/template-functions/{{ page.deprecated_in_favor_of }}/"><code>{{ page.deprecated_in_favor_of }}</code></a> instead.
+      {% icon "mdi:alert" %}&nbsp;<strong>已弃用。</strong>请改用 <a href="/template-functions/{{ page.deprecated_in_favor_of }}/"><code>{{ page.deprecated_in_favor_of }}</code></a>。
     </div>
     {%- endif -%}
 
     <div class='section'>
-      {% icon "mdi:category" %}&nbsp;Category: <a href='/template-functions/#{{ page.category }}'>{{ category_label }}</a>
+      {% icon "mdi:category" %}&nbsp;分类：<a href='/template-functions/#{{ page.category }}'>{{ category_label }}</a>
     </div>
 
     <div class='section'>

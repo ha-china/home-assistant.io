@@ -1,26 +1,26 @@
 ---
-title: "Filesystem check failed on an OS partition"
-description: "More information on what to do when a filesystem check fails on a Home Assistant OS partition."
+title: "OS 分区上的文件系统检查失败"
+description: "有关 Home Assistant OS 分区上的文件系统检查失败时该如何处理的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-At every boot, Home Assistant checks the integrity of its storage partitions. This check did not complete successfully on one of the OS partitions. This can mean the filesystem is corrupted, in which case files may be missing, unreadable, or in an inconsistent state. After an unexpected power loss, the check can also be interrupted during boot without anything being damaged.
+每次启动时，Home Assistant 都会检查其存储分区的完整性。此次检查在其中一个 OS 分区上未能成功完成。这可能意味着文件系统已损坏，在这种情况下，文件可能会丢失、无法读取或处于不一致的状态。在意外断电后，检查也可能在启动过程中被中断，而没有任何内容受损。
 
-This is most commonly caused by an unexpected power loss or a failing storage device (SD card, USB drive, or eMMC).
+这最常见的原因是意外断电或存储设备（SD 卡、USB 驱动器或 eMMC）出现故障。
 
-Your data partition—which stores your configuration, automations, and add-ons—is on a separate partition and is not affected by this issue.
+您的数据分区（存储您的配置、自动化和附加组件）位于单独的分区上，不受此问题影响。
 
-## The solution
+## 解决方法
 
-Try rebooting your system first. Home Assistant OS uses two OS slots, so the system may switch to a healthy slot automatically, and the check may pass on the next boot. You can reboot by going to {% my hardware title="**Settings** > **System** > **Hardware**" %}. Then, select the power {% icon "mdi:power" %} icon in the top-right corner, select **More options**, and then select **Reboot system**.
+请先尝试重启您的系统。Home Assistant OS 使用两个 OS 槽位，因此系统可能会自动切换到健康的槽位，下次启动时检查可能会通过。您可以前往 {% my hardware title="**Settings** > **System** > **Hardware**" %} 重启系统。然后，选择右上角的电源 {% icon "mdi:power" %} 图标，选择 **More options**，然后选择 **Reboot system**。
 
-If the issue persists and the storage device holding the OS is failing, you can replace it without losing your data:
+如果问题仍然存在，并且存放 OS 的存储设备正在出现故障，您可以在不丢失数据的情况下更换它：
 
-1. Install Home Assistant OS on the new device.
-2. Connect the device holding your data partition to the new installation.
-3. Home Assistant OS will detect the existing data and offer to adopt it, letting you pick up right where you left off.
+1. 在新设备上安装 Home Assistant OS。
+2. 将存放您数据分区的设备连接到新安装的系统。
+3. Home Assistant OS 将检测到现有数据并提示您采用它，让您从上次中断的地方继续。
 
-If your data partition is on the same physical device as the OS, make sure you have a recent backup downloaded to another device before replacing the storage.
+如果您的数据分区与 OS 位于同一物理设备上，请在更换存储设备之前，确保您已将最近的备份下载到另一台设备上。
 
 {% my supervisor_backups badge %}

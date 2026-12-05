@@ -1,121 +1,121 @@
 ---
-title: "Tools"
-description: "Use the Tools in Home Assistant to check your configuration, look at the states of your entities, and test actions, templates, events, and Assist sentences."
+title: "工具"
+description: "使用 Home Assistant 中的工具检查您的配置、查看实体的状态，并测试动作、模板、事件和 Assist 语句。"
 ---
 
-**Tools** let you look at what is happening in Home Assistant and try things out, without creating an {% term automation %} or a dashboard first. For example, you can check the current {% term state %} of an {% term entity %}, control a {% term device %}, test a {% term template %}, or see which {% term events %} happen. Tools are useful to all administrators, not only those who are developers.
+**工具**让您可以查看 Home Assistant 中正在发生的事情并进行尝试，而无需先创建{% term automation %}（自动化）或仪表盘。例如，您可以查看某个{% term entity %}（实体）的当前{% term state %}（状态）、控制某个{% term device %}（设备）、测试{% term template %}（模板），或者查看发生了哪些{% term events %}（事件）。工具对所有管理员都有用，而不仅仅是开发者。
 
-Tools are only available to administrators.
+工具仅对管理员可用。
 
-To open Tools, go to {% my tools_yaml title="**Settings** > **Tools**" %}.
+要打开工具，请前往 {% my tools_yaml title="**设置** > **工具**" %}。
 
 <p class='img'>
 <img src='/images/screenshots/tools.png' alt='Screenshot showing the Tools page in Home Assistant' />
-Screenshot of Home Assistant's tools.
+Home Assistant 工具页面的截图。
 </p>
 
-The Tools page has the following tabs:
+工具页面包含以下标签页：
 
-- [**YAML** tab](#yaml-tab): Check your configuration, reload YAML configuration, and restart Home Assistant.
-- [**States** tab](#states-tab): See the current state and attributes of your entities, and set a state to test automations.
-- [**Actions** tab](#actions-tab): Perform any {% term action %}, for example, to control a device.
-- [**Action history** tab](#action-history-tab): See the actions that were performed during a time range you choose.
-- [**Template** tab](#template-editor-tab): Write a template and see its result right away.
-- [**Events** tab](#events-tab): Fire an event, or listen to events to see what happens.
-- [**Statistics** tab](#statistics-tab): Find, fix, and adjust {% term "long-term statistics" %}.
-- [**Assist** tab](#assist-tab): Test how Assist understands a sentence.
+- [**YAML** 标签页](#yaml-tab)：检查您的配置、重新加载 YAML 配置，以及重启 Home Assistant。
+- [**状态** 标签页](#states-tab)：查看实体的当前状态和属性，并设置状态以测试自动化。
+- [**动作** 标签页](#actions-tab)：执行任何{% term action %}（动作），例如控制设备。
+- [**动作历史** 标签页](#action-history-tab)：查看在您选择的时间段内执行过的动作。
+- [**模板** 标签页](#template-editor-tab)：编写模板并立即查看其结果。
+- [**事件** 标签页](#events-tab)：触发事件，或监听事件以查看会发生什么。
+- [**统计** 标签页](#statistics-tab)：查找、修复和调整{% term "long-term statistics" %}（长期统计）。
+- [**Assist** 标签页](#assist-tab)：测试 Assist 如何理解一句话。
 
-## YAML tab
+## YAML 标签页
 
-The YAML tab provides buttons to trigger a check of configuration files and to reload the configuration. Reloading is needed to apply changes that you've made to the configuration.
+YAML 标签页提供了触发配置文件检查和重新加载配置的按钮。重新加载是应用您对配置所做更改所必需的。
 
-It is almost the same as **Quick reload**, which you open from the power {% icon "mdi:power" %} icon under {% my system_dashboard title="**Settings** > **System**" %}. The only difference is that **Quick reload** reloads all the configuration, whereas this YAML tab allows you to only reload one specific configuration at a time. For the steps of a quick reload, refer to [Reloading the YAML configuration](/common-tasks/general/restarting/#reloading-the-yaml-configuration).
+它与**快速重新加载**几乎相同，后者可以从 {% my system_dashboard title="**设置** > **系统**" %} 下的电源 {% icon "mdi:power" %} 图标打开。唯一的区别是**快速重新加载**会重新加载所有配置，而此 YAML 标签页允许您一次只重新加载一个特定的配置。快速重新加载的步骤，请参阅[重新加载 YAML 配置](/common-tasks/general/restarting/#reloading-the-yaml-configuration)。
 
-### Reloading the YAML configuration
+### 重新加载 YAML 配置
 
-For configuration changes to become effective, the configuration must be reloaded. Most integrations in Home Assistant (that do not interact with {% term devices %} or {% term services %}) can reload changes made to their configuration in {% term "`configuration.yaml`" %} without needing to restart Home Assistant.
+要使配置更改生效，必须重新加载配置。Home Assistant 中大多数集成（不与{% term devices %}（设备）或{% term services %}（服务）交互的集成）都可以重新加载对 {% term "`configuration.yaml`" %} 中其配置所做的更改，而无需重启 Home Assistant。
 
-1. Go to {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %} and scroll down to the **YAML configuration reloading** section. Alternatively, select the **C** key from anywhere in the UI to open the command palette of the [quick search](/docs/tools/quick-search/) and then search for `reload`.
-   - You are presented with a list of integrations, such as **Automations** or **Conversation**.
+1. 前往 {% my tools_yaml title="**设置** > **工具** > **YAML**" %}，并向下滚动到 **YAML 配置重新加载** 部分。或者，在界面的任意位置按 **C** 键打开[快速搜索](/docs/tools/quick-search/)的命令面板，然后搜索 `reload`。
+   - 您将看到一个集成列表，例如**自动化**或**对话**。
 
     ![Reload configuration changes](/images/docs/configuration/reloading_config.png)
 
-2. Depending on what you find in the list, you can proceed with either reloading or you need to restart Home Assistant:
-   - If the integration is listed, select it to reload the settings.
-     - For example, if you've changed the [General settings](/docs/configuration/basic/), you can select **Location & customizations** to apply those changes.
-   - If the integration is not listed, you need to **Restart** Home Assistant for changes to take effect.
+2. 根据您在列表中找到的内容，您可以继续重新加载，或者需要重启 Home Assistant：
+   - 如果该集成在列表中，请选择它以重新加载设置。
+     - 例如，如果您更改了[常规设置](/docs/configuration/basic/)，可以选择**位置与自定义**来应用这些更改。
+   - 如果该集成不在列表中，您需要**重启** Home Assistant 才能使更改生效。
 
-## States tab
+## 状态标签页
 
-The **States** tab lists all your {% term entities %}, with their current {% term state %} and attributes. This is what Home Assistant sees at that moment.
+**状态**标签页列出了您所有的{% term entities %}（实体），以及它们当前的{% term state %}（状态）和属性。这就是 Home Assistant 在那一刻所看到的内容。
 
-You can also set the state of an entity here. This only changes what Home Assistant shows. It does not control the {% term device %}. For example, setting `light.bedroom` from `off` to `on` does not turn on the light. {% term Automations %} with a {% term trigger %} on that state change still start, though, which makes this useful for testing. The change is temporary: the next time the device reports its state, Home Assistant shows the real state again. To control a device, perform an {% term action %} in the [Actions tab](#actions-tab) instead.
+您也可以在这里设置实体的状态。这只会改变 Home Assistant 显示的内容，并不会控制{% term device %}（设备）。例如，将 `light.bedroom` 从 `off` 设置为 `on` 并不会打开灯。不过，以该状态变化为{% term trigger %}（触发器）的{% term Automations %}（自动化）仍会启动，这使得它对测试很有用。此更改是临时的：下次设备报告其状态时，Home Assistant 会再次显示真实状态。要控制设备，请改为在[动作标签页](#actions-tab)中执行{% term action %}（动作）。
 
-### Filtering the list of entities
+### 筛选实体列表
 
-The list can contain hundreds of {% term entities %}. To find the entity you are looking for, or to check which entities have a certain {% term state %} or attribute, filter the list. For example, you can show all {% term lights %} that are on, or all entities in one {% term area %}.
+列表可能包含数百个{% term entities %}（实体）。要找到您要找的实体，或者检查哪些实体具有某个{% term state %}（状态）或属性，请筛选列表。例如，您可以显示所有已开启的{% term lights %}（灯），或某个{% term area %}（区域）中的所有实体。
 
-1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. Optional: To show more columns, select **Device**, **Area**, or **Attributes** above the list. These options are not shown on narrow screens.
-3. In the filter field above a column, enter the text you are looking for.
-   - The filters are not case-sensitive and match any part of the text. To use a wildcard, enter `*`, for example, `office*light`.
-   - **Filter entities** matches the entity ID and the name of the entity.
-   - **Filter attributes** matches the names and the values of attributes. To filter for a specific attribute, enter its name and value separated by a colon. For example, `location:3` shows the entities with an attribute whose name contains `location` and whose value contains `3`.
-   - Result: The list only shows the entities that match all filters.
+1. 前往 {% my tools_states title="**设置** > **工具** > **状态**" %}。
+2. 可选：要显示更多列，请在列表上方选择**设备**、**区域**或**属性**。这些选项在窄屏上不会显示。
+3. 在列上方的筛选字段中，输入您要查找的文本。
+   - 筛选不区分大小写，并匹配文本的任意部分。要使用通配符，请输入 `*`，例如 `office*light`。
+   - **筛选实体**匹配实体 ID 和实体名称。
+   - **筛选属性**匹配属性的名称和值。要筛选特定属性，请输入其名称和值，以冒号分隔。例如，`location:3` 显示名称包含 `location` 且值包含 `3` 的属性的实体。
+   - 结果：列表只显示匹配所有筛选条件的实体。
 
-### Setting the state of an entity
+### 设置实体的状态
 
-Use this to test how automations react to a state change, without changing the device.
+使用此功能可以在不更改设备的情况下，测试自动化对状态变化的反应。
 
 {% note %}
-**Risk of unintended device actions**
+**设备意外动作的风险**
 
-Setting a state starts every automation with a trigger on that state change. Those automations control real devices and services.
+设置状态会启动所有以该状态变化为触发器的自动化。这些自动化控制真实的设备和服务。
 
-To avoid this:
+为避免这种情况：
 
-- Before you set the state, check which automations react to this entity.
-- Turn off any of these automations that you don't want to run.
+- 在设置状态之前，检查哪些自动化会响应此实体。
+- 关闭您不希望运行的这些自动化。
 {% endnote %}
 
-1. Go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
-2. In the list, select the entity ID. Or, in the **Set state** section at the top, select **Select an entity** and choose the entity.
-   - Result: The **Set state** section shows the current state and attributes of the entity.
-3. Under **State**, enter the new state. To test a trigger, reproduce the change it reacts to, as set in its **From** and **To** options. If the entity already has the new state, set it to a different state first. Setting the same state again is not a state change, so the trigger does not react.
-4. Optional: Under **State attributes (YAML, optional)**, change the attributes.
-5. Select **Set state**.
-   - Result: Home Assistant shows the new state, and automations with a trigger on that state change start. The device does not change.
-6. Optional: To load the current state of the entity into the form again, select **Refresh** {% icon "mdi:refresh" %}.
+1. 前往 {% my tools_states title="**设置** > **工具** > **状态**" %}。
+2. 在列表中，选择实体 ID。或者，在顶部的**设置状态**部分，选择**选择实体**并选择该实体。
+   - 结果：**设置状态**部分会显示该实体当前的状态和属性。
+3. 在**状态**下，输入新状态。要测试触发器，请重现它所响应的变化，即其**从**和**到**选项中设置的值。如果实体已经处于新状态，请先将其设置为另一个状态。再次设置相同的状态不算状态变化，因此触发器不会响应。
+4. 可选：在**状态属性（YAML，可选）**下，更改属性。
+5. 选择**设置状态**。
+   - 结果：Home Assistant 显示新状态，以该状态变化为触发器的自动化会启动。设备不会更改。
+6. 可选：要将实体的当前状态重新加载到表单中，请选择**刷新** {% icon "mdi:refresh" %}。
 
-## Actions tab
+## 动作标签页
 
-The **Actions** tab lets you perform any {% term action %} available in Home Assistant, without creating an {% term automation %} or a {% term script %}. Use it to control a {% term device %} directly, to try out an action and its options before you use it in an automation, or to see the data that an action returns.
+**动作**标签页让您可以执行 Home Assistant 中可用的任何{% term action %}（动作），而无需创建{% term automation %}（自动化）或{% term script %}（脚本）。您可以用它直接控制{% term device %}（设备）、在自动化中使用某个动作之前先试用它及其选项，或者查看动作返回的数据。
 
-The list of actions contains the actions of all {% term integrations %} that are set up, and your scripts. If an action is missing, the integration that provides it is not set up, or not set up correctly.
+动作列表包含所有已设置的{% term integrations %}（集成）的动作，以及您的脚本。如果缺少某个动作，则提供该动作的集成未设置，或设置不正确。
 
-Most actions work on a target, such as an {% term entity %}, a device, or an {% term area %}. Check the action's options before omitting the target because some actions target all supported entities when no target is selected.
+大多数动作作用于一个目标，例如某个{% term entity %}（实体）、设备或{% term area %}（区域）。在省略目标之前，请先检查该动作的选项，因为某些动作在未选择目标时会作用于所有受支持的实体。
 
-### Performing an action
+### 执行动作
 
-1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}.
-2. In the **Action** dropdown list, select the action. The list shows the name of each action, with its integration on the right. For example, to turn on a light, select **Turn on light**, with **Light** next to it. You can also search by name, integration, or action ID, such as `light.turn_on`.
-   - Result: The options of the action are shown.
-3. If the action accepts a target, select **Add target**, and then select what you want to control, for example, an entity or an area.
-4. Optional: To leave out some entities, select **Exclude target**, and then select what to leave out.
-   - For example, leave out one light in an area. For details, refer to [Excluding targets](/docs/automation/targets/#excluding-targets).
-5. Fill in the options that you need.
-6. Select **Perform action**.
-   - Result: The action runs. If the action returns data, the data is shown under **Response**. To use the data in a template, select **Copy to clipboard as template**.
+1. 前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}。
+2. 在**动作**下拉列表中，选择动作。列表显示每个动作的名称，右侧是其所属的集成。例如，要打开灯，请选择**打开灯**，旁边是**灯**。您也可以按名称、集成或动作 ID 搜索，例如 `light.turn_on`。
+   - 结果：会显示该动作的选项。
+3. 如果该动作接受目标，请选择**添加目标**，然后选择您要控制的对象，例如某个实体或区域。
+4. 可选：要排除某些实体，请选择**排除目标**，然后选择要排除的对象。
+   - 例如，排除某个区域中的一盏灯。详情请参阅[排除目标](/docs/automation/targets/#excluding-targets)。
+5. 填写您需要的选项。
+6. 选择**执行动作**。
+   - 结果：动作会运行。如果动作返回数据，数据会显示在**响应**下。要在模板中使用这些数据，请选择**以模板形式复制到剪贴板**。
 
-### Performing an action in YAML mode
+### 在 YAML 模式下执行动作
 
-Some options, and {% term templates %}, are only available in **YAML mode**. In **UI mode**, these options are listed under **Parameters only available in YAML mode**.
+某些选项以及{% term templates %}（模板）仅在 **YAML 模式**下可用。在 **UI 模式**下，这些选项会列在**仅在 YAML 模式下可用的参数**下。
 
-1. Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}, and select the action in the **Action** dropdown list.
-2. Select **YAML mode**.
-   - Result: The action is shown in YAML. Below it, **All available parameters** lists all options of the action.
-3. Edit the YAML. To fill in example values, select **Fill example data**.
-   - For example, to turn on a light at full brightness in red:
+1. 前往 {% my tools_actions title="**设置** > **工具** > **动作**" %}，并在**动作**下拉列表中选择动作。
+2. 选择 **YAML 模式**。
+   - 结果：动作以 YAML 形式显示。其下方，**所有可用参数**列出了该动作的所有选项。
+3. 编辑 YAML。要填入示例值，请选择**填入示例数据**。
+   - 例如，以红色全亮度打开一盏灯：
 
      ```yaml
      action: light.turn_on
@@ -126,119 +126,118 @@ Some options, and {% term templates %}, are only available in **YAML mode**. In 
        rgb_color: [255, 0, 0]
      ```
 
-4. Select **Perform action**.
-   - Result: The action runs. If the action returns data, the data is shown under **Response**.
+4. 选择**执行动作**。
+   - 结果：动作会运行。如果动作返回数据，数据会显示在**响应**下。
 
-## Action history tab
+## 动作历史标签页
 
-The **Action history** tab lists the {% term actions %} that were performed in Home Assistant during a time range you choose. For each action, it shows what the action targeted, what performed it, and when. Use it to find out why a {% term device %} turned on or off, which {% term automation %} or {% term script %} performed an action, or which data an action was performed with.
+**动作历史**标签页列出了在您选择的时间段内 Home Assistant 中执行过的{% term actions %}（动作）。对于每个动作，它会显示该动作作用于什么、由什么执行，以及何时执行。您可以用它来查明某个{% term device %}（设备）为何开启或关闭、哪个{% term automation %}（自动化）或{% term script %}（脚本）执行了某个动作，或者某个动作是使用哪些数据执行的。
 
-The tab is only shown if the [Activity](/integrations/logbook/) integration is loaded. **Activity** is part of the [default configuration](/integrations/default_config/). The action history comes from the database that the [Recorder](/integrations/recorder/) maintains, so it only covers the period that the Recorder keeps.
+仅当 [Activity](/integrations/logbook/) 集成已加载时才会显示此标签页。**Activity** 是[默认配置](/integrations/default_config/)的一部分。动作历史来自 [Recorder](/integrations/recorder/) 维护的数据库，因此它只覆盖 Recorder 保留的时间段。
 
-The list shows the following columns:
+列表显示以下列：
 
-- **Action**: The name of the action. Under the name, the action ID is shown, for example, **Turn on light** with `light.turn_on`.
-- **Targets**: The {% term entities %}, devices, {% term areas %}, floors, and labels that the action targeted.
-- **Cause**: What performed the action, for example, a user, an automation, a script, a state change, or an {% term integration %}.
-- **Time**: The date and time the action was performed, to the second. The newest actions are shown first.
+- **动作**：动作的名称。名称下方显示动作 ID，例如**打开灯**及 `light.turn_on`。
+- **目标**：动作所作用的{% term entities %}（实体）、设备、{% term areas %}（区域）、楼层和标签。
+- **原因**：执行动作的对象，例如用户、自动化、脚本、状态更改或某个{% term integration %}（集成）。
+- **时间**：动作执行的日期和时间，精确到秒。最新的动作显示在最前面。
 
-### Viewing the action history
+### 查看动作历史
 
-1. Go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %}.
-   - Result: The list shows the actions performed from the start of the previous hour until now.
-2. Optional: To show a different period, at the top of the list, select the date range. Select a preset, or select a start and end date and time.
-3. Optional: To find an action, enter text in the search box. The search matches the action name, the action ID, the targets, and the cause.
-4. Optional: To show actions performed since you opened the tab, select **Refresh** {% icon "mdi:refresh" %}. The list doesn't update on its own.
+1. 前往 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %}。
+   - 结果：列表显示从上一个整点开始直到现在的动作。
+2. 可选：要显示不同的时间段，请在列表顶部选择日期范围。选择一个预设，或选择开始和结束日期及时间。
+3. 可选：要查找某个动作，请在搜索框中输入文本。搜索会匹配动作名称、动作 ID、目标和原因。
+4. 可选：要显示自您打开此标签页以来执行的动作，请选择**刷新** {% icon "mdi:refresh" %}。列表不会自动更新。
 
-### Viewing the details of an action
+### 查看动作的详细信息
 
-1. Go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %} and select an action from the list.
-   - Result: A dialog shows the details of the action:
-     - **Time**: The date and time the action was performed, to the second.
-     - **Cause**: What or who performed the action and, if available, what triggered it.
-     - **User**: The user the action was performed for, if this user isn't already shown as the cause.
-     - **Context ID**: The ID of the context that the action was performed in. You can use it to find related events.
-     - **Data**: The data the action was performed with, in YAML, such as the targets and options.
-2. Optional: If **View trace** is shown, select it to open the automation or script's [trace](/docs/automation/troubleshooting/#traces) and see why it ran. This option is only shown while Home Assistant still keeps the trace of that run.
+1. 前往 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %}，并从列表中选择一个动作。
+   - 结果：对话框会显示该动作的详细信息：
+     - **时间**：动作执行的日期和时间，精确到秒。
+     - **原因**：执行动作的对象或人员，以及（如果可用）触发它的原因。
+     - **用户**：为其执行动作的用户（如果该用户尚未显示为原因）。
+     - **上下文 ID**：执行动作时所在上下文的 ID。您可以用它来查找相关事件。
+     - **数据**：执行动作时使用的数据，以 YAML 格式表示，例如目标和选项。
+2. 可选：如果显示**查看追踪**，请选择它以打开自动化或脚本的[追踪](/docs/automation/troubleshooting/#traces)，并查看它为何运行。此选项仅在 Home Assistant 仍保留该次运行的追踪时显示。
 
-### Copying the YAML of an action
+### 复制动作的 YAML
 
-You can copy the YAML of an action and use it in an automation or a script.
+您可以复制某个动作的 YAML，并在自动化或脚本中使用它。
 
-1. Go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %} and select an action from the list.
-2. In the action dialog, select **Copy as YAML** {% icon "mdi:content-copy" %} button to copy the YAML.
-   - Result: The action is copied with its targets and data, in the same format as an action in an automation.
+1. 前往 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %}，并从列表中选择一个动作。
+2. 在动作对话框中，选择**以 YAML 复制** {% icon "mdi:content-copy" %} 按钮来复制 YAML。
+   - 结果：该动作连同其目标和数据一起被复制，格式与自动化中的动作相同。
 
-### Performing an action again
+### 再次执行动作
 
-To perform an action again with the same data:
+要使用相同的数据再次执行某个动作：
 
-1. Go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %} and select an action from the list.
-2. In the action dialog, select **Perform again**. This button is only shown if the action is still available.
-   - Result: The action runs again, and controls the same devices as the first time.
+1. 前往 {% my tools_action_history title="**设置** > **工具** > **动作历史**" %}，并从列表中选择一个动作。
+2. 在动作对话框中，选择**再次执行**。仅当该动作仍然可用时才会显示此按钮。
+   - 结果：动作会再次运行，并像第一次一样控制相同的设备。
 
-## Template editor tab
+## 模板编辑器标签页
 
-{% term Templates %} let you create dynamic content from your Home Assistant data, for example, a notification that lists which lights are on. In the **Template** tab, you can write a template and see its result right away, based on the current {% term states %} of your {% term entities %}. Use it to try out a template before you use it in an {% term automation %}, a {% term script %}, or a template entity. For an introduction to templates, refer to [Templating](/docs/templating/).
+{% term Templates %}（模板）让您可以根据 Home Assistant 数据创建动态内容，例如列出哪些灯已开启的通知。在**模板**标签页中，您可以编写模板并立即查看其结果，结果基于{% term entities %}（实体）的当前{% term states %}（状态）。您可以用它在{% term automation %}（自动化）、{% term script %}（脚本）或模板实体中使用模板之前先进行试用。有关模板的介绍，请参阅[模板](/docs/templating/)。
 
-The result updates while you type, and when the states that the template uses change. Below the result the editor shows when the template updates:
+结果会在您输入时更新，也会在模板所使用的状态发生变化时更新。结果下方，编辑器会显示模板何时更新：
 
-- At the start of each minute, if the template uses the current time.
-- When one of the listed entities or domains changes.
-- When any state changes, if the template uses all states.
-- Not automatically, if the template does not use any states or the current time.
+- 在每分钟的开始，如果模板使用了当前时间。
+- 当列出的某个实体或域发生变化时。
+- 当任何状态发生变化时，如果模板使用了所有状态。
+- 不会自动更新，如果模板未使用任何状态或当前时间。
 
-Your template is kept in your browser, so it is still there the next time you open the tab.
+您的模板会保存在浏览器中，因此下次打开此标签页时它仍然存在。
 
-### Testing a template
+### 测试模板
+使用此工具在将模板用于其他地方之前，检查模板是否给出您期望的结果。
 
-Use this to check that a template gives the result you expect, before you use it elsewhere.
+1. 前往 {% my tools_template title="**Settings** > **Tools** > **Template**" %}。
+2. 在**模板编辑器**中，输入您的模板。
+   - 编辑器初始显示一个演示模板。若要从空编辑器开始，请在编辑器工具栏中选择**清除** {% icon "mdi:trash-can-outline" %}。若要恢复演示模板，请选择**重置为演示模板** {% icon "mdi:restore" %}。
+   - 若要获取建议（例如实体 ID 的建议），请将光标放在支持此功能的函数内，然后按 <kbd>Ctrl</kbd>+<kbd>Space</kbd>。
+3. 如果您的模板使用了仅在自动化或集成中运行时才存在的变量，例如 `trigger`、`this` 或 `value_json`，请在模板顶部使用 `{% set %}` 自行定义它们。否则，编辑器会显示错误，或显示警告和空结果。有关示例，请参阅[测试传入数据模板](/docs/templating/where-to-use/#testing-an-incoming-data-template)。有关详细信息，请参阅[为什么我的模板在工具中表现不同？](/docs/templating/debugging/#why-does-it-work-in-tools-but-not-in-my-automation)。
+4. 在**结果**下方，检查输出。
+   - 结果：显示模板的输出及其**结果类型**。如果模板有错误，则会显示错误消息。有关警告和其他问题，请参阅[调试模板](/docs/templating/debugging/)。
+5. 当模板正常工作后，删除您在步骤 3 中定义的变量（如有）。否则，模板运行时它们会替换真实值。
+6. 在工具栏中，选择**复制到剪贴板** {% icon "mdi:content-copy" %}。然后将模板粘贴到您的自动化、脚本或模板实体中。
 
-1. Go to {% my tools_template title="**Settings** > **Tools** > **Template**" %}.
-2. In the **Template editor**, enter your template.
-   - The editor starts with a demo template. To start with an empty editor, in the toolbar of the editor, select **Clear** {% icon "mdi:trash-can-outline" %}. To go back to the demo template, select **Reset to demo template** {% icon "mdi:restore" %}.
-   - To get suggestions, for example, for entity IDs, place the cursor inside a function that supports it, and press <kbd>Ctrl</kbd>+<kbd>Space</kbd>.
-3. If your template uses variables that only exist when it runs in an automation or an integration, such as `trigger`, `this`, or `value_json`, at the top of the template, define them yourself with `{% set %}`. If you don't, the editor shows an error, or a warning and an empty result. To see an example, refer to [testing an incoming-data template](/docs/templating/where-to-use/#testing-an-incoming-data-template). For details, refer to [Why does my template behave differently in Tools?](/docs/templating/debugging/#why-does-it-work-in-tools-but-not-in-my-automation).
-4. Under **Result**, check the output.
-   - Result: The output of your template is shown, with its **Result type**. If the template has an error, the error message is shown instead. For warnings and other problems, refer to [Debugging templates](/docs/templating/debugging/).
-5. When the template works, remove the variables you defined in step 3, if any. They would replace the real values when the template runs.
-6. In the toolbar, select **Copy to clipboard** {% icon "mdi:content-copy" %}. Then paste the template into your automation, script, or template entity.
+## 事件选项卡
 
-## Events tab
+{% term Events %}（事件）是 Home Assistant 宣布某事已发生的方式。在**事件**选项卡中，您可以自行触发事件，或监听事件以查看发生了什么以及事件包含哪些数据。有关事件的更多信息，请参阅[事件](/docs/configuration/events/)。
 
-{% term Events %} are how Home Assistant announces that something has happened. In the **Events** tab, you can fire an event yourself, or listen to events to see what happens and which data an event contains. For more information about events, refer to [Events](/docs/configuration/events/).
+- 触发一个事件来测试带有[**收到手动事件**](/triggers/event/) {% term trigger %}（触发器）的 {% term automation %}（自动化），而无需等待事件实际发生。
+- 监听一个事件以了解其事件类型和数据，从而可以设置对其作出反应的触发器。许多集成在其文档中描述了它们的事件。
 
-- Fire an event to test an {% term automation %} with a [**Manual event received**](/triggers/event/) {% term trigger %}, without waiting for the event to happen.
-- Listen to an event to find out its event type and data, so you can set up a trigger that reacts to it. Many integrations describe their events in their documentation.
+### 触发事件
 
-### Firing an event
-
-Use this to test how automations react to an event, without waiting for the event to happen.
+使用此功能来测试自动化对事件的反应，而无需等待事件实际发生。
 
 {% note %}
-**Risk of unintended device actions**
+**设备意外操作的风险**
 
-Firing an event starts every automation with a trigger on that event. Those automations control real devices and services.
+触发事件会启动所有以该事件为触发器的自动化。这些自动化控制真实的设备和服务。
 
-To avoid this:
+为避免这种情况：
 
-- Before you fire the event, check which automations react to it.
-- Turn off any of these automations that you don't want to run.
+- 在触发事件之前，检查哪些自动化会对其作出反应。
+- 关闭您不希望运行的这些自动化。
 {% endnote %}
 
-1. Go to {% my tools_events title="**Settings** > **Tools** > **Events**" %}.
-2. Under **Event type**, enter the event type. You can also select an event type under **Active listeners**. This list shows the event types that something in Home Assistant is listening to.
-3. Optional: Under **Event data (YAML, optional)**, enter the data of the event. To test a trigger that filters on event data, enter at least the same data as in the trigger. Additional data does not matter.
-4. Select **Fire event**.
-   - Result: Home Assistant fires the event, and automations with a trigger on that event start.
+1. 前往 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。
+2. 在**事件类型**下，输入事件类型。您也可以在**活动监听器**下选择一个事件类型。此列表显示 Home Assistant 中有东西正在监听的事件类型。
+3. 可选：在**事件数据（YAML，可选）**下，输入事件的数据。要测试基于事件数据进行筛选的触发器，请至少输入与触发器中相同的数据。额外的数据无关紧要。
+4. 选择**触发事件**。
+   - 结果：Home Assistant 触发该事件，以该事件为触发器的自动化随之启动。
 
-For example, to fire a custom event, enter the event type `event_light_state_changed` and the following event data:
+例如，要触发一个自定义事件，请输入事件类型 `event_light_state_changed` 和以下事件数据：
 
 ```yaml
 state: on
 ```
 
-The following automation reacts to that event:
+以下自动化会对该事件作出反应：
 
 ```yaml
 - alias: "Capture Event"
@@ -251,23 +250,23 @@ The following automation reacts to that event:
         message: "Light is turned {{ trigger.event.data.state }}"
 ```
 
-### Listening to events
+### 监听事件
 
-Use this to see which events happen and what data they contain. For example, listen for events to find out which event a button sends when you press it, so you can set up a trigger that reacts to it. Listening doesn't change anything in Home Assistant.
+使用此功能查看发生了哪些事件以及它们包含哪些数据。例如，监听事件以了解按下按钮时按钮发送哪个事件，从而可以设置对其作出反应的触发器。监听不会改变 Home Assistant 中的任何内容。
 
-1. Go to {% my tools_events title="**Settings** > **Tools** > **Events**" %}.
-2. Under **Listen to events**, in **Event to subscribe to**, enter the event type.
-   - If you don't know the event type, enter `*` to listen to all events. This shows many events, and only the latest 100 are kept, so use **Filter events** in the next step to narrow them down.
-   - You can also find event types under **Active listeners**, on the [events page](/docs/configuration/events/), or in the documentation of the integration.
-3. Optional: To only capture events that contain a certain text, enter it under **Filter events**, for example, the name of the device. The filter is case-sensitive, and matches both the names and the values in the event. This is useful when you want to listen to all events.
-4. Select **Start listening**.
-5. Make the event happen, for example, by pressing the button.
-   - Result: Each event that happens is shown in YAML, with its event type and data. The list keeps the latest 100 events. To move between events, use the buttons next to the event.
-6. To stop, select **Stop listening**. To remove the events from the list, select **Clear events**.
+1. 前往 {% my tools_events title="**Settings** > **Tools** > **Events**" %}。
+2. 在**监听事件**下的**要订阅的事件**中，输入事件类型。
+   - 如果您不知道事件类型，请输入 `*` 以监听所有事件。这会显示很多事件，且仅保留最新的 100 个，因此请在下一步中使用**筛选事件**来缩小范围。
+   - 您还可以在**活动监听器**下、[事件页面](/docs/configuration/events/)上或集成的文档中找到事件类型。
+3. 可选：要仅捕获包含特定文本的事件，请在**筛选事件**下输入该文本，例如设备的名称。筛选区分大小写，并且同时匹配事件中的名称和值。当您想监听所有事件时，这很有用。
+4. 选择**开始监听**。
+5. 让事件发生，例如按下按钮。
+   - 结果：每个发生的事件都会以 YAML 形式显示，包括其事件类型和数据。列表保留最新的 100 个事件。要在事件之间移动，请使用事件旁边的按钮。
+6. 要停止，请选择**停止监听**。要从列表中移除事件，请选择**清除事件**。
 
-#### Listening to events: example
+#### 监听事件：示例
 
-For example, listening to the event type `shelly.click` of the Shelly integration shows data similar to the following when you press a button:
+例如，监听 Shelly 集成的 `shelly.click` 事件类型，当您按下按钮时会显示类似于以下的数据：
 
 ```yaml
 event_type: shelly.click
@@ -284,131 +283,131 @@ context:
   user_id: null
 ```
 
-## Statistics tab
+## 统计选项卡
 
-Home Assistant keeps {% term "long-term statistics" %} for sensors that measure something over time, such as temperature or energy use. Some {% term integrations %} also add statistics directly, without a sensor, for example, the energy use that your utility reports. Home Assistant stores statistics in its database, which the [Recorder](/integrations/recorder/) maintains. History graphs, statistics cards, and the Energy dashboard use these statistics. The **Statistics** tab lists all long-term statistics, with their name, statistic ID, unit, source, and any issue. For how statistics work, refer to [Long-term statistics](/docs/configuration/long-term-statistics/).
+Home Assistant 为随时间测量某些内容的传感器（例如温度或能耗）保留 {% term "long-term statistics" %}（长期统计）。一些 {% term integrations %}（集成）也会直接添加统计信息，而无需传感器，例如您的公用事业公司报告的能耗。Home Assistant 将统计信息存储在其数据库中，该数据库由 [Recorder](/integrations/recorder/) 维护。历史图表、统计卡片和能源仪表盘都使用这些统计信息。**统计**选项卡列出所有长期统计信息，包括其名称、统计 ID、单位、来源以及任何问题。有关统计信息的工作原理，请参阅[长期统计](/docs/configuration/long-term-statistics/)。
 
-Use the **Statistics** tab to:
+使用**统计**选项卡可以：
 
-- Find the statistics that an {% term integration %} created, for example, to use them in the Energy dashboard.
-- Fix an issue that stops Home Assistant from keeping statistics for an entity.
-- Correct a wrong value, for example, a spike in your energy use.
-- [Delete statistics](#deleting-statistics) that you no longer need, or [remove bad readings from a time range](#deleting-statistics-in-a-time-range).
+- 查找某个 {% term integration %}（集成）创建的统计信息，例如在能源仪表盘中使用它们。
+- 修复阻止 Home Assistant 为某个实体保留统计信息的问题。
+- 纠正错误的值，例如能耗中的尖峰值。
+- [删除统计信息](#deleting-statistics)（不再需要的），或[从时间范围中移除错误读数](#deleting-statistics-in-a-time-range)。
 
-### Fixing a statistics issue
+### 修复统计问题
 
-If Home Assistant can't keep statistics for an entity, the **Issue** column shows why. For example, the entity is no longer recorded, or its unit changed.
-
-{% important %}
-**Risk of data loss**
-
-Some fixes delete the statistics of the entity. Deleted statistics can't be restored, except from a backup.
-
-To avoid this:
-
-- Read the dialog carefully before you select **Delete**.
-- Before you delete statistics, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup).
-{% endimportant %}
-
-#### To fix a statistics issue
-
-1. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
-2. In the row of the statistic with the issue, select **Fix issue**. If Home Assistant can't fix the issue for you, the button is called **Info** instead.
-   - Result: A dialog explains the issue and what you can do about it.
-   ![Statistics issue message](/images/docs/developer-tools/statistics_issue.png)
-3. Follow the instructions in the dialog. What you can do depends on the issue:
-   - If the unit changed, update the unit of the old statistics without converting the values. Or delete the old statistics, so Home Assistant can start over.
-   - If the mean type changed, delete the old statistics, so Home Assistant can start over.
-   - If the entity has no state, for example, because you removed its device, you can delete its old statistics.
-   - If the entity is not recorded, or no longer recorded, include it in the [Recorder](/integrations/recorder/) again, so Home Assistant can keep statistics for it. If the entity is no longer recorded and you don't need its old statistics, you can delete them.
-   - If the entity no longer has a state class, Home Assistant can't keep statistics for it until the state class is back. If you set the state class yourself, correct it. If the integration provided it, report an issue to the integration. If you no longer need the old statistics, you can delete them.
-   - Result: The issue is no longer shown in the list. After you delete statistics, it can take a moment for the issue to disappear.
-
-### Adjusting a statistic
-
-Sometimes a statistic has a wrong value at one point in time, for example, after a meter resets, or when a sensor reports a wrong reading. This shows up as a spike in graphs and in the Energy dashboard. You can correct the value. This works for statistics that add up over time, such as energy or water use.
-
-#### To adjust a statistic
-
-1. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
-2. In the row of the statistic, select **Adjust sum** {% icon "mdi:slope-uphill" %}. If this button is not shown, the statistic can't be adjusted.
-   - Result: The **Adjust a statistic** dialog shows the changes around the current time.
-3. Find the wrong value:
-   - To see the 10 largest changes in the history of the statistic, select **Outliers**. A spike is usually one of them.
-   - To look at a specific moment, under **Pick a time**, enter the date and time. The dialog shows up to five changes around that time.
-   ![Screenshot showing the dialog to adjust a statistic where the time, date and value to adjust can be selected](/images/docs/developer-tools/adjust-statistics.png)
-4. Select the wrong value.
-5. Under **New value**, enter the correct change for that period, not the meter reading. For example, enter `0` for a spike after a meter reset.
-   ![Screenshot showing the dialog to adjust a previous selected statistic value](/images/docs/developer-tools/adjust-statistic-value.png)
-6. Select **Adjust**.
-   - Result: The value is corrected, and the graphs show the new value.
-
-### Deleting statistics
-
-Use this to remove statistics that you no longer need, for example, of a device or an integration that you removed.
+如果 Home Assistant 无法为某个实体保留统计信息，**问题**列会显示原因。例如，该实体不再被记录，或其单位已更改。
 
 {% important %}
-**Risk of data loss**
+**数据丢失的风险**
 
-Deleted statistics can't be restored, except from a backup.
+某些修复会删除实体的统计信息。已删除的统计信息无法恢复，除非通过备份。
 
-To avoid this:
+为避免这种情况：
 
-- Check that you selected the right statistics.
-- Before you delete statistics, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup).
+- 在选择**删除**之前，仔细阅读对话框。
+- 在删除统计信息之前，[创建备份](/common-tasks/general/backups/#creating-a-manual-backup)。
 {% endimportant %}
 
-#### To delete statistics
+#### 修复统计问题
 
-1. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
-2. Next to the search field, select **Enter selection mode** {% icon "mdi:format-list-checks" %}.
-3. Select the statistics that you want to delete. To select all statistics with an issue, open the selection menu and select **Select all with issues**.
-4. Select **Delete selected statistics**, and then select **Delete**.
-   - Result: The statistics are deleted from the database.
+1. 前往 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}。
+2. 在有问题的统计信息所在行中，选择**修复问题**。如果 Home Assistant 无法为您修复该问题，则按钮名称为**信息**。
+   - 结果：对话框会解释该问题以及您可以采取的措施。
+   ![统计问题消息](/images/docs/developer-tools/statistics_issue.png)
+3. 按照对话框中的说明操作。您可以采取的措施取决于问题：
+   - 如果单位已更改，请更新旧统计信息的单位，而不转换数值。或者删除旧统计信息，以便 Home Assistant 重新开始。
+   - 如果平均值类型已更改，请删除旧统计信息，以便 Home Assistant 重新开始。
+   - 如果实体没有状态，例如因为您移除了其设备，您可以删除其旧统计信息。
+   - 如果实体未被记录或不再被记录，请将其重新包含在 [Recorder](/integrations/recorder/) 中，以便 Home Assistant 可以为其保留统计信息。如果实体不再被记录且您不需要其旧统计信息，您可以删除它们。
+   - 如果实体不再具有状态类（state class），则在状态类恢复之前，Home Assistant 无法为其保留统计信息。如果您自己设置了状态类，请纠正它。如果状态类由集成提供，请向该集成报告问题。如果您不再需要旧统计信息，可以删除它们。
+   - 结果：该问题不再显示在列表中。删除统计信息后，问题消失可能需要一点时间。
 
-### Deleting statistics in a time range
+### 调整统计信息
 
-Statistics of values such as temperature can't be adjusted, but you can delete statistics for a time range. Home Assistant deletes entire five-minute and hourly statistics periods that overlap the selected range, including periods that only partly overlap. Periods that do not overlap the range are kept.
+有时统计信息在某个时间点的数值有误，例如在仪表重置之后，或传感器报告错误读数时。这在图表和能源仪表盘中显示为尖峰。您可以纠正该值。这适用于随时间累加的统计信息，例如能源或用水量。
+
+#### 调整统计信息
+
+1. 前往 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}。
+2. 在统计信息所在行中，选择**调整总和** {% icon "mdi:slope-uphill" %}。如果未显示此按钮，则该统计信息无法调整。
+   - 结果：**调整统计信息**对话框会显示当前时间附近的变化。
+3. 找到错误的值：
+   - 要查看统计信息历史中 10 个最大的变化，请选择**异常值**。尖峰通常是其中之一。
+   - 要查看特定时刻，请在**选择时间**下输入日期和时间。对话框会显示该时间前后最多五个变化。
+   ![显示调整统计信息对话框的截图，其中可以选择要调整的时间、日期和数值](/images/docs/developer-tools/adjust-statistics.png)
+4. 选择错误的值。
+5. 在**新值**下，输入该时段的正确变化量，而不是仪表读数。例如，对于仪表重置后的尖峰，输入 `0`。
+   ![显示调整先前所选统计数值对话框的截图](/images/docs/developer-tools/adjust-statistic-value.png)
+6. 选择**调整**。
+   - 结果：该值已被纠正，图表显示新值。
+
+### 删除统计信息
+
+使用此功能移除不再需要的统计信息，例如已移除的设备或集成的统计信息。
 
 {% important %}
-**Risk of data loss**
+**数据丢失的风险**
 
-Deleted statistics can't be restored, except from a backup. Before you delete statistics, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup) and make sure that you select the right statistics to delete.
+已删除的统计信息无法恢复，除非通过备份。
+
+为避免这种情况：
+
+- 检查您是否选择了正确的统计信息。
+- 在删除统计信息之前，[创建备份](/common-tasks/general/backups/#creating-a-manual-backup)。
 {% endimportant %}
 
-To delete statistics in a time range:
+#### 删除统计信息
 
-1. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
-2. In the row of the statistic, select **Delete statistics in a time range** {% icon "mdi:delete-clock" %}.
-   - Result: The **Delete statistics in a time range** dialog opens.
-3. Select the start and end time.
-   - The dialog shows a graph of the statistics in that range, so you can check them before you delete anything.
-4. Select **Delete**.
-   - Result: The statistics in the time range are deleted.
+1. 前往 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}。
+2. 在搜索字段旁边，选择**进入选择模式** {% icon "mdi:format-list-checks" %}。
+3. 选择您要删除的统计信息。要选择所有有问题的统计信息，请打开选择菜单并选择**选择所有有问题的项**。
+4. 选择**删除所选统计信息**，然后选择**删除**。
+   - 结果：统计信息已从数据库中删除。
 
-## Assist tab
+### 删除时间范围内的统计信息
 
-The **Assist** tab lets you test how Assist understands a sentence, without running anything. Home Assistant checks the sentence against the [built-in sentences](/voice_control/builtin_sentences/), your [custom sentences](/integrations/conversation/#adding-custom-sentences), and the [sentence triggers](/triggers/conversation/) of your {% term automations %}, and shows what matches. No {% term action %} runs, and no automation starts. Use it to find out why Assist doesn't understand a sentence, or to check a new sentence before you use it.
+温度等数值的统计信息无法调整，但您可以删除某个时间范围内的统计信息。Home Assistant 会删除与所选范围重叠的整个五分钟和每小时统计周期，包括仅部分重叠的周期。不与该范围重叠的周期会被保留。
 
-The **Assist** tab only tests the built-in Home Assistant conversation agent. If your assistant uses another conversation agent, such as an AI agent, [test the sentence in the debug view](/voice_control/troubleshooting/#testing-a-sentence-with-an-assistant) instead.
+{% important %}
+**数据丢失的风险**
 
-### Testing a sentence
+已删除的统计信息无法恢复，除非通过备份。在删除统计信息之前，请[创建备份](/common-tasks/general/backups/#creating-a-manual-backup)，并确保您选择了正确的要删除的统计信息。
+{% endimportant %}
 
-1. Go to {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}.
-2. Under **Language**, select the language of the sentence.
-3. Under **Sentences**, enter the sentence. To test several sentences at once, enter each sentence on its own line. To start a new line, press <kbd>Shift</kbd>+<kbd>Enter</kbd>.
-   - The **Assist** tab doesn't know which device you're talking to. If a sentence relies on the area of your voice assistant, such as _turn on the lights_, add the area, for example, _turn on the lights in the kitchen_.
-4. Select **Parse sentences**, or press <kbd>Enter</kbd>.
-   - Result: The result of each sentence is shown, with the newest on top. If Assist doesn't understand a sentence at all, **No intent matched** is shown. Otherwise, the details are shown in YAML.
-5. Check the details of the result:
-   - `match`: `true` if Assist understands the whole sentence. `false` if the sentence is close to a known sentence, but a part of it doesn't match, for example, the name of an entity or an area. In that case, `unmatched_slots` shows which part doesn't match. The ✅ next to the sentence only means that a result was found, so always check `match`.
-   - `source`: Where the matching sentence comes from: `builtin` for the built-in sentences, `custom` for your custom sentences, with the `file` they are in, or `trigger` for a sentence trigger of an automation.
-   - `intent`: The name of the intent that the sentence matches, for example, `HassTurnOn`.
-   - `slots` and `details`: The parts of the sentence that Assist recognized, such as the name of an area or an entity.
-   - `targets`: The entities that the sentence is about. For a question, such as _what lights are on_, `matched: true` marks the entities whose state fits the question.
-   - `sentence_template`: The sentence pattern that matches your sentence.
-6. Optional: To save the results as a file, select **Download results**. To remove the results, select **Clear**.
+要删除时间范围内的统计信息：
 
-For example, for the sentence _what lights are on in the office_, Assist matches the intent `HassGetState`, recognizes the domain `light`, the state `on`, and the area `office`, and lists the lights in that area as targets. The lights that are on are marked with `matched: true`.
+1. 前往 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}。
+2. 在统计信息所在行中，选择**删除时间范围内的统计信息** {% icon "mdi:delete-clock" %}。
+   - 结果：**删除时间范围内的统计信息**对话框打开。
+3. 选择开始和结束时间。
+   - 对话框会显示该范围内统计信息的图表，以便您在删除之前进行检查。
+4. 选择**删除**。
+   - 结果：该时间范围内的统计信息已被删除。
 
-![Example use of assist tools](/images/docs/developer-tools/Assist.png)
+## Assist 选项卡
+
+**Assist** 选项卡让您可以测试 Assist 如何理解一句话，而无需运行任何内容。Home Assistant 会将该句子与[内置句子](/voice_control/builtin_sentences/)、您的[自定义句子](/integrations/conversation/#adding-custom-sentences)以及您的 {% term automations %}（自动化）的[句子触发器](/triggers/conversation/)进行比对，并显示匹配结果。不会运行任何 {% term action %}（动作），也不会启动任何自动化。使用它来找出 Assist 为什么不理解某个句子，或在使用新句子之前进行检查。
+
+**Assist** 选项卡仅测试 Home Assistant 内置的对话代理。如果您的助手使用其他对话代理（例如 AI 代理），请改为[在调试视图中测试句子](/voice_control/troubleshooting/#testing-a-sentence-with-an-assistant)。
+
+### 测试句子
+
+1. 前往 {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}。
+2. 在**语言**下，选择句子的语言。
+3. 在**句子**下，输入句子。要一次测试多个句子，请将每个句子单独放在一行。要换行，请按 <kbd>Shift</kbd>+<kbd>Enter</kbd>。
+   - **Assist** 选项卡不知道您正在与哪个设备对话。如果句子依赖于您的语音助手所在区域，例如_打开灯_，请添加区域，例如_打开厨房的灯_。
+4. 选择**解析句子**，或按 <kbd>Enter</kbd>。
+   - 结果：显示每个句子的结果，最新的在最上面。如果 Assist 完全不理解某个句子，则会显示**未匹配到意图**。否则，详细信息将以 YAML 形式显示。
+5. 检查结果的详细信息：
+   - `match`：如果 Assist 理解整个句子，则为 `true`。如果句子接近某个已知句子，但其中一部分不匹配（例如实体或区域的名称），则为 `false`。在这种情况下，`unmatched_slots` 会显示哪部分不匹配。句子旁边的 ✅ 仅表示找到了结果，因此请务必检查 `match`。
+   - `source`：匹配句子的来源：`builtin` 表示内置句子，`custom` 表示您的自定义句子（及其所在的 `file`），或 `trigger` 表示自动化的句子触发器。
+   - `intent`：句子匹配的意图名称，例如 `HassTurnOn`。
+   - `slots` 和 `details`：Assist 识别出的句子部分，例如区域或实体的名称。
+   - `targets`：句子所涉及的实体。对于诸如_哪些灯开着_的问题，`matched: true` 标记其状态符合问题的实体。
+   - `sentence_template`：与您的句子匹配的句式模式。
+6. 可选：要将结果保存为文件，请选择**下载结果**。要移除结果，请选择**清除**。
+
+例如，对于句子_办公室里哪些灯开着_，Assist 匹配意图 `HassGetState`，识别域 `light`、状态 `on` 和区域 `office`，并将该区域中的灯列为目标。开着的灯被标记为 `matched: true`。
+
+![Assist 工具使用示例](/images/docs/developer-tools/Assist.png)

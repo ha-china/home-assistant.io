@@ -31,7 +31,7 @@ top bar and in the sidebar. {%- endcomment -%}
                 {% if page.function_name %}
                 <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
                   <div class='section'>
-                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
                     <ul class='divided'>
                       {% include asides/template_function_learn_more.html %}
                     </ul>
@@ -40,7 +40,7 @@ top bar and in the sidebar. {%- endcomment -%}
                 {% elsif page.action %}
                 <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
                   <div class='section'>
-                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
                     <ul class='divided'>
                       {% include asides/action_learn_more.html %}
                     </ul>
@@ -49,7 +49,7 @@ top bar and in the sidebar. {%- endcomment -%}
                 {% elsif page.trigger %}
                 <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
                   <div class='section'>
-                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
                     <ul class='divided'>
                       {% include asides/trigger_learn_more.html %}
                     </ul>
@@ -58,7 +58,7 @@ top bar and in the sidebar. {%- endcomment -%}
                 {% elsif page.condition %}
                 <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
                   <div class='section'>
-                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
                     <ul class='divided'>
                       {% include asides/condition_learn_more.html %}
                     </ul>
@@ -67,7 +67,7 @@ top bar and in the sidebar. {%- endcomment -%}
                 {% elsif page.building_block %}
                 <section id="toc-bar-learn-more" class="aside-module grid__item one-whole">
                   <div class='section'>
-                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+                    <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
                     <ul class='divided'>
                       {% include asides/building_block_learn_more.html %}
                     </ul>
@@ -76,7 +76,7 @@ top bar and in the sidebar. {%- endcomment -%}
                 {% endif %}
                 <section class="aside-module grid__item one-whole">
                   <div class='section'>
-                    <label for="toc-toggle"><span class="title epsilon">{% icon "mdi:toc" %} On this page</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
+                    <label for="toc-toggle"><span class="title epsilon">{% icon "mdi:toc" %} 本页内容</span> <input type="checkbox" id="toc-toggle"/> <span class="toc-current"></span></label>
                     {{ rendered_toc }}
                   </div>
                 </section>
@@ -129,7 +129,7 @@ top bar and in the sidebar. {%- endcomment -%}
       </div>
 
       {% if page.toc %}
-        <button id="back-to-top-button" type="button" aria-label="Back to top" aria-describedby="back-to-top-tooltip">
+        <button id="back-to-top-button" type="button" aria-label="返回顶部" aria-describedby="back-to-top-tooltip">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <g id="back-to-top">
               <circle id="background" cx="20" cy="20" r="20" fill="#18BCF2"/>
@@ -138,7 +138,7 @@ top bar and in the sidebar. {%- endcomment -%}
             </g>
           </svg>
 
-          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">Back to top</div>
+          <div id="back-to-top-tooltip" class="back-to-top-btn-tooltip">返回顶部</div>
         </button>
       {% endif %}
 

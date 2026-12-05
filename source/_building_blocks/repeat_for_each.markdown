@@ -1,45 +1,45 @@
 ---
-title: "Repeat for each"
+title: "针对每一项重复"
 building_block: repeat_for_each
 category: repeating
-description: "Run a group of actions once for each item in a list."
+description: "对列表中的每一项运行一组动作。"
 related_building_blocks:
   - repeat_count
   - repeat_while
   - repeat_until
 ---
 
-The **Repeat for each** building block runs a group of actions once for each item in a list. Use it when you want to do the same thing for several items, for example, to turn off a list of lights one by one.
+**针对每一项重复**（Repeat for each）构建模块会对列表中的每一项运行一组动作。当你想对多个项目执行相同的操作时可以使用它，例如，逐个关闭一组灯。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建模块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Repeat for each**.
-4. In **For each item in list**, enter the list of items in YAML, for example:
+1. 进入 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请进入**脚本**标签页并选择该脚本。
+2. 在自动化的**然后执行**部分，或脚本的**序列**部分，选择**添加动作**。
+3. 选择**模块**，然后选择**针对每一项重复**。
+4. 在**针对列表中的每一项**中，以 YAML 格式输入项目列表，例如：
 
    ```yaml
    - "living_room"
    - "kitchen"
    ```
 
-5. Under **Actions**, select **Add action**, and add the actions to run for each item. To use the current item in a template, use `repeat.item`.
-6. Select **Save**.
+5. 在**动作**下，选择**添加动作**，并添加要对每一项运行的动作。要在模板中使用当前项目，请使用 `repeat.item`。
+6. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 For each item in list:
-  description: The list of items. The actions run once for each item.
+  description: 项目列表。动作会对每一项运行一次。
   required: true
 Actions:
-  description: The actions to run for each item.
+  description: 要对每一项运行的动作。
   required: true
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建模块
 
-In YAML, use `repeat` with `for_each` and `sequence`. This example turns off three lights:
+在 YAML 中，将 `repeat` 与 `for_each` 和 `sequence` 一起使用。此示例关闭三盏灯：
 
 {% example %}
 action: |
@@ -54,7 +54,7 @@ action: |
           entity_id: "light.{{ repeat.item }}"
 {% endexample %}
 
-The items can also be templates, or mappings of keys and values:
+项目也可以是模板，或者是键值对的映射：
 
 {% example %}
 action: |
@@ -71,58 +71,58 @@ action: |
           message: "{{ repeat.item.message }}!"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 repeat:
-  description: The repeat settings.
+  description: 重复设置。
   required: true
   type: map
   keys:
     for_each:
-      description: The list of items, or a template that returns a list.
+      description: 项目列表，或返回列表的模板。
       required: true
       type: [list, template]
     sequence:
-      description: The actions to run for each item.
+      description: 要对每一项运行的动作。
       required: true
       type: list
 {% endoptions_yaml %}
 
-### Repeat variable
+### 重复变量
 
-While the actions repeat, the `repeat` variable shows which item is used:
+在动作重复执行期间，`repeat` 变量会显示当前使用的是哪个项目：
 
-- `repeat.item`: The current item of the list.
-- `repeat.index`: The number of the round: `1`, `2`, `3`, and so on.
-- `repeat.first`: `true` during the first round.
-- `repeat.last`: `true` during the last round.
+- `repeat.item`：列表中的当前项目。
+- `repeat.index`：轮次的编号：`1`、`2`、`3`，依此类推。
+- `repeat.first`：在第一轮期间为 `true`。
+- `repeat.last`：在最后一轮期间为 `true`。
 
-## Good to know
+## 了解更多
 
-- The list can be a fixed list, or a list created by a template. If the template doesn't return a list, the automation or script stops with an error.
+- 列表可以是固定列表，也可以是由模板创建的列表。如果模板没有返回列表，自动化或脚本将报错停止。
 
-## Examples
+## 示例
 
-### Automation: Send a notification for each sensor with low battery
+### 自动化：为每个电量低的传感器发送通知
 
-Every evening, this automation goes through all entities with the {% term label %} "Battery check", and sends a separate notification for each one that is below 20%. The notification includes the name of the sensor. Create the label yourself, and add it to your battery sensors, in {% my labels title="**Settings** > **Areas, labels & zones** > **Labels**" %}.
+每天晚上，此自动化会遍历所有带有“电量检查”（Battery check）{% term label %}的实体，并为每个电量低于 20% 的实体发送单独的通知。通知中包含传感器的名称。请自行创建标签，并将其添加到你的电池传感器上，位置在 {% my labels title="**设置** > **区域、标签与地理位置区域** > **标签**" %}。
 
-The list comes from a template, so it changes when you add the label to more sensors. Inside the repeat, `repeat.item` is the entity ID of the current sensor.
+列表来自模板，因此当你将标签添加到更多传感器时，列表会随之变化。在重复模块内部，`repeat.item` 是当前传感器的实体 ID。
 
-- **Trigger**: Time
-  - **At time**: `20:00`
-- **Action**: Repeat for each
-  - **For each item in list**: `{{ label_entities('Battery check') }}`
-  - **Actions**:
-    - **Action**: If-then
-      - **If**:
-        - **Condition**: Template
-          - **Value template**: `{{ states(repeat.item) | float(100) < 20 }}`
-      - **Then**:
-        - **Action**: Send a notification message
-          - **Target**: My Device (`notify.my_device`)
-          - **Message**: `{{ state_attr(repeat.item, 'friendly_name') }} has {{ states(repeat.item) }}% battery left.`
+- **触发器**：时间
+  - **时间**：`20:00`
+- **动作**：针对每一项重复
+  - **针对列表中的每一项**：`{{ label_entities('Battery check') }}`
+  - **动作**：
+    - **动作**：如果-则
+      - **如果**：
+        - **条件**：模板
+          - **值模板**：`{{ states(repeat.item) | float(100) < 20 }}`
+      - **则**：
+        - **动作**：发送通知消息
+          - **目标**：My Device（`notify.my_device`）
+          - **消息**：`{{ state_attr(repeat.item, 'friendly_name') }} has {{ states(repeat.item) }}% battery left.`
 
 {% details "YAML example" %}
 

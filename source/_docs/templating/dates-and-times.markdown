@@ -1,30 +1,30 @@
 ---
-title: "Working with dates and times"
-description: "Read, format, compare, and calculate with dates and times in your templates."
+title: "处理日期和时间"
+description: "在模板中读取、格式化、比较和计算日期与时间。"
 related:
   - docs: /template-functions/now/
-    title: "`now` function"
+    title: "`now` 函数"
   - docs: /template-functions/strptime/
-    title: "`strptime` function"
+    title: "`strptime` 函数"
   - docs: /template-functions/timestamp_custom/
-    title: "`timestamp_custom` filter"
+    title: "`timestamp_custom` 过滤器"
   - docs: /template-functions/time_since/
-    title: "`time_since` function"
+    title: "`time_since` 函数"
   - docs: /template-functions/#datetime
-    title: All date and time functions
+    title: 所有日期和时间函数
   - url: https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes
-    title: Python strftime format codes
+    title: Python strftime 格式代码
 ---
 
-Dates and times come up constantly in Home Assistant templates. "How long ago did the door open?" "Is it past sunset?" "How many days until my next bin collection?" This page gathers the tools and patterns you need, in one place.
+在 Home Assistant 模板中，日期和时间无处不在。“门是多久前打开的？”“现在过了日落吗？”“距离下一次垃圾收集还有多少天？”本页将你所需的工具和模式汇集在一处。
 
-If you only need the current moment, start with `now()`. If you're converting or formatting, jump to the [formatting section](#formatting-with-strftime). If you're working with a timestamp from a sensor, head to the [conversion section](#converting-between-types).
+如果你只需要当前时刻，请从 `now()` 开始。如果你要转换或格式化，请跳转到[格式化部分](#formatting-with-strftime)。如果你在处理来自传感器的 UNIX 时间戳，请前往[类型转换部分](#converting-between-types)。
 
-## Getting the current time
+## 获取当前时间
 
-### now() and utcnow()
+### now() 和 utcnow()
 
-[`now()`](/template-functions/now/) returns the current date and time in your configured time zone. [`utcnow()`](/template-functions/utcnow/) returns it in UTC.
+[`now()`](/template-functions/now/) 返回你配置的时区中的当前日期和时间。[`utcnow()`](/template-functions/utcnow/) 返回 UTC 时间。
 
 {% example %}
 template: |
@@ -36,12 +36,12 @@ output: |
 {% endexample %}
 
 {% important %}
-Templates that use `now()`, `utcnow()`, [`today_at`](/template-functions/today_at/), [`relative_time`](/template-functions/relative_time/), [`time_since`](/template-functions/time_since/), or [`time_until`](/template-functions/time_until/) update at the start of every minute, even when none of their entities change. This is how clock-based templates stay current. It applies where Home Assistant watches a template for changes, such as in template entities, template triggers, and the template editor. A template in an action only runs when the action runs. If you need something to refresh more often, base it on a state change instead.
+使用 `now()`、`utcnow()`、[`today_at`](/template-functions/today_at/)、[`relative_time`](/template-functions/relative_time/)、[`time_since`](/template-functions/time_since/) 或 [`time_until`](/template-functions/time_until/) 的模板会在每分钟开始时更新，即使它们所用的实体没有任何变化。这就是基于时钟的模板保持最新的方式。这适用于 Home Assistant 监视模板变化的场景，例如模板实体、模板触发器和模板编辑器中。动作（action）中的模板只在动作运行时才会运行。如果你需要更频繁地刷新，请改为基于状态变化。
 {% endimportant %}
 
 ### today_at
 
-[`today_at`](/template-functions/today_at/) gives you a specific time on the current day, handy for "is it past bedtime?" checks.
+[`today_at`](/template-functions/today_at/) 返回当天的一个特定时间，非常适合用于“是否已过就寝时间？”之类的检查。
 
 {% example %}
 template: |
@@ -49,9 +49,9 @@ template: |
 output: "2026-04-04 22:00:00+02:00"
 {% endexample %}
 
-## Accessing parts of a datetime
+## 访问日期时间的各个部分
 
-Once you have a datetime, you can pull out individual parts with dots.
+一旦你有了日期时间（datetime），就可以用点号取出其中的各个部分。
 
 {% example %}
 template: |
@@ -70,11 +70,11 @@ output: |
   Weekday: 5
 {% endexample %}
 
-`weekday()` is `0` for Monday through `6` for Sunday. If you prefer the other convention, `isoweekday()` gives you `1` for Monday through `7` for Sunday.
+`weekday()` 中星期一为 `0`，星期日为 `6`。如果你更喜欢另一种约定，`isoweekday()` 中星期一为 `1`，星期日为 `7`。
 
-## Formatting with strftime
+## 使用 strftime 进行格式化
 
-`strftime` turns a datetime into text, shaped the way you want. This is the single most useful method for displaying dates and times.
+`strftime` 将日期时间转换为文本，并按照你想要的方式呈现。这是显示日期和时间最有用的方法。
 
 {% example %}
 template: |
@@ -93,33 +93,33 @@ output: |
   Sentence:     It is Saturday at 14:30
 {% endexample %}
 
-### Common format codes
+### 常用格式代码
 
-Here are the ones you will use most often:
+以下是你最常用到的格式代码：
 
-- `%Y`: four-digit year (for example, `2026`)
-- `%m`: zero-padded month (for example, `04`)
-- `%d`: zero-padded day (for example, `04`)
-- `%-d`: day without leading zero (for example, `4`)
-- `%H`: hour in 24-hour format (for example, `14`)
-- `%M`: minute (for example, `30`)
-- `%S`: second (for example, `00`)
-- `%I`: hour in 12-hour format (for example, `02`)
-- `%p`: `AM` or `PM`
-- `%A`: full weekday name (for example, `Saturday`)
-- `%a`: short weekday name (for example, `Sat`)
-- `%B`: full month name (for example, `April`)
-- `%b`: short month name (for example, `Apr`)
+- `%Y`：四位年份（例如，`2026`）
+- `%m`：补零的月份（例如，`04`）
+- `%d`：补零的日期（例如，`04`）
+- `%-d`：不带前导零的日期（例如，`4`）
+- `%H`：24 小时制的小时（例如，`14`）
+- `%M`：分钟（例如，`30`）
+- `%S`：秒（例如，`00`）
+- `%I`：12 小时制的小时（例如，`02`）
+- `%p`：`AM` 或 `PM`
+- `%A`：完整的星期名称（例如，`Saturday`）
+- `%a`：简写的星期名称（例如，`Sat`）
+- `%B`：完整的月份名称（例如，`April`）
+- `%b`：简写的月份名称（例如，`Apr`）
 
-The Python documentation has the [full list of format codes](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) if you need something unusual.
+如果你需要不常见的格式，Python 文档中有[格式代码的完整列表](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)。
 
 {% note %}
-Weekday and month names from `strftime`, like the ones produced by `%A` and `%B`, are always in English, regardless of the language set in your Home Assistant profile. There is currently no built-in way to render them in another language.
+`strftime` 生成的星期和月份名称（例如 `%A` 和 `%B` 产生的名称）始终是英文，与你在 Home Assistant 个人资料中设置的语言无关。目前没有内置方法可以用其他语言渲染它们。
 {% endnote %}
 
-## Parsing text into a datetime with strptime
+## 使用 strptime 将文本解析为日期时间
 
-[`strptime`](/template-functions/strptime/) is the reverse of `strftime`. It takes a piece of text and a format string, and gives you back a datetime.
+[`strptime`](/template-functions/strptime/) 是 `strftime` 的逆操作。它接收一段文本和一个格式字符串，并返回一个日期时间。
 
 {% example %}
 template: |
@@ -128,15 +128,15 @@ template: |
 output: "2026-12-25 10:30:00"
 {% endexample %}
 
-See the [`strptime`](/template-functions/strptime/) reference for the full signature.
+完整签名请参阅 [`strptime`](/template-functions/strptime/) 参考文档。
 
-## Converting between types
+## 在类型之间转换
 
-Sensors, APIs, and MQTT messages deliver timestamps in many different shapes. These functions convert between them.
+传感器、API 和 MQTT 消息会以各种不同的形式提供时间戳。这些函数可以在它们之间进行转换。
 
-### UNIX timestamp to datetime
+### UNIX 时间戳转换为日期时间
 
-A **UNIX timestamp** is the number of seconds since January 1, 1970. Many APIs use them.
+**UNIX 时间戳**是自 1970 年 1 月 1 日以来的秒数。许多 API 都使用它。
 
 {% example %}
 template: |
@@ -150,20 +150,20 @@ output: |
   Custom: 14:50 on March 15
 {% endexample %}
 
-See [`timestamp_local`](/template-functions/timestamp_local/), [`timestamp_utc`](/template-functions/timestamp_utc/), and [`timestamp_custom`](/template-functions/timestamp_custom/).
+请参阅 [`timestamp_local`](/template-functions/timestamp_local/)、[`timestamp_utc`](/template-functions/timestamp_utc/) 和 [`timestamp_custom`](/template-functions/timestamp_custom/)。
 
-### Datetime to UNIX timestamp
+### 日期时间转换为 UNIX 时间戳
 
-Use [`as_timestamp`](/template-functions/as_timestamp/):
+使用 [`as_timestamp`](/template-functions/as_timestamp/)：
 
 {% example %}
 template: "{{ as_timestamp(now()) | int }}"
 output: "1743768600"
 {% endexample %}
 
-### Text to datetime
+### 文本转换为日期时间
 
-[`as_datetime`](/template-functions/as_datetime/) is a forgiving version of [`strptime`](/template-functions/strptime/) that tries to figure out common formats on its own.
+[`as_datetime`](/template-functions/as_datetime/) 是 [`strptime`](/template-functions/strptime/) 的宽容版本，它会自行尝试识别常见格式。
 
 {% example %}
 template: |
@@ -171,13 +171,13 @@ template: |
 output: "2026-04-04 14:30:00"
 {% endexample %}
 
-## Time differences
+## 时间差
 
-When you subtract two datetimes, you get a **timedelta** that represents the duration between them. Timedeltas support their own calculations and methods.
+当两个日期时间相减时，你会得到一个表示两者之间时长的 **timedelta**。Timedelta 支持其自身的计算和方法。
 
-### How long ago did something happen?
+### 某件事是多久前发生的？
 
-Every state has a `last_changed` timestamp. Subtract it from `now()` to get a timedelta.
+每个状态都有一个 `last_changed` 时间戳。用 `now()` 减去它即可得到一个 timedelta。
 
 {% example %}
 template: |
@@ -189,7 +189,7 @@ output: |
   Total minutes: 15
 {% endexample %}
 
-For a human-readable version, reach for [`time_since`](/template-functions/time_since/) instead:
+如果需要人类可读的版本，请改用 [`time_since`](/template-functions/time_since/)：
 
 {% example %}
 template: |
@@ -197,7 +197,7 @@ template: |
 output: "15 minutes ago"
 {% endexample %}
 
-If you already have a timedelta object and want to display it in a readable format, use [`timedelta_string`](/template-functions/timedelta_string/):
+如果你已经有一个 timedelta 对象，并想以可读的格式显示它，请使用 [`timedelta_string`](/template-functions/timedelta_string/)：
 
 {% example %}
 template: |
@@ -206,9 +206,9 @@ template: |
 output: "Open for 15 minutes 30 seconds"
 {% endexample %}
 
-### Is it more than X minutes?
+### 是否已超过 X 分钟？
 
-A common pattern: trigger an alert when something has been in a state too long.
+一个常见的模式：当某物处于某个状态的时间过长时触发警报。
 
 {% example %}
 template: |
@@ -219,9 +219,9 @@ template: |
 output: "True (when the door has been in its state for more than 10 minutes)"
 {% endexample %}
 
-### Counting down to a future date
+### 倒计时到未来的日期
 
-[`time_until`](/template-functions/time_until/) turns a future datetime into a human-readable duration.
+[`time_until`](/template-functions/time_until/) 将未来的日期时间转换为人类可读的时长。
 
 {% example %}
 template: |
@@ -230,22 +230,22 @@ template: |
 output: "Christmas: 8 months"
 {% endexample %}
 
-## Time zones
+## 时区
 
-Home Assistant stores state timestamps (`last_changed`, `last_updated`) in UTC. `now()` returns the current time in your configured time zone, while `utcnow()` returns it in UTC.
+Home Assistant 以 UTC 存储状态时间戳（`last_changed`、`last_updated`）。`now()` 返回你配置的时区中的当前时间，而 `utcnow()` 返回 UTC 时间。
 
-If you need to compare datetimes, either both or neither need a time zone. Datetimes with different time zones can be compared directly, but comparing a datetime that has a time zone with one that doesn't causes an error. [`as_datetime`](/template-functions/as_datetime/) returns a datetime without a time zone when the text doesn't include one, and [`strptime`](/template-functions/strptime/) does the same unless the format includes `%z`. To add your time zone, use [`as_local`](/template-functions/as_local/), or convert both sides with [`as_timestamp`](/template-functions/as_timestamp/) and compare the numbers. [`timestamp_local`](/template-functions/timestamp_local/) and [`timestamp_utc`](/template-functions/timestamp_utc/) return text, not datetimes, so they aren't suited for comparing.
+如果你需要比较日期时间，要么两者都带时区，要么都不带。带不同时区的日期时间可以直接比较，但将带时区的日期时间与不带时区的日期时间进行比较会导致错误。当文本中不包含时区时，[`as_datetime`](/template-functions/as_datetime/) 返回不带时区的日期时间，[`strptime`](/template-functions/strptime/) 也是如此，除非格式中包含 `%z`。要添加你的时区，请使用 [`as_local`](/template-functions/as_local/)，或者用 [`as_timestamp`](/template-functions/as_timestamp/) 将两侧都转换后比较数值。[`timestamp_local`](/template-functions/timestamp_local/) 和 [`timestamp_utc`](/template-functions/timestamp_utc/) 返回的是文本而非日期时间，因此不适合用于比较。
 
-## Common gotchas
+## 常见陷阱
 
-- **Text comparison vs time comparison.** Comparing date-looking text with `<` or `>` compares alphabetically, not chronologically. Convert both sides to datetimes first.
-- **[`timestamp_custom`](/template-functions/timestamp_custom/) is not the only option.** For datetime values (like `now()`), use `.strftime(...)` directly. [`timestamp_custom`](/template-functions/timestamp_custom/) is specifically for UNIX timestamps.
-- **Six functions make a template update every minute.** These are `now()`, `utcnow()`, `today_at`, `relative_time`, `time_since`, and `time_until`. For example, `{{ time_since(states.binary_sensor.door.last_changed) }}` updates every minute, not only when the door changes state. Don't use them for things that should update more often.
-- **Subtraction gives you a timedelta, not seconds.** Call `.total_seconds()` on the result when you need a number.
-- **Date math uses the clock time.** `now() + timedelta(days=1)` gives the same clock time on the next day, even when daylight saving time starts or ends overnight. That day has 23 or 25 hours, and `timedelta(hours=24)` gives the same result. To add an exact number of hours, start from `utcnow()` instead. Subtracting two datetimes that both come from `now()` also ignores the change. To get the exact time between them, subtract their [`as_timestamp`](/template-functions/as_timestamp/) values. This gives you the number of seconds.
+- **文本比较与时间比较。** 用 `<` 或 `>` 比较看起来像日期的文本时，是按字母顺序而非时间顺序比较的。请先将两侧转换为日期时间。
+- **[`timestamp_custom`](/template-functions/timestamp_custom/) 不是唯一选择。** 对于日期时间值（如 `now()`），请直接使用 `.strftime(...)`。[`timestamp_custom`](/template-functions/timestamp_custom/) 专门用于 UNIX 时间戳。
+- **六个函数会使模板每分钟更新一次。** 它们是 `now()`、`utcnow()`、`today_at`、`relative_time`、`time_since` 和 `time_until`。例如，`{{ time_since(states.binary_sensor.door.last_changed) }}` 每分钟都会更新，而不仅仅是在门的状态变化时更新。不要将它们用于需要更频繁更新的场景。
+- **相减得到的是 timedelta，而不是秒数。** 当你需要一个数字时，请对结果调用 `.total_seconds()`。
+- **日期运算使用的是时钟时间。** `now() + timedelta(days=1)` 会得到第二天相同的时钟时间，即使夏令时在夜间开始或结束也是如此。那一天有 23 或 25 个小时，而 `timedelta(hours=24)` 会给出相同的结果。要加上精确的小时数，请从 `utcnow()` 开始。两个都来自 `now()` 的日期时间相减同样会忽略这一变化。要获得它们之间的精确时间，请将它们的 [`as_timestamp`](/template-functions/as_timestamp/) 值相减，这样得到的是秒数。
 
-## Next steps
+## 后续步骤
 
-- See the [full list of date and time functions](/template-functions/#datetime) in the reference.
-- For common date/time recipes, see [Common template patterns](/docs/templating/patterns/).
-- The [Python methods](/docs/templating/python-methods/) page covers `.strftime()`, `.weekday()`, and similar datetime methods.
+- 在参考文档中查看[日期和时间函数的完整列表](/template-functions/#datetime)。
+- 有关常见的日期/时间配方，请参阅[常见模板模式](/docs/templating/patterns/)。
+- [Python 方法](/docs/templating/python-methods/)页面介绍了 `.strftime()`、`.weekday()` 及类似的日期时间方法。

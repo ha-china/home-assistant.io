@@ -1,114 +1,114 @@
 ---
-title: "Authentication"
-description: "Documentation on authentication in Home Assistant."
+title: "身份认证"
+description: "关于 Home Assistant 身份认证的文档。"
 
 related:
   - docs: /docs/configuration/user-configuration/
-    title: People and user configuration
+    title: 人员与用户配置
   - docs: /docs/authentication/multi-factor-auth/
-    title: Multi-factor authentication
+    title: 多重身份认证
   - docs: /docs/authentication/providers/
-    title: Authentication providers
+    title: 认证提供者
   - docs: /docs/locked_out/
-    title: I'm locked out!
+    title: 我被锁在外面了！
 ---
 
-The authentication system secures access to Home Assistant.
+身份认证系统用于保护对 Home Assistant 的访问。
 
-## Login screen
+## 登录界面
 
-You are greeted with a log in screen, asking you for username and password.
+你会看到一个登录界面，要求输入用户名和密码。
 
 <img src='/images/docs/authentication/login-outside-local-network.png' alt='Screenshot of the login screen, when logging in from within the local network' style='border: 0;box-shadow: none;'>
 
-For information about user accounts, such as adding people, managing users, and changing display names or usernames, refer to [user configuration](/docs/configuration/user-configuration/).
+有关用户账户的信息，例如添加人员、管理用户以及更改显示名称或用户名，请参阅[用户配置](/docs/configuration/user-configuration/)。
 
-## Managing account access
+## 管理账户访问
 
-Your password is the key to your home, so choose a strong, unique one. This matters even more once you access Home Assistant from outside your local network, where others could try to sign in, too. For extra protection, you can also turn on [multi-factor authentication](/docs/authentication/multi-factor-auth/).
+你的密码是通往你家的钥匙，因此请选择一个强且唯一的密码。当你从本地网络之外访问 Home Assistant 时，这一点更加重要，因为其他人也可能尝试登录。为了获得额外保护，你还可以开启[多重身份认证](/docs/authentication/multi-factor-auth/)。
 
-You can manage how you sign in from your own account profile.
+你可以在自己的账户资料中管理登录方式。
 
-To open it, go to {% my profile_security title="**User profile** > **Security**" %}. These settings only affect your own account.
+要打开它，请前往 {% my profile_security title="**User profile** > **Security**" %}。这些设置仅影响你自己的账户。
 
-On the **Security** page, you can:
+在 **Security** 页面上，你可以：
 
-- [Change your password](#changing-your-account-password).
-- Turn [multi-factor authentication](/docs/authentication/multi-factor-auth/) on or off for an extra level of security.
-- Manage your **Refresh tokens**. A refresh token is created each time you sign in from a device. Delete one to force that device to sign out.
-  - Unused refresh tokens are automatically removed. A refresh token is considered unused if it has not been used to sign in within 90 days. If you need a permanent token, we recommend using a [long-lived access token](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens) instead.
-- Create [long-lived access tokens](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens) so scripts and apps can securely interact with Home Assistant.
-  Each token shows when it was created and, if available, when and from which IP address it was last used.
-  This helps you find tokens you no longer need, so you can delete them.
+- [更改你的账户密码](#changing-your-account-password)。
+- 开启或关闭[多重身份认证](/docs/authentication/multi-factor-auth/)，以获得额外的安全级别。
+- 管理你的 **Refresh tokens**。每次从设备登录时都会创建一个刷新令牌（refresh token）。删除某个令牌可强制该设备退出登录。
+  - 未使用的刷新令牌会被自动移除。如果一个刷新令牌在 90 天内未被用于登录，则被视为未使用。如果你需要一个永久令牌，我们建议改用[长期访问令牌](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens)。
+- 创建[长期访问令牌](https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens)，以便脚本和应用能够安全地与 Home Assistant 交互。
+  每个令牌都会显示其创建时间，以及（如果可用）上次使用的时间和 IP 地址。
+  这有助于你找到不再需要的令牌，从而将其删除。
 
-In addition to the settings above, Administrators can enable IP banning to prevent brute force attacks by going to {% my network title="**Settings** > **System** > **Network** > **HTTP server** > **IP banning**" %}.
+除了上述设置之外，管理员还可以启用 IP 封禁以防止暴力破解攻击，方法是前往 {% my network title="**Settings** > **System** > **Network** > **HTTP server** > **IP banning**" %}。
 
 
-## Changing your account password
+## 更改你的账户密码
 
-To change the password of your own account:
+要更改你自己账户的密码：
 
-1. Go to {% my profile_security title="**User profile** > **Security**" %}.
-2. In the **Change password** card, enter your **Current password**.
-3. Enter your **New password**, then enter it again under **Confirm new password**.
-4. Select **Submit**.
-5. Home Assistant asks whether you want to sign out of all other sessions. Select **Yes** to force every other device to sign in again with the new password, or **No** to keep them signed in.
+1. 前往 {% my profile_security title="**User profile** > **Security**" %}。
+2. 在 **Change password** 卡片中，输入你的 **Current password**。
+3. 输入你的 **New password**，然后在 **Confirm new password** 下再次输入。
+4. 选择 **Submit**。
+5. Home Assistant 会询问你是否要退出所有其他会话。选择 **Yes** 可强制所有其他设备使用新密码重新登录，或选择 **No** 保持它们保持登录状态。
 
-## Other authentication techniques
+## 其他认证方式
 
-Home Assistant provides several ways to authenticate. See the [Auth providers](/docs/authentication/providers/) section.
+Home Assistant 提供了多种认证方式。请参阅 [Auth providers](/docs/authentication/providers/) 部分。
 
-## Troubleshooting
+## 故障排除
 
-### Forgot username or password
+### 忘记用户名或密码
 
-If you can no longer sign in, or you forgot your username or password, refer to [Help, I'm locked out!](/docs/locked_out/).
+如果你无法再登录，或者忘记了用户名或密码，请参阅[帮助，我被锁在外面了！](/docs/locked_out/)。
 
-### Authentication failures from `127.0.0.1`
+### 来自 `127.0.0.1` 的认证失败
 
-If you're seeing authentication failures from `127.0.0.1` and you're using the `nmap` device tracker, you should [exclude the Home Assistant IP](/integrations/nmap_tracker#exclude) from being scanned.
+如果你看到来自 `127.0.0.1` 的认证失败，并且你正在使用 `nmap` 设备追踪器，你应该[将 Home Assistant 的 IP 排除在扫描之外](/integrations/nmap_tracker#exclude)。
 
-### Bearer token warnings
+### Bearer token 警告
 
-Under the new authentication system you'll see the following warning logged when the [legacy API password](/docs/authentication/providers/#legacy-api-password) is supplied, but not configured in Home Assistant:
+在新的认证系统下，当提供了[旧版 API 密码](/docs/authentication/providers/#legacy-api-password)但未在 Home Assistant 中配置时，你会看到以下警告被记录：
 
 ```txt
 WARNING (MainThread) [homeassistant.components.http.auth] You need to use a bearer token to access /blah/blah from 192.0.2.4
 ```
 
-If you see this, you need to add an [`api_password`](/integrations/http/#api_password) to your `http:` configuration.
+如果你看到此信息，你需要在 `http:` 配置中添加一个 [`api_password`](/integrations/http/#api_password)。
 
-### Bearer token informational messages
+### Bearer token 信息性消息
 
-If you see the following, then this is a message for integration developers, to tell them they need to update how they authenticate to Home Assistant. As an end user you don't need to do anything:
+如果你看到以下内容，这是给集成开发者的消息，告诉他们需要更新其向 Home Assistant 认证的方式。作为最终用户，你无需执行任何操作：
 
 ```txt
 INFO (MainThread) [homeassistant.components.http.auth] You need to use a bearer token to access /blah/blah from 192.0.2.4
 ```
 
-### Lost owner password
+### 丢失所有者密码
 
-If you lose the password associated with the owner account, you need to [start a new onboarding process](/docs/locked_out/#to-prepare-the-system-to-start-a-new-onboarding-process).
+如果你丢失了与所有者账户关联的密码，你需要[启动新的引导流程](/docs/locked_out/#to-prepare-the-system-to-start-a-new-onboarding-process)。
 
-### Error: invalid client id or redirect URL
+### 错误：无效的客户端 ID 或重定向 URL
 
 <img src='/images/docs/authentication/error-invalid-client-id.png' alt='Screenshot of Error: invalid client id or redirect url'>
 
-You have to use a domain name, not IP address, to remote access Home Assistant otherwise you will get `Error: invalid client id or redirect url` error on the login form. However, you can use the IP address to access Home Assistant in your home network.
+你必须使用域名而非 IP 地址来远程访问 Home Assistant，否则你会在登录表单上收到 `Error: invalid client id or redirect url` 错误。不过，你可以在家庭网络中使用 IP 地址访问 Home Assistant。
 
-This is because we only allow an IP address as a client ID when your IP address is an internal network address (such as `192.168.0.1`) or loopback address (such as `127.0.0.1`).
+这是因为只有当你的 IP 地址是内部网络地址（例如 `192.168.0.1`）或回环地址（例如 `127.0.0.1`）时，我们才允许使用 IP 地址作为客户端 ID。
 
-If you don't have a valid domain name for your Home Assistant instance, you can modify the `hosts` file on your computer to fake one.
-On Linux edit the `/etc/hosts` file, and add following entry:
+如果你的 Home Assistant 实例没有有效的域名，你可以修改计算机上的 `hosts` 文件来伪造一个。
+在 Linux 上，编辑 `/etc/hosts` 文件，并添加以下条目：
 
 ```text
 12.34.56.78 homeassistant.home
 ```
 
-Replace `12.34.56.78` with your Home Assistant's public IP address.
+将 `12.34.56.78` 替换为你 Home Assistant 的公网 IP 地址。
 
-This will allow you to open Home Assistant at `http://homeassistant.home:8123/`
+这将允许你通过 `http://homeassistant.home:8123/` 打开 Home Assistant。
 
-### Stuck on loading data
+### 卡在加载数据界面
 
-Some ad blocking software, such as Wipr, also blocks WebSockets. If you're stuck on the Loading data screen, try disabling your ad blocker.
+某些广告拦截软件（例如 Wipr）也会拦截 WebSockets。如果你卡在 Loading data 界面，请尝试禁用你的广告拦截器。

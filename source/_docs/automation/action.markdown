@@ -1,79 +1,79 @@
 ---
-title: "Actions in automations and scripts"
-description: "Actions are what an automation or script does. Learn how to add an action, choose its targets, set its options, and use response data and templates."
+title: "自动化和脚本中的动作"
+description: "动作是自动化或脚本所做的事情。了解如何添加动作、选择其目标、设置其选项，以及使用响应数据和模板。"
 toc: true
 related:
   - docs: /actions/
-    title: List of available actions
+    title: 可用动作列表
   - docs: /docs/automation/building-blocks/
-    title: Building blocks
+    title: 构建模块
   - docs: /docs/automation/targets/
-    title: Automation targets
+    title: 自动化目标
   - docs: /docs/templating/
-    title: Templating
+    title: 模板
   - docs: /docs/tools/dev-tools/#actions-tab
-    title: Actions tab in Tools
+    title: 工具中的动作选项卡
   - docs: /docs/automation/testing/
-    title: Testing automations
+    title: 测试自动化
   - docs: /integrations/script/
-    title: Scripts
+    title: 脚本
 ---
 
-An {% term action %} is the part of an automation or script that makes something happen, for example, turning on a light, sending a notification, or activating a [scene](/docs/scene/). When a [trigger](/docs/automation/trigger/) starts an automation and its [conditions](/docs/automation/condition/) are met, the automation runs its actions. A script runs its actions when you start it. Automations and scripts use the same actions.
+{% term action %}（动作）是自动化或脚本中让某件事发生的部分，例如打开灯、发送通知或激活[场景](/docs/scene/)。当[触发器](/docs/automation/trigger/)启动一个自动化并且其[条件](/docs/automation/condition/)满足时，自动化会运行它的动作。脚本在您启动它时运行其动作。自动化和脚本使用相同的动作。
 
-Each action does one thing. For example, **Turn on light** turns on lights. For a description of all actions, refer to the [list of available actions](/actions/).
+每个动作只做一件事。例如，**打开灯**会打开灯。有关所有动作的说明，请参阅[可用动作列表](/actions/)。
 
-Some actions control automations themselves, for example, to turn off another automation. For these actions, refer to [Actions for automations](/docs/automation/basics/#actions-for-automations).
+有些动作控制自动化本身，例如关闭另一个自动化。有关这些动作，请参阅[用于自动化的动作](/docs/automation/basics/#actions-for-automations)。
 
-## Parts of an action
+## 动作的组成部分
 
-Many actions have some of the following parts:
+许多动作包含以下部分中的一部分：
 
-- Targets: what the action controls, for example, the lights in the living room.
-  - For details, refer to [Action targets](#action-targets).
-- Options: details of what the action does, for example, the brightness of the lights.
-  - For details, refer to [Action options](#action-options).
-- Response data: what the action returns, for example, the calendar events of the next week.
-  - For details, refer to [Action response data](#action-response-data).
+- 目标：动作控制的对象，例如客厅的灯。
+  - 详情请参阅[动作目标](#action-targets)。
+- 选项：动作所做事情的细节，例如灯的亮度。
+  - 详情请参阅[动作选项](#action-options)。
+- 响应数据：动作返回的内容，例如下一周的日历事件。
+  - 详情请参阅[动作响应数据](#action-response-data)。
 
-## Actions run in order
+## 动作按顺序运行
 
-An automation or script runs its actions one after the other, from top to bottom.
+自动化或脚本会从上到下依次运行其动作。
 
-As a result:
+因此：
 
-- If a condition between the actions isn't met, the actions after the condition don't run. For details, refer to [Condition](/building-blocks/condition/).
-- If an action fails, the actions after the failed action don't run. To continue anyway, refer to [Continuing when a step fails](/docs/automation/building-blocks/#continuing-when-a-step-fails).
-- Actions don't run at the same time. To run actions at the same time, use [Run in parallel](/building-blocks/parallel/).
+- 如果动作之间的条件不满足，条件之后的动作不会运行。详情请参阅[条件](/building-blocks/condition/)。
+- 如果某个动作失败，失败动作之后的动作不会运行。若要无论如何都继续运行，请参阅[在步骤失败时继续](/docs/automation/building-blocks/#continuing-when-a-step-fails)。
+- 动作不会同时运行。若要同时运行动作，请使用[并行运行](/building-blocks/parallel/)。
 
-## Actions and building blocks
+## 动作和构建模块
 
-Building blocks control whether, when, and in which order the actions run. For example, a building block can check a condition, wait a few seconds, repeat steps, or choose between steps. To add a building block in the editor, select **Add action**, and then select **Blocks**. For how steps run, refer to [Building blocks](/docs/automation/building-blocks/). For all building blocks, refer to the [list of building blocks](/building-blocks/).
+构建模块控制动作是否运行、何时运行以及以何种顺序运行。例如，构建模块可以检查条件、等待几秒钟、重复步骤或在步骤之间进行选择。要在编辑器中添加构建模块，请选择**添加动作**，然后选择**模块**。有关步骤如何运行，请参阅[构建模块](/docs/automation/building-blocks/)。有关所有构建模块，请参阅[构建模块列表](/building-blocks/)。
 
-## Built-in actions
+## 内置动作
 
-Most actions come from integrations. Two actions are [built into automations and scripts](/actions/#built_in):
+大多数动作来自集成。有两个动作是[内置于自动化和脚本中的](/actions/#built_in)：
 
-- [**Fire manual event**](/actions/event/): Lets one automation tell another that something happened.
-- [**Set conversation response**](/actions/set_conversation_response/): Sets what Assist says after a sentence trigger.
+- [**触发手动事件**](/actions/event/)：让一个自动化告诉另一个自动化发生了某件事。
+- [**设置对话响应**](/actions/set_conversation_response/)：设置 Assist 在句子触发器之后说什么。
 
-Built-in actions only work as steps in an automation or script. You can't run them directly from {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} or from a dashboard button, and they don't have targets.
+内置动作只能作为自动化或脚本中的步骤使用。您无法从 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} 或仪表盘按钮直接运行它们，而且它们没有目标。
 
-## Adding an action in the editor
+## 在编辑器中添加动作
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Search for and select the action, for example, **Turn on light**.
-   - You can also first select what you want to control under **By target**, and then select the action.
-4. If the action has targets, select what it should control under **Targets**.
-   - For details, refer to [Action targets](#action-targets).
-5. Fill in the other options of the action.
-   - For details, refer to [Action options](#action-options).
-6. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并选择一个自动化。要编辑脚本，请前往**脚本**选项卡并选择该脚本。
+2. 在自动化的**然后执行**部分或脚本的**序列**部分中，选择**添加动作**。
+3. 搜索并选择该动作，例如**打开灯**。
+   - 您也可以先在**按目标**下选择要控制的对象，然后再选择动作。
+4. 如果该动作有目标，请在**目标**下选择它应控制的对象。
+   - 详情请参阅[动作目标](#action-targets)。
+5. 填写该动作的其他选项。
+   - 详情请参阅[动作选项](#action-options)。
+6. 选择**保存**。
 
-## Adding an action in YAML
+## 在 YAML 中添加动作
 
-In YAML, use `action` with the name of the action, and optionally `target` and `data`. To give the action a name, use `alias`. In the editor, you set the same name with **Menu** {% icon "mdi:dots-vertical" %} > **Rename**. For details, refer to [Renaming a trigger, condition, or action](/docs/automation/editor/#renaming-a-trigger-condition-or-action).
+在 YAML 中，使用 `action` 加上动作的名称，并可选地使用 `target` 和 `data`。要为动作命名，请使用 `alias`。在编辑器中，您可以通过**菜单** {% icon "mdi:dots-vertical" %} > **重命名**设置相同的名称。详情请参阅[重命名触发器、条件或动作](/docs/automation/editor/#renaming-a-trigger-condition-or-action)。
 
 {% example %}
 action: |
@@ -85,23 +85,23 @@ action: |
     brightness: 100
 {% endexample %}
 
-For details on `target` and `data`, refer to [Action targets](#action-targets) and [Action options](#action-options). For how actions fit in the list of steps of an automation or script, refer to [Writing steps in YAML](/docs/automation/building-blocks/#writing-steps-in-yaml).
+有关 `target` 和 `data` 的详情，请参阅[动作目标](#action-targets)和[动作选项](#action-options)。有关动作在自动化或脚本步骤列表中的位置，请参阅[在 YAML 中编写步骤](/docs/automation/building-blocks/#writing-steps-in-yaml)。
 
-In older YAML, you may find a shortcut to activate a {% term scene %}. It does the same as the [**Activate scene**](/actions/scene.turn_on/) action. When you open the step in the editor, the editor changes it to `action: scene.turn_on`.
+在较旧的 YAML 中，您可能会看到激活{% term scene %}（场景）的快捷方式。它与[**激活场景**](/actions/scene.turn_on/)动作的作用相同。当您在编辑器中打开该步骤时，编辑器会将其更改为 `action: scene.turn_on`。
 
 {% example %}
 action: |
   scene: scene.morning_living_room
 {% endexample %}
 
-## Action targets
+## 动作目标
 
-The target is what an action controls. Under **Targets**, you can select entities, devices, areas, floors, and labels, or a combination of these. When you select an area, a floor, or a label, the action controls the matching entities that support it. For example, if **Turn on light** targets an area, all lights in that area turn on. To learn which entities are part of a target, refer to [Automation targets](/docs/automation/targets/). To leave out some of them, for example, all lights in an area except one, refer to [Excluding targets](/docs/automation/targets/#excluding-targets).
+目标是动作所控制的对象。在**目标**下，您可以选择实体（entity）、设备、区域、楼层和标签，或它们的组合。当您选择一个区域、楼层或标签时，动作会控制其中支持该动作的匹配实体。例如，如果**打开灯**以某个区域为目标，该区域内的所有灯都会打开。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。要排除其中一些实体，例如某个区域中除一盏灯之外的所有灯，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。
 
-In YAML, enter what the action controls under `target`. The `target` contains at least one of the following: `entity_id`, `device_id`, `area_id`, `floor_id`, or `label_id`. Each of these can be a list. Use the IDs in lowercase, not the names. To leave out some entities, add an exclude block. For details and an example, refer to [Targets in YAML](/docs/automation/targets/#targets-in-yaml).
+在 YAML 中，在 `target` 下输入动作所控制的对象。`target` 至少包含以下之一：`entity_id`、`device_id`、`area_id`、`floor_id` 或 `label_id`。其中每一项都可以是一个列表。请使用小写的 ID，而不是名称。要排除某些实体，请添加一个 exclude 块。详情和示例请参阅[YAML 中的目标](/docs/automation/targets/#targets-in-yaml)。
 
 
-The following example uses one action to turn on the lights in the living room area, two light devices, and two light entities:
+以下示例使用一个动作打开客厅区域中的灯、两个灯设备以及两个灯实体：
 
 {% example %}
 action: |
@@ -116,17 +116,17 @@ action: |
       - light.landing
 {% endexample %}
 
-## Action options
+## 动作选项
 
-Most actions have options besides the target. For example, **Turn on light** has options for the brightness and the color. The options are shown below **Targets**.
+大多数动作除了目标之外还有选项。例如，**打开灯**有亮度和颜色选项。这些选项显示在**目标**下方。
 
-- Required options don't have a checkbox. You always fill them in.
-- The other options have a checkbox. To use one of these options, select its checkbox.
-- Some options only show up when the selected targets support them.
+- 必填选项没有复选框。您始终需要填写它们。
+- 其他选项带有复选框。要使用某个选项，请选中其复选框。
+- 某些选项只有在所选目标支持它们时才会显示。
 
-Each action has its own page with all its options, for example, [Turn on light](/actions/light.turn_on/).
+每个动作都有自己的页面，包含其所有选项，例如[打开灯](/actions/light.turn_on/)。
 
-In YAML, the options go under `data`:
+在 YAML 中，选项放在 `data` 下：
 
 {% example %}
 action: |
@@ -143,16 +143,16 @@ action: |
 
 <a id="use-templates-to-handle-response-data"></a>
 
-## Action response data
+## 动作响应数据
 
-Some actions return data that you can use in later steps of your automation or script. This data is called _action response data_. Actions return response data for information that is dynamic or large, and that doesn't fit well in an entity state. For example, response data can be the upcoming calendar events for the next week, or detailed driving directions.
+有些动作会返回数据，您可以在自动化或脚本的后续步骤中使用这些数据。这些数据称为_动作响应数据_。动作会为动态的或庞大的、不适合放在实体状态中的信息返回响应数据。例如，响应数据可以是接下来一周即将到来的日历事件，或详细的驾车路线。
 
-To use the response data, store it in a [variable](/building-blocks/variables/). You can choose any name for the variable.
+要使用响应数据，请将其存储在一个[变量](/building-blocks/variables/)中。您可以为变量选择任意名称。
 
-- In the editor, actions that return data show a **Response variable** field. If the field has a checkbox next to it, select the checkbox first. Then enter the name of the variable.
-- In YAML, use `response_variable`.
+- 在编辑器中，返回数据的动作会显示一个**响应变量**字段。如果该字段旁边有复选框，请先选中该复选框。然后输入变量的名称。
+- 在 YAML 中，使用 `response_variable`。
 
-The following example stores the calendar events of the next 24 hours in the variable `agenda`.
+以下示例将接下来 24 小时的日历事件存储在变量 `agenda` 中。
 
 {% example %}
 action: |
@@ -165,7 +165,7 @@ action: |
   response_variable: agenda
 {% endexample %}
 
-In a later step of the same automation or script, you can use the variable `agenda` in a template. The following example sends the events in a notification.
+在同一自动化或脚本的后续步骤中，您可以在模板中使用变量 `agenda`。以下示例在通知中发送这些事件。
 
 {% example %}
 action: |
@@ -181,40 +181,40 @@ action: |
       {% endfor %}
 {% endexample %}
 
-### Required and optional response data
+### 必需和可选的响应数据
 
-Actions handle response data in one of the following ways:
+动作处理响应数据的方式有以下几种：
 
-- Some actions always return data. For example, `calendar.get_events` returns the events of a calendar. For these actions, the response variable is required. If you leave it out, the action fails when it runs, and the automation or script stops.
-- Some actions can return data. For example, `conversation.process` can return the reply of the conversation agent. For these actions, the response variable is optional. If you set it, the data is stored in the variable. If you leave it out, the action still runs, but its data isn't stored.
-- Most actions don't return data. In the editor, they don't show a **Response variable** field. If you add `response_variable` to one of these actions in YAML, the action fails when it runs, and the automation or script stops.
+- 有些动作总是返回数据。例如，`calendar.get_events` 返回日历的事件。对于这些动作，响应变量是必需的。如果您省略它，动作在运行时会失败，自动化或脚本会停止。
+- 有些动作可以返回数据。例如，`conversation.process` 可以返回对话代理的回复。对于这些动作，响应变量是可选的。如果您设置了它，数据会存储在该变量中。如果您省略它，动作仍会运行，但其数据不会被存储。
+- 大多数动作不返回数据。在编辑器中，它们不显示**响应变量**字段。如果您在 YAML 中为这些动作之一添加 `response_variable`，动作在运行时会失败，自动化或脚本会停止。
 
-To find out whether an action returns data, add the action to an automation or script in its editor. If the action returns data, it shows a **Response variable** field. If the field has a checkbox next to it, the response variable is optional. If it has no checkbox, the response variable is required.
+要了解某个动作是否返回数据，请在其编辑器中将该动作添加到自动化或脚本中。如果该动作返回数据，它会显示一个**响应变量**字段。如果该字段旁边有复选框，则响应变量是可选的。如果没有复选框，则响应变量是必需的。
 
-To see the data that an action returns, perform the action in {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}. The data is shown under **Response**. For the steps, refer to [Performing an action](/docs/tools/dev-tools/#performing-an-action).
+要查看动作返回的数据，请在 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} 中执行该动作。数据显示在**响应**下方。有关步骤，请参阅[执行动作](/docs/tools/dev-tools/#performing-an-action)。
 
-### What the response data looks like
+### 响应数据的样子
 
-Response data is a set of keys, each with a value. Which keys it contains depends on the action:
+响应数据是一组键，每个键都有一个值。它包含哪些键取决于动作：
 
-- An action that targets entities, such as `calendar.get_events` or `weather.get_forecasts`, returns one entry for each entity. The key of each entry is the entity ID. This is why the earlier example uses `agenda['calendar.school']`. Use the entity ID even if the action targets only one entity.
-- Other actions return their own keys. To see them, perform the action in {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}. For the steps, refer to [Performing an action](/docs/tools/dev-tools/#performing-an-action).
+- 以实体为目标的动作，例如 `calendar.get_events` 或 `weather.get_forecasts`，会为每个实体返回一个条目。每个条目的键是实体 ID。这就是为什么前面的示例使用 `agenda['calendar.school']`。即使动作只以一个实体为目标，也要使用实体 ID。
+- 其他动作返回它们自己的键。要查看它们，请在 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} 中执行该动作。有关步骤，请参阅[执行动作](/docs/tools/dev-tools/#performing-an-action)。
 
-### Response data from scripts
+### 来自脚本的响应数据
 
-A script can also return response data. To return data, the script uses the [Stop](/building-blocks/stop/) building block with a response variable.
+脚本也可以返回响应数据。要返回数据，脚本使用带有响应变量的[停止](/building-blocks/stop/)构建模块。
 
-To use the data, run the script as an action, for example, `script.morning_report`. For scripts, the response variable is optional. If you start the script with `script.turn_on`, you don't get its data. This action starts the script and continues right away, without waiting for it to finish.
+要使用这些数据，请将脚本作为动作运行，例如 `script.morning_report`。对于脚本，响应变量是可选的。如果您使用 `script.turn_on` 启动脚本，您将无法获得其数据。该动作会启动脚本并立即继续，而不会等待它完成。
 
-Some integrations that run your own commands can also return data, such as [RESTful Command](/integrations/rest_command/), [Shell Command](/integrations/shell_command/), and [Python Scripts](/integrations/python_script/). For these actions, the response variable is optional, too.
+一些运行您自己的命令的集成也可以返回数据，例如 [RESTful Command](/integrations/rest_command/)、[Shell Command](/integrations/shell_command/) 和 [Python Scripts](/integrations/python_script/)。对于这些动作，响应变量同样是可选的。
 
-## Templates in actions
+## 动作中的模板
 
-With [templating], an action can decide what to do when it runs. In text fields, such as the message of a notification, you can enter a template directly. For other templates, such as for the action itself, its targets, or all its options at once, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML** on the action.
+通过[模板](templating)，动作可以在运行时决定要做什么。在文本字段（例如通知的消息）中，您可以直接输入模板。对于其他模板，例如针对动作本身、其目标或其所有选项的模板，请在动作上选择**菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**。
 
-### Choosing the action with a template
+### 使用模板选择动作
 
-A template can choose which action to perform. For example, the following action turns a switch on or off based on the temperature.
+模板可以选择要执行哪个动作。例如，以下动作根据温度打开或关闭一个开关。
 
 {% example %}
 action: |
@@ -228,9 +228,9 @@ action: |
     entity_id: switch.ac
 {% endexample %}
 
-### Setting targets and options with a template
+### 使用模板设置目标和选项
 
-Templates can also set the target and the options that you pass to the action.
+模板还可以设置您传递给动作的目标和选项。
 
 {% example %}
 action: |
@@ -246,7 +246,7 @@ action: |
     temperature: "{{ 18 if now().hour >= 22 else 21 }}"
 {% endexample %}
 
-A template can also return all options at once, as a dictionary. Use this when different situations need different options, not just different values.
+模板还可以以字典的形式一次性返回所有选项。当不同的情况需要不同的选项而不仅仅是不同的值时，请使用此方法。
 
 {% example %}
 action: |
@@ -267,12 +267,12 @@ action: |
 
 <a id="running-the-actions-directly"></a>
 
-## Testing an action
+## 测试动作
 
-To check what an action does, run it on its own, without waiting for a trigger and without running the entire automation or script. The action is performed right away. For example, a light turns on, or a notification is sent.
+要检查某个动作的作用，可以单独运行它，而无需等待触发器，也无需运行整个自动化或脚本。动作会立即执行。例如，灯会打开，或者通知会被发送。
 
-- To run an action that you already added, select **Menu** {% icon "mdi:dots-vertical" %} > **Run action** on the action. For the steps and results, refer to [Testing an action](/docs/automation/testing/#testing-an-action).
-- To run all the actions of an automation at once, refer to [Testing all the actions](/docs/automation/testing/#testing-all-the-actions).
-- To try an action before you add it, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}. For the steps, refer to [Actions tab](/docs/tools/dev-tools/#actions-tab).
+- 要运行已添加的动作，请在该动作上选择**菜单** {% icon "mdi:dots-vertical" %} > **运行动作**。有关步骤和结果，请参阅[测试动作](/docs/automation/testing/#testing-an-action)。
+- 要一次性运行自动化的所有动作，请参阅[测试所有动作](/docs/automation/testing/#testing-all-the-actions)。
+- 要在添加动作之前试用它，请前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %}。有关步骤，请参阅[动作选项卡](/docs/tools/dev-tools/#actions-tab)。
 
 [templating]: /docs/templating/

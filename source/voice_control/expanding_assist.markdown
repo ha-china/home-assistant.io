@@ -1,25 +1,25 @@
 ---
-title: Expanding Assist
+title: 扩展 Assist
 related:
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 的最佳实践
   - docs: /voice_control/custom_sentences/
-    title: Custom sentences with Assist
+    title: 使用 Assist 的自定义句子
   - url: https://www.nabucasa.com/config/
     title: Home Assistant Link
   - url: https://support.nabucasa.com/hc/categories/24451727188125
     title: Voice Preview Edition
 ---
 
-Once you have completed the steps in the [Best practices](/voice_control/best_practices/), you have your bases covered and are ready to use Assist. This section provides some ideas on how to expand your setup for additional use cases.
+完成[最佳实践](/voice_control/best_practices/)中的步骤后，您已经打好了基础，可以开始使用 Assist 了。本节提供了一些思路，帮助您扩展设置以支持更多使用场景。
 
-## Prerequisites
+## 前提条件
 
-Assist [up and running](/voice_control/) in any of the available devices and configured as per the [best practices](/voice_control/best_practices/).
+Assist 已在任意可用设备上[正常运行](/voice_control/)，并已按照[最佳实践](/voice_control/best_practices/)完成配置。
 
-## Some ideas to expand your Assist setup
+## 扩展 Assist 设置的一些思路
 
-1. Add custom sentences or modify existing ones. Learn how in this [custom sentences tutorial](/voice_control/custom_sentences/).
-2. [Create a personality](/voice_control/assist_create_open_ai_personality/) for Assist using AI
-3. Customize your [own wake words ](/voice_control/create_wake_word/) for Assist - only available if you have your own hardware setup like [ESP32-S3 BOX](/voice_control/s3_box_voice_assistant/) or [ATOM Echo](/voice_control/thirteen-usd-voice-remote/).
-4. If you want to build something really customized, you can [make your own Assist device](/voice_control/make_your_own/).
+1. 添加自定义句子或修改现有句子。请参阅此[自定义句子教程](/voice_control/custom_sentences/)了解具体方法。
+2. 使用 AI 为 Assist [创建个性](/voice_control/assist_create_open_ai_personality/)
+3. 为 Assist 自定义您[自己的唤醒词](/voice_control/create_wake_word/) - 仅在您拥有自己的硬件设备（如 [ESP32-S3 BOX](/voice_control/s3_box_voice_assistant/) 或 [ATOM Echo](/voice_control/thirteen-usd-voice-remote/)）时可用。
+4. 如果您想构建真正定制化的东西，可以[制作自己的 Assist 设备](/voice_control/make_your_own/)。

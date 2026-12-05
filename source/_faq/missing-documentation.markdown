@@ -1,13 +1,13 @@
 ---
-title: "The documentation is missing or out of date"
-description: "Good documentation matters to us. We are actively investing in making it more approachable, complete, and helpful for every type of user, but the documentation is large and improving it takes time."
+title: "文档缺失或过时"
+description: "好的文档对我们来说非常重要。我们正在积极投入，让文档对每一类用户都更易读、更完整、更有帮助，但文档体量庞大，改进需要时间。"
 ha_category: Documentation
 ---
 
-Good documentation matters to us. Home Assistant has well over a thousand {% term integrations %}, ships a new release every month, and is used by people with very different backgrounds. We are actively investing in making the documentation more approachable, more complete, and more useful for everyone, from someone setting up their very first smart home to a long-time enthusiast.
+好的文档对我们来说非常重要。Home Assistant 拥有超过一千个 {% term integrations %}，每月发布一个新版本，用户背景也各不相同。我们正在积极投入，让文档对每个人都更易读、更完整、更有用——无论是刚刚搭建第一个智能家居的新手，还是资深爱好者。
 
-That said, the documentation is huge, and rewriting and modernizing all of it is not something that can be done in a day or two. You may still come across pages that are out of date, incomplete, or written more for developers than for end users. We are working through them.
+话虽如此，文档体量非常庞大，要在短时间内重写并现代化所有内容是不现实的。你可能仍会遇到过时、不完整，或者更偏向开发者而非最终用户的页面。我们正在逐步改进它们。
 
-If you spot something that is wrong or unclear, please tell us. Most documentation pages have a **Provide feedback** button at the bottom. Selecting it lets you describe what is missing or wrong, and the page address and Home Assistant version are filled in for you. Even short notes help us a lot, because we cannot fix what we do not know about.
+如果你发现错误或不清楚的地方，请告诉我们。大多数文档页面底部都有一个 **Provide feedback**（提供反馈）按钮。点击它可以描述缺失或错误的内容，页面地址和 Home Assistant 版本会自动填好。即使是简短的说明也对我们帮助很大，因为我们无法修复自己不知道的问题。
 
-If you would like to go a step further and propose the actual change yourself, every page also has an **Edit** link at the bottom that opens the source of that page directly on GitHub, so you can suggest a fix as a pull request. A step-by-step guide is available on the [Home Assistant community forum](https://community.home-assistant.io/t/9573).
+如果你想更进一步，亲自提出具体的修改，每个页面底部还有一个 **Edit**（编辑）链接，可以直接在 GitHub 上打开该页面的源文件，从而通过 pull request 建议修改。你可以在 [Home Assistant 社区论坛](https://community.home-assistant.io/t/9573)找到分步指南。

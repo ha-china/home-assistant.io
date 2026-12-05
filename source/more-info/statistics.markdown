@@ -1,16 +1,16 @@
 ---
-title: "Expected data source not listed"
-description: "More information on if your expected data source is not listed."
+title: "未列出预期的数据源"
+description: "关于预期的数据源未列出时的更多信息。"
 ---
 
-You're configuring a statistic but you couldn't find your source in the dropdown?
+您正在配置统计（statistics），但在下拉菜单中找不到您的数据源？
 
-Home Assistant only keeps statistics for some sensors. To learn which sensors have statistics, refer to [Long-term statistics](/docs/configuration/long-term-statistics/).
+Home Assistant 仅为部分传感器保留统计数据。要了解哪些传感器具有统计数据，请参阅[长期统计](/docs/configuration/long-term-statistics/)。
 
-Check that it hasn't been excluded in the [Recorder](/integrations/recorder/) configuration.
+请检查它是否在 [Recorder](/integrations/recorder/) 配置中被排除了。
 
-Make sure the entity uses the same unit as the already selected sensors for that statistics graph. Because the graph uses a single Y axis, you cannot mix units (for example, °C and %, or kW and W) in the same graph.
+请确保该实体（entity）使用的单位与该统计图表中已选传感器使用的单位相同。由于图表使用单一 Y 轴，因此不能在同一图表中混用单位（例如 °C 和 %，或 kW 和 W）。
 
-Otherwise, It's caused by a bug in the integration providing the entity. Integrations need to configure their entities correctly so Home Assistant knows that we need to track statistics for it and how.
+否则，这是由提供该实体的集成（integration）中的缺陷导致的。集成需要正确配置其实体，以便 Home Assistant 知道需要为它跟踪统计数据以及如何跟踪。
 
-Open an issue with the author of the integration and link them to https://contributors.home-assistant.io/core/entities/sensor/#long-term-statistics.
+请向该集成的作者提交 issue，并将链接 https://contributors.home-assistant.io/core/entities/sensor/#long-term-statistics 提供给他们。

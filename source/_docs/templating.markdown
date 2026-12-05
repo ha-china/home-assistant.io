@@ -1,13 +1,13 @@
 ---
-title: "Templating"
-description: "Learn how to use templates to make Home Assistant adapt to your needs."
+title: "模板"
+description: "了解如何使用模板让 Home Assistant 适应你的需求。"
 ---
 
-Templates are short snippets of code you can use wherever Home Assistant needs to figure something out for you. Instead of typing a fixed message or value, you write a small instruction that reads your data and produces the right result.
+模板是一小段代码，你可以在 Home Assistant 需要为你推断某些事情的任何地方使用它。与其输入固定的消息或值，不如编写一条小指令，它会读取你的数据并生成正确的结果。
 
-For example, instead of a notification that always says "Someone is home", a template can say "Frenck is home" or "Nobody is home, they're at the gym" depending on what's actually happening.
+例如，与其使用一条总是显示“有人在家”的通知，模板可以根据实际情况显示“Frenck 在家”或“没人在家，他们去健身房了”。
 
-## Quick example
+## 快速示例
 
 {% example %}
 action: |
@@ -24,39 +24,39 @@ action: |
 output: "Frenck is at gym."
 {% endexample %}
 
-The text between `{%`, `%}` and `{{`, `}}` is the template. When the action runs, Home Assistant replaces it with the right message.
+`{%`、`%}` 之间以及 `{{`、`}}` 之间的文本就是模板。当动作运行时，Home Assistant 会将其替换为正确的消息。
 
-## Learning guide
+## 学习指南
 
-Start here if you are new to templating in Home Assistant. The pages below walk you through the concepts step by step.
-
-<div class="grid">
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/introduction/"><h3 class="no_toc">{% icon "mdi:rocket-launch" %} Introduction</h3><p>What templates are and why you would use them.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/where-to-use/"><h3 class="no_toc">{% icon "mdi:map-marker-radius" %} Where to use templates</h3><p>The places in Home Assistant where templates show up.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/syntax/"><h3 class="no_toc">{% icon "mdi:code-braces" %} Template syntax</h3><p>The building blocks of every template, explained in plain language.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/loops-and-conditions/"><h3 class="no_toc">{% icon "mdi:sync" %} Loops and conditions</h3><p>Making decisions and repeating work with <code>if</code>, <code>for</code>, and friends.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/yaml/"><h3 class="no_toc">{% icon "mdi:file-code-outline" %} Templates in YAML</h3><p>Quoting, multi-line strings, and other YAML gotchas.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/states/"><h3 class="no_toc">{% icon "mdi:toggle-switch" %} Working with states</h3><p>Reading states, attributes, and entity information.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/types/"><h3 class="no_toc">{% icon "mdi:swap-horizontal" %} Types and conversion</h3><p>Understand data types and how to convert between them.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/dates-and-times/"><h3 class="no_toc">{% icon "mdi:clock-outline" %} Dates and times</h3><p>Format, compare, and calculate with dates and times.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/python-methods/"><h3 class="no_toc">{% icon "mdi:language-python" %} Python methods</h3><p>Cheat sheet of Python methods available in templates.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/patterns/"><h3 class="no_toc">{% icon "mdi:book-open-page-variant" %} Common patterns</h3><p>Recipes for the things you actually want to do.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/debugging/"><h3 class="no_toc">{% icon "mdi:bug-outline" %} Debugging templates</h3><p>Fixing mistakes with the template editor.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/errors/"><h3 class="no_toc">{% icon "mdi:alert-circle-outline" %} Troubleshooting template errors</h3><p>What each error means and how to fix it.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/custom-templates/"><h3 class="no_toc">{% icon "mdi:puzzle-outline" %} Custom templates and macros</h3><p>Share templates across your configuration.</p></a></div></div>
-</div>
-
-## Tutorials
-
-Two step-by-step walkthroughs that show templating in practice.
+如果你是 Home Assistant 模板的新手，请从这里开始。以下页面将逐步引导你了解相关概念。
 
 <div class="grid">
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/tutorial-battery-alerts/"><h3 class="no_toc">{% icon "mdi:battery-alert" %} Notify me about low batteries</h3><p>Build a daily notification that lists devices with low batteries.</p></a></div></div>
-  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/tutorial-average-temperature/"><h3 class="no_toc">{% icon "mdi:thermometer" %} Average home temperature</h3><p>Create a template sensor that averages all your temperature sensors.</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/introduction/"><h3 class="no_toc">{% icon "mdi:rocket-launch" %} 简介</h3><p>什么是模板，以及为什么要使用模板。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/where-to-use/"><h3 class="no_toc">{% icon "mdi:map-marker-radius" %} 在哪里使用模板</h3><p>Home Assistant 中会用到模板的地方。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/syntax/"><h3 class="no_toc">{% icon "mdi:code-braces" %} 模板语法</h3><p>用通俗易懂的语言解释每个模板的构建模块。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/loops-and-conditions/"><h3 class="no_toc">{% icon "mdi:sync" %} 循环和条件</h3><p>使用 <code>if</code>、<code>for</code> 等进行决策和重复工作。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/yaml/"><h3 class="no_toc">{% icon "mdi:file-code-outline" %} YAML 中的模板</h3><p>引号、多行字符串以及其他 YAML 的注意事项。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/states/"><h3 class="no_toc">{% icon "mdi:toggle-switch" %} 使用状态</h3><p>读取状态、属性和实体信息。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/types/"><h3 class="no_toc">{% icon "mdi:swap-horizontal" %} 类型和转换</h3><p>理解数据类型以及如何在它们之间进行转换。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/dates-and-times/"><h3 class="no_toc">{% icon "mdi:clock-outline" %} 日期和时间</h3><p>对日期和时间进行格式化、比较和计算。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/python-methods/"><h3 class="no_toc">{% icon "mdi:language-python" %} Python 方法</h3><p>模板中可用的 Python 方法速查表。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/patterns/"><h3 class="no_toc">{% icon "mdi:book-open-page-variant" %} 常见模式</h3><p>针对你实际想做的事情的实用方案。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/debugging/"><h3 class="no_toc">{% icon "mdi:bug-outline" %} 调试模板</h3><p>使用模板编辑器修复错误。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/errors/"><h3 class="no_toc">{% icon "mdi:alert-circle-outline" %} 模板错误排查</h3><p>每个错误的含义以及如何修复。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/custom-templates/"><h3 class="no_toc">{% icon "mdi:puzzle-outline" %} 自定义模板和宏</h3><p>在整个配置中共享模板。</p></a></div></div>
 </div>
 
-## Reference
+## 教程
 
-Home Assistant provides hundreds of template functions, filters, and tests for working with your data. Each one has its own page with explanations and examples.
+两个分步教程，展示模板的实际应用。
 
-- [Template functions reference](/template-functions/). Browse all functions, filters, and tests by category.
+<div class="grid">
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/tutorial-battery-alerts/"><h3 class="no_toc">{% icon "mdi:battery-alert" %} 低电量提醒</h3><p>构建一个每日通知，列出电量较低的设备。</p></a></div></div>
+  <div class="grid__item six-twelfths lap-one-whole palm-one-whole"><div class="card"><a href="/docs/templating/tutorial-average-temperature/"><h3 class="no_toc">{% icon "mdi:thermometer" %} 家中平均温度</h3><p>创建一个模板传感器，计算所有温度传感器的平均值。</p></a></div></div>
+</div>
+
+## 参考
+
+Home Assistant 提供了数百个用于处理数据的模板函数、过滤器和测试。每个都有独立的页面，包含说明和示例。
+
+- [模板函数参考](/template-functions/)。按类别浏览所有函数、过滤器和测试。

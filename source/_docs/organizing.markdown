@@ -1,72 +1,72 @@
 ---
-title: "Grouping your assets"
-description: "Grouping your assets makes it easier to find them and allows you to target groups in automations."
+title: "资产分组"
+description: "对资产进行分组可以更轻松地找到它们，并允许您在自动化中针对组进行操作。"
 related:
   - docs: /docs/organizing/areas/
-    title: Areas
+    title: 区域
   - docs: /docs/organizing/floors/
-    title: Floors
+    title: 楼层
   - docs: /docs/organizing/labels/
-    title: Labels
+    title: 标签
   - docs: /docs/organizing/categories/
-    title: Categories
+    title: 类别
   - docs: /integrations/group/
-    title: Group integration
+    title: Group 集成
 ---
 
-Once you have more devices, you may want to target entire groups of devices in automations. It also becomes more challenging to find items in lists.
+当您拥有更多设备后，您可能希望在自动化中针对整组设备进行操作。同时，在列表中查找项目也变得更具挑战性。
 
-There are a few tools to group your assets: [Areas](#area), [floors](#floor), [labels](#labels), [categories](#category) and [group integration](#group-integration).
+有几种工具可以对您的资产进行分组：[区域](#area)、[楼层](#floor)、[标签](#labels)、[类别](#category)和 [group 集成](#group-integration)。
 
-| Taxonomy          | Automation target                | Entity can have multiple         |
+| 分类              | 自动化目标                        | 实体可以有多个                    |
 | ----------------- | -------------------------------- | -------------------------------- |
-| Area              | {% icon "openmoji:check-mark" %} | {% icon "openmoji:cross-mark" %} |
-| Floor             | {% icon "openmoji:check-mark" %} | {% icon "openmoji:cross-mark" %} |
-| Label             | {% icon "openmoji:check-mark" %} | {% icon "openmoji:check-mark" %} |
-| Category          | {% icon "openmoji:cross-mark" %} | {% icon "openmoji:cross-mark" %} |
-| Group integration | {% icon "openmoji:check-mark" %} | {% icon "openmoji:check-mark" %} |
+| 区域              | {% icon "openmoji:check-mark" %} | {% icon "openmoji:cross-mark" %} |
+| 楼层              | {% icon "openmoji:check-mark" %} | {% icon "openmoji:cross-mark" %} |
+| 标签              | {% icon "openmoji:check-mark" %} | {% icon "openmoji:check-mark" %} |
+| 类别              | {% icon "openmoji:cross-mark" %} | {% icon "openmoji:cross-mark" %} |
+| Group 集成        | {% icon "openmoji:check-mark" %} | {% icon "openmoji:check-mark" %} |
 
-For example, a smart plug with energy monitoring is a single device, but it has multiple entities of different types: a switch entity and a sensor entity. Each of those entities can only belong to one area and one floor, but they can each have multiple labels and be a member of multiple groups.
+例如，一个带能耗监测的智能插座是单个设备，但它具有多个不同类型的实体：一个开关实体和一个传感器实体。这些实体中的每一个只能属于一个区域和一个楼层，但它们各自可以有多个标签，并且可以是多个组的成员。
 
-When you assign a device to an area, all its entities inherit that area. You can override this for individual entities. For example, you could keep the sensor entities of the smart plug in the living room, but assign the switch entity to the kitchen.
+当您将设备分配给某个区域时，它的所有实体都会继承该区域。您可以为单个实体覆盖此设置。例如，您可以将智能插座的传感器实体保留在客厅，而将开关实体分配给厨房。
 
-## Area
+## 区域
 
-- Groups {% term devices %} and {% term entities %}.
-- Can be assigned to one floor.
-- Reflects a physical area (or room) in your home.
-- Can be used in automations: Allows targeting an entire group of devices with an action. For example, turning off all the lights in the living room.
+- 对{% term 设备 %}和{% term 实体 %}进行分组。
+- 可以分配给一个楼层。
+- 反映您家中的一个物理区域（或房间）。
+- 可以在自动化中使用：允许通过一个动作针对整组设备。例如，关闭客厅的所有灯。
 
-- Areas can also be used to automatically generate cards, such as the [Area card](/dashboards/area/).
+- 区域还可用于自动生成卡片，例如[区域卡片](/dashboards/area/)。
 
-## Floor
+## 楼层
 
-- Groups areas.
-- {% term Devices %} and {% term entities %} cannot be assigned to floors, but to areas only.
-- Can have multiple areas.
-- Can be used in automations and scripts as a target for actions. For example, to turn off all the lights on the downstairs floor when you go to bed.
+- 对区域进行分组。
+- {% term 设备 %}和{% term 实体 %}不能分配给楼层，只能分配给区域。
+- 可以包含多个区域。
+- 可以在自动化和脚本中作为动作的目标使用。例如，当您上床睡觉时，关闭楼下楼层的所有灯。
 
 <img class="no-shadow" src='/images/organizing/floors.png' alt='Screenshots showing areas settings page, which now also shows the areas grouped by floor.'>
 
-## Labels
+## 标签
 
-- Can be assigned to areas, devices, entities, automations, scenes, scripts, and helpers.
-- Can be used in automations and scripts as a target for actions.
-- Labels can also be used to filter data in tables. For example, you can filter the list of devices to show only devices with the label `heavy energy usage` or turn these devices off when there is not a lot of solar energy available.
+- 可以分配给区域、设备、实体、自动化、场景、脚本和辅助元素。
+- 可以在自动化和脚本中作为动作的目标使用。
+- 标签还可用于筛选表格中的数据。例如，您可以筛选设备列表，仅显示带有 `heavy energy usage` 标签的设备，或者在没有太多太阳能可用时关闭这些设备。
 
 <img class="no-shadow" src='/images/organizing/labels.png' alt='Screenshots showing the new labels assigned to automations.'>
 
-## Category
+## 类别
 
-- Groups items in a table.
-- Categories are unique for each table. The automations page can have different categories than the scene, scripts, or helpers settings page.
+- 对表格中的项目进行分组。
+- 类别对于每个表格是唯一的。自动化页面可以拥有与场景、脚本或辅助元素设置页面不同的类别。
 
 <img class="no-shadow" src='/images/organizing/categories.png' alt='Screenshots the new categories. Automations are grouped into their categories, making it easier to get an overview or to filter them.'>
 
-## Group Integration
+## Group 集成
 
-- Designed to combine multiple entities into one entity representing the group.
-- The combined entity can also have an area and labels.
-- An entity can be a member of multiple groups.
-- Can be used in automations and scripts as a target for actions.
-- Does not assist with organizing entities in the UI like the other methods above. For example, you cannot use group integration to sort or filter other entities.
+- 旨在将多个实体组合成一个代表该组的实体。
+- 组合后的实体也可以拥有区域和标签。
+- 一个实体可以是多个组的成员。
+- 可以在自动化和脚本中作为动作的目标使用。
+- 不像上述其他方法那样协助在 UI 中组织实体。例如，您不能使用 group 集成来排序或筛选其他实体。

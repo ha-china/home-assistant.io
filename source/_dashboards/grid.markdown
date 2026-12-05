@@ -1,29 +1,29 @@
 ---
 type: card
-title: "Grid card"
+title: "网格卡片"
 sidebar_label: Grid
-description: "The grid card allows you to show multiple cards in a grid."
+description: "网格卡片允许你在网格中显示多个卡片。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The grid card allows you to show multiple cards in a grid. It will first fill the columns, automatically adding new rows as needed.
+网格卡片允许你在网格中显示多个卡片。它会先填满各列，并按需自动添加新行。
 
 <p class='img'>
   <img src='/images/dashboards/grid.png' alt='Screenshot of the grid card'>
-  Screenshot of the grid card.
+  网格卡片的屏幕截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项均可通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当你使用 YAML 模式，或只是更倾向于在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -32,27 +32,27 @@ type:
   type: string
 title:
   required: false
-  description: Title of grid.
+  description: 网格的标题。
   type: string
 square:
   required: false
-  description: Should the cards be shown square.
+  description: 是否将卡片显示为正方形。
   type: boolean
   default: true
 columns:
   required: false
-  description: Number of columns in the grid.
+  description: 网格中的列数。
   type: integer
   default: 3
 cards:
   required: true
-  description: List of cards.
+  description: 卡片列表。
   type: list
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: grid
@@ -65,7 +65,7 @@ cards:
       - binary_sensor.movement_backyard
 ```
 
-Defining columns and disabling the square option:
+定义列数并禁用正方形选项：
 
 ```yaml
 type: grid

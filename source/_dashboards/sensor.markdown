@@ -1,31 +1,31 @@
 ---
 type: card
-title: "Sensor card"
-sidebar_label: Sensor
-description: "The sensor card gives you a quick overview of a sensor's state with an optional graph to visualize change over time."
+title: "传感器卡片"
+sidebar_label: 传感器
+description: "传感器卡片可让你快速概览传感器的状态，并可通过可选图表将以时间变化可视化。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The sensor card gives you a quick overview of a sensor's state with an optional graph to visualize change over time.
+传感器卡片可让你快速概览传感器的状态，并可通过可选图表将以时间变化可视化。
 
 <p class='img'>
-  <img src='/images/dashboards/sensor.png' alt='Screenshot of the sensor card'>
-  Screenshot of the sensor card.
+  <img src='/images/dashboards/sensor.png' alt='传感器卡片的屏幕截图'>
+  传感器卡片的屏幕截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项均可通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当你使用 YAML 模式，或只是更倾向于在 UI 的代码编辑器中使用 YAML 时，可使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -34,67 +34,67 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of `sensor` domain.
+  description: `sensor` 域的实体 ID。
   type: string
 icon:
   required: false
-  description: The card icon.
+  description: 卡片图标。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 color: 
   required: false 
-  description: Color of the icon and graph when the entity is active. Can be a theme color name (such as `primary`, `red`, or `teal`) or any CSS color code.
+  description: 实体处于活动状态时图标和图表颜色。可以是主题颜色名称（例如 `primary`、`red` 或 `teal`），也可以是任意 CSS 颜色代码。
   type: string 
   default: state
 graph:
   required: false
-  description: Type of graph (`none` or `line`).
+  description: 图表类型（`none` 或 `line`）。
   type: string
 unit:
   required: false
-  description: The unit of measurement.
+  description: 计量单位。
   type: string
 detail:
   required: false
-  description: Detail of the graph `1` or `2` (`1` = one point/hour, `2` = six points/hour).
+  description: 图表细节 `1` 或 `2`（`1` = 每小时一个点，`2` = 每小时六个点）。
   type: integer
   default: 1
 hours_to_show:
   required: false
-  description: Hours to show in graph. Minimum is 1 hour. Big values can result in delayed rendering, especially if the selected entities have a lot of state changes.
+  description: 图表中显示的小时数。最小为 1 小时。数值较大会导致渲染延迟，尤其是所选实体的状态变化较多时。
   type: integer
   default: 24
 limits:
   required: false
-  description: Limits of the graph Y-axis.
+  description: 图表 Y 轴的限值。
   type: map
   keys:
     min:
-      description: Minimum value of the graph Y-axis.
+      description: 图表 Y 轴的最小值。
       type: float
       required: false
-      default: The minimum sample among the displayed values.
+      default: 所显示值中的最小样本。
     max:
-      description: Maximum value of the graph Y-axis.
+      description: 图表 Y 轴的最大值。
       type: float
       required: false
-      default: The maximum sample among the displayed values.
+      default: 所显示值中的最大样本。
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的详细信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 
 {% note %}
-The `hours_to_show` option controls the time range of historical data shown in the graph. The amount of history available depends on the Recorder's `purge_keep_days` setting. By default, the Recorder purges data older than 10 days. See the [Recorder integration documentation](/integrations/recorder/#purge_keep_days) for more information.
+`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用历史数据的数量取决于 Recorder 的 `purge_keep_days` 设置。默认情况下，Recorder 会清除超过 10 天的数据。有关详细信息，请参阅 [Recorder 集成文档](/integrations/recorder/#purge_keep_days)。
 {% endnote %}
 
-### Examples
+### 示例
 
-Basic sensor card:
+基本传感器卡片：
 
 ```yaml
 type: sensor
@@ -102,7 +102,7 @@ entity: sensor.illumination
 name: Illumination
 ```
 
-Sensor card with historical data graph:
+带历史数据图表的传感器卡片：
 
 ```yaml
 type: sensor

@@ -1,64 +1,64 @@
 ---
-title: "Entity and card naming"
-description: "Learn how default entity names are built and how to customize how names are displayed on dashboard cards and badges."
+title: "实体和卡片命名"
+description: "了解默认实体名称是如何构建的，以及如何自定义名称在仪表盘卡片和徽章上的显示方式。"
 related:
   - docs: /docs/configuration/customizing-entities/
-    title: Customizing entities
+    title: 自定义实体
   - docs: /dashboards/tile/
-    title: Tile card
+    title: 磁贴卡片
   - docs: /dashboards/button/
-    title: Button card
+    title: 按钮卡片
   - docs: /dashboards/entities/
-    title: Entities card
+    title: 实体卡片
 ---
 
-Home Assistant builds each entity's default display name from its entity, device, and parent device names, and all dashboard cards and badges that use an entity support flexible name configuration. This allows you to display custom text, show contextual information such as area or device names, or show only the entity name.
+Home Assistant 会根据实体的实体名称、设备名称和父设备名称来构建每个实体的默认显示名称，并且所有使用实体的仪表盘卡片和徽章都支持灵活的名称配置。这使您可以显示自定义文本、显示诸如区域或设备名称等上下文信息，或者仅显示实体名称。
 
-The name configuration helps you avoid redundant information (like repeating device names on every card) and create more contextual, easier-to-understand dashboards.
+名称配置可以帮助您避免冗余信息（例如在每张卡片上重复设备名称），并创建更具上下文、更易于理解的仪表盘。
 
-## Default name
+## 默认名称
 
-If you don't set a name on a card or badge, it shows the default name of the entity.
-The default name is built from these parts, in this order:
+如果您没有在卡片或徽章上设置名称，它将显示实体的默认名称。
+默认名称按以下顺序由这些部分组成：
 
-1. The name of the parent device, if the entity belongs to a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices)
-2. The name of the device
-3. The name of the entity
+1. 父设备的名称（如果该实体属于[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)）
+2. 设备的名称
+3. 实体的名称
 
-For example, a `Power` entity of a smart plug device called `Coffee machine` is shown as `Coffee machine Power`.
-If the entity represents the main function of its device and you [turned on the attribute](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) **Main entity of the device**, it has the device name and is shown as `Coffee machine`.
+例如，一个名为 `Coffee machine` 的智能插座的 `Power` 实体会显示为 `Coffee machine Power`。
+如果该实体代表其设备的主要功能，并且您[开启了属性](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity) **Main entity of the device**（设备的主要实体），则它将使用设备名称，并显示为 `Coffee machine`。
 
-Some parts are left out when they would not help to identify the entity:
+当某些部分对识别实体没有帮助时，它们会被省略：
 
-- An entity without a device is shown by its own name.
-- Area and floor names are not added to the default name. To show them, use the name configuration described below.
-- If you assign the entity to an area directly, instead of letting it use the area of its device, the device name is left out.
-  For example, the `Outdoor temperature` sensor of a device called `Heating controller` is shown as `Heating controller Outdoor temperature`.
-  If you assign the sensor to your outdoor area, it's shown as `Outdoor temperature`. 
-- If the entity belongs to a child device that has its own area assigned, the parent device name is left out. For example, the main entity of a socket (child device) called `Lamp` on a power strip (parent device) called `Power strip` is shown as `Lamp` instead of `Power strip Lamp`.
+- 没有设备的实体将以其自身名称显示。
+- 区域和楼层名称不会添加到默认名称中。要显示它们，请使用下文所述的名称配置。
+- 如果您将实体直接分配给某个区域，而不是让它使用其设备的区域，则设备名称会被省略。
+  例如，一个名为 `Heating controller` 的设备的 `Outdoor temperature` 传感器会显示为 `Heating controller Outdoor temperature`。
+  如果您将该传感器分配给您的室外区域，它将显示为 `Outdoor temperature`。
+- 如果实体属于已分配了自己区域的子设备，则父设备名称会被省略。例如，一个名为 `Power strip` 的插线板（父设备）上名为 `Lamp` 的插座（子设备）的主要实体将显示为 `Lamp`，而不是 `Power strip Lamp`。
 
-To change the default name everywhere in Home Assistant, rename the entity or its device.
-To change the name only on one card or badge, set the name in the card or badge as described below.
+要在整个 Home Assistant 中更改默认名称，请重命名该实体或其设备。
+要仅在一张卡片或徽章上更改名称，请按下文所述在卡片或徽章中设置名称。
 
-## Changing the name in the dashboard editor
+## 在仪表盘编辑器中更改名称
 
-1. In the top-right corner of your dashboard, select **Edit dashboard** ({% icon "mdi:pencil" %}), then select {% icon "mdi:pencil" %} on the card or badge you want to change.
-2. If the editor has a **Content** section, expand it.
-3. In the **Name** field, choose how to build the name:
-   - To combine parts of the name, select **Composed**.
-     - To add a part, select **Add**, then select **Entity**, **Device**, **Parent device**, **Area**, or **Floor**.
-       To add your own text, enter it in the search field and select it.
-     - To change the order, drag the parts.
-     - To remove a part, select its {% icon "mdi:close" %} button.
-   - To enter your own name, select **Custom** and enter the name.
-4. To go back to the default name, select **Restore default name** ({% icon "mdi:restore" %}).
-5. Select **Save**.
+1. 在仪表盘的右上角，选择 **Edit dashboard**（编辑仪表盘）({% icon "mdi:pencil" %})，然后在要更改的卡片或徽章上选择 {% icon "mdi:pencil" %}。
+2. 如果编辑器有 **Content**（内容）部分，请将其展开。
+3. 在 **Name**（名称）字段中，选择构建名称的方式：
+   - 要组合名称的各个部分，请选择 **Composed**（组合）。
+     - 要添加一个部分，请选择 **Add**（添加），然后选择 **Entity**（实体）、**Device**（设备）、**Parent device**（父设备）、**Area**（区域）或 **Floor**（楼层）。
+       要添加您自己的文本，请在搜索框中输入并选择它。
+     - 要更改顺序，请拖动各个部分。
+     - 要移除一个部分，请选择其 {% icon "mdi:close" %} 按钮。
+   - 要输入您自己的名称，请选择 **Custom**（自定义）并输入名称。
+4. 要恢复为默认名称，请选择 **Restore default name**（恢复默认名称）({% icon "mdi:restore" %})。
+5. 选择 **Save**（保存）。
 
-You can also set the name in YAML, as described in the following sections.
+您也可以按照以下章节所述在 YAML 中设置名称。
 
-## Simple string name
+## 简单字符串名称
 
-The simplest way to set a custom name is to use a string to override the entity's display name.
+设置自定义名称的最简单方法是使用字符串来覆盖实体的显示名称。
 
 ```yaml
 name: "My custom name"
@@ -71,21 +71,21 @@ name:
   type: string
 {% endconfiguration %}
 
-## Name object
+## 名称对象
 
-The name can also be configured as an object with a `type` property to display contextual information about the entity.
+名称也可以配置为一个带有 `type` 属性的对象，以显示有关实体的上下文信息。
 
-### Entity name
+### 实体名称
 
-Displays only the entity name. The entity name is the specific function or data point the entity represents, without the device or area name.
-If the entity is the main entity of its device and has no name of its own, the device name is shown instead.
+仅显示实体名称。实体名称是实体所代表的特定功能或数据点，不包含设备或区域名称。
+如果实体是其设备的主要实体且没有自己的名称，则显示设备名称。
 
 ```yaml
 name:
   type: entity
 ```
 
-This is useful when you want to avoid repeating the device name, for example, when the card is already grouped with other cards of the same device.
+当您想避免重复设备名称时，这很有用，例如，当卡片已经与同一设备的其他卡片分组在一起时。
 
 {% configuration name-entity %}
 name:
@@ -99,9 +99,9 @@ name:
       type: string
 {% endconfiguration %}
 
-### Device name
+### 设备名称
 
-Displays the name of the device the entity belongs to.
+显示实体所属设备的名称。
 
 ```yaml
 name:
@@ -120,10 +120,10 @@ name:
       type: string
 {% endconfiguration %}
 
-### Parent device name
+### 父设备名称
 
-Displays the name of the parent device, if the entity belongs to a [child device](/docs/configuration/customizing-entities/#parent-and-child-devices).
-For example, for a socket of a power strip, it shows the name of the power strip.
+显示父设备的名称（如果实体属于[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)）。
+例如，对于插线板上的一个插座，它显示插线板的名称。
 
 ```yaml
 name:
@@ -142,9 +142,9 @@ name:
       type: string
 {% endconfiguration %}
 
-### Area name
+### 区域名称
 
-Displays the name of the area the entity is assigned to.
+显示实体所分配到的区域的名称。
 
 ```yaml
 name:
@@ -163,9 +163,9 @@ name:
       type: string
 {% endconfiguration %}
 
-### Floor name
+### 楼层名称
 
-Displays the name of the floor where the entity's area is located.
+显示实体所在区域所在的楼层的名称。
 
 ```yaml
 name:
@@ -184,9 +184,9 @@ name:
       type: string
 {% endconfiguration %}
 
-### Custom text
+### 自定义文本
 
-Displays custom static text using the object syntax. This is useful when combining with other name types in a list.
+使用对象语法显示自定义静态文本。这在与其他名称类型组合成列表时很有用。
 
 ```yaml
 name:
@@ -210,18 +210,18 @@ name:
       type: string
 {% endconfiguration %}
 
-## Combining multiple name parts
+## 组合多个名称部分
 
-You can combine multiple name components by using a list. This allows you to create hybrid names with contextual information. A space is automatically added between each component.
+您可以通过使用列表来组合多个名称组件。这使您可以创建带有上下文信息的混合名称。每个组件之间会自动添加一个空格。
 
-If a name component does not have a value, like when an entity has no area assigned, Home Assistant will automatically skip that component. This means only the components with values will be shown, and you will not see empty spaces or errors in the card name.
+如果某个名称组件没有值（例如实体没有分配区域），Home Assistant 会自动跳过该组件。这意味着只会显示有值的组件，您不会在卡片名称中看到空白或错误。
 ```yaml
 name:
   - type: area
   - type: device
 ```
 
-This example would display something like "Living Room Light Switch".
+此示例将显示类似 "Living Room Light Switch" 的内容。
 
 {% configuration name-list %}
 name:
@@ -230,9 +230,9 @@ name:
   type: list
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-### Simple string name
+### 简单字符串名称
 
 ```yaml
 type: tile
@@ -240,9 +240,9 @@ entity: light.living_room_ceiling_light
 name: "Ceiling light"
 ```
 
-This is the simplest way to set a custom name, overriding the entity's display name with a static string.
+这是设置自定义名称的最简单方法，用一个静态字符串覆盖实体的显示名称。
 
-### Using entity name to avoid repetition
+### 使用实体名称避免重复
 
 ```yaml
 type: tile
@@ -251,9 +251,9 @@ name:
   type: entity
 ```
 
-This displays the entity name "Temperature" instead of the default name "Living room sensor Temperature", avoiding repetition when the card is already grouped by area.
+这将显示实体名称 "Temperature" 而不是默认名称 "Living room sensor Temperature"，从而在卡片已按区域分组时避免重复。
 
-### Combining device and area
+### 组合设备和区域
 
 ```yaml
 type: tile
@@ -263,9 +263,9 @@ name:
   - type: device
 ```
 
-This combines the area name with the device name, displaying something like "Living room TV".
+这将区域名称与设备名称组合在一起，显示类似 "Living room TV" 的内容。
 
-### Using custom text with other name types
+### 将自定义文本与其他名称类型一起使用
 
 ```yaml
 type: button
@@ -276,4 +276,4 @@ name:
     text: "lights"
 ```
 
-This would display "Kitchen lights" by combining the area name with custom text.
+这将通过组合区域名称与自定义文本显示 "Kitchen lights"。

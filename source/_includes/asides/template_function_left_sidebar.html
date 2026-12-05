@@ -10,7 +10,7 @@
   {%- if has_related -%}
   <section class="aside-module grid__item one-whole lap-one-half">
     <div class='section'>
-      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} Related functions</h2>
+      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} 相关函数</h2>
       <ul class='divided'>
         {%- for func_name in page.related_functions -%}
           {%- assign func = all_functions | where: "function_name", func_name | first -%}

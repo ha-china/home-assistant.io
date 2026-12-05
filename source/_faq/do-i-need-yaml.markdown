@@ -1,26 +1,26 @@
 ---
-title: "Do I need to learn YAML to use Home Assistant?"
-description: "No. Home Assistant can be set up and used entirely from the user interface. YAML is an optional power-user feature."
+title: "使用 Home Assistant 需要学习 YAML 吗？"
+description: "不需要。Home Assistant 可以完全通过用户界面进行设置和使用。YAML 是一项可选的高级用户功能。"
 ha_category: About Home Assistant
 ---
 
-No. You do not need to learn {% term YAML %} to use Home Assistant.
+不需要。使用 Home Assistant 无需学习 {% term YAML %}。
 
-This is one of the most common questions about Home Assistant, and the answer used to be different. In the early days of the project, almost everything was configured by editing YAML files by hand. That has not been the case for a long time. Today, the user interface handles the vast majority of setups, and YAML is only needed for a few specialized use cases.
+这是关于 Home Assistant 最常见的问题之一，而过去的答案有所不同。在项目早期，几乎所有内容都需要手动编辑 YAML 文件来配置。这种情况早已不复存在。如今，用户界面可以处理绝大多数设置，只有少数特殊用例才需要 YAML。
 
-Adding {% term integrations %}, building dashboards, and creating {% term automations %} are all done from the user interface. The visual automation editor handles the vast majority of automations, and most integrations are set up through a guided dialog with menus and forms.
+添加 {% term integrations %}（集成）、构建仪表盘以及创建 {% term automations %}（自动化）都可以在用户界面中完成。可视化自动化编辑器可以处理绝大多数自动化，而大多数集成都是通过带有菜单和表单的引导式对话框进行设置的。
 
-YAML is a simple text format that Home Assistant supports as an optional power-user feature. It is useful when you want to:
+YAML 是一种简单的文本格式，Home Assistant 将其作为可选的高级用户功能提供支持。当你想要以下操作时，它会很有用：
 
-- Reuse the same configuration across many automations.
-- Set up a small number of integrations that do not yet have a user interface.
-- Keep your configuration in version control.
+- 在多个自动化中复用相同的配置。
+- 设置少数尚未提供用户界面的集成。
+- 将你的配置纳入版本控制。
 
-If none of that applies to you, you can safely ignore YAML and still get a fully working smart home.
+如果以上情况都不适用于你，你可以放心地忽略 YAML，依然可以拥有一个功能完备的智能家居。
 
-Learn more:
+了解更多：
 
 - [`configuration.yaml`](/docs/configuration/)
-- [YAML syntax](/docs/configuration/yaml/)
-- [Adding integrations](/getting-started/integration/)
-- [Automating Home Assistant](/docs/automation/)
+- [YAML 语法](/docs/configuration/yaml/)
+- [添加集成](/getting-started/integration/)
+- [自动化 Home Assistant](/docs/automation/)

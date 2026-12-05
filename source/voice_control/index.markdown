@@ -1,183 +1,183 @@
 ---
-title: "Assist - Talk to your smart home with Home Assistant"
-description: "Assist is the voice assistant built into Home Assistant. It can run fully on your own hardware, so your voice commands stay private."
+title: "Assist - 通过 Home Assistant 与您的智能家居对话"
+description: "Assist 是内置在 Home Assistant 中的语音助手。它可以完全在您自己的硬件上运行，因此您的语音指令保持私密。"
 related:
   - docs: /voice_control/android/
-    title: Assist on Android
+    title: Android 上的 Assist
   - docs: /voice_control/apple/
-    title: Assist on Apple
+    title: Apple 设备上的 Assist
   - docs: /voice_control/thirteen-usd-voice-remote/
-    title: Build a $13 voice remote using an ESPHome device
+    title: 使用 ESPHome 设备制作 13 美元的语音遥控器
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 的最佳实践
   - url: https://www.nabucasa.com/config/assist/
     title: Home Assistant Link
   - url: https://support.nabucasa.com/hc/categories/24451727188125
     title: Voice Preview Edition
 ---
 
-Assist is the voice assistant built into Home Assistant. It lets you control your smart home with natural language, and it can run fully on your own hardware, so your voice commands stay private. Assist works in the Home Assistant Companion app, on dedicated voice hardware like the [Home Assistant Voice Preview Edition](/voice-pe/), and on devices you build yourself with [ESPHome](https://www.esphome.io/components/voice_assistant/).
+Assist 是内置在 Home Assistant 中的语音助手。它让您可以用自然语言控制智能家居，并且可以完全在您自己的硬件上运行，因此您的语音指令保持私密。Assist 可在 Home Assistant Companion 应用中使用，也可在专用语音硬件（如 [Home Assistant Voice Preview Edition](/voice-pe/)）上使用，还可以在您使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 自行构建的设备上使用。
 
-Look for the Assist icon <img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'> at the top right of your dashboard to try it out right away.
+在仪表盘右上角寻找 Assist 图标 <img src='/images/assist/assist-icon.svg' alt='Assist icon' style='height: 32px' class='no-shadow'>，即可立即试用。
 
-Assist is built on an open voice foundation and powered by knowledge contributed by our community. It can work locally or, if you prefer, use one of the latest large language models to handle more conversational requests.
+Assist 构建在开放的语音基础之上，并由我们社区贡献的知识提供支持。它可以在本地工作，或者如果您愿意，也可以使用最新的大型语言模型来处理更对话式的请求。
 
 <lite-youtube videoid="XF53wUbeLxA" videotitle="Voice at Home Assistant"></lite-youtube>
 
-## Getting started
+## 入门
 
-When you configure voice assistant hardware made for Home Assistant, it will use a wizard to help you configure your system and get started to use voice.
+当您配置专为 Home Assistant 制作的语音助手硬件时，它会使用向导帮助您配置系统并开始使用语音。
 
-Our recommended voice assistant hardware is the [Home Assistant Voice Preview Edition](/voice-pe/).
+我们推荐的语音助手硬件是 [Home Assistant Voice Preview Edition](/voice-pe/)。
 
-In case your hardware does not support our wizard, do not worry. Here are two detailed guides based on how you plan to process your voice (Locally, or using Home Assistant Link voice services)
+如果您的硬件不支持我们的向导，请不要担心。以下是根据您计划处理语音的方式（本地处理，或使用 Home Assistant Link 语音服务）提供的两份详细指南：
 
-- [I plan to process my voice locally](/voice_control/voice_remote_local_assistant/)
-- [I plan to use Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) (recommended as it is the simplest)
+- [我计划在本地处理我的语音](/voice_control/voice_remote_local_assistant/)
+- [我计划使用 Home Assistant Link](/voice_control/voice_remote_cloud_assistant/)（推荐，因为它最简单）
 
-## How Assist works
+## Assist 的工作原理
 
-When you talk or type to Assist, an [assistant](#assistants) handles your request. The assistant uses a [conversation agent](#conversation-agents) to understand the request and decide what to do.
+当您对 Assist 说话或输入内容时，一个[助手（assistant）](#assistants)会处理您的请求。该助手使用[对话代理（conversation agent）](#conversation-agents)来理解请求并决定要做什么。
 
-### Assistants
+### 助手
 
-An assistant is a setup of Assist with its own name, language, and [conversation agent](#conversation-agents). An assistant can also use {% term "speech-to-text" %} to understand spoken requests, and {% term "text-to-speech" %} to reply out loud. For example, [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) provides both. You can also [run both locally](/voice_control/voice_remote_local_assistant/), on your own hardware. You can set up several assistants under {% my voice_assistants title="**Settings** > **Voice assistants**" %}. For example, you can have one assistant in English and one in German.
+助手是 Assist 的一种配置，拥有自己的名称、语言和[对话代理](#conversation-agents)。助手还可以使用 {% term "speech-to-text" %} 来理解口头请求，并使用 {% term "text-to-speech" %} 来大声回复。例如，[Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 同时提供这两者。您也可以在您自己的硬件上[在本地运行这两者](/voice_control/voice_remote_local_assistant/)。您可以在 {% my voice_assistants title="**Settings** > **Voice assistants**" %} 下设置多个助手。例如，您可以有一个英语助手和一个德语助手。
 
-### Conversation agents
+### 对话代理
 
-A conversation agent understands your request and decides what to do. The [built-in conversation agent](/integrations/conversation/) is called **Home Assistant**. It runs locally and understands the [built-in sentences](/voice_control/builtin_sentences/) and your own [custom sentences](/voice_control/custom_sentences/). For example, it understands "Turn on the kitchen lights".
+对话代理理解您的请求并决定要做什么。[内置对话代理](/integrations/conversation/)名为 **Home Assistant**。它在本地运行，能够理解[内置句子](/voice_control/builtin_sentences/)和您自己的[自定义句子](/voice_control/custom_sentences/)。例如，它能理解"打开厨房的灯"。
 
-[AI integrations](/integrations/category/ai_voice/ai_models/) add conversation agents that use AI. For example, [OpenAI](/integrations/openai_conversation/) and [Ollama](/integrations/ollama/) add them. These conversation agents understand more freely worded requests, and they can use {% term "AI tools" %}. For example, with AI tools, a conversation agent can tell you the temperature in the living room. For the AI tools that Home Assistant provides, refer to the [LLM integration](/integrations/llm/).
+[AI 集成](/integrations/category/ai_voice/ai_models/)添加了使用 AI 的对话代理。例如，[OpenAI](/integrations/openai_conversation/) 和 [Ollama](/integrations/ollama/) 会添加此类对话代理。这些对话代理能理解措辞更自由的请求，并且可以使用 {% term "AI tools" %}。例如，借助 AI 工具，对话代理可以告诉您客厅的温度。有关 Home Assistant 提供的 AI 工具，请参阅 [LLM 集成](/integrations/llm/)。
 
-If you turn on **Prefer handling commands locally** in the assistant, the built-in conversation agent tries each command first. Only commands that it doesn't understand go to the AI conversation agent. A question about the state of your home also goes to the AI conversation agent if the built-in conversation agent finds no entities for it. For example, "Are any lights on in the kitchen?" when no lights in the kitchen are exposed to Assist.
+如果您在助手中开启了 **Prefer handling commands locally**（优先在本地处理指令），内置对话代理会先尝试处理每条指令。只有它无法理解的指令才会发送给 AI 对话代理。如果内置对话代理找不到相关实体，关于您家中状态的问题也会发送给 AI 对话代理。例如，当厨房没有任何灯暴露给 Assist 时，询问"厨房有灯开着吗？"。
 
-### Voice satellites
+### 语音卫星设备
 
-A voice satellite is a device with a microphone that you use to talk to Assist. For example, [Home Assistant Voice Preview Edition](/voice-pe/) is a voice satellite. Other examples are analog phones and devices that you build yourself with ESPHome. For more options, refer to [Expand and experiment](#expand-and-experiment). Many voice satellites start listening when you say a [wake word](/voice_control/about_wake_word/), such as "Okay Nabu".
+语音卫星设备（voice satellite）是一种带有麦克风的设备，用于与 Assist 对话。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 就是一个语音卫星设备。其他示例还有模拟电话以及您使用 ESPHome 自行构建的设备。有关更多选项，请参阅[扩展与实验](#expand-and-experiment)。许多语音卫星设备在您说出[唤醒词（wake word）](/voice_control/about_wake_word/)（例如"Okay Nabu"）时开始监听。
 
-Unlike a browser or the {% term "Home Assistant Companion app" %}, a voice satellite isn't signed in to a user account. So its [assistant](#assistants) can't use {% term "AI tools" %} that [only work for administrators](/integrations/llm/#sets-of-ai-tools). For example, it can turn on a light, but it can't read your logs. If the conversation agent of that assistant also has the **Home Assistant** set of AI tools selected, every request from the voice satellite fails. In that case, the voice satellite can't turn on a light either.
+与浏览器或 {% term "Home Assistant Companion app" %} 不同，语音卫星设备不会登录到用户账户。因此它的[助手](#assistants)无法使用[仅对管理员有效](/integrations/llm/#sets-of-ai-tools)的 {% term "AI tools" %}。例如，它可以打开灯，但无法读取您的日志。如果该助手的对话代理也选择了 **Home Assistant** 这套 AI 工具，那么来自语音卫星设备的每个请求都会失败。在这种情况下，语音卫星设备也无法打开灯。
 
-## Expand and experiment
+## 扩展与实验
 
-Once your setup is up and running and you follow the [best practices](/voice_control/best_practices), check all the possibilities we found for [Expanding your Assist setup](/voice_control/expanding_assist), and further experiment with different setups like [wake words](/voice_control/about_wake_word/). Do you want to talk to Super Mario? Or another figure? If you want Assist to respond in a fun way, you can create an assistant with an [AI personality](/voice_control/assist_create_open_ai_personality/).
+一旦您的设置启动并运行，并遵循了[最佳实践](/voice_control/best_practices)，请查看我们为[扩展您的 Assist 设置](/voice_control/expanding_assist)找到的所有可能性，并进一步尝试不同的设置，例如[唤醒词](/voice_control/about_wake_word/)。您想与超级马里奥对话吗？或者其他角色？如果您想让 Assist 以有趣的方式回应，您可以创建一个具有 [AI 个性](/voice_control/assist_create_open_ai_personality/)的助手。
 
-To further improve your setup, try building other voice assistant satellite devices that allow you to add Assist with wake words to all your rooms:
+要进一步改进您的设置，请尝试构建其他语音助手卫星设备，让您可以在所有房间中添加带唤醒词的 Assist：
 
-- Enable [wake word detection on your Android phone](/voice_control/android/#using-wake-word-detection-on-android) to activate Assist hands-free by saying "Hey Jarvis" or "Hey Nabu", even when your phone is locked.
+- 在您的 Android 手机上启用[唤醒词检测](/voice_control/android/#using-wake-word-detection-on-android)，通过说"Hey Jarvis"或"Hey Nabu"来免提激活 Assist，即使手机处于锁定状态也可以。
 
-- You can use [ESPHome](https://www.esphome.io/components/voice_assistant/) to create your own awesome voice assistant satellites based on inexpensive ESP32 microcontrollers, like [@piitaya](https://github.com/piitaya) did with his 3D-printed R5 droid. Follow our tutorial to [create your own for just $13](/voice_control/thirteen-usd-voice-remote/).
+- 您可以使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 基于廉价的 ESP32 微控制器创建您自己出色的语音助手卫星设备，就像 [@piitaya](https://github.com/piitaya) 用他的 3D 打印 R5 机器人所做的那样。按照我们的教程，[只需 13 美元即可创建您自己的设备](/voice_control/thirteen-usd-voice-remote/)。
 
-- Another alternative voice satellite solution is the experimental [Linux-Voice-Assistant](https://github.com/OHF-Voice/linux-voice-assistant) project that uses the [ESPHome](https://www.esphome.io/components/voice_assistant/) protocol. It allows you to build a Linux-based voice assistant smart speaker that runs on any x64 or ARM64 hardware capable of handling local, on-device audio processing. This approach provides greater flexibility for customization. Because it runs on a full Linux system, it also gives you access to significantly more local computing resources for additional features and other integrations on the same satellite. On HAOS, you can run it using the [Assist Satellite](https://github.com/OHF-Voice/apps/tree/main/assist_satellite) App if your Home Assistant machine has a connected microphone and speaker.
+- 另一个替代的语音卫星设备解决方案是实验性的 [Linux-Voice-Assistant](https://github.com/OHF-Voice/linux-voice-assistant) 项目，它使用 [ESPHome](https://www.esphome.io/components/voice_assistant/) 协议。它允许您构建一个基于 Linux 的语音助手智能音箱，可在任何能够处理本地设备端音频处理的 x64 或 ARM64 硬件上运行。这种方式为自定义提供了更大的灵活性。由于它运行在完整的 Linux 系统上，它还让您可以在同一卫星设备上使用多得多的本地计算资源来运行附加功能和其他集成。在 HAOS 上，如果您的 Home Assistant 机器连接了麦克风和扬声器，您可以使用 [Assist Satellite](https://github.com/OHF-Voice/apps/tree/main/assist_satellite) 应用运行它。
 
-- If you are interested in a voice assistant that is not always listening, consider using Assist on an analog phone. It will only listen when you pick up the horn, and the responses are for your ears only. Follow our tutorial to create your own [analog phone voice assistant](/voice_control/worlds-most-private-voice-assistant/).
+- 如果您对不总是监听的语音助手感兴趣，可以考虑在模拟电话上使用 Assist。它只在您拿起听筒时才会监听，且回复只有您能听到。按照我们的教程创建您自己的[模拟电话语音助手](/voice_control/worlds-most-private-voice-assistant/)。
 
-## Supported languages and sentences
+## 支持的语言和句子
 
-Assist aims to support more languages than other voice assistants, but this is still a work in progress, and we need your help.
+Assist 旨在支持比其他语音助手更多的语言，但这仍是一项进行中的工作，我们需要您的帮助。
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/bluzky/nice-select2@2.1.0/dist/css/nice-select2.css" integrity="sha384-LPh4ytLNuALl70+0CMnq0sP1tXQpGPWbSCH8/zknn1okTVRKHvyDGUg80R568fXO" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/gh/bluzky/nice-select2@2.1.0/dist/js/nice-select2.js" integrity="sha384-efeEfE1PkalgBRHHJ3qv56R1qnZhbbpil0g7lyf+5MOqiWYw579wZUNTTwjH5jjn" crossorigin="anonymous"></script>
 
 <div class="language-card">
-	<div class="form-title h3">Check supported languages here</div>
+	<div class="form-title h3">在此查看支持的语言</div>
 	<div class="input-wrapper">
 		<select id="language-select">
-			<option data-display="Select">Choose your language</option>
-			<option value="af-ZA">Afrikaans</option>
-			<option value="sq-AL">Albanian</option>
-			<option value="am-ET">Amharic</option>
-			<option value="ar-JO">Arabic</option>
-			<option value="hy-AM">Armenian</option>
-			<option value="az-AZ">Azerbaijani</option>
-			<option value="eu-ES">Basque</option>
-			<option value="bn-IN">Bengali</option>
-			<option value="bs-BA">Bosnian</option>
-			<option value="bg-BG">Bulgarian</option>
-			<option value="my-MM">Burmese</option>
-			<option value="yue-CN">Cantonese</option>
-			<option value="ca-ES">Catalan</option>
-			<option value="zh-HK">Chinese (Cantonese)</option>
-			<option value="zh-CN">Chinese (Mandarin)</option>
-			<option value="hr-HR">Croatian</option>
-			<option value="cs-CZ">Czech</option>
-			<option value="da-DK">Danish</option>
-			<option value="nl-BE">Dutch</option>
-			<option value="en-US">English</option>
-			<option value="et-EE">Estonian</option>
-			<option value="fil-PH">Filipino</option>
-			<option value="fi-FI">Finnish</option>
-			<option value="fr-FR">French</option>
-			<option value="gl-ES">Galician</option>
-			<option value="ka-GE">Georgian</option>
-			<option value="de-DE">German</option>
-			<option value="el-GR">Greek</option>
-			<option value="gu-IN">Gujarati</option>
-			<option value="he-IL">Hebrew</option>
-			<option value="hi-IN">Hindi</option>
-			<option value="hu-HU">Hungarian</option>
-			<option value="is-IS">Icelandic</option>
-			<option value="id-ID">Indonesian</option>
-			<option value="ga-IE">Irish</option>
-			<option value="it-IT">Italian</option>
-			<option value="ja-JP">Japanese</option>
-			<option value="jv-ID">Javanese</option>
-			<option value="kn-IN">Kannada</option>
-			<option value="kk-KZ">Kazakh</option>
-			<option value="km-KH">Khmer</option>
-			<option value="ko-KR">Korean</option>
-			<option value="lo-LA">Lao</option>
-			<option value="lv-LV">Latvian</option>
-			<option value="lt-LT">Lithuanian</option>
-			<option value="lb-LU">Luxembourgish</option>
-			<option value="mk-MK">Macedonian</option>
-			<option value="ms-MY">Malay</option>
-			<option value="ml-IN">Malayalam</option>
-			<option value="mt-MT">Maltese</option>
-			<option value="mr-IN">Marathi</option>
-			<option value="mn-MN">Mongolian</option>
-			<option value="ne-NP">Nepali</option>
-			<option value="nb-NO">Norwegian Bokmål</option>
-			<option value="ps-AF">Pashto</option>
-			<option value="fa-IR">Persian</option>
-			<option value="pl-PL">Polish</option>
-			<option value="pt-BR">Portuguese</option>
-			<option value="ro-RO">Romanian</option>
-			<option value="ru-RU">Russian</option>
-			<option value="sr-RS">Serbian</option>
-			<option value="wuu-CN">Shanghainese</option>
-			<option value="si-LK">Sinhala</option>
-			<option value="sk-SK">Slovak</option>
-			<option value="sl-SI">Slovenian</option>
-			<option value="so-SO">Somali</option>
-			<option value="es-ES">Spanish</option>
-			<option value="su-ID">Sundanese</option>
-			<option value="sw-KE">Swahili</option>
-			<option value="sw-TZ">Swahili</option>
-			<option value="sv-SE">Swedish</option>
-			<option value="ta-IN">Tamil</option>
-			<option value="te-IN">Telugu</option>
-			<option value="th-TH">Thai</option>
-			<option value="tr-TR">Turkish</option>
-			<option value="uk-UA">Ukrainian</option>
-			<option value="ur-IN">Urdu</option>
-			<option value="uz-UZ">Uzbek</option>
-			<option value="vi-VN">Vietnamese</option>
-			<option value="cy-GB">Welsh</option>
-			<option value="zu-ZA">Zulu</option>
+			<option data-display="Select">选择您的语言</option>
+			<option value="af-ZA">南非荷兰语</option>
+			<option value="sq-AL">阿尔巴尼亚语</option>
+			<option value="am-ET">阿姆哈拉语</option>
+			<option value="ar-JO">阿拉伯语</option>
+			<option value="hy-AM">亚美尼亚语</option>
+			<option value="az-AZ">阿塞拜疆语</option>
+			<option value="eu-ES">巴斯克语</option>
+			<option value="bn-IN">孟加拉语</option>
+			<option value="bs-BA">波斯尼亚语</option>
+			<option value="bg-BG">保加利亚语</option>
+			<option value="my-MM">缅甸语</option>
+			<option value="yue-CN">粤语</option>
+			<option value="ca-ES">加泰罗尼亚语</option>
+			<option value="zh-HK">中文（粤语）</option>
+			<option value="zh-CN">中文（普通话）</option>
+			<option value="hr-HR">克罗地亚语</option>
+			<option value="cs-CZ">捷克语</option>
+			<option value="da-DK">丹麦语</option>
+			<option value="nl-BE">荷兰语</option>
+			<option value="en-US">英语</option>
+			<option value="et-EE">爱沙尼亚语</option>
+			<option value="fil-PH">菲律宾语</option>
+			<option value="fi-FI">芬兰语</option>
+			<option value="fr-FR">法语</option>
+			<option value="gl-ES">加利西亚语</option>
+			<option value="ka-GE">格鲁吉亚语</option>
+			<option value="de-DE">德语</option>
+			<option value="el-GR">希腊语</option>
+			<option value="gu-IN">古吉拉特语</option>
+			<option value="he-IL">希伯来语</option>
+			<option value="hi-IN">印地语</option>
+			<option value="hu-HU">匈牙利语</option>
+			<option value="is-IS">冰岛语</option>
+			<option value="id-ID">印尼语</option>
+			<option value="ga-IE">爱尔兰语</option>
+			<option value="it-IT">意大利语</option>
+			<option value="ja-JP">日语</option>
+			<option value="jv-ID">爪哇语</option>
+			<option value="kn-IN">卡纳达语</option>
+			<option value="kk-KZ">哈萨克语</option>
+			<option value="km-KH">高棉语</option>
+			<option value="ko-KR">韩语</option>
+			<option value="lo-LA">老挝语</option>
+			<option value="lv-LV">拉脱维亚语</option>
+			<option value="lt-LT">立陶宛语</option>
+			<option value="lb-LU">卢森堡语</option>
+			<option value="mk-MK">马其顿语</option>
+			<option value="ms-MY">马来语</option>
+			<option value="ml-IN">马拉雅拉姆语</option>
+			<option value="mt-MT">马耳他语</option>
+			<option value="mr-IN">马拉地语</option>
+			<option value="mn-MN">蒙古语</option>
+			<option value="ne-NP">尼泊尔语</option>
+			<option value="nb-NO">挪威语（书面语）</option>
+			<option value="ps-AF">普什图语</option>
+			<option value="fa-IR">波斯语</option>
+			<option value="pl-PL">波兰语</option>
+			<option value="pt-BR">葡萄牙语</option>
+			<option value="ro-RO">罗马尼亚语</option>
+			<option value="ru-RU">俄语</option>
+			<option value="sr-RS">塞尔维亚语</option>
+			<option value="wuu-CN">上海话</option>
+			<option value="si-LK">僧伽罗语</option>
+			<option value="sk-SK">斯洛伐克语</option>
+			<option value="sl-SI">斯洛文尼亚语</option>
+			<option value="so-SO">索马里语</option>
+			<option value="es-ES">西班牙语</option>
+			<option value="su-ID">巽他语</option>
+			<option value="sw-KE">斯瓦希里语</option>
+			<option value="sw-TZ">斯瓦希里语</option>
+			<option value="sv-SE">瑞典语</option>
+			<option value="ta-IN">泰米尔语</option>
+			<option value="te-IN">泰卢固语</option>
+			<option value="th-TH">泰语</option>
+			<option value="tr-TR">土耳其语</option>
+			<option value="uk-UA">乌克兰语</option>
+			<option value="ur-IN">乌尔都语</option>
+			<option value="uz-UZ">乌兹别克语</option>
+			<option value="vi-VN">越南语</option>
+			<option value="cy-GB">威尔士语</option>
+			<option value="zu-ZA">祖鲁语</option>
 		</select>
 	</div>
 	<div class="supported-cards">
 		<div class="supported-card local warning" data-state="3">
 			<div class="heading">
-				<span>Local</span>
+				<span>本地</span>
 			</div>
 			<div class="state-bar">
 				<span></span><span></span><span></span>
 			</div>
-			<div class="info state-0">Not supported</div>
-			<div class="info state-1">Needs more work</div>
-			<div class="info state-2">Usable</div>
-			<div class="info state-3">Fully supported</div>
+			<div class="info state-0">不支持</div>
+			<div class="info state-1">需要更多工作</div>
+			<div class="info state-2">可用</div>
+			<div class="info state-3">完全支持</div>
 		</div>
 		<div class="supported-card cloud check" data-state="-1">
 			<div class="heading">
@@ -186,10 +186,10 @@ Assist aims to support more languages than other voice assistants, but this is s
 			<div class="state-bar">
 				<span></span><span></span><span></span>
 			</div>
-			<div class="info state-0">Not supported</div>
-			<div class="info state-1">Needs more work</div>
-			<div class="info state-2">Usable</div>
-			<div class="info state-3">Fully supported</div>
+			<div class="info state-0">不支持</div>
+			<div class="info state-1">需要更多工作</div>
+			<div class="info state-2">可用</div>
+			<div class="info state-3">完全支持</div>
 		</div>
 	</div>
 </div>
@@ -538,9 +538,9 @@ function updateLanguageSupports(locale = null) {
 </script>
 
 
-Assist already supports a wide range of [languages](https://contributors.home-assistant.io/translate/voice/languages/). Use the [built-in sentences](/voice_control/builtin_sentences) to control entities and areas, or [create your own sentences](/voice_control/custom_sentences/).
+Assist 已经支持广泛的[语言](https://contributors.home-assistant.io/translate/voice/languages/)。使用[内置句子](/voice_control/builtin_sentences)来控制实体和区域，或者[创建您自己的句子](/voice_control/custom_sentences/)。
 
 
-Did Assist not understand your sentence? [Contribute them](/voice_control/contribute-voice).
+Assist 没有理解您的句子？[为它做出贡献](/voice_control/contribute-voice)。
 
-_Assist was introduced in Home Assistant 2023.2._
+_Assist 于 Home Assistant 2023.2 中推出。_

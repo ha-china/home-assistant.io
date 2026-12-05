@@ -1,15 +1,15 @@
 ---
-title: "Problems with dependencies"
-description: "Almost all problems with dependencies in Home Assistant come from custom integrations, such as those installed from the Marketplace (formerly known as HACS)."
+title: "依赖项问题"
+description: "Home Assistant 中几乎所有依赖项问题都来自自定义集成，例如从 Marketplace（以前称为 HACS）安装的集成。"
 ha_category: Usage
 ---
 
-Almost all problems with dependencies in Home Assistant come from custom {% term integrations %}, such as those you installed from the Marketplace (formerly known as HACS).
+Home Assistant 中几乎所有依赖项问题都来自自定义 {% term integrations %}，例如你从 Marketplace（以前称为 HACS）安装的集成。
 
-Home Assistant tests and ships its own set of dependencies for every official integration, and updates them together. You should not see dependency errors from official integrations in normal use. If you do, please [report it](https://github.com/home-assistant/core/issues) so we can investigate.
+Home Assistant 会为每个官方集成测试并附带自己的一套依赖项，并将它们一起更新。在正常使用中，你不应该看到来自官方集成的依赖项错误。如果出现了，请[报告问题](https://github.com/home-assistant/core/issues)，以便我们进行调查。
 
-For custom integrations, dependency issues can happen when the custom integration has not yet been updated for a new Home Assistant release, or when it conflicts with another custom integration. The first step is to restart Home Assistant and check [the logs](/integrations/logger/#viewing-logs) for the exact error. From there:
+对于自定义集成，当自定义集成尚未针对新的 Home Assistant 版本进行更新，或与其他自定义集成冲突时，可能会出现依赖项问题。第一步是重启 Home Assistant，并查看[日志](/integrations/logger/#viewing-logs)以获取确切的错误信息。然后：
 
-- Check whether the custom integration has a newer version available, and update it.
-- Check the custom integration's issue tracker to see if others are seeing the same problem.
-- If the issue started right after a Home Assistant update, you can restore an [automatic backup](/common-tasks/general/backups/) from before the update, if one is available, while you wait for the custom integration to be fixed.
+- 检查自定义集成是否有可用的新版本，并进行更新。
+- 查看自定义集成的问题跟踪器，看看其他人是否遇到同样的问题。
+- 如果问题是在 Home Assistant 更新后立即出现的，在等待自定义集成修复期间，你可以恢复更新之前的[自动备份](/common-tasks/general/backups/)（如果有的话）。

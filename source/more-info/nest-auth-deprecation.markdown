@@ -1,31 +1,30 @@
 ---
-title: "Nest Desktop Auth Deprecation"
-description: "The primary authentication method recommended by the Nest Home Assistant integration called Desktop, Installed App or OOB auth was deprecated for new uses on February 28th, 2022 and will be disabled for all users on October 3, 2022."
+title: "Nest 桌面端身份验证弃用"
+description: "Nest Home Assistant 集成推荐的主要身份验证方法（称为 Desktop、Installed App 或 OOB 身份验证）已于 2022 年 2 月 28 日对新用户弃用，并将于 2022 年 10 月 3 日对所有用户禁用。"
 ---
 
-The primary authentication method recommended by the Nest Home Assistant integration called *Desktop*, *Installed App* or *OOB* auth was deprecated for new uses on February 28th, 2022 and will be disabled for all users on October 3, 2022. See the [Google Developer blog](https://developers.googleblog.com/2022/02/making-oauth-flows-safer.html#disallowed-oob)
-for announcement details.
+Nest Home Assistant 集成推荐的主要身份验证方法（称为 *Desktop*、*Installed App* 或 *OOB* 身份验证）已于 2022 年 2 月 28 日对新用户弃用，并将于 2022 年 10 月 3 日对所有用户禁用。详情请参阅 [Google 开发者博客](https://developers.googleblog.com/2022/02/making-oauth-flows-safer.html#disallowed-oob)。
 
-**Existing must upgrade to *Web Auth* credentials by October 3, 2022.**
+**现有用户必须在 2022 年 10 月 3 日之前升级到 *Web Auth* 凭据。**
 
-## New Users
+## 新用户
 
-New users may sign up using *Web Auth* without issue. Follow the [documentation](/integrations/nest/) which has been updated to use *Web Auth* and a *My Home Assistant* redirect URL using Home Assistant `2022.6` or newer.
+新用户可以毫无问题地使用 *Web Auth* 注册。请遵循[文档](/integrations/nest/)，该文档已更新为使用 *Web Auth* 以及使用 Home Assistant `2022.6` 或更新版本的 *My Home Assistant* 重定向 URL。
 
-## Existing Users: App Auth
+## 现有用户：App Auth
 
-If you previously successfully configured Nest and Home Assistant with *App Auth* then follow the instructions for [Deprecated App Auth Credentials](/integrations/nest/#deprecated-app-auth-credentials).
+如果您之前使用 *App Auth* 成功配置了 Nest 和 Home Assistant，请按照[已弃用的 App Auth 凭据](/integrations/nest/#deprecated-app-auth-credentials)中的说明操作。
 
-Nest is now configured entirely from the UI using [Application Credentials](/integrations/application_credentials/) and the configuration flow will walk you through the steps of creating new credentials the right way.
+Nest 现在完全通过 UI 使用[应用程序凭据（Application Credentials）](/integrations/application_credentials/)进行配置，配置流程将引导您以正确的方式创建新凭据。
 
-You will need to upgrade to *Web Auth* before October to avoid interruption.
+您需要在 10 月之前升级到 *Web Auth*，以避免服务中断。
 
-## Existing Users: Web Auth
+## 现有用户：Web Auth
 
-Users who signed up using *Web Auth* are not affected by the App Auth deprecation. However, as of `2022.6` the *My Home Assistant* URL is now the default redirect URL and may need to be updated in the Google Cloud Console to avoid a `redirect_uri_mismatch` ([more info](/integrations/nest/#troubleshooting)).
+使用 *Web Auth* 注册的用户不受 App Auth 弃用的影响。但是，从 `2022.6` 开始，*My Home Assistant* URL 现在是默认的重定向 URL，可能需要在 Google Cloud Console 中进行更新，以避免出现 `redirect_uri_mismatch`（[更多信息](/integrations/nest/#troubleshooting)）。
 
-# Background
+# 背景
 
-The OAuth out-of-band flow was designed to support native applications that cannot support a redirect URI like a Web application, which was convenient for Home Assistant since it is difficult for end Home Assistant users to set up SSL certificates and DNS needed for a secure Web endpoint. However, Google has deprecated the OOB flow as it introduces a phishing risk.  New users are no longer allowed to create new Desktop auth credentials and existing users will no longer work starting October 3, 2022.
+OAuth out-of-band 流程旨在支持无法像 Web 应用程序那样支持重定向 URI 的原生应用程序，这对 Home Assistant 来说很方便，因为让最终 Home Assistant 用户设置安全 Web 端点所需的 SSL 证书和 DNS 很困难。然而，Google 已弃用 OOB 流程，因为它会带来网络钓鱼风险。新用户不再允许创建新的 Desktop 身份验证凭据，现有用户的凭据自 2022 年 10 月 3 日起将不再可用。
 
-As of `2022.6` the *Web Auth* OAuth2 flow uses the *My Home Assistant* redirect URL which handles SSL. This is what allows new signups for *Web Auth* as the new recommended approach.
+从 `2022.6` 开始，*Web Auth* OAuth2 流程使用处理 SSL 的 *My Home Assistant* 重定向 URL。这使得 *Web Auth* 能够作为新的推荐方法接受新用户注册。

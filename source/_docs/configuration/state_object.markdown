@@ -1,115 +1,115 @@
 ---
-title: "State and state object"
-description: "Every entity in Home Assistant has a state, such as on, off, or a temperature reading. This page covers what the state object contains and how to use it."
+title: "状态与状态对象"
+description: "Home Assistant 中的每个实体都有一个状态，例如 on、off 或温度读数。本页介绍状态对象包含的内容以及如何使用它。"
 related:
   - docs: /docs/configuration/entities_domains/
-    title: Entities and domains
+    title: 实体与域
   - docs: /docs/configuration/events/
-    title: Events
+    title: 事件
   - docs: /triggers/state/
-    title: State changed trigger
+    title: 状态变化触发器
 ---
 
-Every {% term entity %} in Home Assistant has a state. The state tells you what the entity is doing right now, for example, whether a light is on or what the current temperature is. An entity can also have attributes with more details, such as the brightness and color of a light. Home Assistant keeps the state and the attributes together in a _state object_.
+Home Assistant 中的每个 {% term entity %}（实体）都有一个状态。状态告诉你实体当前正在做什么，例如灯是开着还是关着，或者当前温度是多少。实体还可以拥有包含更多详细信息的属性（attributes），例如灯的亮度和颜色。Home Assistant 将状态和属性一起保存在一个_状态对象_（state object）中。
 
-You see states on your dashboards, and you can use them to start automations or to check conditions. To see the state and attributes of all your entities, go to {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+你可以在仪表盘上看到状态，并可以用它们来启动自动化或检查条件。要查看所有实体的状态和属性，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}。
 
 <p class='img'>
   <img src='/images/integrations/light/state_light.png' alt='Screenshot of the States tab showing a light with the state on and its attributes, such as brightness and color'>
-  A light in the <b>States</b> tab. Its state is <code>on</code>, and its attributes include its brightness and color.
+  <b>States</b> 标签页中的一盏灯。它的状态为 <code>on</code>，其属性包括亮度和颜色。
 </p>
 
-## State
+## 状态
 
-The state holds the main piece of information about an entity. For example, `on` or `off` for a light, `21.5` for a temperature sensor, or `home` for a person. Each entity has exactly one state, and the state holds only one value at a time.
+状态保存着关于实体的主要信息。例如，灯的状态是 `on` 或 `off`，温度传感器的状态是 `21.5`，或者人的状态是 `home`。每个实体恰好有一个状态，并且状态一次只保存一个值。
 
-Two state values show that the entity has no actual value right now:
+有两个状态值表示实体当前没有实际值：
 
-- `unavailable`: The entity cannot provide its state right now. For example, Home Assistant cannot reach the device or service, or the integration of the entity has not been set up.
-- `unknown`: The entity has no value for its state.
+- `unavailable`：实体当前无法提供其状态。例如，Home Assistant 无法连接到设备或服务，或者实体的集成尚未设置。
+- `unknown`：实体没有其状态的值。
 
-## Attributes
+## 属性
 
-Attributes hold extra information about an entity. For example, the state of a light is `on`, and its attributes include its current brightness and color. An entity has only one state, but it can have many attributes.
+属性保存关于实体的额外信息。例如，灯的状态是 `on`，而其属性包括当前的亮度和颜色。实体只有一个状态，但可以有许多属性。
 
-Some attributes describe the entity itself rather than its current state, such as its name or icon. Each integration adds its own attributes, for example, brightness and color for lights. Which attributes an entity has depends on the integration, and an attribute can be empty (`null`).
+有些属性描述的是实体本身而不是其当前状态，例如它的名称或图标。每个集成都会添加自己的属性，例如灯的亮度和颜色。实体拥有哪些属性取决于集成，并且属性可以为空（`null`）。
 
-These common attributes may be present, depending on the entity domain:
+根据实体的域，可能会存在以下这些常见属性：
 
-- `friendly_name`: Name of the entity. Example: `Kitchen ceiling`.
-- `icon`: Icon to use for the entity in the frontend. Example: `mdi:home`.
-- `entity_picture`: URL to a picture that is shown instead of the domain icon. Example: `http://example.com/picture.jpg`.
-- `assumed_state`: `true` if the current state is an assumption. Only present when this is the case. For more information, refer to [classifying the Internet of Things](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers).
-- `unit_of_measurement`: The unit the state is expressed in. Used for grouping graphs or understanding the entity. Example: `°C`.
-- `attribution`: The provider of the data. Example: `Data provided by openSenseMap`.
-- `device_class`: The type of device that an entity represents. Used to show device-specific information in the UI.
-- `supported_features`: A number that stands for the features the entity supports. For covers, for example, these features include opening, closing, stopping, and setting a position. For media players, they include play, pause, stop, and volume control.
-- `restored`: `true` if the integration of the entity has not set it up, for example, because the integration failed to load or was unloaded. The state is then `unavailable`, and the other attributes are taken from the entity registry. Only present when this is the case.
+- `friendly_name`：实体的名称。示例：`Kitchen ceiling`。
+- `icon`：前端中该实体使用的图标。示例：`mdi:home`。
+- `entity_picture`：用于代替域图标显示的图片的 URL。示例：`http://example.com/picture.jpg`。
+- `assumed_state`：如果当前状态是假设值，则为 `true`。仅在这种情况下才存在。更多信息请参阅[物联网分类](/blog/2016/02/12/classifying-the-internet-of-things/#classifiers)。
+- `unit_of_measurement`：状态所使用的单位。用于对图表进行分组或理解实体。示例：`°C`。
+- `attribution`：数据的提供者。示例：`Data provided by openSenseMap`。
+- `device_class`：实体所代表的设备类型。用于在 UI 中显示特定于设备的信息。
+- `supported_features`：一个表示实体所支持功能的数字。例如对于窗帘（cover），这些功能包括打开、关闭、停止和设置位置。对于媒体播放器，这些功能包括播放、暂停、停止和音量控制。
+- `restored`：如果实体的集成尚未设置它，则为 `true`，例如因为集成加载失败或已被卸载。此时状态为 `unavailable`，其他属性取自实体注册表。仅在这种情况下才存在。
 
-In templates, you can read an attribute by its name, for example, `states.light.kitchen.attributes.assumed_state`. When an attribute name contains spaces, use the [`state_attr`](/template-functions/state_attr/) function: `state_attr('sensor.livingroom', 'Battery numeric')`.
+在模板中，你可以通过名称读取属性，例如 `states.light.kitchen.attributes.assumed_state`。当属性名包含空格时，请使用 [`state_attr`](/template-functions/state_attr/) 函数：`state_attr('sensor.livingroom', 'Battery numeric')`。
 
-## Using states in automations
+## 在自动化中使用状态
 
-- To start an automation when the state or an attribute of an entity changes, use the [**State changed**](/triggers/state/) trigger.
-- To check the current state before an automation continues, use the [State condition](/conditions/state/).
+- 要在实体的状态或属性发生变化时启动自动化，请使用[**状态变化**](/triggers/state/)触发器。
+- 要在自动化继续之前检查当前状态，请使用[状态条件](/conditions/state/)。
 
-Behind the scenes, every change to a state or its attributes fires a [`state_changed` event](/docs/configuration/events/#state_changed).
+在幕后，状态或其属性的每次变化都会触发一个 [`state_changed` 事件](/docs/configuration/events/#state_changed)。
 
-## State object
+## 状态对象
 
-The state object is a snapshot of an entity at a specific moment. It holds the state, the attributes, the entity ID, three timestamps, and the context. Other information about the entity, such as its device and area, is not part of the state object. Templates, automations, and the frontend all read the state object.
+状态对象是实体在特定时刻的快照。它包含状态、属性、实体 ID、三个时间戳以及上下文（context）。关于实体的其他信息，例如其设备和区域，不属于状态对象。模板、自动化和前端都会读取状态对象。
 
-In this list, `state` stands for the state object of an entity. In templates, you get the state object with `states.` followed by the entity ID. For example, `states.light.kitchen.state` is the state of the light, and `states.light.kitchen.attributes` are its attributes.
+在此列表中，`state` 代表一个实体的状态对象。在模板中，你可以通过 `states.` 加上实体 ID 来获取状态对象。例如，`states.light.kitchen.state` 是灯的状态，而 `states.light.kitchen.attributes` 是它的属性。
 
-- `state.state`: The current state of the entity, as text. Example: `off`.
-- `state.entity_id`: Entity ID. Format: `<domain>.<object_id>`. Example: `light.kitchen`.
-- `state.domain`: Domain of the entity. Example: `light`.
-- `state.object_id`: Object ID of the entity. Example: `kitchen`.
-- `state.name`: Name of the entity. This is the `friendly_name` attribute. Example: `Kitchen ceiling`. If the entity has no `friendly_name`, it is the object ID with underscores replaced by spaces. For example, `light.kitchen_ceiling` becomes `kitchen ceiling`.
-- `state.last_changed`: When the state last changed, in UTC. Not updated when only the attributes change. Example: `2013-09-17 07:32:51.715874+00:00`.
-- `state.last_updated`: When the state or the attributes last changed, in UTC. Not updated when neither the state nor the attributes changed. Example: `2013-09-17 07:32:51.715874+00:00`.
-- `state.last_reported`: When the entity last reported its state, in UTC. Updated even when neither the state nor the attributes changed. Example: `2013-09-17 07:32:51.715874+00:00`.
-- `state.attributes`: A dictionary with the [attributes](#attributes) of the entity.
-- `state.context`: The [context](#context) of the state. In templates, you read its fields directly, for example, `states.light.kitchen.context.id`.
+- `state.state`：实体的当前状态，以文本表示。示例：`off`。
+- `state.entity_id`：实体 ID。格式：`<domain>.<object_id>`。示例：`light.kitchen`。
+- `state.domain`：实体的域。示例：`light`。
+- `state.object_id`：实体的对象 ID。示例：`kitchen`。
+- `state.name`：实体的名称。即 `friendly_name` 属性。示例：`Kitchen ceiling`。如果实体没有 `friendly_name`，则为对象 ID 并将下划线替换为空格。例如，`light.kitchen_ceiling` 会变成 `kitchen ceiling`。
+- `state.last_changed`：状态上次变化的时间，UTC 时间。仅属性变化时不会更新。示例：`2013-09-17 07:32:51.715874+00:00`。
+- `state.last_updated`：状态或属性上次变化的时间，UTC 时间。状态和属性都没有变化时不会更新。示例：`2013-09-17 07:32:51.715874+00:00`。
+- `state.last_reported`：实体上次报告其状态的时间，UTC 时间。即使状态和属性都没有变化也会更新。示例：`2013-09-17 07:32:51.715874+00:00`。
+- `state.attributes`：包含实体[属性](#attributes)的字典。
+- `state.context`：状态的[上下文](#context)。在模板中，你可以直接读取其字段，例如 `states.light.kitchen.context.id`。
 
-Some entities force an update, for example, MQTT sensors with force update turned on, or some KNX sensors. For these entities, every report counts as a change. `last_changed` and `last_updated` are updated, and a [`state_changed` event](/docs/configuration/events/#state_changed) is fired, even when the state and the attributes are the same as before.
+有些实体会强制更新，例如开启了强制更新的 MQTT 传感器，或某些 KNX 传感器。对于这些实体，每次报告都算作一次变化。即使状态和属性与之前相同，`last_changed` 和 `last_updated` 也会更新，并且会触发一个 [`state_changed` 事件](/docs/configuration/events/#state_changed)。
 
-`last_reported` is only updated when the integration writes the state again. Some integrations, such as MQTT, only write the state when something has changed, unless force update is turned on. For their entities, `last_reported` does not change when the device sends the same value again. For more information, refer to [the last reported state attribute](/integrations/mqtt/#the-last-reported-state-attribute) on the MQTT integration page.
+`last_reported` 仅在集成重新写入状态时才会更新。有些集成（例如 MQTT）只有在发生变化时才写入状态，除非开启了强制更新。对于它们的实体，当设备再次发送相同的值时，`last_reported` 不会变化。更多信息请参阅 MQTT 集成页面上的[最后报告的状态属性](/integrations/mqtt/#the-last-reported-state-attribute)。
 
-## Context
+## 上下文
 
-The context links states and {% term events %} that belong together. When you or an {% term automation %} make something happen, Home Assistant creates a new context. The events and state changes that result from it carry this context. This way, you can tell what caused a change, for example, whether a person or an automation turned on a light.
+上下文将彼此关联的状态和 {% term events %}（事件）链接在一起。当你或一个 {% term automation %}（自动化）使某件事发生时，Home Assistant 会创建一个新的上下文。由它产生的事件和状态变化都带有这个上下文。这样，你就可以分辨是什么导致了变化，例如是一个人还是一个自动化打开了灯。
 
-When an automation is triggered, it gets a new context of its own. The `parent_id` of this context points to the context of the trigger. To follow a chain of changes through an automation, follow the `parent_id` rather than comparing only the `id`.
+当自动化被触发时，它会获得一个属于自己的新上下文。此上下文的 `parent_id` 指向触发器的上下文。要追踪通过自动化产生的一系列变化，请追踪 `parent_id`，而不是只比较 `id`。
 
-- `id`: Unique identifier for the context.
-- `user_id`: Identifier of the user who started the change. `None` if no user started it, for example, when an automation did.
-- `parent_id`: Identifier of the context that caused this one, if there is one. For example, when an automation is triggered, the context of the trigger becomes its parent.
+- `id`：上下文的唯一标识符。
+- `user_id`：发起此次更改的用户的标识符。如果没有用户发起（例如由自动化发起），则为 `None`。
+- `parent_id`：导致此上下文的上下文的标识符（如果存在）。例如，当自动化被触发时，触发器的上下文会成为它的父上下文。
 
-## Examples
+## 示例
 
-These templates read fields from the state object of a switch.
+以下模板从开关的状态对象中读取字段。
 
-- The time the state of the switch last changed:
+- 开关状态上次变化的时间：
 
   ```jinja
   {{ states.switch.my_switch.last_changed }}
   ```
 
-  Result: a datetime, for example, `2025-11-11 12:56:10.244125+00:00`.
+  结果：一个日期时间，例如 `2025-11-11 12:56:10.244125+00:00`。
 
-- The ID of the context of the switch:
+- 开关上下文的 ID：
 
   ```jinja
   {{ states.switch.my_switch.context.id }}
   ```
 
-  Result: a text string, for example, `01K9SF2R36KRV5N4PTC38S6KJ2`.
+  结果：一个文本字符串，例如 `01K9SF2R36KRV5N4PTC38S6KJ2`。
 
-- The ID of the user who last changed the switch:
+- 最后更改开关的用户的 ID：
 
   ```jinja
   {{ states.switch.my_switch.context.user_id }}
   ```
 
-  Result: a text string, for example, `e5407786bcf34c84b04e6c02e11391db`. `None` if no user changed the switch.
+  结果：一个文本字符串，例如 `e5407786bcf34c84b04e6c02e11391db`。如果没有用户更改过开关，则为 `None`。

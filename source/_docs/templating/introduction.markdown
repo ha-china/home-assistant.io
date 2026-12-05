@@ -1,90 +1,90 @@
 ---
-title: "Introduction to templating"
-description: "Understand what templates are, when you need them, and why they are useful in Home Assistant."
+title: "模板简介"
+description: "了解什么是模板、什么时候需要模板，以及它们为什么在 Home Assistant 中很有用。"
 related:
   - docs: /docs/templating/where-to-use/
-    title: Where to use templates
+    title: 在哪里使用模板
   - docs: /docs/templating/syntax/
-    title: Template syntax
+    title: 模板语法
   - docs: /template-functions/
-    title: Template functions reference
+    title: 模板函数参考
 ---
 
-When you want a notification that reads "It is 22°C in the living room" instead of a fixed message, or an automation that fires only when more than three doors are open, you write a template.
+当你想要一条内容为“客厅现在是 22°C”而不是固定文字的通知，或者一个只在打开的门超过三扇时才触发的自动化（automation）时，你就需要编写模板。
 
-A template is a short snippet of code that Home Assistant runs every time it needs a value. Instead of writing a fixed piece of text or a fixed number, you write instructions for how the value should be computed from your home's current data.
+模板是一小段代码，Home Assistant 会在每次需要某个值时运行它。你不用写死一段文字或一个固定数字，而是编写指令，说明这个值应该如何根据你家中当前的数据计算得出。
 
-Home Assistant's templating is powered by [Jinja2](https://jinja.palletsprojects.com/), a widely used template engine in the Python world. That means you can search the web for Jinja2 examples and most of what you find will work in Home Assistant too. We add many of our own functions on top for reading states, finding entities, working with areas, and similar tasks specific to smart homes.
+Home Assistant 的模板功能由 [Jinja2](https://jinja.palletsprojects.com/) 驱动，这是 Python 世界中广泛使用的模板引擎。这意味着你可以在网上搜索 Jinja2 的示例，其中大部分内容在 Home Assistant 中同样适用。我们还在其之上添加了许多自己的函数，用于读取状态、查找实体（entity）、操作区域（area）等智能家居特有的任务。
 
-Because templates are code, this is one of the more technical corners of Home Assistant. It is fair to think of it as a light form of programming. You will write small calculations, learn how to handle text and numbers together, and sometimes run into puzzling error messages. Don't worry, the [Debugging templates](/docs/templating/debugging/) page has your back when that happens.
+因为模板是代码，所以这是 Home Assistant 中偏技术的一个角落。可以把它看作一种轻量级的编程。你需要编写一些小的计算，学习如何同时处理文本和数字，有时还会遇到令人费解的错误信息。别担心，遇到这种情况时，[调试模板](/docs/templating/debugging/)页面会帮到你。
 
-## You probably don't need templates
+## 你可能并不需要模板
 
-Home Assistant is designed to be used through its interface. You can set up {% term devices %}, build {% term automations %}, create dashboards, and manage your whole smart home without ever looking at a configuration file or writing a single line of code. The {% term automation %} editor is powerful enough to handle nearly every real-world scenario, and it is getting better with every release.
+Home Assistant 的设计目标是通过其界面来使用。你可以配置 {% term devices %}、构建 {% term automations %}、创建仪表盘，并管理整个智能家居，而完全无需查看配置文件或编写任何代码。{% term automation %} 编辑器足够强大，几乎可以应对所有现实场景，并且每次发布都在不断改进。
 
-So before you invest any time on this page: templates are _not_ required to use Home Assistant. If the visual editors do what you need, you are done. Skip this section with a clear conscience.
+所以，在你在这页上投入任何时间之前：使用 Home Assistant _并不_需要模板。如果可视化编辑器能满足你的需求，那就大功告成了。可以心安理得地跳过本节。
 
-Templates are for when you want to go further than the interface alone allows. You might reach for them when:
+模板适用于你想超越界面本身能力的情况。你可能会在以下场景用到它：
 
-- You want a notification to say something dynamic, like "The living room is 22°C and the basement is 14°C", using live values from your sensors.
-- You need an automation condition that depends on a calculation across several entities, such as "only run if more than three doors are open".
-- You are creating a [template entity](/integrations/template/), a {% term sensor %} whose value is computed from other entities.
-- You are processing raw data from a REST API, MQTT topic, or command-line output, and need to reshape it into something Home Assistant can use.
+- 你希望通知内容是动态的，比如“客厅是 22°C，地下室是 14°C”，使用传感器的实时数值。
+- 你需要一个依赖于跨多个实体计算的条件，例如“只有在打开的门超过三扇时才运行”。
+- 你正在创建[模板实体](/integrations/template/)，即一个由其他实体计算得出数值的 {% term sensor %}。
+- 你正在处理来自 REST API、MQTT 主题或命令行输出的原始数据，需要将其重塑为 Home Assistant 可以使用的形式。
 
-If any of those sound like problems you actually have, keep reading. If not, bookmark this page and come back when you need it.
+如果这些听起来确实是你遇到的问题，请继续阅读。如果不是，请收藏本页，需要时再回来。
 
-## An example
+## 一个示例
 
-Imagine you want your phone to tell you the temperature when you come home. A plain notification can only say one thing:
+假设你想让手机在你到家时告诉你温度。普通通知只能说出一种内容：
 
 ```text
 It is warm outside.
 ```
 
-With a template, you can include the actual temperature from your outdoor sensor:
+使用模板，你可以包含来自室外传感器的实际温度：
 
 {% example %}
 template: |
   It is {{ states('sensor.outdoor_temperature') }}°C outside.
 {% endexample %}
 
-Home Assistant replaces the bit between `{{` and `}}` with the current value every time the notification is sent. You might get:
+每次发送通知时，Home Assistant 都会把 `{{` 和 `}}` 之间的部分替换为当前值。你可能会得到：
 
 {% example %}
 output: "It is 22.5°C outside."
 {% endexample %}
 
-Later that day, when it is cooler, the same template produces:
+当天晚些时候，天气变凉时，同一个模板会生成：
 
 {% example %}
 output: "It is 14.8°C outside."
 {% endexample %}
 
-## What you can do with templates
+## 模板能做什么
 
-Once you are comfortable with the basics, templates can help you:
+掌握了基础知识后，模板可以帮你：
 
-- **Read your home's data**. Get the state of any {% term entity %}, its attributes, or information about {% term devices %}, {% term areas %}, and {% term floors %}.
-- **Make decisions**. Show one message when someone is home and a different one when nobody is. Trigger an automation only when several conditions line up.
-- **Do calculations**. Average values from multiple sensors, convert units, count how many lights are on, or format a number the way you want to see it.
-- **Shape text**. Turn raw values into friendly sentences, lists, or table-like summaries for notifications and dashboards.
-- **Process incoming data**. Parse JSON from a web API, clean up messy sensor readings, or extract only the bits you need.
+- **读取家中数据**。获取任意 {% term entity %} 的状态、其属性，或有关 {% term devices %}、{% term areas %} 和 {% term floors %} 的信息。
+- **做出决策**。有人在家时显示一条消息，没人在家时显示另一条。只有在多个条件同时满足时才触发自动化。
+- **进行计算**。对多个传感器的数值求平均、转换单位、统计有多少盏灯开着，或按你想要的方式格式化数字。
+- **组织文本**。将原始数值转换为友好的句子、列表或类似表格的摘要，用于通知和仪表盘。
+- **处理传入数据**。解析来自 Web API 的 JSON、清理杂乱的传感器读数，或只提取你需要的部分。
 
-## How templates are written
+## 模板的写法
 
-Every template mixes normal text with small pieces of code inside special markers:
+每个模板都是普通文本与特殊标记内的小段代码的组合：
 
-- `{{ ... }}` calculates something and inserts the result in the output.
-- `{% ... %}` runs logic like [`if` and `for`](/docs/templating/loops-and-conditions/) without adding to the output.
-- `{# ... #}` is a note for yourself that does not appear anywhere.
+- `{{ ... }}` 计算某个值并将结果插入输出中。
+- `{% ... %}` 运行 [`if` 和 `for`](/docs/templating/loops-and-conditions/) 等逻辑，但不会添加到输出中。
+- `{# ... #}` 是给你自己看的备注，不会出现在任何地方。
 
-The [Template syntax](/docs/templating/syntax/) page explains these markers in detail.
+[模板语法](/docs/templating/syntax/)页面详细解释了这些标记。
 
-## Try it yourself
+## 亲自尝试
 
-Home Assistant has a built-in **Template editor** that shows the result of a template while you type. It is the fastest way to experiment.
+Home Assistant 内置了一个**模板编辑器**，可以在你输入时实时显示模板的结果。这是进行实验最快的方式。
 
-Open it from {% my tools_template title="**Settings** > **Tools** > **Template**" %}. Try pasting this in:
+从 {% my tools_template title="**Settings** > **Tools** > **Template**" %} 打开它。试着粘贴以下内容：
 
 {% example %}
 template: |
@@ -93,13 +93,13 @@ template: |
 output: "It is Saturday, and the time is 14:32."
 {% endexample %}
 
-You should see a sentence with the current day of the week and time. Change what is inside the quotes to experiment with different formats, and watch the result update as you type.
+你应该会看到一句包含当前星期几和时间的话。修改引号内的内容来尝试不同的格式，并观察结果随着你的输入实时更新。
 
-## Next steps
+## 下一步
 
-Pick up from whichever topic is most useful to you:
+选择对你最有用的主题继续：
 
-- Curious where templates show up? Read [Where to use templates](/docs/templating/where-to-use/).
-- Want to understand the building blocks? Start with [Template syntax](/docs/templating/syntax/).
-- Looking for ready-made examples? Head to [Common template patterns](/docs/templating/patterns/).
-- Stuck on something? The [Debugging templates](/docs/templating/debugging/) page can help.
+- 好奇模板会出现在哪里？阅读[在哪里使用模板](/docs/templating/where-to-use/)。
+- 想了解基本构建模块？从[模板语法](/docs/templating/syntax/)开始。
+- 寻找现成的示例？前往[常见模板模式](/docs/templating/patterns/)。
+- 遇到问题？[调试模板](/docs/templating/debugging/)页面可以帮到你。

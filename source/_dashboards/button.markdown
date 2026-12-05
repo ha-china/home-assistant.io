@@ -1,62 +1,62 @@
 ---
 type: card
-title: "Button card"
-sidebar_label: Button
-description: "The Button card allows you to add buttons to perform tasks."
+title: "按钮卡片"
+sidebar_label: 按钮
+description: "按钮卡片允许您添加按钮来执行任务。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片操作
   - docs: /docs/script/
-    title: Scripts
+    title: 脚本
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The button card allows you to add buttons to perform tasks.
+按钮卡片允许您添加按钮来执行任务。
 
 <p class='img'>
 <img src='/images/dashboards/entity_button_card.png' alt='Screenshot of three button cards'>
-Screenshot of three button cards.
+三个按钮卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## Card settings
+## 卡片设置
 
 {% configuration_basic %}
-Entity:
-  description: The entity ID the card interacts with, for example, `light.living_room`.
-Name:
-  description: The button name that is displayed on the card. If this field is left blank and the card interacts with an entity, the button name defaults to the entity name. Otherwise, no name is displayed.
-Icon:
-  description: The icon that is displayed on the card. If this field is left blank and the card interacts with an entity, the icon defaults to the entity domain icon. Otherwise, no icon is displayed.
-Icon Height:
-  description: The height of the icon, in pixels.
-Color:
-  description: The color of the icon when the entity is active. When the entity is inactive, the icon uses the inactive state color instead.
-Theme:
-  description: Name of any loaded theme to be used for this card. For more information about themes, see the [frontend documentation](/integrations/frontend/).
-Show Name:
-  description: A toggle to show or hide the button name.
-Show State:
-  description: A toggle to show or hide the state of the entity.
-Show Icon:
-  description: A toggle to show or hide the icon.
-Tap Action:
-  description: The action taken on card tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
-Hold Action:
-  description: The action taken on card tap and hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
+实体:
+  description: 卡片交互的实体 ID，例如 `light.living_room`。
+名称:
+  description: 显示在卡片上的按钮名称。如果此字段留空且卡片与实体交互，则按钮名称默认为实体名称。否则，不显示名称。
+图标:
+  description: 显示在卡片上的图标。如果此字段留空且卡片与实体交互，则图标默认为实体域（domain）图标。否则，不显示图标。
+图标高度:
+  description: 图标的高度，以像素为单位。
+颜色:
+  description: 实体处于活动状态时图标的颜色。当实体处于非活动状态时，图标改用非活动状态的颜色。
+主题:
+  description: 用于此卡片的任何已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
+显示名称:
+  description: 用于显示或隐藏按钮名称的开关。
+显示状态:
+  description: 用于显示或隐藏实体状态的开关。
+显示图标:
+  description: 用于显示或隐藏图标的开关。
+点按操作:
+  description: 点按卡片时执行的操作。更多信息请参阅[操作文档](/dashboards/actions/#tap-action)。
+长按操作:
+  description: 点按并长按卡片时执行的操作。更多信息请参阅[操作文档](/dashboards/actions/#hold-action)。
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -65,80 +65,80 @@ type:
   type: string
 entity:
   required: false
-  description: The entity ID the card interacts with, for example, `light.living_room`.
+  description: 卡片交互的实体 ID，例如 `light.living_room`。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/). If not configured, the default name of the entity is displayed only if the card interacts with an entity. Otherwise, no name is displayed.
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。如果未配置，则仅当卡片与实体交互时才显示实体的默认名称。否则，不显示名称。
   type: [string, map, list]
   default: Entity name
 icon:
   required: false
-  description: The icon that is displayed on the card. It defaults to the entity domain icon only if the card interacts with an entity. Otherwise, if not configured, no icon is displayed.
+  description: 显示在卡片上的图标。仅当卡片与实体交互时，才默认为实体域图标。否则，如果未配置，则不显示图标。
   type: string
   default: Entity domain icon
 show_name:
   required: false
-  description: If false, the button name is not shown on the card.
+  description: 如果为 false，则卡片上不显示按钮名称。
   type: boolean
   default: "true"
 show_icon:
   required: false
-  description: If false, the icon is not shown on the card.
+  description: 如果为 false，则卡片上不显示图标。
   type: boolean
   default: "true"
 show_state:
   required: false
-  description: Show state.
+  description: 显示状态。
   type: boolean
   default: "false"
 icon_height:
   required: false
-  description: The height of the icon. Any CSS value may be used.
+  description: 图标的高度。可以使用任何 CSS 值。
   type: string
   default: auto
 color:
   required: false
-  description: Set the color for the icon when the entity is active. When the entity is inactive, the icon uses its inactive state color instead. By default, the color is based on `state`, `domain`, and `device_class` of your entity. It accepts [color token](/dashboards/button/#available-colors) or hex color code.
+  description: 设置实体处于活动状态时图标的颜色。当实体处于非活动状态时，图标改用其非活动状态的颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。它接受[颜色令牌](/dashboards/button/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 tap_action:
   required: false
-  description: The action taken on card tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
+  description: 点按卡片时执行的操作。更多信息请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: The action taken on card tap and hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
+  description: 点按并长按卡片时执行的操作。更多信息请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: The action taken on card double-tap. For more information, see the [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的操作。更多信息请参阅[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片所使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 action_name:
   required: false
-  description: Override the default action name for a button row.
+  description: 覆盖按钮行的默认操作名称。
   type: string
   default: Run
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: button
 entity: light.living_room
 ```
 
-Button card with a button name and a [script](/docs/script/) that runs when card is tapped:
+带有按钮名称以及点按卡片时运行的[脚本](/docs/script/)的按钮卡片：
 
 <p class='img'>
 <img src='/images/dashboards/entity_button_complex_card.png' alt='Screenshot of the Button card with script action'>
-Screenshot of the button card with script action.
+带有脚本操作的按钮卡片的截图。
 </p>
 
 ```yaml
@@ -152,14 +152,14 @@ tap_action:
     entity_id: script.turn_off_lights
 ```
 
-Example of 4 buttons on a vertical stack card:
+垂直堆叠卡片上 4 个按钮的示例：
 
 <p class='img'>
 <img src='/images/dashboards/buttons_on_vertical_stack_card.png' alt='Screenshot of a vertical stack card with 4 buttons and an entity selector'>
-Screenshot of a vertical stack card with 4 buttons and an entity selector.
+带有 4 个按钮和一个实体选择器的垂直堆叠卡片的截图。
 </p>
 
-The image shows a vertical stack card with 4 buttons arranged in a horizontal stack card and an entity selector. The buttons use the toggle action to run a script, for example, the Netflix script, which starts up the TV and opens Netflix. To learn how to create scripts, refer to [scripts](/docs/script/).
+图中显示了一个垂直堆叠卡片，其中包含排列在水平堆叠卡片中的 4 个按钮和一个实体选择器。这些按钮使用切换操作来运行脚本，例如 Netflix 脚本，该脚本会启动电视并打开 Netflix。要了解如何创建脚本，请参阅[脚本](/docs/script/)。
 
 ```yaml
 type: vertical-stack
@@ -210,6 +210,6 @@ cards:
         show_icon: true
 ```
 
-## Available colors
+## 可用颜色
 
-The following colors are available to colorize the button card: `primary`, `accent`, `disabled`, `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `grey`, `blue-grey`, `black`, `white`, or any hex color code (for example, `#93c47d`).
+以下颜色可用于为按钮卡片着色：`primary`、`accent`、`disabled`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`grey`、`blue-grey`、`black`、`white`，或任何十六进制颜色代码（例如 `#93c47d`）。

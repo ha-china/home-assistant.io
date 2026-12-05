@@ -1,171 +1,171 @@
 ---
-title: "Quality scale"
-description: "Details about the classification of integrations."
+title: "质量分级"
+description: "关于集成分类的详细信息。"
 related:
   - url: https://contributors.home-assistant.io/core/quality-scale/
-    title: Developer documentation on the integration quality scale
+    title: 关于集成质量分级的开发者文档
 ---
 
-The integration quality scale shows how polished an integration is. Home Assistant grades each integration on user experience, features, code quality, and developer experience, and places it in a tier. Each tier has its own set of rules.
+集成质量分级（quality scale）展示了一个集成的完善程度。Home Assistant 会从用户体验、功能、代码质量和开发者体验等方面对每个集成进行评分，并将其归入一个等级。每个等级都有自己的一套规则。
 
-You see the tier of an integration as a badge on its page under {% my integrations title="**Settings** > **Devices & services**" %}, and on its documentation page. Selecting the badge brings you to the explanation of that tier on this page.
+您可以在 {% my integrations title="**设置** > **设备与服务**" %} 下的集成页面以及其文档页面上，以徽章的形式查看集成的等级。点击该徽章会跳转到本页面上对该等级的说明。
 
-A higher tier usually means a smoother experience: easier setup, better error handling, and more complete documentation. The tier describes the integration, not the device or service it connects to. An integration with a lower tier or no score can still work perfectly well for you.
+更高的等级通常意味着更流畅的体验：更简单的设置、更好的错误处理以及更完整的文档。等级描述的是集成本身，而不是它所连接的设备或服务。等级较低或没有评分的集成仍然可能非常适合您。
 
-The tier of an integration is updated automatically with each Home Assistant release.
+集成的等级会随着每次 Home Assistant 发布自动更新。
 
-## Scaled tiers
+## 分级等级
 
-There are four scaled tiers: bronze, silver, gold, and platinum.
-To reach a tier, the integration must fulfill all rules of that tier and the tiers below.
+共有四个分级等级：铜牌（bronze）、银牌（silver）、金牌（gold）和白金（platinum）。
+要达到某个等级，集成必须满足该等级及其以下所有等级的规则。
 
-These tiers are defined as follows.
+这些等级的定义如下。
 
-### 🥉 Bronze
+### 🥉 铜牌
 
-A bronze integration can be set up from the UI and has the basic documentation to get you started.
+铜牌集成可以通过用户界面（UI）进行设置，并具备帮助您入门的基础文档。
 
-The bronze tier is the baseline standard and requirement for all new integrations. It meets the minimum requirements in code quality, functionality, and user experience. It complies with the fundamental expectations and provides a reliable foundation for users to interact with their devices and services.
+铜牌等级是所有新集成的基准标准和要求。它满足代码质量、功能和用户体验方面的最低要求。它符合基本预期，并为用户与其设备和服务交互提供了可靠的基础。
 
-The documentation provides guidelines for setting up the integration directly from the Home Assistant user interface.
+文档提供了直接从 Home Assistant 用户界面设置集成的指南。
 
-From a technical perspective, this integration has been reviewed to comply with all baseline standards, which we require for all new integrations, including automated tests for setting up the integration.
+从技术角度来看，该集成已经过审查，符合我们对所有新集成要求的全部基准标准，包括用于设置集成的自动化测试。
 
-The bronze tier has the following characteristics:
+铜牌等级具有以下特点：
 
-- Can be easily set up through the UI.
-- The source code adheres to basic coding standards and development guidelines.
-- Has automated tests that make sure the integration can be set up correctly.
-- Offers basic end-user documentation that is enough to get you started, step by step.
+- 可以通过 UI 轻松设置。
+- 源代码遵循基本的编码标准和开发指南。
+- 具有确保集成能够正确设置的自动化测试。
+- 提供足以帮助您逐步入门的基础最终用户文档。
 
-### 🥈 Silver
+### 🥈 银牌
 
-A silver integration is reliable in daily use. It recovers by itself when a device goes offline or a connection drops, and it asks you to sign in again when needed.
+银牌集成在日常使用中非常可靠。当设备离线或连接中断时，它能够自行恢复，并在需要时要求您重新登录。
 
-The silver tier builds upon the _Bronze_ level by improving the reliability and robustness of integrations, ensuring a solid runtime experience. It ensures an integration handles errors properly, such as when authentication to a device or service fails, handles offline devices, and other errors.
+银牌等级在 _铜牌_ 级别的基础上，提高了集成的可靠性和健壮性，确保稳定的运行时体验。它确保集成能够正确处理错误，例如对设备或服务的身份验证失败、处理离线设备以及其他错误。
 
-The documentation for these integrations provides information on what is available in Home Assistant when this integration is used, as well as troubleshooting information when issues occur.
+这些集成的文档提供了在 Home Assistant 中使用该集成时可用功能的信息，以及在出现问题时进行故障排除的信息。
 
-This integration has one or more active code owners who help maintain it to ensure the experience on this level lasts now and in the future.
+该集成拥有一位或多位活跃的代码所有者（code owner）帮助维护，以确保这一级别的体验在现在和将来都能持续。
 
-The silver tier has the following characteristics:
+银牌等级具有以下特点：
 
-- Provides everything the _Bronze_ tier has.
-- Provides a stable user experience under various conditions.
-- Has one or more active code owners who help maintain the integration.
-- Recovers correctly and automatically from connection errors or offline devices, without filling log files and without unnecessary messages.
-- Automatically triggers re-authentication if authentication with the device or service fails.
-- Offers detailed documentation of what the integration provides and instructions for troubleshooting issues.
+- 提供 _铜牌_ 等级的一切。
+- 在各种条件下都能提供稳定的用户体验。
+- 拥有一位或多位活跃的代码所有者帮助维护集成。
+- 能够正确且自动地从连接错误或设备离线中恢复，不会填满日志文件，也不会产生不必要的消息。
+- 当与设备或服务的身份验证失败时，自动触发重新身份验证。
+- 提供关于集成所提供功能的详细文档，以及故障排除说明。
 
-### 🥇 Gold
+### 🥇 金牌
 
-A gold integration offers the best experience for most people. When possible, it is discovered automatically and can update your device firmware. It also has extensive documentation written for everyone.
+金牌集成为大多数人提供最佳体验。在可能的情况下，它会被自动发现，并且可以更新您的设备固件。它还拥有为所有人编写的详尽文档。
 
-The gold standard in integration user experience, providing extensive and comprehensive support for the integrated devices & services. A gold-tier integration aims to be user-friendly, fully featured, and accessible to a wider audience.
+这是集成用户体验的黄金标准，为所集成的设备和服务提供广泛而全面的支持。金牌集成旨在对用户友好、功能齐全，并可供更广泛的用户群体使用。
 
-When possible, devices are automatically discovered for an easy and seamless setup, and their firmware/software can be directly updated from Home Assistant.
+在可能的情况下，设备会被自动发现，以实现简单无缝的设置，并且可以直接从 Home Assistant 更新其固件/软件。
 
-All provided devices and entities are named logically and fully translatable, and they have been properly categorized and enabled for long-term statistical use.
+所有提供的设备和实体（entity）命名合理且完全可翻译，并且已被正确分类并启用以用于长期统计数据。
 
-The documentation for these integrations is extensive, and primarily aimed toward end-users and understandable by non-technical consumers. Besides providing general information on the integration, the documentation provides possible example use cases, a list of compatible devices, a list of described entities the integration provides, and extensive descriptions and usage examples of available actions provided by the integration. The use of example automations, dashboards, available Blueprints, and links to additional external resources, is highly encouraged as well.
+这些集成的文档非常详尽，主要面向最终用户，非技术消费者也能理解。除了提供关于集成的一般信息外，文档还提供了可能的示例用例、兼容设备列表、集成所提供的实体描述列表，以及集成所提供的可用动作（action）的详细描述和使用示例。同时也强烈鼓励使用示例自动化（automation）、仪表盘（dashboard）、可用的蓝图（blueprint），以及指向其他外部资源的链接。
 
-The integration provides means for debugging issues, including downloading diagnostic information and documenting troubleshooting instructions. If needed, the integration can be reconfigured via the UI.
+该集成提供了调试问题的方法，包括下载诊断信息和编写故障排除说明。如有需要，可以通过 UI 重新配置该集成。
 
-From a technical perspective, the integration needs to have full automated test coverage of its codebase to ensure the set integration quality is maintained now and in the future.
+从技术角度来看，该集成需要对其代码库拥有完整的自动化测试覆盖率，以确保现在和将来都能维持所设定的集成质量。
 
-All integrations that have devices in the Works with Home Assistant program are at least required to have this tier.
+所有在 Works with Home Assistant 计划中提供设备的集成，都至少需要达到此等级。
 
-The gold tier has the following characteristics:
+金牌等级具有以下特点：
 
-- Provides everything the _Silver_ tier has.
-- Has the best end-user experience an integration can offer: streamlined and intuitive.
-- Can be automatically discovered, simplifying the integration setup.
-- Integration can be reconfigured and adjusted.
-- Supports translations.
-- Extensive documentation, aimed at non-technical users.
-- It supports updating the software/firmware of devices through Home Assistant when possible.
-- The integration has automated tests covering the entire integration.
-- Required level for integrations providing devices in the Works with Home Assistant program.
+- 提供 _银牌_ 等级的一切。
+- 拥有集成所能提供的最佳最终用户体验：流畅且直观。
+- 可以被自动发现，简化集成设置。
+- 集成可以重新配置和调整。
+- 支持翻译。
+- 详尽的文档，面向非技术用户。
+- 在可能的情况下，支持通过 Home Assistant 更新设备的软件/固件。
+- 该集成拥有覆盖整个集成的自动化测试。
+- 这是在 Works with Home Assistant 计划中提供设备的集成所需达到的等级。
 
-### 🏆 Platinum
+### 🏆 白金
 
-A platinum integration offers everything a gold integration does, and is also built to be fast and light on your system and network.
+白金集成提供金牌集成的一切，并且在构建上还追求快速以及对您的系统和网络的轻量影响。
 
-Platinum is the highest tier an integration can reach, the epitome of quality within Home Assistant. It not only provides the best user experience but also achieves technical excellence by adhering to the highest standards, supreme code quality, and well-optimized performance and efficiency.
+白金是集成所能达到的最高等级，是 Home Assistant 中品质的典范。它不仅提供最佳的用户体验，还通过遵循最高标准、卓越的代码质量以及优化良好的性能和效率，实现了技术上的卓越。
 
-The platinum tier has the following characteristics:
+白金等级具有以下特点：
 
-- Provides everything the _Gold_ tier has.
-- All source code follows all coding and Home Assistant integration standards and best practices and is fully typed with type annotations and clear code comments for better code clarity and maintenance.
-- A fully asynchronous integration code base ensures efficient operation.
-- Implements efficient data handling, reducing network and CPU usage.
+- 提供 _金牌_ 等级的一切。
+- 所有源代码遵循所有编码和 Home Assistant 集成标准及最佳实践，并完全使用类型注解进行类型标注，同时带有清晰的代码注释，以提高代码清晰度和可维护性。
+- 完全异步的集成代码库确保高效运行。
+- 实现高效的数据处理，降低网络和 CPU 使用率。
 
-## Special tiers
+## 特殊等级
 
-There are four special tiers for integrations that don't have a place on the scaled tier list.
-This is because they are either an internal part of {% term "Home Assistant Core" %}, they are not in {% term "Home Assistant Core" %} at all, or they don't meet the minimum requirements to be graded against the scaled tiers.
+对于在分级等级列表中没有位置的集成，共有四个特殊等级。
+这是因为它们要么是 {% term "Home Assistant Core" %} 的内部组成部分，要么完全不在 {% term "Home Assistant Core" %} 中，要么不满足按分级等级进行评分的最低要求。
 
-The special tiers are defined as follows.
+特殊等级的定义如下。
 
-### ❓ No score
+### ❓ 无评分
 
-An integration with no score has not been graded yet. It can still work well for you.
+无评分的集成尚未进行评分。它仍然可能对您运作良好。
 
-These integrations can be set up through the Home Assistant user interface. The _No score_ designation doesn’t imply that they are bad or buggy, instead, it indicates that they haven’t been assessed according to the quality scale or that they need some maintenance to reach the now-considered minimum _Bronze_ standard.
+这些集成可以通过 Home Assistant 用户界面进行设置。_无评分_ 的标识并不意味着它们质量差或存在缺陷，而是表明它们尚未根据质量分级进行评估，或者需要一些维护才能达到目前被视为最低标准的 _铜牌_ 标准。
 
-The _No score_ tier cannot be assigned to new integrations, as they are required to have at least a _Bronze_ level when introduced. The Home Assistant project encourages the community to help update these integrations without a score to meet at least the _Bronze_ level requirements.
+_无评分_ 等级不能分配给新集成，因为新集成在引入时必须至少达到 _铜牌_ 级别。Home Assistant 项目鼓励社区帮助更新这些没有评分的集成，使其至少满足 _铜牌_ 级别的要求。
 
-Characteristics:
+特点：
 
-- Not yet scored or lacks sufficient information for scoring.
-- Can be set up through the UI, but may need enhancements for a better experience.
-- May function correctly, but hasn’t been verified against current standards.
-- Documentation most often provides only basic setup steps.
+- 尚未评分，或缺乏足够的评分信息。
+- 可以通过 UI 设置，但可能需要改进以获得更好的体验。
+- 可能运行正常，但尚未根据当前标准进行验证。
+- 文档通常只提供基本的设置步骤。
 
-### 🏠 Internal
+### 🏠 内部
 
-An internal integration is a building block of Home Assistant itself. You usually don't set it up yourself.
+内部集成是 Home Assistant 本身的构建模块。您通常不需要自己进行设置。
 
-The internal tier is assigned to integrations used internally by Home Assistant. These integrations provide basic components and building blocks for the Home Assistant Core program or for other integrations to build on top of it.
+内部等级分配给 Home Assistant 内部使用的集成。这些集成为 Home Assistant Core 程序或其他集成提供基础组件和构建模块。
 
-Internal integrations are maintained by the Home Assistant project and subjected to strict architectural design procedures.
+内部集成由 Home Assistant 项目维护，并遵循严格的架构设计流程。
 
-Characteristics:
+特点：
 
-- Internal, built-in building blocks of the Home Assistant Core program.
-- Provides building blocks for other integrations to use and build on top of.
-- Maintained by the Home Assistant project.
+- Home Assistant Core 程序的内部内置构建模块。
+- 为其他集成提供可供使用和在其之上构建的构建模块。
+- 由 Home Assistant 项目维护。
 
-### 💾 Legacy
+### 💾 遗留
 
-A legacy integration is an older integration that you usually set up in {% term YAML %} instead of the UI.
+遗留集成是较旧的集成，您通常需要通过 {% term YAML %} 而不是 UI 进行设置。
 
-Legacy integrations are older integrations that have been part of Home Assistant for many years, possibly since its inception. They can only be configured through {% term YAML %} files and often lack active maintainers (code owners). These integrations might be complex to set up and do not adhere to current/modern end-user expectations in their use and features.
+遗留集成是多年来一直是 Home Assistant 一部分的较旧集成，可能自其诞生之初就存在。它们只能通过 {% term YAML %} 文件进行配置，并且通常缺乏活跃的维护者（代码所有者）。这些集成的设置可能比较复杂，并且在其使用和功能方面不符合当前/现代的最终用户期望。
 
-The Home Assistant project encourages the community to help migrate these integrations to the UI and update them to meet modern standards, making these integrations accessible to everyone.
+Home Assistant 项目鼓励社区帮助将这些集成迁移到 UI，并更新它们以满足现代标准，使这些集成对所有人都可用。
 
-Characteristics:
+特点：
 
-- Complex setup process; only configurable via {% term YAML %}, without UI-based setup.
-- May lack active code ownership and maintenance.
-- Could be missing recent updates or bug fixes.
-- Documentation may still be aimed at developers.
+- 设置过程复杂；只能通过 {% term YAML %} 配置，没有基于 UI 的设置。
+- 可能缺乏活跃的代码所有权和维护。
+- 可能缺少近期的更新或错误修复。
+- 文档可能仍然面向开发者。
 
-### 📦 Custom
+### 📦 自定义
 
-A custom integration is made by the community and is not part of Home Assistant.
+自定义集成由社区制作，不属于 Home Assistant 的一部分。
 
-Custom integrations are developed and distributed by the community, and offer additional functionalities and support for devices and services to Home Assistant. These integrations are not included in the official Home Assistant releases and can be installed manually or via the [Marketplace](/integrations/marketplace).
+自定义集成由社区开发和分发，为 Home Assistant 提供额外的功能以及对设备和服务的支持。这些集成不包含在官方 Home Assistant 发行版中，可以手动安装或通过 [Marketplace](/integrations/marketplace) 安装。
 
-The Home Assistant project does not review, security audit, maintain, or support third-party custom integrations. Users are encouraged to exercise caution and review the custom integration’s source and community feedback before installation.
+Home Assistant 项目不审查、不进行安全审计、不维护也不支持第三方自定义集成。鼓励用户在安装前保持谨慎，并审查自定义集成的源代码和社区反馈。
 
-Developers are encouraged and invited to contribute their custom integration to the Home Assistant project by aligning them with the integration quality scale and submitting them for inclusion.
+鼓励并邀请开发者通过使其自定义集成符合集成质量分级并提交以供收录，来为 Home Assistant 项目做出贡献。
 
-Characteristics:
+特点：
 
-- Not included in the official Home Assistant releases.
-- Manually installable or installable via the [Marketplace](/integrations/marketplace).
-- Maintained by individual developers or community members.
-- User experience may vary widely.
-- Functionality, security, and stability can vary widely.
-- Documentation may be limited.
+- 不包含在官方 Home Assistant 发行版中。
+- 可手动安装或通过 [Marketplace](/integrations/marketplace) 安装。
+- 由个人开发者或社区成员维护。
+- 用户体验可能差异很大。
+- 功能、安全性和稳定性可能差异很大。
+- 文档可能有限。

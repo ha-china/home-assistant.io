@@ -1,49 +1,49 @@
 ---
-title: "Stop"
+title: "停止"
 building_block: stop
 category: decisions
-description: "Stop the automation or script, optionally with a response or as an error."
+description: "停止自动化或脚本，可选地返回响应或作为错误停止。"
 related_building_blocks:
   - condition
   - if
 ---
 
-The **Stop** building block stops the automation or script. The next steps don't run. Use it to end a run early, for example, inside an **If-then** when something is not as expected. A script can also use it to return a response.
+**停止**构建模块会停止自动化或脚本。后续步骤不会运行。可以使用它提前结束一次运行，例如在 **If-then** 中当某些情况不符合预期时。脚本也可以使用它来返回响应。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建模块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Stop**.
-4. Optional: In **Reason for stopping**, enter why the run stops. The reason is shown in the logs and in the [trace](/docs/automation/testing/#traces).
-5. Optional: To return a response from a script, in **The name of the variable to use as response**, enter the name of the variable that holds the response.
-6. Optional: To mark the run as failed, turn on **Stop because of an unexpected error**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往 **脚本** 标签页并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 选择 **模块**，然后选择 **停止**。
+4. 可选：在 **停止原因** 中，输入运行停止的原因。该原因会显示在日志和[追踪](/docs/automation/testing/#traces)中。
+5. 可选：要从脚本返回响应，在 **用作响应的变量名称** 中，输入保存响应的变量名称。
+6. 可选：要将运行标记为失败，请开启 **因意外错误而停止**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Reason for stopping:
-  description: Why the run stops. Shown in the logs and in the trace.
+  description: 运行停止的原因。显示在日志和追踪中。
   required: false
 The name of the variable to use as response:
-  description: The variable that holds the response of the script. The variable must contain a mapping of keys and values. You can't use it together with **Stop because of an unexpected error**.
+  description: 保存脚本响应的变量。该变量必须包含键值映射。不能与 **因意外错误而停止** 一起使用。
   required: false
 Stop because of an unexpected error:
-  description: If turned on, the run is marked as failed. Turned off by default.
+  description: 如果开启，运行将被标记为失败。默认关闭。
   required: false
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建模块
 
-In YAML, use `stop` with the reason:
+在 YAML 中，使用 `stop` 并附带原因：
 
 {% example %}
 action: |
   stop: "Stop running the rest of the sequence"
 {% endexample %}
 
-To return a response from a script, add `response_variable` with the name of the variable that holds the response:
+要从脚本返回响应，添加 `response_variable` 并指定保存响应的变量名称：
 
 {% example %}
 action: |
@@ -51,7 +51,7 @@ action: |
   response_variable: "my_response_variable"
 {% endexample %}
 
-To mark the run as failed, add `error: true`:
+要将运行标记为失败，添加 `error: true`：
 
 {% example %}
 action: |
@@ -59,53 +59,53 @@ action: |
   error: true
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 stop:
   description: >
-    Why the run stops. Shown in the logs and in the trace. You must add `stop`, but you can leave the reason empty, for example, `stop: ""`.
+    运行停止的原因。显示在日志和追踪中。必须添加 `stop`，但原因可以留空，例如 `stop: ""`。
   required: true
   type: string
 response_variable:
-  description: The name of the variable that holds the response of the script. The variable must contain a mapping of keys and values. You can't combine it with `error`.
+  description: 保存脚本响应的变量名称。该变量必须包含键值映射。不能与 `error` 组合使用。
   required: false
   type: string
 error:
-  description: If `true`, the run is marked as failed.
+  description: 如果为 `true`，运行将被标记为失败。
   required: false
   type: boolean
   default: false
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- **Stop** ends the whole run, not only the current building block. Inside **Run in parallel**, the other actions that already started still finish.
-- To only stop the steps that follow in the current sequence when something is not true, use a [**Condition**](/building-blocks/condition/) building block instead.
-- If the variable in **The name of the variable to use as response** doesn't exist, the run stops with an error.
+- **停止** 会结束整个运行，而不仅仅是当前的构建模块。在 **并行运行** 中，已经启动的其他动作仍会完成。
+- 如果只想在某个条件不成立时停止当前序列中的后续步骤，请改用[**条件**](/building-blocks/condition/)构建模块。
+- 如果 **用作响应的变量名称** 中的变量不存在，运行将因错误而停止。
 
-## Examples
+## 示例
 
-### Script and automation: Return the outdoor temperature from a script
+### 脚本和自动化：从脚本返回室外温度
 
-The script `get_outdoor_temperature` puts the outdoor temperature in a variable, and returns it with **Stop**. The automation calls the script every morning, receives the response in its own variable, and sends it in a notification.
+脚本 `get_outdoor_temperature` 将室外温度放入一个变量中，并通过 **停止** 返回它。自动化每天早上调用该脚本，在自己的变量中接收响应，并通过通知发送出去。
 
-To receive a response, the automation must call the script directly, as `script.get_outdoor_temperature`. The `script.turn_on` action doesn't wait for the script and doesn't return a response. For details, refer to [Waiting for a script to complete](/docs/script/#waiting-for-a-script-to-complete).
+要接收响应，自动化必须直接调用脚本，即 `script.get_outdoor_temperature`。`script.turn_on` 动作不会等待脚本完成，也不会返回响应。详情请参阅[等待脚本完成](/docs/script/#waiting-for-a-script-to-complete)。
 
-- **Script**: Get outdoor temperature
-  - **Action**: Define variables
-    - `result`: the outdoor temperature
-  - **Action**: Stop
-    - **Reason for stopping**: `Return the outdoor temperature`
-    - **The name of the variable to use as response**: `result`
-- **Automation**: Morning temperature
-  - **Trigger**: Time
-    - **At time**: `07:00`
-  - **Action**: Get outdoor temperature (the script)
-    - **Response variable**: `weather`
-  - **Action**: Send a notification message
-    - **Target**: My Device (`notify.my_device`)
-    - **Message**: `It's {{ weather.temperature }} °C outside.`
+- **脚本**：获取室外温度
+  - **动作**：定义变量
+    - `result`：室外温度
+  - **动作**：停止
+    - **停止原因**：`Return the outdoor temperature`
+    - **用作响应的变量名称**：`result`
+- **自动化**：早晨温度
+  - **触发器**：时间
+    - **在时间**：`07:00`
+  - **动作**：获取室外温度（该脚本）
+    - **响应变量**：`weather`
+  - **动作**：发送通知消息
+    - **目标**：My Device（`notify.my_device`）
+    - **消息**：`It's {{ weather.temperature }} °C outside.`
 
 {% details "YAML example" %}
 

@@ -1,26 +1,26 @@
 ---
 type: card
-title: "Entities card"
-sidebar_label: Entities
-description: "The entities card is the most common type of card. It groups items together into lists."
+title: "实体卡片"
+sidebar_label: 实体
+description: "实体卡片是最常见的卡片类型。它将多个项目组合成列表。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片操作
   - docs: /dashboards/header-footer/
-    title: Card header and footer
+    title: 卡片页眉和页脚
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The entities card is the most common type of card. It groups items together into lists. It can be used to display an entity's state or attribute, but also contain buttons, web links, and more.
+实体卡片是最常见的卡片类型。它将多个项目组合成列表。它可以用来显示实体的状态或属性，还可以包含按钮、网页链接等。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -29,106 +29,106 @@ type:
   type: string
 entities:
   required: true
-  description: "A list of entity IDs or `entity` objects or special row objects (see below)."
+  description: "实体 ID 列表、`entity` 对象或特殊行对象（见下文）。"
   type: list
 title:
   required: false
-  description: Card title.
+  description: 卡片标题。
   type: string
 icon:
   required: false
-  description: An icon to display to the left of the title.
+  description: 显示在标题左侧的图标。
   type: string
 show_header_toggle:
   required: false
-  description: Button to turn on/off all entities.
+  description: 用于打开/关闭所有实体的按钮。
   type: boolean
   default: true
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题来覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 color:
   required: false
-  description: Set the icon color when the entity is active for all rows in the card. By default, the color is based on the `state`, `domain`, and `device_class` of the entity. To disable coloring, set to `none`. It accepts `state`, `none`, a [color token](/dashboards/tile/#available-colors), or a hex color code.
+  description: 当实体处于活动状态时，为卡片中所有行设置图标颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。要禁用着色，请设置为 `none`。它接受 `state`、`none`、[颜色标记（color token）](/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 header:
   required: false
-  description: Header widget to render. See [header documentation](/dashboards/header-footer/).
+  description: 要渲染的页眉组件。请参阅[页眉文档](/dashboards/header-footer/)。
   type: map
 footer:
   required: false
-  description: Footer widget to render. See [footer documentation](/dashboards/header-footer/).
+  description: 要渲染的页脚组件。请参阅[页脚文档](/dashboards/header-footer/)。
   type: map
 {% endconfiguration %}
 
-## Options for entities
+## 实体的选项
 
-If you define entities as objects instead of strings (by adding `entity:` before entity ID), you can add more customization and configuration.
+如果您将实体定义为对象而不是字符串（通过在实体 ID 前添加 `entity:`），则可以添加更多的自定义和配置。
 
 {% configuration %}
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 type:
   required: false
-  description: "Sets a custom card type: `custom:my-custom-card`. It also can be used to force entities with a default special row format to render as a simple state. You can do this by setting the type: `simple-entity`. This can be used, for example, to replace a helper with an editable control with a read-only value."
+  description: "设置自定义卡片类型：`custom:my-custom-card`。它还可以用于强制具有默认特殊行格式的实体渲染为简单状态。您可以通过设置类型 `simple-entity` 来实现。例如，这可以用来将带有可编辑控件的辅助元素（helper）替换为只读值。"
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Overwrites icon or entity picture.
+  description: 覆盖图标或实体图片。
   type: string
 image:
   required: false
-  description: Overwrites entity picture.
+  description: 覆盖实体图片。
   type: string
 secondary_info:
   required: false
   description: >
-    Show one or more pieces of additional info. Can be either a string with a single item, or a list of strings.
-    Valid values: `entity-id`, `last_changed`, `last_updated`, `area_name`, `floor_name`, `device_name`, `state`, or any attribute of the entity.
+    显示一条或多条附加信息。可以是包含单个项目的字符串，也可以是字符串列表。
+    有效值：`entity-id`、`last_changed`、`last_updated`、`area_name`、`floor_name`、`device_name`、`state`，或实体的任何属性。
   type: [string, list]
 time_format:
   required: false
-  description: "How timestamp states should be formatted. Valid values are: `relative`, `total`, `date`, `time` and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`)."
+  description: "时间戳状态应如何格式化。有效值为：`relative`、`total`、`date`、`time` 和 `datetime`。也可以定义为包含 `type` 键和可选 `style` 键（`long` 或 `short`）的映射。"
   type: [string, map]
 action_name:
   required: false
-  description: Button label (only applies to `script` and `scene` rows).
+  description: 按钮标签（仅适用于 `script` 和 `scene` 行）。
   type: string
 color:
   required: false
-  description: Set the icon color when the entity is active, overriding the card's `color` option for this row. It accepts `state`, `none`, a [color token](/dashboards/tile/#available-colors), or a hex color code.
+  description: 当实体处于活动状态时设置图标颜色，覆盖此行的卡片 `color` 选项。它接受 `state`、`none`、[颜色标记（color token）](/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
 tap_action:
   required: false
-  description: Action taken on row tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击行时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on row tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住行时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on row double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击行时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 confirmation:
   required: false
-  description: For entities that display a button element in the row (for example, button, lock, script), this option adds a confirmation dialog to the press of the button. See [options for confirmation](/dashboards/actions/#options-for-confirmation) for configuration options.
+  description: 对于在行中显示按钮元素的实体（例如按钮、锁、脚本），此选项会在按下按钮时添加确认对话框。配置选项请参阅[确认选项](/dashboards/actions/#options-for-confirmation)。
   type: map
 {% endconfiguration %}
 
-## Special row elements
+## 特殊行元素
 
-Rather than only displaying an entity's state as a text output, the entities card supports multiple special rows for buttons, attributes, web links, dividers, sections, and more.
+实体卡片不仅支持将实体状态显示为文本输出，还支持多种特殊行，用于按钮、属性、网页链接、分隔线、分区等。
 
-### Attribute
+### 属性
 
 {% configuration %}
 type:
@@ -137,37 +137,37 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 attribute:
   required: true
-  description: Attribute to display from the entity.
+  description: 要从实体显示的属性。
   type: string
 prefix:
   required: false
-  description: Text before entity state.
+  description: 实体状态之前的文本。
   type: string
 suffix:
   required: false
-  description: Text after entity state.
+  description: 实体状态之后的文本。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Icon to use. Defaults to icon of entity.
+  description: 要使用的图标。默认为实体的图标。
   type: string
 time_format:
   required: false
-  description: "How the attribute value should be formatted. Currently only supported for timestamp attributes. Valid values are: `relative`, `total`, `date`, `time` and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`)."
+  description: "属性值应如何格式化。目前仅支持时间戳属性。有效值为：`relative`、`total`、`date`、`time` 和 `datetime`。也可以定义为包含 `type` 键和可选 `style` 键（`long` 或 `short`）的映射。"
   type: [string, map]
 {% endconfiguration %}
 
-### Button
+### 按钮
 
-Row with an (optional) icon, label and a single text button at the end of the row that can trigger a defined action.
+带有（可选）图标、标签以及行末单个文本按钮的行，可以触发定义的操作。
 
 {% configuration %}
 type:
@@ -176,39 +176,39 @@ type:
   type: string
 entity:
   required: false
-  description: "Entity ID. Either `entity` or `name` (or both) needs to be provided."
+  description: "实体 ID。必须提供 `entity` 或 `name`（或两者）。"
   type: string
 name:
   required: false
-  description: "Row label. Either `entity` or `name` (or both) needs to be provided."
+  description: "行标签。必须提供 `entity` 或 `name`（或两者）。"
   type: string
-  default: "Default name of `entity` if specified."
+  default: "如果指定了 `entity`，则为其默认名称。"
 icon:
   required: false
-  description: An icon to display to the left of the main label.
+  description: 显示在主标签左侧的图标。
   type: string
 action_name:
   required: false
-  description: Button label.
+  description: 按钮标签。
   type: string
   default: "`Run`"
 tap_action:
   required: true
-  description: Action taken on button tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on button tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on button double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Buttons
+### 多按钮
 
-Multiple buttons displayed in a single row next to each other. See examples further below.
+在单行中并排显示的多个按钮。请参阅下文示例。
 
 {% configuration %}
 type:
@@ -217,53 +217,53 @@ type:
   type: string
 entities:
   required: true
-  description: A list of entities to show. Each entry is either an entity ID or a map.
+  description: 要显示的实体列表。每个条目可以是实体 ID 或映射。
   type: list
   keys:
     entity:
       required: true
-      description: Entity ID.
+      description: 实体 ID。
       type: string
     icon:
       required: false
-      description: Override the entity icon.
+      description: 覆盖实体图标。
       type: string
     image:
       required: false
-      description: Override the entity image.
+      description: 覆盖实体图片。
       type: string
     name:
       required: false
-      description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+      description: 覆盖实体的默认名称。可以是字符串或名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
       type: [string, map, list]
-      default: Entity name
+      default: 实体名称
     show_name:
       required: false
-      description: If false, the button name is not shown.
+      description: 如果为 false，则不显示按钮名称。
       type: boolean
       default: "false"
     show_icon:
       required: false
-      description: If false, the icon is not shown.
+      description: 如果为 false，则不显示图标。
       type: boolean
       default: "true"
     tap_action:
       required: false
-      description: Action taken on button tap. See [action documentation](/dashboards/actions/#tap-action).
+      description: 点击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
       type: map
     hold_action:
       required: false
-      description: Action taken on button tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+      description: 点击并按住按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
       type: map
     double_tap_action:
       required: false
-      description: Action taken on button double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+      description: 双击按钮时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
       type: map
 {% endconfiguration %}
 
 ### Cast
 
-Special row to start Home Assistant Cast.
+用于启动 Home Assistant Cast 的特殊行。
 
 {% configuration %}
 type:
@@ -272,32 +272,32 @@ type:
   type: string
 dashboard:
   required: false
-  description: Path to the dashboard of the view that needs to be shown.
+  description: 需要显示的视图所在仪表盘的路径。
   type: string
 view:
   required: true
-  description: Path to the view that needs to be shown.
+  description: 需要显示的视图的路径。
   type: string
 name:
   required: false
-  description: Name to show in the row.
+  description: 在行中显示的名称。
   type: string
   default: Home Assistant Cast
 icon:
   required: false
-  description: Icon to use.
+  description: 要使用的图标。
   type: string
   default: "`hass:television`"
 hide_if_unavailable:
   required: false
-  description: Hide this row if casting is not available in the browser.
+  description: 如果浏览器不支持投屏，则隐藏此行。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Conditional
+### 条件
 
-Special row that displays based on entity states.
+基于实体状态进行显示的特殊行。
 
 {% configuration %}
 type:
@@ -306,15 +306,15 @@ type:
   type: string
 conditions:
   required: true
-  description: List of conditions to check. See [available conditions](/dashboards/conditional/#card-conditions).
+  description: 要检查的条件列表。请参阅[可用条件](/dashboards/conditional/#card-conditions)。
   type: list
 row:
   required: true
-  description: Row to display if all conditions match. Can be any of the various supported rows described on this page.
+  description: 所有条件都满足时显示的行。可以是本页描述的各种受支持的行中的任意一种。
   type: map
 {% endconfiguration %}
 
-### Divider
+### 分隔线
 
 {% configuration %}
 type:
@@ -323,12 +323,12 @@ type:
   type: string
 style:
   required: false
-  description: Style the element using CSS.
+  description: 使用 CSS 设置元素样式。
   type: map
   default: "height: 1px, background-color: var(--divider-color)"
 {% endconfiguration %}
 
-### Section
+### 分区
 
 {% configuration %}
 type:
@@ -337,11 +337,11 @@ type:
   type: string
 label:
   required: false
-  description: Section label.
+  description: 分区标签。
   type: string
 {% endconfiguration %}
 
-### Weblink
+### 网页链接
 
 {% configuration %}
 type:
@@ -350,33 +350,33 @@ type:
   type: string
 url:
   required: true
-  description: "Website URL, or internal URL such as `/hassio/dashboard` or `/panel_custom_name`."
+  description: "网站 URL，或内部 URL，例如 `/hassio/dashboard` 或 `/panel_custom_name`。"
   type: string
 name:
   required: false
-  description: Link label.
+  description: 链接标签。
   type: string
-  default: URL path
+  default: URL 路径
 icon:
   required: false
-  description: "Icon to display, for example `mdi:home`."
+  description: "要显示的图标，例如 `mdi:home`。"
   type: string
   default: "`mdi:link`"
 new_tab:
   required: false
-  description: Open link in new tab. If link is external URL or a download link, this will automatically be true. Use if internal URL should be opened in new tab.
+  description: 在新标签页中打开链接。如果链接是外部 URL 或下载链接，这将自动为 true。如果希望在新标签页中打开内部 URL，请使用此选项。
   type: boolean
   default: false
 download:
   required: false
-  description: Is link a download?
+  description: 链接是否为下载链接？
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-#### Entity rows
+#### 实体行
 
 ```yaml
 type: entities
@@ -394,13 +394,13 @@ entities:
   - lock.home_locks
 ```
 
-#### Buttons row
+#### 多按钮行
 
-Above the divider are regular entity rows, below one of type `buttons`. Note that regular entity rows automatically show the entity name, whereas for buttons you have to explicitly specify a label / name.
+分隔线上方是常规实体行，下方是 `buttons` 类型的行。请注意，常规实体行会自动显示实体名称，而对于多按钮，您必须显式指定标签/名称。
 
 <p class='img'>
-<img src='/images/dashboards/entity_row_buttons.jpg' alt='Screenshot of buttons row'>
-Screenshot of buttons row.
+<img src='/images/dashboards/entity_row_buttons.jpg' alt='多按钮行截图'>
+多按钮行截图。
 </p>
 
 ```yaml
@@ -417,11 +417,11 @@ entities:
         name: Dining Ceiling
 ```
 
-#### Other special rows
+#### 其他特殊行
 
 <p class='img'>
-<img src='/images/dashboards/entity_row_special.jpg' alt='Screenshot of other special rows'>
-Screenshot of other special rows.
+<img src='/images/dashboards/entity_row_special.jpg' alt='其他特殊行截图'>
+其他特殊行截图。
 </p>
 
 ```yaml

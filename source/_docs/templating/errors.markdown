@@ -1,44 +1,44 @@
 ---
-title: "Troubleshooting template errors"
-description: "Common template error messages with plain-language explanations and fixes."
+title: "模板错误故障排除"
+description: "常见的模板错误信息，附通俗易懂的解释和解决方法。"
 related:
   - docs: /docs/templating/debugging/
-    title: Debugging templates
+    title: 调试模板
   - docs: /docs/templating/types/
-    title: Types and conversion
+    title: 类型与转换
   - docs: /template-functions/typeof/
-    title: "`typeof` function"
+    title: "`typeof` 函数"
   - docs: /template-functions/has_value/
-    title: "`has_value` function"
+    title: "`has_value` 函数"
 ---
 
-This page lists template error messages you might run into, what each one means in plain language, and how to fix it. If the message you see doesn't match exactly, look for the closest one. The names of types and variables change, but the shape of each error stays the same.
+本页面列出了你可能遇到的模板错误信息、每条信息的通俗含义，以及如何修复。如果你看到的消息与这里不完全一致，请查找最接近的一条。类型和变量的名称会变化，但每种错误的形式是相同的。
 
-You can find most of these messages in the template editor and in the logs. If a template in the conditions or actions of an automation or script fails, the trace of the run also shows the error, on the step where it happened. For the steps to open a trace, refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
+你可以在模板编辑器和日志中找到大部分此类消息。如果自动化或脚本的条件或动作中的模板失败，该次运行的追踪（trace）也会在发生错误的步骤上显示该错误。有关打开追踪的步骤，请参阅[查看自动化的追踪](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
 
-For a general debugging workflow, refer to [Debugging templates](/docs/templating/debugging/).
+有关通用的调试流程，请参阅[调试模板](/docs/templating/debugging/)。
 
-## Undefined value errors
+## 未定义值错误
 
 <a id="undefinederror-foo-is-undefined"></a>
 
 {% details "UndefinedError: 'foo' is undefined" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `UndefinedError: 'foo' is undefined`. Or, the result is empty, and the template editor shows `'foo' is undefined` as a warning. In the log, the warning reads `Template variable warning: 'foo' is undefined when rendering '...'`.
+模板编辑器或日志显示错误 `UndefinedError: 'foo' is undefined`。或者，结果为空，模板编辑器将 `'foo' is undefined` 显示为警告。在日志中，警告内容为 `Template variable warning: 'foo' is undefined when rendering '...'`。
 
-#### Description
+#### 说明
 
-The template is trying to use a variable named `foo` that doesn't exist. Either the name is misspelled, or the variable was never set.
+模板试图使用一个名为 `foo` 的变量，但该变量不存在。要么是名称拼写错误，要么是该变量从未被设置。
 
-If you only show or check the variable, as in `{{ foo }}` or `{% if foo %}`, you get the warning. The error only appears when the template uses the variable further, for example in `{{ foo + 1 }}` or `{{ foo.bar }}`.
+如果你只是显示或检查该变量，例如 `{{ foo }}` 或 `{% if foo %}`，你会得到警告。只有当模板进一步使用该变量时，例如在 `{{ foo + 1 }}` 或 `{{ foo.bar }}` 中，才会出现错误。
 
-#### Resolution
+#### 解决方法
 
-- Check the spelling of every name in the template. [`states`](/template-functions/states/) and `state` are different; `trigger.to_state` and `trigger.tostate` are different.
-- If you use a variable with `{% set name = value %}`, make sure the `set` runs before the variable is used.
-- If you expect the variable to come from an automation trigger (`trigger.*`) or a template entity (`this.*`), remember these only exist in those contexts. They aren't available in the template editor under {% my tools_template title="**Settings** > **Tools** > **Template**" %}. To test the template in the editor anyway, define the variables yourself. For the steps, refer to [Testing a template](/docs/tools/dev-tools/#testing-a-template).
+- 检查模板中每个名称的拼写。[`states`](/template-functions/states/) 和 `state` 是不同的；`trigger.to_state` 和 `trigger.tostate` 也是不同的。
+- 如果你使用 `{% set name = value %}` 定义变量，请确保 `set` 在变量被使用之前执行。
+- 如果你期望变量来自自动化触发器（`trigger.*`）或模板实体（`this.*`），请记住它们只存在于那些上下文中。在 {% my tools_template title="**Settings** > **Tools** > **Template**" %} 下的模板编辑器中它们不可用。如果仍想在编辑器中测试模板，请自行定义这些变量。有关步骤，请参阅[测试模板](/docs/tools/dev-tools/#testing-a-template)。
 
 {% enddetails %}
 
@@ -46,21 +46,21 @@ If you only show or check the variable, as in `{{ foo }}` or `{% if foo %}`, you
 
 {% details "UndefinedError: 'dict object' has no attribute 'foo'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `UndefinedError: 'dict object' has no attribute 'foo'`. Or, the result is empty, and the template editor shows the same message as a warning.
+模板编辑器或日志显示错误 `UndefinedError: 'dict object' has no attribute 'foo'`。或者，结果为空，模板编辑器将同样的消息显示为警告。
 
-#### Description
+#### 说明
 
-You tried to read a key named `foo` from a dictionary, but that key doesn't exist.
+你试图从字典中读取一个名为 `foo` 的键，但该键不存在。
 
-If you only show the value, as in `{{ data.foo }}`, you get the warning. The error only appears when the template uses the value further, for example in `{{ data.foo + 1 }}`.
+如果你只是显示该值，例如 `{{ data.foo }}`，你会得到警告。只有当模板进一步使用该值时，例如在 `{{ data.foo + 1 }}` 中，才会出现错误。
 
-#### Resolution
+#### 解决方法
 
-- Use `.get('foo', default_value)` to return a default when the key is missing: `data.get('foo', 0)`.
-- Or check for the key first with `if 'foo' in data`.
-- If the dictionary comes from a JSON response, show it with `{{ data | tojson }}` to see exactly which keys are there.
+- 使用 `.get('foo', default_value)` 在键缺失时返回默认值：`data.get('foo', 0)`。
+- 或者先用 `if 'foo' in data` 检查键是否存在。
+- 如果字典来自 JSON 响应，可以用 `{{ data | tojson }}` 显示它，以确切查看其中有哪些键。
 
 {% enddetails %}
 
@@ -68,20 +68,20 @@ If you only show the value, as in `{{ data.foo }}`, you get the warning. The err
 
 {% details "UndefinedError: 'None' has no attribute 'state'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `UndefinedError: 'None' has no attribute 'state'`. Or, the result is empty, and the template editor shows the same message as a warning.
+模板编辑器或日志显示错误 `UndefinedError: 'None' has no attribute 'state'`。或者，结果为空，模板编辑器将同样的消息显示为警告。
 
-#### Description
+#### 说明
 
-You used dot notation like `states.sensor.temperature.state`, and the entity `sensor.temperature` doesn't exist, or isn't set up yet. `states.sensor.temperature` then returns `None`, which has no `state`. Usually, the entity ID is misspelled.
+你使用了类似 `states.sensor.temperature.state` 的点号表示法，而实体 `sensor.temperature` 不存在，或者尚未设置。此时 `states.sensor.temperature` 返回 `None`，而 `None` 没有 `state`。通常，这是实体 ID 拼写错误导致的。
 
-If you only show the value, as in `{{ states.sensor.temperature.state }}`, you get the warning. The error only appears when the template uses the value further, for example in `{{ states.sensor.temperature.state | float }}`.
+如果你只是显示该值，例如 `{{ states.sensor.temperature.state }}`，你会得到警告。只有当模板进一步使用该值时，例如在 `{{ states.sensor.temperature.state | float }}` 中，才会出现错误。
 
-#### Resolution
+#### 解决方法
 
-- Use `states('sensor.temperature')` instead. The function version returns the text `'unknown'` for missing entities instead of raising an error, which is safer.
-- Verify the entity ID in {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+- 改用 `states('sensor.temperature')`。函数版本对缺失的实体会返回文本 `'unknown'` 而不是抛出错误，这样更安全。
+- 在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中核实实体 ID。
 
 {% enddetails %}
 
@@ -89,19 +89,19 @@ If you only show the value, as in `{{ states.sensor.temperature.state }}`, you g
 
 {% details "No first item, sequence was empty" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `UndefinedError: No first item, sequence was empty`. Or, the result is empty, and the template editor shows `No first item, sequence was empty` as a warning. For [`last`](/template-functions/last/), the message is `No last item, sequence was empty`.
+模板编辑器或日志显示错误 `UndefinedError: No first item, sequence was empty`。或者，结果为空，模板编辑器将 `No first item, sequence was empty` 显示为警告。对于 [`last`](/template-functions/last/)，消息为 `No last item, sequence was empty`。
 
-#### Description
+#### 说明
 
-You used [`first`](/template-functions/first/) or [`last`](/template-functions/last/) on a list that turned out to be empty. There is nothing to return.
+你在一个结果为空的列表上使用了 [`first`](/template-functions/first/) 或 [`last`](/template-functions/last/)。没有可返回的内容。
 
-If you only show the result, you get the warning. The error only appears when the template uses the result further, for example in `{{ (items | first).name }}`.
+如果你只是显示结果，你会得到警告。只有当模板进一步使用该结果时，例如在 `{{ (items | first).name }}` 中，才会出现错误。
 
-#### Resolution
+#### 解决方法
 
-Check the list length first, or use [`default`](/template-functions/default/):
+先检查列表长度，或使用 [`default`](/template-functions/default/)：
 
 {% example %}
 template: |
@@ -112,24 +112,24 @@ output: "nothing"
 
 {% enddetails %}
 
-## Type errors
+## 类型错误
 
 <a id="typeerror-can-only-concatenate-str-not-int-to-str"></a>
 <a id="typeerror-unsupported-operand-types-for--str-and-int"></a>
 
 {% details "TypeError: can only concatenate str (not &quot;int&quot;) to str" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TypeError: can only concatenate str (not "int") to str`. Other math operations give a similar message. For example, `"22.5" - 5` gives `TypeError: unsupported operand type(s) for -: 'str' and 'int'`.
+模板编辑器或日志显示错误 `TypeError: can only concatenate str (not "int") to str`。其他数学运算会给出类似的消息。例如，`"22.5" - 5` 会给出 `TypeError: unsupported operand type(s) for -: 'str' and 'int'`。
 
-#### Description
+#### 说明
 
-You're trying to do math between a piece of text and a number. This happens most often with entity states, because every state is stored as text. `"22.5" + 5` doesn't work.
+你试图在一段文本和一个数字之间进行数学运算。这种情况最常发生在实体状态上，因为每个状态都以文本形式存储。`"22.5" + 5` 是行不通的。
 
-#### Resolution
+#### 解决方法
 
-Convert the text to a number first with `| float(0)` or `| int(0)`:
+先用 `| float(0)` 或 `| int(0)` 将文本转换为数字：
 
 {% example %}
 template: |
@@ -137,7 +137,7 @@ template: |
 output: "27.5"
 {% endexample %}
 
-The `0` is a fallback used when the conversion fails (for example, when the sensor is `unavailable`). For details, refer to [Types and conversion](/docs/templating/types/).
+`0` 是转换失败时使用的回退值（例如，当传感器为 `unavailable` 时）。详情请参阅[类型与转换](/docs/templating/types/)。
 
 {% enddetails %}
 
@@ -145,17 +145,17 @@ The `0` is a fallback used when the conversion fails (for example, when the sens
 
 {% details "TypeError: '>' not supported between instances of 'str' and 'int'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TypeError: '>' not supported between instances of 'str' and 'int'`. The message shows the operator you used, such as `<` or `>=`.
+模板编辑器或日志显示错误 `TypeError: '>' not supported between instances of 'str' and 'int'`。消息中会显示你使用的运算符，例如 `<` 或 `>=`。
 
-#### Description
+#### 说明
 
-You compared a piece of text with a number, for example, `states('sensor.temperature') > 20`. Entity states are stored as text, so the comparison doesn't work.
+你将一段文本与一个数字进行了比较，例如 `states('sensor.temperature') > 20`。实体状态以文本形式存储，因此这种比较行不通。
 
-#### Resolution
+#### 解决方法
 
-Convert the text to a number first with `| float(0)` or `| int(0)`:
+先用 `| float(0)` 或 `| int(0)` 将文本转换为数字：
 
 {% example %}
 template: |
@@ -169,17 +169,17 @@ output: "True"
 
 {% details "ValueError: Template error: float got invalid input 'unavailable' when rendering template '...' but no default was specified" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `ValueError: Template error: float got invalid input 'unavailable' when rendering template '...' but no default was specified`. The same message comes from other functions, with their name instead of `float`. These include [`int`](/template-functions/int/), [`as_timestamp`](/template-functions/as_timestamp/), [`strptime`](/template-functions/strptime/), [`round`](/template-functions/round/), and the `timestamp_*` functions.
+模板编辑器或日志显示错误 `ValueError: Template error: float got invalid input 'unavailable' when rendering template '...' but no default was specified`。其他函数也会给出同样的消息，只是把 `float` 换成它们的名称。这些函数包括 [`int`](/template-functions/int/)、[`as_timestamp`](/template-functions/as_timestamp/)、[`strptime`](/template-functions/strptime/)、[`round`](/template-functions/round/) 以及 `timestamp_*` 函数。
 
-#### Description
+#### 说明
 
-A conversion function got a value it can't convert, and you didn't give it a default to use instead. The value in quotes shows what it got. Common values are `unavailable` or `unknown` from an entity that isn't ready, and `None` from an attribute that doesn't exist.
+一个转换函数收到了它无法转换的值，而你没有提供默认值来替代使用。引号中的值显示了它收到的内容。常见的值有来自尚未就绪实体的 `unavailable` 或 `unknown`，以及来自不存在属性的 `None`。
 
-#### Resolution
+#### 解决方法
 
-Give the function a default value to use instead, for example, `| float(0)` for [`float`](/template-functions/float/):
+给函数提供一个默认值来替代使用，例如，为 [`float`](/template-functions/float/) 使用 `| float(0)`：
 
 {% example %}
 template: |
@@ -187,9 +187,9 @@ template: |
 output: "0"
 {% endexample %}
 
-If the value is the state of an entity, you can also check first whether the entity has a valid state, using [`has_value`](/template-functions/has_value/). `has_value` only checks entity states, not attributes.
+如果该值是实体的状态，你还可以先用 [`has_value`](/template-functions/has_value/) 检查实体是否具有有效状态。`has_value` 只检查实体状态，不检查属性。
 
-[`as_datetime`](/template-functions/as_datetime/) only gives this error for a value that isn't text, such as `None`. If it gets text it can't read as a date, such as `unavailable`, it returns `None` instead of an error.
+[`as_datetime`](/template-functions/as_datetime/) 只对不是文本的值（例如 `None`）给出此错误。如果它收到无法解析为日期的文本（例如 `unavailable`），它会返回 `None` 而不是报错。
 
 {% enddetails %}
 
@@ -197,17 +197,17 @@ If the value is the state of an entity, you can also check first whether the ent
 
 {% details "TypeError: object of type 'generator' has no len()" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TypeError: object of type 'generator' has no len()`.
+模板编辑器或日志显示错误 `TypeError: object of type 'generator' has no len()`。
 
-#### Description
+#### 说明
 
-You tried to count or measure an iterable directly. Filters like [`map`](/template-functions/map/), [`select`](/template-functions/select/), [`reject`](/template-functions/reject/), [`selectattr`](/template-functions/selectattr/), and [`rejectattr`](/template-functions/rejectattr/) return iterables, not lists. You can only count them after you turn them into a list.
+你试图直接对可迭代对象进行计数或测量。像 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`selectattr`](/template-functions/selectattr/) 和 [`rejectattr`](/template-functions/rejectattr/) 这样的过滤器返回的是可迭代对象，而不是列表。只有先将其转换为列表后才能计数。
 
-#### Resolution
+#### 解决方法
 
-Add `| list` to turn the iterable into a list first:
+添加 `| list` 先将可迭代对象转换为列表：
 
 {% example %}
 template: |
@@ -215,29 +215,29 @@ template: |
 output: "3"
 {% endexample %}
 
-For details, refer to [Iterables look like lists, but are not](/docs/templating/types/#iterables-look-like-lists-but-are-not).
+详情请参阅[可迭代对象看起来像列表，但不是列表](/docs/templating/types/#iterables-look-like-lists-but-are-not)。
 
 {% enddetails %}
 
-## Syntax errors
+## 语法错误
 
 <a id="templatesyntaxerror-expected-token-end-of-statement-block-got-x"></a>
 
 {% details "TemplateSyntaxError: expected token 'end of statement block', got 'X'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateSyntaxError: expected token 'end of statement block', got 'X'`. Inside `{{ ... }}`, the message says `'end of print statement'` instead.
+模板编辑器或日志显示错误 `TemplateSyntaxError: expected token 'end of statement block', got 'X'`。在 `{{ ... }}` 内部，消息会改为 `'end of print statement'`。
 
-#### Description
+#### 说明
 
-There is a typo or an unexpected character inside a `{% ... %}` or `{{ ... }}` block. Something is written that the template engine doesn't recognize. The message shows what it found instead of `X`.
+在 `{% ... %}` 或 `{{ ... }}` 块内部存在拼写错误或意外字符。写入了模板引擎无法识别的内容。消息会显示它找到的内容，代替 `X`。
 
-#### Resolution
+#### 解决方法
 
-- Check for missing commas, brackets, or quotes.
-- Verify that operators are spelled right (`==`, `!=`, `and`, `or`, `not`, `in`).
-- Make sure you used `is not`, not `not is`.
+- 检查是否缺少逗号、括号或引号。
+- 核实运算符拼写是否正确（`==`、`!=`、`and`、`or`、`not`、`in`）。
+- 确保你使用的是 `is not`，而不是 `not is`。
 
 {% enddetails %}
 
@@ -245,18 +245,18 @@ There is a typo or an unexpected character inside a `{% ... %}` or `{{ ... }}` b
 
 {% details "TemplateSyntaxError: Unexpected end of template" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateSyntaxError: Unexpected end of template`. The rest of the message names the block that isn't closed, for example, `The innermost block that needs to be closed is 'if'`.
+模板编辑器或日志显示错误 `TemplateSyntaxError: Unexpected end of template`。消息的其余部分会指出未关闭的块，例如 `The innermost block that needs to be closed is 'if'`。
 
-#### Description
+#### 说明
 
-A `{% if %}`, `{% for %}`, `{% set %}`, or `{% macro %}` block was opened but not closed. Every block tag needs a matching `{% endif %}`, `{% endfor %}`, `{% endset %}`, or `{% endmacro %}`.
+一个 `{% if %}`、`{% for %}`、`{% set %}` 或 `{% macro %}` 块被打开但没有关闭。每个块标签都需要一个匹配的 `{% endif %}`、`{% endfor %}`、`{% endset %}` 或 `{% endmacro %}`。
 
-#### Resolution
+#### 解决方法
 
-- Count the opening and closing tags. If you have two `{% if %}`, you need two `{% endif %}`.
-- Indent the template in the editor so you can see the structure.
+- 数一数开始和结束标签的数量。如果你有两个 `{% if %}`，就需要两个 `{% endif %}`。
+- 在编辑器中缩进模板，以便看清结构。
 
 {% enddetails %}
 
@@ -264,17 +264,17 @@ A `{% if %}`, `{% for %}`, `{% set %}`, or `{% macro %}` block was opened but no
 
 {% details "TemplateSyntaxError: tag name expected" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateSyntaxError: tag name expected`.
+模板编辑器或日志显示错误 `TemplateSyntaxError: tag name expected`。
 
-#### Description
+#### 说明
 
-You have a `{% %}` block with nothing inside, or with something the engine can't parse as a statement.
+你有一个 `{% %}` 块，里面什么都没有，或者包含引擎无法解析为语句的内容。
 
-#### Resolution
+#### 解决方法
 
-Remove empty `{% %}` markers. If you intended a comment, use `{# ... #}` instead.
+删除空的 `{% %}` 标记。如果你本意是写注释，请改用 `{# ... #}`。
 
 {% enddetails %}
 
@@ -282,19 +282,19 @@ Remove empty `{% %}` markers. If you intended a comment, use `{# ... #}` instead
 
 {% details "TemplateAssertionError: No test named 'foo'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateAssertionError: No test named 'foo'.` If the test is inside an `{% if %}` block or an inline `if`, the message is `TemplateRuntimeError: No test named 'foo' found.` instead.
+模板编辑器或日志显示错误 `TemplateAssertionError: No test named 'foo'.` 如果该测试位于 `{% if %}` 块或内联 `if` 中，消息会改为 `TemplateRuntimeError: No test named 'foo' found.`。
 
-#### Description
+#### 说明
 
-After `is`, you used a test name the engine doesn't know. Test names are lowercase. For example, `is none` works, but `is None` gives the error `No test named 'None'`.
+在 `is` 之后，你使用了引擎不认识的测试名称。测试名称都是小写的。例如，`is none` 可以工作，但 `is None` 会给出错误 `No test named 'None'`。
 
-Inside an `{% if %}` block or an inline `if`, the template engine only checks the test name when that part of the template runs. If it doesn't run, there's no error until the condition changes.
+在 `{% if %}` 块或内联 `if` 中，模板引擎只在该部分模板运行时才检查测试名称。如果它没有运行，在条件改变之前不会出现错误。
 
-#### Resolution
+#### 解决方法
 
-Check the test name against the [template functions reference](/template-functions/#comparison). Common tests are [`defined`](/template-functions/defined/), [`none`](/template-functions/none/), `number`, [`string`](/template-functions/string/), `boolean`, [`iterable`](/template-functions/iterable/), [`mapping`](/template-functions/mapping/), [`even`](/template-functions/even/), [`odd`](/template-functions/odd/), [`eq`](/template-functions/eq/), [`gt`](/template-functions/gt/), [`lt`](/template-functions/lt/), and `in`. Aliases like `equalto`, `greaterthan`, and `lessthan` also work.
+对照[模板函数参考](/template-functions/#comparison)检查测试名称。常见的测试有 [`defined`](/template-functions/defined/)、[`none`](/template-functions/none/)、`number`、[`string`](/template-functions/string/)、`boolean`、[`iterable`](/template-functions/iterable/)、[`mapping`](/template-functions/mapping/)、[`even`](/template-functions/even/)、[`odd`](/template-functions/odd/)、[`eq`](/template-functions/eq/)、[`gt`](/template-functions/gt/)、[`lt`](/template-functions/lt/) 和 `in`。像 `equalto`、`greaterthan` 和 `lessthan` 这样的别名也可以使用。
 
 {% enddetails %}
 
@@ -302,41 +302,41 @@ Check the test name against the [template functions reference](/template-functio
 
 {% details "TemplateAssertionError: No filter named 'foo'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateAssertionError: No filter named 'foo'.` If the filter is inside an `{% if %}` block or an inline `if`, the message is `TemplateRuntimeError: No filter named 'foo' found.` instead.
+模板编辑器或日志显示错误 `TemplateAssertionError: No filter named 'foo'.` 如果该过滤器位于 `{% if %}` 块或内联 `if` 中，消息会改为 `TemplateRuntimeError: No filter named 'foo' found.`。
 
-#### Description
+#### 说明
 
-After `|`, you used a filter name the engine doesn't know. Usually, the name is misspelled.
+在 `|` 之后，你使用了引擎不认识的过滤器名称。通常，这是名称拼写错误导致的。
 
-Inside an `{% if %}` block or an inline `if`, the template engine only checks the filter name when that part of the template runs. If it doesn't run, there's no error until the condition changes.
+在 `{% if %}` 块或内联 `if` 中，模板引擎只在该部分模板运行时才检查过滤器名称。如果它没有运行，在条件改变之前不会出现错误。
 
-#### Resolution
+#### 解决方法
 
-Check the filter name against the [template functions reference](/template-functions/).
+对照[模板函数参考](/template-functions/)检查过滤器名称。
 
 {% enddetails %}
 
-## Other template errors
+## 其他模板错误
 
 <a id="templateerror-invalid-entity-id-sensortemperature"></a>
 
 {% details "TemplateError: Invalid entity ID 'sensor.Temperature'" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateError: Invalid entity ID 'sensor.Temperature'`.
+模板编辑器或日志显示错误 `TemplateError: Invalid entity ID 'sensor.Temperature'`。
 
-#### Description
+#### 说明
 
-The entity ID in the template isn't a valid entity ID, and no entity matches it. For example, it contains capital letters or spaces. Entity IDs only use lowercase letters, numbers, and underscores, with one period between the domain and the name. Neither part can start or end with an underscore, and the entity ID can't contain two underscores in a row.
+模板中的实体 ID 不是有效的实体 ID，并且没有实体与之匹配。例如，它包含大写字母或空格。实体 ID 只能使用小写字母、数字和下划线，域和名称之间有一个句点。两部分都不能以下划线开头或结尾，并且实体 ID 不能包含连续两个下划线。
 
-You only get this error with dot or bracket notation, such as `states.sensor.Temperature` or `states['sensor.Temperature']`, and with [`state_translated`](/template-functions/state_translated/) and [`state_attr_translated`](/template-functions/state_attr_translated/). Functions like [`states`](/template-functions/states/), [`is_state`](/template-functions/is_state/), and [`state_attr`](/template-functions/state_attr/) don't check the entity ID. If they can't find the entity, they return `unknown`, `false`, or `none`.
+只有在使用点号或方括号表示法（例如 `states.sensor.Temperature` 或 `states['sensor.Temperature']`），以及使用 [`state_translated`](/template-functions/state_translated/) 和 [`state_attr_translated`](/template-functions/state_attr_translated/) 时，才会出现此错误。像 [`states`](/template-functions/states/)、[`is_state`](/template-functions/is_state/) 和 [`state_attr`](/template-functions/state_attr/) 这样的函数不会检查实体 ID。如果它们找不到实体，会返回 `unknown`、`false` 或 `none`。
 
-#### Resolution
+#### 解决方法
 
-Copy the entity ID from {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+从 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中复制实体 ID。
 
 {% enddetails %}
 
@@ -344,19 +344,19 @@ Copy the entity ID from {% my tools_states title="**Settings** > **Tools** > **S
 
 {% details "TemplateError: Use of 'states' is not supported in limited templates" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The log shows the error `TemplateError: Use of 'states' is not supported in limited templates`. The name in quotes shows which function you used.
+日志显示错误 `TemplateError: Use of 'states' is not supported in limited templates`。引号中的名称显示你使用了哪个函数。
 
-#### Description
+#### 说明
 
-The template runs in a place that only supports [limited templates](/docs/templating/limited-templates/), such as `trigger_variables`, some trigger options, or the `enabled` option of a trigger or condition. For the functions that aren't available there, refer to [What limited templates can't use](/docs/templating/limited-templates/#what-limited-templates-cant-use). For what else happens, depending on the field, refer to [How you notice a limited template error](/docs/templating/limited-templates/#how-you-notice-a-limited-template-error).
+该模板运行在只支持[受限模板](/docs/templating/limited-templates/)的地方，例如 `trigger_variables`、某些触发器选项，或触发器或条件的 `enabled` 选项。有关那里不可用的函数，请参阅[受限模板不能使用什么](/docs/templating/limited-templates/#what-limited-templates-cant-use)。有关根据字段的不同还会发生什么，请参阅[如何察觉受限模板错误](/docs/templating/limited-templates/#how-you-notice-a-limited-template-error)。
 
-People most often run into this with `now()` in `trigger_variables`.
+人们最常在 `trigger_variables` 中使用 `now()` 时遇到此问题。
 
-#### Resolution
+#### 解决方法
 
-Move the part that uses these functions to a place that supports full templates. For example, if you only need the value in the conditions or actions of an automation, use `variables` instead of `trigger_variables`. `variables` supports full templates, but is only evaluated after the automation starts. That's why the trigger options themselves can't use it.
+将使用这些函数的部分移到支持完整模板的地方。例如，如果你只需要在自动化的条件或动作中使用该值，请使用 `variables` 而不是 `trigger_variables`。`variables` 支持完整模板，但只在自动化启动之后才会求值。这就是触发器选项本身不能使用它的原因。
 
 {% enddetails %}
 
@@ -364,17 +364,17 @@ Move the part that uses these functions to a place that supports full templates.
 
 {% details "SecurityError: access to attribute 'append' of 'list' object is unsafe" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `SecurityError: access to attribute 'append' of 'list' object is unsafe.` Or, the result is empty, and the template editor shows the same kind of message as a warning.
+模板编辑器或日志显示错误 `SecurityError: access to attribute 'append' of 'list' object is unsafe.` 或者，结果为空，模板编辑器将同类消息显示为警告。
 
-#### Description
+#### 说明
 
-Templates run in a protected environment that doesn't allow changing lists or dictionaries, or accessing internal attributes. Calling `append`, `update`, or `pop` causes this error right away. If you only read an attribute that starts with `_`, you get the warning. The error only appears when the value is called or used further.
+模板运行在一个受保护的环境中，不允许修改列表或字典，也不允许访问内部属性。调用 `append`、`update` 或 `pop` 会立即导致此错误。如果你只是读取一个以下划线 `_` 开头的属性，你会得到警告。只有当该值被调用或进一步使用时，才会出现错误。
 
-#### Resolution
+#### 解决方法
 
-Build a new list instead of changing the existing one. For example, use `{% set items = items + ['new'] %}` instead of `{{ items.append('new') }}`. To collect values in a loop, use a `namespace`:
+构建一个新列表，而不是修改现有列表。例如，使用 `{% set items = items + ['new'] %}` 而不是 `{{ items.append('new') }}`。要在循环中收集值，请使用 `namespace`：
 
 {% example %}
 template: |
@@ -386,7 +386,7 @@ template: |
 output: "['kitchen', 'hall']"
 {% endexample %}
 
-For other ways to build a new list, such as sorting or removing items, refer to [Methods that change a list](/docs/templating/python-methods/#methods-that-change-a-list).
+有关构建新列表的其他方法，例如排序或移除元素，请参阅[修改列表的方法](/docs/templating/python-methods/#methods-that-change-a-list)。
 
 {% enddetails %}
 
@@ -394,38 +394,38 @@ For other ways to build a new list, such as sorting or removing items, refer to 
 
 {% details "TemplateError: Template output exceeded maximum size of 262144 characters" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-The template editor or the log shows the error `TemplateError: Template output exceeded maximum size of 262144 characters`.
+模板编辑器或日志显示错误 `TemplateError: Template output exceeded maximum size of 262144 characters`。
 
-#### Description
+#### 说明
 
-The template produced more than 262,144 characters of text. Home Assistant limits how large the result of a template can be.
+模板产生了超过 262,144 个字符的文本。Home Assistant 限制了模板结果的大小。
 
-#### Resolution
+#### 解决方法
 
-Return less data. For example, filter a list down to the entities you need, or return a count instead of the full list.
+返回更少的数据。例如，将列表过滤为仅包含你需要的实体，或者返回计数而不是完整列表。
 
 {% enddetails %}
 
-## YAML errors
+## YAML 错误
 
 <a id="invalid-key-in-yaml"></a>
 <a id="yaml-error-could-not-find-expected-"></a>
 
 {% details "invalid key: &quot;{&quot;states('sensor.temperature')&quot;: None}&quot;" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-When Home Assistant loads your YAML configuration, it shows the error `invalid key: "{"states('sensor.temperature')": None}"`, with the file and line. If the template starts with `{%`, the message is `found character '%' that cannot start any token` instead.
+当 Home Assistant 加载你的 YAML 配置时，它显示错误 `invalid key: "{"states('sensor.temperature')": None}"`，并附带文件和行号。如果模板以 `{%` 开头，消息会改为 `found character '%' that cannot start any token`。
 
-#### Description
+#### 说明
 
-Your YAML file contains a template with unquoted braces. If the value starts with `{{`, YAML reads the braces as a mapping, and the template ends up as an invalid key.
+你的 YAML 文件中包含一个带有未加引号的花括号的模板。如果值以 `{{` 开头，YAML 会将花括号解析为映射，模板最终会成为一个无效的键。
 
-#### Resolution
+#### 解决方法
 
-Wrap the single-line template in quotes, or use a multi-line block scalar:
+将单行模板用引号包裹，或使用多行块标量：
 
 ```yaml
 # Correct: quoted
@@ -436,20 +436,20 @@ value_template: >
   {{ states('sensor.temperature') }}
 ```
 
-For the full set of quoting rules, refer to [Templates in YAML](/docs/templating/yaml/).
+有关完整的引号使用规则，请参阅[YAML 中的模板](/docs/templating/yaml/)。
 
 {% enddetails %}
 
-## Next steps
+## 后续步骤
 
-- For a systematic approach to narrowing down any template problem, refer to [Debugging templates](/docs/templating/debugging/).
-- If the error came from a quoting or indentation issue, refer to [Templates in YAML](/docs/templating/yaml/).
-- If the error involves state values being text, refer to [Working with states](/docs/templating/states/).
+- 有关缩小任何模板问题范围的系统化方法，请参阅[调试模板](/docs/templating/debugging/)。
+- 如果错误源于引号或缩进问题，请参阅[YAML 中的模板](/docs/templating/yaml/)。
+- 如果错误涉及状态值为文本，请参阅[处理状态](/docs/templating/states/)。
 
-## Still stuck?
+## 仍然卡住了？
 
-The Home Assistant community is quick to help: join [Discord](https://discord.gg/home-assistant) for real-time chat, post on the [community forum](https://community.home-assistant.io) with your template and the exact error message, or share on [our subreddit](https://reddit.com/r/homeassistant).
+Home Assistant 社区很乐意提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你的模板和确切的错误信息，或在[我们的 subreddit](https://reddit.com/r/homeassistant) 上分享。
 
 {% tip %}
-AI assistants like ChatGPT or Claude can also explain or fix templates when you describe what you want in plain language. Paste in your template and the error message.
+像 ChatGPT 或 Claude 这样的 AI 助手也可以在你用通俗语言描述需求时解释或修复模板。把你的模板和错误信息粘贴进去即可。
 {% endtip %}

@@ -1,16 +1,16 @@
 ---
-description: Instructions on how to integrate Aranet devices into Home Assistant.
+description: 将 Aranet 设备集成到 Home Assistant 的说明。
 ha_release: 2022.12
 ha_domain: aranet
 ---
 
-Integrates [Aranet](https://aranet.com/) devices into Home Assistant.
+将 [Aranet](https://aranet.com/) 设备集成到 Home Assistant。
 
 {% include integrations/config_flow.md %}
 
-The Aranet integration will automatically discover devices once the [Bluetooth](/integrations/bluetooth) integration is enabled and functional.
+一旦 [Bluetooth](/integrations/bluetooth) 集成启用并正常工作，Aranet 集成将自动发现设备。
 
-## Supported devices
+## 支持的设备
 
 - [Aranet2](https://aranet.com/products/aranet2/)
 - [Aranet4](https://aranet.com/products/aranet4/)
@@ -18,14 +18,14 @@ The Aranet integration will automatically discover devices once the [Bluetooth](
 - [Aranet Radon Plus](https://aranet.com/products/aranet-radon-sensor)
 - [Aranet Radon One](https://aranet.com/en/home/products/aranet-radon-one-green)
 
-  The Aranet integration requires that your Aranet device is updated to at least firmware version 1.2.0 and has the "Smart Home integration" feature enabled. Both of these can be done within the settings portion of the Aranet Home mobile application on both Android and iOS.
+  Aranet 集成要求您的 Aranet 设备已更新至至少 1.2.0 版本的固件，并启用了“Smart Home integration”功能。这两项操作均可在 Android 和 iOS 上的 Aranet Home 移动应用的设置部分完成。
 
-## Data updates
+## 数据更新
 
-The Aranet integration does not connect to your device. It listens for the Bluetooth advertisements the device broadcasts when the **Smart Home integration** feature is enabled, and updates the sensors each time a new advertisement is received.
+Aranet 集成不会连接到您的设备。它监听设备在启用 **Smart Home integration** 功能时广播的蓝牙广播，并在每次接收到新的广播时更新传感器。
 
-Because the data is pushed by the device, Home Assistant only receives measurements while the device is within range of a [Bluetooth](/integrations/bluetooth) adapter or proxy. When the device is out of range, its sensors become unavailable.
+由于数据是由设备推送的，Home Assistant 仅在设备位于 [Bluetooth](/integrations/bluetooth) 适配器或代理的范围内时才会接收到测量数据。当设备超出范围时，其传感器将变为不可用。
 
-## Known limitations
+## 已知限制
 
-The integration does not import the measurement history stored on the device. Measurements taken while the device was out of range, or while Home Assistant was not running, are not backfilled when the connection is restored, and show up as gaps in the history. This differs from the Aranet Home app, which downloads the stored measurements when it reconnects to the device.
+该集成不会导入存储在设备上的测量历史记录。在设备超出范围期间或 Home Assistant 未运行期间采集的测量数据，不会在连接恢复后进行回填，而是在历史记录中显示为空白。这与 Aranet Home 应用不同，后者在重新连接到设备时会下载存储的测量数据。

@@ -1,6 +1,6 @@
 {% if include.product %}{% assign press_data = site.data.product_press[include.product] %}{% endif %}
-{% assign press_title = include.title | default: press_data.title | default: "Over 2.7 million households" %}
-{% assign press_lead = include.lead | default: press_data.lead | default: "Trusted by home automation experts and everyday users worldwide" %}
+{% assign press_title = include.title | default: press_data.title | default: "超过 270 万个家庭" %}
+{% assign press_lead = include.lead | default: press_data.lead | default: "深受家庭自动化专家和全球日常用户的信赖" %}
 {% assign press_cards = include.cards | default: press_data.cards | default: site.data.community_cards.cards %}
 {% assign press_columns = include.columns | default: 4 %}
 {% assign press_classes = "press-cards community-cards" %}
@@ -39,7 +39,7 @@
                   <p class="community-card__meta">
                     {% if card.author_image %}<img class="author" src="{{ card.author_image }}" alt="{{ card.author_image_alt }}">{% endif %}
                     <span>{{ card.author }}</span>
-                    {% if card_link_icon %}<img class="meta-link" src="{{ card_link_icon }}" alt="Link icon">{% endif %}
+                    {% if card_link_icon %}<img class="meta-link" src="{{ card_link_icon }}" alt="链接图标">{% endif %}
                   </p>
                 </div>
                 {% if card.background_image %}<img class="community-card__image" src="{{ card.background_image }}" alt="{{ card.background_image_alt }}">{% endif %}

@@ -1,44 +1,44 @@
 ---
-title: "Choose"
+title: "选择"
 building_block: choose
 category: decisions
-description: "Run the first group of actions whose conditions are met."
+description: "运行条件得到满足的第一组动作。"
 related_building_blocks:
   - if
   - condition
 ---
 
-The **Choose** building block has several options, each with its own conditions and actions. It runs the actions of the first option whose conditions are all met. If no option matches, it runs the default actions, if you added them. Use it when the automation or script should do one of several things, for example, something different in the morning, during the day, and at night.
+**选择**（Choose）构建块有多个选项，每个选项都有自己的条件和动作。它会运行第一个所有条件都得到满足的选项中的动作。如果没有选项匹配，并且你添加了默认动作，它会运行默认动作。当自动化或脚本需要执行多种操作之一时使用它，例如在早晨、白天和夜晚执行不同操作。
 
-## Using this building block from the user interface
+## 从用户界面使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Choose**.
-4. Under **Option 1**, add the conditions under **Conditions**, and the actions under **Actions**.
-5. Optional: To give the option a name, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-6. Optional: To edit an option in YAML, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML** on the option.
-7. Optional: To add another option, select **Add option**.
-8. Optional: To add actions that run if no option matches, select **Add default actions**.
-9. Select **Save**.
+1. 转到 {% my automations title="**Settings** > **Automations & scenes**" %} 并选择一个自动化。要编辑脚本，请转到 **脚本** 选项卡并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 选择 **块**，然后选择 **选择**。
+4. 在 **选项 1** 下，在 **条件** 下添加条件，在 **动作** 下添加动作。
+5. 可选：要为该选项命名，请选择 **菜单** {% icon "mdi:dots-vertical" %} > **重命名**。
+6. 可选：要在 YAML 中编辑某个选项，请在该选项上选择 **菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**。
+7. 可选：要添加另一个选项，请选择 **添加选项**。
+8. 可选：要添加在没有选项匹配时运行的动作，请选择 **添加默认动作**。
+9. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
-Conditions:
-  description: The [conditions](/conditions/) of the option. The option is used if all conditions are met.
+条件:
+  description: 该选项的[条件](/conditions/)。如果所有条件都满足，则使用该选项。
   required: true
-Actions:
-  description: The actions to run if the option is used.
+动作:
+  description: 如果使用该选项，要运行的动作。
   required: true
-Default actions:
-  description: The actions to run if no option matches.
+默认动作:
+  description: 如果没有选项匹配，要运行的动作。
   required: false
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `choose` with a list of options, each with `conditions` and a `sequence`. Optionally, add a `default` sequence. This works like "if, else if, else". This example runs a different script in the morning, during the day, and at night:
+在 YAML 中，使用 `choose` 和选项列表，每个选项都有 `conditions` 和 `sequence`。可选地，添加一个 `default` 序列。这类似于“if、else if、else”。此示例在早晨、白天和夜晚运行不同的脚本：
 
 {% example %}
 automation: |
@@ -76,42 +76,42 @@ automation: |
             entity_id: all
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 choose:
-  description: The list of options.
+  description: 选项列表。
   required: true
   type: list
   keys:
     alias:
-      description: The name of the option.
+      description: 选项的名称。
       required: false
       type: string
     conditions:
-      description: The conditions of the option. The option is used if all conditions are met. You can also use a template.
+      description: 选项的条件。如果所有条件都满足，则使用该选项。你也可以使用模板。
       required: true
       type: [list, template]
     sequence:
-      description: The actions to run if the option is used.
+      description: 如果使用该选项，要运行的动作。
       required: true
       type: list
 default:
-  description: The actions to run if no option matches.
+  description: 如果没有选项匹配，要运行的动作。
   required: false
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 注意事项
 
-- Only the first option whose conditions are met runs, even if the conditions of later options are also met.
-- To check several things that don't depend on each other, use a separate **Choose** for each, one after the other. For an example, refer to [Automation: turn on lights in rooms that are in use](#automation-turn-on-lights-in-rooms-that-are-in-use).
+- 只有第一个条件得到满足的选项会运行，即使后续选项的条件也得到满足。
+- 要检查多个彼此不依赖的事项，请为每个事项分别使用一个 **选择**，一个接一个地使用。有关示例，请参阅[自动化：打开有人使用的房间的灯光](#automation-turn-on-lights-in-rooms-that-are-in-use)。
 
-## Examples
+## 示例
 
-### Automation: Run a different script depending on the home mode
+### 自动化：根据家庭模式运行不同的脚本
 
-When the home mode changes, this automation runs a different script depending on the new mode. The conditions use the [shorthand notation of a template condition](/conditions/template/#shorthand-notation).
+当家庭模式发生变化时，此自动化会根据新模式运行不同的脚本。条件使用[模板条件的简写形式](/conditions/template/#shorthand-notation)。
 
 {% details "YAML example" %}
 
@@ -146,34 +146,34 @@ automation: |
 
 {% enddetails %}
 
-### Automation: Turn on lights in rooms that are in use
+### 自动化：打开正在使用房间的灯光
 
-When the sun gets low, this automation turns on the porch and garden lights. If the TV in the living room is on, someone is probably in that room, so it also turns on the living room lights. The same goes for the computer in the studio. The two **Choose** building blocks don't depend on each other.
+当太阳高度降低时，此自动化会打开门廊和花园的灯。如果客厅的电视开着，房间里可能有人，因此它也会打开客厅的灯。工作室的电脑也是如此。这两个 **选择** 构建块彼此不依赖。
 
-- **Trigger**: Numeric state crossed threshold
-  - **Entity**: Sun (`sun.sun`)
-  - **Attribute**: Elevation
-  - **Below**: `4`
-- **Action**: Turn on light
-  - **Target**: Porch light (`light.porch`) and Garden light (`light.garden`)
-- **Action**: Choose
-  - **Option 1**:
-    - **Conditions**:
-      - **Condition**: State
-        - **Entity**: Living room TV (`binary_sensor.livingroom_tv`)
-        - **State**: On
-    - **Actions**:
-      - **Action**: Turn on light
-        - **Target**: Living room light (`light.livingroom`)
-- **Action**: Choose
-  - **Option 1**:
-    - **Conditions**:
-      - **Condition**: State
-        - **Entity**: Studio computer (`binary_sensor.studio_pc`)
-        - **State**: On
-    - **Actions**:
-      - **Action**: Turn on light
-        - **Target**: Studio light (`light.studio`)
+- **触发器**：数值状态跨过阈值
+  - **实体**：太阳（`sun.sun`）
+  - **属性**：仰角
+  - **低于**：`4`
+- **动作**：打开灯光
+  - **目标**：门廊灯（`light.porch`）和花园灯（`light.garden`）
+- **动作**：选择
+  - **选项 1**：
+    - **条件**：
+      - **条件**：状态
+        - **实体**：客厅电视（`binary_sensor.livingroom_tv`）
+        - **状态**：开启
+    - **动作**：
+      - **动作**：打开灯光
+        - **目标**：客厅灯（`light.livingroom`）
+- **动作**：选择
+  - **选项 1**：
+    - **条件**：
+      - **条件**：状态
+        - **实体**：工作室电脑（`binary_sensor.studio_pc`）
+        - **状态**：开启
+    - **动作**：
+      - **动作**：打开灯光
+        - **目标**：工作室灯（`light.studio`）
 
 {% details "YAML example" %}
 

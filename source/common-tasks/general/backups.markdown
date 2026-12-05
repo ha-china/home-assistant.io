@@ -1,716 +1,713 @@
 ---
-title: "Backups"
-description: "How to create, store, download, and restore backups of Home Assistant, including automatic backups, backup locations, encryption, and troubleshooting."
+title: "备份"
+description: "如何创建、存储、下载和恢复 Home Assistant 的备份，包括自动备份、备份位置、加密和故障排除。"
 related:
   - docs: /integrations/backup/
-    title: Backup integration
+    title: 备份集成
   - docs: /more-info/backup-emergency-kit/
-    title: Backup emergency kit
+    title: 备份应急工具包
   - docs: /common-tasks/os/#network-storage
-    title: Network storage
+    title: 网络存储
 ---
 
-It is important to regularly back up your Home Assistant setup. You may have spent many hours configuring your system and creating automations. Keep your configurations safe so that you can [restore](#restoring-a-backup) a system or migrate your Home Assistant to new hardware.
+定期备份您的 Home Assistant 设置非常重要。您可能已经花费了大量时间来配置系统和创建自动化。请妥善保管您的配置，以便能够[恢复](#restoring-a-backup)系统或将 Home Assistant 迁移到新硬件。
 
-## What a backup contains and where it's stored
+## 备份包含的内容及其存储位置
 
-Backups are encrypted by default and stored in a compressed archive file (.tar). By default, Home Assistant stores them locally, in one of the following folders:
+备份默认是加密的，并以压缩归档文件（.tar）的形式存储。默认情况下，Home Assistant 将其存储在本地以下文件夹之一：
 
-- On {% term "Home Assistant Operating System" %}, backups are in the `/backup` folder.
-- On {% term "Home Assistant Container" %}, for example when you run Home Assistant in Docker, backups are in the `backups` folder of your configuration directory.
+- 在 {% term "Home Assistant Operating System" %} 上，备份位于 `/backup` 文件夹中。
+- 在 {% term "Home Assistant Container" %} 上，例如当您在 Docker 中运行 Home Assistant 时，备份位于配置目录的 `backups` 文件夹中。
 
-On Home Assistant OS, you choose what a backup contains. When you create a backup, you can select the following parts:
+在 Home Assistant OS 上，您可以选择备份包含的内容。创建备份时，可以选择以下部分：
 
-- **Home Assistant settings** are the bare minimum needed to restore the system. They include the `config` folder and the SSL certificates in the `ssl` folder. Automatic backups always include them.
-- **History** is the historical data of your sensors, including your energy dashboard. It's stored in the default database. If you use a MariaDB or PostgreSQL database on another system, that database isn't included.
-- **Media** is the `media` folder, for example, with camera recordings.
-- **Share folder** is the `share` folder. Apps often use it for custom or older configurations.
-- **Local apps folder** contains the files of apps that you created yourself. The installed apps and their data are backed up under **Apps**.
-- **Apps** lets you include all apps, no apps, or the apps that you select.
+- **Home Assistant 设置**是恢复系统所需的最低要求。它包括 `config` 文件夹和 `ssl` 文件夹中的 SSL 证书。自动备份始终包含它们。
+- **历史记录**是传感器的历史数据，包括您的能源仪表盘。它存储在默认数据库中。如果您在其他系统上使用 MariaDB 或 PostgreSQL 数据库，则不包含该数据库。
+- **媒体**是 `media` 文件夹，例如包含摄像头录像。
+- **共享文件夹**是 `share` 文件夹。应用程序经常使用它来存放自定义或较旧的配置。
+- **本地应用文件夹**包含您自己创建的应用的文件。已安装的应用及其数据在**应用**下备份。
+- **应用**允许您包含所有应用、不包含任何应用，或选择您想要的应用。
 
-Some actions still use older terms. A full backup contains all of these parts, unless you exclude the history. A partial backup contains only the parts that you choose. For example, refer to [Create a full backup](/actions/hassio.backup_full/) and [Create a partial backup](/actions/hassio.backup_partial/).
+某些操作仍使用较旧的术语。完整备份包含所有这些部分，除非您排除了历史记录。部分备份仅包含您选择的部分。例如，请参阅[创建完整备份](/actions/hassio.backup_full/)和[创建部分备份](/actions/hassio.backup_partial/)。
 
-On Home Assistant Container, a backup contains the Home Assistant settings and, if you choose, the history. Apps, the media and share folders, and network storage are only available on Home Assistant OS.
+在 Home Assistant Container 上，备份包含 Home Assistant 设置，以及（如果您选择的话）历史记录。应用、媒体和共享文件夹以及网络存储仅在 Home Assistant OS 上可用。
 
-## What isn't in a backup
+## 备份中不包含的内容
 
-Some files are never part of a backup, because Home Assistant creates them again, or because they would make the backup much larger. A backup doesn't contain the following files:
+某些文件永远不会包含在备份中，因为 Home Assistant 会重新创建它们，或者因为它们会使备份变得非常大。备份不包含以下文件：
 
-- Log files, such as `home-assistant.log`.
-- Caches and temporary files, such as the `tts` folder with cached text-to-speech audio, and the `.cache` folder.
-- Backup files in the `backups` and `tmp_backups` folders inside the configuration folder, so that a backup doesn't contain older backups. A backup file that you copied to another place in the configuration folder is included.
-- On {% term "Home Assistant Operating System" %}, files that Home Assistant marked as damaged.
+- 日志文件，例如 `home-assistant.log`。
+- 缓存和临时文件，例如包含缓存的文本转语音音频的 `tts` 文件夹，以及 `.cache` 文件夹。
+- 配置文件夹内 `backups` 和 `tmp_backups` 文件夹中的备份文件，这样备份就不会包含较旧的备份。您复制到配置文件夹中其他位置的备份文件则会被包含。
+- 在 {% term "Home Assistant Operating System" %} 上，被 Home Assistant 标记为损坏的文件。
 
-The history is only included if you select it. On {% term "Home Assistant Operating System" %}, the same applies to the media folder, the share folder, and apps. To see which parts you can select, refer to [What a backup contains and where it's stored](#what-a-backup-contains-and-where-its-stored).
+历史记录只有在您选择它时才会被包含。在 {% term "Home Assistant Operating System" %} 上，媒体文件夹、共享文件夹和应用也是如此。要查看可以选择哪些部分，请参阅[备份包含的内容及其存储位置](#what-a-backup-contains-and-where-its-stored)。
 
-If Home Assistant stores its history in another database, such as MariaDB or PostgreSQL, that database isn't part of the Home Assistant settings in a backup. Where it's backed up depends on where it runs:
+如果 Home Assistant 将其历史记录存储在另一个数据库中，例如 MariaDB 或 PostgreSQL，则该数据库不属于备份中的 Home Assistant 设置。它的备份方式取决于其运行位置：
 
-- On {% term "Home Assistant Operating System" %}, if you run the database as an app, such as the **MariaDB** app, the database is backed up with the app. Include the app in the backup.
-- If the database runs on another system, it's never part of a backup. Back it up separately, for example, with the backup tools of the database.
+- 在 {% term "Home Assistant Operating System" %} 上，如果您以应用的形式运行该数据库，例如 **MariaDB** 应用，则该数据库会随应用一起备份。请将该应用包含在备份中。
+- 如果数据库运行在另一个系统上，则它永远不会包含在备份中。请单独备份它，例如使用该数据库的备份工具。
 
-For more about other databases, refer to [Custom database engines](/integrations/recorder/#custom-database-engines).
+有关其他数据库的更多信息，请参阅[自定义数据库引擎](/integrations/recorder/#custom-database-engines)。
 
-## Preparing for a backup
+## 准备备份
 
-Before creating a backup, check if you can reduce the size of the backup. This is especially important if you want to use the backup to migrate the system to new hardware, for example from a Raspberry Pi Compute Module&nbsp;4 to a Raspberry Pi Compute Module&nbsp;5.
+在创建备份之前，请检查是否可以减小备份的大小。如果您想使用备份将系统迁移到新硬件（例如从 Raspberry Pi Compute Module&nbsp;4 迁移到 Raspberry Pi Compute Module&nbsp;5），这一点尤其重要。
 
-1. Check if your configuration directory contains a large database file:
-   - Go to {% my system_health title="**Settings** > **System** > **Repairs**" %}.
-   - From the three dots {% icon "mdi:dots-vertical" %} menu, select **System information** and under the **Recorder** section, look for the **Estimated database size (MiB)**.
-   - By default, the data is kept for 10 days. If you have modified that to a longer period, check the [`recorder`](/integrations/recorder/) integration page for options to keep your database data down to a size that won't cause issues.
-   - Note the `purge_keep_days` option, and the include and exclude options.
-2. On Home Assistant OS, to check how much space you've used in total, go to {% my system_health title="**Settings** > **System** > **Repairs**" %}.
-   - From the three dots {% icon "mdi:dots-vertical" %} menu, select **System information**, and check under **Home Assistant Supervisor** > **Disk used**.
-   - If you have apps installed that you no longer use, uninstall those apps. Some apps require quite a bit of space. For the steps, refer to [Uninstalling an app](/common-tasks/os/apps/#uninstalling-an-app).
-3. If you want to store the backup on your network storage instead of just locally on your system, follow the steps on [adding a new network storage](/common-tasks/os/#add-a-new-network-storage) and select the **Backup** option.
+1. 检查您的配置目录中是否包含大型数据库文件：
+   - 前往 {% my system_health title="**设置** > **系统** > **修复**" %}。
+   - 从三个点 {% icon "mdi:dots-vertical" %} 菜单中选择**系统信息**，在**Recorder**部分下查找**预计数据库大小（MiB）**。
+   - 默认情况下，数据保留 10 天。如果您已将其修改为更长的期限，请查看 [`recorder`](/integrations/recorder/) 集成页面，了解将数据库数据保持在不会引起问题的大小的选项。
+   - 记下 `purge_keep_days` 选项以及包含和排除选项。
+2. 在 Home Assistant OS 上，要检查您总共使用了多少空间，请前往 {% my system_health title="**设置** > **系统** > **修复**" %}。
+   - 从三个点 {% icon "mdi:dots-vertical" %} 菜单中选择**系统信息**，然后在 **Home Assistant Supervisor** > **磁盘使用情况**下查看。
+   - 如果您安装了不再使用的应用，请卸载这些应用。有些应用需要相当多的空间。有关步骤，请参阅[卸载应用](/common-tasks/os/apps/#uninstalling-an-app)。
+3. 如果您想将备份存储在网络存储上，而不仅仅是本地系统上，请按照[添加新网络存储](/common-tasks/os/#add-a-new-network-storage)上的步骤操作，并选择**备份**选项。
 
-## Setting up an automatic backup process
+## 设置自动备份流程
 
-The automatic backup process creates a backup on a schedule and also deletes old automatic backups.
+自动备份流程会按计划创建备份，并删除旧的自动备份。
 
-1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}.
-2. On the **Set up backups** card, select **Set up backups**.
-   - Result: The **Encryption key** step opens.
-3. Under **Download emergency kit**, select **Download**, and store the file somewhere safe.
-   - You need the encryption key in the emergency kit to restore your backups.
-   - To learn more about backup encryption, refer to the documentation on the [backup emergency kit](/more-info/backup-emergency-kit/).
-4. Select **Next**.
-5. Choose how to set up your automatic backups:
-   - To use the recommended settings, select **Recommended**. Home Assistant backs up everything daily, except media, the share folder, and the local apps folder, and keeps the last 3 backups. It stores the backups on this system, and on Home Assistant Link if you are logged in.
-     - Result: Home Assistant saves the settings and creates the first backup. You're done.
-   - To choose your own settings, select **Custom**, and continue with the next step.
-6. On the **Automatic backups** step, define the schedule:
-   - Under **Schedule**, select **Daily**, or select **Custom days** to back up on specific days.
-   - Under **Time**, select **System optimal** to let Home Assistant pick a time after it cleans up its database. To pick the time yourself, select **Custom**.
-     - Make sure you pick a time when all your backup locations are available. Otherwise, the backup fails for the locations that aren't available.
-   - Under **Retention**, define how many backups to keep, or for how many days.
-     - Older automatic backups are deleted. For example: if you back up daily and keep 7 backups, the backups that are older than 7 days are deleted.
-     - These retention settings do not delete manual backups. However, Home Assistant Link replaces its previous backup whenever a new backup is uploaded, even if the previous backup was created manually.
-     - App update backups have their own limit. For details, refer to [App update backups](#app-update-backups).
-   - Select **Next**.
-7. On the **Backup data** step, define the data you want to back up, and select **Next**.
-   - It is recommended to leave out media and the share folder to reduce the size of the backup.
-   - A large backup also takes longer to restore.
-   - Some apps may also be quite large.
-8. On the **Locations** step, turn on the locations where you want to store your backups.
-   - To learn more about the locations, refer to the section on [defining backup locations](#defining-backup-locations).
-9. Select **Save and create backup**.
-   - Result: Home Assistant saves the settings and creates the first backup.
+1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}。
+2. 在**设置备份**卡片上，选择**设置备份**。
+   - 结果：将打开**加密密钥**步骤。
+3. 在**下载应急工具包**下，选择**下载**，并将文件存储在安全的地方。
+   - 您需要应急工具包中的加密密钥来恢复您的备份。
+   - 要了解有关备份加密的更多信息，请参阅[备份应急工具包](/more-info/backup-emergency-kit/)的文档。
+4. 选择**下一步**。
+5. 选择如何设置您的自动备份：
+   - 要使用推荐的设置，请选择**推荐**。Home Assistant 每天备份除媒体、共享文件夹和本地应用文件夹之外的所有内容，并保留最近 3 个备份。它将备份存储在此系统上，如果您已登录，还会存储在 Home Assistant Link 上。
+     - 结果：Home Assistant 保存设置并创建第一个备份。您已完成。
+   - 要选择您自己的设置，请选择**自定义**，然后继续下一步。
+6. 在**自动备份**步骤中，定义计划：
+   - 在**计划**下，选择**每天**，或选择**自定义日期**以在特定日期备份。
+   - 在**时间**下，选择**系统最佳**让 Home Assistant 在清理其数据库后选择一个时间。要自己选择时间，请选择**自定义**。
+     - 确保选择一个所有备份位置都可用的时间。否则，不可用位置的备份将失败。
+   - 在**保留**下，定义要保留多少个备份或保留多少天。
+     - 较旧的自动备份会被删除。例如：如果您每天备份并保留 7 个备份，则超过 7 天的备份会被删除。
+     - 这些保留设置不会删除手动备份。但是，每当上传新备份时，Home Assistant Link 都会替换其之前的备份，即使之前的备份是手动创建的。
+     - 应用更新备份有自己的限制。有关详细信息，请参阅[应用更新备份](#app-update-backups)。
+   - 选择**下一步**。
+7. 在**备份数据**步骤中，定义您要备份的数据，然后选择**下一步**。
+   - 建议不包含媒体和共享文件夹，以减小备份的大小。
+   - 大型备份的恢复时间也更长。
+   - 有些应用可能也相当大。
+8. 在**位置**步骤中，打开您要存储备份的位置。
+   - 要了解有关位置的更多信息，请参阅[定义备份位置](#defining-backup-locations)部分。
+9. 选择**保存并创建备份**。
+   - 结果：Home Assistant 保存设置并创建第一个备份。
 
-To change these settings later, go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}, and on the **Automatic backup** card, select **Configure backup settings**. On Home Assistant OS, this page also has **Backup preference when updating**. It defines whether Home Assistant creates a backup before an update. You can change this each time you update.
+要稍后更改这些设置，请前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，然后在**自动备份**卡片上选择**配置备份设置**。在 Home Assistant OS 上，此页面还有**更新时的备份偏好**。它定义 Home Assistant 是否在更新之前创建备份。您可以在每次更新时更改此设置。
 
-To download the emergency kit again, or to show or change your encryption key, use the **Encryption key** card on the backups page.
+要再次下载应急工具包，或显示或更改您的加密密钥，请使用备份页面上的**加密密钥**卡片。
 
-## Defining backup locations
+## 定义备份位置
 
-You might need a backup in case your system has crashed. If you only store backups on the device itself, you won't be able to access them easily. It is recommended to keep a copy on another system (outside of Home Assistant) and ideally also one off-site.
+在系统崩溃的情况下，您可能需要备份。如果您只将备份存储在设备本身上，您将无法轻松访问它们。建议在另一个系统上（Home Assistant 之外）保留一份副本，最好还有一份异地副本。
 
 {% note %}
-You will find an overview of integrations which provide a backup location [here](/integrations/#backup).
+您可以在[这里](/integrations/#backup)找到提供备份位置的集成概览。
 {% endnote %}
 
-### About the backup storage on Home Assistant Link
+### 关于 Home Assistant Link 上的备份存储
 
-If you have Home Assistant Link, you can store a backup of maximum 5&nbsp;GB on Home Assistant Link. This cloud storage space is available for all existing and new Home Assistant Link subscribers without additional cost. It stores one backup file: the backup that was last saved to Home Assistant Link. These backups are always encrypted. To restore encrypted backups, you need the encryption key stored in the [backup emergency kit](/more-info/backup-emergency-kit/).
+如果您拥有 Home Assistant Link，您可以在 Home Assistant Link 上存储最大 5&nbsp;GB 的备份。此云存储空间可供所有现有和新的 Home Assistant Link 订阅者使用，无需额外费用。它存储一个备份文件：最后保存到 Home Assistant Link 的备份。这些备份始终是加密的。要恢复加密的备份，您需要存储在[备份应急工具包](/more-info/backup-emergency-kit/)中的加密密钥。
 
-### To define the backup location for automatic backups
+### 定义自动备份的备份位置
 
-1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}, and on the **Automatic backup** card, select **Configure backup settings**.
-2. Under **Locations**, turn on all the backup locations you want to use.
-   - If you don't see Home Assistant Link in the list, you are not [logged in](https://www.nabucasa.com/config/).
-   - If you want to back up to your NAS (such as [Synology](/integrations/synology_dsm/#backup-location)) or a cloud provider (such as [Google Drive](/integrations/google_drive/) or [Microsoft OneDrive](/integrations/onedrive/)), check their integration documentation for specific instructions on setting up a Home Assistant backup.
-   - If you don't see your network storage or local disk, you haven't added it with the **Backup** usage. Follow the steps on [adding a new network storage](/common-tasks/os/#add-a-new-network-storage) or [adding a local disk](/common-tasks/os/#adding-a-local-disk), and select the **Backup** usage.
-3. To change the encryption or the retention of a location, select the cog {% icon "mdi:cog" %} next to it.
-   - Under **Encryption**, select **Turn off** or **Turn on**. Backups on Home Assistant Link are always encrypted.
-   - Under **Retention for this system**, or the retention for another location, select **Use global settings**, or set a retention for this location only. Home Assistant Link always keeps only one backup.
+1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，然后在**自动备份**卡片上选择**配置备份设置**。
+2. 在**位置**下，打开您要使用的所有备份位置。
+   - 如果您在列表中没有看到 Home Assistant Link，说明您没有[登录](https://www.nabucasa.com/config/)。
+   - 如果您想备份到您的 NAS（例如 [Synology](/integrations/synology_dsm/#backup-location)）或云服务提供商（例如 [Google Drive](/integrations/google_drive/) 或 [Microsoft OneDrive](/integrations/onedrive/)），请查看它们的集成文档，了解设置 Home Assistant 备份的具体说明。
+   - 如果您没有看到您的网络存储或本地磁盘，说明您尚未以**备份**用途添加它。请按照[添加新网络存储](/common-tasks/os/#add-a-new-network-storage)或[添加本地磁盘](/common-tasks/os/#adding-a-local-disk)上的步骤操作，并选择**备份**用途。
+3. 要更改某个位置的加密或保留设置，请选择其旁边的齿轮图标 {% icon "mdi:cog" %}。
+   - 在**加密**下，选择**关闭**或**打开**。Home Assistant Link 上的备份始终是加密的。
+   - 在**此系统的保留设置**或其他位置的保留设置下，选择**使用全局设置**，或仅为该位置设置保留策略。Home Assistant Link 始终只保留一个备份。
 
-## Creating a backup automation using the backup action
+## 使用备份动作创建备份自动化
 
-If the backup automation settings provided in the UI do not match your use case, you can manually configure your own backup automation using the [`backup.create_automatic`](/actions/backup.create_automatic/) action.
+如果 UI 中提供的备份自动化设置不符合您的使用场景，您可以使用 [`backup.create_automatic`](/actions/backup.create_automatic/) 动作手动配置您自己的备份自动化。
 
-Using the {% my tools_perform_action service="backup.create_automatic" %} action in your own automation allows you to create automated backups on any schedule you like, or even add conditions and actions around it. For example, you could make an automation that triggers on a calendar, turns on your NAS, waits until it is online, and then triggers a backup.
+在您自己的自动化中使用 {% my tools_perform_action service="backup.create_automatic" %} 动作，可以让您按照您喜欢的任何计划创建自动备份，甚至可以在其周围添加条件和动作。例如，您可以创建一个由日历触发、打开您的 NAS、等待其上线，然后触发备份的自动化。
 
-To get notified when an automatic backup fails, use the event entity and sensors of the [Backup integration](/integrations/backup/#event-entity).
+要在自动备份失败时收到通知，请使用[备份集成](/integrations/backup/#event-entity)的事件实体和传感器。
 
-## Creating a manual backup
+## 创建手动备份
 
-This creates a backup instantly. You can create a manual backup at any time, irrespective of any automatic backups you may have defined.
+这会立即创建一个备份。您可以随时创建手动备份，与您可能定义的任何自动备份无关。
 
-1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}.
-2. In the lower-right corner, select **Backup now**.
-   - If you haven't set up backups yet, the setup opens instead. Follow the steps on [setting up an automatic backup process](#setting-up-an-automatic-backup-process).
-3. Select **Manual backup**.
-4. On the **Backup data** step, define the data you want to back up, and select **Next**.
-   - It is recommended to leave out media and the share folder to reduce the size of the backup.
-   - A large backup also takes longer to restore.
-   - Some apps may also be quite large.
-5. On the **Synchronization** step, enter a **Backup name**, and choose the **Locations**.
-   - To learn more about the locations, refer to the section on [defining backup locations](#defining-backup-locations).
-   - To store the backup on Home Assistant Link, include the Home Assistant settings in the backup data.
-6. To start the backup process, select **Create backup**.
-   - A bar at the top of the **Backups** page shows the progress, including the upload progress to some locations.
+1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}。
+2. 在右下角，选择**立即备份**。
+   - 如果您尚未设置备份，则会打开设置页面。请按照[设置自动备份流程](#setting-up-an-automatic-backup-process)上的步骤操作。
+3. 选择**手动备份**。
+4. 在**备份数据**步骤中，定义您要备份的数据，然后选择**下一步**。
+   - 建议不包含媒体和共享文件夹，以减小备份的大小。
+   - 大型备份的恢复时间也更长。
+   - 有些应用可能也相当大。
+5. 在**同步**步骤中，输入**备份名称**，并选择**位置**。
+   - 要了解有关位置的更多信息，请参阅[定义备份位置](#defining-backup-locations)部分。
+   - 要将备份存储在 Home Assistant Link 上，请在备份数据中包含 Home Assistant 设置。
+6. 要开始备份过程，请选择**创建备份**。
+   - **备份**页面顶部的进度条会显示进度，包括向某些位置的上传进度。
 
-## Downloading your local backups
+## 下载您的本地备份
 
-When you download a backup from the Home Assistant backup page, it is decrypted on the fly, so that you can view the data using your favorite archive tool. This works for all backup locations, including Home Assistant Link, if the backup uses your current encryption key. If the backup uses a different key, Home Assistant asks for that key. You can also download the backup encrypted.
+当您从 Home Assistant 备份页面下载备份时，它会被即时解密，以便您可以使用自己喜欢的归档工具查看数据。这适用于所有备份位置，包括 Home Assistant Link，前提是备份使用您当前的加密密钥。如果备份使用不同的密钥，Home Assistant 会要求输入该密钥。您也可以下载加密的备份。
 
-To store a local backup on another device, you can download it from the backups page, or copy it from the backup folder.
+要将本地备份存储到另一个设备上，您可以从备份页面下载它，或从备份文件夹中复制它。
 
-### To download a backup from the backups page
+### 从备份页面下载备份
+1. 在 {% my supervisor_backups title="**设置** > **系统** > **备份**" %} 下，选择 **显示所有备份**。
+2. 在列表中，在您要下载的备份所在行，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **下载**。
+   - 结果：备份将存储在您计算机的 **下载** 文件夹中。
+3. 如果备份存储在多个位置，您可以选择从哪里下载：
+   - 选择该备份，然后在 **位置** 下，选择三个点 {% icon "mdi:dots-vertical" %}，并选择 **从此位置下载**。
 
-1. Under {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}, select **Show all backups**.
-2. In the list, on the row of the backup you want to download, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Download**.
-   - Result: The backup is stored in the **Downloads** folder of your computer.
-3. If a backup is stored in several locations, you can choose where to download it from:
-   - Select the backup, and under **Locations**, select the three dots {% icon "mdi:dots-vertical" %} and select **Download from this location**.
+### 从备份文件夹复制备份
 
-### To copy backups from the backup folder
+在 {% term "Home Assistant Operating System" %} 上，您还可以直接从 `backup` 文件夹复制备份。
 
-On {% term "Home Assistant Operating System" %}, you can also copy backups directly from the `backup` folder.
+1. 如果尚未操作，请使用其中列出的一种方法[配置对 Home Assistant 文件的访问](/common-tasks/os/#configuring-access-to-files)。
+   - 例如，[使用 Samba share 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)。
+2. 在文件资源管理器中，访问 Home Assistant，打开 `backup` 文件夹并将文件复制到您的计算机。
 
-1. If you haven't already done so, [configure access to files on Home Assistant](/common-tasks/os/#configuring-access-to-files), using one of the methods listed there.
-   - For example, [use the Samba share app](/common-tasks/os/#installing-and-using-the-samba-share-app).
-2. In your file explorer, access Home Assistant, open the `backup` folder and copy the file to your computer.
+## 从 Home Assistant Link 下载备份
 
-## Downloading a backup from Home Assistant Link
+如果您在创建备份时已登录 Home Assistant Link 并启用了 Link 备份，则您的最新备份会存储在 Home Assistant Link 上。
 
-If you were logged in to Home Assistant Link and had Link backup enabled when creating a backup, your last backup is stored on Home Assistant Link.
+您可以从 Home Assistant 的备份页面下载备份，也可以从您的 Home Assistant Link 账户下载。
 
-You can download the backup from the backups page in Home Assistant, or from your Home Assistant Link account.
+### 从备份页面下载 Home Assistant Link 备份
 
-### To download a Home Assistant Link backup from the backups page
+1. 在 Home Assistant 中，前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，并选择 **显示所有备份**。
+2. 从列表中选择该备份。
+3. 在 **位置** 下，选择三个点 {% icon "mdi:dots-vertical" %}，并选择 **从此位置下载**。
 
-1. In Home Assistant, go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %} and select **Show all backups**.
-2. Select the backup from the list.
-3. Under **Locations**, select the three dots {% icon "mdi:dots-vertical" %} and select **Download from this location**.
+### 从您的 Home Assistant Link 账户下载备份
 
-### To download a backup from your Home Assistant Link account
+1. 登录您的 [Home Assistant Link 账户](https://account.nabucasa.com/)。
+2. 在 **Link 服务** > **备份** 下，找到最新的可用备份文件，并选择 **下载**。
 
-1. Log in to your [Home Assistant Link account](https://account.nabucasa.com/).
-2. Under **Link services** > **Backups**, find the latest available backup file, and select **Download**.
+## 应用更新备份
 
-## App update backups
+在 {% term "Home Assistant Operating System" %} 上，Home Assistant 可以在更新应用之前创建该应用的备份。此应用更新备份包含该应用及其数据，因此您可以在需要时回退到应用的先前版本。
 
-On {% term "Home Assistant Operating System" %}, Home Assistant can create a backup of an app before it updates the app. This app update backup contains the app and its data, so you can go back to the previous version of the app if needed.
+- 应用更新备份存储在默认的本地备份位置。默认是系统本身，除非您添加了用于备份的网络存储或本地磁盘。您添加的第一个具有 **备份** 用途的存储将成为默认位置。详情请参阅[默认本地备份位置](/common-tasks/os/#default-local-backup-location)。
+- 默认情况下，Home Assistant 为每个应用保留一个应用更新备份，并删除较旧的备份。
+- 自动备份的保留策略不会删除应用更新备份。
 
-- App update backups are stored in the default local backup location. This is the system itself, unless you added network storage or a local disk for backups. The first storage that you add with the **Backup** usage becomes the default location. For details, refer to [Default local backup location](/common-tasks/os/#default-local-backup-location).
-- By default, Home Assistant keeps one app update backup per app, and deletes older ones.
-- The retention of automatic backups doesn't delete app update backups.
+### 更改应用更新备份设置
 
-### Changing app update backup settings
+1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，并选择 **应用更新备份** 卡片。
+   - 结果：将打开 **应用更新备份** 页面。
+2. 在 **更新时的备份偏好** 下，选择 **更新前备份** 或 **跳过备份**。
+   - 您仍然可以在每次更新应用时更改此设置。
+3. 在 **保留** 下，输入每个应用要保留的应用更新备份数量。
 
-1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}, and select the **App update backup** card.
-   - Result: The **App update backups** page opens.
-2. Under **Backup preference when updating**, select **Backup before update** or **Skip backups**.
-   - You can still change this each time you update an app.
-3. Under **Retention**, enter how many app update backups to keep per app.
+## 删除过时的备份
 
-## Deleting obsolete backups
+如果您为自动备份定义了保留策略，旧的自动备份将被自动删除。保留策略不会删除手动备份，因此您可能仍有一些想要删除的旧备份。Home Assistant Link 是个例外：它只保留最后上传到它的备份，即使是手动备份也是如此。
 
-If you defined a retention for automatic backups, old automatic backups are deleted automatically. The retention doesn't delete manual backups, so you might still have some old backups around that you want to delete. Home Assistant Link is an exception: it only keeps the last backup that was uploaded to it, also if that's a manual backup.
+您可以在 Home Assistant 中删除备份。Home Assistant Link 上的备份也可以从您的 Home Assistant Link 账户中删除。
 
-You can delete backups in Home Assistant. A backup on Home Assistant Link can also be deleted from your Home Assistant Link account.
-
-### To delete backups in Home Assistant
-
-1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %} and select **Show all backups**.
-2. Delete one or more backups:
-   - To delete one backup, select it from the list. Then, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
-   - To delete several backups, select the {% icon "mdi:format-list-checks" %} **Enter selection mode** button. Select the backups that you want to delete, and then select **Delete selected**.
-   - Consider keeping at least one recent backup, so that you can recover your system if needed.
-   - Result: The backups are deleted from all their locations, including Home Assistant Link.
-
-### To delete a backup from your Home Assistant Link account
-
-1. Log in to your [Home Assistant Link account](https://account.nabucasa.com/).
-2. Under **Backups**, delete the backup.
-
-## Restoring a backup
-
-There are two ways to use a backup:
-
-- On your current system to recover your settings.
-- During onboarding, to migrate your setup to a new device or to a device on which you performed a factory reset.
-
-### Estimated duration
-
-The time it takes to restore a backup depends on the size of the backup and on your hardware. Home Assistant reinstalls Home Assistant Core and all apps. For a larger installation, a restore can take about 45 minutes.
-
-Home Assistant restores directly from the backup, without making a temporary copy of it first. This saves free space and time, especially for backups on network storage.
-
-Don't turn off or unplug the system while the restore runs. To check that the restore is still running, refer to [The restore seems stuck or shows "Not found"](#symptom-the-restore-seems-stuck-or-shows-not-found).
-
-### Restoring a backup during onboarding
-
-You can use a backup during the onboarding process to restore your configuration.
-
-**Migration**: This procedure also works if you want to migrate from one device to another. In that case, use the backup of the old device on the new device. The target device can be a different device type. For example, you can migrate from a Raspberry&nbsp;Pi to another device.
-
-#### Prerequisites
-
-- This procedure assumes you have already completed the [installation](/installation/) procedure on your target device and are now viewing the welcome screen as part of the [onboarding](/getting-started/onboarding/).
-- The login credentials of the device from which you made the backup.
-- The [backup emergency kit](/more-info/backup-emergency-kit/) that contains the key needed to decrypt the backup.
-- On {% term "Home Assistant Operating System" %}, the system must meet the following conditions, or the restore doesn't start:
-  - It's connected to the internet.
-  - It has at least 2&nbsp;GB of free storage after you upload the backup.
-    - You can't check the free storage during onboarding. Instead, check how much storage your old system uses: On the old system, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}. From the three dots {% icon "mdi:dots-vertical" %} menu, select **System information**. Under **Home Assistant Supervisor**, look at **Disk used**.
-    - The storage of the new device must be larger than this value, plus at least 2&nbsp;GB.
-  - It's healthy. To check, in your browser, go to `http://homeassistant.local:4357`. The Observer opens, and under **Health**, it shows **Healthy**.
-  - If the restore doesn't start because of one of these conditions, refer to [The restore is blocked from execution](#symptom-the-restore-is-blocked-from-execution).
-- **Required storage capacity**: If you migrate the installation to a new device, make sure the new device has more storage capacity than the existing device.
-  - Before migrating, on the old system, check how much storage you used.
-  - Go to **{% my system_health title="Settings > System > Repairs > ... > System Information" %}**, and under **Home Assistant Supervisor**, look at the **Disk used** value.
-    - The target device must have more free space than the source device.
-    - If your target device is a Home Assistant Yellow, note that it is the size of the eMMC that is relevant.
-    - The restore process mainly uses the eMMC, not the NVMe.
-    - The size of the backup file is no indication of the size of your installation. To know the size of your installation, you need to check the **Disk used** value mentioned above.
-- If you are migrating to a new device:
-  - You do not need to transfer the backup to a USB or SD card to bring it to your device.
-  - You will be able to upload the backup file from the device you are accessing the onboarding from.
-
-#### To restore a backup during onboarding
-
-1. If you are migrating to a new device and you had controllers or radios connected (such as a Z-Wave stick or a Connect&nbsp;ZBT-2):
-   - make sure to plug them into the new device.
-2. Select the backup that you want to restore. It can be a backup file on your computer, or a backup stored on Home Assistant Link.
-   - To restore a backup file from your computer:
-     - On the welcome screen, select **Upload backup**.
-     - Select **Select backup file**.
-       - The file explorer opens on the device on which you are viewing the Home Assistant user interface.
-       - You can access any connected network drive from there.
-     - Select the backup file.
-   - To restore a backup from Home Assistant Link:
-     - On the welcome screen, select **Home Assistant Link**.
-     - Sign in to Home Assistant Link.
-3. In the dialog, select all the parts you want to restore.
-      - Your current system will be overwritten with the parts that you choose to restore.
-      - If you want to restore the complete configuration with all directories and apps, select everything.
-4. Enter the encryption key stored in the [backup emergency kit](/more-info/backup-emergency-kit/) of the system that created the backup.
-   - After the restore, new backups use the encryption key that is saved in the restored settings. Usually, that's the key you entered. To be sure that you have the right key, [download the emergency kit](/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe) again after the restore.
-   - If the key isn't accepted, refer to [The encryption key isn't accepted](#symptom-the-provided-encryption-key-was-incorrect).
-5. To start the process, select **Restore backup**.
-   - The restore may take a while, depending on the amount of data.
-   - Don't refresh the page. Just wait.
-     - If you refresh the page, you will see a "Not found" message. This is because the system is shutdown, wiped, and reinstalled from the backup. During that time, it won't be reachable.
-   - If your previous installation had certificates enabled directly for the [`http` integration](/integrations/http), when the restore is complete, it will no longer respond to `http://` requests. In this case, use `https://` (added `s`) instead.
-6. On the login screen, enter the credentials of the system from which you took the backup.
-   - The login password and username must match the ones you used at the time the backup was taken.
-   - Your dashboard should show all the elements as they were when you created the backup.
-   - If some devices are shown as unavailable, you may need to wake the battery-powered devices.
-7. If you had [network storage](/common-tasks/os/#network-storage) connected on the previous system, go to {% my storage title="**Settings** > **System** > **Storage**" %} and check that each network storage is listed and connected.
-   - If a share can't be reached during the restore, its settings are still restored. Make sure that the share is available. Then, next to the network storage, select the reload {% icon "mdi:reload" %} button.
-   - If a network storage is missing, add it again. For the steps, refer to [Add a new network storage](/common-tasks/os/#add-a-new-network-storage).
-8. If you had Zigbee devices, and you migrated to a new device with its own Zigbee radio built-in:
-   - Because this is now a different Zigbee radio, you need to [migrate Zigbee](/integrations/zha/#migrating-to-a-new-zigbee-adapter-inside-zha).
-
-### To restore a backup on your current system
-
-On {% term "Home Assistant Operating System" %}, the restore only starts if the system meets the following conditions:
-
-- It's connected to the internet.
-- It has at least 2&nbsp;GB of free storage. To check, go to {% my system_dashboard title="**Settings** > **System**" %}. Under **Storage**, the description shows how much storage is free, for example, `35% used - 20.5 GB free`.
-- It's healthy. To check, go to {% my repairs title="**Settings** > **System** > **Repairs**" %}. If no **Unhealthy system - …** repair is listed, the system is healthy.
-
-If the restore doesn't start because of one of these conditions, refer to [The restore is blocked from execution](#symptom-the-restore-is-blocked-from-execution).
-
-1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}, and select **Show all backups**.
-   - To restore a backup file from your computer, first upload it: select the three dots {% icon "mdi:dots-vertical" %} menu, select **Upload backup**, and then **Select backup file**. Select the file, and then select **Upload backup**.
-2. From the list of backups, select the backup from which you want to restore.
-3. Under **Select what to restore**, select the parts you want to restore:
-   - Your current system will be overwritten with the parts that you choose to restore.
-   - If you want to restore the complete configuration with all directories and apps, select everything.
-   - If you only want to restore specific elements, only select the folders and apps you want to restore.
-   - The list only shows the parts that are in this backup:
-     - **Settings and history** contains the Home Assistant settings and the history of your sensors. If the backup doesn't contain the history, this option is called **Settings**. The version next to it is the Home Assistant version that created the backup.
-     - **Share folder** is the `share` folder. Apps often use it for custom or older configurations.
-     - **Local apps folder** contains the files of apps that you created yourself.
-     - With **SSL certificates**, you restore the `ssl` folder, which contains your SSL certificates. When you create a backup, they're part of the Home Assistant settings.
-     - **Media** is the `media` folder, for example, with camera recordings.
-     - Under **Apps**, the list shows the apps in the backup. Each app is restored together with its data. You can select each app separately.
-   - For more details, see [What a backup contains and where it’s stored](#what-a-backup-contains-and-where-its-stored).
-   - On {% term "Home Assistant Operating System" %}, the network storage from the backup is restored too. If this system already has a network storage with the same name, the one from the backup replaces it.
-4. Select **Restore**.
-   - Result: The **Restore backup** dialog opens.
-   - If the backup uses a different encryption key than the one on this system, enter that key.
-   - If you restore the Home Assistant settings, new backups use the encryption key that is saved in those settings. To be sure that you have the right key, [download the emergency kit](/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe) again after the restore.
-   - If the key isn't accepted, refer to [The encryption key isn't accepted](#symptom-the-provided-encryption-key-was-incorrect).
-   - To start the restore, select **Restore**.
-   - This may take a while, depending on how much there is to compress or decompress.
-5. Once the restore is complete, Home Assistant restarts to apply the new settings.
-   - You will lose the connection to the UI and it will return once the restart is completed.
-6. On the login screen, enter the password and username as they were at the time the backup was taken.
-
-## Troubleshooting backups
-
-{% details "A backup fails and doesn't show why" %}
-
-### Symptom: "Last automatic backup failed" or "Failed to create backup"
-
-An automatic or manual backup fails, and Home Assistant doesn't say why.
-
-#### Description
-
-The reason is in the logs of Home Assistant. On {% term "Home Assistant Operating System" %}, the Supervisor creates the backup. The Home Assistant Core log then only shows a summary of the error. The details are in the Supervisor log.
-
-#### Resolution
-
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-2. In **Search logs**, enter `backup`.
-   - Result: The list shows the backup errors. They start with `Error creating backup:` and include the reason, such as `Could not lock database within 30 seconds`.
-3. On {% term "Home Assistant Operating System" %}, also check the Supervisor log. In the top-right corner, select **Home Assistant Core** > **Supervisor**. Then, in **Search logs**, enter `backup` again.
-   - Result: The Supervisor log shows the details, for example, which app or folder couldn't be backed up, and why.
-4. Find the reason in the problems below. If it isn't listed, use it to search the [community forum](https://community.home-assistant.io).
+### 在 Home Assistant 中删除备份
+
+1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，并选择 **显示所有备份**。
+2. 删除一个或多个备份：
+   - 要删除单个备份，请从列表中选择它。然后，选择三个点 {% icon "mdi:dots-vertical" %} 菜单，并选择 **删除**。
+   - 要删除多个备份，请选择 {% icon "mdi:format-list-checks" %} **进入选择模式** 按钮。选择您要删除的备份，然后选择 **删除所选**。
+   - 建议至少保留一个最近的备份，以便在需要时恢复您的系统。
+   - 结果：备份将从其所有位置删除，包括 Home Assistant Link。
+
+### 从您的 Home Assistant Link 账户删除备份
+
+1. 登录您的 [Home Assistant Link 账户](https://account.nabucasa.com/)。
+2. 在 **备份** 下，删除该备份。
+
+## 恢复备份
+
+使用备份有两种方式：
+
+- 在您当前的系统上恢复您的设置。
+- 在引导设置（onboarding）过程中，将您的配置迁移到新设备或已恢复出厂设置的设备上。
+
+### 预计耗时
+
+恢复备份所需的时间取决于备份的大小和您的硬件。Home Assistant 会重新安装 Home Assistant Core 和所有应用。对于较大的安装，恢复大约需要 45 分钟。
+
+Home Assistant 直接从备份进行恢复，而不会先创建临时副本。这可以节省可用空间和时间，尤其是对于网络存储上的备份。
+
+在恢复运行期间，请不要关闭或拔掉系统电源。要检查恢复是否仍在运行，请参阅[恢复似乎卡住或显示“未找到”](#symptom-the-restore-seems-stuck-or-shows-not-found)。
+
+### 在引导设置过程中恢复备份
+
+您可以在引导设置过程中使用备份来恢复您的配置。
+
+**迁移**：如果您想从一台设备迁移到另一台设备，此步骤同样适用。在这种情况下，在新设备上使用旧设备的备份。目标设备可以是不同的设备类型。例如，您可以从 Raspberry&nbsp;Pi 迁移到另一台设备。
+
+#### 前提条件
+
+- 此步骤假设您已经在目标设备上完成了[安装](/installation/)步骤，并且现在正在查看[引导设置](/getting-started/onboarding/)过程中的欢迎界面。
+- 您创建备份所用设备的登录凭据。
+- 包含解密备份所需密钥的[备份应急工具包](/more-info/backup-emergency-kit/)。
+- 在 {% term "Home Assistant Operating System" %} 上，系统必须满足以下条件，否则恢复不会开始：
+  - 已连接到互联网。
+  - 上传备份后至少有 2&nbsp;GB 的可用存储空间。
+    - 您无法在引导设置过程中检查可用存储空间。您可以改为查看旧系统使用了多少存储空间：在旧系统上，前往 {% my repairs title="**设置** > **系统** > **修复**" %}。从三个点 {% icon "mdi:dots-vertical" %} 菜单中，选择 **系统信息**。在 **Home Assistant Supervisor** 下，查看 **磁盘已用**。
+    - 新设备的存储空间必须大于此值，再加上至少 2&nbsp;GB。
+  - 系统状态良好。要检查，请在浏览器中前往 `http://homeassistant.local:4357`。Observer 将打开，并在 **健康状态** 下显示 **健康**。
+  - 如果由于上述条件之一导致恢复未开始，请参阅[恢复被阻止执行](#symptom-the-restore-is-blocked-from-execution)。
+- **所需存储容量**：如果您要将安装迁移到新设备，请确保新设备的存储容量大于现有设备。
+  - 迁移之前，在旧系统上检查您使用了多少存储空间。
+  - 前往 **{% my system_health title="Settings > System > Repairs > ... > System Information" %}**，在 **Home Assistant Supervisor** 下，查看 **磁盘已用** 值。
+    - 目标设备必须有比源设备更多的可用空间。
+    - 如果您的目标设备是 Home Assistant Yellow，请注意相关的是 eMMC 的大小。
+    - 恢复过程主要使用 eMMC，而不是 NVMe。
+    - 备份文件的大小并不能说明您安装的大小。要了解您安装的大小，您需要检查上面提到的 **磁盘已用** 值。
+- 如果您正在迁移到新设备：
+  - 您无需将备份传输到 USB 或 SD 卡上以带到您的设备。
+  - 您将能够从您正在访问引导设置的设备上传备份文件。
+
+#### 在引导设置过程中恢复备份
+
+1. 如果您正在迁移到新设备，并且之前连接了控制器或无线电（例如 Z-Wave 棒或 Connect&nbsp;ZBT-2）：
+   - 请确保将它们插入新设备。
+2. 选择您要恢复的备份。它可以是您计算机上的备份文件，也可以是存储在 Home Assistant Link 上的备份。
+   - 要从您的计算机恢复备份文件：
+     - 在欢迎界面上，选择 **上传备份**。
+     - 选择 **选择备份文件**。
+       - 文件资源管理器将在您正在查看 Home Assistant 用户界面的设备上打开。
+       - 您可以从那里访问任何已连接的网络驱动器。
+     - 选择备份文件。
+   - 要从 Home Assistant Link 恢复备份：
+     - 在欢迎界面上，选择 **Home Assistant Link**。
+     - 登录 Home Assistant Link。
+3. 在对话框中，选择您要恢复的所有部分。
+      - 您当前的系统将被您选择恢复的部分覆盖。
+      - 如果您想恢复包含所有目录和应用的完整配置，请选择所有内容。
+4. 输入存储在创建备份的系统的[备份应急工具包](/more-info/backup-emergency-kit/)中的加密密钥。
+   - 恢复后，新备份将使用保存在已恢复设置中的加密密钥。通常，这就是您输入的密钥。为确保您拥有正确的密钥，请在恢复后重新[下载应急工具包](/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe)。
+   - 如果密钥不被接受，请参阅[加密密钥不被接受](#symptom-the-provided-encryption-key-was-incorrect)。
+5. 要开始该过程，请选择 **恢复备份**。
+   - 恢复可能需要一段时间，具体取决于数据量。
+   - 请不要刷新页面。只需等待。
+     - 如果您刷新页面，您将看到“未找到”消息。这是因为系统正在关闭、擦除并从备份重新安装。在此期间，它将无法访问。
+   - 如果您之前的安装直接为 [`http` 集成](/integrations/http) 启用了证书，则恢复完成后，它将不再响应 `http://` 请求。在这种情况下，请改用 `https://`（添加了 `s`）。
+6. 在登录界面，输入您创建备份所用系统的凭据。
+   - 登录密码和用户名必须与您创建备份时使用的相同。
+   - 您的仪表盘应显示与您创建备份时相同的所有元素。
+   - 如果某些设备显示为不可用，您可能需要唤醒电池供电的设备。
+7. 如果您在之前的系统上连接了[网络存储](/common-tasks/os/#network-storage)，请前往 {% my storage title="**设置** > **系统** > **存储**" %}，并检查每个网络存储是否已列出并已连接。
+   - 如果在恢复过程中无法访问某个共享，其设置仍会被恢复。请确保该共享可用。然后，在网络存储旁边，选择重新加载 {% icon "mdi:reload" %} 按钮。
+   - 如果缺少某个网络存储，请重新添加。步骤请参阅[添加新的网络存储](/common-tasks/os/#add-a-new-network-storage)。
+8. 如果您有 Zigbee 设备，并且迁移到了内置 Zigbee 无线电的新设备：
+   - 由于这现在是不同的 Zigbee 无线电，您需要[迁移 Zigbee](/integrations/zha/#migrating-to-a-new-zigbee-adapter-inside-zha)。
+
+### 在您当前的系统上恢复备份
+
+在 {% term "Home Assistant Operating System" %} 上，只有当系统满足以下条件时，恢复才会开始：
+
+- 已连接到互联网。
+- 至少有 2&nbsp;GB 的可用存储空间。要检查，请前往 {% my system_dashboard title="**设置** > **系统**" %}。在 **存储** 下，描述会显示有多少可用存储空间，例如 `35% used - 20.5 GB free`。
+- 系统状态良好。要检查，请前往 {% my repairs title="**设置** > **系统** > **修复**" %}。如果没有列出 **系统不健康 - …** 修复项，则系统状态良好。
+
+如果由于上述条件之一导致恢复未开始，请参阅[恢复被阻止执行](#symptom-the-restore-is-blocked-from-execution)。
+
+1. 前往 {% my supervisor_backups title="**设置** > **系统** > **备份**" %}，并选择 **显示所有备份**。
+   - 要从您的计算机恢复备份文件，请先上传它：选择三个点 {% icon "mdi:dots-vertical" %} 菜单，选择 **上传备份**，然后选择 **选择备份文件**。选择文件，然后选择 **上传备份**。
+2. 从备份列表中，选择您要从中恢复的备份。
+3. 在 **选择要恢复的内容** 下，选择您要恢复的部分：
+   - 您当前的系统将被您选择恢复的部分覆盖。
+   - 如果您想恢复包含所有目录和应用的完整配置，请选择所有内容。
+   - 如果您只想恢复特定元素，请仅选择您要恢复的文件夹和应用。
+   - 列表仅显示此备份中包含的部分：
+     - **设置和历史记录** 包含 Home Assistant 的设置和传感器的历史记录。如果备份不包含历史记录，则此选项称为 **设置**。其旁边的版本是创建该备份的 Home Assistant 版本。
+     - **共享文件夹** 是 `share` 文件夹。应用经常将其用于自定义或较旧的配置。
+     - **本地应用文件夹** 包含您自己创建的应用的文件。
+     - 通过 **SSL 证书**，您可以恢复包含您的 SSL 证书的 `ssl` 文件夹。创建备份时，它们是 Home Assistant 设置的一部分。
+     - **媒体** 是 `media` 文件夹，例如包含摄像头录像。
+     - 在 **应用** 下，列表会显示备份中的应用。每个应用都会与其数据一起恢复。您可以单独选择每个应用。
+   - 更多详情，请参阅[备份包含的内容及其存储位置](#what-a-backup-contains-and-where-its-stored)。
+   - 在 {% term "Home Assistant Operating System" %} 上，备份中的网络存储也会被恢复。如果此系统已有一个同名的网络存储，备份中的那个将替换它。
+4. 选择 **恢复**。
+   - 结果：将打开 **恢复备份** 对话框。
+   - 如果备份使用的加密密钥与此系统上的不同，请输入该密钥。
+   - 如果您恢复 Home Assistant 设置，新备份将使用保存在这些设置中的加密密钥。为确保您拥有正确的密钥，请在恢复后重新[下载应急工具包](/more-info/backup-emergency-kit/#storing-the-backup-emergency-kit-somewhere-safe)。
+   - 如果密钥不被接受，请参阅[加密密钥不被接受](#symptom-the-provided-encryption-key-was-incorrect)。
+   - 要开始恢复，请选择 **恢复**。
+   - 这可能需要一段时间，具体取决于需要压缩或解压缩的数据量。
+5. 恢复完成后，Home Assistant 将重启以应用新设置。
+   - 您将失去与 UI 的连接，重启完成后它将恢复。
+6. 在登录界面，输入与创建备份时相同的密码和用户名。
+
+## 备份故障排除
+{% details "备份失败且未显示原因" %}
+
+### 症状：“上次自动备份失败”或“创建备份失败”
+
+自动备份或手动备份失败，且 Home Assistant 未说明原因。
+
+#### 描述
+
+原因在 Home Assistant 的日志中。在 {% term "Home Assistant Operating System" %} 上，备份由 Supervisor 创建。因此 Home Assistant Core 日志中只显示错误的摘要。详细信息在 Supervisor 日志中。
+
+#### 解决方法
+
+1. 前往 {% my logs title="**Settings** > **System** > **Logs**" %}。
+2. 在 **Search logs** 中输入 `backup`。
+   - 结果：列表中显示备份错误。它们以 `Error creating backup:` 开头，并包含原因，例如 `Could not lock database within 30 seconds`。
+3. 在 {% term "Home Assistant Operating System" %} 上，还要检查 Supervisor 日志。在右上角，选择 **Home Assistant Core** > **Supervisor**。然后，在 **Search logs** 中再次输入 `backup`。
+   - 结果：Supervisor 日志显示详细信息，例如哪个应用或文件夹无法备份，以及原因。
+4. 在下方的问题中查找原因。如果未列出，请用它搜索[社区论坛](https://community.home-assistant.io)。
 
 {% enddetails %}
 
-{% details "A backup fails with an I/O error or a read-only file system" %}
+{% details "备份因 I/O 错误或只读文件系统而失败" %}
 
-### Symptom: "[Errno 5] I/O error" or "[Errno 30] Read-only file system"
+### 症状：“[Errno 5] I/O error”或“[Errno 30] Read-only file system”
 
-A backup fails, and the logs show `[Errno 5] I/O error` or `[Errno 30] Read-only file system`.
+备份失败，日志中显示 `[Errno 5] I/O error` 或 `[Errno 30] Read-only file system`。
 
-#### Description
+#### 描述
 
-The system can't reliably read from or write to the storage that the backup is written to. This can be Home Assistant's own storage, or a [network storage](/common-tasks/os/#network-storage) that you use as a backup location.
+系统无法可靠地读取或写入备份要写入的存储。这可能是 Home Assistant 自身的存储，或者是您用作备份位置的[网络存储](/common-tasks/os/#network-storage)。
 
-If it's Home Assistant's own storage, a backup is often the first thing that fails, because it reads and writes many files. The same problem can also affect other parts of Home Assistant, such as recording history or saving settings.
+如果是 Home Assistant 自身的存储，备份往往是最先失败的操作，因为它要读写大量文件。同样的问题也可能影响 Home Assistant 的其他部分，例如记录历史或保存设置。
 
-`Read-only file system` means that the storage doesn't accept any changes. On Home Assistant's own storage, the system stops writing after a serious error, to protect the data on it. Until the system reboots, Home Assistant can't save any changes. On a network storage, the share might be set to read-only.
+`Read-only file system` 表示存储不接受任何更改。在 Home Assistant 自身的存储上，发生严重错误后系统会停止写入，以保护其中的数据。在系统重启之前，Home Assistant 无法保存任何更改。在网络存储上，共享可能被设置为只读。
 
-This can be caused by one of the following problems:
+这可能由以下问题之一引起：
 
-- The storage device, such as an SD card or an SSD, is worn or failing.
-- The connection to the storage is unstable, such as the USB cable or adapter of an external SSD.
-- A network storage that you use as a backup location has a problem. For example, the share is read-only, or the connection dropped.
+- 存储设备（如 SD 卡或 SSD）已磨损或即将故障。
+- 与存储的连接不稳定，例如外置 SSD 的 USB 线缆或适配器。
+- 用作备份位置的网络存储出现问题。例如，共享为只读，或连接中断。
 
-#### Resolution
+#### 解决方法
 
-First, find out which storage has the problem. If it's Home Assistant's own storage, make sure that you have a backup and its encryption key on another device. Then, find and fix the cause.
+首先，确定是哪个存储出现问题。如果是 Home Assistant 自身的存储，请确保您在另一台设备上有备份及其加密密钥。然后，查找并修复原因。
 
-1. If you use network storage as a backup location, check if the error is about it.
-   1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}, and in the top-right corner, select **Home Assistant Core** > **Supervisor**.
-   2. Find the error. It includes the path of the file that couldn't be read or written.
-   3. If the path contains `mounts/` followed by the name of your network storage, the problem is on the network storage. Check that the share is available, and that the user you entered in Home Assistant can write to it. The other steps don't apply.
-2. Check if you have a recent backup on another location, such as [Home Assistant Link](#about-the-backup-storage-on-home-assistant-link) or network storage.
-   - Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}, and select **Show all backups**. The **Locations** column shows where each backup is stored.
-   - Backups on other locations aren't affected by the storage problem. If you have a recent one, continue with step 6.
-3. If you can't reach Home Assistant at all, use a backup from another location.
-   - If you don't have a backup on another location, you can't get your local backups through Home Assistant.
-   - To store future backups on other locations too, refer to [Defining backup locations](#defining-backup-locations).
-4. If all your backups are stored locally, copy the most recent one to another device. Use one of the following ways:
-   - [Download it](#downloading-your-local-backups) from the backup page. This also works if Home Assistant only starts in [recovery mode](/integrations/recovery_mode/).
-   - On {% term "Home Assistant Operating System" %}, if the [Samba share app](/common-tasks/os/#installing-and-using-the-samba-share-app) is installed, copy it from the `backup` folder.
-5. If you can't download or copy a backup, it might be damaged. Try an older one.
-6. Make sure that you have the encryption key for the backup you want to restore. The key is in the [backup emergency kit](/more-info/backup-emergency-kit/).
-   - If you don't have the emergency kit anymore, download it now: Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}. On the **Encryption key** card, next to **Download emergency kit**, select **Download**.
-   - This emergency kit contains your current key. If you changed the key after you created the backup, you need the emergency kit from before the change. Home Assistant doesn't have the old key anymore.
-   - The current key is also stored on the affected storage. If you replace the storage before you save the key, you can't restore backups that use it.
-7. Reboot the system, and then create a new backup. Some errors, such as a read-only file system, can go away after a reboot.
-   - To reboot, refer to [Rebooting the system](/common-tasks/general/restarting/#rebooting-the-system).
-   - If the storage is connected over USB, such as an external SSD, [shut down the system](/common-tasks/general/restarting/#shutting-down-the-system) instead. Reconnect the cable, and then start the system again.
-   - If the error comes back and the storage is connected over USB, try another cable or adapter.
-8. On {% term "Home Assistant Operating System" %}, check how worn the storage device is. Go to {% my storage title="**Settings** > **System** > **Storage**" %}.
-   - On the **Disk metrics** card, **Lifetime** shows how much of the expected lifetime of the device is used. The device reports this as an estimate.
-   - A high value can explain the errors. A low value doesn't rule out a failing device.
-   - **Lifetime** is only shown for NVMe SSDs and eMMC storage that report their wear level.
-9. If the errors continue, replace the storage device. Then, [install Home Assistant](/installation/) on the new storage, and [restore a backup during onboarding](#restoring-a-backup-during-onboarding).
-   - If you replace an SD card on {% term "Home Assistant Operating System" %}, you can also move your data to an SSD. For the steps, refer to [Using external data disk](/common-tasks/os/#using-external-data-disk).
-   - If Home Assistant also shows the repair **Unhealthy system - Operating System error: Bad message**, refer to [Operating System error: Bad message](/more-info/unhealthy/oserror_bad_message/).
-
-{% enddetails %}
-
-{% details "A backup fails because the database can't be locked" %}
-
-### Symptom: "Could not lock database within 30 seconds"
-
-A backup fails, and the logs show `Error during pre-backup: Could not lock database within 30 seconds`.
-
-#### Description
-
-Before Home Assistant creates a backup, the [Recorder](/integrations/recorder/) stops writing to its database, so that the database in the backup is complete. The Recorder first finishes the work that it's busy with. If that takes longer than 30 seconds, the backup fails.
-
-This could be caused, for example, by one of the following situations:
-
-- The Recorder does its maintenance. By default, it cleans up old data every night at 04:12, and repacks the database on the second Sunday of each month.
-- The database is large, or Home Assistant writes a lot of data to it.
-- The storage is slow. For example, you use a USB stick as the [data disk](/common-tasks/os/#using-external-data-disk). An SSD is much faster.
-
-This only happens with the default SQLite database. If you use MariaDB or PostgreSQL, Home Assistant doesn't lock the database, and this error doesn't occur.
-
-#### Resolution
-
-1. Wait a few minutes, and then create the backup again.
-2. If automatic backups fail, change when they run. The default, **System optimal**, starts between 04:45 and 05:45. That's shortly after the Recorder maintenance at 04:12, and a long repack can still be running then.
-   1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}. On the **Automatic backup** card, select **Configure backup settings**.
-   2. Under **Backup cycle**, set **Time** to **Custom**, and pick a time later in the day.
-      - **Time** is only shown when **Schedule** is set to **Daily** or **Custom days**.
-3. If backups keep failing, make the database smaller. For example, keep fewer days of history, or exclude entities that change often. For details, refer to [Preparing for a backup](#preparing-for-a-backup).
+1. 如果您使用网络存储作为备份位置，请检查错误是否与它有关。
+   1. 前往 {% my logs title="**Settings** > **System** > **Logs**" %}，在右上角选择 **Home Assistant Core** > **Supervisor**。
+   2. 找到该错误。其中包含无法读取或写入的文件的路径。
+   3. 如果路径中包含 `mounts/` 后跟您的网络存储名称，则问题出在网络存储上。请检查共享是否可用，以及您在 Home Assistant 中输入的用户是否有写入权限。其他步骤不适用。
+2. 检查您是否在其他位置（如 [Home Assistant Link](#about-the-backup-storage-on-home-assistant-link) 或网络存储）有最近的备份。
+   - 前往 {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}，选择 **Show all backups**。**Locations** 列显示每个备份的存储位置。
+   - 其他位置上的备份不受该存储问题的影响。如果您有最近的备份，请继续执行第 6 步。
+3. 如果您完全无法访问 Home Assistant，请使用来自其他位置的备份。
+   - 如果您在其他位置没有备份，则无法通过 Home Assistant 获取本地备份。
+   - 要将以后的备份也存储到其他位置，请参阅[定义备份位置](#defining-backup-locations)。
+4. 如果您的所有备份都存储在本地，请将最新的一个复制到另一台设备。可使用以下方式之一：
+   - 从备份页面[下载它](#downloading-your-local-backups)。即使 Home Assistant 只能在[恢复模式](/integrations/recovery_mode/)下启动，此方法也有效。
+   - 在 {% term "Home Assistant Operating System" %} 上，如果已安装 [Samba share 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)，可以从 `backup` 文件夹复制它。
+5. 如果您无法下载或复制备份，它可能已损坏。请尝试更早的备份。
+6. 确保您拥有要恢复的备份的加密密钥。密钥位于[备份应急工具包](/more-info/backup-emergency-kit/)中。
+   - 如果您已没有应急工具包，请立即下载：前往 {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}。在 **Encryption key** 卡片上，在 **Download emergency kit** 旁边选择 **Download**。
+   - 此应急工具包包含您当前的密钥。如果您在创建备份之后更改了密钥，则需要更改之前的应急工具包。Home Assistant 已不再保留旧密钥。
+   - 当前密钥也存储在受影响的存储上。如果您在保存密钥之前更换了存储，则无法恢复使用该密钥的备份。
+7. 重启系统，然后创建一个新备份。某些错误（如只读文件系统）在重启后可能会消失。
+   - 要重启，请参阅[重启系统](/common-tasks/general/restarting/#rebooting-the-system)。
+   - 如果存储通过 USB 连接（如外置 SSD），请改为[关闭系统](/common-tasks/general/restarting/#shutting-down-the-system)。重新连接线缆，然后再次启动系统。
+   - 如果错误再次出现且存储通过 USB 连接，请尝试更换线缆或适配器。
+8. 在 {% term "Home Assistant Operating System" %} 上，检查存储设备的磨损程度。前往 {% my storage title="**Settings** > **System** > **Storage**" %}。
+   - 在 **Disk metrics** 卡片上，**Lifetime** 显示设备预期寿命已使用的比例。设备以估算值的形式报告此数据。
+   - 较高的数值可以解释这些错误。较低的数值也不能排除设备故障的可能。
+   - **Lifetime** 仅对报告其磨损程度的 NVMe SSD 和 eMMC 存储显示。
+9. 如果错误持续出现，请更换存储设备。然后，在新存储上[安装 Home Assistant](/installation/)，并在[引导设置期间恢复备份](#restoring-a-backup-during-onboarding)。
+   - 如果您在 {% term "Home Assistant Operating System" %} 上更换 SD 卡，也可以将数据迁移到 SSD。具体步骤请参阅[使用外部数据盘](/common-tasks/os/#using-external-data-disk)。
+   - 如果 Home Assistant 还显示修复项 **Unhealthy system - Operating System error: Bad message**，请参阅 [Operating System error: Bad message](/more-info/unhealthy/oserror_bad_message/)。
 
 {% enddetails %}
 
-{% details "A backup location is unavailable" %}
+{% details "备份因数据库无法锁定而失败" %}
 
-### Symptom: "The backup location … is unavailable"
+### 症状：“Could not lock database within 30 seconds”
 
-Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **The backup location … is unavailable**. The title shows the internal ID of the location, not its name.
+备份失败，日志中显示 `Error during pre-backup: Could not lock database within 30 seconds`。
 
-#### Description
+#### 描述
 
-The location is still selected for automatic backups, but Home Assistant can't use it. This happens when the integration that provides the location isn't loaded. For example, you removed or disabled the integration, or it failed to start. Automatic backups skip this location until it's available again.
+在 Home Assistant 创建备份之前，[Recorder](/integrations/recorder/) 会停止向其数据库写入，以确保备份中的数据库是完整的。Recorder 会先完成它正在处理的工作。如果这花费的时间超过 30 秒，备份就会失败。
 
-The repair goes away when the location is available again, or when you remove it from the automatic backup settings.
+例如，这可能由以下情况之一引起：
 
-#### Resolution
+- Recorder 正在执行维护。默认情况下，它每晚 04:12 清理旧数据，并在每月的第二个星期日重新打包数据库。
+- 数据库很大，或者 Home Assistant 向其中写入大量数据。
+- 存储速度慢。例如，您使用 U 盘作为[数据盘](/common-tasks/os/#using-external-data-disk)。SSD 要快得多。
 
-1. If you still want to use the location, go to {% my integrations title="**Settings** > **Devices & services**" %}, and check the integration that provides it.
-   - If the integration shows an error, fix it. For the steps, refer to the documentation of the integration.
-2. If you no longer use the location, remove it from the automatic backup settings:
-   1. Go to {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}. On the **Automatic backup** card, select **Configure backup settings**.
-   2. Under **Locations** > **Unavailable locations**, next to the location, select the delete {% icon "mdi:delete" %} icon.
+这只在使用默认的 SQLite 数据库时发生。如果您使用 MariaDB 或 PostgreSQL，Home Assistant 不会锁定数据库，因此不会出现此错误。
 
-{% enddetails %}
+#### 解决方法
 
-{% details "An automatic backup wasn't uploaded to all locations" %}
-
-### Symptom: "Automatic backup could not be uploaded to the configured locations"
-
-Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Automatic backup could not be uploaded to the configured locations**. The repair lists the locations that failed.
-
-#### Description
-
-Home Assistant created the backup, but couldn't store it on one or more of the selected locations. For example, the location was offline or full. The backup is still stored on the other locations.
-
-Home Assistant only shows this repair for automatic backups. The repair goes away after the next automatic backup that completes without errors.
-
-#### Resolution
-
-1. Find the reason in the logs. For the steps, refer to ["Last automatic backup failed" or "Failed to create backup"](#symptom-last-automatic-backup-failed-or-failed-to-create-backup).
-2. Fix the problem with the location. For example, free up space on it.
-3. To check the fix right away, [create a manual backup](#creating-a-manual-backup) on that location.
+1. 等待几分钟，然后再次创建备份。
+2. 如果自动备份失败，请更改其运行时间。默认的 **System optimal** 在 04:45 到 05:45 之间启动。这在 04:12 的 Recorder 维护之后不久，而较长的重新打包可能仍在进行中。
+   1. 前往 {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}。在 **Automatic backup** 卡片上，选择 **Configure backup settings**。
+   2. 在 **Backup cycle** 下，将 **Time** 设置为 **Custom**，并选择一天中较晚的时间。
+      - 仅当 **Schedule** 设置为 **Daily** 或 **Custom days** 时才显示 **Time**。
+3. 如果备份持续失败，请缩小数据库。例如，保留更少天数的历史记录，或排除经常变化的实体。详情请参阅[为备份做准备](#preparing-for-a-backup)。
 
 {% enddetails %}
 
-{% details "An automatic backup doesn't include all apps" %}
+{% details "备份位置不可用" %}
 
-### Symptom: "Not all apps could be included in automatic backup"
+### 症状：“备份位置……不可用”
 
-Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Not all apps could be included in automatic backup**. The repair lists the apps that failed.
+在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下，Home Assistant 显示 **The backup location … is unavailable**。标题显示的是该位置的内部 ID，而不是其名称。
 
-#### Description
+#### 描述
 
-Home Assistant created the backup, but couldn't back up one or more apps. The backup doesn't contain these apps. The details page of the backup also shows them, under **Failed apps**.
+该位置仍被选为自动备份的位置，但 Home Assistant 无法使用它。这发生在提供该位置的集成（integration）未加载时。例如，您移除或禁用了该集成，或者它启动失败。在该位置再次可用之前，自动备份会跳过它。
 
-Home Assistant only shows this repair for automatic backups. The repair goes away after the next automatic backup that completes without errors.
+当该位置再次可用，或您从自动备份设置中移除它时，该修复项就会消失。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}, and in the top-right corner, select **Home Assistant Core** > **Supervisor**.
-   - The log shows why the app couldn't be backed up.
-2. Depending on the error in the log, do the following:
-   - `Failed running pre-/post backup command`: The app's own preparation for the backup failed. To see why, go to {% my supervisor title="**Settings** > **Apps**" %}, select the app, and open the **Log** tab. Restart the app, and then try again.
-   - `Can't write backup tarfile for app`: Home Assistant couldn't add a file of the app to the backup. The end of the error names the file and the reason:
-     - `I/O error`: The storage couldn't read the file. Refer to [A backup fails with an I/O error or a read-only file system](#symptom-errno-5-io-error-or-errno-30-read-only-file-system).
-     - `No such file or directory`: The file was removed while the backup ran. Create the backup again.
-     - `Permission denied`: Home Assistant isn't allowed to read the file. This can happen with files that another app or tool created. Change the permissions of the file with the tool that created it. Only delete the file if you're sure that nobody needs it anymore.
-   - For other errors, update the app or restart it, and then try again.
-3. To check the fix right away, [create a manual backup](#creating-a-manual-backup).
+1. 如果您仍想使用该位置，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，检查提供它的集成。
+   - 如果集成显示错误，请修复它。具体步骤请参阅该集成的文档。
+2. 如果您不再使用该位置，请从自动备份设置中移除它：
+   1. 前往 {% my supervisor_backups title="**Settings** > **System** > **Backups**" %}。在 **Automatic backup** 卡片上，选择 **Configure backup settings**。
+   2. 在 **Locations** > **Unavailable locations** 下，在该位置旁边选择删除 {% icon "mdi:delete" %} 图标。
 
 {% enddetails %}
 
-{% details "An automatic backup doesn't include all folders" %}
+{% details "自动备份未上传到所有位置" %}
 
-### Symptom: "Not all folders could be included in automatic backup"
+### 症状：“自动备份无法上传到已配置的位置”
 
-Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Not all folders could be included in automatic backup**. The repair lists the folders that failed, such as `media` or `share`.
+在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下，Home Assistant 显示 **Automatic backup could not be uploaded to the configured locations**。该修复项列出了失败的位置。
 
-#### Description
+#### 描述
 
-Home Assistant created the backup, but couldn't back up one or more folders. The backup doesn't contain these folders. The details page of the backup also shows them, under **Failed folders**.
+Home Assistant 已创建备份，但无法将其存储到一个或多个所选位置。例如，该位置处于离线状态或已满。备份仍存储在其他位置上。
 
-Home Assistant only shows this repair for automatic backups. The repair goes away after the next automatic backup that completes without errors.
+Home Assistant 只为自动备份显示此修复项。在下一次无错误完成的自动备份之后，该修复项就会消失。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}, and in the top-right corner, select **Home Assistant Core** > **Supervisor**.
-   - The log shows why the folder couldn't be backed up.
-2. Find the error that starts with `Can't backup folder`. The end of the error names the file that couldn't be added, and the reason:
-   - `I/O error`: The storage couldn't read the file. Refer to [A backup fails with an I/O error or a read-only file system](#symptom-errno-5-io-error-or-errno-30-read-only-file-system).
-   - `No such file or directory`: The file was removed while the backup ran. Create the backup again.
-   - `Permission denied`: Home Assistant isn't allowed to read the file. This can happen with files that another app or tool created. Change the permissions of the file with the tool that created it. Only delete the file if you're sure that nobody needs it anymore.
-3. To check the fix right away, [create a manual backup](#creating-a-manual-backup).
+1. 在日志中查找原因。具体步骤请参阅[“上次自动备份失败”或“创建备份失败”](#symptom-last-automatic-backup-failed-or-failed-to-create-backup)。
+2. 修复该位置的问题。例如，释放其上的空间。
+3. 要立即验证修复效果，请在该位置上[创建手动备份](#creating-a-manual-backup)。
 
 {% enddetails %}
 
-{% details "An automatic backup was created with errors" %}
+{% details "自动备份未包含所有应用" %}
 
-### Symptom: "Automatic backup was created with errors"
+### 症状：“并非所有应用都能包含在自动备份中”
 
-Under {% my repairs title="**Settings** > **System** > **Repairs**" %}, Home Assistant shows **Automatic backup was created with errors**. The repair lists the following:
+在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下，Home Assistant 显示 **Not all apps could be included in automatic backup**。该修复项列出了失败的应用。
 
-- The locations the backup couldn't be uploaded to
-- The apps that couldn't be backed up
-- The folders that couldn't be backed up
+#### 描述
 
-#### Description
+Home Assistant 已创建备份，但无法备份一个或多个应用。备份中不包含这些应用。备份的详情页面也会在 **Failed apps** 下显示它们。
 
-Home Assistant created the backup, but more than one kind of problem occurred. For example, an app couldn't be backed up, and the upload to a location failed. A dash (`-`) in the list means that there was no problem of that kind.
+Home Assistant 只为自动备份显示此修复项。在下一次无错误完成的自动备份之后，该修复项就会消失。
 
-Home Assistant only shows this repair for automatic backups. The repair goes away after the next automatic backup that completes without errors.
+#### 解决方法
 
-#### Resolution
+1. 前往 {% my logs title="**Settings** > **System** > **Logs**" %}，在右上角选择 **Home Assistant Core** > **Supervisor**。
+   - 日志中显示了该应用无法备份的原因。
+2. 根据日志中的错误，执行以下操作：
+   - `Failed running pre-/post backup command`：应用自身的备份准备工作失败。要查看原因，请前往 {% my supervisor title="**Settings** > **Apps**" %}，选择该应用，并打开 **Log** 标签页。重启该应用，然后重试。
+   - `Can't write backup tarfile for app`：Home Assistant 无法将应用的一个文件添加到备份中。错误末尾指出了文件和原因：
+     - `I/O error`：存储无法读取该文件。请参阅[备份因 I/O 错误或只读文件系统而失败](#symptom-errno-5-io-error-or-errno-30-read-only-file-system)。
+     - `No such file or directory`：文件在备份运行期间被移除。请重新创建备份。
+     - `Permission denied`：Home Assistant 无权读取该文件。这可能发生在由其他应用或工具创建的文件上。请使用创建该文件的工具更改其权限。只有在确定不再需要该文件时才删除它。
+   - 对于其他错误，请更新或重启该应用，然后重试。
+3. 要立即验证修复效果，请[创建手动备份](#creating-a-manual-backup)。
 
-Fix each problem in the list:
+{% enddetails %}
 
-- For locations, refer to [An automatic backup wasn't uploaded to all locations](#symptom-automatic-backup-could-not-be-uploaded-to-the-configured-locations).
-- For apps, refer to [An automatic backup doesn't include all apps](#symptom-not-all-apps-could-be-included-in-automatic-backup).
-- For folders, refer to [An automatic backup doesn't include all folders](#symptom-not-all-folders-could-be-included-in-automatic-backup).
+{% details "自动备份未包含所有文件夹" %}
+
+### 症状：“并非所有文件夹都能包含在自动备份中”
+
+在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下，Home Assistant 显示 **Not all folders could be included in automatic backup**。该修复项列出了失败的文件夹，例如 `media` 或 `share`。
+
+#### 描述
+
+Home Assistant 已创建备份，但无法备份一个或多个文件夹。备份中不包含这些文件夹。备份的详情页面也会在 **Failed folders** 下显示它们。
+
+Home Assistant 只为自动备份显示此修复项。在下一次无错误完成的自动备份之后，该修复项就会消失。
+
+#### 解决方法
+
+1. 前往 {% my logs title="**Settings** > **System** > **Logs**" %}，在右上角选择 **Home Assistant Core** > **Supervisor**。
+   - 日志中显示了该文件夹无法备份的原因。
+2. 找到以 `Can't backup folder` 开头的错误。错误末尾指出了无法添加的文件和原因：
+   - `I/O error`：存储无法读取该文件。请参阅[备份因 I/O 错误或只读文件系统而失败](#symptom-errno-5-io-error-or-errno-30-read-only-file-system)。
+   - `No such file or directory`：文件在备份运行期间被移除。请重新创建备份。
+   - `Permission denied`：Home Assistant 无权读取该文件。这可能发生在由其他应用或工具创建的文件上。请使用创建该文件的工具更改其权限。只有在确定不再需要该文件时才删除它。
+3. 要立即验证修复效果，请[创建手动备份](#creating-a-manual-backup)。
+
+{% enddetails %}
+
+{% details "自动备份创建时出现错误" %}
+
+### 症状：“自动备份创建时出现错误”
+在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中，Home Assistant 显示 **Automatic backup was created with errors**。该修复项列出了以下内容：
+
+- 备份无法上传到的位置
+- 无法备份的应用
+- 无法备份的文件夹
+
+#### 描述
+
+Home Assistant 创建了备份，但发生了不止一种问题。例如，某个应用无法备份，并且上传到某个位置失败。列表中的短横线（`-`）表示没有该类问题。
+
+Home Assistant 只针对自动备份显示此修复项。在下一次没有错误的自动备份完成后，该修复项会消失。
+
+#### 解决方法
+
+修复列表中的每个问题：
+
+- 对于位置，请参考 [自动备份未上传到所有位置](#symptom-automatic-backup-could-not-be-uploaded-to-the-configured-locations)。
+- 对于应用，请参考 [自动备份未包含所有应用](#symptom-not-all-apps-could-be-included-in-automatic-backup)。
+- 对于文件夹，请参考 [自动备份未包含所有文件夹](#symptom-not-all-folders-could-be-included-in-automatic-backup)。
 
 {% enddetails %}
 
 {% details "A backup says that some data is missing" %}
 
-### Symptom: "This backup was not created successfully. Some data is missing."
+### 症状："This backup was not created successfully. Some data is missing."
 
-When you open a backup, its details page shows **This backup was not created successfully. Some data is missing.** Below it, the page lists **Failed apps**, **Failed folders**, or both.
+当你打开一个备份时，其详情页面显示 **This backup was not created successfully. Some data is missing.**。在它下方，页面列出了 **Failed apps**、**Failed folders**，或两者都有。
 
-#### Description
+#### 描述
 
-The backup was created, but some apps or folders couldn't be backed up. The backup doesn't contain them. The rest of the backup was stored as usual.
+备份已创建，但某些应用或文件夹无法备份。备份中不包含它们。备份的其余部分照常存储。
 
-This applies to both automatic and manual backups.
+这适用于自动备份和手动备份。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}, and in the top-right corner, select **Home Assistant Core** > **Supervisor**.
-   - The log shows why the apps or folders couldn't be backed up.
-2. To find out what the error means and how to fix it, refer to one of the following entries:
-   - [An automatic backup doesn't include all apps](#symptom-not-all-apps-could-be-included-in-automatic-backup)
-   - [An automatic backup doesn't include all folders](#symptom-not-all-folders-could-be-included-in-automatic-backup)
-3. [Create a new backup](#creating-a-manual-backup).
-4. Keep the backup with missing data until you have a complete backup.
+1. 前往 {% my logs title="**Settings** > **System** > **Logs**" %}，在右上角选择 **Home Assistant Core** > **Supervisor**。
+   - 日志中显示了应用或文件夹无法备份的原因。
+2. 要了解错误的含义以及如何修复，请参考以下条目之一：
+   - [自动备份未包含所有应用](#symptom-not-all-apps-could-be-included-in-automatic-backup)
+   - [自动备份未包含所有文件夹](#symptom-not-all-folders-could-be-included-in-automatic-backup)
+3. [创建一个新备份](#creating-a-manual-backup)。
+4. 在你拥有完整备份之前，请保留这个有缺失数据的备份。
 
 {% enddetails %}
 
 {% details "A restore doesn't start" %}
 
-### Symptom: The restore is blocked from execution
+### 症状：恢复被阻止执行
 
-You start a restore, but it doesn't start. Home Assistant shows an error that contains `blocked from execution`. The error ends with one of the following reasons:
+你启动了一次恢复，但它没有开始。Home Assistant 显示一个包含 `blocked from execution` 的错误。该错误以以下原因之一结尾：
 
-- `no supervisor internet connection` or `no host internet connection`
+- `no supervisor internet connection` 或 `no host internet connection`
 - `not enough free space (…GB) left on the device`
-- `system is not healthy`, followed by the problems that were found
+- `system is not healthy`，后面跟着发现的问题
 
-#### Description
+#### 描述
 
-On {% term "Home Assistant Operating System" %}, a restore only starts if the system meets all of the following conditions:
+在 {% term "Home Assistant Operating System" %} 上，只有当系统满足以下所有条件时，恢复才会开始：
 
-- It's connected to the internet. Home Assistant checks this by contacting `checkonline.home-assistant.io`.
-- It has at least 2&nbsp;GB of free storage.
-- It's healthy.
+- 已连接到互联网。Home Assistant 通过联系 `checkonline.home-assistant.io` 来检查这一点。
+- 至少有 2&nbsp;GB 的可用存储空间。
+- 系统状态健康。
 
-This also applies to a restore during onboarding. A system without internet access, such as an offline setup, can't start a restore.
+这也适用于入门引导期间的恢复。没有互联网访问的系统（例如离线安装）无法启动恢复。
 
-#### Resolution
+#### 解决方法
 
-1. If the error is about the internet connection, connect the system to the internet. Then, start the restore again.
-   - If a firewall or DNS filter blocks `checkonline.home-assistant.io`, allow it for the restore.
-2. If the error is about free space, free up storage. Then, start the restore again.
-   - The error shows how much storage is free, for example, `not enough free space (1.2GB) left on the device`.
-   - To see how much storage is free and what uses it, refer to [Viewing the available disk space](/more-info/free-space/#viewing-the-available-disk-space).
-   - For ways to free up storage, such as deleting obsolete backups, refer to [Clear up storage](/more-info/free-space/).
-   - An uploaded backup also uses storage. On a small storage device, a large backup can leave less than 2&nbsp;GB free. In that case, use a larger storage device.
-3. If the error says the system isn't healthy, fix each problem that the error lists. Then, start the restore again.
-   - The problems are listed after the dash. For example, `system is not healthy - docker` lists the problem `docker`.
-   - Each problem has its own page with the steps to fix it. To open the page, select the problem in one of the following places:
-     - If you're signed in: in {% my repairs title="**Settings** > **System** > **Repairs**" %}, where it's listed as **Unhealthy system - …**.
-     - During onboarding: in the Observer, under **Health**. To open the Observer, in your browser, go to `http://homeassistant.local:4357`. If this address doesn't work, use the IP address of your system, for example, `http://192.168.0.10:4357`.
+1. 如果错误与互联网连接有关，请将系统连接到互联网。然后，再次启动恢复。
+   - 如果防火墙或 DNS 过滤器阻止了 `checkonline.home-assistant.io`，请为恢复允许它。
+2. 如果错误与可用空间有关，请释放存储空间。然后，再次启动恢复。
+   - 错误会显示有多少可用存储空间，例如 `not enough free space (1.2GB) left on the device`。
+   - 要查看有多少可用存储空间以及是什么占用了它，请参考 [查看可用磁盘空间](/more-info/free-space/#viewing-the-available-disk-space)。
+   - 有关释放存储空间的方法（例如删除过时的备份），请参考 [清理存储空间](/more-info/free-space/)。
+   - 已上传的备份也会占用存储空间。在小型存储设备上，一个大型备份可能导致剩余空间不足 2&nbsp;GB。在这种情况下，请使用更大的存储设备。
+3. 如果错误提示系统不健康，请修复错误中列出的每个问题。然后，再次启动恢复。
+   - 问题列在短横线之后。例如，`system is not healthy - docker` 列出了问题 `docker`。
+   - 每个问题都有自己的页面，其中包含修复步骤。要打开该页面，请在以下位置之一选择该问题：
+     - 如果你已登录：在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中，它被列为 **Unhealthy system - …**。
+     - 在入门引导期间：在 Observer 的 **Health** 下。要打开 Observer，请在浏览器中访问 `http://homeassistant.local:4357`。如果此地址不起作用，请使用你系统的 IP 地址，例如 `http://192.168.0.10:4357`。
 
 {% enddetails %}
 
 {% details "A restore seems stuck" %}
 
-### Symptom: The restore seems stuck or shows "Not found"
+### 症状：恢复似乎卡住了或显示 "Not found"
 
-A restore runs longer than you expect, and the page doesn't change. When you reload the page, it shows `Not found`, or the page doesn't load at all.
+恢复运行的时间比你预期的长，并且页面没有变化。当你重新加载页面时，它显示 `Not found`，或者页面根本无法加载。
 
-#### Description
+#### 描述
 
-During a restore, Home Assistant shuts down, and the system restores the backup in the background. Until it's done, the Home Assistant UI isn't reachable. That's why the page shows `Not found`. The restore is still running. When the restore is done, Home Assistant starts again, and you see the login screen.
+在恢复期间，Home Assistant 会关闭，系统在后台恢复备份。在完成之前，Home Assistant 的用户界面无法访问。这就是页面显示 `Not found` 的原因。恢复仍在运行。当恢复完成后，Home Assistant 会重新启动，你会看到登录界面。
 
-How long a restore takes depends on the size of the backup and on your hardware.
+恢复需要多长时间取决于备份的大小和你的硬件。
 
-#### Resolution
+#### 解决方法
 
-1. Don't turn off or unplug the system. Leave the restore running.
-2. To check that the restore is still running, on {% term "Home Assistant Operating System" %}, open the Observer. In your browser, go to `http://homeassistant.local:4357`.
-   - If this address doesn't work, use the IP address of your system, for example, `http://192.168.0.10:4357`.
-   - Result: The Observer shows the status of the Supervisor and, during the restore, its log.
-   - The Observer doesn't update by itself. To see new lines in the log, reload the Observer page. Don't reload the restore page.
-   - New lines in the log show that the restore is making progress. Some steps, such as restoring a large app, can take a while without new lines.
-3. If the log shows an error, the restore might have failed. If the error is about reading the backup file, such as `unexpected end of data`, refer to [A backup can't be read](#symptom-a-backup-cant-be-read).
-4. For other errors, use the error to search the [community forum](https://community.home-assistant.io). If you don't find an answer, ask there.
+1. 不要关闭或拔掉系统电源。让恢复继续运行。
+2. 要检查恢复是否仍在运行，在 {% term "Home Assistant Operating System" %} 上，打开 Observer。在浏览器中访问 `http://homeassistant.local:4357`。
+   - 如果此地址不起作用，请使用你系统的 IP 地址，例如 `http://192.168.0.10:4357`。
+   - 结果：Observer 显示 Supervisor 的状态，以及在恢复期间它的日志。
+   - Observer 不会自动更新。要查看日志中的新行，请重新加载 Observer 页面。不要重新加载恢复页面。
+   - 日志中的新行表明恢复正在取得进展。某些步骤（例如恢复一个大型应用）可能需要一段时间而没有新行出现。
+3. 如果日志显示错误，恢复可能已失败。如果错误与读取备份文件有关，例如 `unexpected end of data`，请参考 [备份无法读取](#symptom-a-backup-cant-be-read)。
+4. 对于其他错误，使用该错误在 [社区论坛](https://community.home-assistant.io) 中搜索。如果你没有找到答案，可以在那里提问。
 
 {% enddetails %}
 
 {% details "A backup is damaged or incomplete" %}
 
-### Symptom: A backup can't be read
+### 症状：备份无法读取
 
-An upload fails, or the backup doesn't show up after you upload it. Or, a restore or download fails. The logs show one of the following errors:
+上传失败，或者备份在上传后没有显示。或者，恢复或下载失败。日志显示以下错误之一：
 
 - `unexpected end of data`
 - `filename './backup.json' not found`
 - `Invalid password or corrupted backup.`
 
-To see the logs, go to {% my logs title="**Settings** > **System** > **Logs**" %}. On {% term "Home Assistant Operating System" %}, also check the Supervisor log: in the top-right corner, select **Home Assistant Core** > **Supervisor**.
+要查看日志，请前往 {% my logs title="**Settings** > **System** > **Logs**" %}。在 {% term "Home Assistant Operating System" %} 上，还要检查 Supervisor 日志：在右上角，选择 **Home Assistant Core** > **Supervisor**。
 
-A restore can also fail with **The provided encryption key was incorrect, please try again.**, even if the key is correct.
+恢复也可能失败并显示 **The provided encryption key was incorrect, please try again.**，即使密钥是正确的。
 
-#### Description
+#### 描述
 
-The errors mean the following:
+这些错误的含义如下：
 
-- `unexpected end of data`: The backup file is incomplete. For example, a download, upload, or copy stopped before it finished.
-- `filename './backup.json' not found`: The file isn't a Home Assistant backup, or its content was changed. For example, the file was unpacked and packed again. Every backup contains a `backup.json` file that describes the backup.
-- `Invalid password or corrupted backup.`: Home Assistant can't decrypt the backup. Either the encryption key is wrong, or the file is damaged. Home Assistant can't tell these two cases apart. That's why a damaged backup can also show the message about an incorrect encryption key.
+- `unexpected end of data`：备份文件不完整。例如，下载、上传或复制在完成之前停止了。
+- `filename './backup.json' not found`：该文件不是 Home Assistant 备份，或者其内容被更改了。例如，该文件被解压后又重新打包。每个备份都包含一个描述该备份的 `backup.json` 文件。
+- `Invalid password or corrupted backup.`：Home Assistant 无法解密该备份。要么是加密密钥错误，要么是文件已损坏。Home Assistant 无法区分这两种情况。这就是为什么损坏的备份也可能显示关于加密密钥不正确的消息。
 
-#### Resolution
+#### 解决方法
 
-1. Check the encryption key. Use the key from the [backup emergency kit](/more-info/backup-emergency-kit/) of the system that created the backup.
-   - If you changed the encryption key after you created the backup, use the old key.
-2. Use another copy of the backup. For example, [download it again from Home Assistant Link](#downloading-a-backup-from-home-assistant-link), or use the copy from your network storage or another backup location.
-   - If you copied the file yourself, copy it again. Then, check that the copy is the same size as the original.
-3. Upload the `.tar` file as it is. Don't unpack it and pack it again.
-4. If no copy of the backup works, the backup can't be used. Use an older backup.
+1. 检查加密密钥。使用创建该备份的系统的 [备份应急工具包](/more-info/backup-emergency-kit/) 中的密钥。
+   - 如果你在创建备份之后更改了加密密钥，请使用旧密钥。
+2. 使用备份的另一个副本。例如，[从 Home Assistant Link 重新下载它](#downloading-a-backup-from-home-assistant-link)，或者使用来自你的网络存储或其他备份位置的副本。
+   - 如果你自己复制了该文件，请重新复制一次。然后，检查副本与原始文件大小是否相同。
+3. 按原样上传 `.tar` 文件。不要解压后再重新打包。
+4. 如果备份的所有副本都无法使用，则该备份无法使用。请使用较旧的备份。
 
 {% enddetails %}
 
 {% details "The encryption key isn't accepted" %}
 
-### Symptom: "The provided encryption key was incorrect"
+### 症状："The provided encryption key was incorrect"
 
-When you restore a backup, Home Assistant shows **The provided encryption key was incorrect, please try again.**
+当你恢复备份时，Home Assistant 显示 **The provided encryption key was incorrect, please try again.**
 
-#### Description
+#### 描述
 
-A backup can only be decrypted with the key that was used when the backup was created. Every Home Assistant system has its own key. The key isn't accepted in one of the following situations:
+备份只能使用创建备份时所用的密钥来解密。每个 Home Assistant 系统都有自己的密钥。在以下情况之一中，密钥不会被接受：
 
-- You entered the key of the system that you restore to, instead of the key of the system that created the backup. For example, a new installation has a key of its own.
-- You changed the encryption key after the backup was created. The backup still uses the old key.
-- You restored the Home Assistant settings from another backup after you downloaded the emergency kit. That also restored the encryption key that was saved in those settings, so backups made after the restore use that key.
-- The backup was created with the [**Create a full backup**](/actions/hassio.backup_full/) or [**Create a partial backup**](/actions/hassio.backup_partial/) action, and the action set its own **Password**. The backup then uses that password, not the key from the emergency kit.
-- The backup is damaged. Home Assistant can't tell a damaged backup from a wrong key.
+- 你输入的是你要恢复到的系统的密钥，而不是创建备份的系统的密钥。例如，新安装的系统有自己的密钥。
+- 你在创建备份之后更改了加密密钥。备份仍然使用旧密钥。
+- 你在下载应急工具包之后，从另一个备份恢复了 Home Assistant 设置。这也恢复了保存在那些设置中的加密密钥，因此恢复之后创建的备份会使用该密钥。
+- 备份是通过 [**Create a full backup**](/actions/hassio.backup_full/) 或 [**Create a partial backup**](/actions/hassio.backup_partial/) 动作创建的，并且该动作设置了自己的 **Password**。备份随后会使用该密码，而不是应急工具包中的密钥。
+- 备份已损坏。Home Assistant 无法区分损坏的备份和错误的密钥。
 
-#### Resolution
+#### 解决方法
 
-1. Find the [backup emergency kit](/more-info/backup-emergency-kit/) of the system that created the backup.
-   - The emergency kit is a text file with a name like `home_assistant_backup_emergency_kit_<date>.txt`. Under `Instance:`, it shows the name of the system, and under `Date:`, when you downloaded it.
-2. If you changed the encryption key after you created the backup, use the emergency kit from before the change. When you changed the key, Home Assistant offered it as **Download old emergency kit**.
-3. Copy the key from the emergency kit and paste it. The key consists of seven groups of four characters, separated by hyphens. Include the hyphens.
-   - If an action created the backup with its own **Password**, enter that password instead. It doesn't have the format of an emergency kit key.
-4. If the key still isn't accepted, the backup might be damaged. Refer to [A backup can't be read](#symptom-a-backup-cant-be-read).
-5. If you don't have the key anymore, refer to [I lost my backup encryption key](/more-info/backup-emergency-kit/#i-lost-my-backup-encryption-key-how-can-i-get-it-back).
+1. 找到创建该备份的系统的 [备份应急工具包](/more-info/backup-emergency-kit/)。
+   - 应急工具包是一个文本文件，文件名类似于 `home_assistant_backup_emergency_kit_<date>.txt`。在 `Instance:` 下方显示系统的名称，在 `Date:` 下方显示你下载它的时间。
+2. 如果你在创建备份之后更改了加密密钥，请使用更改之前的应急工具包。当你更改密钥时，Home Assistant 会将其作为 **Download old emergency kit** 提供。
+3. 从应急工具包中复制密钥并粘贴。密钥由七组四个字符组成，用连字符分隔。请包含连字符。
+   - 如果备份是由某个动作使用其自己的 **Password** 创建的，请改为输入该密码。它不具有应急工具包密钥的格式。
+4. 如果密钥仍然不被接受，备份可能已损坏。请参考 [备份无法读取](#symptom-a-backup-cant-be-read)。
+5. 如果你不再拥有密钥，请参考 [我丢失了备份加密密钥](/more-info/backup-emergency-kit/#i-lost-my-backup-encryption-key-how-can-i-get-it-back)。
 
 {% enddetails %}

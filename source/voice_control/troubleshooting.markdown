@@ -1,82 +1,82 @@
 ---
-title: "Troubleshooting Assist"
+title: "Assist 故障排除"
 ---
 
-This page helps you find out why {% term Assist %} doesn't do what you expect, and how to fix it. Start with the debug information or a sentence test. They show what Assist heard, how it understood your sentence, and what it did. Then check the [common problems](#common-problems).
+本页面帮助您找出 {% term Assist %} 为什么没有按预期工作，以及如何修复。请从调试信息或句子测试开始。它们会显示 Assist 听到了什么、如何理解您的句子，以及它做了什么。然后查看[常见问题](#common-problems)。
 
-## Viewing debug information
+## 查看调试信息
 
-The debug information shows each recent run of an {% term assistant %}. For each run, you see what the assistant heard, how it understood the sentence, which entities it targeted, and how it responded.
+调试信息显示某个 {% term assistant %}（助手）的每次近期运行。对于每次运行，您可以看到助手听到了什么、如何理解该句子、它针对了哪些实体，以及它是如何响应的。
 
-1. Go to {% my voice_assistants title="**Settings** > **Voice assistants**" %}.
-2. Next to your assistant, select the three dots {% icon "mdi:dots-vertical" %}, then select **Debug**.
-3. At the top of the page, select the run you're interested in.
-   - The list shows the date and time of each run. To step through the runs, select **Older run** {% icon "mdi:ray-end-arrow" %} or **Newer run** {% icon "mdi:ray-start-arrow" %}.
-   - Result: The page shows each stage of the run, such as speech-to-text, natural language processing, and text-to-speech.
+1. 前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}。
+2. 在您的助手旁边，选择三个点 {% icon "mdi:dots-vertical" %}，然后选择 **Debug**。
+3. 在页面顶部，选择您感兴趣的运行。
+   - 列表显示每次运行的日期和时间。要逐个查看运行，请选择 **Older run** {% icon "mdi:ray-end-arrow" %} 或 **Newer run** {% icon "mdi:ray-start-arrow" %}。
+   - 结果：页面显示该运行的每个阶段，例如语音转文字、自然语言处理和文字转语音。
 
    ![Screenshot of a debug run with the speech-to-text stage](/images/assist/assistant-debug-02.png)
 
-If the page says **No runs found**, the assistant didn't receive anything. Check that your device or the Assist dialog uses this assistant.
+如果页面显示 **No runs found**，说明助手没有收到任何内容。请检查您的设备或 Assist 对话框是否使用了这个助手。
 
-## Testing a sentence without running it
+## 不运行的情况下测试句子
 
-To find out if Assist understands a sentence, use the sentence parser. It shows how the built-in conversation agent understands the sentence, but it doesn't run the command. Your devices don't change.
+要了解 Assist 是否理解某个句子，请使用句子解析器。它显示内置对话代理（conversation agent）如何理解该句子，但不会运行该命令。您的设备不会发生变化。
 
-The sentence parser only tests the built-in **Home Assistant** conversation agent. If your assistant uses another {% term "conversation agent" %}, [test the sentence with your assistant](#testing-a-sentence-with-an-assistant) instead.
+句子解析器只测试内置的 **Home Assistant** 对话代理。如果您的助手使用其他 {% term "conversation agent" %}，请改为[使用您的助手测试句子](#testing-a-sentence-with-an-assistant)。
 
-1. Go to {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}.
-2. Under **Language**, select the language of the sentence.
-3. Under **Sentences**, enter the sentence you want to test.
-   - To test several sentences at once, enter each one on its own line.
-4. Select **Parse sentences**.
-   - Result: For each sentence, you see the intent that fits it best, the entities it targets, and which of them matched.
-   - If the result shows **No intent matched**, Assist doesn't understand this sentence.
-   - If the result shows `match: false`, Assist recognized the type of command, but not the entire sentence. `unmatched_slots` shows the part it didn't recognize. For example, an area name that doesn't exist.
+1. 前往 {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}。
+2. 在 **Language** 下，选择句子的语言。
+3. 在 **Sentences** 下，输入您要测试的句子。
+   - 要一次测试多个句子，请每个句子单独占一行。
+4. 选择 **Parse sentences**。
+   - 结果：对于每个句子，您会看到最匹配它的意图（intent）、它针对的实体，以及其中哪些匹配了。
+   - 如果结果显示 **No intent matched**，说明 Assist 不理解这个句子。
+   - 如果结果显示 `match: false`，说明 Assist 识别出了命令类型，但没有识别整个句子。`unmatched_slots` 显示它没有识别的部分。例如，一个不存在的区域名称。
 
    ![Screenshot of the sentence parser with a result](/images/assist/assistant-debug-06.png)
 
-## Testing a sentence with an assistant
+## 使用助手测试句子
 
-To test a sentence with a specific assistant and its conversation agent, run it from the debug view. Unlike the sentence parser, this runs the command. For example, if you test "Turn on the kitchen light", the kitchen light turns on.
+要使用特定助手及其对话代理测试句子，请从调试视图运行它。与句子解析器不同，这会运行该命令。例如，如果您测试“打开厨房的灯”，厨房的灯就会打开。
 
-1. [Open the debug information](#viewing-debug-information) of your assistant.
-2. In the upper-right corner, select **Start debug run** {% icon "mdi:microphone-message" %}.
+1. [打开您的助手的调试信息](#viewing-debug-information)。
+2. 在右上角，选择 **Start debug run** {% icon "mdi:microphone-message" %}。
 
    ![Screenshot of the debug page with the Start debug run button](/images/assist/assistant-debug-04.png)
 
-3. Select the assistant you want to test.
-4. Select **Run text pipeline**.
+3. 选择您要测试的助手。
+4. 选择 **Run text pipeline**。
 
    ![Screenshot of the Run text pipeline button](/images/assist/assistant-debug-pipeline-01.png)
 
-5. Under **Input text**, enter the sentence you want to test, and select **Run**.
-6. Check the result.
-   - Result: You see each stage of the run, including the response of the assistant.
-   - To continue the conversation, enter your reply under **Response**, and select **Send**.
+5. 在 **Input text** 下，输入您要测试的句子，然后选择 **Run**。
+6. 检查结果。
+   - 结果：您会看到该运行的每个阶段，包括助手的响应。
+   - 要继续对话，请在 **Response** 下输入您的回复，然后选择 **Send**。
 
    ![Screenshot of the result of a text pipeline run](/images/assist/assistant-debug-pipeline-03.png)
 
-If the sentence doesn't work, try the following:
+如果句子不起作用，请尝试以下方法：
 
-- Try a variant of the sentence. For example, if "Turn off the light" doesn't work, try "Turn off the lights in the kitchen".
-- If your assistant uses the built-in **Home Assistant** conversation agent, check if the sentence is [supported by the built-in sentences](/voice_control/builtin_sentences/).
-- Use the names of your entities and areas exactly as they're defined in Home Assistant. For example, if your area is called "Bathroom", the sentence "Turn on the lights in the bath" doesn't work. To use other names, [add aliases](/voice_control/aliases/).
+- 尝试该句子的变体。例如，如果“关闭灯”不起作用，请尝试“关闭厨房的灯”。
+- 如果您的助手使用内置的 **Home Assistant** 对话代理，请检查该句子是否[受内置句子支持](/voice_control/builtin_sentences/)。
+- 使用与 Home Assistant 中定义完全一致的实体和区域名称。例如，如果您的区域名为“Bathroom”，那么句子“打开浴室的灯”就不会起作用。要使用其他名称，请[添加别名](/voice_control/aliases/)。
 
-## Common problems
+## 常见问题
 
 {% details "There are no assistants under Settings > Voice assistants" %}
 
-### Symptom: No assistants under Settings > Voice assistants
+### 症状：Settings > Voice assistants 下没有助手
 
-Under {% my voice_assistants title="**Settings** > **Voice assistants**" %}, you don't see any assistants. Or the entire **Assist** section is missing.
+在 {% my voice_assistants title="**Settings** > **Voice assistants**" %} 下，您看不到任何助手。或者整个 **Assist** 部分都不见了。
 
-#### Description
+#### 描述
 
-The assistants come from the [Assist pipeline](/integrations/assist_pipeline/) integration. It's part of the default configuration of Home Assistant. If you removed `default_config:` from your {% term "`configuration.yaml`" %} file, Home Assistant doesn't load it.
+助手来自 [Assist pipeline](/integrations/assist_pipeline/) 集成。它是 Home Assistant 默认配置的一部分。如果您从 {% term "`configuration.yaml`" %} 文件中移除了 `default_config:`，Home Assistant 就不会加载它。
 
-#### Resolution
+#### 解决方法
 
-Add the following to your {% term "`configuration.yaml`" %} file, and restart Home Assistant:
+将以下内容添加到您的 {% term "`configuration.yaml`" %} 文件中，然后重启 Home Assistant：
 
 ```yaml
 # Example configuration.yaml entry
@@ -87,88 +87,88 @@ assist_pipeline:
 
 {% details "A text-to-speech or speech-to-text service is missing from the assistant settings" %}
 
-### Symptom: A text-to-speech or speech-to-text service is missing
+### 症状：缺少文字转语音或语音转文字服务
 
-In the settings of your assistant, a text-to-speech or speech-to-text service isn't in the list of options. For example, Home Assistant Link is missing.
+在您的助手设置中，文字转语音或语音转文字服务不在选项列表中。例如，缺少 Home Assistant Link。
 
-#### Description
+#### 描述
 
-Home Assistant doesn't list a disabled entity as an option. Each service has a `tts` or `stt` entity. For example, Home Assistant Link has `tts.home_assistant_link` and `stt.home_assistant_link`. If you set up Home Assistant Link before it was renamed, the entities are `tts.home_assistant_cloud` and `stt.home_assistant_cloud`.
+Home Assistant 不会将已禁用的实体列为选项。每个服务都有一个 `tts` 或 `stt` 实体。例如，Home Assistant Link 拥有 `tts.home_assistant_link` 和 `stt.home_assistant_link`。如果您在它更名之前设置了 Home Assistant Link，则实体为 `tts.home_assistant_cloud` 和 `stt.home_assistant_cloud`。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
-2. In **Filters**, under **Status**, select **Disabled**.
-3. Look for the `tts` or `stt` entity of the service. If it's there, [enable it](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity).
+1. 前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}。
+2. 在 **Filters** 中，在 **Status** 下选择 **Disabled**。
+3. 查找该服务的 `tts` 或 `stt` 实体。如果它在那里，请[启用它](/docs/configuration/customizing-entities/#disabling-or-enabling-an-entity)。
 
 {% enddetails %}
 
 {% details "Assist doesn't understand my question about the weather" %}
 
-### Symptom: Assist doesn't understand my question about the weather
+### 症状：Assist 不理解我关于天气的问题
 
-You ask Assist about the weather, and it doesn't understand you or answers about the wrong place. The same checks apply to other entities too.
+您向 Assist 询问天气，但它不理解您，或者回答了错误地点的天气。同样的检查也适用于其他实体。
 
-#### Description
+#### 描述
 
-Assist can only answer about weather entities that are exposed to it. It recognizes them by their exact name or by an alias.
+Assist 只能回答已暴露给它的天气实体。它通过实体的确切名称或别名来识别它们。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure you have a [weather integration](/integrations/#weather).
-   - By default, Home Assistant sets up the [Met.no](/integrations/met/) integration.
-2. Make sure you have a weather entity for the location you're interested in.
-   - For example, if you're interested in the weather in Berlin, add an entity for Berlin.
+1. 确保您拥有一个[天气集成](/integrations/#weather)。
+   - 默认情况下，Home Assistant 会设置 [Met.no](/integrations/met/) 集成。
+2. 确保您拥有针对您所关注位置的天气实体。
+   - 例如，如果您关注柏林的天气，请为柏林添加一个实体。
 
    ![Screenshot of the Met.no setup with a location](/images/assist/metno_weather_entity.png)
 
-3. Make sure the weather entity is exposed to Assist.
-   - For the steps, refer to [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/).
-4. Use the exact name of the entity when you talk to Assist.
-   - To see the name, check the list under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
-   - For example, if the entity is called "Forecast Berlin", say "What is the weather like in Forecast Berlin". Assist doesn't recognize "What is the weather like in Berlin".
-   - To use "Berlin" instead, add it as an alias of the entity. For the steps, refer to [Adding an alias of an entity](/voice_control/aliases/#adding-an-alias-of-an-entity).
+3. 确保该天气实体已暴露给 Assist。
+   - 有关步骤，请参阅[向语音助手暴露实体](/voice_control/voice_remote_expose_devices/)。
+4. 与 Assist 对话时使用实体的确切名称。
+   - 要查看名称，请检查 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下的列表。
+   - 例如，如果实体名为“Forecast Berlin”，请说“What is the weather like in Forecast Berlin”。Assist 无法识别“What is the weather like in Berlin”。
+   - 要改用“Berlin”，请将其添加为实体的别名。有关步骤，请参阅[添加实体的别名](/voice_control/aliases/#adding-an-alias-of-an-entity)。
 
-If you have several weather entities and ask "What is the weather" without a name, Assist answers with one of them. You can't choose which one.
+如果您有多个天气实体，并且在询问“What is the weather”时没有指定名称，Assist 会用其中一个来回答。您无法选择是哪一个。
 
 {% enddetails %}
 
 {% details "Assist often doesn't understand what I say" %}
 
-### Symptom: Assist often doesn't understand what I say
+### 症状：Assist 经常不理解我说的话
 
-When you talk to a {% term "voice satellite" %}, Assist often gets your words wrong. In the debug information, the text under speech-to-text isn't what you said.
+当您与 {% term "voice satellite" %}（语音卫星）对话时，Assist 经常听错您的话。在调试信息中，语音转文字下的文本不是您所说的内容。
 
-#### Description
+#### 描述
 
-Speech-to-text can only understand what the microphone picks up. Background noise or a low volume might make your voice hard to recognize.
+语音转文字只能理解麦克风拾取到的内容。背景噪音或音量过低可能会使您的声音难以识别。
 
-#### Resolution
+#### 解决方法
 
-1. Check what speech-to-text understood.
-   - [Open the debug information](#viewing-debug-information) of the assistant, and select the run. Look at the text under speech-to-text.
-2. Listen to what Home Assistant received from the device.
-   - For the steps, refer to [Recording voice commands for debugging](/integrations/assist_pipeline/#recording-voice-commands-for-debugging).
-   - If your voice is clear in the recording, but speech-to-text still gets it wrong, the problem is in speech-to-text, not in the device.
-3. When you're done, [turn off debug recording](/integrations/assist_pipeline/#turning-off-debug-recording), and delete the recordings.
+1. 检查语音转文字理解了什么。
+   - [打开助手的调试信息](#viewing-debug-information)，并选择该次运行。查看语音转文字下的文本。
+2. 收听 Home Assistant 从设备接收到的内容。
+   - 有关步骤，请参阅[录制语音命令以进行调试](/integrations/assist_pipeline/#recording-voice-commands-for-debugging)。
+   - 如果录音中您的声音很清晰，但语音转文字仍然识别错误，那么问题出在语音转文字，而不是设备。
+3. 完成后，请[关闭调试录音](/integrations/assist_pipeline/#turning-off-debug-recording)，并删除录音。
 
 {% enddetails %}
 
 {% details "Assist understands the command, but there's no voice response" %}
 
-### Symptom: No voice response
+### 症状：没有语音响应
 
-Your voice satellite understands you and runs the command, but you don't hear a voice response.
+您的语音卫星理解了您并运行了命令，但您听不到语音响应。
 
-#### Description
+#### 描述
 
-A {% term "text-to-speech" %} integration creates the voice response in Home Assistant. The voice satellite then downloads the audio file from Home Assistant and plays it. For this, Home Assistant tells the device its own URL. If you have a complex network setup, or if you changed this setting in the past, that URL might be wrong.
+{% term "text-to-speech" %}（文字转语音）集成在 Home Assistant 中创建语音响应。然后语音卫星从 Home Assistant 下载音频文件并播放。为此，Home Assistant 会将自己的 URL 告知设备。如果您的网络设置复杂，或者您过去更改过此设置，那么该 URL 可能是错误的。
 
-#### Resolution
+#### 解决方法
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
-2. Under **Home Assistant URL**, check the **Local network** URL. It must point to Home Assistant, and the device must be able to reach it in your network.
-   - In most cases, **Automatic** works.
+1. 前往 {% my network title="**Settings** > **System** > **Network**" %}。
+2. 在 **Home Assistant URL** 下，检查 **Local network** URL。它必须指向 Home Assistant，并且设备必须能够在您的网络中访问它。
+   - 在大多数情况下，**Automatic** 即可正常工作。
 
    ![Screenshot of the Local network URL setting](/images/assist/local_url.png)
 

@@ -1,6 +1,6 @@
 <section class="aside-module grid__item one-whole lap-one-half">
   <div class='section'>
-    <h2 class="h1 title epsilon">{% icon "mdi:script-text" %} Building block: <code>{{ page.building_block }}</code></h2>
+    <h2 class="h1 title epsilon">{% icon "mdi:script-text" %} 构建模块：<code>{{ page.building_block }}</code></h2>
   </div>
 </section>
 
@@ -14,7 +14,7 @@
   {%- if has_related -%}
   <section class="aside-module grid__item one-whole lap-one-half">
     <div class='section'>
-      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} Related building blocks</h2>
+      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} 相关构建模块</h2>
       <ul class='divided'>
         {%- for block_name in page.related_building_blocks -%}
           {%- assign blk = all_building_blocks | where: "building_block", block_name | first -%}

@@ -1,18 +1,18 @@
 ---
-title: "Is Home Assistant reliable?"
-description: "Yes. Home Assistant runs locally on your own hardware and keeps working even when the internet or a vendor's cloud goes down. Updates are released monthly, and you can create a backup before each one."
+title: "Home Assistant 可靠吗？"
+description: "可靠。Home Assistant 在你自己的硬件上本地运行，即使互联网或厂商的云服务中断也能继续工作。更新每月发布一次，你可以在每次更新前创建备份。"
 ha_category: About Home Assistant
 ---
 
-Yes. Home Assistant is built to be reliable for everyday use in your home.
+可靠。Home Assistant 的设计目标就是在你家中日常使用的可靠性。
 
-Local protocols like [Zigbee](/integrations/zha/), [Z-Wave](/integrations/zwave_js/), [Matter](/integrations/matter/), [Thread](/integrations/thread/), and [ESPHome](/integrations/esphome/) run entirely on your own network, so they keep working when your internet connection or a vendor's cloud goes down. This local control also means your {% term automations %} keep running too.
+[Zigbee](/integrations/zha/)、[Z-Wave](/integrations/zwave_js/)、[Matter](/integrations/matter/)、[Thread](/integrations/thread/) 和 [ESPHome](/integrations/esphome/) 等本地协议完全在你自己的网络上运行，因此即使你的互联网连接或厂商的云服务中断，它们也能继续工作。这种本地控制也意味着你的 {% term automations %} 会继续运行。
 
-A new version of Home Assistant is released on the first Wednesday of every month. You can create a [{% term backup %} before each update](/common-tasks/general/backups/#setting-up-an-automatic-backup-process), and the built-in [repair system](/integrations/repairs/) proactively flags issues so you can resolve them before they become a problem.
+Home Assistant 的新版本在每月的第一个星期三发布。你可以在[每次更新前创建 {% term backup %}](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)，内置的[修复系统](/integrations/repairs/)会主动标记问题，让你在它们成为麻烦之前解决。
 
-Learn more:
+了解更多：
 
-- [Do Home Assistant updates break things?](/faq/do-updates-break-things/)
-- [Backups](/common-tasks/general/backups/)
-- [Repairs](/integrations/repairs/)
-- [Browse all integrations](/integrations/)
+- [Home Assistant 更新会破坏功能吗？](/faq/do-updates-break-things/)
+- [备份](/common-tasks/general/backups/)
+- [修复](/integrations/repairs/)
+- [浏览所有集成](/integrations/)

@@ -1,9 +1,9 @@
 ---
-title: "Glossary"
-description: "Definitions of the most common terms used in Home Assistant: integrations, entities, devices, automations, and more."
+title: "术语表"
+description: "Home Assistant 中最常用术语的定义：集成、实体、设备、自动化等。"
 ---
 
-Home Assistant has a vocabulary of its own. Most of it comes up in everyday use: integrations, entities, devices, automations, dashboards. This page is a quick reference for what every term means and how the pieces fit together. Whenever you see a term you do not recognize in the documentation or in the user interface, you can come back here.
+Home Assistant 有自己的一套词汇。其中大部分在日常使用中都会出现：集成、实体、设备、自动化、仪表盘。本页面是一个快速参考，说明每个术语的含义以及各部分如何协同工作。当您在文档或用户界面中看到不认识的术语时，可以回到这里查阅。
 
 {% assign entries = site.data.glossary | sort_natural: 'term' %}
 {% assign current_letter = '' %}

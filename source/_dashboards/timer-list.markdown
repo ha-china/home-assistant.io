@@ -1,53 +1,53 @@
 ---
 type: card
-title: "Timer list card"
-sidebar_label: Timer list
-description: "The timer list card shows the timers in a timer list with a live countdown, and lets you start, pause, extend, and cancel them."
+title: "计时器列表卡片"
+sidebar_label: 计时器列表
+description: "计时器列表卡片以实时倒计时的方式在计时器列表中显示计时器，并允许您启动、暂停、延长和取消它们。"
 related:
   - docs: /integrations/timer_list/
-    title: Timer list integration
+    title: 计时器列表集成
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The timer list card shows the timers of a [timer list](/integrations/timer_list/) {% term entity %}. Each timer shows its remaining time, which counts down live, and a progress bar. From the card, you can start new timers. You can also pause active timers, resume paused timers, add time to active or paused timers, and cancel timers.
+计时器列表卡片显示[计时器列表](/integrations/timer_list/) {% term entity %} 的计时器。每个计时器显示其剩余时间（实时倒计时）和一个进度条。您可以从该卡片启动新的计时器，也可以暂停活动中的计时器、恢复已暂停的计时器、为活动或已暂停的计时器增加时间，以及取消计时器。
 
-A timer list is provided by another {% term integration %}. If you don't have any timer list entities, the card has nothing to show.
+计时器列表由另一个 {% term integration %} 提供。如果您没有任何计时器列表实体，该卡片将没有内容可显示。
 
-## Adding the timer list card to a dashboard
+## 将计时器列表卡片添加到仪表盘
 
-1. [Add the card using the **Add card** button](/dashboards/cards/#adding-cards-to-your-dashboard).
-   - In the **By card** dialog, select the **Timer list** card.
-2. In the **Entity** dropdown menu, select the timer list you want to show.
-3. Optionally, enter a **Title** and select a **Theme**.
-4. If you don't want people to start new timers from this card, turn on **Hide the add timer button**.
-5. Select **Save**.
+1. [使用 **Add card** 按钮添加卡片](/dashboards/cards/#adding-cards-to-your-dashboard)。
+   - 在 **By card** 对话框中，选择 **Timer list** 卡片。
+2. 在 **Entity** 下拉菜单中，选择您要显示的计时器列表。
+3. 可选：输入 **Title** 并选择一个 **Theme**。
+4. 如果您不希望人们从此卡片启动新的计时器，请开启 **Hide the add timer button**。
+5. 选择 **Save**。
 
-## Using the card
+## 使用卡片
 
-- To start a timer, select **Add timer** at the top of the card. Enter a **Duration** and, optionally, a **Name**. Then select **Start**.
-  - A timer without a name is shown with its original duration, for example, **5 minutes**.
-- To pause or resume a timer, select **Pause** {% icon "mdi:pause" %} or **Resume** {% icon "mdi:play" %} next to the timer. A paused timer shows **(paused)** after its name.
-- To add one minute to a timer, select **+1:00**.
-- To cancel a timer, select **Cancel** {% icon "mdi:close" %} next to the timer.
+- 要启动计时器，请选择卡片顶部的 **Add timer**。输入 **Duration**，可选输入 **Name**，然后选择 **Start**。
+  - 没有名称的计时器会以其原始时长显示，例如 **5 minutes**。
+- 要暂停或恢复计时器，请选择计时器旁边的 **Pause** {% icon "mdi:pause" %} 或 **Resume** {% icon "mdi:play" %}。已暂停的计时器会在其名称后显示 **(paused)**。
+- 要为计时器增加一分钟，请选择 **+1:00**。
+- 要取消计时器，请选择计时器旁边的 **Cancel** {% icon "mdi:close" %}。
 
-When a timer finishes, it shows **(finished)** after its name and moves to the top of the list. It stays visible for 5 minutes, so you can see which timer just went off. To remove it earlier, select **Remove** {% icon "mdi:close" %}. Active timers come next, followed by paused timers. Within each group, the timer that finishes first is at the top.
+当计时器完成时，其名称后会显示 **(finished)**，并移动到列表顶部。它会保持可见 5 分钟，以便您查看是哪个计时器刚刚响铃。要提前移除它，请选择 **Remove** {% icon "mdi:close" %}。接下来是活动中的计时器，然后是已暂停的计时器。在每个分组内，最先完成的计时器排在最上面。
 
-If no timers are active, paused, or recently finished, the card shows **No active timers**.
+如果没有活动、暂停或刚完成的计时器，卡片会显示 **No active timers**。
 
-Not every integration supports every feature. The card only shows the buttons that the timer list supports. For example, if the timer list can't pause timers, the **Pause** button is not shown.
+并非每个集成都支持所有功能。卡片只显示计时器列表所支持的按钮。例如，如果计时器列表无法暂停计时器，则不会显示 **Pause** 按钮。
 
-### Timer list dialog
+### 计时器列表对话框
 
-When you select a timer list entity elsewhere on a dashboard, for example in an [entities card](/dashboards/entities/), its dialog shows the same list of timers. In the dialog, the **Add timer** button is at the bottom of the list.
+当您在仪表盘的其他位置（例如[实体卡片](/dashboards/entities/)中）选择一个计时器列表实体时，其对话框会显示相同的计时器列表。在该对话框中，**Add timer** 按钮位于列表底部。
 
-## YAML configuration
+## YAML 配置
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -56,26 +56,26 @@ type:
   type: string
 entity:
   required: true
-  description: The entity ID of the timer list to show. It must be an entity of the `timer_list` domain.
+  description: 要显示的计时器列表的实体 ID。它必须是 `timer_list` 域的实体。
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题来覆盖此卡片当前使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 hide_create:
   required: false
-  description: Hide the **Add timer** button, so timers can't be started from the card. You can still pause, extend, and cancel the timers in the list.
+  description: 隐藏 **Add timer** 按钮，这样就无法从卡片启动计时器。您仍然可以暂停、延长和取消列表中的计时器。
   type: boolean
   default: false
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-Show the kitchen timers with a title:
+显示厨房计时器并带有标题：
 
 ```yaml
 type: timer-list
@@ -83,7 +83,7 @@ entity: timer_list.kitchen
 title: "Kitchen timers"
 ```
 
-Show the timers without the **Add timer** button, for example on a wall tablet where timers are only started by voice:
+显示不带 **Add timer** 按钮的计时器，例如在只能通过语音启动计时器的壁挂平板上：
 
 ```yaml
 type: timer-list

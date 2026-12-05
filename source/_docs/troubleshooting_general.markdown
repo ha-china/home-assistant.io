@@ -1,73 +1,73 @@
 ---
-title: "General troubleshooting"
-description: "General troubleshooting information"
+title: "常规故障排除"
+description: "常规故障排除信息"
 related:
   - docs: /docs/configuration/#editing-configurationyaml
-    title: Editing your configuration
+    title: 编辑您的配置
   - docs: /integrations/recovery_mode/
-    title: Recovery mode integration
+    title: 恢复模式集成
   - docs: /docs/locked_out/
-    title: Resetting your password
+    title: 重置您的密码
   - docs: /common-tasks/os/#home-assistant-via-the-command-line
-    title: Home Assistant via command line
+    title: 通过命令行使用 Home Assistant
 ---
 
-This page covers a few common situations where Home Assistant doesn't behave as expected, and how to get back on track: recovery mode, safe mode, and missing updates.
+本页面介绍了几种 Home Assistant 运行不符合预期的常见情况，以及如何恢复正常：恢复模式、安全模式和更新缺失。
 
-## Home Assistant went into recovery mode
+## Home Assistant 进入了恢复模式
 
-### Symptom
+### 症状
 
-Your dashboard shows a **Recovery mode activated** card instead of your usual cards.
+您的仪表盘显示一张 **恢复模式已激活** 卡片，而不是您平常看到的卡片。
 
-![Screenshot of the Recovery mode activated card on the dashboard](/images/docs/troubleshooting/recovery_mode_active.png)
+![仪表盘上恢复模式已激活卡片的截图](/images/docs/troubleshooting/recovery_mode_active.png)
 
-### Description
+### 说明
 
-Home Assistant starts in recovery mode when an issue prevents it from starting normally. A common cause is an error in a {% term YAML %} file, such as {% term "configuration.yaml" %}.
+当某个问题导致 Home Assistant 无法正常启动时，它会以恢复模式启动。常见原因是 {% term YAML %} 文件（例如 {% term "configuration.yaml" %}）中存在错误。
 
-In recovery mode, Home Assistant ignores your configuration and loads only a minimal set of integrations. Your devices and automations aren't running, but you can still open the user interface, read the logs, edit files with an app, and restore a backup.
+在恢复模式下，Home Assistant 会忽略您的配置，仅加载最少的一组集成。您的设备和自动化不会运行，但您仍然可以打开用户界面、查看日志、使用应用编辑文件以及恢复备份。
 
-### Resolution
+### 解决方法
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %} and look for the error that explains what went wrong. It usually names the file and line that caused the problem.
-2. Fix the error in the configuration file. If you are running {% term "Home Assistant Operating System" %}, you can use an app such as Studio Code Server to [edit your configuration](/docs/configuration/#editing-configurationyaml).
-3. Restart Home Assistant.
+1. 前往 {% my logs title="**设置** > **系统** > **日志**" %}，查找能说明问题原因的错误信息。它通常会指出导致问题的文件和行号。
+2. 修复配置文件中的错误。如果您运行的是 {% term "Home Assistant Operating System" %}，可以使用 Studio Code Server 等应用来[编辑您的配置](/docs/configuration/#editing-configurationyaml)。
+3. 重启 Home Assistant。
 
-If you can't find or fix the error, you can also restore a backup from before the problem started, under {% my backup title="**Settings** > **System** > **Backups**" %}.
+如果您找不到或无法修复错误，也可以在 {% my backup title="**设置** > **系统** > **备份**" %} 下恢复问题出现之前的备份。
 
-If you are locked out because you forgot your password, you can't edit the configuration from the user interface. Follow the steps to [reset your password](/docs/locked_out/).
+如果您因为忘记密码而被锁在门外，无法通过用户界面编辑配置，请按照[重置密码](/docs/locked_out/)的步骤操作。
 
-## Restarting Home Assistant in safe mode
+## 以安全模式重启 Home Assistant
 
-If Home Assistant is acting up and you can't find the cause, restart it in safe mode to narrow things down.
+如果 Home Assistant 运行异常而您找不到原因，可以以安全模式重启它来缩小排查范围。
 
-Safe mode starts Home Assistant without any custom integrations, custom cards, or themes. If the problem goes away in safe mode, one of those is the likely cause, not Home Assistant itself. Before you report an issue, check whether it still happens in safe mode.
+安全模式会在不加载任何自定义集成、自定义卡片或主题的情况下启动 Home Assistant。如果问题在安全模式下消失，那么原因很可能是其中之一，而不是 Home Assistant 本身。在报告问题之前，请先检查该问题在安全模式下是否仍然出现。
 
-Safe mode only lasts until the next restart. To leave safe mode, restart Home Assistant again.
+安全模式只持续到下一次重启为止。要退出安全模式，请再次重启 Home Assistant。
 
-You can restart in safe mode in several ways:
+您可以通过以下几种方式以安全模式重启：
 
-- From the UI:
-  - Go to {% my system_dashboard title="**Settings** > **System**" %}, and in the top-right corner, select the power {% icon "mdi:power" %} icon. Select **More options**, select **Restart Home Assistant in safe mode**, and then select **Restart**.
-  - For the other restart options, refer to [Reloading, restarting, rebooting, and shutting down](/common-tasks/general/restarting/).
+- 从用户界面：
+  - 前往 {% my system_dashboard title="**设置** > **系统**" %}，在右上角选择电源 {% icon "mdi:power" %} 图标。选择 **更多选项**，选择 **以安全模式重启 Home Assistant**，然后选择 **重启**。
+  - 其他重启选项，请参阅[重新加载、重启、重新启动和关闭](/common-tasks/general/restarting/)。
 
-- From the [command line](/common-tasks/os/#home-assistant-via-the-command-line):
-  - Run:
+- 从[命令行](/common-tasks/os/#home-assistant-via-the-command-line)：
+  - 运行：
     ```bash
     ha core restart --safe-mode
     ```
 
-- By creating a file in the configuration directory:
-  - Create an empty file named `safe-mode` in your Home Assistant configuration directory, then restart Home Assistant. Home Assistant detects the file on startup, starts in safe mode, and removes the file.
+- 通过在配置目录中创建文件：
+  - 在您的 Home Assistant 配置目录中创建一个名为 `safe-mode` 的空文件，然后重启 Home Assistant。Home Assistant 会在启动时检测到该文件，以安全模式启动，并删除该文件。
 
-## I don't see any updates
+## 我看不到任何更新
 
-Typically, updates are shown at the top of the **Settings** page. If you don't see them there, the **Visibility** option might be disabled.
+通常，更新会显示在 **设置** 页面的顶部。如果您在那里看不到更新，可能是 **可见性** 选项被禁用了。
 
-### Resolution
+### 解决方法
 
-1. On the **Settings** page, in the top-right corner, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Check for updates**.
-2. Go to {% my updates title="**Settings** > **System** > **Updates**" %}.
-    - Select the update notification.
-    - Select the cogwheel {% icon "mdi:cog-outline" %}, then set **Visible** to active.
+1. 在 **设置** 页面，在右上角选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **检查更新**。
+2. 前往 {% my updates title="**设置** > **系统** > **更新**" %}。
+    - 选择更新通知。
+    - 选择齿轮 {% icon "mdi:cog-outline" %} 图标，然后将 **可见** 设置为启用。

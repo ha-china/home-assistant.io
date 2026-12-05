@@ -1,91 +1,91 @@
 ---
-title: "The configuration.yaml file"
-description: "How the configuration.yaml file works in Home Assistant: when you need it, where to find it, and how to edit it safely."
+title: "configuration.yaml 文件"
+description: "Home Assistant 中 configuration.yaml 文件的工作方式：何时需要它、在哪里找到它，以及如何安全地编辑它。"
 related:
   - docs: /docs/configuration/yaml/
-    title: YAML syntax
+    title: YAML 语法
   - docs: /docs/configuration/secrets
-    title: Storing credentials in `secrets.yaml` file
+    title: 在 `secrets.yaml` 文件中存储凭据
   - docs: /common-tasks/general/backups/
-    title: Creating and restoring backups
+    title: 创建和恢复备份
   - docs: /docs/tools/dev-tools/#reloading-the-yaml-configuration
-    title: Reloading the YAML configuration from tools
+    title: 从工具重新加载 YAML 配置
   - docs: /common-tasks/os/#configuring-access-to-files
-    title: Configuring file access on the Operating System
+    title: 在操作系统上配置文件访问
   - docs: /docs/configuration/troubleshooting/
-    title: Troubleshooting the configuration
+    title: 配置故障排除
 ---
 
-While you can configure most of Home Assistant from the user interface, a small number of integrations and power-user features still need a few lines in the `configuration.yaml` file. This page explains how that file works, so you can use it when you need to.
+虽然您可以在用户界面中配置 Home Assistant 的大部分内容，但仍有少数集成和高级用户功能需要在 `configuration.yaml` 文件中添加几行内容。本页面将解释该文件的工作方式，以便您在需要时使用它。
 
 <p class='img'>
 <img src='/images/docs/configuration/config-yaml_via-file-editor.png' alt='Screenshot of an example of a configuration.yaml file, accessed using the File editor app on a Home Assistant Operating System installation.'>
-Example of a configuration.yaml file, accessed using the File editor app on a Home Assistant Operating System installation.
+在 Home Assistant Operating System 安装上使用 File editor 应用访问 configuration.yaml 文件的示例。
 </p>
 
-## Editing `configuration.yaml`
+## 编辑 `configuration.yaml`
 
-How you edit your `configuration.yaml` file depends on your editor preferences and the [installation type](/installation/#about-installation-types) you used to set up Home Assistant. Follow these steps:
+如何编辑 `configuration.yaml` 文件取决于您的编辑器偏好以及安装 Home Assistant 时使用的[安装类型](/installation/#about-installation-types)。请按照以下步骤操作：
 
-1. [Set up file access and prepare an editor](#set-up-file-access-and-prepare-an-editor).
-2. [Find the configuration directory](#find-the-configuration-directory).
-3. [Edit the `configuration.yaml` file](#edit-the-configuration-file).
-4. Save your changes and [reload the configuration](#reloading-the-configuration-to-apply-changes) to apply the changes.
+1. [设置文件访问权限并准备编辑器](#set-up-file-access-and-prepare-an-editor)。
+2. [找到配置目录](#find-the-configuration-directory)。
+3. [编辑 `configuration.yaml` 文件](#edit-the-configuration-file)。
+4. 保存更改并[重新加载配置](#reloading-the-configuration-to-apply-changes)以应用更改。
 
-### To set up file access and prepare an editor
+### 设置文件访问权限并准备编辑器
 
-Before you can edit a file, you need to know how to access files in Home Assistant and setup an editor.
-File access depends on your [installation type](/installation/#about-installation-types). If you use {% term "Home Assistant Operating System" %}, you can use editor apps, for example. If you use {% term "Home Assistant Container" %}, apps are not available.
+在编辑文件之前，您需要了解如何访问 Home Assistant 中的文件并设置编辑器。
+文件访问取决于您的[安装类型](/installation/#about-installation-types)。例如，如果您使用 {% term "Home Assistant Operating System" %}，可以使用编辑器应用。如果您使用 {% term "Home Assistant Container" %}，则无法使用应用。
 
-To set up file access on the Home Assistant Operating System, follow these steps:
+要在 Home Assistant Operating System 上设置文件访问权限，请按照以下步骤操作：
 
-- If you are unsure which option to choose, install the [file editor app](/common-tasks/os/#installing-and-using-the-file-editor-app).
-  - Alternatively, use the [Studio Code Server app](/common-tasks/os/#installing-and-using-the-studio-code-server-app). This editor offers live syntax checking and auto-fill of various Home Assistant entities. But it looks more complex than the file editor.
-  - If you prefer to use a file editor on your computer, use the [Samba app](/common-tasks/os/#installing-and-using-the-samba-share-app).
+- 如果您不确定选择哪个选项，请安装 [file editor 应用](/common-tasks/os/#installing-and-using-the-file-editor-app)。
+  - 或者，使用 [Studio Code Server 应用](/common-tasks/os/#installing-and-using-the-studio-code-server-app)。该编辑器提供实时语法检查和多种 Home Assistant 实体（entity）的自动填充功能，但看起来比 file editor 更复杂。
+  - 如果您更倾向于使用计算机上的文件编辑器，请使用 [Samba 应用](/common-tasks/os/#installing-and-using-the-samba-share-app)。
 
-### To find the configuration directory
+### 查找配置目录
 
-1. To look up the path to your configuration directory, go to {% my system_health title="**Settings** > **System** > **Repairs**" %}.
-   - Select the three dots menu and select **System information**.
+1. 要查找配置目录的路径，请前往 {% my system_health title="**Settings** > **System** > **Repairs**" %}。
+   - 选择三点菜单，然后选择 **System information**。
 
     ![Show system information option](/images/screenshots/System_information_menu.png)
 
-2. Find out the location of the **Configuration directory**.
+2. 找到 **Configuration directory** 的位置。
 
     ![Screenshot showing the top of the system information panel](/images/screenshots/system_information.png)
-   - Unless you changed the file structure, the default is as follows:     - 
-     - {% term "Home Assistant Operating System" %}: the `configuration.yaml` is in the `/config` folder of the installation.
-     - {% term "Home Assistant Container" %}: the `configuration.yaml` is in the config folder that you mounted in your container.
+   - 除非您更改了文件结构，否则默认位置如下：     - 
+     - {% term "Home Assistant Operating System" %}：`configuration.yaml` 位于安装的 `/config` 文件夹中。
+     - {% term "Home Assistant Container" %}：`configuration.yaml` 位于您挂载到容器中的 config 文件夹中。
 
-### To edit the configuration file
+### 编辑配置文件
 
-Once you have located the config folder, you can edit your `configuration.yaml` file. How you edit the file depends on the editor you set up in step 1:
+找到 config 文件夹后，您就可以编辑 `configuration.yaml` 文件了。如何编辑该文件取决于您在步骤 1 中设置的编辑器：
 
-- **If you are using the File editor app**: Open the app, navigate to the `/config` folder in the file browser on the left, and select the `configuration.yaml` file to open it in the editor.
-- **If you are using the Studio Code Server app**: Open the app, use the file explorer on the left to navigate to the `configuration.yaml` file, and select it to open in the editor.
-- **If you are using Samba to access files**: Navigate to the shared folder on your computer, locate the `configuration.yaml` file, and open it with your favorite text editor like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/).
+- **如果您使用的是 File editor 应用**：打开该应用，在左侧的文件浏览器中导航到 `/config` 文件夹，然后选择 `configuration.yaml` 文件以在编辑器中打开它。
+- **如果您使用的是 Studio Code Server 应用**：打开该应用，使用左侧的文件资源管理器导航到 `configuration.yaml` 文件，然后选择它以在编辑器中打开。
+- **如果您使用 Samba 访问文件**：导航到计算机上的共享文件夹，找到 `configuration.yaml` 文件，并使用您喜欢的文本编辑器（如 [Notepad++](https://notepad-plus-plus.org/) 或 [Visual Studio Code](https://code.visualstudio.com/)）打开它。
 
 {% note %}
 
-If you have watched any videos about setting up Home Assistant using `configuration.yaml` (particularly ones that are old), you might notice your default configuration file is much smaller than what the videos show. Don't be concerned, you haven't done anything wrong. Many items in the default configuration files shown in those old videos are now included in the `default_config:` line that you see in your configuration file. Refer to the [default config integration](/integrations/default_config/) for more information on what's included in that line.
+如果您看过任何关于使用 `configuration.yaml` 设置 Home Assistant 的视频（尤其是较旧的视频），您可能会注意到您的默认配置文件比视频中显示的要小得多。不必担心，您没有做错任何事。那些旧视频中显示的默认配置文件中的许多项目，现在已包含在您配置文件中看到的 `default_config:` 行中。有关该行中包含内容的更多信息，请参阅 [default config 集成](/integrations/default_config/)。
 
 {% endnote %}
 
-## Validating the configuration
+## 验证配置
 
-After changing configuration or automation files, you can check if the configuration is valid. A configuration check is also applied automatically when you reload the configuration or when you restart Home Assistant.
+更改配置或自动化（automation）文件后，您可以检查配置是否有效。当您重新加载配置或重启 Home Assistant 时，也会自动进行配置检查。
 
-The method for running a configuration check depends on your [installation type](/installation/#about-installation-types). Check the common tasks for your installation type:
+运行配置检查的方法取决于您的[安装类型](/installation/#about-installation-types)。请查看适用于您安装类型的常见任务：
 
-- [Configuration check on Operating System](/common-tasks/os/#configuration-check)
-- [Configuration check on Container](/common-tasks/container/#configuration-check)
+- [Operating System 上的配置检查](/common-tasks/os/#configuration-check)
+- [Container 上的配置检查](/common-tasks/container/#configuration-check)
 
-## Reloading the configuration to apply changes
+## 重新加载配置以应用更改
 
-After you change `configuration.yaml` or another YAML file, apply the changes. Most changes apply with a quick reload, without a restart. Some changes need a restart instead, for example, when you add an integration in YAML for the first time.
+更改 `configuration.yaml` 或其他 YAML 文件后，需要应用这些更改。大多数更改只需快速重新加载即可生效，无需重启。有些更改则需要重启，例如，首次在 YAML 中添加集成（integration）时。
 
-For the steps, refer to [Reloading the YAML configuration](/common-tasks/general/restarting/#reloading-the-yaml-configuration) and [Restarting Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant).
+有关具体步骤，请参阅[重新加载 YAML 配置](/common-tasks/general/restarting/#reloading-the-yaml-configuration)和[重启 Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant)。
 
-## Troubleshooting the configuration
+## 配置故障排除
 
-If you run into trouble while configuring Home Assistant, refer to the [configuration troubleshooting page](/docs/configuration/troubleshooting/).
+如果您在配置 Home Assistant 时遇到问题，请参阅[配置故障排除页面](/docs/configuration/troubleshooting/)。

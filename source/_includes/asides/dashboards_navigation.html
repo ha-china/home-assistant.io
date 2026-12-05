@@ -2,18 +2,18 @@
   {% assign elements = site.dashboards | sort_natural: 'title' %}
 
   <div class="section">
-    <h2 class="h1 title epsilon"><iconify-icon icon="mdi:view-dashboard"></iconify-icon> Dashboards</h2>
+    <h2 class="h1 title epsilon"><iconify-icon icon="mdi:view-dashboard"></iconify-icon> 仪表盘</h2>
     <ul class="divided sidebar-menu">
-      <li>{% active_link /dashboards/ Introduction %}</li>
-      <li>{% active_link /dashboards/dashboards/ Dashboard types %}</li>
-      <li>{% active_link /dashboards/views/ Views %}</li>
-      <li>{% active_link /dashboards/cards/ Cards %}</li>
-      <li>{% active_link /dashboards/badges/ Badges %}</li>
+      <li>{% active_link /dashboards/ 简介 %}</li>
+      <li>{% active_link /dashboards/dashboards/ 仪表盘类型 %}</li>
+      <li>{% active_link /dashboards/views/ 视图 %}</li>
+      <li>{% active_link /dashboards/cards/ 卡片 %}</li>
+      <li>{% active_link /dashboards/badges/ 徽章 %}</li>
     </ul>
   </div>
 
   <div class="section">
-    <h2 class="h1 title epsilon"><iconify-icon icon="mdi:about-circle-outline"></iconify-icon> View types</h2>
+    <h2 class="h1 title epsilon"><iconify-icon icon="mdi:about-circle-outline"></iconify-icon> 视图类型</h2>
     <ul class="divided sidebar-menu">
       {% for element in elements %}
         {% if element.type == "view" %}
@@ -24,7 +24,7 @@
   </div>
 
   <div class="section">
-    <h2 class="h1 title epsilon">{% icon "mdi:card-multiple-outline" %} Card types</h2>
+    <h2 class="h1 title epsilon">{% icon "mdi:card-multiple-outline" %} 卡片类型</h2>
     <ul class="divided sidebar-menu">
       {% for element in elements %}
         {% if element.type == "card" %}
@@ -35,16 +35,16 @@
   </div>
 
   <div class="section">
-    <h2 class="h1 title epsilon">{% icon "mdi:cog" %} Dashboard configuration</h2>
+    <h2 class="h1 title epsilon">{% icon "mdi:cog" %} 仪表盘配置</h2>
     <ul class="divided sidebar-menu">
-      <li>{% active_link /dashboards/features/ Card features %}</li>
-      <li>{% active_link /dashboards/header-footer/ Card headers & footers %}</li>
-      <li>{% active_link /dashboards/actions/ Dashboard actions %}</li>
-      <li>{% active_link /dashboards/naming/ Entity and card naming %}</li>
+      <li>{% active_link /dashboards/features/ 卡片功能 %}</li>
+      <li>{% active_link /dashboards/header-footer/ 卡片页眉和页脚 %}</li>
+      <li>{% active_link /dashboards/actions/ 仪表盘操作 %}</li>
+      <li>{% active_link /dashboards/naming/ 实体和卡片命名 %}</li>
       <li><a
           class="external-link"
           href="https://contributors.home-assistant.io/frontend/custom-ui/card/"
-          >Developing custom cards
+          >开发自定义卡片
         </a></li>
     </ul>
   </div>

@@ -1,12 +1,12 @@
-<li>{% active_link /docs/automation/trigger/ About triggers %}</li>
-<li>{% active_link /docs/automation/ About automations %}</li>
-<li>{% active_link /docs/automation/targets/ Targets %}</li>
-<li>{% active_link /docs/automation/trigger-data/ Trigger data %}</li>
-<li>{% active_link /docs/automation/testing/ Testing automations %}</li>
+<li>{% active_link /docs/automation/trigger/ 关于触发器 %}</li>
+<li>{% active_link /docs/automation/ 关于自动化 %}</li>
+<li>{% active_link /docs/automation/targets/ 目标 %}</li>
+<li>{% active_link /docs/automation/trigger-data/ 触发器数据 %}</li>
+<li>{% active_link /docs/automation/testing/ 测试自动化 %}</li>
 {%- assign current_domain = site.data.trigger_domains | where: "key", page.domain | first -%}
 {%- if current_domain.learn_more -%}
   {%- for item in current_domain.learn_more -%}
   <li><a href="{{ item.url }}">{{ item.title }}</a></li>
   {%- endfor -%}
 {%- endif -%}
-<li>{% active_link /triggers/ All triggers %}</li>
+<li>{% active_link /triggers/ 所有触发器 %}</li>

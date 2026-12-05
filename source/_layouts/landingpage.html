@@ -53,7 +53,7 @@ layout: page
                   <div class="description">{{entry.description}}</div>
                   {% if entry.read_more %}
                     {% assign first_char = entry.read_more | slice: 0, 1 %}
-                    <a class="button" href="{{entry.read_more}}" {% if first_char != "/" %}target="_blank"{% endif %}>READ MORE</a>
+                    <a class="button" href="{{entry.read_more}}" {% if first_char != "/" %}target="_blank"{% endif %}>阅读更多</a>
                   {% endif %}
               </div>
           </div>

@@ -1,134 +1,134 @@
 ---
-title: "Areas"
-description: "Group your devices and entities in areas and group areas in floors."
+title: "区域"
+description: "将您的设备和实体分组到区域中，并将区域分组到楼层中。"
 related:
   - docs: /dashboards/area/
-    title: Area card
+    title: 区域卡片
   - docs: /docs/organizing/
   - docs: /docs/organizing/labels/
-    title: Labels
+    title: 标签
   - docs: /docs/organizing/categories/
-    title: Categories
+    title: 类别
   - docs: /template-functions/#area
-    title: Using areas in templates
+    title: 在模板中使用区域
   - docs: /dashboards/dashboards/#home-dashboard
-    title: Home dashboard
+    title: 主页仪表盘
 ---
 
-An area in Home Assistant is a logical grouping of {% term devices %} and {% term entities %} that are meant to match areas (or rooms) in the physical world of your home. Areas allow you to target an entire group of devices with an action.
+Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entities %} 的逻辑分组，旨在与您家中物理世界的区域（或房间）相对应。区域允许您通过一个动作来控制整组设备。
 
-For example, the "Living room" area groups devices and entities in your living room. This allows you to turn off all the lights in the living room with a single action. To learn which entities Home Assistant includes when you select an area, refer to [Automation targets](/docs/automation/targets/).
+例如，“客厅”区域将您客厅中的设备和实体分组在一起。这样您就可以通过一个动作关闭客厅的所有灯光。要了解当您选择一个区域时 Home Assistant 会包含哪些实体，请参阅[自动化目标](/docs/automation/targets/)。
 
-Areas can be assigned to {% term floors %}. Areas can also be used to automatically generate cards, such as the [Area card](/dashboards/area/).
+区域可以分配给 {% term floors %}。区域还可用于自动生成卡片，例如[区域卡片](/dashboards/area/)。
 
-## Creating an area
+## 创建区域
 
-Follow these steps to create a new area from the **Areas** view.
+按照以下步骤在**区域**视图中创建新区域。
 
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %} and select **Add** > **Create area**.
-2. In the dialog, enter the area details:
-   - Give the area a **Name** (required).
-   - Under **Icon**, select an icon from the [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/).
-   - Under **Floor**, assign the area to a floor.
-     - If you have not created floors yet, you can [create a new floor](/docs/organizing/floors/#creating-a-floor).
-   - Under **Add labels**, add {% term labels %}.
-   - Select **Add picture** to add an image representing that area.
-   - Under **Aliases**, add alternative names.
-     - Aliases are alternative names used in [voice assistants](/voice_control/aliases/) to refer to an area, entity, or floor.
+1. 前往 {% my areas title="**设置** > **区域、标签与地理位置区域**" %}，然后选择**添加** > **创建区域**。
+2. 在对话框中，输入区域详情：
+   - 为区域指定一个**名称**（必填）。
+   - 在**图标**下，从 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中选择一个图标。
+   - 在**楼层**下，将区域分配给一个楼层。
+     - 如果您尚未创建楼层，可以[创建新楼层](/docs/organizing/floors/#creating-a-floor)。
+   - 在**添加标签**下，添加 {% term labels %}。
+   - 选择**添加图片**以添加代表该区域的图像。
+   - 在**别名**下，添加替代名称。
+     - 别名是[语音助手](/voice_control/aliases/)中用于指代区域、实体或楼层的替代名称。
 
-    ![Create area dialog](/images/organizing/create_area_01.png)
-3. Select **Create**.
-   - Result: A new area is created.
+    ![创建区域对话框](/images/organizing/create_area_01.png)
+3. 选择**创建**。
+   - 结果：新区域已创建。
 
-## Assigning areas to floors and adding labels
+## 将区域分配到楼层并添加标签
 
-If an area has not yet been assigned to a {% term floor %}, it is shown in the **Other areas** section. Follow these steps to assign an area to a floor.
+如果某个区域尚未分配给 {% term floor %}，它将显示在**其他区域**部分中。按照以下步骤将区域分配到楼层。
 
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %}.
-2. Drag and drop the area card to the target floor.
-   - Alternatively, on the area card, select the edit {% icon "mdi:edit" %} button and assign the {% term floor %} and {% term labels %}.
+1. 前往 {% my areas title="**设置** > **区域、标签与地理位置区域**" %}。
+2. 将区域卡片拖放到目标楼层。
+   - 或者，在区域卡片上选择编辑 {% icon "mdi:edit" %} 按钮，然后分配 {% term floor %} 和 {% term labels %}。
 
-## Assigning a device or entity to an area
+## 将设备或实体分配到区域
 
-When you assign a device to an area, its entities are in that area too, unless you assign an entity to a different area.
+当您将设备分配到某个区域时，其实体也会位于该区域中，除非您将某个实体分配到其他区域。
 
-### To assign a device to an area
+### 将设备分配到区域
 
-1. Go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %} and select the device.
-2. In the top-right corner, select the edit {% icon "mdi:pencil" %} button.
-3. Under **Area**, select the area, and then select **Update**.
-   - Result: The device and its entities are in the area.
+1. 前往 {% my devices title="**设置** > **设备与服务** > **设备**" %}，然后选择该设备。
+2. 在右上角，选择编辑 {% icon "mdi:pencil" %} 按钮。
+3. 在**区域**下，选择区域，然后选择**更新**。
+   - 结果：该设备及其实体已位于该区域中。
 
-### To assign an entity to a different area than its device
+### 将实体分配到与其设备不同的区域
 
-1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the entity.
-2. Select the settings {% icon "mdi:cog" %} button.
-3. Turn off **Use device area**, select the area, and then select **Update**.
-   - An entity without a name of its own always uses the area of its device.
+1. 前往 {% my entities title="**设置** > **设备与服务** > **实体**" %}，然后选择该实体。
+2. 选择设置 {% icon "mdi:cog" %} 按钮。
+3. 关闭**使用设备区域**，选择区域，然后选择**更新**。
+   - 没有自己名称的实体始终使用其设备所在的区域。
 
-## Assigning an area to multiple items
+## 将区域分配给多个项目
 
-You can assign an area to multiple items at once in the {% term automation %}, {% term scene %}, {% term script %}, and {% term device %} pages.
+您可以在 {% term automation %}、{% term scene %}、{% term script %} 和 {% term device %} 页面中一次将区域分配给多个项目。
 
-1. Depending on what you want to assign, go to one of the following pages:
-   - For automations, scripts, or scenes {% my automations title="**Settings** > **Automations & scenes**" %} and open the respective tab.
-   - For devices, go to {% my devices title="**Settings** > **Devices & services** > **Devices**" %}.
-2. Optional: To list only the items that don't have an area yet, [filter the table](/docs/organizing/tables#filtering-items-in-a-table) by **No area**.
-3. In the list, [select all the items](/docs/organizing/tables#selecting-multiple-items-in-a-table) you want to assign to an area.
+1. 根据您要分配的内容，前往以下页面之一：
+   - 对于自动化、脚本或场景，前往 {% my automations title="**设置** > **自动化与场景**" %} 并打开相应的标签页。
+   - 对于设备，前往 {% my devices title="**设置** > **设备与服务** > **设备**" %}。
+2. 可选：要仅列出尚未分配区域的项目，请按**无区域**[筛选表格](/docs/organizing/tables#filtering-items-in-a-table)。
+3. 在列表中，[选择所有](/docs/organizing/tables#selecting-multiple-items-in-a-table)您要分配到某个区域的项目。
 
-    ![Screenshot showing how to assign multiple devices to an area](/images/organizing/area_assign_devices.png)
+    ![显示如何将多个设备分配到某个区域的截图](/images/organizing/area_assign_devices.png)
 
-4. In the top right corner, select **Move to area** and select the target area from the list.
+4. 在右上角，选择**移动到区域**，并从列表中选择目标区域。
 
-## Assigning an area to a device from the devices dashboard
+## 从设备仪表盘将区域分配给设备
 
-The **Overview** dashboard has a **Devices** tile that shows all devices that are not assigned to an area. The tile is only shown when some devices have no area.
+**概览**仪表盘有一个**设备**磁贴，显示所有未分配到区域的设备。仅当某些设备没有区域时才会显示该磁贴。
 
-1. In the sidebar, select **Overview**.
-2. Select the **Devices** tile.
-3. For your device, select **Assign area** and choose the target area from the list.
+1. 在侧边栏中，选择**概览**。
+2. 选择**设备**磁贴。
+3. 对于您的设备，选择**分配区域**，并从列表中选择目标区域。
 
-   ![Screenshot of the Devices card on the Overview dashboard showing the Assign area action for an unassigned device](/images/organizing/devices-dashboard-assign-area.png)
+   ![概览仪表盘上设备卡片的截图，显示未分配设备的分配区域操作](/images/organizing/devices-dashboard-assign-area.png)
 
-## Editing an area
+## 编辑区域
 
-Follow these steps to edit an area.
+按照以下步骤编辑区域。
 
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %} and on the area card, select the edit {% icon "mdi:edit" %} button.
-2. In the dialog, adjust the area details you want to change:
-   - Edit the area **Name**.
-   - Under **Icon**, select an icon from the [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/).
-   - Under **Floor**, assign the area to a floor.
-     - If you have not created floors yet, you can [create a new floor](/docs/organizing/floors/#creating-a-floor).
-   - Under **Add labels**, add or remove {% term labels %}.
-   - Select **Add picture** to add an image representing that area.
-   - Under **Aliases**, add alternative names.
-     - Aliases are alternative names used in [voice assistants](/voice_control/aliases/) to refer to an area, entity, or floor.
-   - Under **Related sensors**, select a **Temperature sensor** and a **Humidity sensor** that represent the area.
+1. 前往 {% my areas title="**设置** > **区域、标签与地理位置区域**" %}，然后在区域卡片上选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 在对话框中，调整您要更改的区域详情：
+   - 编辑区域**名称**。
+   - 在**图标**下，从 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中选择一个图标。
+   - 在**楼层**下，将区域分配给一个楼层。
+     - 如果您尚未创建楼层，可以[创建新楼层](/docs/organizing/floors/#creating-a-floor)。
+   - 在**添加标签**下，添加或移除 {% term labels %}。
+   - 选择**添加图片**以添加代表该区域的图像。
+   - 在**别名**下，添加替代名称。
+     - 别名是[语音助手](/voice_control/aliases/)中用于指代区域、实体或楼层的替代名称。
+   - 在**相关传感器**下，选择代表该区域的**温度传感器**和**湿度传感器**。
 
-## Editing an area from the area dashboard
+## 从区域仪表盘编辑区域
 
-You can also edit the area details when you're on the area dashboard.
+您也可以在区域仪表盘上编辑区域详情。
 
-1. In the sidebar, select **Overview**.
-2. Select the area.
-3. In the top-right corner, select the edit {% icon "mdi:edit" %} button.
-4. In the **Update area** dialog, [edit the area details](#editing-an-area).
+1. 在侧边栏中，选择**概览**。
+2. 选择该区域。
+3. 在右上角，选择编辑 {% icon "mdi:edit" %} 按钮。
+4. 在**更新区域**对话框中，[编辑区域详情](#editing-an-area)。
 
-## Reordering areas on built-in dashboards
+## 在内置仪表盘上重新排序区域
 
 {% include organizing/reorder-areas.md %}
 
-## Sending a vacuum to a dedicated area
+## 将吸尘器发送到指定区域
 
-If you have a vacuum that supports area cleaning, you can [set up an automation to send the vacuum to a specific area](/integrations/vacuum/#creating-an-automation-to-send-the-vacuum-to-clean-specific-areas).
+如果您的吸尘器支持区域清扫，您可以[设置自动化以将吸尘器发送到特定区域](/integrations/vacuum/#creating-an-automation-to-send-the-vacuum-to-clean-specific-areas)。
 
-## Deleting an area
+## 删除区域
 
-Follow these steps to delete an area. It will be removed from the floor it was assigned to, and all the devices that were assigned to this area will become unassigned. If you used this area in automations or scripts as targets, or with a voice assistant, these will no longer work.
+按照以下步骤删除区域。该区域将从其所属的楼层中移除，所有分配到该区域的设备将变为未分配状态。如果您在自动化或脚本中将该区域用作目标，或在语音助手中使用它，这些功能将不再起作用。
 
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %} and select the area card.
-2. In the top-right corner, select **Menu** {% icon "mdi:dots-vertical" %} > **Delete**.
-3. To confirm, select **Delete**.
-   - Result: The area is deleted. Its devices are no longer assigned to any area.
-4. Adjust or delete the automations and scripts that used this area, and assign its devices to a new area.
+1. 前往 {% my areas title="**设置** > **区域、标签与地理位置区域**" %}，然后选择区域卡片。
+2. 在右上角，选择**菜单** {% icon "mdi:dots-vertical" %} > **删除**。
+3. 要确认，请选择**删除**。
+   - 结果：该区域已被删除。其设备不再分配给任何区域。
+4. 调整或删除使用该区域的自动化和脚本，并将其设备分配到新区域。

@@ -1,107 +1,107 @@
 ---
-title: "Integrating your electricity grid"
-description: "Learn how to add information about your electricity grid to Home Assistant home energy management."
+title: "将你的电网接入 Home Assistant"
+description: "了解如何将电网相关信息添加到 Home Assistant 家庭能源管理中。"
 ---
 
-Energy management is all about knowing how much energy you’re consuming, where it’s coming from and where it’s going.
+能源管理的核心在于了解你消耗了多少能源、能源来自哪里以及去向何处。
 
-Almost all houses are connected to the electricity grid which provides the energy your home will need. The energy usage is being tracked by your energy meter and is billed to you by your energy provider. Energy prices can differ based on a schedule or change according to market price.
+几乎所有房屋都连接到电网，由电网提供家庭所需的能源。能源使用量由你的电表记录，并由你的能源供应商向你计费。能源价格可能因时段而异，或随市场价格波动。
 
 <img src='/images/docs/energy/grid.png' alt='Graphic showing energy flowing from the grid to Home Assistant.' style='border: 0;box-shadow: none; display: block; max-height: 400px; margin: 0 auto;'>
 
-## Tariffs
+## 费率
 
-It has become popular for energy utilities to split the price of energy based on time of the day; this is done in order to incentivise consumers to shift their power needs towards times where the grid has lower loads. These periods of time are commonly referred to as Peak and Off-Peak. They match periods when everyone is consuming energy (Peak) and periods when energy is abundant, but no one is using it (Off-Peak). Therefore, Peak energy is more expensive than Off Peak energy.
+能源公司按一天中的不同时段划分能源价格的做法已变得很流行；这样做是为了激励消费者将用电需求转移到电网负载较低的时段。这些时段通常被称为高峰（Peak）和低谷（Off-Peak）。它们分别对应所有人都在用电的时段（高峰）和能源充足却无人使用的时段（低谷）。因此，高峰时段的能源比低谷时段更贵。
 
-If you want to split energy usage into multiple tariffs, [read this](/docs/energy/faq/#split-consumption-by-tariffs).
+如果你想将能源使用量按多个费率拆分，请[阅读此文](/docs/energy/faq/#split-consumption-by-tariffs)。
 
-## Hardware
+## 硬件
 
-Home Assistant will need to know the amount of energy flowing through your meter. This data can be tracked in various ways.
+Home Assistant 需要知道流经你电表的能源总量。这些数据可以通过多种方式进行追踪。
 
-### Connect to your meter
+### 连接到你的电表
 
-The best way to get this data is directly from your electricity meter that sits between your house and the grid. In certain countries these meters contain standardized ways of reading out the information locally.
+获取这些数据的最佳方式是直接从位于房屋与电网之间的电表读取。在某些国家，这些电表包含标准化的本地读取信息的方式。
 
-#### Connect using a P1 port
+#### 通过 P1 端口连接
 
-The P1 port is a standardized port in the Netherlands, Belgium and Luxembourg. A P1 reader can connect to this port and receive real-time information.
+P1 端口是荷兰、比利时和卢森堡的一种标准化端口。P1 读取器可以连接到该端口并接收实时信息。
 
-We have worked with creator [Marcel Zuidwijk](https://www.zuidwijk.com) to develop [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/). It's an affordable P1 reader powered by [ESPHome](https://esphome.io) that will seamlessly integrate this information in Home Assistant. It is being sold on [his website](https://www.zuidwijk.com/product/slimmelezer-plus/) and the firmware is open source [on GitHub](https://github.com/zuidwijk/dsmr).
+我们与创作者 [Marcel Zuidwijk](https://www.zuidwijk.com) 合作开发了 [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/)。这是一款价格实惠的 P1 读取器，由 [ESPHome](https://esphome.io) 驱动，可以将这些信息无缝集成到 Home Assistant 中。它在其[网站](https://www.zuidwijk.com/product/slimmelezer-plus/)上销售，固件在 [GitHub](https://github.com/zuidwijk/dsmr) 上开源。
 
 ![Photo of SlimmeLezer attached to a smart electricity meter](/images/docs/energy/slimmelezer.jpg)
 
-#### Connect via Zigbee Energy Profile
+#### 通过 Zigbee Energy Profile 连接
 
-The Zigbee Energy Profile is a wireless energy standard to provide real-time information about electricity usage. This standard is available in some meters in the US, UK, Canada, and Australia. This is not "normal" Zigbee as implemented by Home Assistant but requires special certified hardware and often requires that the Zigbee connection be provisioned by your utility. As such, your utility, assuming they support this at all, will have a list of currently supported hardware.
+Zigbee Energy Profile 是一种无线能源标准，用于提供有关用电量的实时信息。该标准在美国、英国、加拿大和澳大利亚的部分电表中可用。这不是 Home Assistant 所实现的“普通”Zigbee，而是需要特殊的认证硬件，并且通常需要由你的能源供应商来配置 Zigbee 连接。因此，如果你的能源供应商支持此功能，他们会提供一份当前支持的硬件列表。
 
-The [Rainforest Automation Eagle](/integrations/rainforest_eagle) is one such device that implements this which supports a local API and is compatible with Home Assistant.
+[Rainforest Automation Eagle](/integrations/rainforest_eagle) 就是实现此标准的设备之一，它支持本地 API 并与 Home Assistant 兼容。
 
-#### Reading the meter via a pulse counter
+#### 通过脉冲计数器读取电表
 
-Many meters, including older ones, have an LED that will flash whenever energy passes through it. For example, each flash is a 1/1000th kWh. By monitoring the time between flashes it’s possible to determine the energy consumption.
+许多电表（包括较旧的电表）都有一个 LED，每当有电能通过时就会闪烁。例如，每次闪烁代表 1/1000 千瓦时。通过监测闪烁之间的时间间隔，就可以确定能源消耗量。
 
-We have developed [Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow), an open source solution powered by ESPHome's [pulse meter sensor](https://esphome.io/components/sensor/pulse_meter/). You put it on top of the activity LED of your electricity meter and it will bring your consumption into Home Assistant.
+我们开发了 [Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow)，这是一个由 ESPHome 的[脉冲计量传感器](https://esphome.io/components/sensor/pulse_meter/)驱动的开源解决方案。你只需将它放在电表活动 LED 的上方，它就能将你的用电量带入 Home Assistant。
 
 ![Photo of Home Assistant Glow attached to an electricity meter](/images/docs/energy/home-assistant-glow.jpg)
 
-#### Reading the meter via IEC62056-21
+#### 通过 IEC62056-21 读取电表
 
-The IEC62056-21 is a common protocol not only for electric meters. It uses an infrared port to read data.
-[Aquaticus](https://github.com/aquaticus) has created an [ESPHome component](https://community.home-assistant.io/t/555236) for reading this data. [PiggyMeter](https://aquaticus.info/meter.html) is a complete project that allows easy installation.
+IEC62056-21 是一种常见协议，不仅适用于电表。它使用红外端口读取数据。
+[Aquaticus](https://github.com/aquaticus) 创建了一个用于读取这些数据的 [ESPHome 组件](https://community.home-assistant.io/t/555236)。[PiggyMeter](https://aquaticus.info/meter.html) 是一个完整的项目，便于安装。
 ![Photo of PiggyMeter attached to an electricity meter](https://aquaticus.info/_images/meter_and_probe.png)
 
-#### Using (Smart Message Language) interface
+#### 使用（Smart Message Language）接口
 
-In countries like Germany, SML (Smart Message Language) is used typically. ESPHome's [SML (Smart Message Language)](https://esphome.io/components/sml/) is one way to integrate it. If you prefer to integrate it via MQTT, [sml2mqtt](https://github.com/spacemanspiff2007/sml2mqtt) is another open source option.
+在德国等国家，通常使用 SML（Smart Message Language）。ESPHome 的 [SML (Smart Message Language)](https://esphome.io/components/sml/) 是集成它的一种方式。如果你更倾向于通过 MQTT 集成，[sml2mqtt](https://github.com/spacemanspiff2007/sml2mqtt) 是另一个开源选择。
 
-#### Read the meter using an AI-on-the-edge-device
+#### 使用 AI-on-the-edge-device 读取电表
 
-[AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) is a project running on an ESP32-CAM and can be fully integrated into Home Assistant using the Home Assistant discovery functionality of MQTT. It digitalizes your gas/water/electricity meter display and provides its data in various ways.
+[AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) 是一个运行在 ESP32-CAM 上的项目，可以通过 MQTT 的 Home Assistant 发现功能完全集成到 Home Assistant 中。它将你的燃气/水/电表读数数字化，并以多种方式提供数据。
 
 ![Photo of the AI-on-the-edge-device Workflow](/images/docs/energy/ai-on-the-edge-device.jpg)
 
-#### Reading the meter wirelessly via RTL-SDR
+#### 通过 RTL-SDR 无线读取电表
 
 {% include energy/rtl_sdr.md %}
 
-### Using a CT clamp sensor
+### 使用 CT 钳形传感器
 
 {% include energy/ct_clamp.md %}
 
-### Data provided by your energy provider
+### 由能源供应商提供的数据
 
-Some energy providers offer integrations that provide real-time or historical energy usage data to Home Assistant.
+一些能源供应商提供集成，可以向 Home Assistant 提供实时或历史能源使用数据。
 
-Historical usage data can arrive with a delay of a few days, depending on your provider. If the Energy dashboard has no data for today, select an earlier date for which your provider has released data.
+历史使用数据可能会有几天的延迟，具体取决于你的供应商。如果能源仪表盘今天没有数据，请选择你的供应商已发布数据的较早日期。
 
-### Manual integration
+### 手动集成
 
-If you manually integrate your sensors, for example, using the [MQTT](/integrations/mqtt) or [Template](/integrations/template) integrations: Make sure you set and provide the `device_class`, `state_class`, and `unit_of_measurement` for those sensors.
+如果你手动集成传感器，例如使用 [MQTT](/integrations/mqtt) 或 [Template](/integrations/template) 集成：请确保为这些传感器设置并提供 `device_class`、`state_class` 和 `unit_of_measurement`。
 
-## Add the data to the Energy dashboard
+## 将数据添加到能源仪表盘
 
-Once your energy data is available in Home Assistant, add it to the Energy dashboard:
+一旦你的能源数据在 Home Assistant 中可用，就可以将其添加到能源仪表盘：
 
-1. Go to **Settings** > **Dashboards** > **Energy**.
-2. Under **Electricity grid**, select **Add grid connection**.
-3. Select the statistic that represents the energy consumed from the grid.
-4. If applicable, also select the statistic for energy returned to the grid.
-5. Optional: to show real-time power on the dashboard, set **Type of power measurement** and select your power sensor or sensors. If you select **Two sensors**, select one sensor for **Power imported from grid** and one for **Power exported to grid**.
-6. Save the grid connection.
+1. 前往 **设置** > **仪表盘** > **能源**。
+2. 在 **电网** 下，选择 **添加电网连接**。
+3. 选择代表从电网消耗能源的统计项。
+4. 如果适用，同时选择回馈到电网的能源统计项。
+5. 可选：要在仪表盘上显示实时功率，请设置 **功率测量类型** 并选择你的功率传感器。如果你选择 **两个传感器**，请为 **从电网输入的功率** 选择一个传感器，为 **向电网输出的功率** 选择另一个传感器。
+6. 保存电网连接。
 
-Only compatible statistics are available for selection. These can come from sensor entities or be provided directly by an integration. Statistics provided directly by an integration do not appear as sensor entities on its integration page, but you can select them in the Energy dashboard configuration.
+只有兼容的统计项可供选择。这些统计项可以来自传感器实体，也可以由集成直接提供。由集成直接提供的统计项不会作为传感器实体显示在其集成页面上，但你可以在能源仪表盘配置中选择它们。
 
-For integrations that provide historical usage statistics, select the consumption statistic described in the integration's documentation. Billing summaries and usage forecasts shown on the integration page serve a different purpose.
+对于提供历史使用统计数据的集成，请选择该集成文档中描述的消耗统计项。集成页面上显示的账单汇总和使用预测有不同的用途。
 
-The power sensor adds real-time and historical power views to the dashboard. The energy totals work without it.
+功率传感器为仪表盘添加实时和历史功率视图。能源总量在没有它的情况下也能正常工作。
 
-If your energy provider uses multiple tariffs, add one grid connection per tariff, each with its own energy consumed statistic and, if applicable, energy returned statistic. Because a power sensor measures your whole meter, you only need to add it to one of the connections. The same power sensor can't be used on more than one grid connection.
+如果你的能源供应商使用多个费率，请为每个费率添加一个电网连接，每个连接都有各自的能源消耗统计项，以及（如适用）能源回馈统计项。由于功率传感器测量的是你的整个电表，你只需将其添加到其中一个连接即可。同一个功率传感器不能用于多个电网连接。
 
-### Troubleshooting
+### 故障排除
 
-If you are unable to select your energy or power sensor in the grid consumption drop-down, make sure that its value is being recorded in the Recorder settings.
+如果你无法在电网消耗下拉菜单中选择你的能源或功率传感器，请确保其数值已在记录器（Recorder）设置中被记录。
 
-[Energy integrations](/integrations/#energy)
+[能源集成](/integrations/#energy)
 
-_Disclaimer: Some links on this page are affiliate links helping support the Home Assistant project._
+_免责声明：本页面上的某些链接是帮助支持 Home Assistant 项目的联盟营销链接。_

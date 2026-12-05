@@ -10,7 +10,7 @@
   {%- if has_related -%}
   <section class="aside-module grid__item one-whole lap-one-half">
     <div class='section'>
-      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} Related actions</h2>
+      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} 相关动作</h2>
       <ul class='divided'>
         {%- for action_name in page.related_actions -%}
           {%- assign act = all_actions | where: "action", action_name | first -%}

@@ -1,15 +1,15 @@
 ---
-title: "No page for this condition"
-description: "There is no documentation page for the condition you requested."
+title: "此条件没有对应页面"
+description: "您请求的条件没有对应的文档页面。"
 sidebar: false
 ---
 
-There is no documentation page for the condition you were looking for. This can have a few reasons:
+您要查找的条件没有对应的文档页面。这可能有以下几个原因：
 
-- The condition comes from a custom integration. Custom integrations document their own conditions themselves. Check the documentation of the custom integration you installed.
-- The condition was renamed, removed, or deprecated. Conditions that are no longer supported are removed from the documentation. If an automation still uses it, Home Assistant usually tells you what to use instead under {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+- 该条件来自自定义集成。自定义集成需要自行编写其条件的文档。请查看您安装的自定义集成的文档。
+- 该条件已被重命名、移除或弃用。不再受支持的条件会从文档中移除。如果某个自动化仍在使用它，Home Assistant 通常会在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下告诉您应该改用什么。
 
-You can also browse all [documented conditions](/conditions/), or search the documentation using the search at the top of this page.
+您也可以浏览所有[已记录的条件](/conditions/)，或使用本页面顶部的搜索功能搜索文档。
 
 <script type="text/javascript">
 document.addEventListener("DOMContentLoaded", function () {

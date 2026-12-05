@@ -1,0 +1,86 @@
+// Rewrites every root-relative URL in the built site (public/) to include the
+// deployment base ("/home-assistant"), plus site-domain absolute URLs
+// (https://www.hasscn.top/...) which Jekyll bakes into canonical links,
+// og:url, sitemap.xml <loc> and atom feeds. Content markdown links are
+// root-absolute and the Jekyll templates never use site.baseurl, so the
+// output pass is the single source of truth for the subpath deployment.
+// Idempotent: already-prefixed paths are skipped.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const PREFIX = process.env.SITE_BASE_PATH || "/home-assistant";
+const DOMAIN = process.env.SITE_DOMAIN || "https://www.hasscn.top";
+const dist = process.argv[2] || "public";
+
+const ATTR = /\b(href|src|poster|action|srcset|imagesrcset|content)=("(?:\/[^"\/][^"]*)"|'(?:\/[^'\/][^']*)')/g;
+const ROOT_ONLY = /\b(href|src|poster|action)=("|')\/("|')/g;
+const CSS_URL = /url\(\s*("(?:\/[^"\/][^"]*)"|'(?:\/[^'\/][^']*)'|(?:\/[^)"'][^)]*'))\s*\)/g;
+const JS_PATH = /(?<![\w$.\/])(["'])\/(?!\/)[\w@][\w\-./@~]*\1/g;
+// https://www.hasscn.top/<path> that is not yet prefixed. Used by canonical,
+// og:url, JSON-LD, sitemap <loc>, atom <link>/<id>.
+const DOMAIN_URL = new RegExp(
+  `(https?://www\\.hasscn\\.top)(/(?!home-assistant(?:/|"))[^\\s"'<>)]*)`,
+  "g",
+);
+
+function prefixAttr(value) {
+  return `${value[0]}${PREFIX}${value.slice(1)}`;
+}
+
+function prefixSrcset(quoted) {
+  const quote = quoted[0];
+  const body = quoted.slice(1, -1);
+  const rewritten = body
+    .split(",")
+    .map((candidate) => {
+      const trimmed = candidate.trim();
+      if (!trimmed.startsWith("/") || trimmed.startsWith(`${PREFIX}/`)) return candidate;
+      return candidate.replace(trimmed, `${PREFIX}${trimmed}`);
+    })
+    .join(",");
+  return `${quote}${rewritten}${quote}`;
+}
+
+let files = 0;
+function walk(dir) {
+  for (const name of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, name.name);
+    if (name.isDirectory()) {
+      walk(path);
+      continue;
+    }
+    if (!/\.(html|css|mjs|js|json|xml|txt|webmanifest)$/.test(name.name)) continue;
+    let text;
+    try {
+      text = readFileSync(path, "utf8");
+    } catch {
+      continue;
+    }
+    const before = text;
+    if (name.name.endsWith(".css")) {
+      text = text.replace(CSS_URL, (m, q) => (q.slice(1).startsWith(PREFIX) ? m : `url(${prefixAttr(q)})`));
+    } else if (/\.(mjs|js)$/.test(name.name)) {
+      text = text.replace(JS_PATH, (m, q) => {
+        if (m === `${q}${PREFIX}${q}` || m.startsWith(`${q}${PREFIX}/`)) return m;
+        return `${q}${PREFIX}${m.slice(1)}`;
+      });
+    } else {
+      text = text
+        .replace(DOMAIN_URL, (m, origin, path) => `${origin}${PREFIX}${path}`)
+        .replace(ROOT_ONLY, (m, attr, q) => `${attr}=${q}${PREFIX}/${q}`)
+        .replace(ATTR, (m, attr, q) => {
+          if (attr === "srcset" || attr === "imagesrcset") {
+            return q.slice(1).startsWith(PREFIX) ? m : `${attr}=${prefixSrcset(q)}`;
+          }
+          return q.slice(1).startsWith(PREFIX) ? m : `${attr}=${prefixAttr(q)}`;
+        })
+        .replace(CSS_URL, (m, q) => (q.slice(1).startsWith(PREFIX) ? m : `url(${prefixAttr(q)})`));
+    }
+    if (text !== before) {
+      writeFileSync(path, text);
+      files++;
+    }
+  }
+}
+walk(dist);
+console.log(`prefixed ${files} files in ${dist}`);

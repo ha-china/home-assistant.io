@@ -1,9 +1,9 @@
 ---
-title: "What tools do you use to build the documentation?"
-description: "The Home Assistant website is a Jekyll site written in Markdown, hosted on GitHub, and deployed by Netlify."
+title: "你们使用什么工具来构建文档？"
+description: "Home Assistant 网站是一个用 Markdown 编写的 Jekyll 站点，托管在 GitHub 上，并由 Netlify 部署。"
 ha_category: Documentation
 ---
 
-The Home Assistant website is a [Jekyll](https://jekyllrb.com/) site. The pages are written in Markdown with some Liquid templating, the source is hosted on [GitHub](https://github.com/home-assistant/home-assistant.io), and the site is built and deployed by [Netlify](https://www.netlify.com/).
+Home Assistant 网站是一个 [Jekyll](https://jekyllrb.com/) 站点。页面使用 Markdown 编写，并带有一些 Liquid 模板，源码托管在 [GitHub](https://github.com/home-assistant/home-assistant.io) 上，网站由 [Netlify](https://www.netlify.com/) 构建和部署。
 
-This setup works well for an open-source project: every page has an **Edit this page on GitHub** link, so anyone can suggest changes through a pull request without needing to learn a separate publishing platform.
+这种设置非常适合开源项目：每个页面都有一个 **Edit this page on GitHub** 链接，因此任何人都可以通过 pull request 建议修改，而无需学习单独的发布平台。

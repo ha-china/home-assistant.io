@@ -1,92 +1,92 @@
 ---
-title: "Logs on Home Assistant OS"
-description: "How to view the logs of the Supervisor, the host, and your apps, look at the logs of an earlier startup, and write the Home Assistant log to a file on Home Assistant OS."
+title: "Home Assistant OS 上的日志"
+description: "如何查看 Supervisor、主机和您的应用的日志，查看更早启动的日志，以及在 Home Assistant OS 上将 Home Assistant 日志写入文件。"
 ---
 
-On {% term "Home Assistant Operating System" %}, other parts of the system have their own logs, for example, the Supervisor and each of your apps. The logs of earlier startups of the system are kept as well. You view all of them on the **Logs** page.
+在 {% term "Home Assistant Operating System" %} 上，系统的其他部分有各自的日志，例如 Supervisor 和您的每个应用。系统更早启动的日志也会被保留。您可以在**日志**页面上查看所有这些日志。
 
-For the logs that every installation has, such as viewing and downloading the Home Assistant log, refer to [Viewing and downloading logs](/common-tasks/general/logs/).
+关于每个安装都有的日志，例如查看和下载 Home Assistant 日志，请参阅[查看和下载日志](/common-tasks/general/logs/)。
 
-## Viewing the logs of other parts of the system
+## 查看系统其他部分的日志
 
-Besides the Home Assistant log, the **Logs** page shows the logs of the other parts of the system.
+除了 Home Assistant 日志之外，**日志**页面还显示系统其他部分的日志。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
 
-### To view the logs of other parts of the system
+### 查看系统其他部分的日志
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-2. In the top-right corner, select the button with the name of the log that is shown, for example, **Home Assistant Core**.
-3. Select the log that you want to see.
-   - Result: The log is shown. New messages are added at the bottom while the page is open.
-   - To download this log, refer to [Downloading the logs](/common-tasks/general/logs/#downloading-the-logs).
+1. 前往 {% my logs title="**设置** > **系统** > **日志**" %}。
+2. 在右上角，选择显示的日志名称对应的按钮，例如 **Home Assistant Core**。
+3. 选择您想查看的日志。
+   - 结果：日志会显示出来。页面打开期间，新消息会添加到底部。
+   - 要下载此日志，请参阅[下载日志](/common-tasks/general/logs/#downloading-the-logs)。
 
-The following logs are available:
+以下日志可用：
 
-- **Home Assistant Core**: Home Assistant itself, including your integrations, automations, and scripts.
-- **Supervisor**: The part of the system that manages updates, backups, and apps.
-- **Host**: The operating system.
-- **DNS**, **Audio**, and **Multicast**: The services for name resolution, sound, and device discovery on your network.
-- Your apps, by name.
+- **Home Assistant Core**：Home Assistant 本身，包括您的集成、自动化和脚本。
+- **Supervisor**：管理更新、备份和应用的系统部分。
+- **Host**：操作系统。
+- **DNS**、**Audio** 和 **Multicast**：用于网络上的名称解析、声音和设备发现的服务。
+- 您的应用，按名称显示。
 
-## Viewing the logs of an earlier startup
+## 查看更早启动的日志
 
-The logs of earlier startups of the system are kept until the space for logs is full. Then the oldest logs are removed. For example, if the system rebooted because of a problem, the log of the previous startup can show what happened before the reboot.
+系统更早启动的日志会一直保留，直到日志空间已满。之后最旧的日志会被移除。例如，如果系统因问题而重启，之前启动的日志可以显示重启前发生了什么。
 
-A startup is a start of the entire system, for example, after a reboot. Restarting Home Assistant doesn't count as a startup. After a long time without a reboot, only the current startup may be left. Then **Show HAOS startups** isn't shown in the menu.
+一次启动是指整个系统的启动，例如重启之后。重启 Home Assistant 不算作一次启动。如果长时间没有重启，可能只剩下当前这次启动。此时菜单中不会显示**显示 HAOS 启动记录**。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
-- The logs of an earlier startup are still kept.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
+- 更早启动的日志仍然保留着。
 
-### To view the logs of an earlier startup
+### 查看更早启动的日志
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-2. Select the log that you want to see.
-   - For **Home Assistant Core**, select **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs** first.
-   - For the other logs, refer to [Viewing the logs of other parts of the system](#viewing-the-logs-of-other-parts-of-the-system).
-3. Select **Menu** {% icon "mdi:dots-vertical" %} > **Show HAOS startups**.
-4. In the list of startups, select the startup.
-   - **Current** is the log since the last startup. **Previous** is the startup before that. Earlier startups are shown as, for example, **2 startups ago**.
-   - Result: The log of that startup is shown.
+1. 前往 {% my logs title="**设置** > **系统** > **日志**" %}。
+2. 选择您想查看的日志。
+   - 对于 **Home Assistant Core**，请先选择**菜单** {% icon "mdi:dots-vertical" %} > **显示原始日志**。
+   - 对于其他日志，请参阅[查看系统其他部分的日志](#viewing-the-logs-of-other-parts-of-the-system)。
+3. 选择**菜单** {% icon "mdi:dots-vertical" %} > **显示 HAOS 启动记录**。
+4. 在启动列表中，选择该次启动。
+   - **当前**是自上次启动以来的日志。**上一次**是再之前的那次启动。更早的启动会显示为例如**2 次启动前**。
+   - 结果：该次启动的日志会显示出来。
 
-To download the log of an earlier startup, first show it as described above. Then follow the steps in [Downloading the logs](/common-tasks/general/logs/#downloading-the-logs).
+要下载更早启动的日志，请先按上述方法显示它。然后按照[下载日志](/common-tasks/general/logs/#downloading-the-logs)中的步骤操作。
 
-## Writing the Home Assistant log to a file
+## 将 Home Assistant 日志写入文件
 
-On {% term "Home Assistant Operating System" %}, Home Assistant writes its log to the system journal, not to a file. If you need the log as a file, for example, for a tool that reads it, you can also write it to `home-assistant.log` in your configuration folder. This setting is called the duplicate log file.
+在 {% term "Home Assistant Operating System" %} 上，Home Assistant 将其日志写入系统日志（journal），而不是文件。如果您需要将日志作为文件，例如供某个读取它的工具使用，您也可以将其写入配置文件夹中的 `home-assistant.log`。此设置称为重复日志文件（duplicate log file）。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
-- Access to the command line. For details, refer to [Home Assistant via the command line](/common-tasks/os/#home-assistant-via-the-command-line).
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
+- 可以访问命令行。详情请参阅[通过命令行使用 Home Assistant](/common-tasks/os/#home-assistant-via-the-command-line)。
 
-### To write the Home Assistant log to a file
+### 将 Home Assistant 日志写入文件
 
-1. On the command line, enter the following commands:
+1. 在命令行上，输入以下命令：
 
    ```bash
    ha core options --duplicate-log-file=true
    ha core rebuild
    ```
 
-   - Result: Home Assistant restarts and writes its log to `home-assistant.log` in your configuration folder as well.
+   - 结果：Home Assistant 会重启，并将其日志同时写入配置文件夹中的 `home-assistant.log`。
 
-To stop writing the log to a file, enter the same commands with `false`:
+要停止将日志写入文件，请输入相同的命令并将 `false`：
 
 ```bash
 ha core options --duplicate-log-file=false
 ha core rebuild
 ```
 
-## Where the logs are stored
+## 日志的存储位置
 
-All logs are stored in the system journal of the operating system. They are kept across startups, until the space for logs is full. You view them on the **Logs** page, or with the [`ha` command](/common-tasks/os/#home-assistant-via-the-command-line), for example, `ha core logs` or `ha supervisor logs`.
+所有日志都存储在操作系统的系统日志（journal）中。它们会跨启动保留，直到日志空间已满。您可以在**日志**页面上查看它们，或使用 [`ha` 命令](/common-tasks/os/#home-assistant-via-the-command-line)，例如 `ha core logs` 或 `ha supervisor logs`。
 
-If a `home-assistant.log` file is left in your configuration folder, Home Assistant renames it to `home-assistant.log.old` when it starts. This doesn't happen when you [write the log to a file](#writing-the-home-assistant-log-to-a-file).
+如果配置文件夹中残留有 `home-assistant.log` 文件，Home Assistant 启动时会将其重命名为 `home-assistant.log.old`。当您[将日志写入文件](#writing-the-home-assistant-log-to-a-file)时，则不会发生这种情况。

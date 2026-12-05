@@ -1,39 +1,39 @@
 ---
 type: card
-title: "Energy cards"
-sidebar_label: Energy cards
-description: "An overview of the energy cards and badges that are available."
+title: "能源卡片"
+sidebar_label: 能源卡片
+description: "可用能源卡片和徽章的概览。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/badges/
-    title: Dashboard badges
+    title: 仪表盘徽章
 ---
 
-This is a list of all the cards and badges used in the energy dashboard. You can also place them anywhere you want in your dashboard.
+这是能源仪表盘中使用的所有卡片和徽章的列表。你也可以将它们放置在仪表盘中的任意位置。
 
-You can add these cards using the visual card editor or by editing the YAML directly. In the visual editor, these are located in the **Energy cards** section of the card picker dialog.
+你可以使用可视化卡片编辑器或直接编辑 YAML 来添加这些卡片。在可视化编辑器中，它们位于卡片选择器对话框的**能源卡片**部分。
 
-You can configure them on the {% my config_energy title="energy configuration page" %}.
+你可以在 {% my config_energy title="能源配置页面" %} 上配置它们。
 
-To show or hide cards on the built-in Energy dashboard, see [customizing the Energy dashboard](/docs/energy/#customizing-the-energy-dashboard).
+要在内置的能源仪表盘上显示或隐藏卡片，请参阅[自定义能源仪表盘](/docs/energy/#customizing-the-energy-dashboard)。
 
-## Energy date picker
+## 能源日期选择器
 
 <p class='img'>
-  <img src='/images/dashboards/energy/date-selection.png' alt='Screenshot of the energy date selection card'>
-  Screenshot of the Energy date selection card.
+  <img src='/images/dashboards/energy/date-selection.png' alt='能源日期选择卡片的截图'>
+  能源日期选择卡片的截图。
 </p>
 
-This card allows you to pick what data to show. Changing it in this card will influence the data in all other cards.
-Specific dates and ranges can be selected by opening the date range picker, and when viewing a single day, the displayed date includes the day of the week. The current period can be compared to the previous one using the compare data option within the menu.
-With `show_combine_sources`, the menu also has a **Combine sources** option for the energy cards linked to this date picker. The Energy dashboard turns it on for its **Electricity**, **Gas**, and **Water** tabs when they have two or more sources of the same type. For more information, see [combining sources of the same type](/docs/energy/#combining-sources-of-the-same-type).
+此卡片允许你选择要显示的数据。在此卡片中更改设置将影响所有其他卡片中的数据。
+可以通过打开日期范围选择器来选择特定日期和范围，并且在查看单日时，显示的日期包含星期几。可以使用菜单中的比较数据选项将当前周期与前一个周期进行比较。
+使用 `show_combine_sources` 时，菜单中还会有一个**合并来源**选项，用于链接到此日期选择器的能源卡片。当能源仪表盘的**电力**、**燃气**和**水**标签页具有两个或更多相同类型的来源时，会为其开启该选项。更多信息请参阅[合并相同类型的来源](/docs/energy/#combining-sources-of-the-same-type)。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -42,50 +42,50 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 vertical_opening_direction:
   required: false
-  description: "`up`, `down` or `auto`. Determines the vertical direction to open the date range picker. `auto` changes it based on the screen size."
+  description: "`up`、`down` 或 `auto`。决定日期范围选择器打开的垂直方向。`auto` 会根据屏幕大小自动更改。"
   type: string
   default: auto
 opening_direction:
   required: false
-  description: "`left`, `right`, `center` or `auto`. Determines the horizontal direction to open the date range picker. `auto` changes it based on the screen size."
+  description: "`left`、`right`、`center` 或 `auto`。决定日期范围选择器打开的水平方向。`auto` 会根据屏幕大小自动更改。"
   type: string
   default: auto
 disable_compare:
   required: false
-  description: When true, will disable the option to compare data periods.
+  description: 当为 true 时，将禁用比较数据周期的选项。
   type: boolean
   default: false
 show_combine_sources:
   required: false
-  description: "When true, the menu has a **Combine sources** option for the linked energy cards. It is shown when at least one source type has two or more sources."
+  description: "当为 true 时，菜单中会有一个针对已链接能源卡片的**合并来源**选项。当至少有一种来源类型具有两个或更多来源时，该选项会显示。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-date-selection
 ```
 
-## Energy compare alert
+## 能源比较提醒
 
 <p class='img'>
-  <img src='/images/dashboards/energy/energy-compare.png' alt='Screenshot of the energy compare alert card'>
-  Screenshot of the energy compare alert card.
+  <img src='/images/dashboards/energy/energy-compare.png' alt='能源比较提醒卡片的截图'>
+  能源比较提醒卡片的截图。
 </p>
 
-This card shows which date ranges are being compared, and provides the option to switch between different compare modes.
+此卡片显示正在比较哪些日期范围，并提供在不同比较模式之间切换的选项。
 
-The card is only visible when comparing data periods, otherwise it will be hidden.
+该卡片仅在进行数据周期比较时可见，否则将被隐藏。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -94,31 +94,31 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-compare-card
 ```
 
-## Energy usage graph
+## 能源使用图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/usage-graph.png' alt='Screenshot of the energy usage graph card'>
-  Screenshot of the Energy usage graph card.
+  <img src='/images/dashboards/energy/usage-graph.png' alt='能源使用图表卡片的截图'>
+  能源使用图表卡片的截图。
 </p>
 
-The energy usage graph card shows the amount of energy your house has consumed, and from what source this energy came.
-It will also show the amount of energy you have returned to the grid.
-The legend lets you show or hide individual components in the graph, like solar and battery, so you can focus on grid usage.
-When the card has a title and your grid sources include cost or export compensation data, the card header also shows the net grid cost for the selected period (grid import cost minus export compensation) alongside the total energy consumed.
+能源使用图表卡片显示你的房屋消耗的能源量，以及这些能源来自哪些来源。
+它还会显示你回馈到电网的能源量。
+图例允许你在图表中显示或隐藏各个组件，例如太阳能和电池，以便专注于电网使用情况。
+当卡片具有标题且你的电网来源包含成本或输出补偿数据时，卡片标题还会在所选周期的总能耗旁边显示净电网成本（电网购电成本减去输出补偿）。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -127,47 +127,47 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string, a total energy consumed chip, and, when grid cost data is configured, a net grid cost chip.
+  description: 定义后，显示一个带有标题字符串的卡片标题、一个总能耗标签，以及（在配置了电网成本数据时）一个净电网成本标签。
   type: string
 show_legend:
   required: false
-  description: Show or hide the legend. You can select items in the legend to show or hide components in the graph, like solar and battery, so you can focus on grid usage more clearly.
+  description: 显示或隐藏图例。你可以在图例中选择项目以显示或隐藏图表中的组件，例如太阳能和电池，以便更清晰地专注于电网使用情况。
   type: boolean
   default: true
 expand_legend:
   required: false
-  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items.
+  description: 卡片加载时显示所有图例项。默认情况下，较长的图例会折叠，你需要选择**更多**才能查看其余项目。
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows all grid sources and all batteries as one entry per direction, for example one **Grid consumed** series instead of one per grid tariff. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "当为 true 时，将所有电网来源和所有电池显示为每个方向一个条目，例如一个**电网消耗**系列，而不是每个电网费率一个系列。如果未设置，一旦链接的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-usage-graph
 ```
 
-## Solar production graph
+## 太阳能发电图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/solar-graph.png' alt='Screenshot of the solar graph card'>
-  Screenshot of the Solar production graph card.
+  <img src='/images/dashboards/energy/solar-graph.png' alt='太阳能图表卡片的截图'>
+  太阳能发电图表卡片的截图。
 </p>
 
-The solar production graph card shows the amount of energy your solar panels have produced per source, and if setup and available the forecast of the solar production.
+太阳能发电图表卡片显示你的太阳能电池板每个来源产生的能源量，以及在已设置且可用的情况下显示太阳能发电预测。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -176,37 +176,37 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string and total solar produced chip.
+  description: 定义后，显示一个带有标题字符串和太阳能总发电量标签的卡片标题。
   type: string
 combine_sources:
   required: false
-  description: "When true, shows all solar panels as one production series and one forecast line. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "当为 true 时，将所有太阳能电池板显示为一个发电系列和一条预测线。如果未设置，一旦链接的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-solar-graph
 ```
 
-## Gas consumption graph
+## 燃气消耗图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-graph.png' alt='Screenshot of the gas consumption graph card'>
-  Screenshot of the gas consumption graph card.
+  <img src='/images/dashboards/energy/gas-graph.png' alt='燃气消耗图表卡片的截图'>
+  燃气消耗图表卡片的截图。
 </p>
 
-The gas consumption graph card shows the amount of gas consumed per source.
+燃气消耗图表卡片显示每个来源消耗的燃气量。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -215,39 +215,39 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string and total gas consumed chip.
+  description: 定义后，显示一个带有标题字符串和燃气总消耗量标签的卡片标题。
   type: string
 combine_sources:
   required: false
-  description: "When true, shows all gas sources as one series. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "当为 true 时，将所有燃气来源显示为一个系列。如果未设置，一旦链接的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-gas-graph
 ```
 
-## Gas Sankey graph
+## 燃气桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-sankey.png' alt='Screenshot of the gas Sankey graph card'>
-  Screenshot of the gas Sankey graph card.
+  <img src='/images/dashboards/energy/gas-sankey.png' alt='燃气桑基图卡片的截图'>
+  燃气桑基图卡片的截图。
 </p>
 
-The gas Sankey graph shows the flow of gas consumption in your home. It visualizes how gas flows from sources to the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+燃气桑基图显示你家中燃气消耗的流动。它将燃气如何从来源流向各个用气设备进行可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-This card displays historical gas data based on the selected date range from the energy date picker.
+此卡片根据从能源日期选择器中选择的日期范围显示历史燃气数据。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -256,68 +256,68 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 layout:
   required: false
-  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  description: "`vertical`、`horizontal` 或 `auto`。决定卡片的方向（流动方向）。`auto` 会根据屏幕大小自动更改。"
   type: string
   default: auto
 group_by_area:
   required: false
-  description: Whether to group the devices by area
+  description: 是否按区域对设备进行分组
   type: boolean
   default: true
 group_by_floor:
   required: false
-  description: Whether to group the devices by floor
+  description: 是否按楼层对设备进行分组
   type: boolean
   default: true
 max_devices:
   required: false
-  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the devices energy graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  description: 在你的住宅下以及每个上游设备下显示的最大设备数量。超出限制的设备会从小到大依次合并到一个**其他**节点中，因此它们的总量仍然包含在内。在设备能源图表上，`max_devices` 则是隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。
   type: integer
   default: 20
 show_values:
   required: false
-  description: Whether to show the numeric values on each node.
+  description: 是否在每个节点上显示数值。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: gas-sankey
 ```
 
-The following example orients the flow from left to right:
+以下示例将流动方向设置为从左到右：
 
 ```yaml
 type: gas-sankey
 layout: horizontal
 ```
 
-## Gas flow Sankey graph
+## 燃气流量桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-sankey.png' alt='Screenshot of the gas flow Sankey graph card'>
-  Screenshot of the gas flow Sankey graph card.
+  <img src='/images/dashboards/energy/gas-sankey.png' alt='燃气流量桑基图卡片的截图'>
+  燃气流量桑基图卡片的截图。
 </p>
 
-The gas flow Sankey graph shows the real-time flow of gas in your home. Unlike the gas Sankey card, which shows historical gas data based on the selected date range, this card displays current flow values and is not affected by the date picker selection.
+燃气流量桑基图显示你家中燃气的实时流动。与基于所选日期范围显示历史燃气数据的燃气桑基卡片不同，此卡片显示当前流量值，且不受日期选择器选择的影响。
 
-To use this card, configure a gas flow rate sensor for each source or individual device you want to display on the {% my config_energy title="energy configuration page" %}. Cumulative gas consumption sensors alone cannot supply data to this card.
+要使用此卡片，请在 {% my config_energy title="能源配置页面" %} 上为要显示的每个来源或单个设备配置燃气流量传感器。仅靠累计燃气消耗传感器无法为此卡片提供数据。
 
-It visualizes the instantaneous gas flow from sources to the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+它将燃气从来源到各个用气设备的瞬时流量进行可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -326,64 +326,64 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 layout:
   required: false
-  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  description: "`vertical`、`horizontal` 或 `auto`。决定卡片的方向（流动方向）。`auto` 会根据屏幕大小自动更改。"
   type: string
   default: auto
 group_by_area:
   required: false
-  description: Whether to group the devices by area
+  description: 是否按区域对设备进行分组
   type: boolean
   default: true
 group_by_floor:
   required: false
-  description: Whether to group the devices by floor
+  description: 是否按楼层对设备进行分组
   type: boolean
   default: true
 max_devices:
   required: false
-  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the devices energy graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  description: 在你的住宅下以及每个上游设备下显示的最大设备数量。超出限制的设备会从小到大依次合并到一个**其他**节点中，因此它们的总量仍然包含在内。在设备能源图表上，`max_devices` 则是隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。
   type: integer
   default: 20
 show_values:
   required: false
-  description: Whether to show the numeric values on each node.
+  description: 是否在每个节点上显示数值。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: gas-flow-sankey
 ```
 
-The following example orients the flow from left to right:
+以下示例将流动方向设置为从左到右：
 
 ```yaml
 type: gas-flow-sankey
 layout: horizontal
 ```
 
-## Water consumption graph
+## 用水消耗图表
 
 <p class='img'>
-  <img src='/images/dashboards/energy/water-graph.png' alt='Screenshot of the water consumption graph card'>
-  Screenshot of the water consumption graph card.
+  <img src='/images/dashboards/energy/water-graph.png' alt='用水消耗图表卡片的截图'>
+  用水消耗图表卡片的截图。
 </p>
 
-The water consumption graph card shows the amount of water consumed per source.
+用水消耗图表卡片显示每个来源消耗的水量。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -392,39 +392,38 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: When defined, shows a card header with the title string and total water consumed chip.
+  description: 定义后，显示一个带有标题字符串和用水总消耗量标签的卡片标题。
   type: string
 combine_sources:
   required: false
-  description: "When true, shows all water sources as one series. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "当为 true 时，将所有水源显示为一个系列。如果未设置，一旦链接的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有单一来源的来源类型不会更改。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
-
+### 示例
 ```yaml
 type: energy-water-graph
 ```
 
-## Water Sankey graph
+## 用水桑基图
 
 <p class='img'>
   <img src='/images/dashboards/energy/water-sankey.png' alt='Screenshot of the water Sankey graph card'>
-  Screenshot of the water sankey graph card.
+  用水桑基图卡片截图。
 </p>
 
-The water Sankey graph shows the flow of water consumption in your home. It visualizes how water flows from sources to the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+用水桑基图显示您家中的用水消耗流向。它将水从水源到各个用水设备的流动可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-This card displays historical water data based on the selected date range from the energy date picker.
+此卡片根据能源日期选择器中选定的日期范围显示历史用水数据。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -433,71 +432,71 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 layout:
   required: false
-  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  description: "`vertical`、`horizontal` 或 `auto`。决定卡片的方向（流向）。`auto` 会根据屏幕大小自动改变。"
   type: string
   default: auto
 group_by_area:
   required: false
-  description: Whether to group the devices by area
+  description: 是否按区域对设备分组
   type: boolean
   default: true
 group_by_floor:
   required: false
-  description: Whether to group the devices by floor
+  description: 是否按楼层对设备分组
   type: boolean
   default: true
 max_devices:
   required: false
-  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the devices energy graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  description: 在您的住宅下方以及每个上游设备下方显示的最大设备数量。超出限制的设备会按从小到大的顺序合并到一个**其他**节点中，因此它们的总量仍会被计入。在设备能源图表中，`max_devices` 则是隐藏多余的设备。该限制按每个上游设备计算，而不是按楼层或区域计算。
   type: integer
   default: 20
 show_values:
   required: false
-  description: Whether to show the numeric values on each node.
+  description: 是否在每个节点上显示数值。
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "为 true 时，将所有水源显示为一个**水**节点。如果未设置，一旦关联的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有一个来源的来源类型不会改变。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: water-sankey
 ```
 
-The following example orients the flow from left to right:
+以下示例将流向设置为从左到右：
 
 ```yaml
 type: water-sankey
 layout: horizontal
 ```
 
-## Water flow Sankey graph
+## 水流桑基图
 
 <p class='img'>
   <img src='/images/dashboards/energy/water-sankey.png' alt='Screenshot of the water flow Sankey graph card'>
-  Screenshot of the water flow Sankey graph card.
+  水流桑基图卡片截图。
 </p>
 
-The water flow Sankey graph shows the real-time flow of water in your home. Unlike the water Sankey card, which shows historical water data based on the selected date range, this card displays current flow values and is not affected by the date picker selection.
+水流桑基图显示您家中水的实时流量。与基于所选日期范围显示历史用水数据的用水桑基卡片不同，此卡片显示当前流量值，且不受日期选择器选择的影响。
 
-It visualizes the instantaneous water flow from sources to the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+它将水从水源到各个用水设备的瞬时流量可视化。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -506,78 +505,78 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 layout:
   required: false
-  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  description: "`vertical`、`horizontal` 或 `auto`。决定卡片的方向（流向）。`auto` 会根据屏幕大小自动改变。"
   type: string
   default: auto
 group_by_area:
   required: false
-  description: Whether to group the devices by area
+  description: 是否按区域对设备分组
   type: boolean
   default: true
 group_by_floor:
   required: false
-  description: Whether to group the devices by floor
+  description: 是否按楼层对设备分组
   type: boolean
   default: true
 max_devices:
   required: false
-  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the devices energy graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  description: 在您的住宅下方以及每个上游设备下方显示的最大设备数量。超出限制的设备会按从小到大的顺序合并到一个**其他**节点中，因此它们的总量仍会被计入。在设备能源图表中，`max_devices` 则是隐藏多余的设备。该限制按每个上游设备计算，而不是按楼层或区域计算。
   type: integer
   default: 20
 show_values:
   required: false
-  description: Whether to show the numeric values on each node.
+  description: 是否在每个节点上显示数值。
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows all water sources as one **Water** node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "为 true 时，将所有水源显示为一个**水**节点。如果未设置，一旦关联的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有一个来源的来源类型不会改变。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: water-flow-sankey
 ```
 
-The following example orients the flow from left to right:
+以下示例将流向设置为从左到右：
 
 ```yaml
 type: water-flow-sankey
 layout: horizontal
 ```
 
-## Energy distribution
+## 能源分布
 
 <p class='img'>
   <img src='/images/dashboards/energy/distribution.png' alt='Screenshot of the energy distribution card'>
-  Screenshot of the Energy distribution card.
+  能源分布卡片截图。
 </p>
 
-The energy distribution card shows how the energy flowed, from the grid to your house, from your solar panels to your house and/or back to the grid.
+能源分布卡片显示能源的流动情况：从电网到您的住宅、从太阳能电池板到您的住宅，以及/或回送到电网。
 
-If setup, it will also tell you how many kWh of the energy you got from the grid was produced without using fossil fuels.
+如果已设置，它还会告诉您从电网获取的能源中有多少 kWh 是在不使用化石燃料的情况下生产的。
 
-If you have a home battery, the card also shows where its energy comes from and where it goes. If your battery has [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction), these flows are measured. Otherwise, the card estimates them from your battery's totals.
+如果您有家用电池，该卡片还会显示其能量的来源和去向。如果您的电池具有[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)，则这些流动会被测量。否则，卡片会根据电池的总量进行估算。
 
-The card has no flow from one battery to another. If one battery charges another, what the card shows depends on your batteries:
+该卡片不显示电池之间的流动。如果一个电池为另一个电池充电，卡片显示的内容取决于您的电池：
 
-- With sensors for each direction, the card shows what those sensors measure. For example, energy from the first battery to your home, and energy from the grid or solar into the second battery.
-- With only total in and out, the charging and the discharging can cancel each other out. The card might then not show the transfer at all.
+- 如果有每个方向的传感器，卡片会显示这些传感器测量的数据。例如，从第一个电池到您住宅的能量，以及从电网或太阳能进入第二个电池的能量。
+- 如果只有总输入和总输出，充电和放电可能会相互抵消。此时卡片可能完全不会显示该传输。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -586,40 +585,40 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 link_dashboard:
   required: false
-  description: Whether to include a link to the energy dashboard.
+  description: 是否包含指向能源仪表盘的链接。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-distribution
 link_dashboard: true
 ```
 
-## Energy sources table
+## 能源来源表格
 
 <p class='img'>
   <img src='/images/dashboards/energy/sources-table.png' alt='Screenshot of the energy sources table card'>
-  Screenshot of the Energy sources table card.
+  能源来源表格卡片截图。
 </p>
 
-The energy sources table card shows all your energy sources, and the corresponding amount of energy.
-If setup, it will also show the costs and compensation per source and the total.
-When period comparison is enabled in a linked [energy date picker](#energy-date-picker), the table keeps its **Source**, **Energy**, and **Cost** columns and shows the previous period's energy and cost directly below each current value in the same cell.
+能源来源表格卡片显示您所有的能源来源以及相应的能源量。
+如果已设置，它还会显示每个来源的成本和补偿以及总计。
+当关联的[能源日期选择器](#energy-date-picker)中启用了周期对比时，表格会保留其**来源**、**能源**和**成本**列，并在同一单元格中每个当前值的正下方显示上一周期的能源和成本。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -628,21 +627,21 @@ type:
   type: string
 types:
   required: false
-  description: "If defined, table displays listed types of consumption only. Valid values are: `grid`, `solar`, `battery`, `gas`, and `water`."
+  description: "如果定义，表格仅显示列出的消耗类型。有效值为：`grid`、`solar`、`battery`、`gas` 和 `water`。"
   type: list
 show_only_totals:
   required: false
-  description: "Display table as a summarized version with only the resource totals listed."
+  description: "以仅列出资源总量的汇总形式显示表格。"
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows one row per type and direction instead of one row per source. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "为 true 时，每种类型和方向显示一行，而不是每个来源显示一行。如果未设置，一旦关联的[能源日期选择器](#energy-date-picker)显示**合并来源**选项，卡片将遵循该选项。只有一个来源的来源类型不会改变。"
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: energy-sources-table
@@ -651,93 +650,93 @@ types:
   - water
 ```
 
-## Grid neutrality gauge
+## 电网中和仪表
 
 <p class='img'>
   <img src='/images/dashboards/energy/grid-neutrality-gauge.png' alt='Screenshot of the grid neutrality gauge card'>
-  Screenshot of the Grid neutrality gauge card.
+  电网中和仪表卡片截图。
 </p>
 
-The grid neutrality gauge card represents your energy dependency. If the needle is in the purple, you returned more energy to the grid than you consumed from it. If it's in the blue, you consumed more energy from the grid than you returned.
+电网中和仪表卡片表示您的能源依赖程度。如果指针位于紫色区域，说明您回送到电网的能源多于从电网消耗的能源。如果指针位于蓝色区域，说明您从电网消耗的能源多于回送的能源。
 
-### Example
+### 示例
 
 ```yaml
 type: energy-grid-neutrality-gauge
 ```
 
-## Grid energy balance
+## 电网能源平衡
 
 <p class='img'>
   <img src='/images/dashboards/energy/grid-balance.png' alt='Screenshot of the grid energy balance card'>
-  Screenshot of the Grid energy balance card.
+  电网能源平衡卡片截图。
 </p>
 
-The grid energy balance card shows your net grid energy as an equation: imported energy minus exported energy. A positive value means you imported more energy from the grid than you exported. A negative value means you exported more energy to the grid than you imported. It includes a visual bar gauge that represents the ratio between imported and exported energy, with the bar filling from a center line toward the dominant direction.
+电网能源平衡卡片以等式的形式显示您的净电网能源：输入能源减去输出能源。正值表示您从电网输入的能源多于输出的能源。负值表示您输出到电网的能源多于输入的能源。它包含一个可视化条形仪表，表示输入与输出能源之间的比例，条形从中心线向占主导的方向填充。
 
-### Example
+### 示例
 
 ```yaml
 type: energy-grid-balance
 ```
 
-## Solar consumed gauge
+## 太阳能消耗仪表
 
 <p class='img'>
   <img src='/images/dashboards/energy/solar-consumed-gauge.png' alt='Screenshot of the solar consumed gauge card'>
-  Screenshot of the Solar consumed gauge card.
+  太阳能消耗仪表卡片截图。
 </p>
 
-The solar consumed gauge represents how much of the solar energy was used by your home and was not returned to the grid. If you frequently return a lot, try to conserve this energy by installing a battery or buying an electric car to charge.
+太阳能消耗仪表表示您的住宅使用了多少太阳能，以及有多少未回送到电网。如果您经常回送大量太阳能，请尝试通过安装电池或购买电动汽车充电来节约这些能源。
 
-### Example
+### 示例
 
 ```yaml
 type: energy-solar-consumed-gauge
 ```
 
-## Carbon consumed gauge
+## 碳消耗仪表
 
 <p class='img'>
   <img src='/images/dashboards/energy/carbon-consumed-gauge.png' alt='Screenshot of the carbon consumed gauge card'>
-  Screenshot of the Carbon consumed gauge card.
+  碳消耗仪表卡片截图。
 </p>
 
-The carbon consumed gauge card represents how much of the energy consumed by your home was generated using non-fossil fuels like solar, wind and nuclear. It includes the solar energy you generated your self.
+碳消耗仪表卡片表示您的住宅消耗的能源中有多少是由太阳能、风能和核能等非化石燃料产生的。它包括您自己产生的太阳能。
 
-### Example
+### 示例
 
 ```yaml
 type: energy-carbon-consumed-gauge
 ```
 
-## Self-sufficiency gauge
+## 自给自足仪表
 
 <p class='img'>
   <img src='/images/dashboards/energy/self-sufficiency-gauge.png' alt='Screenshot of the self-sufficiency gauge card'>
-  Screenshot of the self-sufficiency gauge card.
+  自给自足仪表卡片截图。
 </p>
 
-The self-sufficiency gauge represents how self-sufficient your home is. If you rely on grid imports, this value decreases. You can increase this value by adding more solar capacity or battery storage.
+自给自足仪表表示您住宅的自给自足程度。如果您依赖电网输入，该数值会降低。您可以通过增加更多太阳能容量或电池储能来提高该数值。
 
-### Example
+### 示例
 
 ```yaml
 type: energy-self-sufficiency-gauge
 ```
 
-## Devices energy graph
+## 设备能源图表
 
 <p class='img'>
   <img src='/images/dashboards/energy/devices-graph.png' alt='Screenshot of the devices energy graph card'>
-  Screenshot of the devices energy graph card.
+  设备能源图表卡片截图。
 </p>
 
-The devices energy graph shows the energy usage per device. It is sorted by usage.
+设备能源图表显示每个设备的能源使用情况。它按使用量排序。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -746,49 +745,49 @@ type:
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 max_devices:
   required: false
-  description: By default, this card will show all your devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest energy usage are shown.
+  description: 默认情况下，此卡片将显示您的所有设备。可选地，可以通过添加 `max_devices` 选项并指定要显示的最大设备数量来限制设备数量。如果可用设备多于显示的设备，则显示能源使用量最高的设备。
   type: integer
 hide_compound_stats:
   required: false
-  description: Hide upstream energy devices like breakers. These are devices that are set as `included_in_stat` of another device.
+  description: 隐藏上游能源设备，例如断路器。这些是被设置为另一个设备的 `included_in_stat` 的设备。
   type: boolean
   default: false
 expand_legend:
   required: false
-  description: Show all legend items when the card loads. This applies to the pie chart, where a long legend is collapsed and you select **More** to see the remaining items.
+  description: 卡片加载时显示所有图例项。这适用于饼图，长图例会被折叠，您需要选择**更多**才能查看其余项目。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: energy-devices-graph
 ```
 
-The following example limits the number of shown devices to 5:
+以下示例将显示的设备数量限制为 5 个：
 
 ```yaml
 type: energy-devices-graph
 max_devices: 5
 ```
 
-## Detail devices energy graph
+## 详细设备能源图表
 
 <p class='img'>
   <img src='/images/dashboards/energy/devices-detail-graph.png' alt='Screenshot of the devices energy graph card'>
-  Screenshot of the detail devices energy graph card.
+  详细设备能源图表卡片截图。
 </p>
 
-The **Detail devices energy graph** card is similar to the **Devices energy graph** card, but shows the individual usage on a time scale.
+**详细设备能源图表**卡片与**设备能源图表**卡片类似，但在时间刻度上显示各个设备的使用情况。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -797,55 +796,54 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能源仪表盘集合。如果未提供，则默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 max_devices:
   required: false
-  description: By default, this card will show all your devices. Optionally, the number of devices can be limited by adding the `max_devices` option and specifying the maximum number of devices to show. If there are more devices available than shown, the devices with the highest energy usage are shown.
+  description: 默认情况下，此卡片将显示您的所有设备。可选地，可以通过添加 `max_devices` 选项并指定要显示的最大设备数量来限制设备数量。如果可用设备多于显示的设备，则显示能源使用量最高的设备。
   type: integer
 expand_legend:
   required: false
-  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items, which can hide entries such as untracked consumption.
+  description: 卡片加载时显示所有图例项。默认情况下，长图例会被折叠，您需要选择**更多**才能查看其余项目，这可能会隐藏诸如未追踪消耗之类的条目。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Examples
-
+### 示例
 ```yaml
 type: energy-devices-detail-graph
 ```
 
-The following example limits the number of shown devices to 5:
+以下示例将显示的设备数量限制为 5 个：
 
 ```yaml
 type: energy-devices-detail-graph
 max_devices: 5
 ```
 
-## Sankey energy graph
+## 桑基能量图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/sankey.png' alt='Screenshot of the sankey energy graph card'>
-  Screenshot of the sankey energy graph card.
+  <img src='/images/dashboards/energy/sankey.png' alt='桑基能量图卡片截图'>
+  桑基能量图卡片的截图。
 </p>
 
-The sankey energy graph shows the flow of energy in your home. It starts with sources and flows into the various consumers. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+桑基能量图显示您家中的能量流动。它从各个能源开始，流向各个用能设备。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-If your battery has [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction), the energy flowing into and out of the battery is measured. Otherwise, the card estimates these flows from your battery's totals.
+如果您的电池具有[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)，则会测量流入和流出电池的能量。否则，卡片会根据电池的总量估算这些流动。
 
-The graph has no flow from one battery to another. If one battery charges another, what the graph shows depends on your batteries:
+图中没有从一个电池到另一个电池的流动。如果一个电池为另一个电池充电，图表显示的内容取决于您的电池：
 
-- With sensors for each direction, the graph shows what those sensors measure. For example, energy from the first battery to your home, and energy from the grid or solar into the second battery.
-- With only total in and out, the charging and the discharging can cancel each other out. The graph might then not show the transfer at all.
+- 如果有每个方向的传感器，图表会显示这些传感器测量的内容。例如，从第一个电池到您家的能量，以及从电网或太阳能进入第二个电池的能量。
+- 如果只有总输入和总输出，充电和放电可能会相互抵消。此时图表可能完全不会显示该传输。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -854,74 +852,74 @@ type:
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 layout:
   required: false
-  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  description: "`vertical`、`horizontal` 或 `auto`。决定卡片的方向（流动方向）。`auto` 会根据屏幕大小自动更改。"
   type: string
   default: auto
 group_by_area:
   required: false
-  description: Whether to group the devices by area
+  description: 是否按区域对设备进行分组
   type: boolean
   default: true
 group_by_floor:
   required: false
-  description: Whether to group the devices by floor
+  description: 是否按楼层对设备进行分组
   type: boolean
   default: true
 max_devices:
   required: false
-  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the devices energy graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  description: 在您的家庭以及每个上游设备下显示的最大设备数量。超出限制的设备会合并到一个**其他**节点中，从最小的开始，因此它们的总量仍然会被计入。在设备能量图中，`max_devices` 则会隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。
   type: integer
   default: 20
 show_values:
   required: false
-  description: Whether to show the numeric values on each node.
+  description: 是否在每个节点上显示数值。
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "为 true 时，每种能源类型显示一个节点，例如为所有太阳能电池板显示一个**太阳能**节点。为 false 时，每种能源都有自己的节点。如果未设置，一旦链接的[能量日期选择器](#energy-date-picker)显示**合并能源**选项，卡片将遵循该选项。只有一种能源的能源类型不会更改。"
   type: boolean
   default: true
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: energy-sankey
 ```
 
-The following example orients the flow from top to bottom:
+以下示例将流动方向设置为从上到下：
 
 ```yaml
 type: energy-sankey
 layout: vertical
 ```
 
-## Power flow Sankey graph
+## 功率桑基图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/sankey.png' alt='Screenshot of the power Sankey graph card'>
-  Screenshot of the power Sankey graph card.
+  <img src='/images/dashboards/energy/sankey.png' alt='功率桑基图卡片截图'>
+  功率桑基图卡片的截图。
 </p>
 
-The power Sankey graph shows the real-time flow of power in your home. Unlike the energy Sankey card, which shows historical energy data based on the selected date range, this card displays current power values and is not affected by the date picker selection.
+功率桑基图显示您家中实时的功率流动。与基于所选日期范围显示历史能量数据的能量桑基卡片不同，此卡片显示当前的功率值，且不受日期选择器选择的影响。
 
-It visualizes the instantaneous power flow from sources (like the grid, solar panels, and battery) to consumers in your home. Devices are grouped into floors and areas if these are configured. Devices combined into the **Other** node are not part of any floor or area.
+它将瞬时功率流动可视化，从能源（如电网、太阳能电池板和电池）流向您家中的用能设备。如果已配置楼层和区域，设备将按楼层和区域分组。合并到**其他**节点中的设备不属于任何楼层或区域。
 
-For a battery with [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction), the card shows the power that the battery's [power sensors](/docs/energy/battery/#power-sensors-for-each-direction) measure. A direction without a power sensor counts as 0 W. For a battery with only total in and out, the card estimates these flows from the battery's net power.
+对于具有[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)的电池，卡片会显示电池的[功率传感器](/docs/energy/battery/#power-sensors-for-each-direction)测量的功率。没有功率传感器的方向计为 0 W。对于只有总输入和总输出的电池，卡片会根据电池的净功率估算这些流动。
 
-The graph has no flow from one battery to another. If one battery charges another, what the graph shows depends on your batteries:
+图中没有从一个电池到另一个电池的流动。如果一个电池为另一个电池充电，图表显示的内容取决于您的电池：
 
-- With power sensors for each direction, the graph shows what those sensors measure. For example, power from the first battery to your home, and power from the grid or solar into the second battery.
-- With only total in and out, the charging and the discharging power cancel each other out. The graph might then not show the transfer at all.
+- 如果每个方向都有功率传感器，图表会显示这些传感器测量的内容。例如，从第一个电池到您家的功率，以及从电网或太阳能进入第二个电池的功率。
+- 如果只有总输入和总输出，充电和放电功率会相互抵消。此时图表可能完全不会显示该传输。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -930,51 +928,51 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能量仪表盘集合。如果未提供，默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 layout:
   required: false
-  description: "`vertical`, `horizontal` or `auto`. Determines the orientation (flow direction) of the card. `auto` changes it based on the screen size."
+  description: "`vertical`、`horizontal` 或 `auto`。决定卡片的方向（流动方向）。`auto` 会根据屏幕大小自动更改。"
   type: string
   default: auto
 group_by_area:
   required: false
-  description: Whether to group the devices by area
+  description: 是否按区域对设备进行分组
   type: boolean
   default: true
 group_by_floor:
   required: false
-  description: Whether to group the devices by floor
+  description: 是否按楼层对设备进行分组
   type: boolean
   default: true
 max_devices:
   required: false
-  description: Maximum number of devices shown under your home and under each upstream device. Devices beyond the limit are combined into a single **Other** node, smallest first, so their totals are still included. On the devices energy graph, `max_devices` hides the extra devices instead. The limit applies per upstream device, not per floor or area.
+  description: 在您的家庭以及每个上游设备下显示的最大设备数量。超出限制的设备会合并到一个**其他**节点中，从最小的开始，因此它们的总量仍然会被计入。在设备能量图中，`max_devices` 则会隐藏多余的设备。该限制适用于每个上游设备，而不是每个楼层或区域。
   type: integer
   default: 20
 show_values:
   required: false
-  description: Whether to show the numeric values on each node.
+  description: 是否在每个节点上显示数值。
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows one node per source type, like one **Solar** node for all your solar panels. When false, each source gets its own node. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "为 true 时，每种能源类型显示一个节点，例如为所有太阳能电池板显示一个**太阳能**节点。为 false 时，每种能源都有自己的节点。如果未设置，一旦链接的[能量日期选择器](#energy-date-picker)显示**合并能源**选项，卡片将遵循该选项。只有一种能源的能源类型不会更改。"
   type: boolean
   default: true
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: power-sankey
 ```
 
-The following example orients the flow from left to right:
+以下示例将流动方向设置为从左到右：
 
 ```yaml
 type: power-sankey
@@ -983,18 +981,18 @@ layout: horizontal
 
 <span id="power-sources-graph"></span>
 
-## Power profile graph
+## 功率概况图
 
 <p class='img'>
-  <img src='/images/dashboards/energy/power-sources.png' alt='Screenshot of the Power profile graph card'>
-  Screenshot of the Power profile graph card.
+  <img src='/images/dashboards/energy/power-sources.png' alt='功率概况图卡片截图'>
+  功率概况图卡片的截图。
 </p>
 
-The power profile graph shows historical power data.
+功率概况图显示历史功率数据。
 
-### YAML configuration
+### YAML 配置
 
-The following YAML options are available:
+以下 YAML 选项可用：
 
 {% configuration %}
 type:
@@ -1003,45 +1001,45 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the card. This links the card to a specific energy dashboard collection. If not provided, defaults to the current dashboard page URL."
+  description: "卡片使用的集合键。这会将卡片链接到特定的能量仪表盘集合。如果未提供，默认为当前仪表盘页面的 URL。"
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 show_legend:
   required: false
-  description: Show or hide the legend
+  description: 显示或隐藏图例
   type: boolean
   default: true
 expand_legend:
   required: false
-  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items.
+  description: 卡片加载时显示所有图例项。默认情况下，较长的图例会折叠，您可以选择**更多**来查看其余项目。
   type: boolean
   default: false
 combine_sources:
   required: false
-  description: "When true, shows one area per source type, like one **Solar** area for all your solar panels. When false, each source gets its own area. If not set, the card follows the **Combine sources** option of a linked [energy date picker](#energy-date-picker) once that option is shown. A source type with only one source is not changed."
+  description: "为 true 时，每种能源类型显示一个区域，例如为所有太阳能电池板显示一个**太阳能**区域。为 false 时，每种能源都有自己的区域。如果未设置，一旦链接的[能量日期选择器](#energy-date-picker)显示**合并能源**选项，卡片将遵循该选项。只有一种能源的能源类型不会更改。"
   type: boolean
   default: true
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: power-sources-graph
 ```
 
-## Power consumption badge
+## 功率消耗徽章
 
 <p class='img'>
-  <img src='/images/dashboards/energy/power-total-badge.png' alt='Screenshot of the power consumption badge'>
-  Screenshot of the power consumption badge.
+  <img src='/images/dashboards/energy/power-total-badge.png' alt='功率消耗徽章截图'>
+  功率消耗徽章的截图。
 </p>
 
-The power consumption badge displays the current total power consumption of your home. It calculates the total power by combining grid import, solar, and battery sources.
+功率消耗徽章显示您家中当前的总功率消耗。它通过合并电网输入、太阳能和电池能源来计算总功率。
 
-### YAML configuration
+### YAML 配置
 
 {% configuration %}
 type:
@@ -1050,27 +1048,27 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the badge. This links the badge to a specific energy dashboard collection. Defaults to `energy_dashboard`."
+  description: "徽章使用的集合键。这会将徽章链接到特定的能量仪表盘集合。默认为 `energy_dashboard`。"
   type: string
   default: energy_dashboard
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: power-total
 ```
 
-## Gas flow rate badge
+## 燃气流速徽章
 
 <p class='img'>
-  <img src='/images/dashboards/energy/gas-total-badge.png' alt='Screenshot of the gas flow rate badge'>
-  Screenshot of the gas flow rate badge.
+  <img src='/images/dashboards/energy/gas-total-badge.png' alt='燃气流速徽章截图'>
+  燃气流速徽章的截图。
 </p>
 
-The gas flow rate badge displays the current total gas flow rate from all configured gas sources.
+燃气流速徽章显示所有已配置燃气来源的当前总燃气流速。
 
-### YAML configuration
+### YAML 配置
 
 {% configuration %}
 type:
@@ -1079,27 +1077,27 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the badge. This links the badge to a specific energy dashboard collection. Defaults to `energy_dashboard`."
+  description: "徽章使用的集合键。这会将徽章链接到特定的能量仪表盘集合。默认为 `energy_dashboard`。"
   type: string
   default: energy_dashboard
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: gas-total
 ```
 
-## Water flow rate badge
+## 水流流速徽章
 
 <p class='img'>
-  <img src='/images/dashboards/energy/water-total-badge.png' alt='Screenshot of the water flow rate badge'>
-  Screenshot of the water flow rate badge.
+  <img src='/images/dashboards/energy/water-total-badge.png' alt='水流流速徽章截图'>
+  水流流速徽章的截图。
 </p>
 
-The water flow rate badge displays the current total water flow rate from all configured water sources.
+水流流速徽章显示所有已配置水源的当前总水流流速。
 
-### YAML configuration
+### YAML 配置
 
 {% configuration %}
 type:
@@ -1108,31 +1106,31 @@ type:
   type: string
 collection_key:
   required: false
-  description: "Collection key to use for the badge. This links the badge to a specific energy dashboard collection. Defaults to `energy_dashboard`."
+  description: "徽章使用的集合键。这会将徽章链接到特定的能量仪表盘集合。默认为 `energy_dashboard`。"
   type: string
   default: energy_dashboard
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: water-total
 ```
 
-## Using multiple collections
+## 使用多个集合
 
-By default, all energy cards on the current dashboard are linked together. Any `energy-date-selection` cards on this dashboard control what data is shown. If there are none, a default date of today is used. When you add multiple date selection cards, they always show the same date. Any `energy-date-selection` card on a different dashboard does not affect energy cards on the current dashboard.
+默认情况下，当前仪表盘上的所有能量卡片都相互关联。此仪表盘上的任何 `energy-date-selection` 卡片控制显示的数据。如果没有此类卡片，则使用默认日期（今天）。当您添加多个日期选择卡片时，它们始终显示相同的日期。其他仪表盘上的 `energy-date-selection` 卡片不会影响当前仪表盘上的能量卡片。
 
-To show different dates on the same dashboard, link the cards to different collections with the `collection_key` option.
-All energy cards support `collection_key`.
-Each key starts with `energy_`, followed by any text you choose, like `energy_2`.
+要在同一仪表盘上显示不同的日期，请使用 `collection_key` 选项将卡片链接到不同的集合。
+所有能量卡片都支持 `collection_key`。
+每个键以 `energy_` 开头，后跟您选择的任意文本，例如 `energy_2`。
 
-- In the visual editor, the **Energy card collection key** field already shows `energy_`, so enter only the part after it, like `2`.
-- In YAML, enter the full key, like `energy_2`. A key that doesn't start with `energy_` causes an error.
+- 在可视化编辑器中，**能量卡片集合键**字段已显示 `energy_`，因此只需输入其后的部分，例如 `2`。
+- 在 YAML 中，输入完整的键，例如 `energy_2`。不以 `energy_` 开头的键会导致错误。
 
-### Examples
+### 示例
 
-Example view with multiple collections:
+包含多个集合的示例视图：
 
 ```yaml
 type: masonry

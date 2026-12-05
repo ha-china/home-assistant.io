@@ -1,48 +1,48 @@
 ---
 type: card
-title: "Gauge card"
-sidebar_label: Gauge
-description: "The gauge card is a basic card that allows visually seeing sensor data."
+title: "仪表盘卡片（Gauge card）"
+sidebar_label: 仪表盘
+description: "仪表盘卡片（gauge card）是一种基础卡片，可用于直观地查看传感器数据。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The gauge card is a basic card that allows visually seeing sensor data.
+仪表盘卡片是一种基础卡片，可用于直观地查看传感器数据。
 
 <p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='Screenshot of the Gauge card'>
-Screenshot of the gauge card.
+<img src='/images/dashboards/gauge_card.gif' alt='仪表盘卡片截图'>
+仪表盘卡片截图。
 </p>
 
 <p class='img'>
-<img src='/images/dashboards/gauge_needle_card.png' alt='Screenshot of the Gauge card in needle mode'>
-Screenshot of the gauge card in needle mode.
+<img src='/images/dashboards/gauge_needle_card.png' alt='指针模式下的仪表盘卡片截图'>
+指针模式下的仪表盘卡片截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## Colors of the gauge
+## 仪表盘的颜色
 
-In the card editor, use **Color mode** to choose how the gauge is colored:
+在卡片编辑器中，使用 **颜色模式** 选择仪表盘的着色方式：
 
-- **Single color**: The gauge always has the same color. Select a color, or keep the default **Info color**.
-- **Severity**: The gauge is green, yellow, or red, depending on the value. Enter the value from which each color starts.
-- **Segments**: Define your own ranges. For each segment, enter the value it starts **From**, select a **Color**, and optionally enter a **Label**.
+- **单一颜色**：仪表盘始终使用相同的颜色。选择一种颜色，或保留默认的 **信息颜色**。
+- **严重程度**：仪表盘根据数值显示为绿色、黄色或红色。输入每种颜色开始时的数值。
+- **分段**：定义您自己的范围。对于每个分段，输入其起始数值 **从**，选择一种 **颜色**，并可选择输入一个 **标签**。
 
-If **Display as needle gauge** is turned on, the severity colors or segments are shown as colored bands along the gauge, and the needle points at the value. Otherwise, the whole gauge takes the color of the range that the value is in.
+如果开启了 **显示为指针式仪表盘**，严重程度颜色或分段将显示为沿仪表盘的彩色条带，指针指向该数值。否则，整个仪表盘将采用该数值所在范围的颜色。
 
-Color names such as `red`, `green`, or `amber` are theme colors and follow your theme. To use an exact color instead, enter a hex color code, for example, `#FF0000`.
+诸如 `red`、`green` 或 `amber` 之类的颜色名称是主题颜色，会跟随您的主题。若要使用精确的颜色，请输入十六进制颜色代码，例如 `#FF0000`。
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -51,97 +51,97 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID to show.
+  description: 要显示的实体 ID。
   type: string
 attribute:
   required: false
-  description: Attribute from the selected entity to display
+  description: 要显示的所选实体的属性
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见 [实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Entity name
+  default: 实体名称
 unit:
   required: false
-  description: Unit of measurement given to data.
+  description: 数据的计量单位。
   type: string
-  default: Unit of measurement given by entity
+  default: 实体给定的计量单位
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅 [前端文档](/integrations/frontend/)。
   type: string
 min:
   required: false
-  description: Minimum value for graph.
+  description: 图表的最小值。
   type: integer
   default: 0
 max:
   required: false
-  description: Maximum value for graph.
+  description: 图表的最大值。
   type: integer
   default: 100
 needle:
   required: false
-  description: Show the gauge as a needle gauge. Severity colors and segments are shown as colored bands along the gauge.
+  description: 将仪表盘显示为指针式仪表盘。严重程度颜色和分段将显示为沿仪表盘的彩色条带。
   type: boolean
   default: false
 severity:
   required: false
-  description: Colors the gauge green, yellow, or red, depending on the value. Ignored when segments are provided. With `needle` set to `true`, the colors are shown as bands along the gauge. Otherwise, the whole gauge takes the color of the range that the value is in.
+  description: 根据数值将仪表盘着色为绿色、黄色或红色。提供分段时将被忽略。当 `needle` 设置为 `true` 时，颜色显示为沿仪表盘的条带。否则，整个仪表盘将采用该数值所在范围的颜色。
   type: map
   keys:
     green:
       required: true
-      description: Value from which to start green color.
+      description: 绿色开始时的数值。
       type: integer
     yellow:
       required: true
-      description: Value from which to start yellow color.
+      description: 黄色开始时的数值。
       type: integer
     red:
       required: true
-      description: Value from which to start red color.
+      description: 红色开始时的数值。
       type: integer
 segments:
   required: false
-  description: List of colors and their corresponding start values. Segments override the severity settings.
+  description: 颜色及其对应起始数值的列表。分段会覆盖严重程度设置。
   type: list
   keys:
     from:
       required: true
-      description: Value from which to start the color.
+      description: 颜色开始时的数值。
       type: integer
     color:
       required: true
-      description: "Color of the segment. Can be a theme color, such as `red`, which follows your theme, or any CSS color, such as `#0000FF` or `rgb(255, 120, 0)`."
+      description: "分段的颜色。可以是跟随您主题的主题颜色（如 `red`），也可以是任何 CSS 颜色，例如 `#0000FF` 或 `rgb(255, 120, 0)`。"
       type: string
     label:
       required: false
-      description: Label of the segment. This will be shown instead of the value.
+      description: 分段的标签。将显示该标签而不是数值。
       type: string
 color:
   required: false
-  description: "Color of the gauge. Ignored when severity or segments is provided. Can be a theme color, such as `red`, which follows your theme, or any CSS color, such as `#0000FF` or `rgb(255, 120, 0)`."
+  description: "仪表盘的颜色。提供严重程度或分段时将被忽略。可以是跟随您主题的主题颜色（如 `red`），也可以是任何 CSS 颜色，例如 `#0000FF` 或 `rgb(255, 120, 0)`。"
   type: string
-  default: Info color of your theme
+  default: 您主题的信息颜色
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的动作。参见 [动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住卡片时执行的动作。参见 [动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的动作。参见 [动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Title and unit of measurement:
+标题和计量单位：
 
 ```yaml
 type: gauge
@@ -151,11 +151,11 @@ entity: sensor.cpu_usage
 ```
 
 <p class='img'>
-<img src='/images/dashboards/gauge_card.gif' alt='Screenshot of the gauge card with custom title and unit of measurement'>
-Screenshot of the gauge card with custom title and unit of measurement.
+<img src='/images/dashboards/gauge_card.gif' alt='带有自定义标题和计量单位的仪表盘卡片截图'>
+带有自定义标题和计量单位的仪表盘卡片截图。
 </p>
 
-Define the severity map:
+定义严重程度映射：
 
 ```yaml
 type: gauge
@@ -168,11 +168,11 @@ severity:
   red: 85
 ```
 
-Multiple segments:
+多个分段：
 
 <p class='img'>
-<img src='/images/dashboards/gauge_segments.png' alt='Screenshot of the gauge card with multiple colored segments.'>
-Screenshot of the gauge card with multiple colored segments.
+<img src='/images/dashboards/gauge_segments.png' alt='带有多个彩色分段的仪表盘卡片截图。'>
+带有多个彩色分段的仪表盘卡片截图。
 </p>
 
 ```yaml
@@ -194,14 +194,14 @@ segments:
     color: '#db4437'
 ```
 
-CSS variables can be used (instead of CSS '#rrggbb') for default gauge segment colors:
+默认仪表盘分段颜色可以使用 CSS 变量（代替 CSS 的 '#rrggbb'）：
 
-- `var(--success-color)` for green color
-- `var(--warning-color)` for yellow color
-- `var(--error-color)` for red color
-- `var(--info-color)` for blue color
+- `var(--success-color)` 表示绿色
+- `var(--warning-color)` 表示黄色
+- `var(--error-color)` 表示红色
+- `var(--info-color)` 表示蓝色
 
-Therefore, the previous example can be defined also as:
+因此，前面的示例也可以定义为：
 
 ```yaml
 type: gauge
@@ -222,7 +222,7 @@ segments:
     color: var(--error-color)
 ```
 
-Display attribute of an entity instead of its state:
+显示实体的属性而不是其状态：
 
 ```yaml
 type: gauge
@@ -231,4 +231,4 @@ attribute: battery_level
 unit: '%'
 max: 100
 ```
-In this example, the card displays the `battery_level` attribute of the `sensor.back_door_info` entity.
+在此示例中，卡片显示 `sensor.back_door_info` 实体的 `battery_level` 属性。

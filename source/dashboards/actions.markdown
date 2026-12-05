@@ -1,47 +1,47 @@
 ---
-title: "Dashboard actions"
-description: "Define what happens when you tap, hold, or double-tap a card on your dashboard, from toggling a device to opening another dashboard."
+title: "仪表盘动作"
+description: "定义在仪表盘上点击、长按或双击卡片时会发生什么，从切换设备到打开另一个仪表盘。"
 related:
   - docs: /dashboards/button/
-    title: Button card
+    title: 按钮卡片
   - docs: /dashboards/entities/
-    title: Entities card
+    title: 实体卡片
   - docs: /dashboards/glance/
-    title: Glance card
+    title: 概览卡片
   - docs: /dashboards/light/
-    title: Light card
+    title: 灯光卡片
   - docs: /dashboards/picture/
-    title: Picture card
+    title: 图片卡片
   - docs: /dashboards/picture-elements/
-    title: Picture element card
+    title: 图片元素卡片
   - docs: /dashboards/picture-entity/
-    title: Picture entity card
+    title: 图片实体卡片
   - docs: /dashboards/picture-glance/
-    title: Picture glance card
+    title: 图片概览卡片
 ---
 
-Some cards have support for tap actions. These actions define what will happen when you tap or hold on an object within a card.
+一些卡片支持点击动作。这些动作定义了当你点击或长按卡片中的对象时会发生什么。
 
-Actions can be enabled on the following cards:
+以下卡片可以启用动作：
 
-- [Alert](/dashboards/alert/)
-- [Button](/dashboards/button/)
-- [Entities](/dashboards/entities/)
-- [Gauge](/dashboards/gauge/)
-- [Glance](/dashboards/glance/)
-- [Light](/dashboards/light/)
+- [警报](/dashboards/alert/)
+- [按钮](/dashboards/button/)
+- [实体](/dashboards/entities/)
+- [仪表](/dashboards/gauge/)
+- [概览](/dashboards/glance/)
+- [灯光](/dashboards/light/)
 - [Markdown](/dashboards/markdown/)
-- [Picture](/dashboards/picture/)
-- [Picture element](/dashboards/picture-elements/)
-- [Picture entity](/dashboards/picture-entity/)
-- [Picture glance](/dashboards/picture-glance/)
-- [Shortcut](/dashboards/shortcut/)
-- [Tile](/dashboards/tile/)
-- [Weather forecast](/dashboards/weather-forecast/)
+- [图片](/dashboards/picture/)
+- [图片元素](/dashboards/picture-elements/)
+- [图片实体](/dashboards/picture-entity/)
+- [图片概览](/dashboards/picture-glance/)
+- [快捷方式](/dashboards/shortcut/)
+- [磁贴](/dashboards/tile/)
+- [天气预报](/dashboards/weather-forecast/)
 
-## Tap action
+## 点击动作
 
-Action that will be performed when an object on a card is tapped.
+点击卡片上的对象时将执行的动作。
 
 ```yaml
 tap_action:
@@ -51,69 +51,69 @@ tap_action:
 {% configuration tap-action %}
 tap_action:
   required: false
-  description: Action taken on tap.
+  description: 点击时执行的动作。
   type: map
   keys:
     action:
       required: true
-      description: "Action to perform (`more-info`, `toggle`, `perform-action`, `navigate`, `url`, `assist`, `none`)"
+      description: "要执行的动作（`more-info`、`toggle`、`perform-action`、`navigate`、`url`、`assist`、`none`）"
       type: string
-      default: "`toggle` (some cards overwrite default to `more-info` if the provided entity cannot be toggled)"
+      default: "`toggle`（如果所提供的实体无法切换，某些卡片会将默认值覆盖为 `more-info`）"
     navigation_path:
       required: false
-      description: "Path to navigate to (e.g., `/lovelace/0/`) when the `action` is defined as `navigate`"
+      description: "当 `action` 定义为 `navigate` 时，要导航到的路径（例如 `/lovelace/0/`）"
       type: string
       default: none
     navigation_replace:
       required: false
-      description: "Whether to replace the current page in the history with the new URL when the `action` is defined as `navigate`"
+      description: "当 `action` 定义为 `navigate` 时，是否用新 URL 替换历史记录中的当前页面"
       type: boolean
       default: none
     url_path:
       required: false
-      description: "Path to navigate to (e.g., `https://www.home-assistant.io`) when the `action` is defined as `url`"
+      description: "当 `action` 定义为 `url` 时，要导航到的路径（例如 `https://www.home-assistant.io`）"
       type: string
       default: none
     perform_action:
       required: false
-      description: "Action to perform (e.g., `media_player.media_play_pause`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要执行的动作（例如 `media_player.media_play_pause`）"
       type: string
       default: none
     data:
       required: false
-      description: "Action data to include (e.g., `brightness: 100`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要包含的动作数据（例如 `brightness: 100`）"
       type: string
       default: none
     target:
       required: false
-      description: "Action target to user (e.g., `entity_id: media_player.bedroom`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要使用的动作目标（例如 `entity_id: media_player.bedroom`）"
       type: string
       default: none
     confirmation:
       required: false
-      description: "Present a confirmation dialog to confirm the action. See `confirmation` object below"
+      description: "显示确认对话框以确认动作。请参见下方的 `confirmation` 对象"
       type: [boolean, map]
       default: "false"
     pipeline_id:
       required: false
-      description: "Assist pipeline to use when the `action` is defined as `assist`. It can be either `last_used`, `preferred`, or a pipeline id."
+      description: "当 `action` 定义为 `assist` 时使用的 Assist 管道。可以是 `last_used`、`preferred` 或某个管道 ID。"
       type: string
       default: "`last_used`"
     start_listening:
       required: false
-      description: "If supported, listen for voice commands when opening the assist dialog and the `action` is defined as `assist`"
+      description: "如果支持，当打开 Assist 对话框且 `action` 定义为 `assist` 时，监听语音命令"
       type: boolean
       default: none
     entity:
       required: false
-      description: "Overrides the default entity to show when the `action` is defined as `more-info`"
+      description: "当 `action` 定义为 `more-info` 时，覆盖默认显示的实体"
       type: string
       default: none
 {% endconfiguration %}
 
-## Hold action
+## 长按动作
 
-Action that will be performed when an object on a card is tapped, held for at least half a second and then released. Action will only be triggered once, not continuously during hold.
+点击卡片上的对象、按住至少半秒然后松开时将执行的动作。该动作只会触发一次，不会在按住期间持续触发。
 
 ```yaml
 hold_action:
@@ -123,69 +123,69 @@ hold_action:
 {% configuration hold_action %}
 hold_action:
   required: false
-  description: Action taken on tap-and-hold
+  description: 点击并长按时执行的动作
   type: map
   keys:
     action:
       required: true
-      description: "Action to perform (`more-info`, `toggle`, `perform-action`, `navigate`, `url`, `assist`, `none`)"
+      description: "要执行的动作（`more-info`、`toggle`、`perform-action`、`navigate`、`url`、`assist`、`none`）"
       type: string
       default: "`more-info`"
     navigation_path:
       required: false
-      description: "Path to navigate to (e.g., `/lovelace/0/`) when the `action` is defined as `navigate`"
+      description: "当 `action` 定义为 `navigate` 时，要导航到的路径（例如 `/lovelace/0/`）"
       type: string
       default: none
     navigation_replace:
       required: false
-      description: "Whether to replace the current page in the history with the new URL when the `action` is defined as `navigate`"
+      description: "当 `action` 定义为 `navigate` 时，是否用新 URL 替换历史记录中的当前页面"
       type: boolean
       default: none
     url_path:
       required: false
-      description: "Path to navigate to (e.g., `https://www.home-assistant.io`) when the `action` is defined as `url`"
+      description: "当 `action` 定义为 `url` 时，要导航到的路径（例如 `https://www.home-assistant.io`）"
       type: string
       default: none
     perform_action:
       required: false
-      description: "Action to perform (e.g., `media_player.media_play_pause`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要执行的动作（例如 `media_player.media_play_pause`）"
       type: string
       default: none
     data:
       required: false
-      description: "Action data to include (e.g., `brightness: 100`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要包含的动作数据（例如 `brightness: 100`）"
       type: string
       default: none
     target:
       required: false
-      description: "Action target to user (e.g., `entity_id: media_player.bedroom`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要使用的动作目标（例如 `entity_id: media_player.bedroom`）"
       type: string
       default: none
     confirmation:
       required: false
-      description: "Present a confirmation dialog to confirm the action. See `confirmation` object below"
+      description: "显示确认对话框以确认动作。请参见下方的 `confirmation` 对象"
       type: [boolean, map]
       default: "false"
     pipeline_id:
       required: false
-      description: "Assist pipeline id to use when the `action` is defined as `assist`"
+      description: "当 `action` 定义为 `assist` 时使用的 Assist 管道 ID"
       type: string
       default: none
     start_listening:
       required: false
-      description: "If supported, listen for voice commands when opening the assist dialog and the `action` is defined as `assist`"
+      description: "如果支持，当打开 Assist 对话框且 `action` 定义为 `assist` 时，监听语音命令"
       type: boolean
       default: none
     entity:
       required: false
-      description: "Overrides the default entity to show when the `action` is defined as `more-info`"
+      description: "当 `action` 定义为 `more-info` 时，覆盖默认显示的实体"
       type: string
       default: none
 {% endconfiguration %}
 
-## Double tap action
+## 双击动作
 
-Action that will be performed when an object on a card is double-tapped.
+双击卡片上的对象时将执行的动作。
 
 ```yaml
 double_tap_action:
@@ -195,69 +195,69 @@ double_tap_action:
 {% configuration double_tap_action %}
 double_tap_action:
   required: false
-  description: Action taken on double tap
+  description: 双击时执行的动作
   type: map
   keys:
     action:
       required: true
-      description: "Action to perform (`more-info`, `toggle`, `perform-action`, `navigate`, `url`, `assist`, `none`)"
+      description: "要执行的动作（`more-info`、`toggle`、`perform-action`、`navigate`、`url`、`assist`、`none`）"
       type: string
       default: "`more-info`"
     navigation_path:
       required: false
-      description: "Path to navigate to (e.g., `/lovelace/0/`) when the `action` is defined as `navigate`"
+      description: "当 `action` 定义为 `navigate` 时，要导航到的路径（例如 `/lovelace/0/`）"
       type: string
       default: none
     navigation_replace:
       required: false
-      description: "Whether to replace the current page in the history with the new URL when the `action` is defined as `navigate`"
+      description: "当 `action` 定义为 `navigate` 时，是否用新 URL 替换历史记录中的当前页面"
       type: boolean
       default: none
     url_path:
       required: false
-      description: "Path to navigate to (e.g., `https://www.home-assistant.io`) when the `action` is defined as `url`"
+      description: "当 `action` 定义为 `url` 时，要导航到的路径（例如 `https://www.home-assistant.io`）"
       type: string
       default: none
     perform_action:
       required: false
-      description: "Action to perform (e.g., `media_player.media_play_pause`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要执行的动作（例如 `media_player.media_play_pause`）"
       type: string
       default: none
     data:
       required: false
-      description: "Action data to include (e.g., `brightness: 100`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要包含的动作数据（例如 `brightness: 100`）"
       type: string
       default: none
     target:
       required: false
-      description: "Action target to user (e.g., `entity_id: media_player.bedroom`) when the `action` is defined as `perform-action`"
+      description: "当 `action` 定义为 `perform-action` 时，要使用的动作目标（例如 `entity_id: media_player.bedroom`）"
       type: string
       default: none
     confirmation:
       required: false
-      description: "Present a confirmation dialog to confirm the action. See `confirmation` object below"
+      description: "显示确认对话框以确认动作。请参见下方的 `confirmation` 对象"
       type: [boolean, map]
       default: "false"
     pipeline_id:
       required: false
-      description: "Assist pipeline id to use when the `action` is defined as `assist`"
+      description: "当 `action` 定义为 `assist` 时使用的 Assist 管道 ID"
       type: string
       default: none
     start_listening:
       required: false
-      description: "If supported, listen for voice commands when opening the assist dialog and the `action` is defined as `assist`"
+      description: "如果支持，当打开 Assist 对话框且 `action` 定义为 `assist` 时，监听语音命令"
       type: boolean
       default: none
     entity:
       required: false
-      description: "Overrides the default entity to show when the `action` is defined as `more-info`"
+      description: "当 `action` 定义为 `more-info` 时，覆盖默认显示的实体"
       type: string
       default: none
 {% endconfiguration %}
 
-## Options for confirmation
+## 确认选项
 
-If you define confirmation as an object instead of boolean, you can add more customization and configurations.
+如果你将 confirmation 定义为对象而不是布尔值，则可以添加更多的自定义和配置。
 
 ```yaml
 double_tap_action:
@@ -274,35 +274,35 @@ hold_action:
 {% configuration confirmation%}
 text:
   required: false
-  description: Text to present in the confirmation dialog.
+  description: 在确认对话框中显示的文本。
   type: string
 title:
   required: false
-  description: Title text of the confirmation dialog.
+  description: 确认对话框的标题文本。
   type: string
   default: "Are you sure? (translated)"
 confirm_text:
   required: false
-  description: Confirmation button text of the confirmation dialog.
+  description: 确认对话框中确认按钮的文本。
   type: string
   default: "OK (translated)"
 dismiss_text:
   required: false
-  description: Dismiss button text of the confirmation dialog.
+  description: 确认对话框中取消按钮的文本。
   type: string
   default: "Cancel (translated)"
 exemptions:
   required: false
-  description: "List of `exemption` objects. See below"
+  description: "`exemption` 对象列表。请参见下方"
   type: list
 {% endconfiguration %}
 
-## Options for exemptions
+## 豁免选项
 
 {% configuration exemptions %}
 user:
   required: true
-  description: User ID for which the confirmation dialog will **not** be shown.
+  description: **不会**显示确认对话框的用户 ID。
   type: string
 {% endconfiguration %}
 
@@ -317,9 +317,9 @@ double_tap_action:
   perform_action: script.restart
 ```
 
-## Examples
+## 示例
 
-Tap action implemented on an entity button card:
+在实体按钮卡片上实现的点击动作：
 
 ```yaml
 type: button
@@ -329,6 +329,6 @@ hold_action:
   action: more-info
 ```
 
-## Limitations
+## 限制
 
-It is not possible to use templates for actions. But calling a [script](/docs/script/) is a good alternative.
+无法在动作中使用模板。但调用[脚本](/docs/script/)是一个不错的替代方案。

@@ -1,12 +1,12 @@
 ---
 title: "LXC"
-description: "More information on why LXC marks the installation as unsupported."
+description: "关于为什么 LXC 会将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题
 
-Running the Supervisor in an LXC virtual machine will cause issues both with performance and with container management in general. Using LXC in combination with the Supervisor is not supported.
+在 LXC 虚拟机中运行 Supervisor 会导致性能和容器管理方面的问题。不支持将 LXC 与 Supervisor 结合使用。
 
-## The solution
+## 解决方法
 
-You need to reinstall the host operating system that runs the Supervisor. For instructions on how to proceed, [have a look here](/more-info/unsupported/os).
+您需要重新安装运行 Supervisor 的主机操作系统。有关如何操作的说明，请[查看这里](/more-info/unsupported/os)。

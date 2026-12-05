@@ -1,15 +1,15 @@
 ---
-title: "Understanding automations"
-description: "A breakdown of what an automation consists of."
+title: "理解自动化"
+description: "解析自动化由哪些部分组成。"
 ---
 
-All {% term automations %} are made of at least a {% term trigger %} and an {% term action %}. Optionally combined with a {% term condition %}. Take for example the automation:
+所有 {% term automations %} 都至少由一个 {% term trigger %} 和一个 {% term action %} 组成，还可以选择性地加上一个 {% term condition %}。以这个自动化为例：
 
-> When Paulus enters home and it is after sunset, turn on the lights in the living room.
+> 当 Paulus 回到家且时间已在日落之后，打开客厅的灯。
 
-## Parts of an automation
+## 自动化的组成部分
 
-The previous automation example has the following three parts:
+上面这个自动化示例包含以下三个部分：
 
 ```text
 (trigger part)    When Paulus enters home
@@ -17,161 +17,161 @@ The previous automation example has the following three parts:
 (action part)     turn on the lights in the living room
 ```
 
-### Trigger part
+### 触发器部分
 
-The [trigger](/docs/automation/trigger/) belongs to the first part of the automation. When the trigger part is verified, the automation starts.
+[触发器](/docs/automation/trigger/)属于自动化的第一部分。当触发器部分被验证通过时，自动化就会启动。
 
-### Condition part
+### 条件部分
 
-The second part of an automation has the [condition](/docs/automation/condition/). If the condition is verified, the action part takes place. In the example of the automation above, the lights in the living room will turn on only if the sun has set. If Paulus comes home before sunset, nothing happens when the sun sets later. For why, and how to cover both cases, refer to [how automations react to changes](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true).
+自动化的第二部分是[条件](/docs/automation/condition/)。如果条件被验证通过，动作部分就会执行。在上面这个自动化示例中，只有在太阳已经落山的情况下，客厅的灯才会打开。如果 Paulus 在日落之前回到家，那么之后太阳落山时什么也不会发生。关于原因以及如何同时覆盖这两种情况，请参阅[自动化如何响应变化](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
 
-### Action part
+### 动作部分
 
-The last part of an automation has the [action](/docs/automation/action/). The action part will be performed only if the trigger and condition parts are met. Some examples of actions are: turn on a light, set the temperature on a thermostat or activate a scene.
+自动化的最后一部分是[动作](/docs/automation/action/)。只有当触发器和条件部分都满足时，动作部分才会执行。动作的一些示例包括：打开一盏灯、设置恒温器的温度或激活一个场景。
 
-## Creating automations
+## 创建自动化
 
-Now that you've got a sneak peek of what is possible, it's time to get your feet wet and create your first automation.
+既然你已经初步了解了可以实现的功能，现在是时候动手创建你的第一个自动化了。
 
-By default, create automations with the visual editor, one of the available [automation editors](/docs/automation/editor/). You can create an automation in the visual editor of the UI by following the steps below.
+默认情况下，可以使用可视化编辑器（可用的[自动化编辑器](/docs/automation/editor/)之一）来创建自动化。你可以按照以下步骤在 UI 的可视化编辑器中创建自动化。
 
-1. Go to **Settings** > **Automations & scenes**.
-2. In the lower right corner, select **Create automation** > **Create new automation**.
+1. 前往 **设置** > **自动化与场景**。
+2. 在右下角，选择 **创建自动化** > **创建新自动化**。
 
-### Adding a trigger
+### 添加触发器
 
-1. In the **When** section, select **Add trigger**.
-2. Now you can do one of the following:
-   - Select a target and then a trigger.
-     1. Under **By target**, select the entity, device or service to which you want to apply the trigger to. You can find the available entities, devices or services listed by:
-        - Area of your home, in the **Home** section.
-        - **Entities**, **Devices** and **Services**, in the **Unassigned** section.
-        - Labels that you have previously created, in the **Labels** section.
-     2. For that target, you can see the available triggers on the right side. Select **+** on the desired one.
-   - Select a trigger.
-     1. Select **By type**, and then select the trigger type from the list on the left.
-     2. From the listed triggers, select **+** on the one you choose.
-   - Search for a trigger or target and then select a trigger.
-     1. Enter the name of one of the following in the search box:
-        - A target: an entity, a device or a service.
-        - A group of targets: an area or label.
-        - A trigger.
-     2. From the listed results, select **+** on the desired trigger.
-3. In the window on the right, you will have different options depending on the selected trigger. You might find the following ones, for example:
-   - To select what the trigger monitors, select **Add target**. To learn which entities are part of a target, refer to [Automation targets](/docs/automation/targets/).
-     1. Do one of the following:
-        - Select an entity, device or service to monitor a specific one.
-        - Select entities, devices or services in an area, floor or with a certain label to monitor a group of them.
-     2. You can add more targets by selecting **Add target** again.
-   - Under **Trigger when**, if you monitor more than one target, you can decide when the automation starts:
-     - **Each**: Every time one of the targets makes the change that the trigger reacts to, for example, every time one of the lights turns on.
-     - **First**: The first time one of the targets makes that change. The trigger reacts again only after none of the targets is in that state anymore.
-     - **All**: Once all targets have made that change, for example, when the last of the lights turns on.
-4. Select **Save**.
+1. 在 **当** 部分，选择 **添加触发器**。
+2. 现在你可以执行以下操作之一：
+   - 选择一个目标，然后选择一个触发器。
+     1. 在 **按目标** 下，选择你想要应用触发器的实体、设备或服务。你可以通过以下方式找到可用的实体、设备或服务列表：
+        - 按家中区域，在 **家** 部分中。
+        - **实体**、**设备** 和 **服务**，在 **未分配** 部分中。
+        - 你之前创建的标签，在 **标签** 部分中。
+     2. 对于该目标，你可以在右侧看到可用的触发器。在所需的触发器上选择 **+**。
+   - 选择一个触发器。
+     1. 选择 **按类型**，然后从左侧列表中选择触发器类型。
+     2. 在列出的触发器中，在你选择的那个上选择 **+**。
+   - 搜索触发器或目标，然后选择一个触发器。
+     1. 在搜索框中输入以下之一的名称：
+        - 一个目标：实体、设备或服务。
+        - 一组目标：区域或标签。
+        - 一个触发器。
+     2. 在列出的结果中，在所需的触发器上选择 **+**。
+3. 在右侧窗口中，根据所选触发器的不同，你会看到不同的选项。例如，你可能会看到以下选项：
+   - 要选择触发器监控的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。
+     1. 执行以下操作之一：
+        - 选择一个实体、设备或服务，以监控特定的一个。
+        - 选择某个区域、楼层或带有特定标签的实体、设备或服务，以监控一组。
+     2. 你可以再次选择 **添加目标** 来添加更多目标。
+   - 在 **触发时机** 下，如果你监控多个目标，可以决定自动化何时启动：
+     - **每个**：每当其中一个目标发生触发器所响应的变化时，例如，每当其中一盏灯打开时。
+     - **第一个**：其中一个目标第一次发生该变化时。只有在所有目标都不再处于该状态之后，触发器才会再次响应。
+     - **全部**：当所有目标都发生了该变化时，例如，当最后一盏灯打开时。
+4. 选择 **保存**。
 
-### Adding a condition
+### 添加条件
 
-Note that you don´t need to add a condition to create an automation.
+请注意，创建自动化并不需要添加条件。
 
-1. In the **And if** section, select **Add condition**.
-2. Under **Blocks**, you have the following options:
-   - If you want to make sure that a condition is not verified for the automation to run, select  **+** on the **Not** block.
-   - If you will add more than one condition, you can select:
-     - the **And** block to make sure all conditions are verified for the automation to run.
-     - the **Or** block to make sure at least one of the conditions is verified for the automation to run.
-3. Select **Add condition** again and now you can:
-   - Select a target and then a condition.
-     1. Under **By target**, select the entity, device or service to which you want to apply the condition to. You can find the available entities, devices or services listed by:
-        - Area of your home, in the **Home** section.
-        - **Entities**, **Devices** and **Services**, in the **Unassigned** section.
-        - Labels that you have previously created, in the **Labels** section.
-     2. For that target, you can see the available conditions on the right side. Select **+** on the desired one.
-   - Select a condition.
-     1. Select **By type**, and then select the condition type from the list on the left.
-     2. From the listed conditions, select **+** on the one you choose.
-   - Search for a condition or target and then select a condition.
-     1. Enter the name of one of the following in the search box:
-        - A target: an entity, a device or a service.
-        - A group of targets: an area or label.
-        - A condition.
-     2. From the listed results, select **+** on the desired condition.
-4. In the window on the right, you will have different options depending on the selected condition. To select what the condition checks, select **Add target**. To learn which entities are part of a target, refer to [Automation targets](/docs/automation/targets/).
-   1. Do one of the following:
-      - Select an entity, device or service to check a specific one.
-      - Select entities, devices or services in an area, floor or with a certain label to check a group of them.
-   2. You can add another target by selecting **Add target** again.
-5. Select **Save**.
+1. 在 **并且如果** 部分，选择 **添加条件**。
+2. 在 **块** 下，你有以下选项：
+   - 如果你想确保某个条件不被验证通过时自动化才运行，请在 **非** 块上选择 **+**。
+   - 如果你要添加多个条件，可以选择：
+     - **且** 块，确保所有条件都被验证通过时自动化才运行。
+     - **或** 块，确保至少一个条件被验证通过时自动化就运行。
+3. 再次选择 **添加条件**，现在你可以：
+   - 选择一个目标，然后选择一个条件。
+     1. 在 **按目标** 下，选择你想要应用条件的实体、设备或服务。你可以通过以下方式找到可用的实体、设备或服务列表：
+        - 按家中区域，在 **家** 部分中。
+        - **实体**、**设备** 和 **服务**，在 **未分配** 部分中。
+        - 你之前创建的标签，在 **标签** 部分中。
+     2. 对于该目标，你可以在右侧看到可用的条件。在所需的条件上选择 **+**。
+   - 选择一个条件。
+     1. 选择 **按类型**，然后从左侧列表中选择条件类型。
+     2. 在列出的条件中，在你选择的那个上选择 **+**。
+   - 搜索条件或目标，然后选择一个条件。
+     1. 在搜索框中输入以下之一的名称：
+        - 一个目标：实体、设备或服务。
+        - 一组目标：区域或标签。
+        - 一个条件。
+     2. 在列出的结果中，在所需的条件上选择 **+**。
+4. 在右侧窗口中，根据所选条件的不同，你会看到不同的选项。要选择条件检查的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。
+   1. 执行以下操作之一：
+      - 选择一个实体、设备或服务，以检查特定的一个。
+      - 选择某个区域、楼层或带有特定标签的实体、设备或服务，以检查一组。
+   2. 你可以再次选择 **添加目标** 来添加另一个目标。
+5. 选择 **保存**。
 
-### Adding an action
+### 添加动作
 
-1. In the **Then do** section, select **Add action**.
-2. Under **Blocks**, you have many options that allow you, for example, to:
-   - Set up conditions for specific actions.
-   - Define the way a sequence of actions is performed.
-   - Wait for a trigger or a template to run a sequence of actions.
-3. Now you can do one of the following:
-   - Select a target and then an action.
-     1. Under **By target**, select the entity, device or service to which you want to apply the action to. You can find the available entities, devices or services listed by:
-        - Area of your home, in the **Home** section.
-        - **Entities**, **Devices** and **Services**, in the **Unassigned** section.
-        - Labels that you have previously created, in the **Labels** section.
-     2. For that target, you can see the available actions on the right side. Select **+** on the desired one.
-   - Select an action.
-     1. Select **By type**, and then select the action type from the list on the left.
-     2. From the listed actions, select **+** on the one you choose.
-   - Search for an action or target and then select an action.
-     1. Enter the name of one of the following in the search box:
-        - A target: an entity, a device or a service.
-        - A group of targets: an area or label.
-        - An action.
-     2. From the listed results, select **+** on the desired action.
-4. In the window on the right, you will have different options depending on the selected action. To select what the action controls, select **Add target**. To learn which entities are part of a target, refer to [Automation targets](/docs/automation/targets/).
-   1. Do one of the following:
-      - Select an entity, device or service to control a specific one.
-      - Select entities, devices or services in an area, floor or with a certain label to control a group of them.
-   2. You can add another target by selecting **Add target** again.
-5. Select **Save**.
+1. 在 **然后执行** 部分，选择 **添加动作**。
+2. 在 **块** 下，你有许多选项，例如可以：
+   - 为特定动作设置条件。
+   - 定义一系列动作的执行方式。
+   - 等待触发器或模板来运行一系列动作。
+3. 现在你可以执行以下操作之一：
+   - 选择一个目标，然后选择一个动作。
+     1. 在 **按目标** 下，选择你想要应用动作的实体、设备或服务。你可以通过以下方式找到可用的实体、设备或服务列表：
+        - 按家中区域，在 **家** 部分中。
+        - **实体**、**设备** 和 **服务**，在 **未分配** 部分中。
+        - 你之前创建的标签，在 **标签** 部分中。
+     2. 对于该目标，你可以在右侧看到可用的动作。在所需的动作上选择 **+**。
+   - 选择一个动作。
+     1. 选择 **按类型**，然后从左侧列表中选择动作类型。
+     2. 在列出的动作中，在你选择的那个上选择 **+**。
+   - 搜索动作或目标，然后选择一个动作。
+     1. 在搜索框中输入以下之一的名称：
+        - 一个目标：实体、设备或服务。
+        - 一组目标：区域或标签。
+        - 一个动作。
+     2. 在列出的结果中，在所需的动作上选择 **+**。
+4. 在右侧窗口中，根据所选动作的不同，你会看到不同的选项。要选择动作控制的对象，请选择 **添加目标**。要了解哪些实体属于某个目标，请参阅[自动化目标](/docs/automation/targets/)。
+   1. 执行以下操作之一：
+      - 选择一个实体、设备或服务，以控制特定的一个。
+      - 选择某个区域、楼层或带有特定标签的实体、设备或服务，以控制一组。
+   2. 你可以再次选择 **添加目标** 来添加另一个目标。
+5. 选择 **保存**。
 
-## Automations as entities
+## 作为实体的自动化
 
-Each automation is also an {% term entity %}, with an entity ID such as `automation.turn_on_porch_light`. Automation entities are listed with all other entities under {% my entities title="**Settings** > **Devices & services** > **Entities**" %}. Like other entities, you can show an automation entity on a dashboard, or use it in other automations and {% term scripts %}.
+每个自动化也是一个 {% term entity %}，其实体 ID 类似于 `automation.turn_on_porch_light`。自动化实体与其他所有实体一起列在 {% my entities title="**Settings** > **Devices & services** > **Entities**" %} 下。与其他实体一样，你可以在仪表盘上显示自动化实体，或在其他自动化和 {% term scripts %} 中使用它。
 
-### Automation states
+### 自动化状态
 
-The {% term state %} shows whether the automation is enabled. It doesn't show whether the automation is running right now. Each item shows the label you see in the Home Assistant interface, followed by the state as Home Assistant stores it. If you write {% term templates %} or edit automations in {% term YAML %}, use the stored state.
+{% term state %} 显示自动化是否已启用。它并不显示自动化当前是否正在运行。每个条目显示你在 Home Assistant 界面中看到的标签，后面是 Home Assistant 存储的状态。如果你编写 {% term templates %} 或在 {% term YAML %} 中编辑自动化，请使用存储的状态。
 
-- **On** (`on`): The automation is enabled. It reacts to its {% term triggers %}.
-- **Off** (`off`): The automation is disabled. It ignores its triggers.
-- **Unavailable** (`unavailable`): The configuration of the automation isn't valid, so Home Assistant can't set it up. For details, refer to [Automation is unavailable after an update](/docs/automation/troubleshooting/#automation-is-unavailable-after-an-update-automation-is-unavailable-or-failed-to-set-up).
+- **On**（`on`）：自动化已启用。它会响应其 {% term triggers %}。
+- **Off**（`off`）：自动化已禁用。它会忽略其触发器。
+- **Unavailable**（`unavailable`）：自动化的配置无效，因此 Home Assistant 无法设置它。详情请参阅[更新后自动化不可用](/docs/automation/troubleshooting/#automation-is-unavailable-after-an-update-automation-is-unavailable-or-failed-to-set-up)。
 
-When Home Assistant restarts, each automation keeps its on or off state, unless it has an [initial state](/docs/automation/yaml/#automation-initial-state) set in YAML.
+当 Home Assistant 重启时，每个自动化会保持其开启或关闭状态，除非它在 YAML 中设置了[初始状态](/docs/automation/yaml/#automation-initial-state)。
 
-### Automation attributes
+### 自动化属性
 
-The attributes tell you more about an automation, such as when it last ran, or whether it's running right now. You can use them to check an automation without opening it, or to make another automation depend on it.
+属性可以告诉你关于自动化的更多信息，例如它上次运行的时间，或者它当前是否正在运行。你可以使用它们来检查一个自动化而无需打开它，或者让另一个自动化依赖于它。
 
-You can see and use the attributes in different places:
+你可以在不同的地方查看和使用这些属性：
 
-- In the entities list or on a dashboard, select the automation entity, and then select **Menu** {% icon "mdi:dots-vertical" %} > **Details**.
-- In an automation or a script, select an attribute in the **Attribute** field of a **State** trigger or condition.
-- In templates, use `state_attr()`. For example, `state_attr('automation.turn_on_porch_light', 'last_triggered')`.
+- 在实体列表或仪表盘上，选择自动化实体，然后选择 **菜单** {% icon "mdi:dots-vertical" %} > **详情**。
+- 在自动化或脚本中，在 **状态** 触发器或条件的 **属性** 字段中选择一个属性。
+- 在模板中，使用 `state_attr()`。例如，`state_attr('automation.turn_on_porch_light', 'last_triggered')`。
 
-Automations have the following automation-specific attributes. **Max running automations** and **ID** are only present in some cases, as described in the list. If an automation is unavailable, **ID** is the only automation-specific attribute it can have.
+自动化具有以下自动化专属属性。**最大同时运行数** 和 **ID** 仅在某些情况下存在，如列表中所述。如果自动化不可用，**ID** 是它唯一可能拥有的自动化专属属性。
 
-- **Last triggered** (`last_triggered`): When the automation was last triggered after its {% term conditions %} were either met or skipped. If the conditions stopped the automation, or the run mode didn't allow another run, this time doesn't change.
-  - Use it to check when an automation was last triggered, or to keep another automation from reacting again too soon.
-- **Running automations** (`current`): How many runs of the automation there are right now. In **Queued** mode, this includes the runs that are waiting in the queue. Usually, this is `0`.
-  - Use it to wait until an automation has finished, or to skip something while it's still running.
-- **Run mode** (`mode`): What happens when a trigger reacts while the automation is still running: **Single**, **Restart**, **Queued**, or **Parallel**. For details, refer to [Automation modes](/docs/automation/modes/).
-- **Max running automations** (`max`): How many runs there can be at the same time, including runs that are waiting. Only automations in **Queued** or **Parallel** mode have this attribute.
-  - When **Running automations** reaches this number, the next time a trigger reacts, no new run is added. For details, refer to [I see an "Already running" warning in the logs](/docs/automation/troubleshooting/#i-see-an-already-running-warning-in-the-logs).
-- **ID** (`id`): The unique ID of the automation. It connects the entity to the configuration of the automation. Automations that you create in the editor always have one. Automations in YAML only have one if you set `id`.
+- **上次触发时间**（`last_triggered`）：自动化在其 {% term conditions %} 被满足或跳过之后，上次被触发的时间。如果条件阻止了自动化运行，或运行模式不允许再次运行，此时间不会改变。
+  - 用于检查自动化上次被触发的时间，或防止另一个自动化过快地再次响应。
+- **正在运行的自动化**（`current`）：当前有多少个自动化运行实例。在 **队列** 模式下，这包括在队列中等待的运行实例。通常，此值为 `0`。
+  - 用于等待自动化完成，或在它仍在运行时跳过某些操作。
+- **运行模式**（`mode`）：当自动化仍在运行时触发器响应会发生什么：**Single**、**Restart**、**Queued** 或 **Parallel**。详情请参阅[自动化模式](/docs/automation/modes/)。
+- **最大同时运行数**（`max`）：同时可以有多少个运行实例，包括正在等待的运行实例。只有处于 **Queued** 或 **Parallel** 模式的自动化才具有此属性。
+  - 当 **正在运行的自动化** 达到此数字时，下次触发器响应时不会添加新的运行实例。详情请参阅[我在日志中看到 "Already running" 警告](/docs/automation/troubleshooting/#i-see-an-already-running-warning-in-the-logs)。
+- **ID**（`id`）：自动化的唯一 ID。它将实体与自动化的配置关联起来。在编辑器中创建的自动化总是有一个 ID。YAML 中的自动化只有在你设置了 `id` 时才有。
 
-### Actions for automations
+### 自动化的动作
 
-To control an automation from another automation or a script, use these {% term actions %}:
+要从另一个自动化或脚本中控制一个自动化，请使用这些 {% term actions %}：
 
-- [Turn on automation](/actions/automation.turn_on/): Sets the state to **On**.
-- [Turn off automation](/actions/automation.turn_off/): Sets the state to **Off**. By default, it also stops the actions that are running.
-- [Toggle automation](/actions/automation.toggle/): Switches the state between **On** and **Off**.
-- [Trigger automation](/actions/automation.trigger/): Runs the actions right away, without waiting for a trigger. By default, it skips the conditions.
+- [打开自动化](/actions/automation.turn_on/)：将状态设置为 **On**。
+- [关闭自动化](/actions/automation.turn_off/)：将状态设置为 **Off**。默认情况下，它还会停止正在运行的动作。
+- [切换自动化](/actions/automation.toggle/)：在 **On** 和 **Off** 之间切换状态。
+- [触发自动化](/actions/automation.trigger/)：立即运行动作，而无需等待触发器。默认情况下，它会跳过条件。

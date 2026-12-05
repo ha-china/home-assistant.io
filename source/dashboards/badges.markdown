@@ -1,66 +1,66 @@
 ---
-title: "Badges"
-description: "Badges display entity states at the top of a dashboard view. Learn how to add, configure, and filter badges in Home Assistant."
+title: "徽章"
+description: "徽章在仪表盘视图顶部显示实体状态。了解如何在 Home Assistant 中添加、配置和筛选徽章。"
 related:
   - docs: /dashboards/
-    title: Introduction to dashboards
+    title: 仪表盘简介
   - docs: /dashboards/views/
-    title: Dashboard views
+    title: 仪表盘视图
   - docs: /dashboards/actions/
-    title: Badge actions
+    title: 徽章动作
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
-    title: Showing or hiding a badge conditionally
+    title: 有条件地显示或隐藏徽章
   - docs: /dashboards/heading/#heading-badges
-    title: Heading card badges
+    title: 标题卡片徽章
 ---
 
-Badges are small widgets that sit at the top of a dashboard view, above all the cards. They give you an at-a-glance overview of entity states. This is perfect for things like temperatures, open windows, or who is home.
+徽章是位于仪表盘视图顶部、所有卡片上方的小组件。它们让您一目了然地掌握实体状态。这非常适合显示温度、打开的窗户或谁在家等信息。
 
 <p class="img">
   <img src="/images/dashboards/badges.png" alt="Badges">
-  Badges at the top of a panel.
+  面板顶部的徽章。
 </p>
 
-## Adding a badge to your dashboard
+## 向仪表盘添加徽章
 
-1. Go to {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}.
-2. If you have multiple [views](/dashboards/views/), open the view to which you want to add a badge.
-3. In the top right of the screen, select the edit {% icon "mdi:edit" %} button.
-4. To add a badge, select the plus {% icon "mdi:plus" %} button.
+1. 前往 {% my lovelace_dashboards title="**Settings** > **Dashboards**" %}。
+2. 如果您有多个[视图](/dashboards/views/)，请打开要向其添加徽章的视图。
+3. 在屏幕右上角，选择编辑 {% icon "mdi:edit" %} 按钮。
+4. 要添加徽章，请选择加号 {% icon "mdi:plus" %} 按钮。
 
    ![Screenshot showing how to add a badge](/images/dashboards/badge_add.png)
 
-5. Select the entity for which you want to display a badge.
-6. Configure your badge.
-   - The available options depend on the entity.
-   - Add the states you want to see.
-   - If you want, add a **Name**.
+5. 选择要为其显示徽章的实体。
+6. 配置您的徽章。
+   - 可用的选项取决于实体。
+   - 添加您想要查看的状态。
+   - 如果需要，可以添加一个**名称**。
 
    ![Screenshot showing how to configure a badge](/images/dashboards/badge_configure.png)
-7. Under **Interactions**, you can define the tap behavior.
-8. If you want this badge to be visible only to specific users or under a certain condition, open the **Visibility** tab to [define those conditions](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally).
-   - The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
-9. Select **Save**.
+7. 在**交互**下，您可以定义点击行为。
+8. 如果您希望此徽章仅对特定用户可见或在特定条件下可见，请打开**可见性**选项卡以[定义这些条件](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
+   - [可用的条件](/dashboards/conditional/#conditions-options)与条件卡片所用的条件相同。
+9. 选择**保存**。
 
 <p class="img">
   <img src="/images/dashboards/adding_a_badge_to_a_dashboard.webp" alt="screencast showing how to add a badge to a dashboard">
-  Adding a badge to a dashboard.
+  向仪表盘添加徽章。
 </p>
 
-## Removing a badge
+## 移除徽章
 
-1. Go to the dashboard and follow steps 1–3 in [adding a badge](#adding-a-badge-to-your-dashboard).
-2. Hover over the badge to reveal the three dots {% icon "mdi:dots-vertical" %} menu.
+1. 前往仪表盘，并按照[添加徽章](#adding-a-badge-to-your-dashboard)中的步骤 1–3 操作。
+2. 将鼠标悬停在徽章上以显示三个点 {% icon "mdi:dots-vertical" %} 菜单。
     ![Screenshot showing edit buttons](/images/dashboards/edit_badge.png)
-3. Select the three dots {% icon "mdi:dots-vertical" %} menu and select **Delete**.
+3. 选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**删除**。
 
     ![Screenshot showing the three dots menu](/images/dashboards/edit_badge_menu.png)
 
-## Entity badge
+## 实体徽章
 
-The Entity badge allows you to display the state of an entity. This badge supports [actions](/dashboards/actions/).
+实体徽章允许您显示实体的状态。此徽章支持[动作](/dashboards/actions/)。
 
 ```yaml
 type: entity
@@ -74,74 +74,74 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Overwrites the entity icon.
+  description: 覆盖实体图标。
   type: string
 color:
   required: false
-  description: Set the color when the entity is active. By default, the color is based on `state`, `domain`, and `device_class` of your entity. It accepts [color token](/dashboards/tile/#available-colors) or hex color code.
+  description: 设置实体处于活动状态时的颜色。默认情况下，颜色基于实体的 `state`、`domain` 和 `device_class`。它接受[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 show_entity_picture:
   required: false
-  description: If your entity has a picture, it will replace the icon.
+  description: 如果您的实体有图片，它将替换图标。
   type: boolean
   default: false
 show_name:
   required: false
-  description: Show the name.
+  description: 显示名称。
   type: boolean
   default: "false"
 show_icon:
   required: false
-  description: Show the icon.
+  description: 显示图标。
   type: boolean
   default: "true"
 show_state:
   required: false
-  description: Show the state.
+  description: 显示状态。
   type: boolean
   default: "true"
 state_content:
   required: false
   description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
+    要显示的状态内容。可以是 `state`、`last_changed`、`last_updated` 或实体的任何属性。可以是包含单个项目的字符串，也可以是字符串项目列表。默认值取决于实体域。
   type: [string, list]
 time_format:
   required: false
   description: >
-    Controls how timestamps in `state_content` are formatted. Valid values are `relative`, `total`, `date`, `time`, and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+    控制 `state_content` 中时间戳的格式。有效值为 `relative`、`total`、`date`、`time` 和 `datetime`。也可以定义为包含 `type` 键和可选 `style` 键（`long` 或 `short`）的映射。
   type: [string, map]
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
+  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。默认情况下，它将显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 长按时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-## Alert badge
+## 警报徽章
 
-The alert badge is the badge version of the [alert card](/dashboards/alert/). It highlights an entity that needs attention, showing its name and state over a colored background that can pulse to draw the eye. By default, selecting the badge opens the {% term "more info dialog" %}. This badge supports [actions](/dashboards/actions/).
+警报徽章是[警报卡片](/dashboards/alert/)的徽章版本。它突出显示需要关注的实体，在可以脉动以吸引眼球的彩色背景上显示其名称和状态。默认情况下，选择该徽章会打开 {% term "more info dialog" %}。此徽章支持[动作](/dashboards/actions/)。
 
-Like the card, it supports alarm control panel, binary sensor, cover, and lock entities, and only shows its color and pulse while the entity is in an [alert state](/dashboards/alert/). The rest of the time, it uses the clear color, if you set one. To hide the badge when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
+与卡片一样，它支持警报控制面板、二进制传感器、卷帘和锁实体，并且仅在实体处于[警报状态](/dashboards/alert/)时才显示其颜色和脉动效果。其余时间，它会使用您设置的无警报颜色（如果已设置）。要在没有需要关注的事项时隐藏徽章，请为实体的状态添加[可见性条件](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
 
 <p class="img">
   <img src="/images/dashboards/alert_badge.png" alt="Screenshot of alert badges">
-  Alert badges with red, orange, amber, and no color.
+  红色、橙色、琥珀色和无颜色的警报徽章。
 </p>
 
 ```yaml
@@ -157,65 +157,65 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of an alarm control panel, binary sensor, cover, or lock.
+  description: 警报控制面板、二进制传感器、卷帘或锁的实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Overwrites the entity icon.
+  description: 覆盖实体图标。
   type: string
 alert_color:
   required: false
-  description: The color of the icon and background while the entity is in an alert state. Accepts `state`, a [color token](/dashboards/tile/#available-colors), or hex color code. Set to `none` for no color.
+  description: 实体处于警报状态时图标和背景的颜色。接受 `state`、[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。设置为 `none` 表示无颜色。
   type: string
   default: state
 clear_color:
   required: false
-  description: The color of the icon and background when the entity isn't in an alert state. Accepts the same values as `alert_color`.
+  description: 实体不处于警报状态时图标和背景的颜色。接受与 `alert_color` 相同的值。
   type: string
   default: none
 pulse:
   required: false
-  description: Animates the colored background while the entity is in an alert state. When reduced motion is turned on in your system settings, the background stays tinted instead.
+  description: 当实体处于警报状态时，为彩色背景添加动画。当系统设置中开启了减弱动态效果时，背景将保持着色而不是脉动。
   type: boolean
   default: false
 show_name:
   required: false
-  description: Show the name.
+  description: 显示名称。
   type: boolean
   default: "true"
 show_icon:
   required: false
-  description: Show the icon.
+  description: 显示图标。
   type: boolean
   default: "true"
 show_state:
   required: false
-  description: Show the state.
+  description: 显示状态。
   type: boolean
   default: "true"
 tap_action:
   required: false
-  description: Action taken on badge tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
+  description: 点击徽章时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。默认情况下，它将显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 长按时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-## Shortcut badge
+## 快捷方式徽章
 
-The shortcut badge gives you a quick way to trigger an action from your dashboard. You can use it to navigate to another page, open a URL, launch the voice assistant, or perform an action.
+快捷方式徽章为您提供了一种从仪表盘快速触发动作的方法。您可以使用它导航到另一个页面、打开 URL、启动语音助手或执行动作。
 
-The label, icon, and color are automatically resolved from the action you configure. For example, if you navigate to a dashboard view, the shortcut picks up the view's title and icon. You can override any of these values if you want something different.
+标签、图标和颜色会根据您配置的动作自动解析。例如，如果您导航到某个仪表盘视图，快捷方式会自动获取该视图的标题和图标。如果您想要不同的内容，可以覆盖这些值中的任何一个。
 
 ```yaml
 type: shortcut
@@ -231,34 +231,34 @@ type:
   type: string
 text:
   required: false
-  description: The text displayed on the badge. If not set, the text is resolved automatically from the configured `tap_action`.
+  description: 徽章上显示的文本。如果未设置，文本将根据配置的 `tap_action` 自动解析。
   type: string
 icon:
   required: false
-  description: The icon displayed on the badge. If not set, the icon is resolved automatically from the configured `tap_action`.
+  description: 徽章上显示的图标。如果未设置，图标将根据配置的 `tap_action` 自动解析。
   type: string
 color:
   required: false
-  description: The color of the icon and background accent. Accepts a [color token](/dashboards/tile/#available-colors) or hex color code.
+  description: 图标和背景强调色。接受[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: primary
 tap_action:
   required: true
-  description: The action taken on badge tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
+  description: 点击徽章时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: The action taken on badge tap-and-hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
+  description: 长按徽章时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: The action taken on badge double tap. For more information, see the [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击徽章时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Open an external URL with a custom label and icon:
+使用自定义标签和图标打开外部 URL：
 
 ```yaml
 type: shortcut
@@ -269,7 +269,7 @@ tap_action:
   url_path: "https://www.home-assistant.io"
 ```
 
-Launch the voice assistant:
+启动语音助手：
 
 ```yaml
 type: shortcut
@@ -277,7 +277,7 @@ tap_action:
   action: assist
 ```
 
-Perform an action with a custom color:
+使用自定义颜色执行动作：
 
 ```yaml
 type: shortcut
@@ -288,9 +288,9 @@ tap_action:
   perform_action: script.good_night
 ```
 
-## Entity filter badge
+## 实体筛选徽章
 
-This badge allows you to define a list of entities that you want to track only when in a certain state. It's great for showing lights that you forgot to turn off, or for displaying a list of people only when they're at home.
+此徽章允许您定义一个实体列表，仅在它们处于特定状态时进行跟踪。它非常适合显示您忘记关闭的灯，或仅在人们在家时显示他们。
 
 {% configuration filter_badge %}
 type:
@@ -299,66 +299,66 @@ type:
   type: string
 entities:
   required: true
-  description: A list of entity IDs or `entity` objects, see below.
+  description: 实体 ID 或 `entity` 对象的列表，见下文。
   type: list
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).*
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。*
   type: list
 state_filter:
   required: false
-  description: (legacy) List of strings representing states or filters to check. See [available legacy filters](#legacy-state-filters).*
+  description: （旧版）表示状态或要检查的筛选器的字符串列表。请参阅[可用的旧版筛选器](#legacy-state-filters)。*
   type: list
 {% endconfiguration %}
 
-*one is required (`conditions` or `state_filter`)
+*必须提供其中一个（`conditions` 或 `state_filter`）
 
-### Options for entities
+### 实体的选项
 
-If you define entities as objects instead of strings (by adding `entity:` before entity ID), you can add more customization and configurations:
+如果您将实体定义为对象而不是字符串（通过在实体 ID 前添加 `entity:`），则可以添加更多自定义和配置：
 
 {% configuration entities %}
 type:
   required: false
-  description: "Sets a custom badge type: `custom:my-custom-badge`"
+  description: "设置自定义徽章类型：`custom:my-custom-badge`"
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Overwrites icon or entity picture. You can use any icon from [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/). Prefix the icon name with `mdi:`, for example `mdi:home`.
+  description: 覆盖图标或实体图片。您可以使用 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中的任何图标。在图标名称前加上 `mdi:` 前缀，例如 `mdi:home`。
   type: string
 image:
   required: false
-  description: URL of an image to display instead of the icon.
+  description: 用于替代图标显示的图片 URL。
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).*
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。*
   type: list
 state_filter:
   required: false
-  description: (legacy) List of strings representing states or filters to check. See [available legacy filters](#legacy-state-filters).*
+  description: （旧版）表示状态或要检查的筛选器的字符串列表。请参阅[可用的旧版筛选器](#legacy-state-filters)。*
   type: list
 {% endconfiguration %}
 
-*only one filter will be applied: `conditions` or `state_filter` if `conditions` is not present
+*仅应用一个筛选器：如果不存在 `conditions`，则为 `conditions` 或 `state_filter`
 
-You may also add any additional configuration options to an entity which are supported by the chosen badge type (`Entity` badge type if no type is chosen).
+您还可以向实体添加所选徽章类型支持的任何其他配置选项（如果未选择类型，则为 `Entity` 徽章类型）。
 
-## Conditions options
+## 条件选项
 
-You can specify multiple `conditions`, in which case the entity will be displayed if it matches all conditions.
+您可以指定多个 `conditions`，在这种情况下，实体只有在匹配所有条件时才会显示。
 
-### State
+### 状态
 
-Tests if an entity has a specified state.
+测试实体是否具有指定的状态。
 
 ```yaml
 type: entity-filter
@@ -398,19 +398,19 @@ condition:
   type: string
 state:
   required: false
-  description: Entity state or ID to be equal to this value. Can contain an array of states.*
+  description: 等于此值的实体状态或 ID。可以包含状态数组。*
   type: [list, string]
 state_not:
   required: false
-  description: Entity state or ID to not be equal to this value. Can contain an array of states.*
+  description: 不等于此值的实体状态或 ID。可以包含状态数组。*
   type: [list, string]
 {% endconfiguration %}
 
-*one is required (`state` or `state_not`)
+*必须提供其中一个（`state` 或 `state_not`）
 
-### Numeric state
+### 数值状态
 
-Tests if an entity state matches the thresholds.
+测试实体状态是否匹配阈值。
 
 ```yaml
 type: entity-filter
@@ -431,19 +431,19 @@ condition:
   type: string
 above:
   required: false
-  description: Entity state or ID to be above this value.*
+  description: 高于此值的实体状态或 ID。*
   type: string
 below:
   required: false
-  description: Entity state or ID to be below this value.*
+  description: 低于此值的实体状态或 ID。*
   type: string
 {% endconfiguration %}
 
-*at least one is required (`above` or `below`), both are also possible for values between.
+*至少需要提供其中一个（`above` 或 `below`），也可以同时提供两者以表示介于两者之间的值。
 
-### Screen
+### 屏幕
 
-Specify the visibility of the entity per screen size. Some screen size presets are available in the UI, but you can use any CSS media query you want in YAML.
+按屏幕尺寸指定实体的可见性。UI 中提供了一些屏幕尺寸预设，但在 YAML 中您可以使用任何想要的 CSS 媒体查询。
 
 ```yaml
 type: entity-filter
@@ -463,13 +463,13 @@ condition:
   type: string
 media_query:
   required: true
-  description: Media query to check which screen size are allowed to display the entity.
+  description: 用于检查允许显示实体的屏幕尺寸的媒体查询。
   type: string
 {% endconfiguration %}
 
-### User
+### 用户
 
-Specify the visibility of the entity per user.
+按用户指定实体的可见性。
 
 ```yaml
 type: entity-filter
@@ -490,13 +490,13 @@ condition:
   type: string
 users:
   required: true
-  description: User ID that can see the entity (unique hex value found on the Users configuration page).
+  description: 可以看到该实体的用户 ID（在用户配置页面找到的唯一十六进制值）。
   type: list
 {% endconfiguration %}
 
-### And
+### 与
 
-Specify that both conditions must be met.
+指定必须同时满足两个条件。
 
 ```yaml
 type: entity-filter
@@ -521,13 +521,13 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}
 
-### Or
+### 或
 
-Specify that at least one of the conditions must be met.
+指定至少满足其中一个条件。
 
 ```yaml
 type: entity-filter
@@ -552,15 +552,15 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}
 
-## Legacy state filters
+## 旧版状态筛选器
 
-### String filter
+### 字符串筛选器
 
-Show only active switches or lights in the house.
+仅显示家中处于活动状态的开关或灯。
 
 ```yaml
 type: entity-filter
@@ -573,32 +573,32 @@ state_filter:
   - "on"
 ```
 
-You can also specify multiple `state_filter` conditions, in which case the entity will be displayed if it matches any condition.
+您还可以指定多个 `state_filter` 条件，在这种情况下，实体只要匹配任一条件就会显示。
 
-If you define `state_filter` as objects instead of strings, you can add more customization to your filter, as described below.
+如果您将 `state_filter` 定义为对象而不是字符串，则可以为筛选器添加更多自定义，如下所述。
 
-### Operator filter
+### 运算符筛选器
 
-Tests if an entity state corresponds to the applied `operator`.
+测试实体状态是否与所应用的 `operator` 相符。
 
 {% configuration condition_operator %}
 value:
   required: true
-  description: String representing the state.
+  description: 表示状态的字符串。
   type: string
 operator:
   required: true
-  description: Operator to use in the comparison. Can be `==`, `<=`, `<`, `>=`, `>`, `!=`, `in`, `not in`, or `regex`.
+  description: 比较中使用的运算符。可以是 `==`、`<=`、`<`、`>=`、`>`、`!=`、`in`、`not in` 或 `regex`。
   type: string
 attribute:
   required: false
-  description: Attribute of the entity to use instead of the state.
+  description: 用于替代状态的实体属性。
   type: string
 {% endconfiguration %}
 
-#### Examples
+#### 示例
 
-Displays everyone who is at home or at work.
+显示所有在家或在工作的人。
 
 ```yaml
 type: entity-filter
@@ -613,7 +613,7 @@ state_filter:
     value: work
 ```
 
-You can also specify a filter for a single entity.
+您还可以为单个实体指定筛选器。
 
 ```yaml
 type: entity-filter
@@ -631,7 +631,7 @@ entities:
         attribute: humidity
 ```
 
-You can also use a regex filter against entity attributes. The example below looks for expressions that are 1 digit in length and where the number is between 0–7. This shows holidays occurring today or within the next 7 days as entities in the Entity filter badge.
+您还可以对实体属性使用正则表达式筛选器。下面的示例查找长度为 1 位数字且数值在 0–7 之间的表达式。这将在实体筛选徽章中显示今天或未来 7 天内发生的节假日作为实体。
 
 ```yaml
 type: entity-filter

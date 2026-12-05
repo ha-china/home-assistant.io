@@ -1,125 +1,125 @@
 ---
-title: "Set up a fully local voice assistant"
-description: "Run Assist completely on your own hardware: do speech recognition, intent processing, and text-to-speech locally, with no cloud involved."
+title: "设置完全本地的语音助手"
+description: "在您自己的硬件上完全运行 Assist：本地进行语音识别、意图处理和文本转语音，不涉及任何云端。"
 related:
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 的最佳实践
   - docs: /voice_control/expanding_assist/
-    title: Expanding Assist
+    title: 扩展 Assist
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 将实体暴露给语音助手
   - url: https://support.nabucasa.com/hc/categories/24451727188125
-    title: Voice Preview Edition - Documentation
+    title: Voice Preview Edition - 文档
 ---
 
-Assist can run entirely on your own hardware. Your spoken commands never leave your home: a microphone hears you, a local speech-to-text engine turns your voice into text, Home Assistant figures out what you want, and a local text-to-speech engine speaks the answer back. This guide walks you through setting that up.
+Assist 可以完全在您自己的硬件上运行。您的语音指令永远不会离开您的家：麦克风听到您说话，本地语音转文本引擎将您的语音转换为文本，Home Assistant 判断您想要什么，然后本地文本转语音引擎将答案说出来。本指南将引导您完成这些设置。
 
-If you would rather not run all of that yourself, the simplest path is to use the speech-to-text and text-to-speech voices included with [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/). Both options work well, and you can switch between them later.
+如果您不想自己运行所有这些组件，最简单的方法是使用 [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 中自带的语音转文本和文本转语音语音。这两种方案都运行良好，您以后可以在它们之间切换。
 
-## Prerequisites
+## 前提条件
 
-For Assist to be able to talk to your Home Assistant setup your setup needs to be able to listen, understand and then talk back.
+要让 Assist 能够与您的 Home Assistant 设置对话，您的设置需要能够聆听、理解并作出回应。
 
-In Home Assistant, the Assist pipelines are made up of various components that together form a voice assistant. For each component, you can choose from different options.
+在 Home Assistant 中，Assist 流水线由多个组件组成，它们共同构成一个语音助手。对于每个组件，您可以从不同的选项中进行选择。
 
-- For listening and talking back, it needs your phone with the Home Assistant app, or a voice activated device.
-- For understanding, it needs to have a speech-to-text and text-to-speech software integrated.
-- For running all together, it needs to have the Home Assistant Operating System running.
+- 要聆听和回应，需要您的手机安装 Home Assistant 应用，或者一个语音激活设备。
+- 要理解，需要集成语音转文本和文本转语音软件。
+- 要运行所有这些，需要运行 Home Assistant Operating System。
 
-## Some options for speech-to-text and text-to-speech
+## 语音转文本和文本转语音的一些选项
 
-There are speech-to-text and text-to-speech options that run entirely local. No data is sent to external servers for processing.
+有一些可以完全本地运行的语音转文本和文本转语音选项。不会向外部服务器发送任何数据进行处理。
 
-### Speech-to-text engines
+### 语音转文本引擎
 
-There are currently two options to run speech-to-text locally: **Speech-to-Phrase** and **Whisper**.
+目前有两种在本地运行语音转文本的选项：**Speech-to-Phrase** 和 **Whisper**。
 
 #### Speech-to-Phrase
 
-[Speech-to-Phrase](https://github.com/OHF-voice/speech-to-phrase) is a close-ended speech model.
+[Speech-to-Phrase](https://github.com/OHF-voice/speech-to-phrase) 是一个封闭式语音模型。
 
-- It transcribes what it knows.
-- Extremely fast transcription even on a Home Assistant Green or Raspberry Pi 4 (under one second).
-- Only supports a subset of Assist’s voice commands.
-   - More open-ended items such as shopping lists, naming a timer, and broadcasts are *not* usable out of the box.
-- Speech-to-Phrase supports [various languages](https://github.com/OHF-voice/speech-to-phrase?tab=readme-ov-file#supported-languages).
-- These qualities make it a great option for Home control!
+- 它只转录它所知道的内容。
+- 即使在 Home Assistant Green 或 Raspberry Pi 4 上，转录速度也极快（不到一秒）。
+- 仅支持 Assist 语音指令的一个子集。
+   - 更开放的项目（如购物清单、为计时器命名和广播）*无法*开箱即用。
+- Speech-to-Phrase 支持[多种语言](https://github.com/OHF-voice/speech-to-phrase?tab=readme-ov-file#supported-languages)。
+- 这些特性使它成为家庭控制的绝佳选择！
 
 #### Whisper
 
-[Whisper](https://github.com/openai/whisper) is an open-ended speech model.
+[Whisper](https://github.com/openai/whisper) 是一个开放式语音模型。
 
-- It will try to transcribe everything.
-- The cost is slower processing speed:
-    - On a Raspberry Pi 4, it takes around 8 seconds to process incoming voice commands.
-    - On an Intel NUC, it is done in under a second.
-- Supports [various languages](https://github.com/openai/whisper#available-models-and-languages).
-- Whisper is only a great option in the following case:
-    1. You have powerful hardware at home.
-    2. You plan to extend your voice set-up beyond simple home control. For example, by pairing your assistant with an LLM-based agent.
+- 它会尝试转录所有内容。
+- 代价是处理速度较慢：
+    - 在 Raspberry Pi 4 上，处理传入的语音指令大约需要 8 秒。
+    - 在 Intel NUC 上，不到一秒即可完成。
+- 支持[多种语言](https://github.com/openai/whisper#available-models-and-languages)。
+- Whisper 仅在以下情况下才是绝佳选择：
+    1. 您家中拥有强大的硬件。
+    2. 您计划将语音设置扩展到简单的家庭控制之外。例如，将您的助手与基于 LLM 的代理配对。
 
-### Text-to-speech engine
+### 文本转语音引擎
 
-For text-to-speech, we have developed [Piper](https://github.com/OHF-Voice/piper1-gpl). Piper is a fast, local neural text-to-speech system that sounds great and is optimized for the Raspberry Pi 4. It supports [many languages](https://rhasspy.github.io/piper-samples/). On a Raspberry Pi, using medium quality models, it can generate 1.6s of voice in a second.
+对于文本转语音，我们开发了 [Piper](https://github.com/OHF-Voice/piper1-gpl)。Piper 是一个快速的本地神经文本转语音系统，音质出色，并针对 Raspberry Pi 4 进行了优化。它支持[多种语言](https://rhasspy.github.io/piper-samples/)。在 Raspberry Pi 上使用中等质量模型时，它可以在一秒内生成 1.6 秒的语音。
 
-Please be sure to check how either option will work in your language, since quality can change quite a bit.
+请务必检查所选选项在您的语言中的表现，因为质量可能差异很大。
 
-## Installing a local Assist pipeline
+## 安装本地 Assist 流水线
 
-For the quickest way to get your local Assist pipeline started, follow these steps:
+要以最快的方式启动您的本地 Assist 流水线，请按照以下步骤操作：
 
-1. Install the apps to convert text into speech and vice versa.
-   - Install the speech-to-text app of your choice, either {% my supervisor_addon addon="core_speech-to-phrase" title="**Speech-to-Phrase**" %} or {% my supervisor_addon addon="core_whisper" title="**Whisper**" %}.
-   - Install {% my supervisor_addon addon="core_piper" title="**Piper**" %} for text-to-speech.
-   - Start the apps.
-   - Once the apps are started, head over to the integrations under {% my integrations title="**Settings** > **Devices & services**" %}.
-     - You should now see both services being discovered by the [Wyoming integration](/integrations/wyoming/).
-       ![Whisper and Piper integrations](/images/assist/piper-whisper-install-new-02.png)
-   - For each integration, select **Add**.
-   - You now have integrated a local speech-to-text engine of your choice (either {% my supervisor_addon addon="core_speech-to-phrase" title="**Speech-to-Phrase**" %} or {% my supervisor_addon addon="core_whisper" title="**Whisper**" %}) and a text-to-speech engine ({% my supervisor_addon addon="core_piper" title="**Piper**" %}).
+1. 安装用于将文本转换为语音以及反向转换的应用。
+   - 安装您选择的语音转文本应用，可以是 {% my supervisor_addon addon="core_speech-to-phrase" title="**Speech-to-Phrase**" %} 或 {% my supervisor_addon addon="core_whisper" title="**Whisper**" %}。
+   - 安装用于文本转语音的 {% my supervisor_addon addon="core_piper" title="**Piper**" %}。
+   - 启动这些应用。
+   - 应用启动后，前往 {% my integrations title="**设置** > **设备与服务**" %} 下的集成页面。
+     - 您现在应该会看到 [Wyoming 集成](/integrations/wyoming/)已发现这两个服务。
+       ![Whisper 和 Piper 集成](/images/assist/piper-whisper-install-new-02.png)
+   - 对于每个集成，选择 **添加**。
+   - 现在，您已经集成了所选的本地语音转文本引擎（{% my supervisor_addon addon="core_speech-to-phrase" title="**Speech-to-Phrase**" %} 或 {% my supervisor_addon addon="core_whisper" title="**Whisper**" %}）以及文本转语音引擎（{% my supervisor_addon addon="core_piper" title="**Piper**" %}）。
 
-2. Setup your assistant.
+2. 设置您的助手。
 
-   - Go to {% my voice_assistants title="**Settings** > **Voice assistants**" %} and select **Add assistant**.
-     ![Enter a name for your voice assistant](/images/assist/piper-whisper-install-05.png)
+   - 前往 {% my voice_assistants title="**设置** > **语音助手**" %} 并选择 **添加助手**。
+     ![为您的语音助手输入名称](/images/assist/piper-whisper-install-05.png)
 
-     - Troubleshooting: If you do not see any assistants here, you are not using the default configuration. In this case, you need to add the following to your {% term "configuration.yaml" %} file:
+     - 故障排除：如果您在这里没有看到任何助手，说明您没有使用默认配置。在这种情况下，您需要在 {% term "configuration.yaml" %} 文件中添加以下内容：
 
        ```yaml
        # Example configuration.yaml entry
        assist_pipeline:
        ```
 
-   - Enter a name. You can pick any name that is meaningful to you.
-   - Select the language that you want to speak.
-   - Under **Conversation agent**, select **Home Assistant**.
-   - Under **Speech-to-text**, select the speech-to-text engine you choose in the previous step (either **Whisper** or **Speech-to-Phrase**). Select the language.
-   - Under **Text-to-speech**, select **Piper**. Select the language.
-     - Depending on your language, you may be able to select different language variants.
+   - 输入名称。您可以选择任何对您有意义的名称。
+   - 选择您想要使用的语言。
+   - 在 **对话代理** 下，选择 **Home Assistant**。
+   - 在 **语音转文本** 下，选择您在上一步中选择的语音转文本引擎（**Whisper** 或 **Speech-to-Phrase**）。选择语言。
+   - 在 **文本转语音** 下，选择 **Piper**。选择语言。
+     - 根据您的语言，您可能可以选择不同的语言变体。
 
-3. That's it. You ensured your voice commands can be processed locally on your device.
-4. If you haven't done so yet, [expose your entities to Assist](/voice_control/voice_remote_expose_devices/#exposing-entities-to-a-voice-assistant).
-   - Otherwise, you won't be able to control them by voice.
+3. 就这样。您已确保您的语音指令可以在您的设备上本地处理。
+4. 如果您还没有这样做，请[将您的实体暴露给 Assist](/voice_control/voice_remote_expose_devices/#exposing-entities-to-a-voice-assistant)。
+   - 否则，您将无法通过语音控制它们。
 
-## Fine-tuning Whisper and Piper for your setup
+## 为您的设置微调 Whisper 和 Piper
 
-You would like to tweak the configuration for better performance or accuracy?
-View some of the options in the video below. Explained by Mike Hansen, creator of Rhasspy, Piper, and Wyoming.
+您想调整配置以获得更好的性能或准确性吗？
+请观看下方视频中的一些选项说明。由 Rhasspy、Piper 和 Wyoming 的创建者 Mike Hansen 讲解。
 
 <lite-youtube videoid="Tk-pnm7FY7c" videoStartAt="1589" videotitle="Configure your local Assist pipeline for your setup"></lite-youtube>
 
-The options are also documented in the app itself. Go to the {% my supervisor_addon addon="core_whisper" title="**Whisper**" %} or the {% my supervisor_addon addon="core_piper" title="**Piper**" %} app and open the **Documentation** page.
+这些选项也在应用本身中有文档说明。前往 {% my supervisor_addon addon="core_whisper" title="**Whisper**" %} 或 {% my supervisor_addon addon="core_piper" title="**Piper**" %} 应用并打开 **文档** 页面。
 
-Also be sure to check the specific tutorial for [using Piper in Automations](/voice_control/using_tts_in_automation/)
+另外，请务必查看[在自动化中使用 Piper](/voice_control/using_tts_in_automation/) 的具体教程。
 
-## Learning more about Speech-to-Phrase
+## 了解更多关于 Speech-to-Phrase 的信息
 
-You can check out [Voice Chapter 9](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/) to learn more about why we introduced Speech-to-Phrase, and why it's a great option for home control.
+您可以查看 [Voice Chapter 9](/blog/2025/02/13/voice-chapter-9-speech-to-phrase/)，了解我们为什么推出 Speech-to-Phrase，以及为什么它是家庭控制的绝佳选择。
 
 <lite-youtube videoid="k6VvzDSI8RU" videotitle="Voice Chapter 9"></lite-youtube>
 
-## Next steps
+## 后续步骤
 
-- To get the best out of the voice interaction, check the [best practices](/voice_control/best_practices/).
-- Once Assist is configured, you can start using it.
-  - Talk to Assist via a connected device, such as [Android](/voice_control/android/), [iOS](/voice_control/apple/), or [Voice Preview edition](https://support.nabucasa.com/hc/en-us/categories/24451727188125-Home-Assistant-Voice-Preview-Edition)).
+- 要获得最佳的语音交互体验，请查看[最佳实践](/voice_control/best_practices/)。
+- 配置好 Assist 后，您就可以开始使用了。
+  - 通过已连接的设备与 Assist 对话，例如 [Android](/voice_control/android/)、[iOS](/voice_control/apple/) 或 [Voice Preview edition](https://support.nabucasa.com/hc/en-us/categories/24451727188125-Home-Assistant-Voice-Preview-Edition))。

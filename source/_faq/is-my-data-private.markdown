@@ -1,19 +1,19 @@
 ---
-title: "Is my smart home data private with Home Assistant?"
-description: "Yes. Home Assistant runs on your own hardware, stores your data locally, and talks to your devices over your local network whenever possible."
+title: "使用 Home Assistant，我的智能家居数据是私密的吗？"
+description: "是的。Home Assistant 运行在你自己的硬件上，将数据存储在本地，并尽可能通过本地网络与你的设备通信。"
 ha_category: About Home Assistant
 ---
 
-Yes. Privacy is one of the founding principles of Home Assistant.
+是的。隐私是 Home Assistant 的创立原则之一。
 
-Home Assistant runs on your own hardware in your home, and your data is stored locally. There is no Home Assistant account in the cloud and no third party gets access to your devices or your data.
+Home Assistant 运行在你家中的自有硬件上，你的数据存储在本地。没有云端 Home Assistant 账户，也没有任何第三方能够访问你的设备或数据。
 
-Whenever a {% term device %} supports it, Home Assistant talks to it directly over your local network instead of going through a vendor's cloud. Local protocols like [Zigbee](/integrations/zha/), [Z-Wave](/integrations/zwave_js/), [Matter](/integrations/matter/), [Thread](/integrations/thread/), and [ESPHome](/integrations/esphome/) do not need any internet connection at all.
+只要{% term device %}支持，Home Assistant 就会通过你的本地网络直接与它通信，而不是经由厂商的云端。像 [Zigbee](/integrations/zha/)、[Z-Wave](/integrations/zwave_js/)、[Matter](/integrations/matter/)、[Thread](/integrations/thread/) 和 [ESPHome](/integrations/esphome/) 这样的本地协议完全不需要互联网连接。
 
-Optional services such as [Home Assistant Link](https://www.nabucasa.com) only do what you specifically enable, like remote access or connecting Home Assistant to Apple Home, Google Home, and Amazon Alexa.
+可选服务（例如 [Home Assistant Link](https://www.nabucasa.com)）只执行你明确启用的功能，例如远程访问，或将 Home Assistant 连接到 Apple Home、Google Home 和 Amazon Alexa。
 
-Learn more:
+了解更多：
 
-- [Privacy policy](/privacy/)
+- [隐私政策](/privacy/)
 - [Home Assistant Link](https://www.nabucasa.com)
-- [Browse all integrations](/integrations/)
+- [浏览所有集成](/integrations/)

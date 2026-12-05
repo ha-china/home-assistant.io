@@ -1,17 +1,17 @@
 ---
-title: "Operating System error: Bad message"
-description: "More information on what to do when OS errors mark the installation as unhealthy."
+title: "操作系统错误：Bad message"
+description: "有关当操作系统错误将安装标记为不健康（unhealthy）时该如何处理的更多信息。"
 ---
 
-## The issue
+## 问题
 
-The Supervisor received Operating System errors during file operation (Python OSError exceptions). The error number reported was 74, "Bad message", which is typically raised on file system corruption. File system corruption can happen due to a power outage or when the system otherwise did not get shut down properly. 
+Supervisor 在文件操作期间收到了操作系统错误（Python OSError 异常）。报告的错误编号为 74，即 "Bad message"，这通常是在文件系统损坏时引发的。文件系统损坏可能由断电或系统未能正常关机导致。
 
-## The solution
+## 解决方案
 
-Typically, Home Assistant recovers from file system corruption. If you see this error for the first time, ignore it. In case the problem gets worse, make sure to create a full backup, download it, or store it on a different system.
+通常情况下，Home Assistant 能够从文件系统损坏中恢复。如果您是第一次看到此错误，请忽略它。如果问题恶化，请务必创建完整备份，并将其下载或存储到其他系统上。
 
-If this issue reappears even after a system restart, your system configuration or hardware might be at fault. Consider a clean reinstallation of your Operating System. If you are using an external USB drive, consider replacing the USB adapter or the SSD. If you are confident that the hardware is not at fault and you are using a Raspberry Pi, it might be related to incompatibility with certain UAS drives. For more background information, read this [Raspberry Pi forum post][rpi-forum-uas]. The Home Assistant OS maintains a list of devices where UAS are disabled in order to work around the problem (check config.txt on the first partition of your installation). If the USB PID/VID of your device is missing, consider [opening an issue][haos-issue] in the Home Assistant OS project.
+如果系统重启后此问题仍然出现，则可能是您的系统配置或硬件存在问题。请考虑重新干净地安装操作系统。如果您使用的是外置 USB 驱动器，请考虑更换 USB 适配器或 SSD。如果您确信硬件没有问题，并且您使用的是 Raspberry Pi，则可能与某些 UAS 驱动器不兼容有关。欲了解更多背景信息，请阅读这篇 [Raspberry Pi 论坛帖子][rpi-forum-uas]。Home Assistant OS 维护了一份禁用 UAS 以规避此问题的设备列表（请查看安装第一个分区上的 config.txt）。如果您设备的 USB PID/VID 不在列表中，请考虑在 Home Assistant OS 项目中[提交一个 issue][haos-issue]。
 
 [rpi-forum-uas]: https://forums.raspberrypi.com/viewtopic.php?t=245931
 [haos-issue]: https://github.com/home-assistant/operating-system/issues/new/choose

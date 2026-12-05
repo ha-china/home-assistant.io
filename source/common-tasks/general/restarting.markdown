@@ -1,150 +1,150 @@
 ---
-title: "Reloading, restarting, rebooting, and shutting down"
-description: "How to reload the YAML configuration, restart Home Assistant, restart in safe mode, reboot, or shut down the system, and when to use each option."
+title: "重新加载、重启、重新启动和关闭"
+description: "如何重新加载 YAML 配置、重启 Home Assistant、以安全模式重启、重新启动或关闭系统，以及何时使用每种选项。"
 related:
   - docs: /docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode
-    title: Restarting Home Assistant in safe mode
+    title: 以安全模式重启 Home Assistant
   - docs: /common-tasks/os/#configuration-check
-    title: Configuration check
+    title: 配置检查
 ---
 
-You can reload, restart, reboot, or shut down Home Assistant from the UI, from an automation or a script, or from the command line.
+您可以从用户界面、自动化或脚本，或命令行来重新加载、重启、重新启动或关闭 Home Assistant。
 
-## Which option to use
+## 使用哪种选项
 
-The options differ in what they affect, and in how long Home Assistant is unavailable:
+这些选项的影响范围不同，Home Assistant 不可用的时间长短也不同：
 
-- [Quick reload](#reloading-the-yaml-configuration): Loads changes in your YAML files without a restart. Home Assistant stays available.
-- [Restart](#restarting-home-assistant): Stops Home Assistant and starts it again. Use it when a change needs a restart.
-- [Restart in safe mode](#restarting-home-assistant-in-safe-mode): Restarts without custom integrations and community frontend modules. Use it to find the cause of a problem.
-- [Reboot](#rebooting-the-system): Restarts the entire system, including all apps. Only on {% term "Home Assistant Operating System" %}.
-- [Shut down](#shutting-down-the-system): Turns off the entire system, including all apps. Only on {% term "Home Assistant Operating System" %}.
+- [快速重新加载](#reloading-the-yaml-configuration)：无需重启即可加载 YAML 文件中的更改。Home Assistant 保持可用。
+- [重启](#restarting-home-assistant)：停止 Home Assistant 并再次启动。当更改需要重启时使用。
+- [以安全模式重启](#restarting-home-assistant-in-safe-mode)：在不加载自定义集成和社区前端模块的情况下重启。用于查找问题的原因。
+- [重新启动系统](#rebooting-the-system)：重新启动整个系统，包括所有应用。仅适用于 {% term "Home Assistant Operating System" %}。
+- [关闭系统](#shutting-down-the-system)：关闭整个系统，包括所有应用。仅适用于 {% term "Home Assistant Operating System" %}。
 
-## Reloading the YAML configuration
+## 重新加载 YAML 配置
 
-A quick reload loads the changes in your YAML files without a restart. It reloads all integrations that support reloading, the core configuration, your themes, and your custom templates. Home Assistant stays available. If you're not sure which option you need, refer to [Which option to use](#which-option-to-use).
+快速重新加载无需重启即可加载 YAML 文件中的更改。它会重新加载所有支持重新加载的集成、核心配置、您的主题以及您的自定义模板。Home Assistant 保持可用。如果您不确定需要哪种选项，请参阅[使用哪种选项](#which-option-to-use)。
 
-Use a quick reload after you edit a YAML file. Some changes need a [restart](#restarting-home-assistant) instead. For example, when you add an integration in YAML for the first time.
+编辑 YAML 文件后使用快速重新加载。某些更改则需要[重启](#restarting-home-assistant)。例如，首次在 YAML 中添加集成时。
 
-Before it reloads, Home Assistant checks your configuration. If the configuration isn't valid, Home Assistant doesn't reload, and shows an error.
+在重新加载之前，Home Assistant 会检查您的配置。如果配置无效，Home Assistant 不会重新加载，并显示错误。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- A valid configuration. To check it, refer to [Configuration check](/common-tasks/os/#configuration-check).
+- 管理员权限。
+- 有效的配置。要检查配置，请参阅[配置检查](/common-tasks/os/#configuration-check)。
 
-### To reload the YAML configuration from the UI
+### 从用户界面重新加载 YAML 配置
 
-1. Go to {% my system_dashboard title="**Settings** > **System**" %}, and in the top-right corner, select the power {% icon "mdi:power" %} icon.
-2. Select **Quick reload**.
-   - Result: Home Assistant reloads right away. There's no confirmation step.
+1. 前往 {% my system_dashboard title="**Settings** > **System**" %}，在右上角选择电源 {% icon "mdi:power" %} 图标。
+2. 选择 **Quick reload**。
+   - 结果：Home Assistant 立即重新加载。没有确认步骤。
 
-### Other ways to reload the YAML configuration
+### 重新加载 YAML 配置的其他方式
 
-- In an automation or a script, use the [**Reload all Home Assistant configuration**](/actions/homeassistant.reload_all/) action.
-  - The action only works for administrators. If a person without administrator rights starts it, for example from a dashboard, it fails. An automation that a trigger starts can use it.
-- To reload only some parts, such as automations or scripts, go to {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}.
+- 在自动化或脚本中，使用 [**Reload all Home Assistant configuration**](/actions/homeassistant.reload_all/) 动作。
+  - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
+- 要仅重新加载某些部分，例如自动化或脚本，请前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}。
 
-## Restarting Home Assistant
+## 重启 Home Assistant
 
-A restart stops Home Assistant and starts it again. All integrations are loaded again. Running automations and scripts are interrupted, and Home Assistant is unavailable until it has started again. If you're not sure which option you need, refer to [Which option to use](#which-option-to-use).
+重启会停止 Home Assistant 并再次启动。所有集成都会重新加载。正在运行的自动化和脚本会被中断，Home Assistant 在再次启动之前不可用。如果您不确定需要哪种选项，请参阅[使用哪种选项](#which-option-to-use)。
 
-Use a restart when a change needs one, or when Home Assistant asks you to restart.
+当更改需要重启时，或 Home Assistant 要求您重启时，使用重启。
 
-Before it restarts, Home Assistant checks your configuration. If the configuration isn't valid, Home Assistant doesn't restart, and shows a notification that links to the logs.
+在重启之前，Home Assistant 会检查您的配置。如果配置无效，Home Assistant 不会重启，并显示一条链接到日志的通知。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- A valid configuration. To check it, refer to [Configuration check](/common-tasks/os/#configuration-check).
-- No database upgrade in progress. During an upgrade, Home Assistant shows the notification **Database upgrade in progress** under **Notifications** in the sidebar. The notification goes away when the upgrade is done.
+- 管理员权限。
+- 有效的配置。要检查配置，请参阅[配置检查](/common-tasks/os/#configuration-check)。
+- 没有正在进行的数据库升级。在升级期间，Home Assistant 会在侧边栏的 **Notifications** 下显示 **Database upgrade in progress** 通知。升级完成后该通知会消失。
 
-### To restart Home Assistant from the UI
+### 从用户界面重启 Home Assistant
 
-1. Go to {% my system_dashboard title="**Settings** > **System**" %}, and in the top-right corner, select the power {% icon "mdi:power" %} icon.
-2. Select **Restart Home Assistant**.
-   - The dialog lists the automations and scripts that are running and will be interrupted.
-3. Select **Restart**.
-   - If a backup is being created, uploaded, or restored, the button is called **Wait and restart**. Home Assistant then waits until the backup is done.
+1. 前往 {% my system_dashboard title="**Settings** > **System**" %}，在右上角选择电源 {% icon "mdi:power" %} 图标。
+2. 选择 **Restart Home Assistant**。
+   - 对话框会列出正在运行且将被中断的自动化和脚本。
+3. 选择 **Restart**。
+   - 如果正在创建、上传或恢复备份，该按钮将显示为 **Wait and restart**。此时 Home Assistant 会等待备份完成。
 
-### Other ways to restart Home Assistant
+### 重启 Home Assistant 的其他方式
 
-- In an automation or a script, use the [**Restart Home Assistant**](/actions/homeassistant.restart/) action.
-  - The action only works for administrators. If a person without administrator rights starts it, for example from a dashboard, it fails. An automation that a trigger starts can use it.
-- On {% term "Home Assistant Operating System" %}, on the [command line](/common-tasks/os/#home-assistant-via-the-command-line), enter `ha core restart`.
-- On {% term "Home Assistant Container" %}, restart the container, for example, with `docker restart homeassistant`.
+- 在自动化或脚本中，使用 [**Restart Home Assistant**](/actions/homeassistant.restart/) 动作。
+  - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
+- 在 {% term "Home Assistant Operating System" %} 上，在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha core restart`。
+- 在 {% term "Home Assistant Container" %} 上，重新启动容器，例如使用 `docker restart homeassistant`。
 
-## Restarting Home Assistant in safe mode
+## 以安全模式重启 Home Assistant
 
-Safe mode restarts Home Assistant without your custom integrations and community frontend modules. If a problem goes away in safe mode, one of those is the likely cause. Safe mode lasts until the next restart. If you're not sure which option you need, refer to [Which option to use](#which-option-to-use).
+安全模式会在不加载您的自定义集成和社区前端模块的情况下重启 Home Assistant。如果问题在安全模式下消失，那么其中之一很可能是原因。安全模式会持续到下一次重启。如果您不确定需要哪种选项，请参阅[使用哪种选项](#which-option-to-use)。
 
-For more ways to start safe mode, and how to use it to find a problem, refer to [Restarting Home Assistant in safe mode](/docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode) in the troubleshooting documentation.
+有关启动安全模式的更多方式，以及如何使用它来查找问题，请参阅故障排除文档中的[以安全模式重启 Home Assistant](/docs/troubleshooting_general/#restarting-home-assistant-in-safe-mode)。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- A valid configuration. To check it, refer to [Configuration check](/common-tasks/os/#configuration-check).
-- No database upgrade in progress. During an upgrade, Home Assistant shows the notification **Database upgrade in progress** under **Notifications** in the sidebar. The notification goes away when the upgrade is done.
+- 管理员权限。
+- 有效的配置。要检查配置，请参阅[配置检查](/common-tasks/os/#configuration-check)。
+- 没有正在进行的数据库升级。在升级期间，Home Assistant 会在侧边栏的 **Notifications** 下显示 **Database upgrade in progress** 通知。升级完成后该通知会消失。
 
-### To restart Home Assistant in safe mode from the UI
+### 从用户界面以安全模式重启 Home Assistant
 
-1. Go to {% my system_dashboard title="**Settings** > **System**" %}, and in the top-right corner, select the power {% icon "mdi:power" %} icon.
-2. Select **More options**, and then select **Restart Home Assistant in safe mode**.
-3. Select **Restart**.
-4. To leave safe mode, [restart Home Assistant](#restarting-home-assistant) again.
+1. 前往 {% my system_dashboard title="**Settings** > **System**" %}，在右上角选择电源 {% icon "mdi:power" %} 图标。
+2. 选择 **More options**，然后选择 **Restart Home Assistant in safe mode**。
+3. 选择 **Restart**。
+4. 要退出安全模式，请再次[重启 Home Assistant](#restarting-home-assistant)。
 
-### Other ways to restart Home Assistant in safe mode
+### 以安全模式重启 Home Assistant 的其他方式
 
-- In an automation or a script, use the [**Restart Home Assistant**](/actions/homeassistant.restart/) action, and turn on **Safe mode**.
-  - The action only works for administrators. If a person without administrator rights starts it, for example from a dashboard, it fails. An automation that a trigger starts can use it.
-- On {% term "Home Assistant Operating System" %}, on the [command line](/common-tasks/os/#home-assistant-via-the-command-line), enter `ha core restart --safe-mode`.
+- 在自动化或脚本中，使用 [**Restart Home Assistant**](/actions/homeassistant.restart/) 动作，并打开 **Safe mode**。
+  - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
+- 在 {% term "Home Assistant Operating System" %} 上，在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha core restart --safe-mode`。
 
-## Rebooting the system
+## 重新启动系统
 
-A reboot restarts the entire system that runs Home Assistant, including all apps. Rebooting is only available on {% term "Home Assistant Operating System" %}. If you're not sure which option you need, refer to [Which option to use](#which-option-to-use).
+重新启动会重启运行 Home Assistant 的整个系统，包括所有应用。重新启动仅在 {% term "Home Assistant Operating System" %} 上可用。如果您不确定需要哪种选项，请参阅[使用哪种选项](#which-option-to-use)。
 
-Use a reboot when Home Assistant asks you to reboot the system, for example, in a repair issue.
+当 Home Assistant 要求您重新启动系统时（例如在修复问题中），使用重新启动。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
 
-### To reboot the system from the UI
+### 从用户界面重新启动系统
 
-1. Go to {% my system_dashboard title="**Settings** > **System**" %}, and in the top-right corner, select the power {% icon "mdi:power" %} icon.
-2. Select **More options**, and then select **Reboot system**.
-3. Select **Reboot**.
-   - If a backup is in progress, the button is called **Wait and reboot**.
+1. 前往 {% my system_dashboard title="**Settings** > **System**" %}，在右上角选择电源 {% icon "mdi:power" %} 图标。
+2. 选择 **More options**，然后选择 **Reboot system**。
+3. 选择 **Reboot**。
+   - 如果备份正在进行中，该按钮将显示为 **Wait and reboot**。
 
-### Other ways to reboot the system
+### 重新启动系统的其他方式
 
-- In an automation or a script, use the [**Reboot the host system**](/actions/hassio.host_reboot/) action.
-  - The action only works for administrators. If a person without administrator rights starts it, for example from a dashboard, it fails. An automation that a trigger starts can use it.
-- On the [command line](/common-tasks/os/#home-assistant-via-the-command-line), enter `ha host reboot`.
+- 在自动化或脚本中，使用 [**Reboot the host system**](/actions/hassio.host_reboot/) 动作。
+  - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
+- 在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha host reboot`。
 
-## Shutting down the system
+## 关闭系统
 
-Shutting down turns off the entire system that runs Home Assistant, including all apps. Shutting down is only available on {% term "Home Assistant Operating System" %}. If you're not sure which option you need, refer to [Which option to use](#which-option-to-use).
+关闭会关掉运行 Home Assistant 的整个系统，包括所有应用。关闭仅在 {% term "Home Assistant Operating System" %} 上可用。如果您不确定需要哪种选项，请参阅[使用哪种选项](#which-option-to-use)。
 
-Use it before you disconnect the power or move the device. To start the system again, you need to turn it on yourself. For example, disconnect the power and connect it again.
+在断开电源或移动设备之前使用它。要再次启动系统，您需要自己将其打开。例如，断开电源然后重新连接。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
-- Access to the device, so that you can turn it on again.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
+- 能够访问设备，以便您可以再次将其打开。
 
-### To shut down the system from the UI
+### 从用户界面关闭系统
 
-1. Go to {% my system_dashboard title="**Settings** > **System**" %}, and in the top-right corner, select the power {% icon "mdi:power" %} icon.
-2. Select **More options**, and then select **Shut down system**.
-3. Select **Shut down**.
-   - If a backup is in progress, the button is called **Wait and shut down**.
+1. 前往 {% my system_dashboard title="**Settings** > **System**" %}，在右上角选择电源 {% icon "mdi:power" %} 图标。
+2. 选择 **More options**，然后选择 **Shut down system**。
+3. 选择 **Shut down**。
+   - 如果备份正在进行中，该按钮将显示为 **Wait and shut down**。
 
-### Other ways to shut down the system
+### 关闭系统的其他方式
 
-- In an automation or a script, use the [**Power off the host system**](/actions/hassio.host_shutdown/) action.
-  - The action only works for administrators. If a person without administrator rights starts it, for example from a dashboard, it fails. An automation that a trigger starts can use it.
-- On the [command line](/common-tasks/os/#home-assistant-via-the-command-line), enter `ha host shutdown`.
-- To stop only Home Assistant, and not the system, use the [**Stop Home Assistant**](/actions/homeassistant.stop/) action. Home Assistant doesn't start again by itself.
+- 在自动化或脚本中，使用 [**Power off the host system**](/actions/hassio.host_shutdown/) 动作。
+  - 该动作仅对管理员有效。如果没有管理员权限的人启动它，例如从仪表盘启动，它将失败。由触发器启动的自动化可以使用它。
+- 在[命令行](/common-tasks/os/#home-assistant-via-the-command-line)中输入 `ha host shutdown`。
+- 要仅停止 Home Assistant 而不停止系统，请使用 [**Stop Home Assistant**](/actions/homeassistant.stop/) 动作。Home Assistant 不会自行再次启动。

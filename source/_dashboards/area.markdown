@@ -1,66 +1,66 @@
 ---
 type: card
-title: "Area card"
-sidebar_label: Area
-description: "The area card gives control of your entities in a specified area."
+title: "区域卡片"
+sidebar_label: 区域
+description: "区域卡片可让您控制指定区域中的实体。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片操作
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/dashboards/#home-dashboard
-    title: Home dashboard
+    title: 主仪表盘
   - docs: /docs/organizing/areas/
-    title: About areas
+    title: 关于区域
 ---
 
-The area card lets you control and monitor an individual {% term area %}.
+区域卡片可让您控制和监控单个{% term area %}。
 
 <p class='img'>
-  <img src='/images/dashboards/area-cards.png' alt='Screenshot of the area cards'>
-  Screenshot of the area cards.
+  <img src='/images/dashboards/area-cards.png' alt='区域卡片的截图'>
+  区域卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
-As shown in the screenshot of the area cards, they can display values and buttons of entities and devices that you have assigned the area to, such as:
+如区域卡片的截图所示，它们可以显示您分配到该区域的实体和设备的数值与按钮，例如：
 
-- Buttons for {% term entities %} such as fan, light, and switch that are in the area of the card.
-- The measured value of a sensor, if the sensor is in the area of the card or if the sensor is assigned to the area in {% my areas title="**Settings** > **Areas, labels & zones**" %}.
-- The median of the values measured by temperature sensors, if more than one temperature sensor is in the area of the card.
-- The median of the values measured by humidity sensors, if more than one humidity sensor is in the area of the card.
-- A motion sensor in the top left of the card, if a motion sensor is in the area of the card.
-- The camera feed instead of the area picture, if a camera is added to the {% term area %} of the card.
+- 卡片所在区域内风扇、灯具和开关等{% term entities %}的按钮。
+- 传感器的测量值，前提是该传感器位于卡片所在区域内，或者该传感器已在{% my areas title="**设置** > **区域、标签与地理位置区域**" %}中分配到该区域。
+- 温度传感器测量值的中位数，前提是卡片所在区域内有多个温度传感器。
+- 湿度传感器测量值的中位数，前提是卡片所在区域内有多个湿度传感器。
+- 卡片左上角的运动传感器，前提是卡片所在区域内有运动传感器。
+- 摄像头画面代替区域图片，前提是卡片所在{% term area %}中添加了摄像头。
 
 {% note %}
-The device is in an area if you have previously [assigned the area to the device](/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device).
+如果您之前已[将区域分配给设备](/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device)，则该设备位于该区域内。
 {% endnote %}
 
 {% include dashboard/edit_dashboard.md %}
 
-## Adding buttons to the area card for controlling devices
+## 在区域卡片上添加按钮以控制设备
 
-You can add buttons to the area card that will allow you to control different devices in that area.
+您可以在区域卡片上添加按钮，以便控制该区域中的不同设备。
 
-1. Depending on your goal, do one of the following:
-   - Assign the area of the card to the device by following the steps in [Assigning an area to a device](/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device).
-   - Assign the area of the card to a group of devices by following the steps in [Assigning an area to multiple items](/docs/organizing/areas/#assigning-an-area-to-multiple-items).
-2. Go to your dashboard and, in the top-right corner, select the {% icon "mdi:pencil" %} button.
-3. In the area card that you have previously created, select **Edit**.
-4. Expand the **Features** section and select **Add feature** > **Area controls**.
-5. You can also:
-   - Define the **Features position** by selecting **Bottom** or **Inline**.
-   - Customize controls to add a button for each device or entity, for example.
-     1. Select the {% icon "mdi:pencil" %} button next to **Area controls**.
-     2. Turn on **Customize controls**.
-     3. Select **Controls** and then select the entity from the list.
-     4. Select **Save**.
+1. 根据您的目标，执行以下操作之一：
+   - 按照[将区域分配给设备](/voice_control/assign_areas_floors/#to-assign-an-area-to-a-device)中的步骤，将卡片的区域分配给设备。
+   - 按照[将区域分配给多个项目](/docs/organizing/areas/#assigning-an-area-to-multiple-items)中的步骤，将卡片的区域分配给一组设备。
+2. 转到您的仪表盘，在右上角选择{% icon "mdi:pencil" %}按钮。
+3. 在您之前创建的区域卡片上，选择**编辑**。
+4. 展开**功能**部分，选择**添加功能** > **区域控制**。
+5. 您还可以：
+   - 通过选择**底部**或**内联**来定义**功能位置**。
+   - 自定义控件，例如为每个设备或实体添加一个按钮。
+     1. 选择**区域控制**旁边的{% icon "mdi:pencil" %}按钮。
+     2. 打开**自定义控件**。
+     3. 选择**控件**，然后从列表中选择实体。
+     4. 选择**保存**。
 
-If you want to control only certain devices that are assigned to an area altogether, you can still use an area card. [Create a new area](/docs/organizing/areas/#creating-an-area) and then follow the previous steps using the new area.
+如果您只想控制分配到某个区域的部分设备，仍然可以使用区域卡片。[创建一个新区域](/docs/organizing/areas/#creating-an-area)，然后使用新区域按照上述步骤操作。
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式或只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -69,72 +69,72 @@ type:
   type: string
 area:
   required: true
-  description: ID of the `area`.
+  description: `area` 的 ID。
   type: string
 color:
   required: false
-  description: Set the color for the icon and the hover/focus state. It accepts [color token](/dashboards/area/#available-colors) or hex color code.
+  description: 设置图标以及悬停/聚焦状态的颜色。接受[颜色令牌](/dashboards/area/#available-colors)或十六进制颜色代码。
   type: string
 display_type:
   required: false
-  description: Defines the card's display style. Options include `compact` (a minimal layout), `icon` (shows an area icon), `picture` (displays an image of the area), or `camera` (shows the live camera feed).
+  description: 定义卡片的显示样式。选项包括 `compact`（极简布局）、`icon`（显示区域图标）、`picture`（显示区域图片）或 `camera`（显示实时摄像头画面）。
   type: string
   default: "picture"
 camera_view:
   required: false
-  description: 'If showing a camera, `live` will show the live view if `stream` is enabled.'
+  description: '如果显示摄像头，当启用了 `stream` 时，`live` 将显示实时画面。'
   default: auto
   type: string
 aspect_ratio:
   required: false
-  description: 'Forces the height of the image to be a ratio of the width. Valid formats: Height percentage value (`23%`) or ratio expressed with colon or "x" separator (`16:9` or `16x9`). For a ratio, the second element can be omitted and will default to "1" (`1.78` equals `1.78:1`).'
+  description: '强制图片的高度为宽度的比例。有效格式：高度百分比值（`23%`）或使用冒号或 "x" 分隔符表示的比例（`16:9` 或 `16x9`）。对于比例，第二个元素可以省略，默认为 "1"（`1.78` 等于 `1.78:1`）。'
   default: "16:9"
   type: string
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
   default: none
 image_tap_action:
   required: false
-  description: Action taken on image tap (only available when `display_type` is `icon`, `picture` or `camera`). When not configured, image taps use the card's `tap_action`. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击图片时执行的操作（仅在 `display_type` 为 `icon`、`picture` 或 `camera` 时可用）。未配置时，图片点击将使用卡片的 `tap_action`。请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
   default: "`more-info` for camera display type, `none` otherwise"
 alert_classes:
   required: false
   type: list
   default: "moisture, motion"
-  description: A list of [binary sensor device classes](/integrations/binary_sensor/#device-class) which will populate alert icons in the card when the state is on. If the display type is set to `compact`, only the first alert icon will be displayed.
+  description: [二进制传感器设备类](/integrations/binary_sensor/#device-class)列表，当状态为开启时会在卡片中显示警报图标。如果显示类型设置为 `compact`，则仅显示第一个警报图标。
 sensor_classes:
   required: false
   type: list
   default: "temperature, humidity"
-  description: A list of [sensor device classes](/integrations/sensor/#device-class) to display for the area. Most classes (such as temperature, humidity, or pressure) show the median value when multiple sensors are present. Sensors representing cumulative measurements (such as power, energy, gas, or water) show the sum instead.
+  description: 要为该区域显示的[传感器设备类](/integrations/sensor/#device-class)列表。大多数类（如温度、湿度或气压）在存在多个传感器时显示中位数值。表示累积测量值的传感器（如功率、能耗、燃气或水）则显示总和。
 features:
   required: false
-  description: Additional widgets to control entities in the area. See [available features](/dashboards/features).
+  description: 用于控制区域内实体的附加小部件。请参阅[可用功能](/dashboards/features)。
   type: list
 features_position:
   required: false
-  description: Position of the features on the area card. Can be `bottom` or `inline`. Only the first feature will be displayed when the option is set to `inline`.
+  description: 功能在区域卡片上的位置。可以是 `bottom` 或 `inline`。当该选项设置为 `inline` 时，仅显示第一个功能。
   type: string
   default: bottom
 exclude_entities:
   required: false
-  description: A list of entities that will be excluded from the card. It will affect sensor_classes, alert_classes, and features.
+  description: 将从卡片中排除的实体列表。它会影响 sensor_classes、alert_classes 和 features。
   type: list
 {% endconfiguration %}
 
-### Example
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: area
 area: bedroom
 ```
 
-Complex example
+复杂示例
 
 ```yaml
 type: area
@@ -153,6 +153,6 @@ features:
   - type: area-controls
 ```
 
-## Available colors
+## 可用颜色
 
-The following colors are available to colorize the area card: `primary`, `accent`, `disabled`, `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `grey`, `blue-grey`, `black`, `white`, or any hex color code (for example, `#93c47d`).
+以下颜色可用于为区域卡片着色：`primary`、`accent`、`disabled`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`grey`、`blue-grey`、`black`、`white`，或任何十六进制颜色代码（例如 `#93c47d`）。

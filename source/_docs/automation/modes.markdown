@@ -1,91 +1,91 @@
 ---
-title: "Automation modes"
-description: "Automation modes define what happens when an automation starts while it is still running. Home Assistant has the single, restart, queued, and parallel modes."
+title: "自动化模式"
+description: "自动化模式定义了当自动化仍在运行时再次启动会发生什么。Home Assistant 有 single（单一）、restart（重启）、queued（排队）和 parallel（并行）四种模式。"
 ---
 
-Sometimes an automation starts again before it has finished its previous run, for example, while it waits in a delay. The mode of the automation tells Home Assistant what to do in that situation: ignore the new start, start over, queue it up, or run another copy in parallel.
+有时，自动化在上一次运行尚未结束时会再次启动，例如，它正在延迟中等待。自动化的模式会告诉 Home Assistant 在这种情况下该怎么做：忽略新的启动、重新开始、排队等待，或并行运行另一个副本。
 
-Most of the time, the default **Single** mode is what you want. The other modes are there for special cases, like a notification automation that should run a fresh copy for every event, or a long-running sequence that should restart from the top whenever something changes.
+大多数情况下，默认的 **Single**（单一）模式就是您想要的。其他模式是为特殊情况准备的，例如，一个通知自动化需要为每个事件运行一个新副本，或者一个长时间运行的序列需要在发生变化时从头重新开始。
 
-To change the mode of an automation, in the visual automation editor, select **Menu** {% icon "mdi:dots-vertical" %} > **Change mode**. For detailed steps, refer to [changing the mode of an automation](/docs/automation/editor/#changing-the-mode-of-an-automation).
+要更改自动化的模式，请在可视化自动化编辑器中选择 **菜单** {% icon "mdi:dots-vertical" %} > **更改模式**。有关详细步骤，请参阅[更改自动化的模式](/docs/automation/editor/#changing-the-mode-of-an-automation)。
 
-## The modes
+## 各种模式
 
-- **Single** (`single`): Doesn't start a new run while the automation is running, and logs a warning. This is the default.
-- **Restart** (`restart`): Stops the current run, including a delay or a wait that is running, and starts a new run. The automation only restarts if its conditions are met.
-- **Queued** (`queued`): Starts the new run after all previous runs have finished. The runs start in the order in which the automation was started. A new run only joins the queue if the conditions of the automation are met at the moment it starts.
-- **Parallel** (`parallel`): Starts a new, independent run right away, next to the previous runs.
+- **Single**（单一）（`single`）：在自动化运行期间不会启动新的运行，并记录一条警告。这是默认模式。
+- **Restart**（重启）（`restart`）：停止当前运行（包括正在进行的延迟或等待），并开始新的运行。只有当自动化的条件满足时，自动化才会重新启动。
+- **Queued**（排队）（`queued`）：在之前所有运行完成后才启动新的运行。运行按照自动化被启动的顺序开始。只有当自动化在启动那一刻条件满足时，新的运行才会加入队列。
+- **Parallel**（并行）（`parallel`）：立即启动一个新的、独立的运行，与之前的运行同时进行。
 
-The following diagram shows an automation with 8 actions. It starts a second time when its first run has just finished action 3. Depending on the mode, the following happens:
+下图展示了一个包含 8 个动作的自动化。它在第一次运行刚完成动作 3 时第二次启动。根据模式的不同，会发生以下情况：
 
-- **Single**: The first run continues with actions 4 to 8. The second start doesn't run, and Home Assistant logs a warning.
-- **Restart**: The first run stops after action 3. A new run starts right away with action 1, and runs all 8 actions.
-- **Queued**: The first run continues with actions 4 to 8. When it has finished, the second run starts with action 1, and runs all 8 actions.
-- **Parallel**: The first run continues with actions 4 to 8. At the same time, a second run starts with action 1, and runs all 8 actions.
+- **Single**（单一）：第一次运行继续执行动作 4 到 8。第二次启动不会运行，Home Assistant 会记录一条警告。
+- **Restart**（重启）：第一次运行在动作 3 之后停止。新的运行立即从动作 1 开始，并执行全部 8 个动作。
+- **Queued**（排队）：第一次运行继续执行动作 4 到 8。完成后，第二次运行从动作 1 开始，并执行全部 8 个动作。
+- **Parallel**（并行）：第一次运行继续执行动作 4 到 8。同时，第二次运行从动作 1 开始，并执行全部 8 个动作。
 
 <p class='img'>
   <img src='/images/integrations/script/script_modes.jpg' alt='Diagram of what happens to a second start in each mode: single ignores it with a warning, restart stops the first run and starts over, queued runs it after the first run, and parallel runs both at the same time.'>
 </p>
 
-## Setting the maximum number of runs
+## 设置最大运行次数
 
-For the **Queued** and **Parallel** modes, you can set the maximum number of runs. In **Queued** mode, the limit includes the run that is executing and the runs waiting in the queue. In **Parallel** mode, it includes all runs executing at the same time. The default is 10, and the minimum is 2.
+对于 **Queued**（排队）和 **Parallel**（并行）模式，您可以设置最大运行次数。在 **Queued**（排队）模式下，该限制包括正在执行的运行和队列中等待的运行。在 **Parallel**（并行）模式下，它包括同时执行的所有运行。默认值为 10，最小值为 2。
 
-To set it in the UI, use **Queue length** or **Max number of parallel runs** when you [change the mode](/docs/automation/editor/#changing-the-mode-of-an-automation). In YAML, use the `max` option.
+要在 UI 中设置，请在[更改模式](/docs/automation/editor/#changing-the-mode-of-an-automation)时使用 **队列长度** 或 **最大并行运行次数**。在 YAML 中，请使用 `max` 选项。
 
-When the automation starts while the maximum is reached, the new run doesn't start. For the **Single** mode, the maximum is effectively 1.
+当自动化在达到最大次数时启动，新的运行不会启动。对于 **Single**（单一）模式，最大次数实际上为 1。
 
-## Changing the warning in the logs
+## 更改日志中的警告
 
-When a new run can't start, Home Assistant logs a warning. In the **Single** mode, the warning is `Already running`. In the **Queued** and **Parallel** modes, it is `Maximum number of runs exceeded`.
+当新的运行无法启动时，Home Assistant 会记录一条警告。在 **Single**（单一）模式下，警告为 `Already running`。在 **Queued**（排队）和 **Parallel**（并行）模式下，警告为 `Maximum number of runs exceeded`。
 
-You can log this message at another [log level](/integrations/logger/#log-levels), or not log it at all. The **Change mode** dialog doesn't have this option, so you add it in YAML.
+您可以将此消息记录为其他[日志级别](/integrations/logger/#log-levels)，或者完全不记录。**更改模式**对话框没有此选项，因此您需要在 YAML 中添加它。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and open the automation.
-2. In the top bar, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Edit in YAML**.
-3. Add the `max_exceeded` option, with the log level that you want. To not log the message at all, use `silent`:
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %} 并打开该自动化。
+2. 在顶部栏中，选择 **菜单** {% icon "mdi:dots-vertical" %}，然后选择 **在 YAML 中编辑**。
+3. 添加 `max_exceeded` 选项，并指定您想要的日志级别。要完全不记录该消息，请使用 `silent`：
 
    ```yaml
    max_exceeded: silent
    ```
 
-4. Select **Save**.
-   - Result: The next time the automation can't start a new run, Home Assistant logs the message at this level, or not at all. The default level is `warning`.
+4. 选择 **保存**。
+   - 结果：下次自动化无法启动新的运行时，Home Assistant 会以此级别记录该消息，或者完全不记录。默认级别为 `warning`。
 
-## When a run stops before it finishes
+## 当运行在完成之前停止时
 
-A run of an automation can stop before it reaches its last action, such as while it waits in a delay. The mode decides what happens when the automation starts again during a run. A run can also stop for other causes, for example:
+自动化的运行可能会在到达最后一个动作之前停止，例如在延迟中等待时。模式决定了在运行期间自动化再次启动时会发生什么。运行也可能因其他原因停止，例如：
 
-- Cause: Home Assistant restarts, for example, to install an update.
-  - Result: All runs stop. A delay, a wait, or a trigger duration such as **For at least** that was in progress is lost. The automation doesn't continue after the restart.
-- Cause: You save a changed automation in the automation editor, or you reload automations after you changed them in YAML.
-  - Result: A run of a changed automation stops. Automations that you didn't change keep running.
-- Cause: You turn off the automation, for example, with **Disable** in the automation editor.
-  - Result: Running actions stop as well. The [**Turn off automation**](/actions/automation.turn_off/) action has a **Stop actions** option that lets running actions finish instead.
-- Cause: You change the entity ID of the automation.
-  - Result: Running actions continue. A trigger duration that was in progress, such as **For at least**, is lost.
+- 原因：Home Assistant 重启，例如为了安装更新。
+  - 结果：所有运行都会停止。正在进行的延迟、等待或触发器持续时间（例如 **至少持续**）会丢失。自动化在重启后不会继续。
+- 原因：您在自动化编辑器中保存了更改后的自动化，或者在 YAML 中更改后重新加载自动化。
+  - 结果：已更改自动化的运行会停止。未更改的自动化会继续运行。
+- 原因：您关闭了自动化，例如，在自动化编辑器中使用 **禁用**。
+  - 结果：正在运行的动作也会停止。[**关闭自动化**](/actions/automation.turn_off/)动作有一个 **停止动作** 选项，可以让正在运行的动作改为执行完毕。
+- 原因：您更改了自动化的实体 ID。
+  - 结果：正在运行的动作会继续。正在进行的触发器持续时间（例如 **至少持续**）会丢失。
 
-## Replacing a long delay with a timer
+## 用定时器替代长延迟
 
-Because a restart stops all runs, a long delay inside an automation, for example, of several hours, can get lost. A timer [helper](/docs/configuration/helpers/#what-happens-to-a-helper-value-after-a-restart) keeps its remaining time across a restart. This works when the automation waits only once at a time, and the actions after the delay don't need information from the trigger, such as which sensor started the automation. If the timer is already running, starting it again restarts the timer. For a fixed time of day, you can instead use a [**Time**](/triggers/time/) trigger.
+由于重启会停止所有运行，自动化内部的长延迟（例如数小时）可能会丢失。定时器[辅助元素](/docs/configuration/helpers/#what-happens-to-a-helper-value-after-a-restart)（helper）可以在重启后保留其剩余时间。这适用于自动化一次只在一处等待，且延迟之后的动作不需要来自触发器的信息（例如哪个传感器启动了自动化）的情况。如果定时器已经在运行，再次启动它会重新开始计时。对于固定的时间点，您可以改用 [**时间**](/triggers/time/)触发器。
 
-1. Create a timer:
-   1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, select **Create helper**, and then select **Timer**.
-   2. Enter a **Name**, and set the **Duration** to the time the automation should wait.
-   3. Turn on **Restore state and time when Home Assistant starts**, and select **Create**.
-2. In the automation, replace the delay with the [**Start a timer**](/actions/timer.start/) action for the new timer, and save the automation.
-3. Create a second automation for the actions that came after the delay:
-   1. As a trigger, add [**Timer finished**](/triggers/timer.finished/) for the new timer.
-   2. Add the actions that came after the delay, and save the automation.
-   - Result: When the timer finishes, the second automation runs the remaining actions, even if Home Assistant restarted in between.
+1. 创建一个定时器：
+   1. 前往 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}，选择 **创建辅助元素**，然后选择 **定时器**。
+   2. 输入 **名称**，并将 **持续时间** 设置为自动化应等待的时间。
+   3. 打开 **Home Assistant 启动时恢复状态和时间**，然后选择 **创建**。
+2. 在自动化中，将延迟替换为新定时器的 [**启动定时器**](/actions/timer.start/)动作，并保存自动化。
+3. 为延迟之后的动作创建第二个自动化：
+   1. 作为触发器，为新定时器添加 [**定时器完成**](/triggers/timer.finished/)。
+   2. 添加延迟之后的动作，并保存自动化。
+   - 结果：当定时器完成时，第二个自动化会运行剩余的动作，即使期间 Home Assistant 重启过。
 
-If the timer runs out while Home Assistant is off, the **Timer finished** trigger doesn't react when Home Assistant starts again.
+如果定时器在 Home Assistant 关闭期间到期，那么当 Home Assistant 再次启动时，**定时器完成**触发器不会作出反应。
 
-For more combinations, refer to [Which tool to use](/docs/automation/which-tool-to-use/#combining-the-tools).
+有关更多组合方式，请参阅[使用哪种工具](/docs/automation/which-tool-to-use/#combining-the-tools)。
 
-## Example: Throttled automation
+## 示例：节流自动化
 
-Some automations should only run once every 5 minutes, even when they are started more often. To do this, use the **Single** mode with a delay at the end, and silence the warning for the ignored starts.
+有些自动化应该每 5 分钟只运行一次，即使它们被更频繁地启动。为此，请使用 **Single**（单一）模式并在末尾添加延迟，并让被忽略的启动不再产生警告。
 
 ```yaml
 automation:
@@ -100,9 +100,9 @@ automation:
           minutes: 5
 ```
 
-## Example: Queued automation
+## 示例：排队自动化
 
-Sometimes an automation controls a device that can't handle several commands at the same time. Then, use the **Queued** mode. Each new run waits until the previous runs have finished.
+有时，自动化控制的设备无法同时处理多个命令。这时，请使用 **Queued**（排队）模式。每个新的运行都会等待之前的运行完成。
 
 ```yaml
 automation:

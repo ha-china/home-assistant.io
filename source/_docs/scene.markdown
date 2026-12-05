@@ -1,96 +1,96 @@
 ---
-title: "Scenes"
-description: "A scene sets a group of devices to saved states in one step. Learn how scenes work, when to use them, and how to create, activate, edit, and delete them."
+title: "场景"
+description: "场景可以一步将一组设备设置为保存的状态。了解场景的工作原理、何时使用场景，以及如何创建、激活、编辑和删除场景。"
 related:
   - docs: /integrations/scene/
-    title: Scenes integration
+    title: 场景集成
   - docs: /docs/automation/which-tool-to-use/
-    title: Which tool to use
+    title: 该使用哪种工具
 ---
 
-A {% term scene %} stores the states you want for several devices, and sets them again in one step when you activate it. For example, a "Movie night" scene can dim the living room lights, close the blinds, and turn on the TV.
+{% term 场景 %} 会存储您希望多个设备处于的状态，并在您激活它时一步将这些状态重新应用。例如，“电影之夜”场景可以调暗客厅灯光、关闭百叶窗并打开电视。
 
-## When to use a scene
+## 何时使用场景
 
-Use a scene when several devices should go into a specific state together, and you want to use that state more than once. For example, you can activate the same scene from a button on a dashboard, with Assist, and from an automation in the evening.
+当多个设备需要一起进入特定状态，并且您希望多次使用该状态时，可以使用场景。例如，您可以从仪表盘上的按钮、通过 Assist、或在晚上的自动化中激活同一个场景。
 
-If the states are only needed in one automation, you don't need a saved scene. The [**Apply scene**](/actions/scene.apply/) action sets the states directly. For help choosing between a scene, a script, and an automation, refer to [Which tool to use](/docs/automation/which-tool-to-use/).
+如果这些状态只需要在一个自动化中使用，则不需要保存的场景。[**应用场景**](/actions/scene.apply/)动作会直接设置这些状态。有关在场景、脚本和自动化之间如何选择的帮助，请参阅[该使用哪种工具](/docs/automation/which-tool-to-use/)。
 
-## How a scene works
+## 场景的工作原理
 
-A scene sets states. It doesn't run steps, and it doesn't remember what came before. Activating a scene means that Home Assistant applies its states once. The scene doesn't stay active afterwards, so there is nothing to deactivate.
+场景只设置状态。它不运行步骤，也不记住之前发生了什么。激活场景意味着 Home Assistant 一次性应用其状态。场景之后不会保持激活状态，因此没有需要停用的东西。
 
-This is why:
+这就是为什么：
 
-- A scene sets all its states, without wait times or a set order. If you need wait times or a set order, use a [script](/integrations/script/).
-- A scene always sets the same states. It doesn't check anything first. If the states should depend on something, for example, whether someone is home, use an [automation](/docs/automation/).
-- A scene doesn't have an on or off state. To go back to how things were, activate another scene. Or save the current states first, with the [**Create scene**](/actions/scene.create/) action, and activate that scene later.
+- 场景会设置其所有状态，没有等待时间，也没有固定的顺序。如果您需要等待时间或固定顺序，请使用[脚本](/integrations/script/)。
+- 场景总是设置相同的状态。它不会先检查任何条件。如果状态应取决于某些条件，例如是否有人在家，请使用[自动化](/docs/automation/)。
+- 场景没有开或关的状态。要恢复到之前的状态，请激活另一个场景。或者先使用[**创建场景**](/actions/scene.create/)动作保存当前状态，之后再激活该场景。
 
-## Live Edit and Review Mode in the scene editor
+## 场景编辑器中的实时编辑和审阅模式
 
-You create and edit scenes in the scene editor, in {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}. The editor has two modes:
+您可以在场景编辑器中创建和编辑场景，位置在 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}。编辑器有两种模式：
 
-- **Live Edit**
-  - All changes are applied to your devices right away, so you see what the scene looks like. When you leave the editor, or switch to **Review Mode**, your devices go back to the states they had before.
-- **Review Mode**
-  - You see the scene without applying it. You can change its details, and remove devices or entities. To add devices, or change their states, switch to **Live Edit**, which applies the scene.
+- **实时编辑**
+  - 所有更改都会立即应用到您的设备上，因此您可以看到场景的效果。当您离开编辑器或切换到**审阅模式**时，您的设备会恢复到之前的状态。
+- **审阅模式**
+  - 您可以查看场景而不应用它。您可以更改其详细信息，并移除设备或实体。要添加设备或更改其状态，请切换到会应用场景的**实时编辑**。
 
-A new scene opens in **Live Edit**. A scene that you already saved opens in **Review Mode**.
+新场景以**实时编辑**模式打开。已保存的场景以**审阅模式**打开。
 
-## Creating a scene
+## 创建场景
 
-You usually create a scene in the scene editor. You can also start from a copy of a scene you already have, write a scene in YAML, use scenes from another integration, or create a temporary scene from an automation.
+您通常在场景编辑器中创建场景。您也可以从已有场景的副本开始、用 YAML 编写场景、使用来自其他集成的场景，或从自动化创建临时场景。
 
-### Creating a scene in the scene editor
+### 在场景编辑器中创建场景
 
-In the scene editor, you add the devices that belong in the scene, and set them to the states you want. The editor applies your changes to the devices right away, so you see the result while you work.
+在场景编辑器中，您添加属于该场景的设备，并将它们设置为所需的状态。编辑器会立即将您的更改应用到设备上，因此您可以在操作过程中看到结果。
 
-1. Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}, and select **Create scene**.
-   - The editor opens in **Live Edit**.
-2. Under **Devices**, select **Add a device**, and select a device.
-   - To add a single entity instead, under **Entities**, select **Add an entity**.
-3. Set each device to the state you want for the scene, for example, turn on a light and set its brightness.
-   - To change an entity, select it in the list, and change it in the dialog that opens. You can also change it in any other way, for example, on a dashboard or on the device itself.
-4. Select **Save**.
-5. Enter a **Name** for the scene.
-   - Optional: Select an **Icon** and an **Area**, or select **Add category** or **Add labels**.
-6. Select **Save**.
-   - Result: The scene stores the current states of its devices and entities. The editor switches to **Review Mode**, and your devices go back to the states they had before.
+1. 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}，然后选择**创建场景**。
+   - 编辑器以**实时编辑**模式打开。
+2. 在**设备**下，选择**添加设备**，然后选择一个设备。
+   - 如果要添加单个实体，请在**实体**下选择**添加实体**。
+3. 将每个设备设置为场景所需的状态，例如，打开一盏灯并设置其亮度。
+   - 要更改实体，请在列表中选择它，并在打开的对话框中进行更改。您也可以通过其他任何方式更改它，例如在仪表盘上或设备本身上。
+4. 选择**保存**。
+5. 为场景输入**名称**。
+   - 可选：选择一个**图标**和**区域**，或选择**添加分类**或**添加标签**。
+6. 选择**保存**。
+   - 结果：场景会存储其设备和实体的当前状态。编辑器切换到**审阅模式**，您的设备恢复到之前的状态。
 
-### Duplicating a scene
+### 复制场景
 
-To create a scene that is similar to one you already have, duplicate it, and change the copy.
+要创建一个与已有场景相似的场景，可以复制它，然后修改副本。
 
-The copy takes the devices and entities of the original, but not its states. When you save the copy, it stores the states that your devices have at that moment. That's why you apply the original scene first.
+副本会继承原始场景的设备和实体，但不包括其状态。保存副本时，它会存储设备当时的实际状态。这就是为什么要先应用原始场景。
 
-1. Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}.
-2. In the row of the original scene, select **Menu** {% icon "mdi:dots-vertical" %} > **Apply**.
-   - Your devices change to the states of the original scene.
-3. Open the original scene, and select **Menu** {% icon "mdi:dots-vertical" %} > **Duplicate scene**.
-   - A copy opens as a new scene in **Live Edit**, named after the original with "(Duplicate)" at the end.
-4. Change the devices, entities, or states.
-5. Select **Save**.
-6. Change the **Name**, and select **Save**.
+1. 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}。
+2. 在原始场景所在行，选择**菜单** {% icon "mdi:dots-vertical" %} > **应用**。
+   - 您的设备会变为原始场景的状态。
+3. 打开原始场景，选择**菜单** {% icon "mdi:dots-vertical" %} > **复制场景**。
+   - 一个副本会作为新场景在**实时编辑**模式下打开，名称为原始场景名称加上“(Duplicate)”后缀。
+4. 更改设备、实体或状态。
+5. 选择**保存**。
+6. 更改**名称**，然后选择**保存**。
 
-### Creating a scene in YAML
+### 用 YAML 创建场景
 
-You can also write a scene in YAML, for example, in your {% term "`configuration.yaml`" %} file. For the options and an example, refer to [Defining scenes in YAML](/integrations/scene/#defining-scenes-in-yaml).
+您也可以用 YAML 编写场景，例如在您的 {% term "`configuration.yaml`" %} 文件中。有关选项和示例，请参阅[在 YAML 中定义场景](/integrations/scene/#defining-scenes-in-yaml)。
 
-### Creating a scene from another integration
+### 从其他集成创建场景
 
-Some integrations, such as [Philips Hue](/integrations/hue/), provide their own scenes. Where you set up these scenes depends on the integration, for example, the Hue app or the KNX panel. They show up in Home Assistant as scene entities. For details, refer to [Scenes from other integrations](/integrations/scene/#scenes-from-other-integrations).
+一些集成（例如 [Philips Hue](/integrations/hue/)）提供自己的场景。这些场景的设置位置取决于集成本身，例如 Hue 应用或 KNX 面板。它们在 Home Assistant 中显示为场景实体。有关详细信息，请参阅[来自其他集成的场景](/integrations/scene/#scenes-from-other-integrations)。
 
-### Creating a temporary scene from an automation
+### 从自动化创建临时场景
 
-An automation or a script can save the current states of some devices in a temporary scene, change the devices, and restore the saved states later. The scene is removed again when you reload the scenes or restart Home Assistant.
+自动化或脚本可以将某些设备的当前状态保存到临时场景中，更改设备状态，之后再恢复保存的状态。当您重新加载场景或重启 Home Assistant 时，该场景会被移除。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}, and open the automation or script.
-2. In the **Then do** section, select **Add action**, and search for and select **Create scene**.
-3. Enter a **Scene entity ID** for the temporary scene, for example, `before`.
-4. Under **Entities snapshot**, select the entities whose current states you want to save.
-5. Add the actions that change your devices.
-6. To restore the saved states, add the [**Activate scene**](/actions/scene.turn_on/) action for the temporary scene.
-   - The temporary scene only exists after **Create scene** has run, so you usually can't select it in the list. Instead, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML** on the action, and enter the entity ID of the scene:
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}，打开该自动化或脚本。
+2. 在**然后执行**部分，选择**添加动作**，搜索并选择**创建场景**。
+3. 为临时场景输入**场景实体 ID**，例如 `before`。
+4. 在**实体快照**下，选择要保存其当前状态的实体。
+5. 添加更改设备的动作。
+6. 要恢复保存的状态，为临时场景添加[**激活场景**](/actions/scene.turn_on/)动作。
+   - 临时场景只有在**创建场景**运行后才存在，因此通常无法在列表中选择它。请改为在该动作上选择**菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**，并输入场景的实体 ID：
 
      ```yaml
      action: scene.turn_on
@@ -98,89 +98,89 @@ An automation or a script can save the current states of some devices in a tempo
        entity_id: scene.before
      ```
 
-7. Select **Save**.
+7. 选择**保存**。
 
-For all options of the **Create scene** action, refer to [Create scene](/actions/scene.create/).
+有关**创建场景**动作的所有选项，请参阅[创建场景](/actions/scene.create/)。
 
-## Ways to activate a scene
+## 激活场景的方式
 
-When you activate a scene, Home Assistant sets each of its devices and entities to the state stored in the scene. You can activate a scene in several ways:
+当您激活场景时，Home Assistant 会将其每个设备和实体设置为场景中存储的状态。您可以通过多种方式激活场景：
 
-- From the list of scenes:
-  - Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}. In the row of the scene, select **Menu** {% icon "mdi:dots-vertical" %} > **Apply**.
-- From the scene editor:
-  - Open the scene, and select **Menu** {% icon "mdi:dots-vertical" %} > **Apply**.
-  - **Apply** isn't available in **Live Edit**, or before you save the scene. In **Live Edit**, the scene is already applied.
-- From a dashboard:
-  - Add the scene to a card, for example, an [Entities card](/dashboards/entities/), and select **Activate**.
-- With Assist:
-  - [Expose the scene to Assist](/voice_control/voice_remote_expose_devices/), and say, for example, "Activate movie night scene".
-- From an automation or a script:
-  - Use the [**Activate scene**](/actions/scene.turn_on/) action.
+- 从场景列表：
+  - 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}。在场景所在行，选择**菜单** {% icon "mdi:dots-vertical" %} > **应用**。
+- 从场景编辑器：
+  - 打开场景，选择**菜单** {% icon "mdi:dots-vertical" %} > **应用**。
+  - **应用**在**实时编辑**模式下或保存场景之前不可用。在**实时编辑**模式下，场景已经应用。
+- 从仪表盘：
+  - 将场景添加到卡片中，例如[实体卡片](/dashboards/entities/)，然后选择**激活**。
+- 通过 Assist：
+  - [将场景暴露给 Assist](/voice_control/voice_remote_expose_devices/)，然后说，例如，“激活电影之夜场景”。
+- 从自动化或脚本：
+  - 使用[**激活场景**](/actions/scene.turn_on/)动作。
 
-To start an automation when a scene is activated, use the [**Scene activated**](/triggers/scene.activated/) trigger.
+要在场景被激活时启动自动化，请使用[**场景已激活**](/triggers/scene.activated/)触发器。
 
-## Editing a scene
+## 编辑场景
 
-You edit a scene in the scene editor. The scene editor can edit scenes that are stored in your `scenes.yaml` file and have an `id`. This includes all scenes that you create in the scene editor.
+您在场景编辑器中编辑场景。场景编辑器可以编辑存储在您的 `scenes.yaml` 文件中且具有 `id` 的场景。这包括您在场景编辑器中创建的所有场景。
 
-### Editing a scene in the visual editor
+### 在可视化编辑器中编辑场景
 
-To add devices, or to change the states that a scene stores, edit the scene in **Live Edit**. While you edit, the scene is applied to your devices. To only remove devices or entities, you don't need **Live Edit**: you can remove them in **Review Mode**, and select **Save**.
+要添加设备或更改场景存储的状态，请在**实时编辑**模式下编辑场景。编辑时，场景会应用到您的设备上。如果只是要移除设备或实体，则不需要**实时编辑**：您可以在**审阅模式**下移除它们，然后选择**保存**。
 
-1. Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}, and open the scene.
-   - The editor opens in **Review Mode**.
-2. Select **Live Edit**.
-   - The scene is applied to your devices. If you have unsaved changes, select **Save and Live Edit**.
-3. Add devices and entities, or change their states.
-4. Select **Save**.
+1. 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}，打开该场景。
+   - 编辑器以**审阅模式**打开。
+2. 选择**实时编辑**。
+   - 场景会应用到您的设备上。如果您有未保存的更改，请选择**保存并实时编辑**。
+3. 添加设备和实体，或更改它们的状态。
+4. 选择**保存**。
 
-### Editing a scene in the YAML editor
+### 在 YAML 编辑器中编辑场景
 
-In the YAML editor, you see and change the YAML of the scene directly, for example, to change a value, or to paste entities from another scene. The YAML editor doesn't apply the scene to your devices.
+在 YAML 编辑器中，您可以直接查看和更改场景的 YAML，例如更改某个值，或从另一个场景粘贴实体。YAML 编辑器不会将场景应用到您的设备上。
 
-1. Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}, and open the scene.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in YAML**.
-   - If the editor was in **Live Edit**, your devices go back to the states they had before.
-3. Change the YAML, and select **Save**.
-4. To go back to the visual editor, select **Menu** {% icon "mdi:dots-vertical" %} > **Edit in visual editor**.
-   - The editor switches to **Review Mode**.
+1. 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}，打开该场景。
+2. 选择**菜单** {% icon "mdi:dots-vertical" %} > **在 YAML 中编辑**。
+   - 如果编辑器之前处于**实时编辑**模式，您的设备会恢复到之前的状态。
+3. 更改 YAML，然后选择**保存**。
+4. 要返回可视化编辑器，选择**菜单** {% icon "mdi:dots-vertical" %} > **在可视化编辑器中编辑**。
+   - 编辑器切换到**审阅模式**。
 
-### Renaming a scene
+### 重命名场景
 
-You can change the name of a scene, and its icon, area, category, and labels, without changing its devices and their states.
+您可以更改场景的名称及其图标、区域、分类和标签，而不会更改其设备及其状态。
 
-1. Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}, and open the scene.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-3. Change the **Name**, and the other details that you want to change.
-4. Select **Rename**.
-5. To keep the changes, select **Save**.
-   - **Rename** only changes the scene in the editor. If you leave the editor without saving, it asks whether you want to leave, and the changes are lost.
+1. 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}，打开该场景。
+2. 选择**菜单** {% icon "mdi:dots-vertical" %} > **重命名**。
+3. 更改**名称**以及您想更改的其他详细信息。
+4. 选择**重命名**。
+5. 要保留更改，请选择**保存**。
+   - **重命名**只在编辑器中更改场景。如果您未保存就离开编辑器，它会询问您是否要离开，更改将会丢失。
 
-Renaming a scene doesn't change its entity ID, for example, `scene.movie_night`. To change the entity ID, refer to [Changing the attributes of an entity](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity).
+重命名场景不会更改其实体 ID，例如 `scene.movie_night`。要更改实体 ID，请参阅[更改实体的属性](/docs/configuration/customizing-entities/#changing-the-attributes-of-an-entity)。
 
-### Scenes you can't edit in the scene editor
+### 无法在场景编辑器中编辑的场景
 
-The scene editor can't edit scenes that aren't in `scenes.yaml`, or that don't have an `id`. Depending on where such a scene comes from, change it as follows:
+场景编辑器无法编辑不在 `scenes.yaml` 中或没有 `id` 的场景。根据此类场景的来源，按以下方式更改它：
 
-- Scenes in another YAML file: Move the scene to `scenes.yaml`, and give it an `id`. For the steps, refer to [Editing a YAML scene in the scene editor](/integrations/scene/#editing-a-yaml-scene-in-the-scene-editor).
-- Scenes from another integration: Change the scene where that integration manages its scenes. For details, refer to [Scenes from other integrations](/integrations/scene/#scenes-from-other-integrations).
-- Temporary scenes from the **Create scene** action: These can't be edited. To change one, run **Create scene** again with the same **Scene entity ID**.
+- 另一个 YAML 文件中的场景：将该场景移动到 `scenes.yaml`，并为其添加 `id`。有关步骤，请参阅[在场景编辑器中编辑 YAML 场景](/integrations/scene/#editing-a-yaml-scene-in-the-scene-editor)。
+- 来自其他集成的场景：在该集成管理其场景的地方更改场景。有关详细信息，请参阅[来自其他集成的场景](/integrations/scene/#scenes-from-other-integrations)。
+- 来自**创建场景**动作的临时场景：这些无法编辑。要更改其中一个，请使用相同的**场景实体 ID** 再次运行**创建场景**。
 
-## Deleting a scene
+## 删除场景
 
-If you don't need a scene anymore, you can delete it. Automations, scripts, and dashboards that use the scene can't activate it after that.
+如果您不再需要某个场景，可以删除它。使用该场景的自动化、脚本和仪表盘在此之后将无法激活它。
 
-To delete a scene from the list of scenes:
+要从场景列表中删除场景：
 
-1. Go to {% my scenes title="**Settings** > **Automations & scenes** > **Scenes**" %}.
-2. In the row of the scene, select **Menu** {% icon "mdi:dots-vertical" %} > **Delete**.
-3. To confirm, select **Delete**.
+1. 前往 {% my scenes title="**设置** > **自动化与场景** > **场景**" %}。
+2. 在场景所在行，选择**菜单** {% icon "mdi:dots-vertical" %} > **删除**。
+3. 要确认，请选择**删除**。
 
-### Scenes you can't delete in the scene editor
+### 无法在场景编辑器中删除的场景
 
-You can only delete scenes that you can edit in the scene editor. For which scenes those are, refer to [Scenes you can't edit in the scene editor](#scenes-you-cant-edit-in-the-scene-editor). To delete another scene, use the method that matches where it comes from:
+您只能删除可以在场景编辑器中编辑的场景。关于哪些场景可以编辑，请参阅[无法在场景编辑器中编辑的场景](#scenes-you-cant-edit-in-the-scene-editor)。要删除其他场景，请使用与其来源相匹配的方法：
 
-- Scenes in another YAML file, or in `scenes.yaml` without an `id`: Remove the scene from its YAML file, and then [reload the scenes](/integrations/scene/#reloading-scenes).
-- Scenes from another integration: Delete the scene where that integration manages its scenes. For details, refer to [Scenes from other integrations](/integrations/scene/#scenes-from-other-integrations).
-- Temporary scenes from the **Create scene** action: Use the [**Delete scene**](/actions/scene.delete/) action.
+- 另一个 YAML 文件中的场景，或 `scenes.yaml` 中没有 `id` 的场景：从其 YAML 文件中移除该场景，然后[重新加载场景](/integrations/scene/#reloading-scenes)。
+- 来自其他集成的场景：在该集成管理其场景的地方删除场景。有关详细信息，请参阅[来自其他集成的场景](/integrations/scene/#scenes-from-other-integrations)。
+- 来自**创建场景**动作的临时场景：使用[**删除场景**](/actions/scene.delete/)动作。

@@ -1,45 +1,45 @@
 ---
 type: card
-title: "Statistics graph card"
-sidebar_label: Statistics graph
-description: "The statistics graph card allows you to display a graph with statistics data for each of the entities listed."
+title: "统计图表卡片"
+sidebar_label: 统计图表
+description: "统计图表卡片允许您为列出的每个实体显示一个包含统计数据图表。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The statistics graph card allows you to display a graph of statistics data for each of the entities listed.
+统计图表卡片允许您为列出的每个实体显示一个统计数据图表。
 
 <p class='img'>
 <img src='/images/dashboards/statistics_graph_line.png' alt='Screenshot of the statistics graph card for power entities'>
-Screenshot of the statistics graph card with no metered entities and `chart_type` `line`.
+无计量实体且 `chart_type` 为 `line` 时的统计图表卡片截图。
 </p>
 
 <p class='img'>
 <img src='/images/dashboards/statistics_graph_bar.png' alt='Screenshot of the statistics graph card for energy entities'>
-Screenshot of the statistics graph card with a metered entity and `chart_type` `bar`.
+有一个计量实体且 `chart_type` 为 `bar` 时的统计图表卡片截图。
 </p>
 
 <p class='img'>
 <img src='/images/dashboards/statistics_graph_bar_stack.png' alt='Screenshot of the statistics graph card as a bar chart with stacked values'>
-Screenshot of the statistics graph card with values stacked using `chart_type` `bar-stack`.
+使用 `chart_type` `bar-stack` 将数值堆叠显示的统计图表卡片截图。
 </p>
 
-Statistics are gathered every 5 minutes and also hourly for sensors with a state_class of measurement, total or total_increasing. The 5-minute statistics will be retained for the duration set in the [recorder configuration](/integrations/recorder/#purge_keep_days), and hourly statistics will be retained indefinitely. It will either keep the <abbr title="Minimum">`min`</abbr>, <abbr title="Maximum">`max`</abbr>, and <abbr title="Average">`mean`</abbr> of a sensor's value for a specific hour or the <abbr title="Total">`sum`</abbr> for a metered entity.
+对于 state_class 为 measurement、total 或 total_increasing 的传感器，统计数据每 5 分钟收集一次，同时也会每小时收集一次。5 分钟统计数据将按照[记录器配置](/integrations/recorder/#purge_keep_days)中设置的时长保留，而每小时统计数据将无限期保留。对于特定小时，它会保留传感器数值的 <abbr title="Minimum">`min`</abbr>（最小值）、<abbr title="Maximum">`max`</abbr>（最大值）和 <abbr title="Average">`mean`</abbr>（平均值），或者对于计量实体保留 <abbr title="Total">`sum`</abbr>（总和）。
 
-If your sensor doesn't work with statistics, check [this](/more-info/statistics/).
+如果您的传感器无法使用统计数据，请查看[此页面](/more-info/statistics/)。
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式或只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -48,88 +48,88 @@ type:
   type: string
 entities:
   required: true
-  description: "A list of entity IDs or `entity` objects (see below), or an external statistic id"
+  description: "实体 ID 或 `entity` 对象（见下文）的列表，或外部统计 ID"
   type: list
 days_to_show:
   required: false
-  description: Days to show in graph. Minimum is 1 day.
+  description: 图表中显示的天数。最小为 1 天。
   type: integer
   default: 30
 chart_type:
   required: false
-  description: If the graph should be rendered as a `bar` or a `line` chart. Alternatively, using `bar-stack` or `line-stack` select stacked versions of the chart.
+  description: 图表应渲染为 `bar` 还是 `line` 图表。或者，使用 `bar-stack` 或 `line-stack` 选择堆叠版本的图表。
   type: string
 stat_types:
   required: false
-  description: The statistics types to render. `min`, `max`, `mean`, `sum`, `state`, `change`. When using stacked charts, it is recommended to select only one option.
+  description: 要渲染的统计类型。`min`、`max`、`mean`、`sum`、`state`、`change`。使用堆叠图表时，建议只选择一个选项。
   type: list
 title:
   required: false
-  description: The card title.
+  description: 卡片标题。
   type: string
 period:
   required: false
-  description: The period of the rendered graph. `5minute`, `hour`, `day`, `week`, `month` or `year`. If `energy_date_selection` is true, and `period` is not defined or set to `auto`, the chart period will auto-select between month/day/hour based on the selected date range.
+  description: 渲染图表的周期。`5minute`、`hour`、`day`、`week`、`month` 或 `year`。如果 `energy_date_selection` 为 true，且 `period` 未定义或设置为 `auto`，图表周期将根据所选日期范围在月/日/小时之间自动选择。
   type: string  
 hide_legend:
   required: false
-  description:  If true, the legend will be hidden.
+  description: 如果为 true，则隐藏图例。
   type: boolean  
   default: false
 logarithmic_scale:
   required: false
-  description: If true, numerical values on the Y-axis will be displayed with a logarithmic scale.
+  description: 如果为 true，Y 轴上的数值将以对数刻度显示。
   type: boolean
   default: false
 min_y_axis:
   required: false
-  description: Lower bound for the Y-axis range.
+  description: Y 轴范围的下限。
   type: float
 max_y_axis:
   required: false
-  description: Upper bound for the Y-axis range.
+  description: Y 轴范围的上限。
   type: float
 fit_y_data:
   required: false
-  description: If true, configured Y-axis bounds would automatically extend (but not shrink) to fit the data.
+  description: 如果为 true，配置的 Y 轴边界将自动扩展（但不会缩小）以适应数据。
   type: boolean
   default: false
 expand_legend:
   required: false
-  description: If true, the legend will show all items initially
+  description: 如果为 true，图例初始将显示所有项目
   type: boolean
   default: false
 energy_date_selection:
   required: false
-  description: If true, chart date range will follow the date selected on an `energy-date-selection` card on the same view, similar to energy cards.
+  description: 如果为 true，图表日期范围将跟随同一视图上 `energy-date-selection` 卡片所选的日期，类似于能量卡片。
   type: boolean  
   default: false
 collection_key:
   required: false
-  description: If using `energy_date_selection`, you can set a custom key to match the optional key of an `energy-date-selection` card. This is not typically required, but can be useful if multiple date selection cards are used on the same view.  
+  description: 如果使用 `energy_date_selection`，您可以设置一个自定义键来匹配 `energy-date-selection` 卡片的可选键。这通常不是必需的，但在同一视图上使用多个日期选择卡片时可能会很有用。  
   type: string
 {% endconfiguration %}
 
-### Options for entities
+### 实体选项
 
-If you define entities as objects instead of strings, you can add more customization and configuration:
+如果您将实体定义为对象而不是字符串，则可以添加更多自定义和配置：
 
 {% configuration %}
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串或名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 color:
   required: false
-  description: Custom color. Can be defined as `red` (named color), `'#ff0000'` (hex format), `rgb(255, 0, 0)` (RGB format).
+  description: 自定义颜色。可以定义为 `red`（命名颜色）、`'#ff0000'`（十六进制格式）、`rgb(255, 0, 0)`（RGB 格式）。
   type: string
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: statistics-graph

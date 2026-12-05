@@ -1,206 +1,206 @@
 ---
-title: "Assist on Android"
+title: "Android 上的 Assist"
 related:
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 将实体暴露给语音助手
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 的最佳实践
   - docs: /voice_control/about_wake_word/
-    title: About wake words
+    title: 关于唤醒词
   - url: https://companion.home-assistant.io/docs/getting_started/
     title: Home Assistant Companion App
   - url: https://support.nabucasa.com/hc/categories/24451727188125
     title: Voice Preview Edition
 ---
 
-## Assist on Android phones
+## Android 手机上的 Assist
 
-Assist can be used on Android phones and tablets using the [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/).
+Assist 可以在 Android 手机和平板电脑上通过 [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/) 使用。
 
-### Prerequisites
+### 前提条件
 
-- [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/) installed
-- Have an assistant set up. For example, set one up with [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) or [run it locally](/voice_control/voice_remote_local_assistant/).
-- The devices you want to control with Assist are [exposed to Assist](/voice_control/voice_remote_expose_devices/) and you have checked most of the [best practices](/voice_control/best_practices/)
+- 已安装 [Home Assistant Companion App](https://companion.home-assistant.io/docs/getting_started/)
+- 已设置好一个助手。例如，通过 [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 设置一个，或者[在本地运行](/voice_control/voice_remote_local_assistant/)。
+- 您想用 Assist 控制的设备已[暴露给 Assist](/voice_control/voice_remote_expose_devices/)，并且您已检查了大部分[最佳实践](/voice_control/best_practices/)
 
-### Starting Assist in Home Assistant
+### 在 Home Assistant 中启动 Assist
 
-1. On your phone, open Home Assistant.
-2. In the top-right corner, select the three-dots menu and select **Assist**.
-3. [Give a command](/voice_control/custom_sentences/).
+1. 在手机上打开 Home Assistant。
+2. 在右上角，选择三点菜单并选择 **Assist**。
+3. [说出一条命令](/voice_control/custom_sentences/)。
 
-### Setting up Home Assistant Assist as default assistant app
+### 将 Home Assistant Assist 设置为默认助手应用
 
-To define Home Assistant Assist as default assistant app on your Android phone, follow these steps:
+要将 Home Assistant Assist 定义为 Android 手机上的默认助手应用，请按照以下步骤操作：
 
-1. On your Android phone, open the **Home Assistant** app.
-2. Go to **Settings** > **Companion app**.
-3. Select **Assist for Android**.
-4. Select **Set as default**.
-5. In the system settings that open, select **Default digital assistant app**.
-   - On some Android versions, this might be labeled **Voice Assistant** or **Assist app**.
-6. Select **Home Assistant**.
-7. Go back to the **Home Assistant** app. You should now see that **Assist** is your default assistant.
-8. Start Assist using the gesture to start an assistant. The gesture may differ depending on your Android version:
-   - Swipe from the bottom left corner.
-   - Long press the power button.
-   - Hold the home button (square button at the bottom).
-9. You can now also start Assist from your lock screen.
+1. 在 Android 手机上，打开 **Home Assistant** 应用。
+2. 前往 **Settings** > **Companion app**。
+3. 选择 **Assist for Android**。
+4. 选择 **Set as default**。
+5. 在打开的系统设置中，选择 **Default digital assistant app**。
+   - 在某些 Android 版本上，此项可能标记为 **Voice Assistant** 或 **Assist app**。
+6. 选择 **Home Assistant**。
+7. 返回 **Home Assistant** 应用。您现在应该看到 **Assist** 已成为您的默认助手。
+8. 使用启动助手的手势启动 Assist。手势可能因您的 Android 版本而异：
+   - 从左下角向上滑动。
+   - 长按电源按钮。
+   - 长按主屏幕按钮（底部的方形按钮）。
+9. 您现在也可以从锁屏界面启动 Assist。
    <lite-youtube videoid="8TsutVHj7LQ" videotitle="Use Home Assistant from anywhere on Android"></lite-youtube>
 
-To activate Assist hands-free, [enable wake word detection](#enabling-wake-word-detection-on-android).
+要免提激活 Assist，请[启用唤醒词检测](#enabling-wake-word-detection-on-android)。
 
-### About wake word detection on Android
+### 关于 Android 上的唤醒词检测
 
-Wake word detection allows you to activate Assist hands-free by saying a wake word like "Hey Jarvis" or "Hey Nabu". Your Android device uses [microWakeWord](/voice_control/about_wake_word/#about-on-device-wake-word-processing-microwakeword) to process wake words locally on the device, which means your audio stays private and no audio is sent to Home Assistant until after the wake word is detected.
+唤醒词检测让您可以通过说出像 "Hey Jarvis" 或 "Hey Nabu" 这样的唤醒词来免提激活 Assist。您的 Android 设备使用 [microWakeWord](/voice_control/about_wake_word/#about-on-device-wake-word-processing-microwakeword) 在设备本地处理唤醒词，这意味着您的音频保持私密，在检测到唤醒词之前不会有任何音频发送到 Home Assistant。
 
 {% important %}
-Wake word detection continuously monitors audio for wake words, which has a noticeable impact on battery life. Consider disabling wake word detection when you don't need it or [control it remotely from Home Assistant](#controlling-wake-word-detection-from-home-assistant) to turn it on only when needed.
+唤醒词检测会持续监听音频以寻找唤醒词，这对电池续航有明显影响。请考虑在不需要时禁用唤醒词检测，或者[从 Home Assistant 远程控制它](#controlling-wake-word-detection-from-home-assistant)，仅在需要时开启。
 {% endimportant %}
 
 {% note %}
-Wake word detection on Android uses more battery than "Ok Google" because Google Assistant has access to dedicated low-power hardware for wake word detection on supported devices. Unfortunately, Google does not make this specialized hardware accessible to third-party app developers, forcing apps like Home Assistant to rely on standard audio processing, which consumes more power by keeping the CPU on all the time. This platform limitation means third-party voice assistants cannot achieve the same battery efficiency as Google's built-in assistant.
+Android 上的唤醒词检测比 "Ok Google" 更耗电，因为 Google Assistant 在支持的设备上可以使用专用的低功耗硬件进行唤醒词检测。遗憾的是，Google 不向第三方应用开发者开放这种专用硬件，迫使像 Home Assistant 这样的应用只能依赖标准音频处理，这需要让 CPU 一直保持开启，从而消耗更多电量。这一平台限制意味着第三方语音助手无法达到与 Google 内置助手相同的电池效率。
 {% endnote %}
 
-Wake word detection runs entirely on your Android device, which means it works without an active internet connection (though executing commands still requires connectivity to your Home Assistant instance). When multiple devices detect the same wake word simultaneously (like another Android phone or a Voice Preview Edition), only the first device to capture the wake word will keep the Assist session open while other devices automatically cancel their sessions.
+唤醒词检测完全在您的 Android 设备上运行，这意味着它无需有效的互联网连接即可工作（不过执行命令仍需要连接到您的 Home Assistant 实例）。当多个设备同时检测到相同的唤醒词时（比如另一部 Android 手机或 Voice Preview Edition），只有第一个捕获到唤醒词的设备会保持 Assist 会话开启，其他设备会自动取消各自的会话。
 
-### Enabling wake word detection on Android
+### 在 Android 上启用唤醒词检测
 
 {% note %}
-Wake word detection on Android is experimental.
+Android 上的唤醒词检测是实验性功能。
 
-If the app becomes unresponsive or stops opening as expected, disable Home Assistant as your default digital assistant to disable wake-word detection:
+如果应用变得无响应或无法正常打开，请将 Home Assistant 从默认数字助手中取消设置，以禁用唤醒词检测：
 
-- On your Android phone, go to **Settings** > **Apps** > **Default apps** > **Digital assistant app** and select a different assistant or **None**.
-- If you run into issues, please [open an issue on GitHub](https://github.com/home-assistant/android/issues) so the team can look into it.
+- 在 Android 手机上，前往 **Settings** > **Apps** > **Default apps** > **Digital assistant app**，选择其他助手或 **None**。
+- 如果您遇到问题，请[在 GitHub 上提交 issue](https://github.com/home-assistant/android/issues)，以便团队进行调查。
 {% endnote %}
 
-To enable wake word detection on your Android device, follow these steps:
+要在您的 Android 设备上启用唤醒词检测，请按照以下步骤操作：
 
-#### Prerequisites
+#### 前提条件
 
-- Home Assistant Companion App version 2026.2.3 or later
-- Assist set as the [default assistant app](#setting-up-home-assistant-assist-as-default-assistant-app)
-- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) or a manually configured [local Assist pipeline](/voice_control/voice_remote_local_assistant)
+- Home Assistant Companion App 版本 2026.2.3 或更高
+- Assist 已设置为[默认助手应用](#setting-up-home-assistant-assist-as-default-assistant-app)
+- [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的[本地 Assist 管道](/voice_control/voice_remote_local_assistant)
 
-#### To enable wake word detection
+#### 启用唤醒词检测
 
-1. On your Android phone, open the **Home Assistant** app.
-2. Go to **Settings** > **Companion app**.
-3. Open **Assist for Android**.
-4. Enable **Wake word detection**.
-5. Select a wake word from the available options:
+1. 在 Android 手机上，打开 **Home Assistant** 应用。
+2. 前往 **Settings** > **Companion app**。
+3. 打开 **Assist for Android**。
+4. 启用 **Wake word detection**。
+5. 从可用选项中选择一个唤醒词：
    - Hey Nabu
    - Hey Jarvis
    - Hey Mycroft
-   Result: Once enabled, wake word detection works even when your device is locked or the app is in the background.
-6. To use Assist on Android, say your chosen wake word, wait for the listening prompt, and then speak your command.
+   结果：启用后，即使设备已锁定或应用在后台运行，唤醒词检测也能正常工作。
+6. 要在 Android 上使用 Assist，请说出您选择的唤醒词，等待聆听提示出现，然后说出您的命令。
 
-#### Controlling wake word detection from Home Assistant
+#### 从 Home Assistant 控制唤醒词检测
 
-You can turn wake word detection on or off remotely from Home Assistant. This is useful for automations that enable wake word detection only when you're at home or during specific times to save battery.
+您可以从 Home Assistant 远程开启或关闭唤醒词检测。这对于仅在您在家时或特定时间段内启用唤醒词检测以节省电量的自动化非常有用。
 
-Use the `command_wake_word_detection` command with `turn_on` or `turn_off` to control wake word detection. For details on how to send commands to the companion app, see the [notification commands documentation](https://companion.home-assistant.io/docs/notifications/notification-commands/).
+使用 `command_wake_word_detection` 命令配合 `turn_on` 或 `turn_off` 来控制唤醒词检测。有关如何向 companion app 发送命令的详细信息，请参阅[通知命令文档](https://companion.home-assistant.io/docs/notifications/notification-commands/)。
 
-### Using Assist with multiple Home Assistant servers
+### 在多个 Home Assistant 服务器上使用 Assist
 
-Once Assist has been defined as the default digital assistant on your phone, you can use Assist with multiple servers. This can be useful for example, if you maintain a Home Assistant instance for someone else's home.
+一旦 Assist 被定义为手机上的默认数字助手，您就可以在多个服务器上使用 Assist。例如，如果您为别人的家维护一个 Home Assistant 实例，这会很有用。
 
-1. Make sure you have a voice assistant set up on the Home Assistant servers.
-2. Make sure the servers are added to the companion app.
-   - On the Android phone, go to **Settings** > **Companion app** and select **Add server**.
-   - From the list, select the additional server.
-3. Start Assist using the gesture to start an assistant. The gesture may differ depending on the version.
-   - Swipe from the bottom left corner.
-   - Long press the power button.
-   - Hold the home button (square button at the bottom).
-4. Open the assistant drop-down menu.
-5. Select the assistant from the instance you want to speak to.
-   - Speak your command.
+1. 确保您已在 Home Assistant 服务器上设置好语音助手。
+2. 确保这些服务器已添加到 companion app 中。
+   - 在 Android 手机上，前往 **Settings** > **Companion app**，选择 **Add server**。
+   - 从列表中选择额外的服务器。
+3. 使用启动助手的手势启动 Assist。手势可能因版本而异。
+   - 从左下角向上滑动。
+   - 长按电源按钮。
+   - 长按主屏幕按钮（底部的方形按钮）。
+4. 打开助手下拉菜单。
+5. 从您想要对话的实例中选择助手。
+   - 说出您的命令。
 
-### Using Assist via shortcut
+### 通过快捷方式使用 Assist
 
-1. On your phone, open the **Widgets** panel.
-2. From the list, select **Home Assistant**.
-3. Long tap the **Assist** icon and drag it onto your home screen.
-4. Select the server and the assistant.
-5. If you want to be able to use voice control, enable the **Start listening** toggle.
-6. Repeat this procedure for each server you want to connect to, for example, if you support someone else's home.
+1. 在手机上，打开 **Widgets** 面板。
+2. 从列表中选择 **Home Assistant**。
+3. 长按 **Assist** 图标并将其拖到主屏幕上。
+4. 选择服务器和助手。
+5. 如果您希望能够使用语音控制，请启用 **Start listening** 开关。
+6. 对您想要连接的每台服务器重复此过程，例如，如果您在为别人的家提供支持。
 
-## Assist on Wear OS
+## Wear OS 上的 Assist
 
-Assist is available on Wear OS using the [Home Assistant Companion App](https://companion.home-assistant.io/) for Android and "Assist" tile.
+Assist 可通过适用于 Android 的 [Home Assistant Companion App](https://companion.home-assistant.io/) 和 "Assist" 磁贴在 Wear OS 上使用。
 
 <lite-youtube videoid="Dr_ZCbt8w5k" videotitle="Assist on Wear OS"></lite-youtube>
 
-### Setting up Assist on Wear OS
+### 在 Wear OS 上设置 Assist
 
-The way how Assist can be set up on your phone may differ depending on your version of Wear OS.
+在手机上设置 Assist 的方式可能因您的 Wear OS 版本而异。
 
-1. After [installing the companion app](https://companion.home-assistant.io/docs/getting_started/) on your watch and connecting it to your Home Assistant, Assist appears automatically on the **Apps screen**.
+1. 在手表上[安装 companion app](https://companion.home-assistant.io/docs/getting_started/) 并将其连接到您的 Home Assistant 后，Assist 会自动出现在 **Apps screen** 上。
 
     ![Assist app](/images/assist/wearos_assist_app.png)
 
-2. To add an Assist tile, in the Wear OS app, go to the **Tiles** area, select **Add tile** > **Assist**.
+2. 要添加 Assist 磁贴，请在 Wear OS 应用中，前往 **Tiles** 区域，选择 **Add tile** > **Assist**。
 
     ![Conversation tile](/images/assist/android_tile.png)
 
-### Adding Assist to the watch face
+### 将 Assist 添加到表盘
 
-1. On your phone, open the **Watch** app and select **Watch faces**.
-2. Make sure you select a watch face that supports complications (little shortcut icons).
-3. Tap **Edit**.
-4. In the **Complications** section, select one of the slots and choose **Assist**.
-   - If you just recently added the Home Assistant app, Assist may not be listed yet.
-   - After rebooting your watch, under **Complications**, there should be a section with Home Assistant icons.
-5. Save your changes. You should now see Assist as a complication on your watch face.
+1. 在手机上，打开 **Watch** 应用并选择 **Watch faces**。
+2. 确保您选择的表盘支持复杂功能（complications，即小的快捷图标）。
+3. 点按 **Edit**。
+4. 在 **Complications** 部分，选择其中一个插槽并选择 **Assist**。
+   - 如果您最近才添加 Home Assistant 应用，Assist 可能尚未列出。
+   - 重启手表后，在 **Complications** 下应该会出现一个包含 Home Assistant 图标的部分。
+5. 保存更改。您现在应该能在表盘上看到 Assist 作为复杂功能显示。
 
      ![Assist complication](/images/assist/android_watch_5.png)
 
-### Using Assist on Wear OS
+### 在 Wear OS 上使用 Assist
 
-1. On your watch, open Assist.
-   - For example, swipe left until the **Assist** button is visible.
+1. 在手表上，打开 Assist。
+   - 例如，向左滑动直到 **Assist** 按钮可见。
 
     ![Assist button](/images/assist/android_watch_1.png)
 
-2. After tapping **Assist**, wait for **How can I assist?** to be displayed and the microphone to start pulsing.
+2. 点按 **Assist** 后，等待 **How can I assist?** 显示并且麦克风开始脉动。
 
     ![How can I assist](/images/assist/android_watch_2.png)
 
-3. Speak your command.
+3. 说出您的命令。
 
     ![Assist speak your command](/images/assist/android_watch_3.png)
 
-4. To change the assistant, tap the current assistant (**Home Assistant Link** in the screenshot above).
-   - Select the assistant from the list.
+4. 要更改助手，请点按当前助手（上方截图中的 **Home Assistant Link**）。
+   - 从列表中选择助手。
 
    ![List of assistants](/images/assist/android_watch_6.png)
 
-### Setting up Home Assistant Assist as default assistant app on a Wear OS watch
+### 在 Wear OS 手表上将 Home Assistant Assist 设置为默认助手应用
 
-This procedure was written using Wear OS version 4.0. The exact steps may vary depending on the watch and software version.
+此流程是使用 Wear OS 4.0 版本编写的。具体步骤可能因手表和软件版本而异。
 
-To define Home Assistant Assist as default assistant app, follow these steps:
+要将 Home Assistant Assist 定义为默认助手应用，请按照以下步骤操作：
 
-1. On the watch, navigate to the **Apps screen** and select the cogwheel {% icon "mdi:cog-outline" %}.
-2. Go to **Apps** > **Choose default apps** > **Digital assistant app**.
-3. From the list, select **Home Assistant**.
-4. When you go back one step, under **Default app**, it now says **HA: Assist**.
-5. On some watches, you can now start Assist by pressing the crown key.
-   - If this does not work, you can manually assign Assist to a button.
-6. Now, use your key and speak a command.
+1. 在手表上，导航到 **Apps screen** 并选择齿轮图标 {% icon "mdi:cog-outline" %}。
+2. 前往 **Apps** > **Choose default apps** > **Digital assistant app**。
+3. 从列表中选择 **Home Assistant**。
+4. 当您返回上一步时，在 **Default app** 下现在会显示 **HA: Assist**。
+5. 在某些手表上，您现在可以通过按下表冠按键启动 Assist。
+   - 如果这不起作用，您可以手动将 Assist 分配给某个按钮。
+6. 现在，使用您的按键并说出一条命令。
 
-### Assigning a button to Assist
+### 将按钮分配给 Assist
 
-Depending on your watch, you can assign Assist to a button so that you can start it directly with a long or double press.
+根据您的手表，您可以将 Assist 分配给某个按钮，以便通过长按或双击直接启动它。
 
-1. On your watch, go to **Settings** > **Advances features** > **Customize keys**.
-2. Assign a key:
-   - To use double press, tap **Home key** > **Double press**. From the list of apps, select **HA: Assist**.
-   - On a Galaxy watch, if Assist is set as the default, you can use long press. Tap **Home key**, then tap **press and hold**. Select **Assistant**.
-     - Then long press the home key, and from the selection, select **HA: Assist**.
-     - Select **Always**.
+1. 在手表上，前往 **Settings** > **Advances features** > **Customize keys**。
+2. 分配一个按键：
+   - 要使用双击，请点按 **Home key** > **Double press**。从应用列表中选择 **HA: Assist**。
+   - 在 Galaxy 手表上，如果 Assist 已设为默认，您可以使用长按。点按 **Home key**，然后点按 **press and hold**。选择 **Assistant**。
+     - 然后长按主屏幕按键，从选项中选择 **HA: Assist**。
+     - 选择 **Always**。
 
      ![List of assistants](/images/assist/android_watch_7.png)
-3. Now, use your key and speak a command.
+3. 现在，使用您的按键并说出一条命令。

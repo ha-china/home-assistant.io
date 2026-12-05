@@ -1,25 +1,25 @@
 ---
-title: "Who is Home Assistant for?"
-description: "Home Assistant is used by millions of households, from people setting up their first smart home to long-time enthusiasts who want full local control of their devices."
+title: "Home Assistant 适合谁使用？"
+description: "Home Assistant 被全球数百万家庭使用，从正在搭建第一个智能家居的新手，到希望对设备拥有完全本地控制权的资深爱好者。"
 ha_category: About Home Assistant
 ---
 
-Home Assistant is used by millions of households around the world, ranging from people setting up their first smart home to long-time enthusiasts.
+Home Assistant 被全球数百万家庭使用，从正在搭建第一个智能家居的新手，到资深爱好者，应有尽有。
 
-In its early years, Home Assistant was primarily a project for developers and hobbyists, and a lot of older articles still describe it that way. The project has grown a lot since then, and the user base has grown with it. Today, plenty of people who would not call themselves technical use Home Assistant every day.
+在早期，Home Assistant 主要是一个面向开发者和爱好者的项目，很多较早的文章仍然这样描述它。但此后项目已经发展壮大，用户群体也随之增长。如今，许多并不认为自己是技术人员的人每天都在使用 Home Assistant。
 
-It is a particularly good fit if you:
+如果你有以下需求，它尤其适合你：
 
-- Want your smart home to work with any brand of device, not just one ecosystem.
-- Prefer your data and automations to stay in your own home.
-- Want your smart home to keep working when the internet or a vendor's cloud goes down.
-- Are tired of juggling a separate app for every brand you own.
+- 希望你的智能家居能与任何品牌的设备协同工作，而不局限于某一个生态系统。
+- 希望你的数据和自动化（automation）保留在自己家中。
+- 希望在互联网或厂商云服务中断时，你的智能家居仍能继续运行。
+- 已经厌倦了为拥有的每个品牌分别使用一个独立的应用。
 
-[Home Assistant Green](/green/) provides an easy entry point if you are new to the world of smart homes, and the same Home Assistant grows with you as you add more devices and ideas.
+[Home Assistant Green](/green/) 为智能家居世界的新手提供了一个简单的入门方式，而同一个 Home Assistant 会随着你添加更多设备和想法而与你一同成长。
 
-Learn more:
+了解更多：
 
 - [Home Assistant Green](/green/)
-- [Getting started](/getting-started/)
-- [Browse all integrations](/integrations/)
-- [What hardware do I need to run Home Assistant?](/faq/what-hardware-do-i-need/)
+- [入门指南](/getting-started/)
+- [浏览所有集成（integration）](/integrations/)
+- [运行 Home Assistant 需要什么硬件？](/faq/what-hardware-do-i-need/)

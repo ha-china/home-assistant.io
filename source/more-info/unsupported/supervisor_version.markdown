@@ -1,21 +1,20 @@
 ---
-title: "Supervisor Version"
-description: "More information on why supervisor_version marks the installation as unsupported."
+title: "Supervisor 版本"
+description: "关于 supervisor_version 为何将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-Only the latest version of the supervisor is supported. Users may control when Supervisor
-updates by disabling its default auto-update behavior and updating it manually.
-But using any version of Supervisor besides the latest is not supported.
+仅支持最新版本的 Supervisor。用户可以通过禁用其默认的自动更新行为并手动更新，来控制 Supervisor 的更新时机。
+但使用除最新版本之外的任何 Supervisor 版本均不受支持。
 
-## The solution
+## 解决方法
 
-Update Supervisor to the latest version by running the following command:
+运行以下命令将 Supervisor 更新到最新版本：
 ```bash
 ha supervisor update
 ```
-Or re-enable auto update with this command:
+或者使用以下命令重新启用自动更新：
 ```bash
 ha supervisor options --auto-update
 ```

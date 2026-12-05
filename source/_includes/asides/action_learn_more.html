@@ -1,11 +1,11 @@
-<li>{% active_link /docs/automation/action/ Actions in automations %}</li>
-<li>{% active_link /docs/script/ Scripts %}</li>
-<li>{% active_link /docs/automation/targets/ Targets %}</li>
-<li>{% active_link /docs/automation/testing/ Testing automations %}</li>
+<li>{% active_link /docs/automation/action/ 自动化中的动作 %}</li>
+<li>{% active_link /docs/script/ 脚本 %}</li>
+<li>{% active_link /docs/automation/targets/ 目标 %}</li>
+<li>{% active_link /docs/automation/testing/ 测试自动化 %}</li>
 {%- assign current_domain = site.data.action_domains | where: "key", page.domain | first -%}
 {%- if current_domain.learn_more -%}
   {%- for item in current_domain.learn_more -%}
   <li><a href="{{ item.url }}">{{ item.title }}</a></li>
   {%- endfor -%}
 {%- endif -%}
-<li>{% active_link /actions/ All actions %}</li>
+<li>{% active_link /actions/ 所有动作 %}</li>

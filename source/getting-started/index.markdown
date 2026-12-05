@@ -1,14 +1,14 @@
 ---
-title: "Getting started with Home Assistant"
-description: "A step-by-step guide to setting up Home Assistant: installing on your hardware, completing the first-run onboarding, adding your devices, and creating your first automation."
+title: "Home Assistant 入门"
+description: "一步步指导您设置 Home Assistant：在您的硬件上安装、完成首次运行引导、添加设备，并创建您的第一个自动化。"
 body_id: getting_started
 feedback: false
 show_title: true
 ---
 
-Welcome to Home Assistant. This guide walks you through everything you need to get up and running, from picking your hardware to creating your first automation. There are no servers in the cloud and no hidden subscriptions: Home Assistant runs on your own hardware, in your own home, and your data stays with you.
+欢迎来到 Home Assistant。本指南将带您了解上手运行所需的一切，从选择硬件到创建您的第一个自动化。没有云端服务器，也没有隐藏的订阅费用：Home Assistant 运行在您自己的硬件上，在您自己的家中，您的数据始终掌握在您手中。
 
-You do not need to write code or edit configuration files to follow along. Almost everything is done from the user interface. The whole journey, from a fresh install to a working smart home, takes most people about an afternoon.
+跟随本指南操作，您无需编写代码或编辑配置文件。几乎所有操作都可以在用户界面中完成。从全新安装到拥有一个可用的智能家居，大多数人只需一个下午的时间。
 
 <!-- textlint-disable -->
 {% include getting-started/next_step.html step="Installation" link="/installation/" icon="simple-icons:homeassistant" %}

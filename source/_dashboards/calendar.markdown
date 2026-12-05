@@ -1,29 +1,29 @@
 ---
 type: card
-title: "Calendar card"
-sidebar_label: Calendar
-description: "The calendar card displays your calendar entities in a month, day and list view"
+title: "日历卡片"
+sidebar_label: 日历
+description: "日历卡片以月视图、日视图和列表视图显示您的日历实体"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The calendar card displays your {% term calendar %} {% term entities %} in a month, day, and list view (7 days).
+日历卡片以月视图、日视图和列表视图（7 天）显示您的 {% term calendar %} {% term entities %}。
 
 <p class='img'>
-  <img src='/images/dashboards/calendar_card.png' alt='Screenshot of the calendar card'>
-  Screenshot of the calendar card.
+  <img src='/images/dashboards/calendar_card.png' alt='日历卡片的截图'>
+  日历卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -32,38 +32,38 @@ type:
   type: string
 title:
   required: false
-  description: The title of the card.
+  description: 卡片的标题。
   type: string
 initial_view:
   required: false
-  description: "The view that will show first when the card is loaded onto the page. Options are `dayGridMonth`, `dayGridDay`, and `listWeek`. Note that `listWeek` does show the next 7 days, not a calendar week."
+  description: "卡片加载到页面上时首先显示的视图。选项有 `dayGridMonth`、`dayGridDay` 和 `listWeek`。请注意，`listWeek` 显示的是接下来的 7 天，而不是一个日历周。"
   type: string
 entities:
   required: true
-  description: A list of calendar entities that will be displayed in the card.
+  description: 将在卡片中显示的日历实体列表。
   type: list
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题来覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 show_add_event:
   required: false
-  description: Show a button to create a new event. You need at least one calendar that allows you to create events.
+  description: 显示一个用于创建新事件的按钮。您需要至少一个允许您创建事件的日历。
   type: boolean
   default: false
 add_event_style:
   required: false
-  description: "The layout and position of the add event button within the card. Options are `header`, `below`, and `on_top`."
+  description: "添加事件按钮在卡片中的布局和位置。选项有 `header`、`below` 和 `on_top`。"
   type: string
   default: below
 add_event_size:
   required: false
-  description: "The size of the add event button. Options are `small`, `medium`, and `large`. Note that the size is ignored when the style is set to `header`."
+  description: "添加事件按钮的大小。选项有 `small`、`medium` 和 `large`。请注意，当样式设置为 `header` 时，大小设置将被忽略。"
   type: string
   default: small
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: calendar

@@ -1,26 +1,24 @@
 ---
-title: "Restart policy"
-description: "More information on why changing the docker restart policy for containers marks the system as unsupported."
+title: "重启策略"
+description: "有关为什么更改容器的 docker 重启策略会导致系统被标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题
 
-Supervisor needs to start the containers it manages for addons, plugins and Home Assistant in the
-correct order after a system reboot. Changing the restart policy it sets on those containers may
-cause them to start in the wrong order and create errors.
+Supervisor 需要在系统重启后按正确的顺序启动它所管理的用于附加组件（add-on）、插件和 Home Assistant 的容器。更改它为这些容器设置的重启策略可能会导致它们以错误的顺序启动并产生错误。
 
-## The solution
+## 解决方法
 
-If the restart policy of observer was changed, fix it from the host shell with this:
+如果 observer 的重启策略被更改了，请在宿主机 shell 中使用以下命令修复：
 
 ```sh
 docker update hassio_observer --restart always
 ```
 
-For everything else, the restart policy can be fixed with the following command:
+对于其他所有容器，可以使用以下命令修复重启策略：
 
 ```sh
 docker update <container_name> --restart no
 ```
 
-The supervisor log should contain a list of container names with incorrect restart policies.
+Supervisor 日志中应该包含重启策略不正确的容器名称列表。

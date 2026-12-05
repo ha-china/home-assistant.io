@@ -1,31 +1,31 @@
 ---
-title: "Durations in automations and scripts"
-description: "Formats you can use for durations in automations and scripts, such as the For at least option of triggers and conditions, and where you can use templates."
+title: "自动化和脚本中的时长"
+description: "在自动化和脚本中可用于时长的格式，例如触发器和条件的“至少持续”选项，以及可以使用模板的位置。"
 related:
   - docs: /docs/automation/trigger/
-    title: Automation triggers
+    title: 自动化触发器
   - docs: /docs/automation/condition/
-    title: Automation conditions
+    title: 自动化条件
   - docs: /building-blocks/delay/
-    title: Delay
+    title: 延迟
 ---
 
-Several options in automations and scripts take a duration. For example, the **For at least** option of triggers and conditions, the **Delay** action, and the timeout of the wait actions. They all accept durations in the same formats.
+自动化和脚本中的多个选项需要设置时长。例如，触发器和条件的**至少持续**选项、**延迟**动作，以及等待动作的超时时间。它们都接受相同格式的时长。
 
-## Entering a duration in the UI
+## 在 UI 中输入时长
 
-In the UI, you enter a duration in hours, minutes, and seconds. For the **Delay** action and the timeout of the wait actions, you can also enter milliseconds.
+在 UI 中，您可以按时、分、秒输入时长。对于**延迟**动作和等待动作的超时时间，还可以输入毫秒。
 
-The **State changed**, **Numeric state crossed threshold**, and **Template** triggers also let you use a {% term template %} for **For at least**. Under **For at least**, choose **Template** instead of **Duration**, and enter the template. For details, refer to [Templates in durations](#templates-in-durations).
+**状态改变**、**数值状态越过阈值**和**模板**触发器还允许您为**至少持续**使用{% term template %}。在**至少持续**下，选择**模板**而不是**时长**，然后输入模板。详情请参阅[时长中的模板](#templates-in-durations)。
 
-## Duration formats in YAML
+## YAML 中的时长格式
 
-In YAML, a duration accepts these formats:
+在 YAML 中，时长接受以下格式：
 
-- A number of seconds, such as `300` for 5 minutes.
-- A time in `HH:MM:SS` format, such as `"00:01:30"` for 1 minute and 30 seconds.
-- A time in `HH:MM` format, such as `"01:30"` for 1 hour and 30 minutes. This is hours and minutes, not minutes and seconds.
-- A mapping with one or more of `days`, `hours`, `minutes`, `seconds`, and `milliseconds`. For example:
+- 秒数，例如 `300` 表示 5 分钟。
+- `HH:MM:SS` 格式的时间，例如 `"00:01:30"` 表示 1 分 30 秒。
+- `HH:MM` 格式的时间，例如 `"01:30"` 表示 1 小时 30 分钟。这是小时和分钟，而不是分钟和秒。
+- 包含 `days`、`hours`、`minutes`、`seconds` 和 `milliseconds` 中一个或多个的映射。例如：
 
   ```yaml
   for:
@@ -33,29 +33,29 @@ In YAML, a duration accepts these formats:
     seconds: 30
   ```
 
-[Device triggers](/triggers/device/) and device conditions only accept the mapping format.
+[设备触发器](/triggers/device/)和设备条件只接受映射格式。
 
-Most triggers and conditions, such as [Door opened](/triggers/door.opened/), expect `for` under `options:`. Each trigger and condition page shows where `for` goes in its YAML example.
+大多数触发器和条件，例如[门被打开](/triggers/door.opened/)，要求 `for` 位于 `options:` 之下。每个触发器和条件页面都会在其 YAML 示例中显示 `for` 的位置。
 
-## Templates in durations
+## 时长中的模板
 
-These options also accept a template:
+以下选项也接受模板：
 
-- **For at least** on the **State changed**, **Numeric state crossed threshold**, and **Template** triggers.
-- **For at least** on the **State** condition.
-- The [Delay](/building-blocks/delay/) action, and the timeout of the [Wait for a template](/building-blocks/wait_template/) and [Wait for a trigger](/building-blocks/wait_for_trigger/) actions.
+- **状态改变**、**数值状态越过阈值**和**模板**触发器上的**至少持续**。
+- **状态**条件上的**至少持续**。
+- [延迟](/building-blocks/delay/)动作，以及[等待模板](/building-blocks/wait_template/)和[等待触发器](/building-blocks/wait_for_trigger/)动作的超时时间。
 
-The template can return any of the formats above, including a number of seconds. In a mapping, you can also use a template for each value. This example waits as many seconds as `input_number.delay_in_seconds` is set to:
+模板可以返回上述任何格式，包括秒数。在映射中，您还可以为每个值使用模板。此示例将等待 `input_number.delay_in_seconds` 所设置的秒数：
 
 ```yaml
 for: "{{ states('input_number.delay_in_seconds') | int }}"
 ```
 
-Other triggers and conditions, such as **Door opened** or **Temperature crossed threshold**, currently don't accept templates for **For at least**.
+其他触发器和条件，例如**门被打开**或**温度越过阈值**，目前不支持在**至少持续**中使用模板。
 
-## Durations that can only be edited in YAML
+## 只能在 YAML 中编辑的时长
 
-Some durations work, but the UI can't show them. For these, the automation editor switches to YAML:
+某些时长可以正常工作，但 UI 无法显示它们。对于这些情况，自动化编辑器会切换到 YAML：
 
-- On the **State changed** trigger and the **State** condition, a mapping with `milliseconds`, or a mapping with a template for a value.
-- On the **Delay** action, any template.
+- 在**状态改变**触发器和**状态**条件上，包含 `milliseconds` 的映射，或包含模板作为值的映射。
+- 在**延迟**动作上，任何模板。

@@ -1,115 +1,115 @@
 ---
 type: card
-title: "Clock card"
-sidebar_label: Clock
-description: "The Clock card shows the current time in a variety of formats and sizes."
+title: "时钟卡片"
+sidebar_label: 时钟
+description: "时钟卡片以多种格式和尺寸显示当前时间。"
 related:
   - docs: /docs/configuration/basic/
-    title: Set your time zone
+    title: 设置您的时区
 ---
 
-The Clock card shows the current time in a variety of formats, sizes and time zones.
+时钟卡片以多种格式、尺寸和时区显示当前时间。
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_large.png' alt='Screenshot of the clock card'>
-Screenshot of the clock card
+<img src='/images/dashboards/clock_card_large.png' alt='时钟卡片截图'>
+时钟卡片截图
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## Card settings
+## 卡片设置
 
 {% configuration %}
 title:
-  description: Adds a title to the top of the card
+  description: 在卡片顶部添加标题
   type: string
   required: false
 clock_style:
-  description: Allows the clock to be displayed in a digital or analog style. Defaults to digital.
+  description: 允许时钟以数字或模拟样式显示。默认为数字样式。
   type: list
   required: false
   default: digital
   keys:
     digital:
-      description: Digital clock style.
+      description: 数字时钟样式。
     analog:
-      description: Analog clock style.
+      description: 模拟时钟样式。
 clock_size:
-  description: Adjusts the size of the text allowing a wider range of use with different types of dashboards. Defaults to small.
+  description: 调整文本大小，以便在不同类型的仪表盘中获得更广泛的使用。默认为小号。
   type: list
   required: false
   default: small
   keys:
     small:
-      description: Small clock size.
+      description: 小号时钟尺寸。
     medium:
-      description: Medium clock size.
+      description: 中号时钟尺寸。
     large:
-      description: Large clock size.
+      description: 大号时钟尺寸。
 show_seconds:
-  description: Shows seconds alongside the clock, providing the time format is in a 12-hour format.
+  description: 在时钟旁边显示秒，前提是时间格式为 12 小时制。
   type: boolean
   required: false
   default: false
 no_background:
-  description: Removes the background of the clock card.
+  description: 移除时钟卡片的背景。
   type: boolean
   required: false
   default: false
 time_format:
-  description: Allows the time format to be changed on a per-card level. Defaults to the user profile setting.
+  description: 允许在单个卡片级别更改时间格式。默认使用用户配置文件设置。
   type: string
   required: false
 time_zone:
-  description: Change the timezone used for the time on a per-card level. Defaults to the user profile setting.
+  description: 允许在单个卡片级别更改时间所使用的时区。默认使用用户配置文件设置。
   type: string
   required: false
 date_format:
-  description: "Shows the date with the time, either as a preset or as a list of date parts. If left empty, no date is shown. See [Formatting the date](/dashboards/date/#formatting-the-date) on the date card page for the available presets and parts."
+  description: "在时间旁显示日期，可以是预设格式，也可以是日期部分的列表。如果留空，则不显示日期。可用预设和日期部分请参阅日期卡片页面上的[日期格式化](/dashboards/date/#formatting-the-date)。"
   type: [string, list]
   required: false
 analog_options:
-  description: When using the analog clock style, this allows you to configure the appearance of the clock.
+  description: 使用模拟时钟样式时，可用于配置时钟的外观。
   type: map
   required: false
   keys:
     border:
-      description: Shows a border around the clock face. Defaults to false.
+      description: 在表盘周围显示边框。默认为 false。
       type: boolean
       required: false
       default: false
     ticks:
-      description: Shows ticks (indices) on the clock face. Defaults to hour.
+      description: 在表盘上显示刻度（索引）。默认为小时。
       type: list
       required: false
       default: hour
       keys:
         none:
-          description: No ticks are shown.
+          description: 不显示刻度。
         quarter:
-          description: Quarter hour ticks are shown.
+          description: 显示一刻钟刻度。
         hour:
-          description: Hour ticks are shown.
+          description: 显示小时刻度。
         minute:
-          description: Minute ticks are shown.
+          description: 显示分钟刻度。
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: clock
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_default.png' alt='Screenshot of the basic clock card'>
-Screenshot of the basic clock card
+<img src='/images/dashboards/clock_card_default.png' alt='基本时钟卡片截图'>
+基本时钟卡片截图
 </p>
 
-Example of a larger clock card for tablet dashboards:
+适用于平板仪表盘的较大时钟卡片示例：
 
 ```yaml
 type: clock
@@ -119,11 +119,11 @@ show_seconds: true
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_large.png' alt='Screenshot of a large sized, 12 hour clock card showing am/pm and seconds'>
-Screenshot of a large sized, 12 hour clock card showing am/pm and seconds
+<img src='/images/dashboards/clock_card_large.png' alt='大号 12 小时制时钟卡片截图，显示上午/下午和秒'>
+大号 12 小时制时钟卡片截图，显示上午/下午和秒
 </p>
 
-A medium-sized clock card better suited for desktop dashboards:
+更适合桌面仪表盘的中号时钟卡片：
 
 ```yaml
 type: clock
@@ -133,11 +133,11 @@ show_seconds: false
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_medium.png' alt='Screenshot of a medium sized, 12 hour clock showing am/pm'>
-Screenshot of a medium sized, 12 hour clock showing am/pm
+<img src='/images/dashboards/clock_card_medium.png' alt='中号 12 小时制时钟截图，显示上午/下午'>
+中号 12 小时制时钟截图，显示上午/下午
 </p>
 
-A medium-sized, 24 hour clock using the London timezone with a title
+使用伦敦时区并带有标题的中号 24 小时制时钟
 
 ```yaml
 type: clock
@@ -148,11 +148,11 @@ title: London 💂
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_london.png' alt='Screenshot of a medium sized, 24 hour clock showing seconds based in London along with a title'>
-Screenshot of a medium sized, 24 hour clock showing seconds based in London along with a title
+<img src='/images/dashboards/clock_card_london.png' alt='位于伦敦、带有标题的中号 24 小时制时钟截图，显示秒'>
+位于伦敦、带有标题的中号 24 小时制时钟截图，显示秒
 </p>
 
-A medium-sized, 12 hour clock using the New York timezone with a title
+使用纽约时区并带有标题的中号 12 小时制时钟
 
 ```yaml
 type: clock
@@ -164,11 +164,11 @@ title: New York 🦅
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_new_york.png' alt='Screenshot of a medium sized, 12 hour clock showing am/pm and seconds based in New York along with a title'>
-Screenshot of a medium sized, 12 hour clock showing am/pm and seconds based in New York along with a title
+<img src='/images/dashboards/clock_card_new_york.png' alt='位于纽约、带有标题的中号 12 小时制时钟截图，显示上午/下午和秒'>
+位于纽约、带有标题的中号 12 小时制时钟截图，显示上午/下午和秒
 </p>
 
-A medium-sized clock showing the date below the time, using the long date preset:
+使用长日期预设、在时间下方显示日期的中号时钟：
 
 ```yaml
 type: clock
@@ -176,7 +176,7 @@ clock_size: medium
 date_format: long
 ```
 
-Analog clock with no border and hour ticks:
+无边框并显示小时刻度的模拟时钟：
 
 ```yaml
 type: clock
@@ -188,11 +188,11 @@ analog_options:
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_hour_ticks.png' alt='Screenshot of a medium sized, analog clock and hour ticks'>
-Screenshot of a medium sized, analog clock and hour ticks
+<img src='/images/dashboards/clock_card_analog_hour_ticks.png' alt='中号模拟时钟和小时刻度截图'>
+中号模拟时钟和小时刻度截图
 </p>
 
-Analog clock with border and minute ticks showing seconds:
+带边框、显示分钟刻度和秒的模拟时钟：
 
 ```yaml
 type: clock
@@ -205,11 +205,11 @@ analog_options:
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='Screenshot of a medium sized, analog clock and minute ticks showing seconds'>
-Screenshot of a medium sized, analog clock and minute ticks showing seconds
+<img src='/images/dashboards/clock_card_analog_minute_ticks_border.png' alt='中号模拟时钟和分钟刻度截图，显示秒'>
+中号模拟时钟和分钟刻度截图，显示秒
 </p>
 
-Analog clock with a title, no ticks and border with seconds:
+带标题、无刻度、有边框并显示秒的模拟时钟：
 
 ```yaml
 type: clock
@@ -223,6 +223,6 @@ title: Mountain Time
 ```
 
 <p class='img'>
-<img src='/images/dashboards/clock_card_analog_no_ticks_border_title_mountain_time.png' alt='Screenshot of a medium sized, analog clock with a title, no ticks and border showing seconds'>
-Screenshot of a medium sized, analog clock with a title, no ticks and border showing seconds
+<img src='/images/dashboards/clock_card_analog_no_ticks_border_title_mountain_time.png' alt='带有标题、无刻度、有边框并显示秒的中号模拟时钟截图'>
+带有标题、无刻度、有边框并显示秒的中号模拟时钟截图
 </p>

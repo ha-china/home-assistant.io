@@ -1,16 +1,14 @@
 ---
-title: "AppArmor issues"
-description: "More information on why missing AppArmor marks the installation as unsupported."
+title: "AppArmor 问题"
+description: "关于缺少 AppArmor 为何会导致安装被标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-AppArmor is how the Supervisor does handling all the security around add-ons,
-without this, the Supervisor is missing important security mechanics to protect your system and data within it.
+AppArmor 是 Supervisor 处理所有加载项安全事务的方式，如果没有它，Supervisor 将缺少保护您的系统及其内部数据的重要安全机制。
 
-## The solution
+## 解决方法
 
-If the AppArmor is not enabled on your host, add this to the Linux kernel boot parameters:  `apparmor=1 security=apparmor` and then reboot your operating system.
+如果您的主机上未启用 AppArmor，请将 `apparmor=1 security=apparmor` 添加到 Linux 内核启动参数中，然后重新启动您的操作系统。
 
-As a last resort, you might need to reinstall the host running the Supervisor
-with one of the supported operating systems, [see instructions here](/more-info/unsupported/os).
+作为最后的手段，您可能需要使用受支持的操作系统之一重新安装运行 Supervisor 的主机，[请参阅此处的说明](/more-info/unsupported/os)。

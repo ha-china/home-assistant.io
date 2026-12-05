@@ -1,48 +1,48 @@
 ---
-title: "Authentication providers"
-description: "Guide on configuring different authentication providers."
+title: "身份验证提供程序"
+description: "关于配置不同身份验证提供程序的指南。"
 related:
   - docs: /docs/configuration/
-    title: configuration.yaml file
+    title: configuration.yaml 文件
 ---
 
-An authentication provider is the method Home Assistant uses to verify your identity when you log in. It determines _how_ you prove who you are: by entering a username and password, by connecting from a trusted network, or by using an external command.
+身份验证提供程序（authentication provider）是 Home Assistant 在你登录时用于验证身份的方法。它决定了你_如何_证明自己是谁：通过输入用户名和密码、通过从受信任的网络连接，或通过使用外部命令。
 
-Home Assistant comes with a built-in authentication provider enabled by default. Most people never need to change this. You only need to configure `auth_providers` manually if you want to use an additional method, such as skipping the login prompt on your home network.
+Home Assistant 自带一个默认启用的内置身份验证提供程序。大多数人从不需要更改此设置。只有当你想使用其他方法（例如在家庭网络中跳过登录提示）时，才需要手动配置 `auth_providers`。
 
-## Configuring authentication providers
+## 配置身份验证提供程序
 
-If you want to use more than one authentication provider, or want to use specific ones, you can change the configuration.
+如果你想使用多个身份验证提供程序，或者想使用特定的提供程序，可以更改配置。
 
 {% important %}
-**Risk of being locked out due to missing authentication provider**
+**因缺少身份验证提供程序而被锁在门外的风险**
 
-Adding `auth_providers` to `configuration.yaml` disables every provider not listed. A typo or missing entry can block all access to Home Assistant. There is no way to recover through the UI. You need direct file system access to the `configuration.yaml` to fix it.
+在 `configuration.yaml` 中添加 `auth_providers` 会禁用所有未列出的提供程序。一个拼写错误或缺失的条目可能会阻止对 Home Assistant 的所有访问。无法通过 UI 恢复。你需要直接访问文件系统中的 `configuration.yaml` 才能修复它。
 
-To avoid being locked out due to missing authentication provider:
+为避免因缺少身份验证提供程序而被锁在门外：
 
-Always include `type: homeassistant` as a fallback in your `auth_providers` list.
+请始终在 `auth_providers` 列表中包含 `type: homeassistant` 作为后备。
 {% endimportant %}
 
 {% important %}
-**Risk of unauthenticated access on your local network due to missing authentication provider**
+**因缺少身份验证提供程序而导致本地网络存在未经验证访问的风险**
 
-Using only `trusted_networks` without `type: homeassistant` as a fallback means anyone on your trusted network can log in by selecting a username. No password is required.
+仅使用 `trusted_networks` 而不使用 `type: homeassistant` 作为后备，意味着受信任网络上的任何人都可以通过选择用户名来登录，无需密码。
 
-To avoid unauthenticated access on your local network due to missing authentication provider:
+为避免因缺少身份验证提供程序而导致本地网络存在未经验证的访问：
 
-Always include `type: homeassistant` as a fallback authentication provider.
+请始终包含 `type: homeassistant` 作为后备身份验证提供程序。
 {% endimportant %}
 
-### To configure authentication providers
+### 配置身份验证提供程序的步骤
 
-1. Open your {% term "`configuration.yaml`" %} file.
-   - For information on how to access and edit the configuration file, see [Editing configuration.yaml](/docs/configuration/#editing-configurationyaml).
-2. Under `homeassistant:`, add an `auth_providers` block and list every authentication provider you want to use.
-   - Any provider not listed will be disabled.
-   - See [List of available authentication providers](#list-of-available-authentication-providers).
-3. Important: to avoid unauthenticated access on your local network and to keep password-based login available, always include `type: homeassistant`.
-   - Example:
+1. 打开你的 {% term "`configuration.yaml`" %} 文件。
+   - 有关如何访问和编辑配置文件的信息，请参阅[编辑 configuration.yaml](/docs/configuration/#editing-configurationyaml)。
+2. 在 `homeassistant:` 下添加一个 `auth_providers` 块，并列出你想使用的每个身份验证提供程序。
+   - 任何未列出的提供程序都将被禁用。
+   - 请参阅[可用身份验证提供程序列表](#list-of-available-authentication-providers)。
+3. 重要提示：为避免本地网络存在未经验证的访问，并保持基于密码的登录可用，请始终包含 `type: homeassistant`。
+   - 示例：
 
       ```yaml
       homeassistant:
@@ -53,27 +53,27 @@ Always include `type: homeassistant` as a fallback authentication provider.
               - 192.168.0.0/24
       ```
 
-4. If you are moving configuration to packages, keep the `auth_providers` configuration in `configuration.yaml`. It cannot be moved to a package file.
-5. Restart Home Assistant to apply the changes.
+4. 如果你正在将配置迁移到包（packages）中，请将 `auth_providers` 配置保留在 `configuration.yaml` 中。它不能被移动到包文件中。
+5. 重启 Home Assistant 以应用更改。
 
 <a id="available-auth-providers"></a>
-## List of available authentication providers
+## 可用身份验证提供程序列表
 
-Home Assistant has three built-in authentication providers:
+Home Assistant 有三个内置的身份验证提供程序：
 
-- [Home Assistant](#home-assistant-authentication-provider): the default provider, using a username and password stored locally.
-- [Trusted networks](#trusted-networks): skips the login prompt for connections from specified IP addresses.
-- [Command line](#command-line): delegates authentication to an external shell command.
+- [Home Assistant](#home-assistant-authentication-provider)：默认提供程序，使用本地存储的用户名和密码。
+- [受信任网络](#trusted-networks)：对来自指定 IP 地址的连接跳过登录提示。
+- [命令行](#command-line)：将身份验证委托给外部 shell 命令。
 
-### Home Assistant authentication provider
+### Home Assistant 身份验证提供程序
 
-This is the default authentication provider. The first user created is designated as the _owner_ and can create other users.
+这是默认的身份验证提供程序。创建的第一个用户被指定为_所有者_，可以创建其他用户。
 
-User details are stored in the `[your config]/.storage` directory. All passwords are stored hashed and with a salt, making it almost impossible for an attacker to figure out the password even if they have access to the file.
+用户详细信息存储在 `[your config]/.storage` 目录中。所有密码都以加盐哈希的方式存储，即使攻击者能够访问该文件，也几乎不可能破解出密码。
 
-Users can be managed in Home Assistant by the owner. Select {% my users title="**Settings** > **People**" %} and open the **Users** tab.
+用户可以由所有者在 Home Assistant 中管理。选择 {% my users title="**Settings** > **People**" %} 并打开 **Users** 标签页。
 
-This is the entry in {% term "`configuration.yaml`" %} for the Home Assistant authentication provider:
+以下是 Home Assistant 身份验证提供程序在 {% term "`configuration.yaml`" %} 中的条目：
 
 ```yaml
 homeassistant:
@@ -81,23 +81,23 @@ homeassistant:
     - type: homeassistant
 ```
 
-If you don't specify any `auth_providers` section in the {% term "`configuration.yaml`" %} file then this provider will be set up automatically.
+如果你在 {% term "`configuration.yaml`" %} 文件中没有指定任何 `auth_providers` 部分，则此提供程序将被自动设置。
 
-### Trusted networks
+### 受信任网络
 
-The trusted networks authentication provider defines a range of IP addresses for which no authentication will be required (also known as "allowlisting"). For example, you can allowlist your local network so you won't be prompted for a password if you access Home Assistant from inside your home.
+受信任网络身份验证提供程序定义了一个无需身份验证的 IP 地址范围（也称为“白名单”）。例如，你可以将本地网络加入白名单，这样当你从家中访问 Home Assistant 时就不会被要求输入密码。
 
-When you log in from one of these networks, you will be asked which user account to use and won't need to enter a password.
+当你从这些网络之一登录时，系统会询问你要使用哪个用户帐户，而无需输入密码。
 
 {% note %}
-The [multi-factor authentication module](/docs/authentication/multi-factor-auth/) will not participate in the login process if you are using this authentication provider.
+如果你使用此身份验证提供程序，[多因素身份验证模块](/docs/authentication/multi-factor-auth/)将不会参与登录过程。
 {% endnote %}
 
 {% important %}
-You cannot trust a network that you are using in any [trusted_proxies](/integrations/http/#reverse-proxies). The `trusted_networks` authentication will fail with the message: Your computer is not allowed
+你不能信任任何在 [trusted_proxies](/integrations/http/#reverse-proxies) 中使用的网络。`trusted_networks` 身份验证将失败并显示消息：Your computer is not allowed
 {% endimportant %}
 
-Here is an example in {% term "`configuration.yaml`" %} to set up Trusted Networks:
+以下是在 {% term "`configuration.yaml`" %} 中设置受信任网络的示例：
 
 ```yaml
 homeassistant:
@@ -110,26 +110,26 @@ homeassistant:
 
 {% configuration %}
 trusted_networks:
-  description: A list of IP addresses or an IP network you want allowlisted. It accepts both IPv4 and IPv6 IP address or network
+  description: 你想加入白名单的 IP 地址或 IP 网络列表。它同时接受 IPv4 和 IPv6 的 IP 地址或网络
   required: true
   type: list
 trusted_users:
-  description: You can also assign which users are available to select when user access login page from certain IP address or network.
+  description: 你还可以指定当用户从某个特定 IP 地址或网络访问登录页面时，可以选择哪些用户。
   required: false
   type: map
   keys:
     USER_ID:
-      description: List of user ids available to select on this IP address or network.
+      description: 在此 IP 地址或网络上可供选择的用户 ID 列表。
       required: false
       type: [list, string]
 allow_bypass_login:
-  description: You can bypass login page if you have only one user available for selection.
+  description: 如果只有一个用户可供选择，你可以绕过登录页面。
   required: false
   default: false
   type: boolean
 {% endconfiguration %}
 
-#### Trusted users examples
+#### 受信任用户示例
 
 ```yaml
 homeassistant:
@@ -149,24 +149,24 @@ homeassistant:
           - group: system-users
 ```
 
-First note, for `trusted_users` configuration you need to use `user id`.
+首先要注意，对于 `trusted_users` 配置，你需要使用 `user id`。
 
-1. To find the user ID, in your browser, make sure the URL of your Home Assistant ends in `config/users/`.
-   - For example: `homeassistant:8123/config/users`.
-2. Select the user from the list, and copy the ID.
-   - For example: `acbbff56461748718f3650fb914b88c9`.
-3. The `trusted_users` configuration will not validate the existence of the user, so please make sure you have put in the correct user id.
-4. A trusted user with an IPv6 address must put the IPv6 address in quotes as shown.
+1. 要查找用户 ID，请在浏览器中确保你的 Home Assistant URL 以 `config/users/` 结尾。
+   - 例如：`homeassistant:8123/config/users`。
+2. 从列表中选择该用户，并复制其 ID。
+   - 例如：`acbbff56461748718f3650fb914b88c9`。
+3. `trusted_users` 配置不会验证用户是否存在，因此请确保你输入了正确的用户 ID。
+4. 带有 IPv6 地址的受信任用户必须将 IPv6 地址放在引号中，如图所示。
 
-In the above example, if user try to access Home Assistant from 192.168.0.1, they will have only one user available to choose. They will have two users available if access from 192.168.0.38 (from 192.168.0.0/24 network). If they access from 192.168.10.0/24 network, they can choose from all available users (non-system and active users).
+在上面的示例中，如果用户尝试从 192.168.0.1 访问 Home Assistant，他们将只有一个用户可供选择。如果从 192.168.0.38（来自 192.168.0.0/24 网络）访问，则有两个用户可供选择。如果从 192.168.10.0/24 网络访问，他们可以从所有可用用户（非系统且处于活动状态的用户）中进行选择。
 
-Specially, you can use `group: GROUP_ID` to assign all users in certain `user group` to be available to choose. Group and users can be mix and match.
+特别地，你可以使用 `group: GROUP_ID` 将某个 `user group` 中的所有用户指定为可供选择。组和用户可以混合搭配使用。
 
-#### Skip login page examples
+#### 跳过登录页面示例
 
-This is a feature to allow you to bring back some of the experience before the user system was implemented. You can directly jump to the main page if you are accessing from trusted networks, the `allow_bypass_login` is on, and you have ONLY ONE available user to choose from in the login form.
+此功能旨在让你找回用户系统实现之前的部分体验。如果你从受信任网络访问、`allow_bypass_login` 已开启，并且登录表单中只有一个可用用户可供选择，你可以直接跳转到主页面。
 
-If you allow bypass login then your cookie will not be stored and every time you refresh the page in Home Assistant a new login will be created. This is because bypassing the login does not give you the option to save the login.
+如果你允许绕过登录，那么你的 cookie 将不会被存储，并且每次在 Home Assistant 中刷新页面时都会创建一个新的登录。这是因为绕过登录不会为你提供保存登录的选项。
 
 ```yaml
 # assuming you have only one non-system user
@@ -181,24 +181,24 @@ homeassistant:
     - type: homeassistant
 ```
 
-Assuming you only created the owner during the onboarding process and have not created any other users, this configuration lets you directly access the Home Assistant main page from your internal network (192.168.0.0/24) or from localhost (127.0.0.1). If you get a login abort error, you can use the Home Assistant authentication provider to log in when accessing your Home Assistant instance from outside your network.
+假设你在引导过程中只创建了所有者，并且没有创建任何其他用户，此配置让你可以从内部网络（192.168.0.0/24）或 localhost（127.0.0.1）直接访问 Home Assistant 主页面。如果遇到登录中止错误，你可以在从网络外部访问 Home Assistant 实例时使用 Home Assistant 身份验证提供程序登录。
 
 {% note %}
-If you enable `allow_bypass_login` and only one user is available, Home Assistant automatically logs in that user from the trusted network. The login screen is not shown, so you cannot choose the Home Assistant authentication provider while those bypass conditions apply.
+如果你启用了 `allow_bypass_login` 并且只有一个可用用户，Home Assistant 会自动让该用户从受信任网络登录。登录屏幕不会显示，因此在这些绕过条件成立时，你无法选择 Home Assistant 身份验证提供程序。
 {% endnote %}
 
 {% note %}
-The order of `auth_providers` is critical as authentication providers are evaluated top to bottom.
-To enable skip login as intended, the `trusted_networks` provider must be listed before the `homeassistant` provider. If `type: homeassistant` is configured first, Home Assistant will immediately present the login page and the skip login logic will never be reached, even if the client is on a trusted network.
+`auth_providers` 的顺序至关重要，因为身份验证提供程序是从上到下评估的。
+要按预期启用跳过登录，`trusted_networks` 提供程序必须列在 `homeassistant` 提供程序之前。如果 `type: homeassistant` 被配置在最前面，Home Assistant 将立即显示登录页面，即使客户端位于受信任网络上，跳过登录的逻辑也永远不会被执行。
 {% endnote %}
 
-### Command line
+### 命令行
 
-The command line authentication provider executes a configurable shell command to perform user authentication. Two environment variables, `username` and `password`, are passed to the command. Access is granted when the command exits successfully (with exit code 0).
+命令行身份验证提供程序执行一个可配置的 shell 命令来执行用户身份验证。两个环境变量 `username` 和 `password` 会被传递给该命令。当命令成功退出（退出代码为 0）时，访问将被授予。
 
-This provider can be used to integrate Home Assistant with arbitrary external authentication services, from plaintext databases over LDAP to RADIUS.
+此提供程序可用于将 Home Assistant 与任意外部身份验证服务集成，从明文数据库到 LDAP 再到 RADIUS。
 
-Here is a configuration example:
+以下是一个配置示例：
 
 ```yaml
 homeassistant:
@@ -211,7 +211,7 @@ homeassistant:
       #meta: true
 ```
 
-When `meta: true` is set in the authentication provider's configuration, your command can write some variables to standard output to populate the user account created in Home Assistant with additional data. These variables have to be printed in the form:
+当在身份验证提供程序的配置中设置了 `meta: true` 时，你的命令可以向标准输出写入一些变量，以便为在 Home Assistant 中创建的用户帐户填充额外数据。这些变量必须以以下形式打印：
 
 ```txt
 name = John Doe
@@ -219,18 +219,18 @@ group = system-users
 local_only = true
 ```
 
-Leading and trailing whitespace, as well as lines starting with `#` are ignored. The following variables are supported. More may be added in the future.
+前导和尾随空格以及以 `#` 开头的行都会被忽略。支持以下变量。未来可能会添加更多变量。
 
-- `name`: The real name of the user to be displayed in their profile.
-- `group`: The user group uses the value `system-admin` for administrator (this is the default) or `system-users` for regular users.
-- `local_only`: The user can only log in from the local network if you set the value to `true`. If you do not define this variable, the user can log in from anywhere.
+- `name`：要在用户个人资料中显示的用户真实姓名。
+- `group`：用户组，管理员使用值 `system-admin`（这是默认值），普通用户使用 `system-users`。
+- `local_only`：如果你将此值设置为 `true`，则该用户只能从本地网络登录。如果你未定义此变量，则该用户可以从任何地方登录。
 
-Stderr is not read at all and just passed through to that of the Home Assistant process, hence you can use it for status messages or suchlike.
+Stderr 完全不会被读取，而是直接传递给 Home Assistant 进程的 stderr，因此你可以用它来输出状态消息等。
 
 {% note %}
-Any leading and trailing whitespace is stripped from usernames before they're passed to the configured command. For instance, " hello  " will be rewritten to just "hello".
+在将用户名传递给配置的命令之前，任何前导和尾随空格都会被去除。例如，“ hello  ”将被改写为“hello”。
 {% endnote %}
 
 {% note %}
-For now, meta variables are only respected the first time a particular user is authenticated. Upon subsequent authentications of the same user, the previously created user object with the old values is reused.
+目前，元变量仅在特定用户首次进行身份验证时被采用。在后续对同一用户进行身份验证时，将重用之前创建的带有旧值的用户对象。
 {% endnote %}

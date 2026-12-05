@@ -1,89 +1,89 @@
 ---
-title: Best practices with Assist
-description: "Tips to get the most out of Assist: which devices to expose, how to name your areas and entities, and small tweaks that make voice commands feel natural."
+title: Assist 最佳实践
+description: "充分发挥 Assist 作用的技巧：公开哪些设备、如何命名区域和实体，以及一些让语音指令更自然的小调整。"
 related:
   - docs: /voice_control/android
-    title: Assist on Android devices
+    title: Android 设备上的 Assist
   - docs: /voice_control/apple
-    title: Assist on Apple devices
+    title: Apple 设备上的 Assist
   - docs: /voice_control/thirteen-usd-voice-remote/
-    title: Build a 13$ voice remote using an ESPHome device
+    title: 使用 ESPHome 设备制作 13 美元语音遥控器
   - docs: /voice_control/builtin_sentences
-    title: Sentences starter kit
+    title: 句子入门套件
   - url: https://www.nabucasa.com/config/
     title: Home Assistant Link
   - url: https://support.nabucasa.com/hc/categories/24451727188125
     title: Voice Preview Edition
 ---
-Voice control feels effortless when it is set up well, and frustrating when it is not. The good news is that getting Assist to feel natural mostly comes down to a few simple choices: which devices it can see, how things are named, and how your home is organized into areas. This page collects the small habits that make a big difference.
+语音控制设置得当会让人感觉轻松自如，设置不当则会令人沮丧。好消息是，让 Assist 用起来自然，主要取决于几个简单的选择：它能看到哪些设备、事物如何命名，以及你的家如何组织成区域。本页汇总了那些能带来巨大改变的小习惯。
 
-In Home Assistant, you decide what Assist has access to. Assist can only see and control the entities that you expose to it. There's one exception: a {% term "conversation agent" %} with the **Home Assistant** set of {% term "AI tools" %} selected can reach all entities. This includes entities that you never exposed or stopped exposing. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). Home Assistant exposes common devices as you add them. Examples are lights and switches. Locks and alarm control panels stay unexposed until you expose them yourself. Garage doors and gates are covers, so Home Assistant exposes them automatically. You can change this for every entity. For details, refer to [what Home Assistant exposes automatically](/voice_control/voice_remote_expose_devices/#entities-that-are-exposed-automatically).
+在 Home Assistant 中，由你决定 Assist 可以访问什么。Assist 只能看到和控制你公开给它的实体。有一个例外：选择了 **Home Assistant** {% term "AI tools" %}（AI 工具）集合的 {% term "conversation agent" %}（对话代理）可以访问所有实体，包括你从未公开或已停止公开的实体。详情请参阅 [AI 工具集合](/integrations/llm/#sets-of-ai-tools)。Home Assistant 会在你添加常见设备时自动公开它们，例如灯和开关。锁和警报控制面板在你自行公开之前保持不公开状态。车库门和大门属于盖板（cover），因此 Home Assistant 会自动公开它们。你可以对每个实体更改此设置。详情请参阅 [Home Assistant 自动公开的内容](/voice_control/voice_remote_expose_devices/#entities-that-are-exposed-automatically)。
 
-Some best practices we recommend to have an efficient setup are:
+我们推荐以下最佳实践，以获得高效的设置：
 
-### Expose (the minimum) entities
+### 公开（最少的）实体
 
-Learn how in [Exposing your entities to Assist](/voice_control/voice_remote_expose_devices/).
+了解方法请参阅 [将你的实体公开给 Assist](/voice_control/voice_remote_expose_devices/)。
 
-Home Assistant exposes some new entities to Assist automatically. If you want to decide on every entity yourself, [turn off **Expose new entities**](/voice_control/voice_remote_expose_devices/#changing-expose-new-entities).
+Home Assistant 会自动将一些新实体公开给 Assist。如果你想自己决定每个实体，可以[关闭 **公开新实体**](/voice_control/voice_remote_expose_devices/#changing-expose-new-entities)。
 
-It might be tempting to expose all entities to Assist, but doing so will come with a performance penalty. The more entity names and aliases the parser will have to go through, the more time it will spend matching. And if you’re using a LLM-based conversation agent, it will incur a higher cost per request, due to the larger context size. Only expose the bare minimum you know you are going to use with voice assistants.
-
-
-### Check names and create aliases 
-
-Assist relies heavily on entity names, domains, and areas. Below you will find tips for tweaking these things to ensure the best experience. On top of exposing the needed data, it is worth noting that you will most likely target entities through areas and floors, like:
-
-- *Turn off the office lights*
-
-So make sure your devices and entities are correctly assigned to areas, and your areas are correctly assigned to floors.
-Learn how [here](/voice_control/assign_areas_floors/).
-
-Give your devices and entities short names that are easy to remember. A phrase like “Turn on Tuya Light Controller 0E54B1 Light 1” is hard to say. Name each device and entity for what it is, without the area. For example, name a light `Lamp` instead of `Living room lamp`. Assist takes the area from your sentence or from the voice satellite you're talking to. For more tips, refer to the [naming recommendations](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements).
-
-If you ever find yourself mentioning a certain device or entity in a certain way, make sure to [add that as an alias](/voice_control/aliases/), as it would probably be the most natural way to refer to the entity.
-
-Names and aliases also apply to `area`, you need to address area names and aliases in the exact same manner as you would for entities.
+把所有实体都公开给 Assist 可能很诱人，但这样做会带来性能损失。解析器需要遍历的实体名称和别名越多，匹配所花费的时间就越长。而且如果你使用的是基于 LLM 的对话代理，由于上下文更大，每次请求的成本也会更高。只公开你确定会通过语音助手使用的最基本实体即可。
 
 
-### Be aware of language specificity 
+### 检查名称并创建别名
 
-If you have set up Home Assistant entity names in English but plan to use Assist in another language, don’t worry. You can add aliases to each entity, allowing them to be named in any language.
+Assist 高度依赖实体名称、域（domain）和区域。下面你将找到调整这些内容的技巧，以确保最佳体验。除了公开所需数据之外，值得注意的是，你很可能通过区域和楼层来定位实体，例如：
 
-English has pretty simple grammar rules, but there are languages where definite articles are pre- or suffixes to words and where nouns have genders or numbers. Language leaders are making efforts to support most such declinations in each language, but they can’t control the stuff that you name. So try to think whether a certain entity having an unarticled name would be called out in a sentence requiring a definite article or vice versa. If so, add that version of the name as an alias as well.
+- *关闭办公室的灯*
 
-### Check domains and device classes 
+因此，请确保你的设备和实体被正确分配到区域，并且你的区域被正确分配到楼层。
+了解方法请点击[这里](/voice_control/assign_areas_floors/)。
 
-Assist leverages domains to define the proper verbs for the action being taken (for example, turning on/off a `light`, or a `fan`, opening/closing a `cover` with a `door` `device_class`, opening/closing a `valve` or locking/unlocking a `lock`.).
+给你的设备和实体起简短易记的名称。像“打开 Tuya Light Controller 0E54B1 Light 1”这样的短语很难说出口。为每个设备和实体按其本身命名，不要包含区域。例如，将一盏灯命名为 `Lamp` 而不是 `Living room lamp`。Assist 会从你的句子或你正在对话的语音卫星设备中获取区域。更多技巧请参阅[命名建议](/docs/configuration/customizing-entities/#recommendations-on-entity-naming-and-related-elements)。
 
-It might not bother anyone to have a `switch.main_valve` in the UI instead of a valve, but you can’t ask Assist to open the main valve if the main valve is a switch. If it was a `valve.main_valve`, then the former sentence would have worked without a hitch.
+如果你发现自己总是以某种特定方式称呼某个设备或实体，请务必[将其添加为别名](/voice_control/aliases/)，因为这很可能是称呼该实体最自然的方式。
 
-To prevent this, you can use either the [Change device type of a switch integration](/integrations/switch_as_x/) or create virtual entities using [template](/integrations/template/) entities or Generic X, such as the [generic thermostat](/integrations/generic_thermostat/).
-
-The same thing applies to some device classes. For example, if you have a `binary_sensor.bedroom_window` with no `device_class` set, you can only ask whether the bedroom window is on, which doesn’t even make sense. To be able to ask if it’s open, you need to set a proper `device_class` to that `binary_sensor`, such as `window`.
-
-
-## Ready?
-
-Once your devices and entities are correctly 
-- Exposed to assist
-- Assigned to areas.
-
-It is now time to speak to your device.
-
-To talk to Assist, you can either use your phone or a custom device (and use their microphone and speaker). Check here how to do it on [Android](/voice_control/android/) or [Apple](/voice_control/apple/) devices.
-
-### Let AI run your scripts
-
-You can use a conversation agent that uses AI. To add one, set up an [AI integration](/integrations/category/ai_voice/ai_models/). Examples are OpenAI, Google Gemini, and Ollama for local models. Each script that you expose to Assist becomes an {% term "AI tool" %} in the [**Device control** set](/integrations/llm/#sets-of-ai-tools). If **Device control** is selected in the **AI tools** option of the conversation agent, it can call the script directly. Home Assistant never exposes scripts automatically, so expose the scripts that you want it to use. This is more powerful than entity exposure, but it requires a bit more care: without a good description, the conversation agent doesn't know the script exists or when to use it.
-
-Find out [how to write these descriptions](/voice_control/exposing_scripts_to_llms/) when you're ready to expose your scripts.
+名称和别名同样适用于 `area`（区域），你需要以与实体完全相同的方式处理区域名称和别名。
 
 
-### Some examples to get you started
+### 注意语言特性
 
-There are a few example commands to help you get started in [our Sentences starter pack](/voice_control/builtin_sentences/).
+如果你已用英文设置了 Home Assistant 实体名称，但计划用其他语言使用 Assist，不用担心。你可以为每个实体添加别名，使其可以用任何语言命名。
 
-If you don't get the right response, we recommend you check the Aliases. Sometimes, different household members may call an entity differently. You may say "TV", whereas someone else may say "Television" 
+英语的语法规则相当简单，但有些语言中定冠词是单词的前缀或后缀，名词有阴阳性或单复数变化。语言负责人正在努力在每种语言中支持大多数此类词形变化，但他们无法控制你命名的内容。因此，请思考一下：某个没有冠词的实体名称，在需要定冠词的句子中被叫到时会怎样，反之亦然。如果是这样，请把该版本的名称也添加为别名。
 
-You can create aliases for exposed entities so that you can target them using different names with Assist. Aliases are available at entity, area, and floor level. Learn how in the [Alias tutorial](/voice_control/aliases/).
+### 检查域和设备类别
+
+Assist 利用域来为所执行的动作定义正确的动词（例如，打开/关闭 `light` 或 `fan`，打开/关闭带有 `door` `device_class` 的 `cover`，打开/关闭 `valve`，或上锁/解锁 `lock`）。
+
+在 UI 中用 `switch.main_valve` 代替阀门可能没什么人在意，但如果主阀门是一个开关，你就无法让 Assist 打开主阀门。如果它是 `valve.main_valve`，那么前面那句话就能顺利执行了。
+
+为避免这种情况，你可以使用[更改开关集成设备类型](/integrations/switch_as_x/)，或者使用 [template](/integrations/template/) 实体或通用 X（Generic X）创建虚拟实体，例如[通用恒温器](/integrations/generic_thermostat/)。
+
+某些设备类别也存在同样的问题。例如，如果你有一个未设置 `device_class` 的 `binary_sensor.bedroom_window`，你只能询问卧室窗户是否“开启”，这根本说不通。要能够询问它是否打开，你需要为该 `binary_sensor` 设置合适的 `device_class`，例如 `window`。
+
+
+## 准备好了吗？
+
+一旦你的设备和实体被正确地
+- 公开给 Assist
+- 分配到区域。
+
+现在就可以与你的设备对话了。
+
+要与 Assist 对话，你可以使用手机或自定义设备（并使用它们的麦克风和扬声器）。请查看如何在 [Android](/voice_control/android/) 或 [Apple](/voice_control/apple/) 设备上进行操作。
+
+### 让 AI 运行你的脚本
+
+你可以使用基于 AI 的对话代理。要添加一个，请设置 [AI 集成](/integrations/category/ai_voice/ai_models/)。例如 OpenAI、Google Gemini，以及用于本地模型的 Ollama。你公开给 Assist 的每个脚本都会成为[**设备控制**集合](/integrations/llm/#sets-of-ai-tools)中的一个 {% term "AI tool" %}（AI 工具）。如果在对话代理的 **AI 工具**选项中选择了**设备控制**，它就可以直接调用该脚本。Home Assistant 从不自动公开脚本，因此请公开你希望它使用的脚本。这比公开实体更强大，但需要多加小心：如果没有好的描述，对话代理就不知道该脚本的存在，也不知道何时使用它。
+
+当你准备好公开脚本时，请了解[如何编写这些描述](/voice_control/exposing_scripts_to_llms/)。
+
+
+### 一些入门示例
+
+[我们的句子入门套件](/voice_control/builtin_sentences/)中有一些示例命令，可以帮助你入门。
+
+如果你没有得到正确的响应，我们建议你检查别名。有时，不同的家庭成员可能以不同方式称呼某个实体。你可能说“TV”，而其他人可能说“Television”。
+
+你可以为已公开的实体创建别名，这样就可以用不同的名称通过 Assist 定位它们。别名可用于实体、区域和楼层级别。了解方法请参阅[别名教程](/voice_control/aliases/)。

@@ -1,6 +1,6 @@
 ---
-title: "Long-term statistics"
-description: "Home Assistant keeps long-term statistics for many sensors, such as energy use or temperature, so you can see trends over months and years. Learn which sensors have statistics, how long they're kept, and where you use them."
+title: "长期统计数据"
+description: "Home Assistant 会为许多传感器保存长期统计数据，例如能耗或温度，让您可以查看数月乃至数年的趋势。了解哪些传感器有统计数据、数据保留多久，以及在哪里使用它们。"
 related:
   - docs: /integrations/recorder/
     title: Recorder
@@ -12,92 +12,92 @@ related:
     title: Statistics graph card
 ---
 
-By default, Home Assistant saves every state change of your entities in its database, and keeps it for 10 days. For many sensors, it also saves statistics, of two kinds: short-term statistics every 5 minutes, and long-term statistics every hour. Short-term statistics are deleted together with the state history. Long-term statistics are never deleted automatically. With them, you can look back at your energy use or the temperature in your home over months and years.
+默认情况下，Home Assistant 会将实体的每次状态变化保存到其数据库中，并保留 10 天。对于许多传感器，它还会保存两类统计数据：每 5 分钟一次的短期统计数据，以及每小时一次的长期统计数据。短期统计数据会随状态历史一起删除。长期统计数据永远不会被自动删除。借助它们，您可以回顾数月乃至数年内的家庭能耗或温度变化。
 
-You don't have to set anything up. Home Assistant creates both kinds automatically for the sensors that support them. On this page, "statistics" means both kinds. Where only one kind applies, the page says which.
+您无需进行任何设置。Home Assistant 会自动为支持统计数据的传感器创建这两类数据。在本页中，“统计数据”指这两类数据。当仅涉及其中一类时，页面会说明是哪一类。
 
-Both kinds are different from the [**Statistics**](/integrations/statistics/) integration. That integration is a [helper](/docs/configuration/helpers/) that creates a new sensor, for example, the average of another sensor over the last hour.
+这两类数据都不同于 [**Statistics**](/integrations/statistics/) 集成。该集成是一个[辅助元素（helper）](/docs/configuration/helpers/)，用于创建新的传感器，例如另一个传感器在过去一小时内的平均值。
 
-## Which sensors have statistics
+## 哪些传感器有统计数据
 
-Home Assistant keeps statistics for a sensor when all of the following are true:
+当满足以下所有条件时，Home Assistant 会为传感器保存统计数据：
 
-- The sensor has a [state class](/integrations/sensor/#state-class). The integration that provides the sensor usually sets the state class.
-- The state of the sensor is a number.
-- The sensor is recorded. If you [exclude an entity from the recorder](/integrations/recorder/#configure-filter), Home Assistant doesn't keep statistics for it.
+- 传感器具有[状态类别（state class）](/integrations/sensor/#state-class)。提供该传感器的集成通常会设置状态类别。
+- 传感器的状态是一个数字。
+- 该传感器被记录。如果您[将实体从记录器（recorder）中排除](/integrations/recorder/#configure-filter)，Home Assistant 就不会为它保存统计数据。
 
-Only sensor entities get statistics this way. Other entities, such as lights or switches, don't.
+只有传感器实体会以这种方式获得统计数据。其他实体（如灯或开关）则不会。
 
-To find out whether a sensor has a state class, go to {% my tools_states title="**Settings** > **Tools** > **States**" %}, and look for the `state_class` attribute of the sensor. If a sensor that you create yourself, such as a [template sensor](/integrations/template/), has no state class, you can set one in its options.
+要查看传感器是否具有状态类别，请前往 {% my tools_states title="**Settings** > **Tools** > **States**" %}，并查找传感器的 `state_class` 属性。如果您自己创建的传感器（例如[模板传感器（template sensor）](/integrations/template/)）没有状态类别，您可以在其选项中进行设置。
 
-## About short-term and long-term statistics
+## 关于短期和长期统计数据
 
-The two kinds differ in how often Home Assistant saves them, and how long it keeps them:
+这两类数据的区别在于 Home Assistant 保存它们的频率以及保留它们的时间：
 
-- Short-term statistics
-  - Saved every 5 minutes.
-  - Kept as long as the state history, by default 10 days. You can change this with the `purge_keep_days` option of the [recorder](/integrations/recorder/).
-- Long-term statistics
-  - Saved every hour, calculated from the short-term statistics.
-  - Never deleted automatically. You can delete them yourself in the [**Statistics** tab](/docs/tools/dev-tools/#deleting-statistics).
+- 短期统计数据
+  - 每 5 分钟保存一次。
+  - 保留时长与状态历史相同，默认为 10 天。您可以通过[记录器（recorder）](/integrations/recorder/)的 `purge_keep_days` 选项进行更改。
+- 长期统计数据
+  - 每小时保存一次，由短期统计数据计算得出。
+  - 永远不会被自动删除。您可以在 [**Statistics** 选项卡](/docs/tools/dev-tools/#deleting-statistics)中自行删除它们。
 
-## What the statistics contain
+## 统计数据包含的内容
 
-Short-term and long-term statistics contain the same values, for a period of 5 minutes or of 1 hour. Which values Home Assistant saves depends on the state class:
+短期和长期统计数据包含相同的值，分别对应 5 分钟或 1 小时的周期。Home Assistant 保存哪些值取决于状态类别：
 
 - **Measurement**
-  - The average, the lowest, and the highest value in each period.
-  - The average is weighted by time: a value that stays the same for 4 minutes counts four times as much as a value that lasts 1 minute. So a sensor that updates unevenly still gets a correct average.
+  - 每个周期内的平均值、最低值和最高值。
+  - 平均值按时间加权：一个持续 4 分钟不变的值，其权重是一个持续 1 分钟的值的四倍。因此，即使传感器更新不均匀，也能得到正确的平均值。
 - **Measurement angle**
-  - The average angle in each period, also weighted by time. Home Assistant calculates the average so that, for example, 350° and 10° for the same amount of time give 0°, not 180°.
-- **Total** and **Total increasing**
-  - The sum: how much the value has changed since Home Assistant started keeping statistics for the sensor. The first value it sees is the starting point.
-  - The last value in each period.
+  - 每个周期内的平均角度，同样按时间加权。Home Assistant 计算平均值的方式确保例如 350° 和 10° 在相同时间长度下得到 0°，而不是 180°。
+- **Total** 和 **Total increasing**
+  - 总和：即自 Home Assistant 开始为该传感器保存统计数据以来，数值变化了多少。它看到的第一个值是起点。
+  - 每个周期内的最后一个值。
 
-For **Total increasing**, what happens when the value drops depends on how much it drops:
+对于 **Total increasing**，当数值下降时的处理方式取决于下降幅度：
 
-- A drop of more than 10% counts as a reset, for example, when a meter starts again from zero.
-  - The sum continues from where it was, so the reset doesn't count as a negative amount.
-- A drop of 10% or less doesn't count as a reset.
-  - The sum goes down by that amount.
-  - Home Assistant can log a warning that the state of the sensor isn't strictly increasing.
-- A negative value is skipped, and Home Assistant logs a warning.
+- 超过 10% 的下降被视为重置，例如，仪表从零重新开始计数时。
+  - 总和从原来的数值继续，因此重置不会被计为负数。
+- 10% 或更小的下降不被视为重置。
+  - 总和会相应减少该数值。
+  - Home Assistant 可能会记录一条警告，指出传感器的状态不是严格递增的。
+- 负值会被跳过，并且 Home Assistant 会记录一条警告。
 
-For **Total**, the sum can go up and down. A reset works differently:
+对于 **Total**，总和可以上升和下降。重置的处理方式有所不同：
 
-- The integration signals a reset with the `last_reset` attribute of the sensor, which holds the time of the last reset.
-  - When `last_reset` changes, Home Assistant starts a new cycle. The sum keeps what was counted so far, and the new value counts from zero.
-- If the sensor has no `last_reset` attribute, Home Assistant doesn't detect resets. The sum follows the value up and down.
+- 集成通过传感器的 `last_reset` 属性发出重置信号，该属性保存上次重置的时间。
+  - 当 `last_reset` 发生变化时，Home Assistant 会开始一个新的周期。总和保留已累计的数值，新值从零开始计算。
+- 如果传感器没有 `last_reset` 属性，Home Assistant 不会检测重置。总和会随数值上下波动。
 
-## Where statistics are used
+## 统计数据的使用位置
 
-Home Assistant uses statistics in these places:
+Home Assistant 在以下地方使用统计数据：
 
-- The [Energy dashboard](/docs/energy/) uses the long-term statistics of your energy, gas, and water sensors. For power graphs of short periods, about a week or less, it uses the short-term statistics.
-- The [Statistics graph card](/dashboards/statistics-graph/) shows statistics for the period that you choose. With **5 minutes**, it shows the short-term statistics. With **Hour** or longer, it shows the long-term statistics.
-- The [Statistic card](/dashboards/statistic/) shows one value, such as the average temperature today. It combines both kinds, so the period can start and end at any 5-minute mark, not only on the full hour.
-- The [History graph card](/dashboards/history-graph/) and the **History** panel show the state history. For older periods, when the state history has already been deleted, they show the long-term statistics instead.
+- [能源仪表盘（Energy dashboard）](/docs/energy/)使用您的电、燃气和水传感器的长期统计数据。对于较短周期（大约一周或更短）的功率图表，它使用短期统计数据。
+- [统计图表卡片（Statistics graph card）](/dashboards/statistics-graph/)显示您所选周期的统计数据。选择 **5 minutes** 时，它显示短期统计数据。选择 **Hour** 或更长时间时，它显示长期统计数据。
+- [统计卡片（Statistic card）](/dashboards/statistic/)显示单个值，例如今天的平均温度。它结合了两类数据，因此周期的起点和终点可以是任意 5 分钟刻度，而不仅限于整点。
+- [历史图表卡片（History graph card）](/dashboards/history-graph/)和 **History** 面板显示状态历史。对于较早的周期，当状态历史已被删除时，它们会改为显示长期统计数据。
 
-## About long-term statistics from integrations
+## 关于来自集成的长期统计数据
 
-Some {% term integrations %} add long-term statistics directly, without a sensor, for example, the hourly energy use that they get from your energy provider. These statistics have an ID with a colon instead of a dot. The part before the colon is the integration, for example, `opower:` for the Opower integration. You can use them in the Energy dashboard and in statistics cards, like the statistics of a sensor. To find them, go to {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %}.
+一些 {% term integrations %} 会直接添加长期统计数据，而无需传感器，例如从您的能源供应商获取的每小时能耗。这些统计数据的 ID 中使用冒号而不是点。冒号之前的部分是集成名称，例如 Opower 集成为 `opower:`。您可以像使用传感器的统计数据一样，在能源仪表盘和统计卡片中使用它们。要找到它们，请前往 {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %}。
 
-## When the unit or the state class changes
+## 当单位或状态类别发生变化时
 
-Both kinds of statistics only work if the values stay comparable over time. Home Assistant checks this every 5 minutes, when it saves the short-term statistics. The long-term statistics are calculated from them, so if the short-term statistics stop, the long-term statistics stop too:
+这两类统计数据只有在数值随时间保持可比性时才能正常工作。Home Assistant 会在每 5 分钟保存短期统计数据时进行检查。长期统计数据由短期统计数据计算得出，因此如果短期统计数据停止，长期统计数据也会停止：
 
-- If the unit of a sensor changes to another unit of the same kind, for example, from W to kW, the statistics continue.
-  - Home Assistant keeps saving the statistics in the original unit, W in this example, and converts the new values to it.
-  - The [Statistics graph card](/dashboards/statistics-graph/) shows the statistics in the current unit of the sensor, kW in this example.
-- If the unit changes to a unit that can't be converted, for example, from kWh to m³, Home Assistant stops the statistics for the sensor until you fix it.
-- If the sensor no longer has a state class, Home Assistant stops the statistics for it.
-- If the state class changes between **Measurement** and **Measurement angle**, Home Assistant stops the statistics for the sensor, because it calculates the average differently. The statistics continue when the state class changes back, or after you delete the old statistics.
+- 如果传感器的单位更改为同类别的另一个单位，例如从 W 更改为 kW，统计数据会继续。
+  - Home Assistant 会继续以原始单位（在此例中为 W）保存统计数据，并将新值转换为该单位。
+  - [统计图表卡片（Statistics graph card）](/dashboards/statistics-graph/)以传感器当前的单位（在此例中为 kW）显示统计数据。
+- 如果单位更改为无法转换的单位，例如从 kWh 更改为 m³，Home Assistant 会停止该传感器的统计数据，直到您修复问题。
+- 如果传感器不再具有状态类别，Home Assistant 会停止其统计数据。
+- 如果状态类别在 **Measurement** 和 **Measurement angle** 之间发生变化，Home Assistant 会停止该传感器的统计数据，因为它计算平均值的方式不同。当状态类别改回原样，或在您删除旧统计数据后，统计数据会继续。
 
-In these cases, an issue appears in {% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %}, and often also under {% my repairs title="**Settings** > **System** > **Repairs**" %}. For how to fix it, refer to [Fixing a statistics issue](/docs/tools/dev-tools/#fixing-a-statistics-issue).
+在这些情况下，{% my developer_statistics title="**Settings** > **Tools** > **Statistics**" %} 中会出现一个问题，通常 {% my repairs title="**Settings** > **System** > **Repairs**" %} 中也会出现。有关如何修复，请参阅[修复统计问题](/docs/tools/dev-tools/#fixing-a-statistics-issue)。
 
-## Good to know
+## 小贴士
 
-- If you delete a sensor, its long-term statistics stay. The **Statistics** tab shows the issue "There is no state available for this entity.", and you can delete the statistics there.
-- If you change the entity ID of a sensor, its statistics move to the new entity ID. Changing the name of a sensor doesn't affect its statistics.
-- If you exclude an entity from the recorder later, its existing long-term statistics stay. You can delete them in the [**Statistics** tab](/docs/tools/dev-tools/#deleting-statistics).
-- To correct a wrong value, for example, a spike in your energy use, refer to [Adjusting a statistic](/docs/tools/dev-tools/#adjusting-a-statistic).
+- 如果您删除了一个传感器，其长期统计数据仍会保留。**Statistics** 选项卡会显示问题“There is no state available for this entity.”，您可以在那里删除这些统计数据。
+- 如果您更改了传感器的实体 ID，其统计数据会移动到新的实体 ID。更改传感器的名称不会影响其统计数据。
+- 如果您之后将某个实体从记录器中排除，其已有的长期统计数据仍会保留。您可以在 [**Statistics** 选项卡](/docs/tools/dev-tools/#deleting-statistics)中删除它们。
+- 要更正错误的值，例如能耗中的异常峰值，请参阅[调整统计数据](/docs/tools/dev-tools/#adjusting-a-statistic)。

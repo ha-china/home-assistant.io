@@ -1,15 +1,15 @@
 ---
-title: "404 Client Error: Not Found ('no such image: homeassistant/...)"
-description: "This error means an update or app could not be downloaded. It is almost always caused by not having enough free disk space, or by a temporary network problem."
+title: "404 客户端错误：未找到（'no such image: homeassistant/...）"
+description: "此错误表示更新或应用程序无法下载。几乎总是由于可用磁盘空间不足，或临时网络问题导致。"
 ha_category: Home Assistant
 ---
 
-This error means an update or {% term app %} could not be downloaded to your system. In almost every case, this is because there is not enough free disk space.
+此错误表示更新或{% term app %}无法下载到您的系统。在绝大多数情况下，这是因为可用磁盘空间不足。
 
-A few things to check:
+需要检查的几项内容：
 
-- **Free disk space**. Go to {% my system_dashboard title="**Settings** > **System**" %} and look at the storage information. If your system is nearly full, you will need to free up space, or move to larger storage.
-- **Virtual machine disk size**. The default Home Assistant virtual machine image is around 6 GB, which is fine to get started but quickly becomes too small. We recommend at least 32 GB.
-- **Network connection**. If your system has plenty of space, the download may have failed due to a temporary network problem. Wait a few minutes and try again.
+- **可用磁盘空间**。前往 {% my system_dashboard title="**设置** > **系统**" %} 查看存储信息。如果您的系统空间几乎已满，则需要释放空间，或更换更大的存储设备。
+- **虚拟机磁盘大小**。默认的 Home Assistant 虚拟机镜像约为 6 GB，入门使用没问题，但很快就会变得太小。我们建议至少使用 32 GB。
+- **网络连接**。如果您的系统空间充足，则下载可能因临时网络问题而失败。请等待几分钟后再重试。
 
-If the issue keeps happening, share the full error from {% my logs title="**Settings** > **System** > **Logs**" %} when [asking for help](/help/).
+如果问题持续出现，请在[寻求帮助](/help/)时分享来自 {% my logs title="**设置** > **系统** > **日志**" %} 的完整错误信息。

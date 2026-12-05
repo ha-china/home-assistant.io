@@ -1,90 +1,90 @@
 ---
-title: "Exposing scripts to conversation agents that use AI"
+title: "向使用 AI 的对话代理公开脚本"
 related:
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 的最佳实践
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 向语音助手公开实体
   - docs: /integrations/llm/
     title: LLM
 ---
 
-A {% term "conversation agent" %} that uses AI can run your {% term scripts %}. When you expose a script to {% term Assist %}, the script becomes an {% term "AI tool" %} in the [**Device control** set](/integrations/llm/#sets-of-ai-tools). The conversation agent can then run the script directly, if **Device control** is selected in its **AI tools** option. {% term "AI apps" %} that use the **Device control** set through the [Model Context Protocol Server](/integrations/mcp_server/) can run it too. If you turn on **Read-only** in the options of that server, its main URL leaves scripts out.
+使用 AI 的{% term "conversation agent" %}（对话代理）可以运行您的{% term scripts %}（脚本）。当您将脚本公开给{% term Assist %}时，该脚本会成为[**设备控制**集合](/integrations/llm/#sets-of-ai-tools)中的一个{% term "AI tool" %}（AI 工具）。然后，如果在其 **AI 工具**选项中选择了**设备控制**，对话代理就可以直接运行该脚本。通过 [Model Context Protocol Server](/integrations/mcp_server/) 使用**设备控制**集合的{% term "AI apps" %}（AI 应用）也可以运行它。如果您在该服务器的选项中开启了**只读**，其主 URL 将不包含脚本。
 
-This is more powerful than exposing entities, but it needs a good description. Without one, the conversation agent doesn't know what the script does or when to use it.
+这比公开实体更强大，但需要一个良好的描述。如果没有描述，对话代理就不知道脚本的作用以及何时使用它。
 
-This page explains how to expose a script, and how to describe it so that the conversation agent uses it reliably.
+本页面介绍如何公开脚本，以及如何描述脚本，以便对话代理能够可靠地使用它。
 
-## Exposing a script to Assist
+## 向 Assist 公开脚本
 
-Exposed {% term scripts %} don't appear in the list of {% term entities %} that the {% term "conversation agent" %} gets. They appear as {% term "AI tools" %} instead.
+已公开的{% term scripts %}不会出现在{% term "conversation agent" %}获取的{% term entities %}（实体）列表中。它们会以{% term "AI tools" %}的形式出现。
 
-To expose a script to Assist:
+要将脚本公开给 Assist：
 
-1. Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %} and select the script.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Settings**.
-3. Select **Voice assistants**.
-4. Under **Expose**, turn on **Assist**.
-   - Result: The change takes effect right away.
-5. Repeat these steps for each script that you want the conversation agent to use.
+1. 前往 {% my scripts title="**设置** > **自动化与场景** > **脚本**" %} 并选择该脚本。
+2. 选择 **菜单** {% icon "mdi:dots-vertical" %} > **设置**。
+3. 选择 **语音助手**。
+4. 在 **公开** 下，开启 **Assist**。
+   - 结果：更改立即生效。
+5. 对您希望对话代理使用的每个脚本重复这些步骤。
 
 {% note %}
-Some AI services limit how many AI tools a conversation agent can use at once. This number includes all AI tools, not only your scripts. If you expose many scripts, check the limits of your AI service.
+一些 AI 服务会限制对话代理一次可以使用的 AI 工具数量。这个数字包括所有 AI 工具，而不仅仅是您的脚本。如果您公开了许多脚本，请检查您的 AI 服务的限制。
 {% endnote %}
 
-## Adding a description to your script
+## 为脚本添加描述
 
-The description is the most important part of an exposed {% term script %}. Without a description, the {% term "conversation agent" %} only gets the name of the {% term "AI tool" %}, which is based on the entity ID, and the aliases of the script. By default, the aliases include the name of the script. That's often not enough to know what the script does or when to use it.
+描述是已公开的{% term script %}最重要的部分。如果没有描述，{% term "conversation agent" %}只能获取{% term "AI tool" %}的名称（基于实体 ID）以及脚本的别名。默认情况下，别名包括脚本的名称。这通常不足以了解脚本的作用或何时使用它。
 
-To add or change the description of your script:
+要添加或更改脚本的描述：
 
-1. Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %} and select the script.
-2. Select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-   - The **Rename** dialog also contains the description.
-3. Enter the description in the **Description** field.
-   - If there is no **Description** field yet, select **Add description** first.
-   - For what to include, refer to [What to write in the description](#what-to-write-in-the-description).
-   - Keep the description short and to the point. Some AI services limit the length of the description.
-4. Select **Rename**.
-5. Select **Save**.
+1. 前往 {% my scripts title="**设置** > **自动化与场景** > **脚本**" %} 并选择该脚本。
+2. 选择 **菜单** {% icon "mdi:dots-vertical" %} > **重命名**。
+   - **重命名**对话框中也包含描述。
+3. 在 **描述** 字段中输入描述。
+   - 如果还没有 **描述** 字段，请先选择 **添加描述**。
+   - 有关应包含的内容，请参阅[描述中应写什么](#what-to-write-in-the-description)。
+   - 保持描述简短扼要。一些 AI 服务会限制描述的长度。
+4. 选择 **重命名**。
+5. 选择 **保存**。
 
-### What to write in the description
+### 描述中应写什么
 
-Write a clear explanation of what the {% term script %} does and when the {% term "conversation agent" %} should use it. Imagine you're writing instructions for someone who knows nothing else about your home. A good description answers the following questions:
+清楚地说明{% term script %}的作用以及{% term "conversation agent" %}应在何时使用它。想象一下，您正在为对您的家一无所知的人编写说明。一个好的描述应回答以下问题：
 
-- What does this script do?
-- In which situations should the conversation agent use it?
-- What should the conversation agent tell you after the script runs?
+- 这个脚本做什么？
+- 在哪些情况下对话代理应使用它？
+- 脚本运行后，对话代理应该告诉您什么？
 
-For example, the [Music Assistant voice support project](https://github.com/music-assistant/voice-support) uses the following description:
+例如，[Music Assistant 语音支持项目](https://github.com/music-assistant/voice-support)使用了以下描述：
 
-> This script is used to play music based on a voice request. The tool takes the following arguments: media_type, artist, album, media_id, radio_mode, area. media_id and media_type are always required and must always be supplied as arguments to this tool. An area or Music Assistant media player can optionally be provided in the voice request as well. Use this tool whenever the user requests to play music.
+> 此脚本用于根据语音请求播放音乐。该工具接受以下参数：media_type、artist、album、media_id、radio_mode、area。media_id 和 media_type 始终是必需的，并且必须始终作为参数提供给此工具。语音请求中也可以选择性地提供区域或 Music Assistant 媒体播放器。只要用户请求播放音乐，就使用此工具。
 
-## Adding descriptions to script fields
+## 为脚本字段添加描述
 
-If your {% term script %} has [fields](/docs/script/#adding-fields-to-a-script), give each field its own description. The {% term "conversation agent" %} uses these descriptions to decide which value to pass. If a field has no description, the conversation agent only gets the field key and the name of the field.
+如果您的{% term script %}包含[字段](/docs/script/#adding-fields-to-a-script)，请为每个字段提供各自的描述。{% term "conversation agent" %}使用这些描述来决定传递哪个值。如果字段没有描述，对话代理只能获取字段键和字段名称。
 
-In the script editor, the description of a field is called a note.
+在脚本编辑器中，字段的描述称为备注。
 
-To add descriptions to script fields:
+要为脚本字段添加描述：
 
-1. Go to {% my scripts title="**Settings** > **Automations & scenes** > **Scripts**" %} and select the script.
-2. Under **Fields**, select **Menu** {% icon "mdi:dots-vertical" %} > **Add note** on the field.
-   - If the field already has a note, the menu shows **Edit note** instead.
-3. Enter the description in the **Note** field.
-   - Keep it short and precise. Say what the field represents, which format it expects, and which values are allowed.
-4. Select **Submit**.
-5. Select **Save**.
+1. 前往 {% my scripts title="**设置** > **自动化与场景** > **脚本**" %} 并选择该脚本。
+2. 在 **字段** 下，在该字段上选择 **菜单** {% icon "mdi:dots-vertical" %} > **添加备注**。
+   - 如果该字段已有备注，菜单将显示 **编辑备注**。
+3. 在 **备注** 字段中输入描述。
+   - 保持简短精确。说明该字段代表什么、期望的格式以及允许的值。
+4. 选择 **提交**。
+5. 选择 **保存**。
 
-## Returning a result from your script
+## 从脚本返回结果
 
-When the {% term "conversation agent" %} runs a {% term script %}, it gets the response of the script. If the script has no response, the conversation agent gets an empty result. It then can't tell what happened, and it might make up an answer.
+当{% term "conversation agent" %}运行{% term script %}时，它会获取脚本的响应。如果脚本没有响应，对话代理将得到空结果。这样它就无法判断发生了什么，并且可能会编造一个答案。
 
-To return a result from your script:
+要从脚本返回结果：
 
-1. Before the end of the script, store the result in a variable. Do one of the following:
-   - If an {% term action %} in the script returns data, enter a name in the **Response variable** of that action.
-   - Otherwise, add a [**Define variables**](/building-blocks/variables/) action. It opens in {% term YAML %}. Under `variables`, enter a variable with keys and values. A variable with only text doesn't work. For example, with `result: "done"`, the conversation agent gets an error instead of the result. This example works:
+1. 在脚本结束之前，将结果存储在变量中。执行以下操作之一：
+   - 如果脚本中的某个{% term action %}（动作）返回数据，请在该动作的 **响应变量** 中输入一个名称。
+   - 否则，添加一个 [**定义变量**](/building-blocks/variables/)动作。它将以{% term YAML %}格式打开。在 `variables` 下，输入一个包含键和值的变量。仅包含文本的变量不起作用。例如，使用 `result: "done"` 时，对话代理将收到错误而不是结果。以下示例可以正常工作：
 
      ```yaml
      variables:
@@ -92,33 +92,33 @@ To return a result from your script:
          temperature: "{{ states('sensor.outdoor_temperature') }}"
      ```
 
-2. At the end of the script, add a [**Stop**](/building-blocks/stop/) action.
-3. In **The name of the variable to use as response**, enter the name of that variable.
-   - To tell the conversation agent that something went wrong, leave **Stop because of an unexpected error** off. Describe the problem in the variable instead.
-4. Select **Save**.
-   - Result: The conversation agent gets the content of that variable.
+2. 在脚本末尾，添加一个 [**停止**](/building-blocks/stop/)动作。
+3. 在 **用作响应的变量名称** 中，输入该变量的名称。
+   - 要告诉对话代理出现了问题，请保持 **因意外错误而停止** 为关闭状态。改为在变量中描述问题。
+4. 选择 **保存**。
+   - 结果：对话代理将获取该变量的内容。
 
-The text in **Reason for stopping** doesn't reach the conversation agent. It only appears in the trace of the script. If you turn on **Stop because of an unexpected error**, the conversation agent gets an empty result. In that case, Home Assistant ignores the response variable.
+**停止原因**中的文本不会传达给对话代理。它只出现在脚本的追踪记录中。如果您开启了 **因意外错误而停止**，对话代理将得到空结果。在这种情况下，Home Assistant 会忽略响应变量。
 
-## Checking that the conversation agent uses your script
+## 检查对话代理是否使用了您的脚本
 
-Scripts don't appear in the list of {% term entities %} that the {% term "conversation agent" %} gets. To check that the conversation agent can use your {% term script %}, ask it to do something that the script does.
+脚本不会出现在{% term "conversation agent" %}获取的{% term entities %}列表中。要检查对话代理是否可以使用您的{% term script %}，请让它执行脚本所做的事情。
 
-Prerequisites:
+前提条件：
 
-- A conversation agent that uses AI. To add one, set up an [AI integration](/integrations/category/ai_voice/ai_models/). Examples are [OpenAI](/integrations/openai_conversation/) and [Google Gemini](/integrations/google_generative_ai_conversation/).
-- An [assistant](/voice_control/#assistants) that uses this conversation agent.
-- **Device control** is selected in the **AI tools** option of the conversation agent.
-- The script is [exposed to Assist](#exposing-a-script-to-assist).
-- **Prefer handling commands locally** is turned off in the {% term assistant %}, at least while you test. Otherwise, the built-in conversation agent might run the script itself, without {% term "AI tools" %}.
+- 一个使用 AI 的对话代理。要添加一个，请设置一个 [AI 集成](/integrations/category/ai_voice/ai_models/)。例如 [OpenAI](/integrations/openai_conversation/) 和 [Google Gemini](/integrations/google_generative_ai_conversation/)。
+- 一个使用该对话代理的[助手](/voice_control/#assistants)。
+- 在对话代理的 **AI 工具**选项中选择了 **设备控制**。
+- 脚本已[公开给 Assist](#exposing-a-script-to-assist)。
+- 在{% term assistant %}中，**优先在本地处理命令**已关闭，至少在测试期间如此。否则，内置的对话代理可能会在不使用{% term "AI tools" %}的情况下自行运行脚本。
 
-To check that the conversation agent uses your script:
+要检查对话代理是否使用了您的脚本：
 
-1. On a dashboard, in the top-right corner, select **Assist** {% icon "mdi:comment-processing-outline" %}.
-   - On a narrow screen, it's under **Menu** {% icon "mdi:dots-vertical" %}. On a computer, you can also press <kbd>A</kbd>.
-2. At the top of the dialog, select the name of the assistant, and choose the assistant that uses your conversation agent.
-3. Ask for something that the script should do.
-4. Above the answer, select **Show details**.
-   - Result: The details list the AI tools that the conversation agent used, with the values it passed and the result it got back. Your script appears as `script__` followed by the part of its entity ID after `script.`. Its result contains the content of the response variable of the script.
-   - For example, `script.play_music` appears as `script__play_music`.
-   - If **Show details** is missing, the conversation agent didn't use any AI tools, so it didn't run your script. In that case, [check the description of the script](#adding-a-description-to-your-script).
+1. 在仪表盘上，在右上角选择 **Assist** {% icon "mdi:comment-processing-outline" %}。
+   - 在窄屏幕上，它位于 **菜单** {% icon "mdi:dots-vertical" %} 下。在电脑上，您也可以按 <kbd>A</kbd>。
+2. 在对话框顶部，选择助手的名称，并选择使用您的对话代理的助手。
+3. 请求脚本应该做的事情。
+4. 在答案上方，选择 **显示详情**。
+   - 结果：详情中列出了对话代理使用的 AI 工具，以及它传递的值和获得的结果。您的脚本显示为 `script__` 后跟其实体 ID 中 `script.` 之后的部分。其结果包含脚本的响应变量的内容。
+   - 例如，`script.play_music` 显示为 `script__play_music`。
+   - 如果没有 **显示详情**，则说明对话代理没有使用任何 AI 工具，因此没有运行您的脚本。在这种情况下，请[检查脚本的描述](#adding-a-description-to-your-script)。

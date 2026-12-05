@@ -1,26 +1,26 @@
 ---
-title: "Where to use templates"
-description: "Learn the places in Home Assistant where you can use templates."
+title: "在哪里使用模板"
+description: "了解 Home Assistant 中可以使用模板的地方。"
 related:
   - docs: /template-functions/states/
-    title: "`states` function"
+    title: "`states` 函数"
   - docs: /template-functions/from_json/
-    title: "`from_json` function"
+    title: "`from_json` 函数"
   - docs: /docs/templating/yaml/
-    title: Templates in YAML
+    title: YAML 中的模板
   - docs: /integrations/template/
-    title: Template integration
+    title: Template 集成
   - docs: /integrations/mqtt/
-    title: MQTT integration
+    title: MQTT 集成
 ---
 
-Once you know what templates are, the next question is usually "where do I actually put one?". You'll reach for a template when you write a notification with live sensor values, trigger an automation based on the current state of your home, or build a dashboard number from several entities at once. Templates show up in a lot of places in Home Assistant, and this page walks through the most common ones so you can recognize each spot when you meet it.
+了解了什么是模板之后，下一个问题通常是“我到底该把它放在哪里？”。当你编写带有实时传感器数值的通知、根据家中当前状态触发自动化，或者从多个实体构建仪表盘上的数字时，你就会用到模板。模板出现在 Home Assistant 的许多地方，本页将介绍最常见的几种场景，让你在遇到时能够认出它们。
 
-You don't need to memorize this. Come back when you're building something and need to remember which field accepts a template.
+你不需要把这些背下来。当你实际构建东西、需要记住哪个字段接受模板时，再回来查阅即可。
 
-## Automation and script actions
+## 自动化和脚本动作
 
-Most actions accept templates for their data values. You can use them to compose messages, pick targets, or tailor behavior based on the current state of your home.
+大多数动作都接受模板作为其数据值。你可以用它们来撰写消息、选择目标，或根据家中当前状态调整行为。
 
 {% example %}
 automation: |
@@ -41,9 +41,9 @@ automation: |
 output: "Goodnight. Closed front door, and 3 lights still on."
 {% endexample %}
 
-## Automation conditions
+## 自动化条件
 
-A [Template condition](/conditions/template/) lets an automation decide whether to continue based on any test you can write. The template needs to end up either `True` or `False`, and the automation only continues when the answer is `True`.
+[模板条件（Template condition）](/conditions/template/)让自动化根据你能写出的任何测试来决定是否继续执行。模板最终需要得出 `True` 或 `False`，只有答案为 `True` 时自动化才会继续。
 
 {% example %}
 condition: |
@@ -54,9 +54,9 @@ condition: |
 output: "True (when the outdoor temperature is below 5°C)"
 {% endexample %}
 
-## Automation triggers
+## 自动化触发器
 
-A [template trigger](/triggers/template/) reacts when the template changes from false to true. This lets you react to conditions that no single entity represents.
+[模板触发器（template trigger）](/triggers/template/)在模板从假变为真时做出反应。这让你能够对没有任何单一实体能表示的条件做出响应。
 
 {% example %}
 trigger: |
@@ -70,13 +70,13 @@ trigger: |
 output: "True (fires when the washing machine power drops between 0 and 5 W)"
 {% endexample %}
 
-## Limited templates
+## 受限模板
 
-A few fields only accept limited templates, such as `trigger_variables` and the `enabled` option of triggers and conditions. A limited template can't read the state of your home or the current time. For what limited templates can use, and which fields use limited templates, refer to [Limited templates](/docs/templating/limited-templates/).
+少数字段只接受受限模板，例如 `trigger_variables` 以及触发器和条件的 `enabled` 选项。受限模板无法读取你家的状态或当前时间。关于受限模板可以使用的内容，以及哪些字段使用受限模板，请参阅[受限模板](/docs/templating/limited-templates/)。
 
-## Template entities
+## 模板实体
 
-The [Template integration](/integrations/template/) lets you create {% term entities %} whose value is computed from other entities. Template {% term sensors %}, binary sensors, switches, and more are defined entirely with templates.
+[Template 集成](/integrations/template/)让你可以创建其值由其他实体计算得出的 {% term entities %}。模板 {% term sensors %}、二进制传感器、开关等完全由模板定义。
 
 {% example %}
 automation: |
@@ -88,9 +88,9 @@ automation: |
 output: "5 (the sensor reports the number of lights currently on)"
 {% endexample %}
 
-## Notifications
+## 通知
 
-The [notify actions](/integrations/notify/) accept templates for the title, message, and often other fields. This is one of the most popular places to use templates, because it turns fixed notifications into personal, context-aware messages.
+[notify 动作](/integrations/notify/)接受用于标题、消息以及通常其他字段的模板。这是使用模板最常见的地方之一，因为它能把固定的通知变成个性化的、感知上下文的消息。
 
 {% example %}
 action: |
@@ -105,9 +105,9 @@ action: |
 output: "Front door was opened at 14:32."
 {% endexample %}
 
-## REST and command-line sensors
+## REST 和命令行传感器
 
-The [`rest`](/integrations/rest/) and [`command_line`](/integrations/command_line/) sensors use templates to pull values out of the raw response they receive. This is how you turn a JSON reply or a command's output into a usable {% term sensor %}.
+[`rest`](/integrations/rest/) 和 [`command_line`](/integrations/command_line/) 传感器使用模板从它们收到的原始响应中提取值。这就是你把 JSON 回复或命令输出转换成可用的 {% term sensor %} 的方式。
 
 {% example %}
 automation: |
@@ -122,7 +122,7 @@ output: "72 (extracted from the JSON field current.humidity)"
 
 ## MQTT
 
-The [MQTT integration](/integrations/mqtt/) accepts templates for topics, payloads, and value extraction. Incoming payloads are often JSON, so a template extracts the field you need.
+[MQTT 集成](/integrations/mqtt/)接受用于主题、载荷和值提取的模板。传入的载荷通常是 JSON，因此模板会提取你需要的字段。
 
 {% example %}
 automation: |
@@ -135,30 +135,30 @@ automation: |
 output: "45 (extracted from an MQTT payload like {\"moisture\": 45})"
 {% endexample %}
 
-MQTT uses two kinds of templates. A **value template** transforms an incoming payload into an entity state or attribute. A **command template** turns an action into the outgoing payload that the device expects. Both get the usual `value` and `value_json` variables, plus three extras specific to MQTT:
+MQTT 使用两种模板。**值模板（value template）**将传入的载荷转换为实体状态或属性。**命令模板（command template）**将动作转换为设备所期望的传出载荷。两者都可以使用常规的 `value` 和 `value_json` 变量，外加三个 MQTT 特有的额外变量：
 
-- `entity_id`: the entity ID that the template belongs to.
-- `name`: the friendly name of the entity.
-- `this`: the entity's own state object (the same one you meet in template entities).
+- `entity_id`：模板所属的实体 ID。
+- `name`：实体的友好名称。
+- `this`：实体自身的状态对象（与你在模板实体中遇到的相同）。
 
-The [MQTT integration documentation](/integrations/mqtt/) has the full list of where each template type applies and which fields on each entity support templating.
+[MQTT 集成文档](/integrations/mqtt/)中列出了每种模板类型适用的位置，以及每个实体上支持模板化的字段的完整列表。
 
-## Processing incoming data
+## 处理传入数据
 
-The REST, MQTT, and command-line examples above use two special variables that need a word of introduction: `value` and `value_json`. You will run into them anywhere Home Assistant pulls data from an outside source and hands it to a template for shaping.
+上面的 REST、MQTT 和命令行示例使用了两个需要特别介绍的变量：`value` 和 `value_json`。凡是 Home Assistant 从外部来源获取数据并将其交给模板进行加工的地方，你都会遇到它们。
 
-When raw data comes in, the template that processes it has these extras available:
+当原始数据传入时，处理它的模板可以使用这些额外变量：
 
-- **`value`** holds the raw incoming data as text. It is always there.
-- **`value_json`** holds the same data parsed as JSON. It is only there when the data actually is valid JSON.
+- **`value`** 以文本形式保存原始传入数据。它始终存在。
+- **`value_json`** 保存解析为 JSON 的相同数据。只有当数据确实是有效的 JSON 时它才存在。
 
-So when an MQTT payload arrives like this:
+因此，当 MQTT 载荷像这样到达时：
 
 ```json
 { "state": "ON", "temperature": 21.9, "humidity": 54 }
 ```
 
-You can reach the fields with dot notation:
+你可以使用点号表示法访问字段：
 
 {% example %}
 template: |
@@ -171,9 +171,9 @@ output: |
   State: ON
 {% endexample %}
 
-### Nested JSON
+### 嵌套 JSON
 
-Real-world payloads often have nested structures. Use square brackets to reach deeper:
+现实中的载荷通常具有嵌套结构。使用方括号来访问更深层的字段：
 
 {% example %}
 template: |
@@ -188,11 +188,11 @@ output: |
   Temperature: 26.09
 {% endexample %}
 
-For simple field names, you can also use dots, such as `value_json.sensor.id`. Use square brackets when a field name contains characters that dots don't handle, like a dash or a space, or when it has the same name as a built-in function of a dictionary, such as `values`, `items`, `keys`, or `get`. For example, `value_json.values` returns the function instead of the field, so the template output is empty.
+对于简单的字段名，你也可以使用点号，例如 `value_json.sensor.id`。当字段名包含点号无法处理的字符（如连字符或空格），或者它与字典的内置函数同名（如 `values`、`items`、`keys` 或 `get`）时，请使用方括号。例如，`value_json.values` 返回的是函数而不是字段，因此模板输出为空。
 
-### JSON arrays
+### JSON 数组
 
-If the data is a list, index into it with square brackets (starting at zero):
+如果数据是一个列表，请使用方括号进行索引（从零开始）：
 
 {% example %}
 template: |
@@ -204,9 +204,9 @@ output: |
   Third prime: 5
 {% endexample %}
 
-### When the data is not JSON
+### 当数据不是 JSON 时
 
-If the incoming data is plain text or a number (say, from a command-line sensor that outputs `42.5`), use `value` directly:
+如果传入的数据是纯文本或数字（比如来自输出 `42.5` 的命令行传感器），请直接使用 `value`：
 
 {% example %}
 template: |
@@ -215,11 +215,11 @@ template: |
 output: "43.5"
 {% endexample %}
 
-Remember: `value` is always text, so convert with `| float(0)` or `| int(0)` before doing math.
+请记住：`value` 始终是文本，因此在做数学运算之前，请先用 `| float(0)` 或 `| int(0)` 进行转换。
 
-### Testing an incoming-data template
+### 测试传入数据模板
 
-The {% my tools_template title="template editor" %} does not know what `value_json` or `value` would be in a real incoming payload, because there is no live payload at that moment. To test a template that uses these variables, define them yourself at the top with `{% set %}`:
+{% my tools_template title="template editor" %} 并不知道真实传入载荷中 `value_json` 或 `value` 会是什么，因为那一刻并没有实时的载荷。要测试使用这些变量的模板，请在顶部用 `{% set %}` 自行定义它们：
 
 {% example %}
 template: |
@@ -229,32 +229,32 @@ template: |
 output: "Humidity reading: 35%"
 {% endexample %}
 
-This lets you work out the right template in the editor, then paste the finished version into your REST sensor, MQTT entity, or command-line sensor without needing the real device to send data.
+这样你就可以在编辑器中调试出正确的模板，然后把完成的版本粘贴到你的 REST 传感器、MQTT 实体或命令行传感器中，而不需要真实设备发送数据。
 
-## Dashboards
+## 仪表盘
 
-Most dashboard cards don't render templates. Two places do:
+大多数仪表盘卡片不渲染模板。有两个地方例外：
 
-- The [Markdown card](/dashboards/markdown/). Its entire content is a template.
-- The [**Template** visibility condition](/dashboards/conditional/#template). It shows or hides a card or badge based on a template.
+- [Markdown 卡片](/dashboards/markdown/)。它的全部内容都是一个模板。
+- [**Template** 可见性条件](/dashboards/conditional/#template)。它根据模板来显示或隐藏卡片或徽章。
 
-To show a calculated value on any other card, create a [template sensor](/integrations/template/), and add that sensor to the card.
+要在任何其他卡片上显示计算出的值，请创建一个[模板传感器](/integrations/template/)，并将该传感器添加到卡片中。
 
-## Not everywhere
+## 并非处处可用
 
-Not every field accepts templates. As a rule:
+并非每个字段都接受模板。一般来说：
 
-- Text, numbers, and lists in automation actions, conditions, triggers, and scripts can usually be templated.
-- Entity IDs and structural {% term YAML %} keys usually cannot.
-- On dashboards, only the Markdown card and the **Template** visibility condition render templates.
+- 自动化动作、条件、触发器和脚本中的文本、数字和列表通常可以模板化。
+- 实体 ID 和结构性的 {% term YAML %} 键通常不可以。
+- 在仪表盘上，只有 Markdown 卡片和 **Template** 可见性条件会渲染模板。
 
-If a template is not being evaluated, it is most likely in a field that does not support templating. The [Debugging templates](/docs/templating/debugging/) page has more tips.
+如果某个模板没有被求值，它很可能位于不支持模板化的字段中。[调试模板](/docs/templating/debugging/)页面有更多提示。
 
-## Next steps
+## 下一步
 
-Now that you know where templates live, learn how to write them:
+既然你已经知道模板用在哪里了，接下来学习如何编写它们：
 
-- Start with [Template syntax](/docs/templating/syntax/) for the building blocks.
-- Read [Templates in YAML](/docs/templating/yaml/) for the quoting rules that trip everyone up.
-- Browse [Common template patterns](/docs/templating/patterns/) for recipes you can copy.
-- When something does not work, head to [Debugging templates](/docs/templating/debugging/).
+- 从[模板语法](/docs/templating/syntax/)开始，了解基本构建块。
+- 阅读 [YAML 中的模板](/docs/templating/yaml/)，了解让所有人都栽跟头的引号规则。
+- 浏览[常见模板模式](/docs/templating/patterns/)，获取可以直接套用的配方。
+- 当某些东西不工作时，前往[调试模板](/docs/templating/debugging/)。

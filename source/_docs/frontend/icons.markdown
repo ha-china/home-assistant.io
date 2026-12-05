@@ -1,11 +1,11 @@
 ---
-title: "Icons"
-description: "Material Design Icons in the Home Assistant frontend"
+title: "图标"
+description: "Home Assistant 前端中的 Material Design Icons"
 related:
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /docs/configuration/customizing-entities/
-    title: Customizing entities
+    title: 自定义实体
   - docs: https://pictogrammers.com/library/mdi/
     title: Material Design Icons
 ---
@@ -14,72 +14,72 @@ related:
   <img src='/images/frontend/mdi.png' alt='Material Design Icons' />
 </p>
 
-Home Assistant utilizes the community-driven [Material Design Icons](https://pictogrammers.com/library/mdi/) (MDI) project for icons in the frontend. The icon library is a superset of the base icon library provided by Google and contains thousands of community-made icons for very specific applications, industries, and use-cases.
+Home Assistant 在前端中使用社区驱动的 [Material Design Icons](https://pictogrammers.com/library/mdi/)（MDI）项目来提供图标。该图标库是 Google 提供的基础图标库的超集，包含数千个由社区制作的图标，涵盖非常具体的应用、行业和使用场景。
 
-## Default icons
+## 默认图标
 
-Every entity in Home Assistant has a default icon assigned to it. There are way too many to list out here, but you'll see them in your dashboard. You can [customize any of your entities](/docs/configuration/customizing-entities/) to change the icons displayed to you.
+Home Assistant 中的每个实体（entity）都有一个分配给它的默认图标。图标数量太多，无法在此一一列出，但您可以在仪表盘中看到它们。您可以[自定义任何实体](/docs/configuration/customizing-entities/)来更改显示给您的图标。
 
-## Finding icons
+## 查找图标
 
-### Icon picker
+### 图标选择器
 
-The most common way you can find icons is by using the icon picker built right into Home Assistant. Select the **Icon** field when customizing an entity and start typing. The list will filter to icons that match your search criteria. You can also scroll through all available icons when the field is empty.
+查找图标最常用的方法是使用 Home Assistant 内置的图标选择器。在自定义实体时选择**图标**字段并开始输入，列表将筛选出符合您搜索条件的图标。当该字段为空时，您也可以浏览所有可用的图标。
 
 <p class='img'>
-  <img src='/images/screenshots/icon-picker.png' alt='Icon Picker in Home Assistant' />
+  <img src='/images/screenshots/icon-picker.png' alt='Home Assistant 中的图标选择器' />
 </p>
 
 {% tip %}
-The icon picker will filter by icon name and by aliases applied to the icon by the MDI project. For example, typing "user" will show you most "account"-named icons.
+图标选择器会根据图标名称以及 MDI 项目为图标设置的别名进行筛选。例如，输入 "user" 会显示大多数名称为 "account" 的图标。
 {% endtip %}
 
-For more detailed steps on customizing entities, including their icon, refer to [customizing entities](/docs/configuration/customizing-entities/).
+有关自定义实体（包括其图标）的更详细步骤，请参阅[自定义实体](/docs/configuration/customizing-entities/)。
 
-### Material design icons picker browser extension
+### Material Design Icons Picker 浏览器扩展
 
-The easiest way to browse and find icons outside of Home Assistant is with the official [Material Design Icons Picker](https://github.com/Pictogrammers/MaterialDesignIcons-Picker) browser extension. The extension is available for Chrome, Firefox, and Edge and is maintained by the MDI team.
+在 Home Assistant 之外浏览和查找图标的最简单方法是使用官方的 [Material Design Icons Picker](https://github.com/Pictogrammers/MaterialDesignIcons-Picker) 浏览器扩展。该扩展适用于 Chrome、Firefox 和 Edge，由 MDI 团队维护。
 
 <p class='img'>
   <img src='/images/screenshots/mdi-picker.png' alt='Material Design Icons Picker' />
 </p>
 
 {% note %}
-Not all icons that appear in the MDI Picker Browser Extension may be available in Home Assistant (yet!). While the browser extension is updated as MDI releases new packages, Home Assistant may lag behind until its next release.
+MDI Picker 浏览器扩展中出现的图标并非全部（尚且！）在 Home Assistant 中可用。虽然浏览器扩展会随着 MDI 发布新软件包而更新，但 Home Assistant 可能会滞后，直到其下一个版本发布。
 {% endnote %}
 
-### Material design icons on the Pictogrammers website
+### Pictogrammers 网站上的 Material Design Icons
 
-The last way to browse through available icons is by viewing the library on the Pictogrammers website, [https://pictogrammers.com/library/mdi/](https://pictogrammers.com/library/mdi/). Select an icon you'd like to use, then select "Home Assistant" to see an example of its usage.
+浏览可用图标的最后一种方法是在 Pictogrammers 网站上查看图标库：[https://pictogrammers.com/library/mdi/](https://pictogrammers.com/library/mdi/)。选择您想使用的图标，然后选择 "Home Assistant" 即可查看其用法示例。
 
 {% note %}
-The Pictogrammers website will always show the latest release of the material design icons library. However, you may find icons that may not yet be available in Home Assistant (yet!). Watch the Home Assistant release notes for announcements on upgrades of the Material Design Icons library.
+Pictogrammers 网站始终显示 material design icons 库的最新版本。但是，您可能会发现一些（尚且！）在 Home Assistant 中还不可用的图标。请留意 Home Assistant 的发布说明，以获取 Material Design Icons 库升级的相关公告。
 {% endnote %}
 
-## Suggesting or contributing new icons
+## 建议或贡献新图标
 
-Being open-source like Home Assistant, the material design icons library is always accepting suggestions and contributions to expand the library.
+material design icons 库与 Home Assistant 一样是开源的，始终欢迎建议和贡献来扩充图标库。
 
 {% note %}
-Before suggesting or creating a new icon, it is very important that you [search the current library](https://pictogrammers.com/library/mdi/) and [search all issues](https://github.com/Templarian/MaterialDesign/issues?q=is%3Aissue), open and closed, on their GitHub. Try searching with different terms that might mean the same thing. For example: "user", "person", or "account".
+在建议或创建新图标之前，非常重要的一点是您要[搜索当前图标库](https://pictogrammers.com/library/mdi/)，并在他们的 GitHub 上[搜索所有 issue](https://github.com/Templarian/MaterialDesign/issues?q=is%3Aissue)（包括已打开和已关闭的）。请尝试使用可能表示相同含义的不同词语进行搜索，例如："user"、"person" 或 "account"。
 {% endnote %}
 
-### Suggesting a new icon
+### 建议新图标
 
-If you have an idea for an icon that isn't currently in the library, but are not interested in creating it yourself, [open a new icon suggestion](https://github.com/Templarian/MaterialDesign/issues/new?assignees=&labels=Icon+Request&template=1_icon_request.yml).
+如果您有一个图标创意，但它目前不在图标库中，而您又不想自己创建，可以[提交新的图标建议](https://github.com/Templarian/MaterialDesign/issues/new?assignees=&labels=Icon+Request&template=1_icon_request.yml)。
 
-### Contributing a new icon
+### 贡献新图标
 
-If you want to contribute a new icon to the library, familiarize yourself with the [System icons guidelines](https://material.io/design/iconography/system-icons.html#design-principles) in the Material Design system. Then create your icon and [submit it to the Pictogrammers team for review](https://github.com/Templarian/MaterialDesign/issues/new?assignees=&labels=Icon+Request%2CContribution&template=2_contribution.yml).
+如果您想向图标库贡献新图标，请先熟悉 Material Design 系统中的[系统图标指南](https://material.io/design/iconography/system-icons.html#design-principles)。然后创建您的图标，并[提交给 Pictogrammers 团队审核](https://github.com/Templarian/MaterialDesign/issues/new?assignees=&labels=Icon+Request%2CContribution&template=2_contribution.yml)。
 
-#### Tips for creating new icons
+#### 创建新图标的技巧
 
-- Really pay attention to [Material Design guidelines](https://material.io/design/iconography/system-icons.html#design-principles).
-- Keep in mind that icons are meant to be contextual, not literal.
-- When it comes to little details, less is more.
-- If you're unsure, open an issue on their GitHub. They're more than happy to help you!
-- Not all icons make it into the library and that is okay!
+- 认真遵循 [Material Design 指南](https://material.io/design/iconography/system-icons.html#design-principles)。
+- 请记住，图标应体现语境含义，而非字面含义。
+- 在细节方面，少即是多。
+- 如果您不确定，可以在他们的 GitHub 上提交一个 issue。他们非常乐意帮助您！
+- 并非所有图标都会被收入图标库，这没关系！
 
-### Suggesting an icon alias
+### 建议图标别名
 
-Sometimes an icon exists, but you aren't able to find it with the terms you were searching for. If this has ever happened to you, please [open an issue with the Pictogrammers team to suggest new aliases](https://github.com/Templarian/MaterialDesign/issues/new?assignees=&labels=Alias&template=4_alias.yml) that can be added to existing icons.
+有时某个图标确实存在，但您用搜索的词语找不到它。如果您遇到过这种情况，请[向 Pictogrammers 团队提交 issue 建议新的别名](https://github.com/Templarian/MaterialDesign/issues/new?assignees=&labels=Alias&template=4_alias.yml)，以便将其添加到现有图标中。

@@ -1,34 +1,34 @@
 ---
-title: "Setting up local media sources"
-description: "Learn how to configure local media sources in Home Assistant so your audio and video files are available in the media browser."
+title: "设置本地媒体源"
+description: "了解如何在 Home Assistant 中配置本地媒体源，使您的音频和视频文件可在媒体浏览器中使用。"
 related:
   - docs: /more-info/local-media/add-media/
-    title: Adding your media to Home Assistant
+    title: 将媒体添加到 Home Assistant
   - docs: /integrations/homeassistant/#media_dirs
-    title: Media directories configuration
+    title: 媒体目录配置
   - docs: /integrations/media_source/
-    title: Media source
+    title: 媒体源
 ---
 
-Home Assistant includes a built-in media browser (in the sidebar under {% my media_browser title="**Media** > **My media**" %}) that lets you browse and play your local media files. Before you can use it, you need to make sure your media files are accessible to Home Assistant.
+Home Assistant 内置了媒体浏览器（位于侧边栏的 {% my media_browser title="**Media** > **My media**" %}），可让您浏览和播放本地媒体文件。在使用之前，您需要确保 Home Assistant 可以访问您的媒体文件。
 
-On {% term "Home Assistant Operating System" %}, the `/media` folder is created automatically with no configuration needed. On {% term "Home Assistant Container" %}, you need to mount a volume to `/media` when starting your container.
+在 {% term "Home Assistant Operating System" %} 上，`/media` 文件夹会自动创建，无需任何配置。在 {% term "Home Assistant Container" %} 上，您需要在启动容器时将一个卷挂载到 `/media`。
 
-Files stored in your media directories are only accessible to users who are logged in to Home Assistant. This is different from the [`www` folder](/integrations/http/#hosting-files), where files are publicly accessible without a login, which is useful for things like images in notifications, but not something you typically want for your personal media library.
+存储在媒体目录中的文件仅对已登录 Home Assistant 的用户可访问。这与 [`www` 文件夹](/integrations/http/#hosting-files)不同，后者中的文件无需登录即可公开访问，这适用于通知中的图片等场景，但对于您的个人媒体库来说通常不是您想要的。
 
-## Setting up a media folder on Home Assistant Operating System
+## 在 Home Assistant Operating System 上设置媒体文件夹
 
-No setup is required. The `/media` folder is automatically created and available in the media browser as soon as Home Assistant starts.
+无需任何设置。Home Assistant 启动后，`/media` 文件夹会自动创建并可在媒体浏览器中使用。
 
-To add files, follow the [steps on adding media][add-media].
+要添加文件，请按照[添加媒体的步骤][add-media]操作。
 
-## Setting up a media folder on Home Assistant Container
+## 在 Home Assistant Container 上设置媒体文件夹
 
-On {% term "Home Assistant Container" %}, you need to mount a directory on your host machine to `/media` inside the container. This must be done when starting or recreating the container.
+在 {% term "Home Assistant Container" %} 上，您需要将主机上的一个目录挂载到容器内的 `/media`。这必须在启动或重新创建容器时完成。
 
-### Using Docker CLI
+### 使用 Docker CLI
 
-Add `-v /PATH_TO_YOUR_MEDIA:/media` to your `docker run` command:
+在您的 `docker run` 命令中添加 `-v /PATH_TO_YOUR_MEDIA:/media`：
 
 ```bash
 docker run -d \
@@ -43,9 +43,9 @@ docker run -d \
   {{ site.installation.container }}:stable
 ```
 
-### Using Docker Compose
+### 使用 Docker Compose
 
-Add a volume entry for `/media` in your `compose.yaml` file:
+在您的 `compose.yaml` 文件中为 `/media` 添加一个卷条目：
 
 ```yaml
 services:
@@ -64,26 +64,26 @@ services:
       TZ: Europe/Amsterdam
 ```
 
-After restarting the container, your media files will appear in the media browser, under {% my media_browser title="**Media** > **My media**" %}.
+重启容器后，您的媒体文件将出现在媒体浏览器中，位于 {% my media_browser title="**Media** > **My media**" %} 下。
 
-To add files, follow the [steps on adding media][add-media].
+要添加文件，请按照[添加媒体的步骤][add-media]操作。
 
-## Adding additional media directories
+## 添加其他媒体目录
 
-This applies to both {% term "Home Assistant Operating System" %} and {% term "Home Assistant Container" %}.
+这适用于 {% term "Home Assistant Operating System" %} 和 {% term "Home Assistant Container" %}。
 
-You can expose more than one media directory to the media browser. For example, a network storage path on Home Assistant OS, or an additional mounted volume on Home Assistant Container.
+您可以向媒体浏览器公开多个媒体目录。例如，Home Assistant OS 上的网络存储路径，或 Home Assistant Container 上的额外挂载卷。
 
-### Prerequisites
+### 前提条件
 
-- If you want to use media from a network storage, connect the network storage first.
-  - Refer to the [instructions on how to connect network storage](/common-tasks/os/#network-storage).
-  - Once connected, the media from network storage is automatically added to the local media browser.
+- 如果您想使用网络存储中的媒体，请先连接网络存储。
+  - 请参阅[连接网络存储的说明](/common-tasks/os/#network-storage)。
+  - 连接后，网络存储中的媒体会自动添加到本地媒体浏览器。
 
-### To add additional media directories
+### 添加其他媒体目录
 
-1. Open your {% term "`configuration.yaml`" %} file.
-2. Under `homeassistant:`, add a `media_dirs:` entry with one or more directories:
+1. 打开您的 {% term "`configuration.yaml`" %} 文件。
+2. 在 `homeassistant:` 下，添加一个包含一个或多个目录的 `media_dirs:` 条目：
 
     ```yaml
     homeassistant:
@@ -93,12 +93,12 @@ You can expose more than one media directory to the media browser. For example, 
         photos: /mnt/photos
     ```
 
-    Each key is the label that appears as the folder name in the media browser. For example, `recordings` will show up as "recordings" in the media browser, pointing to `/mnt/recordings` on disk.
+    每个键是媒体浏览器中显示为文件夹名称的标签。例如，`recordings` 将在媒体浏览器中显示为 "recordings"，指向磁盘上的 `/mnt/recordings`。
 
-    The folders under `media_dirs` replace the default media folder. To keep your `/media` folder in the media browser, add it too, like `media: /media` in the example above.
+    `media_dirs` 下的文件夹会替换默认的媒体文件夹。要在媒体浏览器中保留您的 `/media` 文件夹，也需要将其添加进去，如上例中的 `media: /media`。
 
-3. Save the file, and [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant) to apply the changes.
-   - A quick reload doesn't apply changes to `media_dirs`.
-4. To add files, follow the [steps on adding media][add-media].
+3. 保存文件，并[重启 Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant) 以应用更改。
+   - 快速重载不会应用对 `media_dirs` 的更改。
+4. 要添加文件，请按照[添加媒体的步骤][add-media]操作。
 
 [add-media]: /more-info/local-media/add-media

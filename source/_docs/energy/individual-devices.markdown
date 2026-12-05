@@ -1,58 +1,58 @@
 ---
-title: "Integrating individual device energy usage"
-description: "Learn how to add information about individual device energy usage to Home Assistant home energy management."
+title: "集成单个设备的能耗"
+description: "了解如何在 Home Assistant 家庭能源管理中添加单个设备能耗的信息。
 ---
 
-Home Assistant can integrate the energy usage of individual devices into Home Assistant. That way you can see the impact of individual devices on your total energy consumption. In addition to energy usage, Home Assistant also supports tracking individual water and gas device usage, allowing you to monitor water and gas consumption of specific devices in your home.
+Home Assistant 可以将单个设备的能耗集成到 Home Assistant 中。这样你就可以看到单个设备对总能耗的影响。除了能耗之外，Home Assistant 还支持跟踪单个水表和燃气设备的用量，让你可以监控家中特定设备的用水量和燃气消耗量。
 
-## Hardware for energy monitoring
+## 用于能源监测的硬件
 
-### Smart plugs
+### 智能插座
 
-Smart plugs sit between the device and the outlet and measure the energy flowing through the device.
+智能插座位于设备与电源插座之间，测量流经设备的电能。
 
-Depending on what protocols you use at home, you can use Zigbee, Z-Wave or Wi-Fi based plugs.
+根据你家中使用的协议，可以使用基于 Zigbee、Z-Wave 或 Wi-Fi 的插座。
 
-### Smart relays
+### 智能继电器
 
-Smart relays sit behind your "normal" switches and make them smart. It allows you to control the devices via Home Assistant and via the connected buttons/switches.
+智能继电器安装在你“普通”开关的后面，使其变得智能。它让你可以通过 Home Assistant 以及连接的按钮/开关来控制设备。
 
-## Hardware for water monitoring
+## 用于用水监测的硬件
 
-For tracking individual water devices, you can use:
+要跟踪单个用水设备，你可以使用：
 
-- Smart water meters with device-level monitoring capabilities.
-- Inline flow meters that measure water flowing to specific appliances.
-- Smart appliances (such as washing machines and dishwashers) that report their own water consumption.
+- 具备设备级监测功能的智能水表。
+- 测量流向特定电器水流量的管道式流量计。
+- 能自行上报用水量的智能电器（如洗衣机和洗碗机）。
 
-For more information on water metering hardware and integrations, see the [water usage documentation](/docs/energy/water/).
+有关水表硬件和集成的更多信息，请参阅[用水量文档](/docs/energy/water/)。
 
-## Hardware for gas monitoring
+## 用于燃气监测的硬件
 
-Many smart appliances (such as heat pumps) that use gas report their consumption to Home Assistant.
+许多使用燃气的智能电器（如热泵）会将其消耗量上报给 Home Assistant。
 
-For more information on gas metering hardware and integrations, see the [gas usage documentation](/docs/energy/gas/).
+有关燃气表硬件和集成的更多信息，请参阅[燃气用量文档](/docs/energy/gas/)。
 
-## Devices with power (W) sensors
+## 带有功率（W）传感器的设备
 
-Some smart devices, such as air conditioning units and boilers, only provide a power sensor, measured in watts. You can add such a device to the **Energy** dashboard with its power sensor and create an energy sensor that calculates the energy from it. For details, refer to [Using a power sensor or a flow rate sensor](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor). If you want to choose the settings of that sensor yourself, create it first with the [Integration (Riemann sum integral) integration](/integrations/integration/#energy), and then add it as an individual device. For information on setting up an entity for use in the **Energy** dashboard, refer to [troubleshooting missing entities](/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list).
+一些智能设备（如空调机组和锅炉）只提供以瓦特为单位的功率传感器。你可以将此类设备及其功率传感器添加到**能源**仪表盘中，并创建一个根据功率计算能耗的能量传感器。详情请参阅[使用功率传感器或流量传感器](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor)。如果你想自行选择该传感器的设置，可以先使用 [Integration (Riemann sum integral) 集成](/integrations/integration/#energy)创建它，然后将其作为单个设备添加。有关设置用于**能源**仪表盘的实体的信息，请参阅[排查缺失的实体](/docs/energy/faq/#symptom-the-sensor-doesnt-appear-in-the-selection-list)。
 
 <img src='/images/docs/energy/devices.png' alt='Graphic showing energy flowing from the home to individual devices.' style='border: 0;box-shadow: none; display: block; max-height: 400px; margin: 0 auto;'>
 
-## Upstream devices and hierarchies
+## 上游设备与层级关系
 
-You can create a hierarchy of devices by setting one device as an "upstream device" of another. This means you can now establish parent-child relationships between devices within your energy configuration. This works for energy, water and gas devices.
+你可以通过将一个设备设置为另一个设备的“上游设备”来创建设备层级。这意味着你可以在能源配置中建立设备之间的父子关系。这适用于能源、水和燃气设备。
 
-For example, imagine having a breaker monitoring the total energy consumption of a circuit, but also separately tracking individual devices connected to that circuit.
+例如，假设有一个断路器监测某条电路的总能耗，同时也单独跟踪连接到该电路的各个设备。
 
-For water usage, you might have a main water line meter and individual meters for appliances like washing machines or dishwashers. Without setting the device hierarchies, Home Assistant might double-count this usage. By setting the hierarchy, it understands these relationships and accurately shows the individual device usage without duplication.
-To set up an upstream device relationship:
+对于用水量，你可能有一个主水管水表，以及洗衣机或洗碗机等电器的独立水表。如果不设置设备层级，Home Assistant 可能会重复计算这些用量。通过设置层级，它能理解这些关系，并准确显示单个设备的用量而不会重复计算。
+要设置上游设备关系：
 
-1. Add an energy, water or gas consumption entity as an individual device.
-2. Then, when configuring other individual devices, you can select the previously added individual entity as their upstream device.
+1. 将一个能源、水或燃气消耗实体添加为单个设备。
+2. 然后，在配置其他单个设备时，你可以选择之前添加的单个实体作为它们的上游设备。
 
-This hierarchical view helps you understand which devices are consuming energy, water or gas from which sources and prevents usage from being counted multiple times.
+这种层级视图帮助你了解哪些设备从哪些来源消耗能源、水或燃气，并防止用量被重复计算。
 
 {% important %}
-To set up a hierarchy, you must first add all related entities as individual devices in the energy dashboard. Only devices that are already listed under individual devices can be selected as "upstream device" for other devices.
+要设置层级关系，你必须先将所有相关实体作为单个设备添加到能源仪表盘中。只有已列在单个设备下的设备才能被选为其他设备的“上游设备”。
 {% endimportant %}

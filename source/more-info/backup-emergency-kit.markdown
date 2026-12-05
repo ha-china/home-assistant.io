@@ -1,62 +1,62 @@
 ---
-title: "Backup emergency kit"
-description: "What the backup emergency kit is, how to download it and store it safely, and how to change your backup encryption key."
+title: "备份应急工具包"
+description: "什么是备份应急工具包、如何下载并安全存储它，以及如何更改备份加密密钥。"
 related:
   - docs: /common-tasks/general/backups/
-    title: Backups
+    title: 备份
   - docs: /common-tasks/general/backups/#restoring-a-backup
-    title: Restoring a backup
+    title: 恢复备份
 ---
 
-Home Assistant encrypts your [backups](/common-tasks/general/backups/) by default. Backups stored on Home Assistant Link are always encrypted. For backups stored on [other backup locations](/common-tasks/general/backups/#defining-backup-locations), you can choose whether to encrypt them. To [restore an encrypted backup](/common-tasks/general/backups/#restoring-a-backup), you need its encryption key. The backup emergency kit is a text file with this key. It also contains the name and address of your Home Assistant, and the date when you downloaded the kit.
+Home Assistant 默认会对您的[备份](/common-tasks/general/backups/)进行加密。存储在 Home Assistant Link 上的备份始终是加密的。对于存储在[其他备份位置](/common-tasks/general/backups/#defining-backup-locations)的备份，您可以选择是否加密。要[恢复加密的备份](/common-tasks/general/backups/#restoring-a-backup)，您需要其加密密钥。备份应急工具包是一个包含此密钥的文本文件。它还包含您的 Home Assistant 的名称和地址，以及您下载该工具包的日期。
 
-## What is encryption, and why are backups encrypted?
+## 什么是加密，为什么备份要加密？
 
-Encryption is a method of converting data into a coded format so that it can only be read by someone who has the encryption key. This ensures that your data about your home remains private. So even if someone else had a copy of your Home Assistant backup, it is unreadable for them without the encryption key.
+加密是一种将数据转换为编码格式的方法，这样只有拥有加密密钥的人才能读取它。这确保了您家中数据保持私密。因此，即使其他人拥有您的 Home Assistant 备份的副本，没有加密密钥他们也无法读取。
 
-## Storing the backup emergency kit somewhere safe
+## 将备份应急工具包存储在安全的地方
 
-1. Go to {% my backup title="**Settings** > **System** > **Backups**" %}.
-2. Download the emergency kit:
-   - If you haven't set up backups yet, select **Set up backups**. The first step of the setup is **Encryption key**, where you can download the emergency kit. For the full steps, refer to [setting up an automatic backup process](/common-tasks/general/backups/#setting-up-an-automatic-backup-process).
-   - If you have already set up backups, on the **Encryption key** card, next to **Download emergency kit**, select **Download**.
-   - If the card shows **Set encryption key** instead, you don't have an encryption key yet. Select **Set** to create one. Download the emergency kit, and then select **Set encryption key** to save the key.
-   - To see the encryption key without downloading it, next to **Show my encryption key**, select **Show**.
-3. Store the kit somewhere safe, outside Home Assistant.
-   - Without the encryption key, there is no way to [restore an encrypted backup](/common-tasks/general/backups/#restoring-a-backup).
-   - If you change the encryption key later, keep the old kit too. You need it to restore the backups that you made before the change.
+1. 前往 {% my backup title="**Settings** > **System** > **Backups**" %}。
+2. 下载应急工具包：
+   - 如果您尚未设置备份，请选择 **Set up backups**。设置的第一步是 **Encryption key**，您可以在此下载应急工具包。完整步骤请参考[设置自动备份流程](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)。
+   - 如果您已经设置了备份，请在 **Encryption key** 卡片上，**Download emergency kit** 旁边选择 **Download**。
+   - 如果卡片显示的是 **Set encryption key**，说明您还没有加密密钥。选择 **Set** 创建一个。下载应急工具包，然后选择 **Set encryption key** 保存密钥。
+   - 要在不下载的情况下查看加密密钥，请在 **Show my encryption key** 旁边选择 **Show**。
+3. 将工具包存储在 Home Assistant 之外的安全地方。
+   - 没有加密密钥，就无法[恢复加密的备份](/common-tasks/general/backups/#restoring-a-backup)。
+   - 如果您以后更改了加密密钥，请同时保留旧的工具包。您需要它来恢复更改之前创建的备份。
 
-## Changing your encryption key
+## 更改您的加密密钥
 
-When you set up your [backups](/common-tasks/general/backups/), Home Assistant creates an encryption key automatically. It uses this key for all your backups. You can replace it with a new key, which Home Assistant then uses for all future backups. To restore a backup that you made before the change, you still need the previous encryption key.
+当您设置[备份](/common-tasks/general/backups/)时，Home Assistant 会自动创建一个加密密钥。它将此密钥用于您的所有备份。您可以将其替换为新密钥，之后 Home Assistant 会将新密钥用于所有未来的备份。要恢复更改之前创建的备份，您仍然需要之前的加密密钥。
 
-1. Go to {% my backup title="**Settings** > **System** > **Backups**" %}.
-2. On the **Encryption key** card, next to **Change encryption key**, select **Change**.
-   - Result: The **Save current encryption key** step opens.
-3. Save your current encryption key: next to **Download old emergency kit**, select **Download**. You can also copy the key.
-   - Keep the old kit somewhere safe, and note which backups it belongs to. The new encryption key doesn't work for the backups that you made until now.
-4. Select **Next**.
-   - Result: The **New encryption key** step shows your new key.
-5. Save the new encryption key: next to **Download emergency kit**, select **Download**. You can also copy the key.
-6. Select **Change encryption key**.
-   - Result: Home Assistant uses the new key for all future backups, and shows **Encryption key changed**.
-7. Select **Done**.
+1. 前往 {% my backup title="**Settings** > **System** > **Backups**" %}。
+2. 在 **Encryption key** 卡片上，**Change encryption key** 旁边选择 **Change**。
+   - 结果：将打开 **Save current encryption key** 步骤。
+3. 保存您当前的加密密钥：在 **Download old emergency kit** 旁边选择 **Download**。您也可以复制该密钥。
+   - 将旧工具包保存在安全的地方，并记下它对应哪些备份。新的加密密钥不适用于您迄今为止创建的备份。
+4. 选择 **Next**。
+   - 结果：**New encryption key** 步骤会显示您的新密钥。
+5. 保存新的加密密钥：在 **Download emergency kit** 旁边选择 **Download**。您也可以复制该密钥。
+6. 选择 **Change encryption key**。
+   - 结果：Home Assistant 会将新密钥用于所有未来的备份，并显示 **Encryption key changed**。
+7. 选择 **Done**。
 
-## I lost my backup encryption key. How can I get it back?
+## 我丢失了备份加密密钥。如何找回？
 
-If you still have access to your Home Assistant instance, you might be able to get the key back. It depends on whether you changed the encryption key after you made the backup:
+如果您仍然可以访问您的 Home Assistant 实例，也许可以找回密钥。这取决于您在创建备份之后是否更改过加密密钥：
 
-- If you haven't changed the encryption key, Home Assistant still has it.
-  1. In Home Assistant, go to {% my backup title="**Settings** > **System** > **Backups**" %}.
-  2. On the **Encryption key** card, download your emergency kit, or show the key and copy it.
-     - If you download the backup from the Home Assistant backups page, Home Assistant decrypts the backup on the fly.
-- If you have changed the encryption key, Home Assistant doesn't have the key of older backups anymore.
-  - You need the encryption key that belongs to that backup. When you download or restore an older backup, Home Assistant asks for that key.
-  - If you have lost that encryption key, there is no way to restore the backup.
-  - Nabu Casa does not store your encryption key and cannot provide support in decrypting backups if the key goes missing.
+- 如果您没有更改过加密密钥，Home Assistant 仍然拥有它。
+  1. 在 Home Assistant 中，前往 {% my backup title="**Settings** > **System** > **Backups**" %}。
+  2. 在 **Encryption key** 卡片上，下载您的应急工具包，或者显示密钥并复制它。
+     - 如果您从 Home Assistant 备份页面下载备份，Home Assistant 会在下载过程中即时解密备份。
+- 如果您更改过加密密钥，Home Assistant 就不再拥有旧备份的密钥了。
+  - 您需要属于该备份的加密密钥。当您下载或恢复较旧的备份时，Home Assistant 会要求提供该密钥。
+  - 如果您丢失了该加密密钥，就无法恢复该备份。
+  - Nabu Casa 不会存储您的加密密钥，如果密钥丢失，也无法提供解密备份的支持。
 
-## How Home Assistant encrypts backups
+## Home Assistant 如何加密备份
 
-Home Assistant stores backups in the [SecureTar](https://github.com/home-assistant-libs/securetar) format, an open source archive format that supports encryption. Current backups use version 3 of the format. It encrypts the contents of the backup with XChaCha20-Poly1305 and derives the key from your encryption key with Argon2id. Version 3 also detects whether a backup file was changed or is incomplete. Backups made with older versions of Home Assistant use <abbr title="Advanced Encryption Standard">AES</abbr>-128 encryption. You can still restore them.
+Home Assistant 以 [SecureTar](https://github.com/home-assistant-libs/securetar) 格式存储备份，这是一种支持加密的开源归档格式。当前的备份使用该格式的第 3 版。它使用 XChaCha20-Poly1305 加密备份内容，并使用 Argon2id 从您的加密密钥派生密钥。第 3 版还能检测备份文件是否被更改或不完整。使用旧版本 Home Assistant 创建的备份使用 <abbr title="Advanced Encryption Standard">AES</abbr>-128 加密。您仍然可以恢复它们。
 
-Some information about a backup isn't encrypted, so that Home Assistant can show it without the key. This includes the name and date of the backup, and the Home Assistant version that made it.
+备份的某些信息不会加密，以便 Home Assistant 无需密钥即可显示。这包括备份的名称和日期，以及创建该备份的 Home Assistant 版本。

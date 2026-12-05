@@ -1,21 +1,21 @@
 ---
-title: "Docker Configuration"
-description: "More information on why Docker configuration marks the installation as unsupported."
+title: "Docker 配置"
+description: "有关 Docker 配置为何导致安装被标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-The Supervisor has some expectations of how the Docker daemon is configured to maintain the stability and performance of the host running the Supervisor.
+Supervisor 对 Docker 守护进程（daemon）的配置方式有一定的要求，以保持运行 Supervisor 的主机的稳定性和性能。
 
-The logging driver for the Docker daemon needs to be set to `journald` and the storage driver needs to be set to `overlay2`.
+Docker 守护进程的日志驱动需要设置为 `journald`，存储驱动需要设置为 `overlay2`。
 
-We only support cgroup version 1 on our hardware handling.
+我们的硬件处理仅支持 cgroup 版本 1。
 
-## The solution
+## 解决方法
 
-If you are running an older version of our Home Assistant OS, update it to the latest version in the {% my configuration title="Configuration" %} panel.
+如果您运行的是较旧版本的 Home Assistant OS，请在 {% my configuration title="Configuration" %} 面板中将其更新到最新版本。
 
-If you are running Home Assistant Supervised, you need to modify the Docker daemon configuration on the host. The configuration is located at `/etc/docker/daemon.json`. If that file doesn't exist, you can create it and make sure it at least has the following contents:
+如果您运行的是 Home Assistant Supervised，则需要修改主机上的 Docker 守护进程配置。该配置位于 `/etc/docker/daemon.json`。如果该文件不存在，您可以创建它，并确保它至少包含以下内容：
 
 ```json
 {
@@ -24,8 +24,8 @@ If you are running Home Assistant Supervised, you need to modify the Docker daem
 }
 ```
 
-When the Docker configuration file is changed and saved, you need to restart the Docker service on the host machine.
+当 Docker 配置文件被修改并保存后，您需要重启主机上的 Docker 服务。
 
-To fix issues with the cgroup level, adjust the `/etc/default/grub`, add `systemd.unified_cgroup_hierarchy=false` to `GRUB_CMDLINE_LINUX_DEFAULT` and run `sudo update-grub`. After this change is made, you need to reboot the host completely.
+要修复 cgroup 层级的问题，请调整 `/etc/default/grub`，在 `GRUB_CMDLINE_LINUX_DEFAULT` 中添加 `systemd.unified_cgroup_hierarchy=false`，然后运行 `sudo update-grub`。完成此更改后，您需要完全重启主机。
 
-You can also just re-run our [convenience installation script](https://github.com/home-assistant/supervised-installer).
+您也可以直接重新运行我们的[便捷安装脚本](https://github.com/home-assistant/supervised-installer)。

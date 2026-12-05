@@ -1,31 +1,31 @@
 ---
 type: card
-title: "Statistic card"
-sidebar_label: Statistic
-description: "The statistic card allows you to display a statistical value for an entity."
+title: "统计卡片"
+sidebar_label: 统计
+description: "统计卡片允许您显示某个实体的统计值。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The statistic card allows you to display a statistical value for an entity.
+统计卡片允许您显示某个实体的统计值。
 
-Statistics are gathered every 5 minutes for sensors that support it. It will either keep the `min`, `max` and `mean` of a sensors value for a specific period, or the `sum` for a metered entity.
+对于支持的传感器，统计数据每 5 分钟收集一次。它会为特定时间段保留传感器数值的 `min`、`max` 和 `mean`，或者为计量实体保留 `sum`。
 
-If your sensor doesn't work with statistics, check [this](/more-info/statistics/).
+如果您的传感器不支持统计功能，请查看[此文档](/more-info/statistics/)。
 
 <p class='img'>
-<img src='/images/dashboards/statistic.png' alt='Screenshot of the statistic card for a temperature sensor'>
-Screenshot of the statistic card for a temperature sensor.
+<img src='/images/dashboards/statistic.png' alt='温度传感器统计卡片的截图'>
+温度传感器统计卡片的截图。
 </p>
 
 {% include dashboard/edit_dashboard.md %}
 
-All options for this card can be configured via the user interface, but if you want more options for the period, you will have to define them in `yaml`.
+此卡片的所有选项都可以通过用户界面进行配置，但如果您想要更多关于时间段的选项，则必须在 `yaml` 中定义它们。
 
 {% configuration %}
 type:
@@ -34,47 +34,47 @@ type:
   type: string
 entity:
   required: true
-  description: "An entity ID of a sensor with statistics, or an external statistic id"
+  description: "具有统计功能的传感器的实体 ID，或外部统计 ID"
   type: string
 stat_type:
   required: true
-  description: The statistics types to render. `min`, `max`, `mean`, `change`
+  description: 要渲染的统计类型。`min`、`max`、`mean`、`change`
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Entity name.
+  default: 实体名称。
 icon:
   required: false
-  description: Overwrites icon.
+  description: 覆盖图标。
   type: string
 unit:
   required: false
-  description: Unit of measurement given to data.
+  description: 数据的单位。
   type: string
-  default: Unit of measurement given by entity.
+  default: 实体给定的单位。
 period:
   required: true
-  description: The period to use for the calculation. [See below](#options-for-period).
+  description: 用于计算的时间段。[见下文](#options-for-period)。
   type: map
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 footer:
   required: false
-  description: Footer widget to render. See [footer documentation](/dashboards/header-footer/).
+  description: 要渲染的页脚组件。请参阅[页脚文档](/dashboards/header-footer/)。
   type: map
 collection_key:
   required: false
-  description: "If using `period: energy_date_selection`, you can set a custom key to match the optional key of an `energy-date-selection` card. This is not typically required, but can be useful if multiple date selection cards are used on the same view. See [energy documentation](/dashboards/energy/#using-multiple-collections)."
+  description: "如果使用 `period: energy_date_selection`，您可以设置一个自定义键，以匹配 `energy-date-selection` 卡片的可选键。这通常不是必需的，但在同一视图中使用多个日期选择卡片时会很有用。请参阅[能源文档](/dashboards/energy/#using-multiple-collections)。"
   type: string
 {% endconfiguration %}
 
-## Example
+## 示例
 
-Alternatively, the card can be configured using YAML:
+或者，也可以使用 YAML 配置此卡片：
 
 ```yaml
 type: statistic
@@ -85,26 +85,26 @@ period:
 stat_type: change
 ```
 
-## Options for period
+## 时间段选项
 
-Periods can be configured in 4 different ways:
+时间段可以通过 4 种不同的方式进行配置：
 
-### Calendar
+### 日历
 
-Use a fixed period with an offset from the current period.
+使用相对于当前时间段具有偏移量的固定时间段。
 
 {% configuration %}
 period:
   required: true
-  description: The period to use. `day`, `week`, `month`, `year`
+  description: 要使用的时间段。`day`、`week`、`month`、`year`
   type: string
 offset:
   required: false
-  description: The offset of the current period, so 0 means the current period, -1 is the previous period.
+  description: 当前时间段的偏移量，0 表示当前时间段，-1 表示上一个时间段。
   type: integer
 {% endconfiguration %}
 
-Example, the change of the energy consumption during last month:
+例如，上个月能耗的变化：
 
 ```yaml
 type: statistic
@@ -116,22 +116,22 @@ period:
 stat_type: change
 ```
 
-### Fixed period
+### 固定时间段
 
-Specify a fixed period, the start and end are optional.
+指定一个固定时间段，开始和结束时间是可选的。
 
 {% configuration %}
 start:
   required: false
-  description: The start of the period
+  description: 时间段的开始
   type: string
 end:
   required: false
-  description: The end of the period
+  description: 时间段的结束
   type: string
 {% endconfiguration %}
 
-Example, the change in 2022:
+例如，2022 年的变化：
 
 ```yaml
 type: statistic
@@ -143,7 +143,7 @@ period:
 stat_type: change
 ```
 
-Example, all time change, without a start or end:
+例如，所有时间的总变化，不指定开始或结束：
 
 ```yaml
 type: statistic
@@ -153,20 +153,20 @@ period:
 stat_type: change
 ```
 
-### Rolling window
+### 滚动窗口
 
 {% configuration %}
 duration:
   required: true
-  description: The duration of the period
+  description: 时间段的持续时间
   type: map
 offset:
   required: false
-  description: The offset of the current time, 0 means the current period, -1 is the previous period.
+  description: 当前时间的偏移量，0 表示当前时间段，-1 表示上一个时间段。
   type: map
 {% endconfiguration %}
 
-Example, a period of 1 hour, 10 minutes and 5 seconds ending 2 hours, 20 minutes and 10 seconds before now:
+例如，一个持续 1 小时 10 分钟 5 秒、结束于 2 小时 20 分钟 10 秒之前的时间段：
 
 ```yaml
 type: statistic
@@ -184,11 +184,11 @@ period:
 stat_type: change
 ```
 
-### Dynamic date selection
+### 动态日期选择
 
-When placed on a view with an Energy date selection card, the statistic card can be linked to show data from the period selected on the date selection card.
+当放置在带有能源日期选择卡片的视图上时，统计卡片可以关联显示日期选择卡片上所选时间段的数据。
 
-Example of a period from the date selector:
+来自日期选择器的时间段示例：
 
 ```yaml
 type: statistic

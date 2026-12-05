@@ -1,86 +1,86 @@
 ---
 title: "Z-Wave"
 connectivity: zwave
-description: "Z-Wave is a wireless technology for smart home devices such as locks, switches, and sensors. It supports mesh networks and direct Long Range connections."
+description: "Z-Wave 是一种面向智能门锁、开关和传感器等智能家居设备的无线技术。它支持网状网络和直接的 Long Range 连接。"
 related:
   - docs: /integrations/zwave_js/
-    title: Z-Wave integration
+    title: Z-Wave 集成
   - docs: /docs/z-wave/controllers/
-    title: Z-Wave adapters
+    title: Z-Wave 适配器
   - docs: /connect/zwa-2/
     title: Home Assistant Connect ZWA-2
 ---
 
-Z-Wave is a wireless technology that many smart home devices use, such as locks, light switches, and sensors. Z-Wave devices connect to Home Assistant through a [Z-Wave adapter](#z-wave-adapters). There are two types of Z-Wave:
+Z-Wave 是一种无线技术，许多智能家居设备都在使用，例如门锁、灯开关和传感器。Z-Wave 设备通过 [Z-Wave 适配器](#z-wave-adapters) 连接到 Home Assistant。Z-Wave 有两种类型：
 
-- **Z-Wave Classic**: devices form a mesh network. Devices that are always powered pass messages on for other devices, which extends the range of your network.
-- **Z-Wave Long Range**: each device connects directly to the Z-Wave adapter, over a longer distance. Z-Wave Long Range is not a mesh network.
+- **Z-Wave Classic**：设备组成一个网状网络。持续供电的设备会为其他设备转发消息，从而扩展网络的覆盖范围。
+- **Z-Wave Long Range**：每个设备在更长的距离上直接连接到 Z-Wave 适配器。Z-Wave Long Range 不是网状网络。
 
-When you add a device that supports both, you can choose which type to use. For the steps, refer to [Adding a new device to the Z-Wave network](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network).
+当您添加同时支持两种类型的设备时，可以选择使用哪种类型。具体步骤请参阅[将新设备添加到 Z-Wave 网络](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
 
-Home Assistant controls your Z-Wave network with the built-in [Z-Wave](/integrations/zwave_js/) {% term integration %}. To set it up and add devices, refer to its documentation.
+Home Assistant 通过内置的 [Z-Wave](/integrations/zwave_js/) {% term integration %}（集成）来控制您的 Z-Wave 网络。要进行设置并添加设备，请参阅其文档。
 
-## Z-Wave adapters
+## Z-Wave 适配器
 
-The [Home Assistant Connect ZWA-2](/connect/zwa-2/) is the recommended Z-Wave adapter. For all other supported adapters, refer to [Z-Wave adapters](/docs/z-wave/controllers/).
+[Home Assistant Connect ZWA-2](/connect/zwa-2/) 是推荐的 Z-Wave 适配器。有关其他所有受支持的适配器，请参阅 [Z-Wave 适配器](/docs/z-wave/controllers/)。
 
-### Placing your adapter elsewhere in your home
+### 将适配器放置在家中的其他位置
 
-Your Z-Wave adapter doesn't have to be plugged into your Home Assistant server. You can place it anywhere in your home, and connect it to Home Assistant over your network.
+您的 Z-Wave 适配器不必插在 Home Assistant 服务器上。您可以将其放置在家中的任何位置，并通过网络将其连接到 Home Assistant。
 
-The recommended way is to plug your [Home Assistant Connect ZWA-2](/connect/zwa-2) into a [Home Assistant Connect AUX-2](/connect/aux-2/), and power the Connect AUX-2 with Power over Ethernet (PoE). A single Ethernet cable then provides both power and the network connection.
+推荐的方式是将 [Home Assistant Connect ZWA-2](/connect/zwa-2) 插入 [Home Assistant Connect AUX-2](/connect/aux-2/)，并使用以太网供电（PoE）为 Connect AUX-2 供电。这样，一根以太网线即可同时提供电源和网络连接。
 
-You can also install the [Portable Z-Wave](/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/) firmware on the Connect ZWA-2 itself. The adapter then connects to Home Assistant over its built-in Wi-Fi. To install the firmware, use the [Open Home Foundation toolbox](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/).
+您也可以在 Connect ZWA-2 本身上安装 [Portable Z-Wave](/blog/2025/10/13/portable-z-wave-with-wifi-and-poe/) 固件。此时适配器将通过其内置的 Wi-Fi 连接到 Home Assistant。要安装该固件，请使用 [Open Home Foundation toolbox](https://toolbox.openhomefoundation.org/home-assistant-connect-zwa-2/)。
 
-Over the network, Z-Wave devices respond a little slower than over USB. On most home networks, you won't notice the difference. On a busy network or with a weak Wi-Fi signal, the delay can become noticeable.
+通过网络连接时，Z-Wave 设备的响应会比通过 USB 连接时稍慢一些。在大多数家庭网络中，您不会注意到这种差异。但在繁忙的网络或 Wi-Fi 信号较弱的情况下，延迟可能会变得明显。
 
-To set up an adapter that connects over your network, refer to [the setup steps in the Z-Wave integration](/integrations/zwave_js/#using-a-z-wave-adapter-connected-to-an-esphome-device).
+要设置通过网络连接的适配器，请参阅 [Z-Wave 集成中的设置步骤](/integrations/zwave_js/#using-a-z-wave-adapter-connected-to-an-esphome-device)。
 
-## Z-Wave security
+## Z-Wave 安全性
 
-Z-Wave has two types of security: Security S2 and Security S0. Both encrypt the messages between Home Assistant and your devices, and detect messages that were damaged on the way.
+Z-Wave 有两种安全类型：Security S2 和 Security S0。两者都会加密 Home Assistant 与您的设备之间的消息，并检测在传输过程中损坏的消息。
 
-Modern Z-Wave devices support Security S2. To add such a device, you scan the QR code on the device, or enter the PIN code that is printed next to it. This confirms that the device you add is the one in your hands, and not another device nearby that pretends to be it. After you add the device, all messages between the device and Home Assistant are encrypted. Z-Wave Long Range devices always use Security S2.
+现代 Z-Wave 设备支持 Security S2。要添加此类设备，您需要扫描设备上的二维码，或输入印在其旁边的 PIN 码。这可以确认您添加的设备就是您手中的那台，而不是附近伪装成它的其他设备。添加设备后，设备与 Home Assistant 之间的所有消息都会被加密。Z-Wave Long Range 设备始终使用 Security S2。
 
-When you add a device that supports Security S2, Home Assistant uses it automatically, because it is the better choice. Security S2 does not add extra traffic to your network, and it provides additional benefits. For example, devices that use Security S2 require Home Assistant to confirm that it received and understood their reports.
+当您添加支持 Security S2 的设备时，Home Assistant 会自动使用它，因为它是更好的选择。Security S2 不会给您的网络增加额外的流量，并且还提供额外的好处。例如，使用 Security S2 的设备会要求 Home Assistant 确认其已接收并理解设备发送的报告。
 
-Home Assistant only uses Security S0 when a device needs encryption to work, but does not support Security S2. This is the case for some older devices, such as door locks. Security S0 adds significant extra traffic to your network.
+只有当设备需要加密才能工作但不支持 Security S2 时，Home Assistant 才会使用 Security S0。某些较旧的设备（例如门锁）就是这种情况。Security S0 会给您的网络增加大量额外流量。
 
-## Z-Wave terminology
+## Z-Wave 术语
 
-This section explains some Z-Wave terms and concepts you might find in Z-Wave product documentation.
+本节介绍您可能会在 Z-Wave 产品文档中遇到的一些 Z-Wave 术语和概念。
 
-### Association group
+### 关联组（Association group）
 
-An _association_ in Z-Wave terminology is when two or more Z-Wave products communicate directly. This enables devices to communicate with each other without the need to communicate via a hub, or to send unsolicited reports to the central hub.
+在 Z-Wave 术语中，_关联（association）_ 是指两个或多个 Z-Wave 产品直接通信。这使设备之间无需通过集线器即可相互通信，或者向中央集线器发送未经请求的报告。
 
-An _association group_ in Z-Wave terminology is a group of devices that another one will send commands to in certain situations. Association groups and their functionality are specific to the device that sends the commands. Refer to the device manual for details.
+在 Z-Wave 术语中，_关联组（association group）_ 是指另一台设备在某些情况下会向其发送命令的一组设备。关联组及其功能因发送命令的设备而异。详情请参阅设备手册。
 
-### Classic inclusion versus SmartStart
+### 经典包含（Classic inclusion）与 SmartStart
 
-Home Assistant supports both _classic inclusion_ and _SmartStart_. _Classic inclusion_ means you set both the hub and the device to be included into the corresponding mode. The alternative is _SmartStart_, where the hub is constantly listening for inclusion requests from devices that want to join the network.
+Home Assistant 同时支持_经典包含（classic inclusion）_和 _SmartStart_。_经典包含_ 是指您将集线器和设备都设置为进入相应的包含模式。另一种方式是 _SmartStart_，即集线器持续监听想要加入网络的设备发出的包含请求。
 
 ### SmartStart
 
-SmartStart enabled products can be added into a Z-Wave network by scanning the Z-Wave QR Code present on the product with an adapter supporting SmartStart inclusion.
-No further action is required and the SmartStart product will be added automatically within 10 minutes of being switched on in the network vicinity. Not all devices support SmartStart. Some devices require *classic inclusion*. For documentation on adding a device to Home Assistant, refer to [adding a new device to the Z-Wave network](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network).
+支持 SmartStart 的产品可以通过使用支持 SmartStart 包含的适配器扫描产品上的 Z-Wave 二维码来添加到 Z-Wave 网络中。
+无需进一步操作，SmartStart 产品会在网络附近通电后的 10 分钟内自动添加。并非所有设备都支持 SmartStart。某些设备需要*经典包含*。有关将设备添加到 Home Assistant 的文档，请参阅[将新设备添加到 Z-Wave 网络](/integrations/zwave_js/#adding-a-new-device-to-the-z-wave-network)。
 
-### Terminology mapping table
+### 术语对照表
 
-Throughout this documentation, Home Assistant terminology is used. For some of the concepts, the terminology does not correspond to the terminology used in Z-Wave documentation. The table below provides equivalents for some of those terms.
+本文档通篇使用 Home Assistant 术语。对于其中一些概念，其术语与 Z-Wave 文档中使用的术语并不对应。下表提供了其中一些术语的对应关系。
 
-| Z-Wave functionality | Home Assistant | Definition |
+| Z-Wave 功能 | Home Assistant | 定义 |
 | -------------------- | -------------- | ---------- |
-| barrier operator | cover | |
-| controller | adapter, when referring to the hardware device that provides the Z-Wave functionality. The term controller is still used when referring to the network role (such as primary, secondary controller)  | |
-| exclusion | remove | The process of removing a node from the Z-Wave network |
-| [inclusion](#classic-inclusion-versus-smartstart) | add | The process of adding a node to the Z-Wave network |
-| multilevel switch | represented by different entity types, such as light or fan. | |
-| replication | copy (not supported in Home Assistant) | The process of copying network information from one adapter to another. Not supported in Home Assistant. |
-| window covering | cover | |
+| barrier operator | 遮挡物（cover） | |
+| controller | 适配器（adapter），指提供 Z-Wave 功能的硬件设备时。在指网络角色（例如主控制器、从控制器）时仍使用 controller 一词 | |
+| exclusion | 移除 | 将节点从 Z-Wave 网络中移除的过程 |
+| [inclusion](#classic-inclusion-versus-smartstart) | 添加 | 将节点添加到 Z-Wave 网络的过程 |
+| multilevel switch | 由不同的实体类型表示，例如灯或风扇。 | |
+| replication | 复制（Home Assistant 不支持） | 将网络信息从一个适配器复制到另一个适配器的过程。Home Assistant 不支持此功能。 |
+| window covering | 遮挡物（cover） | |
 
-## Troubleshooting
+## 故障排除
 
-### How do I address interference issues?
+### 如何解决干扰问题？
 
-Many users have reported issues with interference when the adapter was directly connected to the machine (proximity). If you are having issues, try to use a short USB&nbsp;2.0&nbsp;A (male to female) extension cord.
+许多用户反映，当适配器直接连接到设备（距离过近）时会出现干扰问题。如果您遇到问题，请尝试使用一根短的 USB&nbsp;2.0&nbsp;A（公对母）延长线。

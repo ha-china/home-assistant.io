@@ -1,136 +1,136 @@
 ---
 type: card
-title: "Map card"
-sidebar_label: Map
-description: "The map card that allows you to display entities on a map"
+title: "地图卡片"
+sidebar_label: 地图
+description: "地图卡片允许您在地图上显示实体"
 related:
   - docs: /dashboards/dashboards/#map-dashboard
-    title: Map dashboard
+    title: 地图仪表盘
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /docs/configuration/basic/#editing-the-home-information
-    title: Edit your home location
+    title: 编辑您的家庭位置
   - docs: /getting-started/presence-detection/
-    title: Getting started tutorial on presence detection
+    title: 在家检测入门教程
 ---
 
-The map card can show your home zone, your other zones, and entities with a location on a map. This card is used on the [Map dashboard](/dashboards/dashboards/#map-dashboard), which is one of the default dashboards.
+地图卡片可以在地图上显示您的家庭区域（home zone）、您的其他区域以及具有位置的实体。此卡片用于[地图仪表盘](/dashboards/dashboards/#map-dashboard)，它是默认仪表盘之一。
 
 <p class='img'>
-<img src='/images/dashboards/map-card.png' alt='Screenshot of the Map dashboard. The map card shows the People tab with four people, two of them grouped in one bubble at the home zone, one at a shop zone, and one on their own.'>
-The Map dashboard, with the map card in a panel view and the People tab open.
+<img src='/images/dashboards/map-card.png' alt='地图仪表盘的截图。地图卡片显示“人员”标签页，其中有四个人，其中两人分组在家庭区域的一个气泡中，一人在商店区域，另一人独自一人。'>
+地图仪表盘，地图卡片处于面板视图，“人员”标签页已打开。
 </p>
 
-On the map, each entity is shown as a marker that floats above its location. The marker shows the entity's picture or, if it doesn't have one, its initials. Instead, you can let it show the entity's icon, name, state, or an attribute. Entities that report how accurate their location is, such as a phone, also show a circle of that size in their color. When you zoom out far enough, the map turns into a globe.
+在地图上，每个实体都显示为一个漂浮在其位置上方的标记。标记显示实体的图片，如果没有图片，则显示其姓名首字母。您也可以让它显示实体的图标、名称、状态或某个属性。会报告其位置精度的实体（例如手机）还会以其颜色显示相应大小的圆圈。当您缩小到足够远时，地图会变成一个地球仪。
 
-Below the zoom buttons, two more buttons help you find your way on the map:
+在缩放按钮下方，还有两个按钮可帮助您在地图上找到方向：
 
-- **Toggle grouping** {% icon "mdi:google-circles-communities" %} combines markers that are close together into one bubble. The bubble shows up to four markers. For larger groups, it shows three markers and the number of remaining markers. People in the same zone share one bubble above the icon of that zone. Select a bubble to zoom in until its markers separate. If the markers are at the same spot, the bubble opens and shows each marker. Select the button again to show each marker separately. While markers are not grouped, the button shows {% icon "mdi:dots-hexagon" %}. The button is only shown when there is more than one marker.
-- **Reset focus** {% icon "mdi:image-filter-center-focus" %} moves and zooms the map so that you can see your entities again. Entities with **Focus** turned off are left out, and zones are only included if **Fit zones** is turned on. If **Auto fit** is turned on, the map also starts following your entities again.
+- **切换分组** {% icon "mdi:google-circles-communities" %} 将彼此靠近的标记合并为一个气泡。气泡最多显示四个标记。对于更大的组，它会显示三个标记以及剩余标记的数量。同一区域中的人员共享该区域图标上方的一个气泡。选择一个气泡可放大，直到其标记分开。如果标记位于同一位置，气泡会打开并显示每个标记。再次选择该按钮可分别显示每个标记。当标记未分组时，按钮显示 {% icon "mdi:dots-hexagon" %}。仅当有多个标记时才显示该按钮。
+- **重置焦点** {% icon "mdi:image-filter-center-focus" %} 会移动并缩放地图，以便您再次看到您的实体。**焦点**已关闭的实体会被排除在外，区域只有在**适应区域**开启时才会包含在内。如果**自动适应**已开启，地图也会重新开始跟随您的实体。
 
-## People, devices, and zones in a panel view
+## 面板视图中的人员、设备和区域
 
-When the map card is in a [panel view](/dashboards/panel/), such as on the [Map dashboard](/dashboards/dashboards/#map-dashboard), it also shows the **People**, **Devices**, and **Zones** tabs on top of the map, if the card shows at least one person, device, or zone. A tab is only shown if it has something to list. On a phone, the tabs are in a sheet at the bottom of the screen. Drag the sheet up or down to show more or less of the list. The tabs show the following:
+当地图卡片处于[面板视图](/dashboards/panel/)（例如在[地图仪表盘](/dashboards/dashboards/#map-dashboard)上）时，如果卡片至少显示一个人、设备或区域，它还会在地图顶部显示**人员**、**设备**和**区域**标签页。只有当标签页有内容可列出时才会显示。在手机上，这些标签页位于屏幕底部的面板中。向上或向下拖动面板可显示更多或更少的列表内容。这些标签页显示以下内容：
 
-- **People**: the people in your home and where they are. You are listed first, as **Me**. People without a location are listed too, but dimmed.
-- **Devices**: the devices on the map that have a location. A device that belongs to a person is shown as that person, not as a separate device.
-- **Zones**: your zones, with the number of people in each zone. Your home zone is listed first.
+- **人员**：您家中的人员及其所在位置。您排在第一位，显示为**我**。没有位置的人员也会列出，但会变暗。
+- **设备**：地图上具有位置的设备。属于某个人的设备会显示为该人，而不是作为单独的设备。
+- **区域**：您的区域，以及每个区域中的人数。您的家庭区域排在第一位。
 
-People and devices are only shown on the map while their tab is selected. Zones and other entities with a location are always shown. The circle that marks the size of a zone is only drawn on the **Zones** tab, for the selected zone, or when **Show zone radius** is turned on. [Passive zones](/integrations/zone/#adding-a-new-zone-or-editing-zones) are not shown in a panel view.
+只有在其标签页被选中时，人员和设备才会显示在地图上。区域和其他具有位置的实体始终显示。标记区域大小的圆圈仅在**区域**标签页上、针对所选区域或当**显示区域半径**开启时才会绘制。[被动区域](/integrations/zone/#adding-a-new-zone-or-editing-zones)不会显示在面板视图中。
 
-Select an item in the list or on the map to see its details. The map moves to the item, and only zooms in as far as needed to separate it from nearby markers. The selected marker is larger and shows the circle of its location accuracy. The details show the **Activity** of the item from the last 24 hours:
+选择列表中或地图上的某个项目以查看其详细信息。地图会移动到该项目，并且仅放大到足以将其与附近标记分开的程度。所选标记更大，并显示其位置精度的圆圈。详细信息会显示该项目过去 24 小时的**活动**：
 
-- For a person or a device, the activity shows its changes, such as arriving at or leaving a zone.
-- For a zone, the activity shows the people who arrived or left.
+- 对于人员或设备，活动会显示其变化，例如到达或离开某个区域。
+- 对于区域，活动会显示到达或离开的人员。
 
-The activity shows the five most recent entries. To see up to twenty, select **Show more**. The activity uses the [History](/integrations/history/) integration.
+活动显示最近的五条记录。要查看最多二十条，请选择**显示更多**。活动使用 [History](/integrations/history/) 集成。
 
-To get directions to the item, select **Directions** {% icon "mdi:directions" %}. On an iPhone or iPad, this opens Apple Maps. On Android, you can choose which navigation app to open. On other devices, it opens directions on OpenStreetMap. The button is only shown when Home Assistant knows the location of the item.
+要获取前往该项目的路线，请选择**路线** {% icon "mdi:directions" %}。在 iPhone 或 iPad 上，这会打开 Apple Maps。在 Android 上，您可以选择要打开的导航应用。在其他设备上，它会在 OpenStreetMap 上打开路线。仅当 Home Assistant 知道该项目的位置时才显示该按钮。
 
-To open the {% term "more info dialog" %} of the item, select **More info**. To go back to the list, select **Back** {% icon "mdi:arrow-left" %}. The map then returns to where it was before you selected the item. If you select the map instead, the item is deselected and the map stays where it is.
+要打开该项目的 {% term "more info dialog" %}，请选择**更多信息**。要返回列表，请选择**返回** {% icon "mdi:arrow-left" %}。然后地图会返回到您选择该项目之前的位置。如果您改为选择地图，该项目将被取消选择，地图保持原位。
 
-## Adding the map card to a dashboard
+## 将地图卡片添加到仪表盘
 
-1. In the top right of the screen, select **Edit dashboard** {% icon "mdi:pencil" %}.
-   - If this is your first time editing a dashboard, the **Edit dashboard** dialog appears.
-     - By editing the dashboard, you are taking over control of this dashboard.
-     - This means that it is no longer automatically updated when new dashboard elements become available.
-     - Once you've taken control, you can't set this dashboard to update automatically anymore. However, you can create a new default dashboard.
-     - To continue, in the dialog, select **Menu** {% icon "mdi:dots-vertical" %}, then select **Take control**.
-2. [Add the map card](/dashboards/cards/#adding-cards-to-your-dashboard) to your dashboard.
-   - If the card is in a [sections view](/dashboards/sections/), you can resize it on the **Layout** tab. In other view types, the **Layout** tab is not shown. For more information, refer to [resizing a card](/dashboards/cards/#resizing-a-card).
-3. By default, you see the house {% icon "mdi:house" %} icon on your map. It represents your [home zone](/integrations/zone/#about-the-home-zone).
-   - To change the location of your home, you need to [edit your home's location in the home information](/docs/configuration/basic/#editing-the-home-information).
-4. To learn how to show additional zones on your map, follow the steps on [adding a new zone](/integrations/zone/#adding-a-new-zone-or-editing-zones).
-5. To show other elements on the map, add entities or geolocation sources:
-   - To add an entity, under **Entities**, select **Add entity**. The list shows only entities that have a location, such as a phone with the [Home Assistant Companion app](https://companion.home-assistant.io/).
-   - To add a geolocation source, under **Geolocation sources**, select **Source**.
-   - For more information about presence detection, refer to the [getting started tutorial on presence detection](/getting-started/presence-detection/).
-6. Optional: To change how the map looks, expand **Appearance**. For example, select a **Map style** or a **Theme mode**.
-   - To see a trace of the past locations of your entities, enter the number of hours under **Hours to show**.
-   - For a description of all settings, refer to [Card settings](#card-settings).
-7. Select **Save**.
+1. 在屏幕右上角，选择**编辑仪表盘** {% icon "mdi:pencil" %}。
+   - 如果这是您第一次编辑仪表盘，会出现**编辑仪表盘**对话框。
+     - 通过编辑仪表盘，您将接管此仪表盘的控制权。
+     - 这意味着当新的仪表盘元素可用时，它不再自动更新。
+     - 一旦您接管了控制权，就无法再将此仪表盘设置为自动更新。但是，您可以创建一个新的默认仪表盘。
+     - 要继续，请在对话框中选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**接管控制**。
+2. [将地图卡片添加](/dashboards/cards/#adding-cards-to-your-dashboard)到您的仪表盘。
+   - 如果卡片位于[分区视图](/dashboards/sections/)中，您可以在**布局**标签页上调整其大小。在其他视图类型中，不会显示**布局**标签页。有关更多信息，请参阅[调整卡片大小](/dashboards/cards/#resizing-a-card)。
+3. 默认情况下，您会在地图上看到房子 {% icon "mdi:house" %} 图标。它代表您的[家庭区域](/integrations/zone/#about-the-home-zone)。
+   - 要更改您家庭的位置，您需要[在家庭信息中编辑您家庭的位置](/docs/configuration/basic/#editing-the-home-information)。
+4. 要了解如何在地图上显示其他区域，请按照[添加新区域](/integrations/zone/#adding-a-new-zone-or-editing-zones)中的步骤操作。
+5. 要在地图上显示其他元素，请添加实体或地理位置来源：
+   - 要添加实体，请在**实体**下选择**添加实体**。列表仅显示具有位置的实体，例如安装了 [Home Assistant Companion 应用](https://companion.home-assistant.io/)的手机。
+   - 要添加地理位置来源，请在**地理位置来源**下选择**来源**。
+   - 有关在家检测的更多信息，请参阅[在家检测入门教程](/getting-started/presence-detection/)。
+6. 可选：要更改地图的外观，请展开**外观**。例如，选择**地图样式**或**主题模式**。
+   - 要查看实体过去位置的轨迹，请在**显示小时数**下输入小时数。
+   - 有关所有设置的说明，请参阅[卡片设置](#card-settings)。
+7. 选择**保存**。
 
-## Card settings
+## 卡片设置
 
-The settings are listed in the order in which they appear in the card editor. For more details about a setting, refer to its YAML option in the [YAML configuration](#yaml-configuration) section.
+设置按它们在卡片编辑器中出现的顺序列出。有关某个设置的更多详细信息，请参阅 [YAML 配置](#yaml-configuration)部分中相应的 YAML 选项。
 
 {% configuration_basic %}
 Title:
-  description: "The title of the card (`title`)."
+  description: "卡片的标题（`title`）。"
 Appearance:
-  description: Expand this section to change how the map looks.
+  description: 展开此部分以更改地图的外观。
   keys:
     Aspect ratio:
-      description: "The height of the map compared to its width (`aspect_ratio`)."
+      description: "地图高度与宽度的比例（`aspect_ratio`）。"
     Default zoom:
-      description: "The zoom level of the map when it opens (`default_zoom`)."
+      description: "地图打开时的缩放级别（`default_zoom`）。"
     Theme mode:
-      description: "**Auto**, **Light**, or **Dark** (`theme_mode`). **Auto** follows your theme."
+      description: "**自动**、**浅色**或**深色**（`theme_mode`）。**自动**会跟随您的主题。"
     Map style:
-      description: "The look of the map: **Default**, **Colorful**, **Natural**, **Muted**, **Gray**, **Toner**, or **Neon** (`map_style`). Most styles have a light and a dark version, and the **Theme mode** decides which version is shown. **Neon** only has a dark version, so it is always dark. On devices that can't show the detailed map, such as some older tablets, a simpler map is shown, and the map style has no effect. To adjust a style further, for example its colors, use YAML. For more information, refer to [options for a custom map style](#options-for-a-custom-map-style)."
+      description: "地图的外观：**默认**、**多彩**、**自然**、**柔和**、**灰色**、**Toner** 或 **霓虹**（`map_style`）。大多数样式都有浅色和深色版本，**主题模式**决定显示哪个版本。**霓虹**只有深色版本，因此始终为深色。在无法显示详细地图的设备上（例如某些较旧的平板电脑），会显示更简单的地图，地图样式不起作用。要进一步调整样式（例如其颜色），请使用 YAML。有关更多信息，请参阅[自定义地图样式的选项](#options-for-a-custom-map-style)。"
     Hours to show:
-      description: "Shows the path of the previous locations of your entities for the given number of hours (`hours_to_show`)."
+      description: "显示实体过去位置在给定小时数内的路径（`hours_to_show`）。"
     Scale ruler:
-      description: "Shows a ruler with the current scale of the map (`scale_ruler`)."
+      description: "显示带有地图当前比例尺的标尺（`scale_ruler`）。"
     Auto fit:
-      description: "Moves and zooms the map each time your entities change location, so that you can always see all of them (`auto_fit`). When you move or zoom the map yourself, the map stops following your entities until you select **Reset focus**."
+      description: "每次实体更改位置时移动并缩放地图，以便您始终能看到所有实体（`auto_fit`）。当您自己移动或缩放地图时，地图会停止跟随您的实体，直到您选择**重置焦点**。"
     Fit zones:
-      description: "Also keeps the zones in your list of entities in view when the map moves and zooms to show your entities, unless their **Focus** is turned off (`fit_zones`)."
+      description: "当地图移动和缩放以显示您的实体时，也将实体列表中的区域保持在视野内，除非它们的**焦点**已关闭（`fit_zones`）。"
     Show zone radius:
-      description: "In a [panel view](#people-devices-and-zones-in-a-panel-view), always draws the circle that marks the size of each zone, not only on the **Zones** tab (`show_zone_radius`)."
+      description: "在[面板视图](#people-devices-and-zones-in-a-panel-view)中，始终绘制标记每个区域大小的圆圈，而不仅在**区域**标签页上（`show_zone_radius`）。"
     Cluster markers:
-      description: "Combines markers that are close together into one bubble (`cluster`)."
+      description: "将彼此靠近的标记合并为一个气泡（`cluster`）。"
 Show all:
-  description: "Automatically adds all entities with a location to the map (`show_all`). If you turn this on, remove the entities and geolocation sources you added, because they can't be combined with **Show all**."
+  description: "自动将所有具有位置的实体添加到地图上（`show_all`）。如果开启此选项，请移除您添加的实体和地理位置来源，因为它们无法与**显示全部**结合使用。"
 Entities:
-  description: "The entities to show on the map (`entities`). To add an entity, select **Add entity**. To change the settings of an entity, select **Edit** {% icon "mdi:pencil" %} next to it. To remove it, select **Delete** {% icon "mdi:close" %}. To change the order, drag it by {% icon "mdi:drag-horizontal-variant" %}."
+  description: "要在地图上显示的实体（`entities`）。要添加实体，请选择**添加实体**。要更改实体的设置，请选择其旁边的**编辑** {% icon "mdi:pencil" %}。要移除它，请选择**删除** {% icon "mdi:close" %}。要更改顺序，请通过 {% icon "mdi:drag-horizontal-variant" %} 拖动它。"
   keys:
     Entity:
-      description: "The entity to show (`entity`)."
+      description: "要显示的实体（`entity`）。"
     Name:
-      description: "Replaces the default label of the marker (`name`)."
+      description: "替换标记的默认标签（`name`）。"
     Color:
-      description: "The color of the marker and of the path of previous locations (`color`). Select one of the theme colors, or enter a hex color code, for example, `#93c47d`, and select **Custom color**. Not available for zones."
+      description: "标记和过去位置路径的颜色（`color`）。选择一种主题颜色，或输入十六进制颜色代码（例如 `#93c47d`），然后选择**自定义颜色**。不适用于区域。"
     Label mode:
-      description: "What the marker shows: **Name**, **State**, **Attribute**, or **Icon** (`label_mode`). Not available for zones."
+      description: "标记显示的内容：**名称**、**状态**、**属性**或**图标**（`label_mode`）。不适用于区域。"
     Attribute:
-      description: "The attribute to show when **Label mode** is set to **Attribute** (`attribute`). Not available for zones."
+      description: "当**标签模式**设置为**属性**时要显示的属性（`attribute`）。不适用于区域。"
     Unit:
-      description: "The unit to show after the attribute value (`unit`). Not available for zones."
+      description: "显示在属性值之后的单位（`unit`）。不适用于区域。"
     Focus:
-      description: "Keeps this entity in view when the map moves and zooms to show your entities (`focus`)."
+      description: "当地图移动和缩放以显示您的实体时，将此实体保持在视野内（`focus`）。"
 Geolocation sources:
-  description: "The [geolocation](/integrations/geo_location/) sources whose entities you want to show (`geo_location_sources`). To add a source, select **Source**, then select the source."
+  description: "您想要显示其实体的[地理位置](/integrations/geo_location/)来源（`geo_location_sources`）。要添加来源，请选择**来源**，然后选择该来源。"
 Entity visibility conditions:
-  description: "Shows the entities only when all conditions are met (`conditions`). For more information, refer to [conditions options](#conditions-options)."
+  description: "仅在满足所有条件时才显示实体（`conditions`）。有关更多信息，请参阅[条件选项](#conditions-options)。"
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式或更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -139,87 +139,86 @@ type:
   type: string
 entities:
   required: false
-  description: List of entity IDs or entities with their own settings. For more information, refer to [options for entities](#options-for-entities). Either this, `show_all`, or the `geo_location_sources` configuration option is required.
+  description: 实体 ID 列表或带有各自设置的实体。有关更多信息，请参阅[实体选项](#options-for-entities)。此项、`show_all` 或 `geo_location_sources` 配置选项中必须提供其中之一。
   type: list
 geo_location_sources:
   required: false
-  description: List of geolocation sources or sources with their own settings. For more information, refer to [options for geolocation sources](#options-for-geolocation-sources). Shows all current entities of these sources. For valid sources, refer to [integrations that provide geolocation entities](/integrations/geo_location/#integrations-that-provide-geolocation-entities). To show all available sources, add `all` to the list. Either this, `show_all`, or the `entities` configuration option is required.
+  description: 地理位置来源列表或带有各自设置的来源。有关更多信息，请参阅[地理位置来源选项](#options-for-geolocation-sources)。显示这些来源的所有当前实体。有关有效来源，请参阅[提供地理位置实体的集成](/integrations/geo_location/#integrations-that-provide-geolocation-entities)。要显示所有可用来源，请在列表中添加 `all`。此项、`show_all` 或 `entities` 配置选项中必须提供其中之一。
   type: list
 show_all:
   required: false
-  description: Automatically adds all entities with a location to the map. The [Map dashboard](/dashboards/dashboards/#map-dashboard) uses this setting. Can't be combined with `entities` or `geo_location_sources`. If you use one of them together with `show_all`, the card shows an error.
+  description: 自动将所有具有位置的实体添加到地图上。[地图仪表盘](/dashboards/dashboards/#map-dashboard)使用此设置。不能与 `entities` 或 `geo_location_sources` 结合使用。如果将其中之一与 `show_all` 一起使用，卡片会显示错误。
   type: boolean
   default: false
 auto_fit:
   required: false
-  description: "Moves and zooms the map each time your entities change location, so that you can always see them. Entities with `focus: false` are left out. When you move or zoom the map yourself, the map stops following your entities until you select **Reset focus**."
+  description: "每次实体更改位置时移动并缩放地图，以便您始终能看到它们。`focus: false` 的实体会被排除在外。当您自己移动或缩放地图时，地图会停止跟随您的实体，直到您选择**重置焦点**。"
   type: boolean
   default: false
 fit_zones:
   required: false
-  description: "Also keeps the zones in your list of `entities` in view when the map moves and zooms to show your entities, unless they have `focus: false`."
+  description: "当地图移动和缩放以显示您的实体时，也将 `entities` 列表中的区域保持在视野内，除非它们设置了 `focus: false`。"
   type: boolean
   default: false
 show_zone_radius:
   required: false
-  description: "In a [panel view](#people-devices-and-zones-in-a-panel-view), the circle that marks the size of a zone is only drawn on the **Zones** tab and for the selected zone. When set to `true`, the circle of every zone is always drawn. In other views, the circles are always drawn and this option has no effect."
+  description: "在[面板视图](#people-devices-and-zones-in-a-panel-view)中，标记区域大小的圆圈仅在**区域**标签页上以及针对所选区域绘制。设置为 `true` 时，每个区域的圆圈始终绘制。在其他视图中，圆圈始终绘制，此选项不起作用。"
   type: boolean
   default: false
 title:
   required: false
-  description: The card title.
+  description: 卡片标题。
   type: string
 aspect_ratio:
   required: false
-  description: 'Sets the height of the map compared to its width. Use a percentage of the width (`23%`) or a ratio with a colon or an "x" (`16:9` or `16x9`). If you leave out the second number of a ratio, it is `1` (`1.78` equals `1.78:1`).'
+  description: '设置地图高度与宽度的比例。使用宽度的百分比（`23%`）或带有冒号或“x”的比例（`16:9` 或 `16x9`）。如果省略比例的第二个数字，则为 `1`（`1.78` 等于 `1.78:1`）。'
   type: string
 default_zoom:
   required: false
-  description: The zoom level of the map when it opens. Use a lower number to zoom out and a higher number to zoom in. When the map moves and zooms to show your entities, it never zooms in further than this level.
+  description: 地图打开时的缩放级别。使用较小的数字缩小，使用较大的数字放大。当地图移动和缩放以显示您的实体时，它不会放大超过此级别。
   type: integer
   default: 14
 scale_ruler:
   required: false
-  description: Shows a ruler that indicates the current scale of the map.
+  description: 显示指示地图当前比例尺的标尺。
   type: boolean
   default: false
 theme_mode:
   required: false
-  description: 'Shows the map in light mode (`light`), dark mode (`dark`), or following your theme (`auto`). The theme mode also decides whether the light or the dark version of the `map_style` is shown.'
+  description: '以浅色模式（`light`）、深色模式（`dark`）或跟随您的主题（`auto`）显示地图。主题模式还决定显示 `map_style` 的浅色版本还是深色版本。'
   type: string
   default: 'auto'
 map_style:
   required: false
-  description: 'The style of the map: `default`, `colorful`, `natural`, `muted`, `gray`, `toner`, or `neon`. The `neon` style only has a dark version, so it is always dark, whatever the `theme_mode`. To adjust a style, use a map instead of a style name. For more information, refer to [options for a custom map style](#options-for-a-custom-map-style). On devices that can''t show the detailed map, such as some older tablets, a simpler map is shown, and `map_style` has no effect.'
+  description: '地图的样式：`default`、`colorful`、`natural`、`muted`、`gray`、`toner` 或 `neon`。`neon` 样式只有深色版本，因此无论 `theme_mode` 如何，它始终为深色。要调整样式，请使用地图而不是样式名称。有关更多信息，请参阅[自定义地图样式的选项](#options-for-a-custom-map-style)。在无法显示详细地图的设备上（例如某些较旧的平板电脑），会显示更简单的地图，`map_style` 不起作用。'
   type: [string, map]
   default: default
 hours_to_show:
   required: false
-  description: Shows the path of the previous locations of your entities for the given number of hours. Point at a spot on a path to see the name and the time. The paths use the [History](/integrations/history/) integration.
+  description: 显示实体过去位置在给定小时数内的路径。指向路径上的某个点可查看名称和时间。这些路径使用 [History](/integrations/history/) 集成。
   type: integer
   default: 0
 cluster:
   required: false
-  description: 'When set to `false`, markers that are close together are not combined into one bubble. This is useful when you want to see all markers at once. With a large number of markers, the map can respond more slowly.'
+  description: '设置为 `false` 时，彼此靠近的标记不会合并为一个气泡。当您想一次看到所有标记时，这很有用。标记数量很多时，地图的响应可能会变慢。'
   type: boolean
   default: true
 conditions:
   required: false
-  description: List of conditions to check for entity visibility. For more information, refer to [conditions options](#conditions-options).
+  description: 用于检查实体可见性的条件列表。有关更多信息，请参阅[条件选项](#conditions-options)。
   type: list
 {% endconfiguration %}
 
 {% note %}
-Only entities that have a location, with `latitude` and `longitude` attributes, are shown on the map. People are the exception: a person without a location is shown in the zone they are in, for example, at home.
+只有具有位置（带有 `latitude` 和 `longitude` 属性）的实体才会显示在地图上。人员是例外：没有位置的人员会显示在他们所在的区域中，例如在家。
 {% endnote %}
 
-## Conditions options
+## 条件选项
+使用 `conditions` 时，每个实体（entity）只有在满足所有条件时才会显示。有关可用条件，请参阅[条件卡片的条件选项](/dashboards/conditional/#conditions-options)。在使用 `entity` 的条件中，实体 ID 会自动填入地图上的每个实体。
 
-With `conditions`, each entity is only shown when it meets all conditions. For the available conditions, refer to [conditions options of the conditional card](/dashboards/conditional/#conditions-options). In conditions that use an `entity`, the entity ID is filled in automatically with each entity on the map.
+### 示例
 
-### Example
-
-The following example shows all entities with a location, except the ones whose state is `home`.
+以下示例显示所有具有位置的实体，但状态为 `home` 的实体除外。
 
 ```yaml
 type: map
@@ -230,31 +229,31 @@ conditions:
     state_not: home
 ```
 
-## Options for a custom map style
+## 自定义地图样式的选项
 
-If you define `map_style` as a map instead of a style name, you can start from one of the styles and adjust it. Only the options listed here are documented. You can write the option names in `snake_case` or in `camelCase`, so settings that you copy from the [VersaTiles style editor](https://tiles.versatiles.org) work as they are.
+如果将 `map_style` 定义为映射（map）而不是样式名称，则可以从某个样式开始并进行调整。此处仅记录列出的选项。选项名称可以用 `snake_case` 或 `camelCase` 书写，因此从 [VersaTiles 样式编辑器](https://tiles.versatiles.org) 复制的设置可以直接使用。
 
 {% configuration %}
 base:
   required: false
-  description: "The style to start from: `default`, `colorful`, `natural`, `muted`, `gray`, `toner`, or `neon`."
+  description: "起始样式：`default`、`colorful`、`natural`、`muted`、`gray`、`toner` 或 `neon`。"
   type: string
   default: default
 colors:
   required: false
-  description: "Colors for parts of the map, such as `water`, `land`, `natureWood`, `building`, or `roadStreet`. For all names, refer to [map color names](#map-color-names). The colors you set replace only these parts. The rest of the style stays as it is. If you don't set `colors_dark`, these colors are used in both the light and the dark version of the map."
+  description: "地图各部分的颜色，例如 `water`、`land`、`natureWood`、`building` 或 `roadStreet`。所有名称请参阅[地图颜色名称](#map-color-names)。你设置的颜色仅替换这些部分，样式的其余部分保持不变。如果未设置 `colors_dark`，这些颜色将同时用于地图的浅色和深色版本。"
   type: map
 colors_dark:
   required: false
-  description: "Colors for the dark version of the map. If set, the dark version uses `colors_dark` instead of `colors`. The two are not merged, so add every color you want to change on the dark map to `colors_dark`."
+  description: "地图深色版本的颜色。如果设置了此项，深色版本将使用 `colors_dark` 而不是 `colors`。两者不会合并，因此你想在深色地图上更改的每种颜色都必须添加到 `colors_dark` 中。"
   type: map
 recolor:
   required: false
-  description: "Adjustments for all colors of the style, such as `saturate` (from `-1` for grayscale to `1` for twice the saturation), `rotate_hue` (in degrees), `brightness`, `contrast`, `gamma`, or `invert_brightness`. To mix a color into the whole style, use `tint` or `blend`, each with a `color` and an `amount`."
+  description: "对样式所有颜色的调整，例如 `saturate`（从 `-1` 表示灰度到 `1` 表示两倍饱和度）、`rotate_hue`（以度为单位）、`brightness`、`contrast`、`gamma` 或 `invert_brightness`。要将一种颜色混入整个样式，请使用 `tint` 或 `blend`，每个都需要 `color` 和 `amount`。"
   type: map
 {% endconfiguration %}
 
-The following example starts from the **Muted** style, changes the color of water, and uses a darker water color on the dark version of the map.
+以下示例从 **Muted** 样式开始，更改水的颜色，并在地图的深色版本中使用更深的水色。
 
 ```yaml
 type: map
@@ -267,103 +266,103 @@ map_style:
     water: "#1f3a5f"
 ```
 
-### Map color names
+### 地图颜色名称
 
-You can use the following names under `colors` and `colors_dark`:
+你可以在 `colors` 和 `colors_dark` 下使用以下名称：
 
-- Land and water: `background`, `land`, `water`, `glacier`
-- Nature: `natureWood`, `natureGrass`, `naturePark`, `natureLeisure`, `natureAgriculture`, `natureWetland`, `natureSand`, `natureRock`
-- Areas and sites: `areaResidential`, `areaCommercial`, `areaIndustrial`, `areaWaste`, `areaBurial`, `siteParking`, `siteSports`, `siteConstruction`, `siteEducation`, `siteHospital`, `siteDanger`, `sitePrison`
-- Buildings: `building`, `buildingBg`
-- Roads: `roadStreet`, `roadStreetBg`, `roadTrunk`, `roadTrunkBg`, `roadMotorway`, `roadMotorwayBg`
-- Transit and paths: `transitRail`, `transitSubway`, `transitCycle`, `transitFoot`
-- Boundaries: `boundary`, `boundaryDisputed`
-- Labels: `label`, `labelHalo`, `labelWater`, `labelSymbol`, `labelPoi`, `labelShield`, `labelHousenumber`
+- 陆地和水：`background`、`land`、`water`、`glacier`
+- 自然：`natureWood`、`natureGrass`、`naturePark`、`natureLeisure`、`natureAgriculture`、`natureWetland`、`natureSand`、`natureRock`
+- 区域和场所：`areaResidential`、`areaCommercial`、`areaIndustrial`、`areaWaste`、`areaBurial`、`siteParking`、`siteSports`、`siteConstruction`、`siteEducation`、`siteHospital`、`siteDanger`、`sitePrison`
+- 建筑物：`building`、`buildingBg`
+- 道路：`roadStreet`、`roadStreetBg`、`roadTrunk`、`roadTrunkBg`、`roadMotorway`、`roadMotorwayBg`
+- 交通和路径：`transitRail`、`transitSubway`、`transitCycle`、`transitFoot`
+- 边界：`boundary`、`boundaryDisputed`
+- 标签：`label`、`labelHalo`、`labelWater`、`labelSymbol`、`labelPoi`、`labelShield`、`labelHousenumber`
 
-The default colors for construction, education, hospital, danger, and prison sites are partly transparent, so the map underneath stays visible. To keep this effect, use a color with transparency, such as `#FF66661A`.
+建筑工地、教育、医院、危险和监狱场所的默认颜色部分透明，因此底下的地图仍然可见。要保持这种效果，请使用带透明度的颜色，例如 `#FF66661A`。
 
-Names ending in `Bg` set the outline color of that part, for example the edge of a road.
+以 `Bg` 结尾的名称设置该部分的轮廓颜色，例如道路的边缘。
 
-### Map colors in a theme
+### 主题中的地图颜色
 
-A [theme](/integrations/frontend/#defining-themes) can also change the colors of the map. Set one or more of the following variables in your theme:
+[主题](/integrations/frontend/#defining-themes)也可以更改地图的颜色。在主题中设置以下一个或多个变量：
 
-- Land and water: `ha-color-map-land`, `ha-color-map-water`, `ha-color-map-green`, `ha-color-map-area`
-- Buildings: `ha-color-map-building`, `ha-color-map-building-outline`
-- Roads and transit: `ha-color-map-road`, `ha-color-map-road-major`, `ha-color-map-road-outline`, `ha-color-map-transit`
-- Boundaries and labels: `ha-color-map-boundary`, `ha-color-map-label`, `ha-color-map-label-halo`, `ha-color-map-label-secondary`
+- 陆地和水：`ha-color-map-land`、`ha-color-map-water`、`ha-color-map-green`、`ha-color-map-area`
+- 建筑物：`ha-color-map-building`、`ha-color-map-building-outline`
+- 道路和交通：`ha-color-map-road`、`ha-color-map-road-major`、`ha-color-map-road-outline`、`ha-color-map-transit`
+- 边界和标签：`ha-color-map-boundary`、`ha-color-map-label`、`ha-color-map-label-halo`、`ha-color-map-label-secondary`
 
-The theme colors are applied on top of the map style, and the `colors` of the card are applied on top of the theme colors. The theme colors are only used when the **Theme mode** of the card matches the light or dark mode of your theme.
+主题颜色应用在地图样式之上，而卡片的 `colors` 应用在主题颜色之上。只有当卡片的**主题模式**与主题的浅色或深色模式匹配时，才会使用主题颜色。
 
-## Options for entities
+## 实体选项
 
-To change the settings of a single entity, write it as `- entity: ENTITY_ID` with its settings below it, instead of only the entity ID.
+要更改单个实体的设置，请将其写为 `- entity: ENTITY_ID` 并在其下方列出设置，而不是只写实体 ID。
 
 {% configuration %}
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Replaces the default label of the marker.
+  description: 替换标记的默认标签。
   type: string
 color:
   required: false
-  description: "The color of the marker and of the path of previous locations. Use a theme color: `primary`, `accent`, `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `light-grey`, `grey`, `dark-grey`, `blue-grey`, `black`, or `white`. Theme colors follow your theme. You can also use a hex color code, for example, `#93c47d`. If not set, a color is picked for each entity. For a [zone](/integrations/zone/), the color is used for the zone and its marker, except for passive zones. The card editor doesn't offer this option for zones, and it removes the `color` of a zone when you edit that zone in the editor."
+  description: "标记以及历史位置路径的颜色。使用主题颜色：`primary`、`accent`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`light-grey`、`grey`、`dark-grey`、`blue-grey`、`black` 或 `white`。主题颜色跟随你的主题。你也可以使用十六进制颜色代码，例如 `#93c47d`。如果未设置，将为每个实体选择一种颜色。对于[地理位置区域（zone）](/integrations/zone/)，该颜色用于区域及其标记，但被动区域除外。卡片编辑器不为地理位置区域提供此选项，并且在编辑器中编辑该区域时会移除其 `color`。"
   type: string
 label_mode:
   required: false
   default: name
-  description: When set to `icon`, the marker shows the entity's icon instead of text. When set to `state` or `attribute`, the marker shows the entity's state or attribute instead of the entity's name. This option doesn't apply to [zone](/integrations/zone/) entities because they show an icon instead of a label.
+  description: 设置为 `icon` 时，标记显示实体的图标而不是文本。设置为 `state` 或 `attribute` 时，标记显示实体的状态或属性而不是实体名称。此选项不适用于[地理位置区域（zone）](/integrations/zone/)实体，因为它们显示图标而不是标签。
   type: string
 attribute:
   required: false
-  description: The attribute to show when `label_mode` is set to `attribute`.
+  description: 当 `label_mode` 设置为 `attribute` 时要显示的属性。
   type: string
 unit:
   required: false
-  description: The unit to show after the attribute value when `label_mode` is set to `attribute`.
+  description: 当 `label_mode` 设置为 `attribute` 时，显示在属性值之后的单位。
   type: string
 focus:
   required: false
   default: true
-  description: When set to `false`, this entity is not kept in view when the map moves and zooms to show your entities.
+  description: 设置为 `false` 时，当地图移动和缩放以显示你的实体时，此实体不会保持在视野内。
   type: boolean
 {% endconfiguration %}
 
-## Options for geolocation sources
+## 地理位置来源选项
 
-To change the settings of a single geolocation source, write it as `- source: SOURCE_NAME` with its settings below it, instead of only the source name.
+要更改单个地理位置来源的设置，请将其写为 `- source: SOURCE_NAME` 并在其下方列出设置，而不是只写来源名称。
 
 {% configuration %}
 source:
   required: true
-  description: Name of a geolocation source, or `all`.
+  description: 地理位置来源的名称，或 `all`。
   type: string
 label_mode:
   required: false
   default: name
-  description: When set to `icon`, the marker shows the entity's icon instead of text. When set to `state` or `attribute`, the marker shows the entity's state or attribute instead of the entity's name.
+  description: 设置为 `icon` 时，标记显示实体的图标而不是文本。设置为 `state` 或 `attribute` 时，标记显示实体的状态或属性而不是实体名称。
   type: string
 attribute:
   required: false
-  description: The attribute to show when `label_mode` is set to `attribute`.
+  description: 当 `label_mode` 设置为 `attribute` 时要显示的属性。
   type: string
 unit:
   required: false
-  description: The unit to show after the attribute value when `label_mode` is set to `attribute`.
+  description: 当 `label_mode` 设置为 `attribute` 时，显示在属性值之后的单位。
   type: string
 focus:
   required: false
   default: true
-  description: When set to `false`, the entities of this source are not kept in view when the map moves and zooms to show your entities.
+  description: 设置为 `false` 时，当地图移动和缩放以显示你的实体时，此来源的实体不会保持在视野内。
   type: boolean
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-The following example shows a person's phone and the home zone. The map follows the phone when it moves.
+以下示例显示一个人的手机和家庭地理位置区域。地图会跟随手机的移动。
 
 ```yaml
 type: map
@@ -375,7 +374,7 @@ entities:
   - zone.home
 ```
 
-The following example shows the entities of two geolocation sources and the home zone. The map does not move to keep the entities of the `gdacs` source in view.
+以下示例显示两个地理位置来源的实体和家庭地理位置区域。地图不会移动以保持 `gdacs` 来源的实体在视野内。
 
 ```yaml
 type: map
@@ -387,7 +386,7 @@ entities:
   - zone.home
 ```
 
-The `sensor.gas_station_gas_price` entity in the following example is a placeholder. Replace it with an existing entity that has numeric `latitude` and `longitude` attributes.
+以下示例中的 `sensor.gas_station_gas_price` 实体是一个占位符。请将其替换为一个具有数值型 `latitude` 和 `longitude` 属性的现有实体。
 
 ```yaml
 type: map

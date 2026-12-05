@@ -1,9 +1,9 @@
 ---
-title: "Why does the start button for an app flash red when I select it?"
-description: "A red flash means the app failed to start or install. The reason is in the logs."
+title: "为什么我选择应用的启动按钮时会闪红色？"
+description: "闪红色表示应用启动或安装失败。原因在日志中。"
 ha_category: Home Assistant
 ---
 
-A red flash on the start button means the {% term app %} failed to start or install. The reason is in the logs.
+启动按钮闪红色表示{% term app %}启动或安装失败。原因在日志中。
 
-Go to {% my supervisor_logs title="**Settings** > **System** > **Logs**" %} and select the relevant app from the dropdown to see why it failed to start. Common causes include a port that is already in use, missing configuration, or a hardware device that is not available.
+前往 {% my supervisor_logs title="**Settings** > **System** > **Logs**" %}，从下拉菜单中选择相关应用，查看其启动失败的原因。常见原因包括端口已被占用、缺少配置，或硬件设备不可用。

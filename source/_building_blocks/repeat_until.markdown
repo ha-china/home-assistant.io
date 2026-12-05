@@ -1,39 +1,39 @@
 ---
-title: "Repeat until"
+title: "重复直到"
 building_block: repeat_until
 category: repeating
-description: "Run a group of actions until conditions are met."
+description: "运行一组动作，直到满足条件为止。"
 related_building_blocks:
   - repeat_while
   - repeat_count
   - repeat_for_each
 ---
 
-The **Repeat until** building block runs a group of actions until its conditions are met. The conditions are checked after each round, so the actions always run at least once. Use it when you want to try something again until it works, for example, until a device reports that it turned on.
+**重复直到**构建块会运行一组动作，直到满足其条件为止。条件会在每轮结束后进行检查，因此动作至少会运行一次。当你想反复尝试某件事直到成功时可以使用它，例如，直到设备报告它已开启。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Repeat until**.
-4. Under **Until conditions**, select **Add condition**, and add the conditions that end the repeat.
-5. Under **Actions**, select **Add action**, and add the actions to repeat.
-6. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往 **脚本** 标签页并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 选择 **构建块**，然后选择 **重复直到**。
+4. 在 **直到条件** 下，选择 **添加条件**，并添加结束重复的条件。
+5. 在 **动作** 下，选择 **添加动作**，并添加要重复的动作。
+6. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Until conditions:
-  description: The [conditions](/conditions/) that are checked after each round. The repeat ends when all conditions are met.
+  description: 每轮结束后检查的[条件](/conditions/)。当所有条件都满足时，重复结束。
   required: true
 Actions:
-  description: The actions to repeat.
+  description: 要重复的动作。
   required: true
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `repeat` with `sequence` and `until`. `until` also accepts a [shorthand notation of a template condition](/conditions/template/#shorthand-notation):
+在 YAML 中，将 `repeat` 与 `sequence` 和 `until` 一起使用。`until` 也接受[模板条件的简写形式](/conditions/template/#shorthand-notation)：
 
 {% example %}
 action: |
@@ -43,57 +43,57 @@ action: |
       - action: script.something
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 repeat:
-  description: The repeat settings.
+  description: 重复设置。
   required: true
   type: map
   keys:
     until:
-      description: The conditions that are checked after each round. The repeat ends when all conditions are met. You can also use a template.
+      description: 每轮结束后检查的条件。当所有条件都满足时，重复结束。你也可以使用模板。
       required: true
       type: [list, template]
     sequence:
-      description: The actions to repeat.
+      description: 要重复的动作。
       required: true
       type: list
 {% endoptions_yaml %}
 
-### Repeat variable
+### 重复变量
 
-While the actions repeat, the `repeat` variable shows which round is running. You can also use it in the conditions:
+在动作重复期间，`repeat` 变量会显示当前正在运行第几轮。你也可以在条件中使用它：
 
-- `repeat.index`: The number of the round: `1`, `2`, `3`, and so on.
-- `repeat.first`: `true` during the first round.
+- `repeat.index`：轮次的编号：`1`、`2`、`3`，依此类推。
+- `repeat.first`：在第一轮期间为 `true`。
 
-## Good to know
+## 了解更多
 
-- The actions always run at least once, because the conditions are only checked after each round.
-- The repeat ends when all **Until conditions** are met. To also end it after a number of rounds, put the conditions in an **Or** condition, together with a condition on `repeat.index`, for example, `{{ repeat.index >= 5 }}`. The repeat then ends when the actions work, or after 5 rounds.
+- 动作至少会运行一次，因为条件只在每轮结束后才进行检查。
+- 当所有 **直到条件** 都满足时，重复结束。如果还想在若干轮之后结束，可以将这些条件放入一个 **或** 条件中，并加上对 `repeat.index` 的条件，例如 `{{ repeat.index >= 5 }}`。这样，重复会在动作成功后或 5 轮后结束。
 
-## Examples
+## 示例
 
-### Automation: Repeat a command until it works
+### 自动化：重复执行命令直到成功
 
-When `binary_sensor.xyz` turns on, this automation runs a shell command, and repeats it until `binary_sensor.something` is on.
+当 `binary_sensor.xyz` 开启时，此自动化会运行一个 shell 命令，并重复执行直到 `binary_sensor.something` 开启。
 
-- **Trigger**: State changed
-  - **Entity**: `binary_sensor.xyz`
-  - **To**: On
-- **Condition**: State
-  - **Entity**: `binary_sensor.something`
-  - **State**: Off
-- **Action**: Repeat until
-  - **Actions**:
-    - **Action**: `shell_command.turn_something_on`
-    - **Action**: Wait for time to pass (delay)
-      - **Duration**: `200` milliseconds
-  - **Until conditions**:
-    - **Condition**: State
-      - **Entity**: `binary_sensor.something`
-      - **State**: On
+- **触发器**：状态改变
+  - **实体**：`binary_sensor.xyz`
+  - **到**：开启
+- **条件**：状态
+  - **实体**：`binary_sensor.something`
+  - **状态**：关闭
+- **动作**：重复直到
+  - **动作**：
+    - **动作**：`shell_command.turn_something_on`
+    - **动作**：等待时间流逝（延迟）
+      - **持续时间**：`200` 毫秒
+  - **直到条件**：
+    - **条件**：状态
+      - **实体**：`binary_sensor.something`
+      - **状态**：开启
 
 {% details "YAML example" %}
 

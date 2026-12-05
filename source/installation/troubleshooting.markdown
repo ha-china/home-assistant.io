@@ -1,83 +1,83 @@
 ---
-title: "Troubleshooting installation problems"
-description: "Common installation problems and their solutions."
+title: "安装问题故障排除"
+description: "常见的安装问题及其解决方法。"
 ---
 
-It can happen that you run into trouble while installing and onboarding Home Assistant. This page is here to help you solve the most common problems.
+在安装和引导设置 Home Assistant 的过程中，您可能会遇到问题。本页面旨在帮助您解决最常见的问题。
 
-## Can’t access Home Assistant in my browser
+## 无法在浏览器中访问 Home Assistant
 
-### Symptom
+### 症状
 
-When trying to access Home Assistant in the browser, the browser shows the message “This site can’t be reached”.
+尝试在浏览器中访问 Home Assistant 时，浏览器显示“This site can't be reached”（无法访问此网站）的消息。
 
-### Description
+### 描述
 
-This means the browser can’t find your Home Assistant installation on the network.
+这意味着浏览器无法在网络中找到您的 Home Assistant 安装。
 
-### Resolution
+### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Make sure your Home Assistant device is powered up (LEDs are on).
-2. Make sure your Home Assistant installation is connected to the internet:
-   - Make sure the Ethernet cable is plugged-in to both Home Assistant and to your router or switch.
-   - Make sure your network has internet access.
-     - During first startup, time will be synchronized. Ensure NTP is allowed in your network.
-     - During first startup, Home Assistant completes the installation. It needs access to the following URLs:
-       - version.home-assistant.io: to fetch new version information.
-       - github.com: to update metadata of the Home Assistant app store.
-       - ghcr.io: the GitHub container registry to fetch new Home Assistant updates.
-3. Make sure the system on which you opened the browser to access Home Assistant is connected to the same network as Home Assistant.
-   - For example, if the system your browser runs on is using Wi-Fi, make sure it is using the same Wi-Fi Home Assistant is connected to.
-4. Make sure you typed the address correctly.
-   - For Home Assistant Operating System, the typical URL is [http://homeassistant.local/](http://homeassistant.local/).
-   - If Home Assistant does not open at that address, try [http://homeassistant.local:8123/](http://homeassistant.local:8123/). This can happen if another service, such as a reverse proxy, is already using port `80`.
-   - If you are running an older Windows version or have a stricter network configuration, try [http://homeassistant/](http://homeassistant/) or [http://homeassistant:8123/](http://homeassistant:8123/) instead.
-   - For Home Assistant Container, use the address shown in the installation guide, typically `http://<host>:8123`.
-5. The system might still be starting up. Wait for a couple of minutes and refresh the page.
-   - Refreshing might work differently depending on your browser. Look for the refresh {% icon "mdi:refresh" %} icon, or press CTRL+R or CTRL+SHIFT+R.
-6. Check your router's web interface to see what IP address is assigned to your Home Assistant installation.
-   - Enter this IP address directly into your browser. For Home Assistant Operating System, try `http://x.x.x.x` first, then `http://x.x.x.x:8123` if needed. For Home Assistant Container, use `http://x.x.x.x:8123`.
-7. If you still can’t reach Home Assistant, connect keyboard and monitor to the device Home Assistant is running on to access the console and see where Home Assistant gets stuck.
-   - If you are using a Home Assistant Green, follow these steps [to access the console](https://support.nabucasa.com/hc/articles/25153288092829).
-   - If you are using a Home Assistant Yellow, follow these steps [to access the console from Windows](https://support.nabucasa.com/hc/articles/25454894609693), or [to access the console from Linux or macOS](https://support.nabucasa.com/hc/articles/25454972435357).
-8. [Reach out to our community for help](/help/).
+1. 确保您的 Home Assistant 设备已通电（LED 指示灯亮起）。
+2. 确保您的 Home Assistant 安装已连接到互联网：
+   - 确保以太网电缆已插入 Home Assistant 和您的路由器或交换机。
+   - 确保您的网络可以访问互联网。
+     - 首次启动时，将进行时间同步。请确保您的网络允许 NTP。
+     - 首次启动时，Home Assistant 会完成安装。它需要访问以下 URL：
+       - version.home-assistant.io：获取新版本信息。
+       - github.com：更新 Home Assistant 应用商店的元数据。
+       - ghcr.io：GitHub 容器镜像仓库，用于获取新的 Home Assistant 更新。
+3. 确保您打开浏览器访问 Home Assistant 的系统与 Home Assistant 连接在同一网络中。
+   - 例如，如果运行浏览器的系统使用的是 Wi-Fi，请确保它连接的是与 Home Assistant 相同的 Wi-Fi。
+4. 确保您输入的地址正确无误。
+   - 对于 Home Assistant Operating System，典型的 URL 是 [http://homeassistant.local/](http://homeassistant.local/)。
+   - 如果 Home Assistant 未在该地址打开，请尝试 [http://homeassistant.local:8123/](http://homeassistant.local:8123/)。如果其他服务（例如反向代理）已占用端口 `80`，则可能会发生这种情况。
+   - 如果您运行的是较旧版本的 Windows，或者网络配置较为严格，请尝试改用 [http://homeassistant/](http://homeassistant/) 或 [http://homeassistant:8123/](http://homeassistant:8123/)。
+   - 对于 Home Assistant Container，请使用安装指南中显示的地址，通常为 `http://<host>:8123`。
+5. 系统可能仍在启动中。请等待几分钟，然后刷新页面。
+   - 刷新方式可能因浏览器而异。请查找刷新 {% icon "mdi:refresh" %} 图标，或按 CTRL+R 或 CTRL+SHIFT+R。
+6. 检查路由器的 Web 界面，查看分配给您的 Home Assistant 安装的 IP 地址。
+   - 直接在浏览器中输入该 IP 地址。对于 Home Assistant Operating System，请先尝试 `http://x.x.x.x`，如有需要再尝试 `http://x.x.x.x:8123`。对于 Home Assistant Container，请使用 `http://x.x.x.x:8123`。
+7. 如果您仍然无法访问 Home Assistant，请将键盘和显示器连接到运行 Home Assistant 的设备上，以访问控制台并查看 Home Assistant 卡在了哪里。
+   - 如果您使用的是 Home Assistant Green，请按照以下步骤[访问控制台](https://support.nabucasa.com/hc/articles/25153288092829)。
+   - 如果您使用的是 Home Assistant Yellow，请按照以下步骤[从 Windows 访问控制台](https://support.nabucasa.com/hc/articles/25454894609693)，或[从 Linux 或 macOS 访问控制台](https://support.nabucasa.com/hc/articles/25454972435357)。
+8. [向我们的社区寻求帮助](/help/)。
 
-## "Error installing Home Assistant"
+## “安装 Home Assistant 时出错”
 
-### Symptom
+### 症状
 
-You are in the onboarding procedure, but you get the message **Error installing Home Assistant**.
+您正在进行引导设置流程，但收到 **Error installing Home Assistant**（安装 Home Assistant 时出错）的消息。
 
-![Error installing Home Assistant during onboarding](/images/getting-started/error_installing_ha.png)
+![引导设置期间安装 Home Assistant 时出错](/images/getting-started/error_installing_ha.png)
 
-### Resolution
+### 解决方法
 
-1. Make sure your network has internet access.
-     - During first startup, time will be synchronized. Ensure NTP is allowed in your network.
-     - During first startup, Home Assistant completes the installation. It needs access to the following URLs:
-       - version.home-assistant.io: to fetch new version information.
-       - github.com: to update metadata of the Home Assistant app store.
-       - ghcr.io: the GitHub container registry to fetch new Home Assistant updates.
-2. After changing your network environment, wait a few minutes. Home Assistant will try to reconnect.
-3. [Reach out to our community for help](/help/).
+1. 确保您的网络可以访问互联网。
+     - 首次启动时，将进行时间同步。请确保您的网络允许 NTP。
+     - 首次启动时，Home Assistant 会完成安装。它需要访问以下 URL：
+       - version.home-assistant.io：获取新版本信息。
+       - github.com：更新 Home Assistant 应用商店的元数据。
+       - ghcr.io：GitHub 容器镜像仓库，用于获取新的 Home Assistant 更新。
+2. 更改网络环境后，请等待几分钟。Home Assistant 会尝试重新连接。
+3. [向我们的社区寻求帮助](/help/)。
 
-## Stuck at "Preparing Home Assistant"
+## 卡在“正在准备 Home Assistant”
 
-### Symptom
+### 症状
 
-You are in the onboarding procedure, but the process seems stuck at the step **Preparing Home Assistant**.
+您正在进行引导设置流程，但该过程似乎卡在了 **Preparing Home Assistant**（正在准备 Home Assistant）这一步。
 
-### Resolution
+### 解决方法
 
-1. Select **Show details** to view the log files.
-   - The log files might provide more information on the current status.
-2. Make sure your network has internet access.
-     - During first startup, time will be synchronized. Ensure NTP is allowed in your network.
-     - During first startup, Home Assistant completes the installation. It needs access to the following URLs:
-       - version.home-assistant.io: to fetch new version information.
-       - github.com: to update metadata of the Home Assistant app store.
-       - ghcr.io: the GitHub container registry to fetch new Home Assistant updates.
-3. After changing your network environment, wait a few minutes. Home Assistant will try to reconnect.
-4. [Reach out to our community for help](/help/).
+1. 选择 **Show details**（显示详细信息）以查看日志文件。
+   - 日志文件可能会提供有关当前状态的更多信息。
+2. 确保您的网络可以访问互联网。
+     - 首次启动时，将进行时间同步。请确保您的网络允许 NTP。
+     - 首次启动时，Home Assistant 会完成安装。它需要访问以下 URL：
+       - version.home-assistant.io：获取新版本信息。
+       - github.com：更新 Home Assistant 应用商店的元数据。
+       - ghcr.io：GitHub 容器镜像仓库，用于获取新的 Home Assistant 更新。
+3. 更改网络环境后，请等待几分钟。Home Assistant 会尝试重新连接。
+4. [向我们的社区寻求帮助](/help/)。

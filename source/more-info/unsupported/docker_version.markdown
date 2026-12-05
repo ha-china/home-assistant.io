@@ -1,24 +1,20 @@
 ---
-title: "Docker Version"
-description: "More information on why Docker version marks the installation as unsupported."
+title: "Docker 版本"
+description: "关于 Docker 版本为何将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-The version that is needed by the Supervisor depends on the features it needs
-to work properly.
+Supervisor 所需的版本取决于其正常运行所需的功能特性。
 
-The current minimum supported version of Docker is: `24.0.0`.
+当前支持的最低 Docker 版本为：`24.0.0`。
 
-However, the feature set changes and improves over time. Therefore, the minimal
-required version may change. When that happens, it will be communicated
-before we publish a version that requires you to upgrade Docker.
+然而，功能特性会随着时间推移而变化和改进。因此，所需的最低版本可能会发生变化。当发生这种情况时，我们会在发布需要您升级 Docker 的版本之前提前告知。
 
-## The solution
+## 解决方法
 
-If you are running an older version of Home Assistant OS, 
-{% my updates title="update" %} it.
+如果您运行的是较旧版本的 Home Assistant OS，
+请{% my updates title="更新" %}它。
 
-If this is not Home Assistant OS, you need to manually update Docker on your
-host. For instructions on how to do that, check the official
-[Docker documentation](https://docs.docker.com/engine/install/debian/).
+如果这不是 Home Assistant OS，您需要在主机上手动更新 Docker。有关操作说明，请查阅官方
+[Docker 文档](https://docs.docker.com/engine/install/debian/)。

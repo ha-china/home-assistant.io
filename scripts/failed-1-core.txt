@@ -1,0 +1,4 @@
+source/_dashboards/todo-list.markdown
+source/_docs/configuration/splitting_configuration.markdown
+source/_faq/connection-error.markdown
+source/_faq/how-long-to-set-up.markdown

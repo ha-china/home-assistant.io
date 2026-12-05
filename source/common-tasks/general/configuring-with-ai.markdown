@@ -1,114 +1,114 @@
 ---
-title: "Configuring Home Assistant with AI"
-description: "Ask Assist with AI or an AI app to organize your home, explain your automations, set up the Energy dashboard, and fix repair issues."
+title: "使用 AI 配置 Home Assistant"
+description: "让带 AI 的 Assist 或 AI 应用帮你整理家庭、解释自动化、设置能源仪表盘并修复修复问题。"
 related:
   - docs: /integrations/llm/
     title: LLM
   - docs: /integrations/mcp_server/
     title: Model Context Protocol
   - docs: /docs/configuration/troubleshooting/#troubleshooting-with-ai
-    title: Troubleshooting with AI
+    title: 使用 AI 进行故障排除
 ---
 
-AI can help you configure Home Assistant and organize your home. You ask in your own words, and the AI does the work in Home Assistant for you. For example, it can move your devices to the right areas, explain what an automation does, or add your solar panels to the **Energy** dashboard.
+AI 可以帮助你配置 Home Assistant 并整理你的家庭。你用自己的话提问，AI 会在 Home Assistant 中替你完成工作。例如，它可以把你的设备移动到正确的区域、解释某个自动化的作用，或者把你的太阳能板添加到**能源**仪表盘。
 
-You can ask {% term Assist %} with an AI {% term "conversation agent" %}, or an {% term "AI app" %}, such as Claude or ChatGPT. Both use the **Home Assistant** set of {% term "AI tools" %}. Only administrators can use this set.
+你可以向带 AI {% term "conversation agent" %}（对话代理）的 {% term Assist %} 提问，也可以使用 {% term "AI app" %}（AI 应用），例如 Claude 或 ChatGPT。两者都使用 **Home Assistant** 的 {% term "AI tools" %}（AI 工具）集合。只有管理员才能使用这套工具。
 
-## What you can ask AI to do
+## 你可以让 AI 做什么
 
-With the **Home Assistant** set of {% term "AI tools" %}, a conversation agent or an AI app can help you in the following ways:
+借助 **Home Assistant** 的 {% term "AI tools" %} 集合，对话代理或 AI 应用可以通过以下方式帮助你：
 
-- Organize your home. It can create, rename, and delete {% term areas %}, floors, and labels. It can also rename {% term devices %} and {% term entities %}, move them to another area, and disable them.
-  - For example, ask "Which lights don't have an area yet?" Then ask "Move the Ceiling light and the Spots to the Kitchen area."
-- Understand your {% term automations %} and {% term scripts %}. It can read their configuration, so it can explain what an automation does. It can't create or edit them.
-  - For example, ask "What does the Good morning automation do?"
-- Set up the [Energy dashboard](/docs/energy/). It can read and change its settings. It can also find the statistics that fit each entry.
-  - For example, ask "Add my solar panels to the Energy dashboard."
-- Fix [repair issues](/integrations/repairs/). It can list the issues that Home Assistant found. It can fix the issues that Home Assistant offers a fix for. If a fix needs your browser, for example to sign in to an account, you fix the issue yourself.
-  - For example, ask "Which repair issues are open, and which of them can you fix?"
-- Add and set up {% term integrations %}. It can add an integration or a helper, and change the options of an integration that is set up. It can also set up devices that Home Assistant discovered.
-  - For example, ask "Create a light group with the Ceiling light and the Spots."
-- Change the information about your home. For example, it can change the name, the location, the time zone, and the unit system.
-- Get help with templates and actions. It can explain a template or an action, suggest the right one for what you want, and help you fix a template. Test what it suggests before you use it. For example, test a template in the template editor under {% my tools_template title="**Settings** > **Tools** > **Template**" %}. For more help with templates, refer to [Debugging templates](/docs/templating/debugging/).
+- 整理你的家庭。它可以创建、重命名和删除 {% term areas %}（区域）、楼层和标签。它还可以重命名 {% term devices %}（设备）和 {% term entities %}（实体）、将它们移动到其他区域，以及禁用它们。
+  - 例如，可以问“哪些灯还没有分配区域？”，然后再问“把 Ceiling light 和 Spots 移动到 Kitchen 区域。”
+- 理解你的 {% term automations %}（自动化）和 {% term scripts %}（脚本）。它可以读取它们的配置，因此能解释某个自动化的作用。但它不能创建或编辑它们。
+  - 例如，可以问“Good morning 自动化是做什么的？”
+- 设置[能源仪表盘](/docs/energy/)。它可以读取和修改其设置，还能找到适合每个条目的统计数据。
+  - 例如，可以问“把我的太阳能板添加到能源仪表盘。”
+- 修复[修复问题](/integrations/repairs/)。它可以列出 Home Assistant 发现的问题，并修复 Home Assistant 提供了修复方案的问题。如果修复需要用到你的浏览器（例如登录某个账户），则需要你自己修复该问题。
+  - 例如，可以问“哪些修复问题还未解决，其中哪些你能修复？”
+- 添加和设置 {% term integrations %}（集成）。它可以添加集成或辅助元素（helper），并修改已设置集成的选项。它还可以设置 Home Assistant 发现的设备。
+  - 例如，可以问“用 Ceiling light 和 Spots 创建一个灯组。”
+- 修改关于你家庭的信息。例如，它可以修改名称、位置、时区和单位系统。
+- 协助处理模板和动作。它可以解释模板或动作、根据你的需求推荐合适的模板或动作，并帮助你修复模板。在使用它的建议之前请先测试。例如，可以在 {% my tools_template title="**Settings** > **Tools** > **Template**" %} 下的模板编辑器中测试模板。有关模板的更多帮助，请参阅[调试模板](/docs/templating/debugging/)。
 
-To find a problem with AI, refer to [Troubleshooting with AI](/docs/configuration/troubleshooting/#troubleshooting-with-ai). For every AI tool in the set, refer to [List of Home Assistant AI tools](/integrations/llm/#list-of-home-assistant-ai-tools).
+要排查 AI 相关的问题，请参阅[使用 AI 进行故障排除](/docs/configuration/troubleshooting/#troubleshooting-with-ai)。有关该集合中每个 AI 工具的信息，请参阅[Home Assistant AI 工具列表](/integrations/llm/#list-of-home-assistant-ai-tools)。
 
 {% important %}
-**Risk of sharing personal information with your AI provider**
+**与 AI 提供商共享个人信息的风险**
 
-The conversation agent or AI app sends what it reads to its AI provider. With the Home Assistant AI tools, this can include detailed information about your home and your daily life. For example, it can include the location of your home, the names of your rooms and devices, who is home, and when your automations run. It can also include your logs and your energy use. The AI tool that reads your logs masks values that look like credentials, but it can't recognize every secret.
+对话代理或 AI 应用会把它读取到的内容发送给其 AI 提供商。使用 Home Assistant AI 工具时，这可能包括关于你的家庭和日常生活的详细信息。例如，可能包括你家的位置、房间和设备的名称、谁在家，以及自动化何时运行。还可能包括你的日志和能源使用情况。读取日志的 AI 工具会遮蔽看起来像凭据的值，但它无法识别所有机密信息。
 
-To avoid this:
+为避免这种情况：
 
-- Only use the Home Assistant AI tools for the tasks where you want help. You can do most of these tasks yourself in the UI. Where you can, the [List of Home Assistant AI tools](/integrations/llm/#list-of-home-assistant-ai-tools) says how.
-- Before you ask about your logs, check what they contain. For details, refer to [Sensitive information in logs](/common-tasks/general/logs/#sensitive-information-in-logs).
-- If you have a powerful computer, you can run a local AI model on it. Then this information doesn't leave your network. For example, use a conversation agent from [Ollama](/integrations/ollama/).
+- 只在你需要帮助的任务上使用 Home Assistant AI 工具。其中大多数任务你都可以自己在 UI 中完成。在可能的情况下，[Home Assistant AI 工具列表](/integrations/llm/#list-of-home-assistant-ai-tools)会说明如何操作。
+- 在询问日志相关内容之前，先检查日志中包含什么。详情请参阅[日志中的敏感信息](/common-tasks/general/logs/#sensitive-information-in-logs)。
+- 如果你有一台性能强大的电脑，可以在其上运行本地 AI 模型。这样这些信息就不会离开你的网络。例如，使用来自 [Ollama](/integrations/ollama/) 的对话代理。
 {% endimportant %}
 
 {% caution %}
-**Risk of unintended changes**
+**意外更改的风险**
 
-The Home Assistant AI tools change Home Assistant without asking you first. They can control every entity, not only the entities that you expose to voice assistants. If the AI misunderstands a request, it can turn off devices, run scripts, or change or delete settings that you didn't intend to change. When it deletes an area, a floor, or a label, or changes an entity ID, your automations and scripts aren't updated. Automations and scripts that use them can stop working.
+Home Assistant AI 工具会直接更改 Home Assistant，而不会先询问你。它们可以控制每一个实体，而不仅仅是你暴露给语音助手的实体。如果 AI 误解了请求，它可能会关闭设备、运行脚本，或者更改或删除你并不想更改的设置。当它删除区域、楼层或标签，或更改实体 ID 时，你的自动化和脚本不会随之更新。使用它们的自动化和脚本可能会停止工作。
 
-To avoid this:
+为避免这种情况：
 
-- Before you ask AI to change things, [create a backup](/common-tasks/general/backups/#creating-a-manual-backup).
-- Before you rename an entity, or delete an area, a floor, or a label, check which automations and scripts use it. For an entity, open its dialog, and select **Menu** {% icon "mdi:dots-vertical" %} > **Related**.
-- Use a separate assistant to configure Home Assistant. For everyday voice control, keep an assistant whose conversation agent only uses **Device control**. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
-- To try it without changing anything, use an AI app with **Read-only** turned on. A conversation agent always gets the entire set of AI tools, so you can't limit it to reading.
-- After each change, check the result in Home Assistant.
+- 在让 AI 更改任何内容之前，先[创建备份](/common-tasks/general/backups/#creating-a-manual-backup)。
+- 在重命名实体，或删除区域、楼层或标签之前，检查哪些自动化和脚本在使用它们。对于实体，打开其对话框，然后选择**菜单** {% icon "mdi:dots-vertical" %} > **相关**。
+- 使用一个单独的助手来配置 Home Assistant。对于日常语音控制，保留一个其对话代理只使用**设备控制**的助手。具体步骤请参阅[为 Home Assistant AI 工具设置单独的助手](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)。
+- 若想在不做任何更改的情况下试用，可以使用开启了**只读**的 AI 应用。对话代理总是获得整套 AI 工具，因此你无法将其限制为只读。
+- 每次更改后，在 Home Assistant 中检查结果。
 {% endcaution %}
 
-## Difference between using Assist with AI and an AI app
+## 使用带 AI 的 Assist 与使用 AI 应用的区别
 
-Both use the same **Home Assistant** set of {% term "AI tools" %}, so they can help with the same tasks. They differ in where you ask, and in how they connect to Home Assistant:
+两者使用相同的 **Home Assistant** {% term "AI tools" %} 集合，因此可以完成相同的任务。它们的区别在于提问的位置，以及与 Home Assistant 的连接方式：
 
-- {% term Assist %} with an AI {% term "conversation agent" %}: You ask in the Assist dialog of Home Assistant or of the {% term "Home Assistant Companion app" %}. You need an AI integration that adds conversation agents. For example, [OpenAI](/integrations/openai_conversation/) adds conversation agents. The Home Assistant AI tools only work when you're signed in with an administrator account. So they don't work on a {% term "voice satellite" %}.
-- An {% term "AI app" %}: You ask in an app such as Claude or ChatGPT, outside Home Assistant. It connects through the [Model Context Protocol](/integrations/mcp_server/) integration. You can make it read-only, so it can explain things but can't change them.
+- 带 AI {% term "conversation agent" %} 的 {% term Assist %}：你在 Home Assistant 或 {% term "Home Assistant Companion app" %} 的 Assist 对话框中提问。你需要一个能添加对话代理的 AI 集成。例如，[OpenAI](/integrations/openai_conversation/) 可以添加对话代理。Home Assistant AI 工具只有在使用管理员账户登录时才能工作。因此它们在 {% term "voice satellite" %}（语音卫星）上无法使用。
+- {% term "AI app" %}：你在 Home Assistant 之外的应用（如 Claude 或 ChatGPT）中提问。它通过 [Model Context Protocol](/integrations/mcp_server/) 集成进行连接。你可以将其设置为只读，这样它只能解释内容而不能进行更改。
 
-## Asking Assist with AI
+## 向带 AI 的 Assist 提问
 
-You can ask {% term Assist %} with an AI {% term "conversation agent" %} in the Assist dialog of Home Assistant, or of the {% term "Home Assistant Companion app" %}. For what you can ask, refer to [What you can ask AI to do](#what-you-can-ask-ai-to-do).
+你可以在 Home Assistant 或 {% term "Home Assistant Companion app" %} 的 Assist 对话框中，向带 AI {% term "conversation agent" %} 的 {% term Assist %} 提问。关于可以问什么，请参阅[你可以让 AI 做什么](#what-you-can-ask-ai-to-do)。
 
-Prerequisites:
+前提条件：
 
-- An administrator account in Home Assistant.
-- An assistant whose conversation agent uses the **Home Assistant** set of {% term "AI tools" %}. For the steps, refer to [Setting up a separate assistant for the Home Assistant AI tools](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools).
+- Home Assistant 中的管理员账户。
+- 一个其对话代理使用 **Home Assistant** {% term "AI tools" %} 集合的助手。具体步骤请参阅[为 Home Assistant AI 工具设置单独的助手](/integrations/llm/#setting-up-a-separate-assistant-for-the-home-assistant-ai-tools)。
 
-To ask Assist with AI:
+向带 AI 的 Assist 提问的步骤：
 
-1. On a dashboard, in the top-right corner, select **Assist** {% icon "mdi:comment-processing-outline" %}.
-   - On a narrow screen, it's under **Menu** {% icon "mdi:dots-vertical" %}. On a computer, you can also press <kbd>A</kbd>.
-2. At the top of the dialog, select the name of the assistant, and choose the assistant that uses the Home Assistant AI tools.
-3. Ask what you want to do, in your own words.
-   - For example, ask "Move the Ceiling light and the Spots to the Kitchen area."
-4. Optional: To see what the conversation agent did, select **Show details** above the answer.
-   - Result: The details list the AI tools that the conversation agent used, with the result it got back.
-5. Check the result in Home Assistant.
-   - The conversation agent can be wrong. For example, after it moves a device, check the area of the device under {% my areas title="**Settings** > **Areas, labels & zones**" %}.
-   - To see which actions the conversation agent performed, go to {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %}.
+1. 在仪表盘上，选择右上角的 **Assist** {% icon "mdi:comment-processing-outline" %}。
+   - 在窄屏上，它位于**菜单** {% icon "mdi:dots-vertical" %} 下方。在电脑上，你也可以按 <kbd>A</kbd>。
+2. 在对话框顶部，选择助手的名称，然后选择使用 Home Assistant AI 工具的助手。
+3. 用你自己的话提出你想做的事情。
+   - 例如，可以问“把 Ceiling light 和 Spots 移动到 Kitchen 区域。”
+4. 可选：要查看对话代理做了什么，请选择回答上方的**显示详情**。
+   - 结果：详情中列出了对话代理使用的 AI 工具，以及它得到的结果。
+5. 在 Home Assistant 中检查结果。
+   - 对话代理可能会出错。例如，在它移动设备之后，请在 {% my areas title="**Settings** > **Areas, labels & zones**" %} 下检查该设备的区域。
+   - 要查看对话代理执行了哪些动作，请前往 {% my tools_action_history title="**Settings** > **Tools** > **Action history**" %}。
 
-## Asking an AI app
+## 向 AI 应用提问
 
-You can also ask an {% term "AI app" %}. For example, you can ask Claude, ChatGPT, Claude Code, Codex, or OpenCode. The AI app connects to Home Assistant through the [Model Context Protocol](/integrations/mcp_server/) integration. It then uses the same AI tools as a conversation agent. For what you can ask, refer to [What you can ask AI to do](#what-you-can-ask-ai-to-do).
+你也可以向 {% term "AI app" %} 提问。例如，你可以使用 Claude、ChatGPT、Claude Code、Codex 或 OpenCode。AI 应用通过 [Model Context Protocol](/integrations/mcp_server/) 集成连接到 Home Assistant，然后使用与对话代理相同的 AI 工具。关于可以问什么，请参阅[你可以让 AI 做什么](#what-you-can-ask-ai-to-do)。
 
-Prerequisites:
+前提条件：
 
-- An administrator account in Home Assistant.
-- An AI app that supports <abbr title="Model Context Protocol">MCP</abbr> servers.
-- If the AI app runs in the cloud, for example when you use it through a website, your Home Assistant instance must be accessible from the internet. Use [Home Assistant Link](/integrations/cloud/) or another method of [remote access](/docs/configuration/remote/).
+- Home Assistant 中的管理员账户。
+- 一个支持 <abbr title="Model Context Protocol">MCP</abbr> 服务器的 AI 应用。
+- 如果 AI 应用在云端运行（例如你通过网站使用它），你的 Home Assistant 实例必须可以从互联网访问。请使用 [Home Assistant Link](/integrations/cloud/) 或其他[远程访问](/docs/configuration/remote/)方式。
 
-To ask an AI app:
+向 AI 应用提问的步骤：
 
-1. Go to {% my config_ai title="**Settings** > **System** > **AI**" %}. If the **Model Context Protocol** card shows an **Enable** button, select it.
-2. Next to **Main URL**, select **Configure** {% icon "mdi:cog" %}, and check that the AI app gets the **Home Assistant** set of AI tools.
-   - When you enable the integration, the main URL includes it. If you set up the integration earlier, check that **Expose all AI tools** is turned on, or that **Home Assistant** is selected under **AI tools**.
-3. Optional: If you only want answers, turn on **Read-only** in the same dialog. For details, refer to [Configuration options](/integrations/mcp_server/#configuration-options).
-   - Result: The AI app can still read your configuration, but it can't change anything. For example, it can't move devices or perform actions.
-4. Next to **Main URL**, select **Copy URL** {% icon "mdi:content-copy" %}. Then add the URL to your AI app, and sign in with an administrator account.
-   - For the steps, refer to [Client configuration](/integrations/mcp_server/#client-configuration) in the Model Context Protocol documentation.
-   - Use the **Main URL**. The individual URLs ignore the configuration options of the integration, including **Read-only**.
-5. In the AI app, ask what you want to do, in your own words.
-   - For example, ask "Create a label called Outdoor, and add it to the Fairy lights and the Floodlight."
-6. Check the result in Home Assistant.
-   - The AI app can be wrong. For example, after it moves a device, check the area of the device under {% my areas title="**Settings** > **Areas, labels & zones**" %}.
+1. 前往 {% my config_ai title="**Settings** > **System** > **AI**" %}。如果 **Model Context Protocol** 卡片显示**启用**按钮，请选择它。
+2. 在 **Main URL** 旁边，选择**配置** {% icon "mdi:cog" %}，并检查 AI 应用是否获得了 **Home Assistant** 的 AI 工具集合。
+   - 启用该集成时，主 URL 中会包含它。如果你之前已设置该集成，请检查 **Expose all AI tools** 是否已开启，或者 **AI tools** 下是否选中了 **Home Assistant**。
+3. 可选：如果你只想要答案，请在同一对话框中开启**只读**。详情请参阅[配置选项](/integrations/mcp_server/#configuration-options)。
+   - 结果：AI 应用仍然可以读取你的配置，但不能进行任何更改。例如，它不能移动设备或执行动作。
+4. 在 **Main URL** 旁边，选择**复制 URL** {% icon "mdi:content-copy" %}。然后将该 URL 添加到你的 AI 应用中，并使用管理员账户登录。
+   - 具体步骤请参阅 Model Context Protocol 文档中的[客户端配置](/integrations/mcp_server/#client-configuration)。
+   - 请使用 **Main URL**。各个单独的 URL 会忽略该集成的配置选项，包括**只读**。
+5. 在 AI 应用中，用你自己的话提出你想做的事情。
+   - 例如，可以问“创建一个名为 Outdoor 的标签，并将它添加到 Fairy lights 和 Floodlight。”
+6. 在 Home Assistant 中检查结果。
+   - AI 应用可能会出错。例如，在它移动设备之后，请在 {% my areas title="**Settings** > **Areas, labels & zones**" %} 下检查该设备的区域。

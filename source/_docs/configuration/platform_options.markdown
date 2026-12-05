@@ -1,17 +1,17 @@
 ---
-title: "Entity integration platform options"
-description: "Configure shared entity options such as the polling interval for any integration through configuration.yaml."
+title: "实体（entity）集成平台选项"
+description: "通过 configuration.yaml 为任何集成配置共享的实体选项，例如轮询间隔。"
 ---
 
 {% important %}
-These options are being phased out and are only available for single platform integrations.
+这些选项正在被逐步淘汰，仅适用于单一平台的集成。
 {% endimportant %}
 
-Some integrations or platforms (those that are based on the [entity](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/helpers/entity.py) class) allow various extra options to be set.
+一些集成或平台（基于 [entity](https://github.com/home-assistant/home-assistant/blob/dev/homeassistant/helpers/entity.py) 类的那些）允许设置各种额外的选项。
 
-## Entity namespace
+## 实体命名空间
 
-By setting an entity namespace, all entities will be prefixed with that namespace. That way, `light.bathroom` can become `light.holiday_house_bathroom`.
+通过设置实体命名空间（entity namespace），所有实体都会以该命名空间作为前缀。这样，`light.bathroom` 可以变成 `light.holiday_house_bathroom`。
 
 ```yaml
 # Example configuration.yaml entry
@@ -20,9 +20,9 @@ light:
     entity_namespace: holiday_house
 ```
 
-## Scan interval
+## 扫描间隔
 
-Platforms that require polling will be polled in an interval specified by the main integration. For example, a light will check every 30 seconds for a changed state. It is possible to overwrite this scanning interval for any platform that is being polled by specifying a `scan_interval` configuration key. In the example below, we set up the `your_lights` platform but tell Home Assistant to poll the devices every 10 seconds instead of the default 30 seconds.
+需要轮询的平台将按照主集成指定的间隔进行轮询。例如，灯会每 30 秒检查一次状态是否发生变化。对于任何被轮询的平台，都可以通过指定 `scan_interval` 配置键来覆盖此扫描间隔。在下面的示例中，我们设置了 `your_lights` 平台，但告诉 Home Assistant 每 10 秒轮询一次设备，而不是默认的 30 秒。
 
 ```yaml
 # Example configuration.yaml entry to poll your_lights every 10 seconds.

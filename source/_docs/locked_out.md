@@ -1,152 +1,150 @@
 ---
-title: "I'm locked out!"
-description: "Options for regaining access to your Home Assistant when you are locked out, including resetting the owner password and recovering your data."
+title: "我被锁在外面了！"
+description: "当您无法登录 Home Assistant 时重新获得访问权限的选项，包括重置所有者密码和恢复您的数据。"
 related:
   - docs: /common-tasks/os/#listing-all-users-from-the-command-line
-    title: Listing all usernames via command line
+    title: 通过命令行列出所有用户名
   - url: https://support.nabucasa.com/hc/articles/25463622043165
-    title: Reset the Yellow
+    title: 重置 Yellow
   - url: https://support.nabucasa.com/hc/articles/25161225495837
-    title: Reset the Green
+    title: 重置 Green
 ---
 
-The sections below deal with recovering from a situation where you are not able to sign in,
-or need to recover your data.
+以下章节介绍如何从无法登录或需要恢复数据的情况中恢复。
 
-## Forgot username
+## 忘记用户名
 
-### Symptom
+### 症状
 
-You are the **owner** of the Home Assistant server and you cannot login because you forgot your username.
+您是 Home Assistant 服务器的**所有者**，但由于忘记了用户名而无法登录。
 
-#### Resolution
+#### 解决方法
 
-1. Check if the following conditions are met:
-   - you are using the {% term "Home Assistant Operating System" %}
-   - you have access to the Home Assistant server.
-2. Open a terminal connection to Home Assistant:
-   - If you are using a Home Assistant Green, follow these steps [to access the console](https://support.nabucasa.com/hc/articles/25153288092829).
-   - If you are using a Home Assistant Yellow, follow these steps:
-     - [to access the console from Windows](https://support.nabucasa.com/hc/articles/25454894609693)
-     - [to access the console from Linux or macOS](https://support.nabucasa.com/hc/articles/25454972435357).
-   - If you are using another system, connect keyboard and monitor. The procedure might be similar the one used for Green.
-   - If you are using a Home Assistant OVA (virtualization image):
-     - Access the system console by opening the terminal through your virtualization platform's interface (for example, Proxmox, VMware, VirtualBox).
-     - Follow the platform-specific steps to interact with the virtual machine's console.
-3. In the terminal, enter the `auth list` command.
-   - This command lists all users that are registered on your Home Assistant.
+1. 检查是否满足以下条件：
+   - 您使用的是 {% term "Home Assistant Operating System" %}
+   - 您可以访问 Home Assistant 服务器。
+2. 打开到 Home Assistant 的终端连接：
+   - 如果您使用的是 Home Assistant Green，请按照以下步骤[访问控制台](https://support.nabucasa.com/hc/articles/25153288092829)。
+   - 如果您使用的是 Home Assistant Yellow，请按照以下步骤：
+     - [从 Windows 访问控制台](https://support.nabucasa.com/hc/articles/25454894609693)
+     - [从 Linux 或 macOS 访问控制台](https://support.nabucasa.com/hc/articles/25454972435357)。
+   - 如果您使用的是其他系统，请连接键盘和显示器。操作步骤可能与 Green 的方法类似。
+   - 如果您使用的是 Home Assistant OVA（虚拟化镜像）：
+     - 通过虚拟化平台界面（例如 Proxmox、VMware、VirtualBox）打开终端以访问系统控制台。
+     - 按照平台特定的步骤与虚拟机的控制台进行交互。
+3. 在终端中输入 `auth list` 命令。
+   - 此命令会列出在您的 Home Assistant 上注册的所有用户。
 
-## Forgot password
+## 忘记密码
 
-### Symptom
+### 症状
 
-You are the owner or administrator of Home Assistant and forgot your password.
+您是 Home Assistant 的所有者或管理员，忘记了密码。
 
-### Resolution
+### 解决方法
 
-If you are the owner or have administrator rights, there are different methods to reset a password, depending on your situation:
+如果您是所有者或拥有管理员权限，有多种重置密码的方法，具体取决于您的情况：
 
-- [Reset a password while still logged in](#to-reset-a-password-while-still-logged-in)
-- [Reset an owner's password when logged out](#to-reset-an-owners-password-via-console)
-- [Reset a user's password, via the container command line](#to-reset-a-users-password-via-the-container-command-line)
+- [在仍处于登录状态时重置密码](#to-reset-a-password-while-still-logged-in)
+- [在已注销时重置所有者的密码](#to-reset-an-owners-password-via-console)
+- [通过容器命令行重置用户的密码](#to-reset-a-users-password-via-the-container-command-line)
 
-#### To reset a password while still logged in
+#### 在仍处于登录状态时重置密码
 
-The method used to reset a password depends on your user rights:
+重置密码的方法取决于您的用户权限：
 
-- If you are a regular user without administrator rights, ask the owner to [give you a new password](/docs/locked_out/#to-reset-a-users-password-as-an-owner-via-the-web-interface).
-- If you are the owner, choose one of the procedures below to reset your password.
-  - You cannot recover an owner password from within Home Assistant.
-  - There is only one owner per system. You cannot add a new owner.
-- If you are an administrator, add a new user as an administrator and give the new user a password you can remember.
-  1. Then log out, and log in with this new user.
-  2. Reset your password via this new administrator account (and then [delete this new account](/docs/configuration/user-configuration/#deleting-a-user-or-person)).
-     - Your configuration will remain, and you don't have to do a new onboarding process.
+- 如果您是没有管理员权限的普通用户，请让所有者[给您一个新密码](/docs/locked_out/#to-reset-a-users-password-as-an-owner-via-the-web-interface)。
+- 如果您是所有者，请选择以下步骤之一来重置密码。
+  - 您无法从 Home Assistant 内部恢复所有者密码。
+  - 每个系统只有一个所有者。您无法添加新的所有者。
+- 如果您是管理员，请添加一个新用户作为管理员，并为该新用户设置一个您能记住的密码。
+  1. 然后注销，并使用这个新用户登录。
+  2. 通过这个新的管理员账户重置您的密码（然后[删除这个新账户](/docs/configuration/user-configuration/#deleting-a-user-or-person)）。
+     - 您的配置将保留，您无需重新进行新的入门引导流程。
 
-#### To reset an owner's password, via console
+#### 通过控制台重置所有者的密码
 
-Use this procedure only if the following conditions are met:
+仅在满足以下条件时才使用此步骤：
 
-- You can access the Home Assistant console **on the device itself** (not via the SSH terminal from the apps).
+- 您可以**在设备本身上**访问 Home Assistant 控制台（而不是通过应用程序的 SSH 终端）。
 
-1. If you are using a Home Assistant Yellow or Green, refer to their documentation.
-   - If you are using a Home Assistant Yellow, refer to the following procedure:
-     - [Resetting the owner password on Home Assistant Yellow](https://support.nabucasa.com/hc/articles/25455301907997)
-   - If you are using a Home Assistant Green, refer to the following procedure:
-     - [Resetting the owner password on Home Assistant Green](https://support.nabucasa.com/hc/articles/25142896227357)
-2. If you are not using a Yellow or Green: Connect to the console of the Home Assistant server:
-   - If you are using a virtual machine, connect to your virtual machine console.
-   - If you are using another board, connect a keyboard and monitor to your device and access the terminal. The procedure is likely very similar to the one described for the Home Assistant Green.
-3. Once you have opened the Home Assistant command line, enter the following command:
-   - **Command**: `auth reset --interactive`
-   - This will display a list of users. Select your user and enter a new password when prompted.
-   - Troubleshooting: If you see the message `zsh: command not found: auth`, you likely did not enter the command in the serial console connected to the device itself, but in the terminal within Home Assistant.
-4. You can now log in to Home Assistant using this new password.
+1. 如果您使用的是 Home Assistant Yellow 或 Green，请参阅它们的文档。
+   - 如果您使用的是 Home Assistant Yellow，请参阅以下步骤：
+     - [重置 Home Assistant Yellow 上的所有者密码](https://support.nabucasa.com/hc/articles/25455301907997)
+   - 如果您使用的是 Home Assistant Green，请参阅以下步骤：
+     - [重置 Home Assistant Green 上的所有者密码](https://support.nabucasa.com/hc/articles/25142896227357)
+2. 如果您使用的不是 Yellow 或 Green：连接到 Home Assistant 服务器的控制台：
+   - 如果您使用的是虚拟机，请连接到您的虚拟机控制台。
+   - 如果您使用的是其他开发板，请将键盘和显示器连接到您的设备并访问终端。操作步骤很可能与 Home Assistant Green 的方法非常相似。
+3. 打开 Home Assistant 命令行后，输入以下命令：
+   - **命令**：`auth reset --interactive`
+   - 这将显示一个用户列表。选择您的用户，并在提示时输入新密码。
+   - 故障排除：如果您看到消息 `zsh: command not found: auth`，您可能没有在连接到设备本身的串行控制台中输入命令，而是在 Home Assistant 内的终端中输入了命令。
+4. 您现在可以使用这个新密码登录 Home Assistant。
 
-#### To reset a user's password, via the container command line
+#### 通过容器命令行重置用户的密码
 
-If you are running {% term "Home Assistant Container" %}, you can change a password with the `hass` command in the container. The steps below refer to a container in Docker named `homeassistant`. Commands in the container can take a few moments to run.
+如果您运行的是 {% term "Home Assistant Container" %}，可以在容器中使用 `hass` 命令更改密码。以下步骤以 Docker 中名为 `homeassistant` 的容器为例。容器中的命令可能需要一些时间才能运行。
 
-1. To open the container command line, enter `docker exec -it homeassistant bash`.
-2. To change the password, enter `hass --script auth --config /config change_password USERNAME NEW_PASSWORD`.
-   - Replace `USERNAME` with the username that you log in with, and `NEW_PASSWORD` with the new password.
-   - If you don't know the username, enter `hass --script auth --config /config list` to list all users.
-   - Result: The message `Password changed` is shown. If the message `User not found` is shown, check the username.
-3. To leave the container command line, enter `exit`.
-4. To restart the container, enter `docker restart homeassistant`.
+1. 要打开容器命令行，请输入 `docker exec -it homeassistant bash`。
+2. 要更改密码，请输入 `hass --script auth --config /config change_password USERNAME NEW_PASSWORD`。
+   - 将 `USERNAME` 替换为您登录时使用的用户名，将 `NEW_PASSWORD` 替换为新密码。
+   - 如果您不知道用户名，请输入 `hass --script auth --config /config list` 来列出所有用户。
+   - 结果：将显示消息 `Password changed`。如果显示消息 `User not found`，请检查用户名。
+3. 要退出容器命令行，请输入 `exit`。
+4. 要重启容器，请输入 `docker restart homeassistant`。
 
-#### To reset a user's password, as an owner via the web interface
+#### 以所有者身份通过网页界面重置用户的密码
 
-Only the owner can change the passwords of other users.
+只有所有者才能更改其他用户的密码。
 
-1. Go to {% my people title="**Settings** > **People**" %}, and select the person whose password you want to change.
-2. Next to **Password**, select the pencil {% icon "mdi:pencil" %} icon.
-   - Only the owner sees this option.
-3. Under **New password** and **Confirm password**, enter the new password, and then select **Change**.
-   - Result: The message **The password has been changed successfully.** is shown.
-4. Select **OK**.
+1. 前往 {% my people title="**Settings** > **People**" %}，并选择您想要更改其密码的用户。
+2. 在 **Password** 旁边，选择铅笔 {% icon "mdi:pencil" %} 图标。
+   - 只有所有者才能看到此选项。
+3. 在 **New password** 和 **Confirm password** 下输入新密码，然后选择 **Change**。
+   - 结果：将显示消息 **The password has been changed successfully.**。
+4. 选择 **OK**。
 
-## Preparing the system to start a new onboarding process
+## 准备系统以开始新的入门引导流程
 
-If you lose the password associated with the owner account and the steps above do not work to reset the password, the only way to resolve this is to start a new onboarding process.
+如果您丢失了与所有者账户关联的密码，并且上述步骤无法重置密码，那么唯一的解决办法就是开始一个新的入门引导流程。
 
-- If you have an external backup with an administrator account of which you still know the login credentials, you can restore that backup.
-- If you do not have a backup, resetting the device will erase all data.
+- 如果您有一个包含管理员账户的外部备份，并且您仍然知道其登录凭据，则可以恢复该备份。
+- 如果您没有备份，重置设备将擦除所有数据。
 
-- If you have a Home Assistant Green, [reset the Green](https://support.nabucasa.com/hc/articles/25161225495837).
-- If you have a Home Assistant Yellow, [reset the Yellow](https://support.nabucasa.com/hc/articles/25463622043165).
+- 如果您有 Home Assistant Green，请[重置 Green](https://support.nabucasa.com/hc/articles/25161225495837)。
+- 如果您有 Home Assistant Yellow，请[重置 Yellow](https://support.nabucasa.com/hc/articles/25463622043165)。
 
-## Recovering data for Home Assistant
+## 为 Home Assistant 恢复数据
 
-Unless your SD card/data is corrupted, you can still get to your files or troubleshoot further.
-There are a few routes:
+除非您的 SD 卡/数据已损坏，否则您仍然可以访问您的文件或进行进一步的故障排除。有几种方法：
 
-- Connect a USB keyboard and HDMI monitor directly to the Raspberry Pi.
-- Remove the SD and access the files from another machine (preferably one running Linux).
+- 将 USB 键盘和 HDMI 显示器直接连接到 Raspberry Pi。
+- 取出 SD 卡并从另一台机器（最好是运行 Linux 的机器）访问文件。
 
-## Connect directly
+## 直接连接
 
-If you’re using a Raspberry Pi, you're likely going to have to pull the power in order to get your monitor recognized at boot. Pulling power has a risk of corrupting the SD, but you may not have another option. Most standard USB keyboards should be recognized easily.
+如果您使用的是 Raspberry Pi，您可能需要在启动时重新插拔电源才能让显示器被识别。断电有损坏 SD 卡的风险，但您可能没有其他选择。大多数标准 USB 键盘应该都能被轻松识别。
 
-Once you're connected, you'll see a running dmesg log. Hit the enter key to interrupt the log.
-Sign in as "root". There is no password.
+连接后，您将看到一个正在运行的 dmesg 日志。按回车键中断日志。
+以 "root" 身份登录。没有密码。
 
-You will then be at the Home Assistant CLI, where you can run the custom commands. These are the same as you would run using the SSH app but without using `ha` in front of it. For example:
+然后您将进入 Home Assistant CLI，可以在其中运行自定义命令。这些命令与您使用 SSH 应用程序时运行的命令相同，只是前面不加 `ha`。例如：
 
-- `core logs` for Home Assistant Core log
-- `supervisor logs` for supervisor logs
-- `host reboot` to reboot the host
-- `dns logs` for checking DNS
-- etc (typing `help` will show more)
+- `core logs` 查看 Home Assistant Core 日志
+- `supervisor logs` 查看 Supervisor 日志
+- `host reboot` 重启主机
+- `dns logs` 检查 DNS
+- 等等（输入 `help` 将显示更多）
 
-## Accessing files from the SD/HDD
+## 从 SD/HDD 访问文件
 
-### Remove the SD and access the files from another computer
+### 取出 SD 卡并从另一台计算机访问文件
 
-The files are on an EXT4 partition (`hassos-data`) and the path is `/mnt/data/supervisor`.
-These are easily accessed using another Linux machine with EXT support.
+文件位于 EXT4 分区（`hassos-data`）上，路径为 `/mnt/data/supervisor`。
+使用另一台支持 EXT 的 Linux 机器可以轻松访问这些文件。
 
-For Windows or macOS you will need third party software. Below are some options.
+对于 Windows 或 macOS，您需要第三方软件。以下是一些选项。
 
-- Windows: <https://www.diskinternals.com/linux-reader/> (read-only access to the SD)
-- macOS: <https://osxfuse.github.io/>
+- Windows：<https://www.diskinternals.com/linux-reader/>（对 SD 卡的只读访问）
+- macOS：<https://osxfuse.github.io/>

@@ -1,140 +1,140 @@
 ---
-title: "Viewing and downloading logs"
-description: "How to view and download the logs of Home Assistant, remove sensitive information from them, and find where logs are stored on each installation type."
+title: "查看和下载日志"
+description: "如何查看和下载 Home Assistant 的日志、从中移除敏感信息，以及查找各类安装方式下日志的存储位置。"
 related:
   - docs: /docs/configuration/troubleshooting/#debug-logs-and-diagnostics
-    title: Debug logs and diagnostics
+    title: 调试日志和诊断
   - docs: /integrations/logger/
-    title: Logger integration
+    title: Logger 集成
   - docs: /common-tasks/os/logs/
-    title: Logs on Home Assistant OS
+    title: Home Assistant OS 上的日志
 ---
 
-Home Assistant writes down what it does in logs. When something doesn't work as expected, the logs often show why. For example, a log can show that an integration can't reach a device, or that a line in your configuration isn't valid.
+Home Assistant 会将其执行的操作记录在日志中。当某些功能未按预期工作时，日志通常会显示原因。例如，日志可以显示某个集成无法连接到设备，或者你的配置中某一行无效。
 
-To find out more about a problem with one integration, you can also turn on debug logging for that integration. For the steps, refer to [Debug logs and diagnostics](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics).
+要进一步了解某个集成的问题，你还可以为该集成开启调试日志。具体步骤请参阅[调试日志和诊断](/docs/configuration/troubleshooting/#debug-logs-and-diagnostics)。
 
-On {% term "Home Assistant Operating System" %}, you can also view the logs of the Supervisor, the host, and your apps, and the logs of earlier startups. For the steps, refer to [Logs on Home Assistant OS](/common-tasks/os/logs/).
+在 {% term "Home Assistant Operating System" %} 上，你还可以查看 Supervisor、主机和你的应用程序的日志，以及之前启动时的日志。具体步骤请参阅 [Home Assistant OS 上的日志](/common-tasks/os/logs/)。
 
-## Viewing the logs
+## 查看日志
 
-The **Logs** page shows the errors and warnings of Home Assistant. A message that repeats is shown once, with the number of times it occurred. The list starts again each time Home Assistant restarts. The raw logs show all messages, including older ones.
+**日志**页面显示 Home Assistant 的错误和警告。重复出现的消息只显示一次，并显示其出现的次数。每次 Home Assistant 重启时，列表都会重新开始。原始日志显示所有消息，包括较早的消息。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
+- 管理员权限。
 
-### To view the logs
+### 查看日志的步骤
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-   - Result: The page shows the errors and warnings of **Home Assistant Core**.
-2. To see the details of a message, select it.
-   - The details show, for example, which integration the message comes from, when it first occurred, and how often.
-3. To see the entire log, select **Menu** {% icon "mdi:dots-vertical" %} > **Show raw logs**.
-   - To go back to the errors and warnings, select **Menu** {% icon "mdi:dots-vertical" %} > **Show condensed logs**.
-4. To find a message, enter a word from the message in the **Search logs** field.
-5. To see only the messages of some integrations, select **Filters** and then the integrations from the list. The filter applies to both condensed logs (errors and warnings) and raw logs.
-   - Each integration in the list shows how many messages of each level it has in the condensed logs.
-6. To see only the messages of some levels, select **Filters**. Then, under **Level**, select **Critical**, **Error**, or **Warning**. You can select more than one level.
-   - Each level shows how many messages it has.
-   - The level filter only applies to the condensed logs. In the raw logs, the **Level** section is hidden.
+1. 前往 {% my logs title="**设置** > **系统** > **日志**" %}。
+   - 结果：页面显示 **Home Assistant Core** 的错误和警告。
+2. 要查看某条消息的详细信息，请选中它。
+   - 详细信息会显示，例如，该消息来自哪个集成、首次出现的时间以及出现的频率。
+3. 要查看完整日志，请选择**菜单** {% icon "mdi:dots-vertical" %} > **显示原始日志**。
+   - 要返回错误和警告视图，请选择**菜单** {% icon "mdi:dots-vertical" %} > **显示精简日志**。
+4. 要查找某条消息，请在**搜索日志**字段中输入消息中的一个词。
+5. 要仅查看某些集成的消息，请选择**筛选器**，然后从列表中选择相应的集成。该筛选器同时适用于精简日志（错误和警告）和原始日志。
+   - 列表中的每个集成都会显示其在精简日志中各等级消息的数量。
+6. 要仅查看某些等级的消息，请选择**筛选器**。然后，在**等级**下选择**严重**、**错误**或**警告**。你可以选择多个等级。
+   - 每个等级都会显示其消息数量。
+   - 等级筛选器仅适用于精简日志。在原始日志中，**等级**部分是隐藏的。
 
-When you open the **Logs** page again, it shows your last search and filters. It keeps them until you close the browser tab. It also remembers whether you used the raw or condensed logs. This only applies to the logs of **Home Assistant Core**.
+当你再次打开**日志**页面时，它会显示你上次的搜索和筛选器。这些设置会一直保留，直到你关闭浏览器标签页。它还会记住你使用的是原始日志还是精简日志。这仅适用于 **Home Assistant Core** 的日志。
 
-Your search, filters, and view are also in the page URL. To come back to the same view later, bookmark the page in your browser.
+你的搜索、筛选器和视图也会保存在页面 URL 中。要稍后返回相同的视图，请在浏览器中将该页面添加为书签。
 
-## Downloading the logs
+## 下载日志
 
-You can download a log to keep a copy of it, or to look at it in another program, such as a text editor.
+你可以下载日志以保留副本，或在其他程序（如文本编辑器）中查看它。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
+- 管理员权限。
 
-### To download the logs
+### 下载日志的步骤
 
-1. Go to {% my logs title="**Settings** > **System** > **Logs**" %}.
-2. Select the log that you want to download.
-   - On {% term "Home Assistant Operating System" %}, you can also select another part of the system or an earlier startup. For the steps, refer to [Logs on Home Assistant OS](/common-tasks/os/logs/).
-3. Select **Download logs** {% icon "mdi:download" %}.
-   - In the errors and warnings view of **Home Assistant Core**, the entire log is downloaded right away.
-   - In the raw logs, a dialog opens. Under **Lines**, select how many lines to download, and then select **Download**. The newest lines are downloaded.
-   - Result: Your browser saves the log as a file, for example, `home-assistant_<date and time>.log`, or `supervisor_<date and time>.log` for the Supervisor log.
+1. 前往 {% my logs title="**设置** > **系统** > **日志**" %}。
+2. 选择要下载的日志。
+   - 在 {% term "Home Assistant Operating System" %} 上，你还可以选择系统的其他部分或之前的启动记录。具体步骤请参阅 [Home Assistant OS 上的日志](/common-tasks/os/logs/)。
+3. 选择**下载日志** {% icon "mdi:download" %}。
+   - 在 **Home Assistant Core** 的错误和警告视图中，整个日志会立即下载。
+   - 在原始日志中，会打开一个对话框。在**行数**下选择要下载的行数，然后选择**下载**。将下载最新的行。
+   - 结果：你的浏览器会将日志保存为文件，例如 `home-assistant_<date and time>.log`，Supervisor 日志则为 `supervisor_<date and time>.log`。
 
-## Sensitive information in logs
+## 日志中的敏感信息
 
-Logs can contain sensitive information. This includes personal data that can identify you directly or indirectly, such as user names, the names of your devices, the name of your Wi-Fi network, IP addresses, or your location.
+日志可能包含敏感信息。这包括可以直接或间接识别你身份的个人数据，例如用户名、设备名称、Wi-Fi 网络名称、IP 地址或你的位置。
 
-Much of this information comes from your own configuration, for example, the address of a server that you set up, the name that you gave a device, or the web address of a service that an integration connects to. Home Assistant can't tell whether such a value is sensitive to you, and hiding it would also make the log useless for finding out what went wrong. Credentials are different: passwords, API keys, and tokens are always sensitive. The developer guidelines ask integrations to keep them out of the log, and reviewers check for this. This is a guideline, not a guarantee. In particular, debug logging often records the raw data that an integration exchanges with a device or service, and that data can include credentials, locations, or other sensitive details. Custom integrations are not reviewed by the Home Assistant project and may log anything.
+这些信息中的大部分来自你自己的配置，例如，你设置的服务器地址、你为设备起的名称，或者集成所连接服务的网址。Home Assistant 无法判断某个值对你来说是否敏感，而且隐藏它也会使日志失去排查问题的作用。凭据则不同：密码、API 密钥和令牌始终是敏感的。开发者指南要求集成避免将它们写入日志，审核人员也会对此进行检查。但这只是指南，并非保证。特别是，调试日志通常会记录集成与设备或服务交换的原始数据，而这些数据可能包含凭据、位置或其他敏感细节。自定义集成不会经过 Home Assistant 项目的审核，可能会记录任何内容。
 
-The following list shows examples of what a log can contain. A log can also contain other sensitive information.
+以下列表展示了日志可能包含的内容示例。日志还可能包含其他敏感信息。
 
-- IP addresses and MAC addresses of devices on your network.
-  - An IP address identifies a device on a network, such as `192.168.1.23`. A MAC address is a unique ID of your specific device, such as `a4:c1:38:12:34:56`.
-  - For example, when a login fails, Home Assistant logs the IP address of the device that tried to log in.
-  - When a Bluetooth device can't be reached, the error message starts with its MAC address.
-- Host names, the names of devices on a network, such as `kitchen-speaker.local`.
-  - For example, when a login fails, Home Assistant also logs the host name of the device that tried to log in.
-- User names.
-  - For example, when an app checks a login with Home Assistant, the **Supervisor** log shows the user name.
-- The name of your Wi-Fi network.
-  - For example, the **Host** log shows it when the system connects to Wi-Fi.
-- Entity IDs, such as `light.living_room`, and the names of your network storage.
-- Locations, such as the coordinates `52.37, 4.90`.
-- Web addresses that you entered when you set up an integration, such as `https://api.example.com/data?key=abc123`.
-  - For example, when the [RESTful](/integrations/rest/) integration can't reach an address, it logs the address. If the address contains a key, like `abc123` in the example, the key is in the log as well.
+- 网络上设备的 IP 地址和 MAC 地址。
+  - IP 地址标识网络上的设备，例如 `192.168.1.23`。MAC 地址是你特定设备的唯一 ID，例如 `a4:c1:38:12:34:56`。
+  - 例如，当登录失败时，Home Assistant 会记录尝试登录的设备的 IP 地址。
+  - 当无法连接到蓝牙设备时，错误消息会以其 MAC 地址开头。
+- 主机名，即网络上设备的名称，例如 `kitchen-speaker.local`。
+  - 例如，当登录失败时，Home Assistant 还会记录尝试登录的设备的主机名。
+- 用户名。
+  - 例如，当应用程序向 Home Assistant 验证登录时，**Supervisor** 日志会显示用户名。
+- 你的 Wi-Fi 网络名称。
+  - 例如，当系统连接到 Wi-Fi 时，**主机**日志会显示它。
+- 实体（entity）ID，例如 `light.living_room`，以及你的网络存储的名称。
+- 位置，例如坐标 `52.37, 4.90`。
+- 你在设置集成时输入的网址，例如 `https://api.example.com/data?key=abc123`。
+  - 例如，当 [RESTful](/integrations/rest/) 集成无法访问某个地址时，它会记录该地址。如果地址中包含密钥，例如示例中的 `abc123`，该密钥也会出现在日志中。
 
-With debug logging, integrations can log the raw data that they exchange with devices and services, so expect all of the above and more. For example, [DHCP discovery](/integrations/dhcp/) logs the IP address, host name, and MAC address of devices on your network. The [Companion app](/integrations/mobile_app/) logs the data that your phone sends, including its location.
+使用调试日志时，集成可以记录它们与设备和服务交换的原始数据，因此请预期会出现上述所有内容以及更多。例如，[DHCP 发现](/integrations/dhcp/)会记录网络上设备的 IP 地址、主机名和 MAC 地址。[Companion app](/integrations/mobile_app/) 会记录你的手机发送的数据，包括其位置。
 
-Integrations use other software, such as libraries for a device or a service. This software can also write to the log, for example, in error messages.
+集成会使用其他软件，例如用于设备或服务的库。这些软件也可能写入日志，例如在错误消息中。
 
-## Removing sensitive information from a log
+## 从日志中移除敏感信息
 
-When you ask for help with a problem, someone may ask you for a log, for example, in a bug report. Anyone you share a log with can read it. Before you share a log, review it and remove anything that you consider sensitive. To learn what a log can contain, refer to [Sensitive information in logs](#sensitive-information-in-logs).
+当你针对某个问题寻求帮助时，可能会有人向你索要日志，例如在错误报告中。任何与你共享日志的人都可以阅读它。在共享日志之前，请检查并移除你认为敏感的任何内容。要了解日志可能包含的内容，请参阅[日志中的敏感信息](#sensitive-information-in-logs)。
 
-If the problem is with one integration, consider sharing its diagnostics instead. Diagnostics are meant for sharing, and integrations hide known sensitive values in them. For the steps, refer to [Downloading diagnostics](/docs/configuration/troubleshooting/#downloading-diagnostics).
+如果问题出在某个集成上，请考虑改为共享其诊断信息。诊断信息是专为共享而设计的，集成会在其中隐藏已知的敏感值。具体步骤请参阅[下载诊断信息](/docs/configuration/troubleshooting/#downloading-diagnostics)。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
+- 管理员权限。
 
-### To remove sensitive information from a log
+### 从日志中移除敏感信息的步骤
 
-1. Download the log soon after the problem happens. For the steps, refer to [Downloading the logs](#downloading-the-logs).
-   - The download contains the newest lines. Choose enough lines to include the problem.
-2. Open the downloaded file in a text editor.
-3. Remove the lines that have nothing to do with the problem.
-4. Search the remaining lines for sensitive information, such as the examples in [Sensitive information in logs](#sensitive-information-in-logs), and for anything that gives access to an account or a device, such as a password, a key, or a token.
-   - To find some of the examples, search for the following words. These words don't find all sensitive information, so also read the remaining lines yourself.
-     - `Login attempt`: Finds the IP address and host name of a device whose login failed.
-     - `login for`: Finds user names in the **Supervisor** log.
-     - `wireless network`: Finds the name of your Wi-Fi network in the **Host** log.
-     - `http`: Finds web addresses, including any key in them.
-     - `mac=`: Finds MAC addresses in the debug messages of DHCP discovery.
-     - `lat`, `gps`, and `coordinate`: Find locations.
-     - `key`, `token`, and `password`: Find values that can give access.
-   - Also search for values that you know, such as the name of your Wi-Fi network, your user name, or the names of your devices.
-   - To find your IP addresses, search for the first part of the IP address of Home Assistant. To find it, go to {% my network title="**Settings** > **System** > **Network**" %}.
-5. Replace each sensitive value with a placeholder, such as `REDACTED`.
-   - Use the same placeholder each time the same value appears, for example, `DEVICE_1` for one device. Then the log still shows which messages belong together.
-   - Use a different placeholder for each different value, for example, `DEVICE_1` and `DEVICE_2`.
-   - Keep the rest of each line, such as the time, the name of the integration, and the error message. These help others find the cause of the problem.
-6. Save the file, and share the edited copy.
+1. 在问题发生后尽快下载日志。具体步骤请参阅[下载日志](#downloading-the-logs)。
+   - 下载内容包含最新的行。请选择足够的行数以包含问题所在。
+2. 在文本编辑器中打开下载的文件。
+3. 移除与问题无关的行。
+4. 在剩余的行中搜索敏感信息，例如[日志中的敏感信息](#sensitive-information-in-logs)中的示例，以及任何可以访问账户或设备的内容，例如密码、密钥或令牌。
+   - 要找到部分示例，可以搜索以下词语。这些词语无法找到所有敏感信息，因此请务必自行阅读剩余的行。
+     - `Login attempt`：查找登录失败的设备的 IP 地址和主机名。
+     - `login for`：查找 **Supervisor** 日志中的用户名。
+     - `wireless network`：查找**主机**日志中的 Wi-Fi 网络名称。
+     - `http`：查找网址，包括其中的任何密钥。
+     - `mac=`：查找 DHCP 发现调试消息中的 MAC 地址。
+     - `lat`、`gps` 和 `coordinate`：查找位置。
+     - `key`、`token` 和 `password`：查找可以授予访问权限的值。
+   - 同时搜索你已知的值，例如你的 Wi-Fi 网络名称、你的用户名或你的设备名称。
+   - 要查找你的 IP 地址，请搜索 Home Assistant IP 地址的前半部分。要找到它，请前往 {% my network title="**设置** > **系统** > **网络**" %}。
+5. 将每个敏感值替换为占位符，例如 `REDACTED`。
+   - 每当相同的值出现时，使用相同的占位符，例如，为一台设备使用 `DEVICE_1`。这样日志仍然可以显示哪些消息是相关联的。
+   - 为每个不同的值使用不同的占位符，例如 `DEVICE_1` 和 `DEVICE_2`。
+   - 保留每行的其余部分，例如时间、集成名称和错误消息。这些内容有助于他人找到问题的原因。
+6. 保存文件，并共享编辑后的副本。
 
-If you shared anything that gives access, make sure it no longer works. Change the password, or delete the key or token, and then create a new one.
+如果你共享了任何可以授予访问权限的内容，请确保它不再有效。更改密码，或删除密钥或令牌，然后创建一个新的。
 
-## Where the logs are stored
+## 日志的存储位置
 
-Where Home Assistant stores its logs depends on your installation type.
+Home Assistant 存储日志的位置取决于你的安装类型。
 
-- {% term "Home Assistant Operating System" %}:
-  - All logs are stored in the system journal of the operating system. They are kept across startups, until the space for logs is full.
-  - Home Assistant doesn't write a `home-assistant.log` file in your configuration folder, unless you [turn that on](/common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file).
-  - For details, refer to [Logs on Home Assistant OS](/common-tasks/os/logs/#where-the-logs-are-stored).
-- {% term "Home Assistant Container" %}:
-  - The log is stored in `home-assistant.log` in your [configuration folder](/docs/configuration/).
-  - When Home Assistant starts, the log of the previous run is moved to `home-assistant.log.1`.
-  - The container runtime also keeps the log. For example, with Docker, use `docker logs homeassistant`, if your container is named `homeassistant`, as in the installation steps.
-  - If the `HA_DISABLE_LOG_FILE` environment variable is set, Home Assistant doesn't write `home-assistant.log`. Then you can't show the raw logs or download the log on the **Logs** page. For details, refer to the [Logger integration](/integrations/logger/).
+- {% term "Home Assistant Operating System" %}：
+  - 所有日志都存储在操作系统的系统日志（journal）中。它们会在多次启动之间保留，直到日志空间已满。
+  - Home Assistant 不会在你的配置文件夹中写入 `home-assistant.log` 文件，除非你[开启该功能](/common-tasks/os/logs/#writing-the-home-assistant-log-to-a-file)。
+  - 有关详细信息，请参阅 [Home Assistant OS 上的日志](/common-tasks/os/logs/#where-the-logs-are-stored)。
+- {% term "Home Assistant Container" %}：
+  - 日志存储在你的[配置文件夹](/docs/configuration/)中的 `home-assistant.log`。
+  - 当 Home Assistant 启动时，上一次运行的日志会被移动到 `home-assistant.log.1`。
+  - 容器运行时也会保留日志。例如，使用 Docker 时，如果你的容器按照安装步骤命名为 `homeassistant`，可以使用 `docker logs homeassistant`。
+  - 如果设置了 `HA_DISABLE_LOG_FILE` 环境变量，Home Assistant 不会写入 `home-assistant.log`。此时你将无法在**日志**页面上显示原始日志或下载日志。有关详细信息，请参阅 [Logger 集成](/integrations/logger/)。
 
-On both installation types, if Home Assistant crashes, details of the crash are written to `home-assistant.log.fault` in your configuration folder.
+在这两种安装类型上，如果 Home Assistant 崩溃，崩溃的详细信息会写入你配置文件夹中的 `home-assistant.log.fault`。

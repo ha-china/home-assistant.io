@@ -1,13 +1,13 @@
 ---
-title: "Automations in YAML"
-description: "Power-user reference for writing automations directly in YAML, including the full structure, additional options, and how to manage automations from configuration.yaml."
+title: "YAML 格式的自动化"
+description: "面向高级用户的参考文档，介绍如何直接用 YAML 编写自动化，包括完整结构、附加选项，以及如何从 configuration.yaml 管理自动化。"
 ---
 
-Automations are created in Home Assistant via the UI, but are stored in a {% term YAML %} format. If you want to edit the {% term YAML %} of an {% term automation %}, select the automation, select the menu button in the top right then on **Edit in YAML**.
+自动化通常通过 Home Assistant 的用户界面创建，但以 {% term YAML %} 格式存储。如果你想编辑某个{% term automation %}（自动化）的 {% term YAML %}，请选择该自动化，点击右上角的菜单按钮，然后选择 **Edit in YAML**（以 YAML 编辑）。
 
-The UI will write your automations to `automations.yaml`. This file is managed by the UI and should not be edited manually.
+用户界面会将你的自动化写入 `automations.yaml`。该文件由用户界面管理，不应手动编辑。
 
-It is also possible to write your automations directly inside {% term "`configuration.yaml`" %} or other {% term YAML %} files. You can do this by adding a labeled `automation` block to your `configuration.yaml`:
+你也可以直接在 {% term "`configuration.yaml`" %} 或其他 {% term YAML %} 文件中编写自动化。方法是在 `configuration.yaml` 中添加一个带标签的 `automation` 块：
 
 ```yaml
 # The configuration required for the UI to work
@@ -19,114 +19,114 @@ automation kitchen:
       - trigger: ...
 ```
 
-You can add as many labeled `automation` blocks as you want.
+你可以根据需要添加任意多个带标签的 `automation` 块。
 
-After you change automations in a YAML file, reload them. For the steps, refer to [Reloading automations](#reloading-automations).
+在 YAML 文件中更改自动化后，需要重新加载它们。具体步骤请参考[重新加载自动化](#reloading-automations)。
 
 {% configuration %}
 alias:
-  description: Name of the automation.
+  description: 自动化的名称。
   required: false
   type: string
 id:
   description: >
-    A unique ID for your automation. With an ID, you can change the name and entity ID in the UI, and the automation stores debug traces. The ID must be text. To use a number, put it in quotes, for example `id: "1700000000000"`.
+    自动化的唯一 ID。有了 ID，你就可以在用户界面中更改名称和实体（entity）ID，并且自动化会保存调试跟踪。ID 必须是文本。如果要使用数字，请将其放在引号中，例如 `id: "1700000000000"`。
   required: false
   type: string
 description:
-  description: A description of the automation.
+  description: 自动化的描述。
   required: false
   type: string
 initial_state:
-  description: Used to define the state of your automation at startup. When not set, the state will be restored from the last run. If there is no state to restore, the automation is turned on. See [Automation initial state](#automation-initial-state).
+  description: 用于定义自动化在启动时的状态。未设置时，状态将从上次运行中恢复。如果没有可恢复的状态，自动化将被开启。参见[自动化初始状态](#automation-initial-state)。
   required: false
   type: boolean
-  default: Restored from last run, otherwise `true`
+  default: 从上次运行恢复，否则为 `true`
 trace:
-  description: "Configuration values for the traces stored, currently only `stored_traces` can be configured."
+  description: "所存储跟踪的配置值，目前只能配置 `stored_traces`。"
   required: false
   default: {}
   type: map
   keys:
     stored_traces:
-      description: "The number of traces which will be stored. See [Number of debug traces stored](#number-of-debug-traces-stored)."
+      description: "将存储的跟踪数量。参见[存储的调试跟踪数量](#number-of-debug-traces-stored)。"
       type: integer
       default: 5
       required: false
 variables:
-  description: "Variables that will be available inside your templates, both in `conditions` and `actions`."
+  description: "将在模板中可用的变量，包括在 `conditions` 和 `actions` 中。"
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: "The value of the variable. Any YAML is valid. Templates can also be used to pass a value to the variable."
+      description: "变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。"
       type: any
 trigger_variables:
-  description: "Variables that you can use in the templates of all triggers, for example, in a [template trigger](/triggers/template/), in the `enabled` option of a trigger, in the `event_type` of an event trigger, in the `webhook_id` of a webhook trigger, or in the `topic` of an MQTT trigger. Home Assistant sets them when it sets up the triggers, for example, when it loads the automation or when you turn the automation on."
+  description: "可在所有触发器（trigger）的模板中使用的变量，例如在[模板触发器](/triggers/template/)中、在触发器的 `enabled` 选项中、在事件触发器的 `event_type` 中、在 webhook 触发器的 `webhook_id` 中，或在 MQTT 触发器的 `topic` 中。Home Assistant 在设置触发器时会设置这些变量，例如在加载自动化时或开启自动化时。"
   required: false
   default: {}
   type: map
   keys:
     PARAMETER_NAME:
-      description: "The value of the variable. Any YAML is valid. Only [limited templates](/docs/templating/limited-templates/) can be used."
+      description: "变量的值。任何 YAML 都是有效的。只能使用[受限模板](/docs/templating/limited-templates/)。"
       type: any
 mode:
-  description: "Controls what happens when the automation is invoked while it is still running from one or more previous invocations. See [Automation modes](/docs/automation/modes/)."
+  description: "控制当自动化仍在由一次或多次先前的调用运行时再次被调用会发生什么。参见[自动化模式](/docs/automation/modes/)。"
   required: false
   type: string
   default: single
 max:
-  description: "Controls maximum number of runs executing and/or queued up to run at a time. Only valid with modes `queued` and `parallel`. The minimum is 2."
+  description: "控制同时执行和/或排队等待运行的最大运行次数。仅对 `queued` 和 `parallel` 模式有效。最小值为 2。"
   required: false
   type: integer
   default: 10
 max_exceeded:
-  description: "When `max` is exceeded (which is effectively 1 for `single` mode) a log message will be emitted to indicate this has happened. This option controls the severity level of that log message. See [Log Levels](/integrations/logger/#log-levels) for a list of valid options. Or `silent` may be specified to suppress the message from being emitted."
+  description: "当超过 `max`（对于 `single` 模式实际上为 1）时，会发出一条日志消息以表明发生了这种情况。此选项控制该日志消息的严重级别。有效选项列表参见[日志级别](/integrations/logger/#log-levels)。也可以指定 `silent` 来抑制该消息的发出。"
   required: false
   type: string
   default: warning
 triggers:
-  description: "The trigger(s) which will start the automation. Multiple triggers can be added and the automation will start when any of these triggers trigger."
+  description: "将启动自动化的触发器。可以添加多个触发器，其中任何一个触发器触发时自动化都会启动。"
   required: true
   type: list
   keys:
     alias:
-      description: "A name for the trigger. It's shown in the automation editor and in the trace."
+      description: "触发器的名称。它显示在自动化编辑器和跟踪中。"
       type: string
       required: false
     id:
-      description: "An ID that can be used in the automation to determine which trigger caused the automation to start. The ID must be text. To use a number, put it in quotes."
+      description: "一个 ID，可在自动化中用于确定是哪个触发器导致自动化启动。ID 必须是文本。如果要使用数字，请将其放在引号中。"
       type: string
       required: false
     enabled:
-      description: "Set to `false` to disable the trigger. You can also use a [limited template](/docs/templating/limited-templates/). For details, refer to [Disabling a trigger](/docs/automation/trigger/#disabling-a-trigger)."
+      description: "设置为 `false` 可禁用该触发器。你也可以使用[受限模板](/docs/templating/limited-templates/)。详情请参考[禁用触发器](/docs/automation/trigger/#disabling-a-trigger)。"
       type: [boolean, template]
       required: false
       default: true
     variables:
-      description: "Variables that will be available in the conditions and action sequence."
+      description: "将在条件和动作（action）序列中可用的变量。"
       required: false
       default: {}
       type: map
       keys:
         PARAMETER_NAME:
-          description: "The value of the variable. Any YAML is valid. Templates can also be used to pass a value to the variable."
+          description: "变量的值。任何 YAML 都是有效的。也可以使用模板为变量传递值。"
           type: any
 conditions:
-  description: Conditions that have to be `true` for the automation to run its actions. When a trigger starts the automation, Home Assistant checks the conditions. If they are not met, the automation stops. By default, all conditions listed have to be `true`. To change this, use the [And](/conditions/and/), [Or](/conditions/or/), and [Not](/conditions/not/) conditions.
+  description: 自动化运行动作前必须为 `true` 的条件（condition）。当触发器启动自动化时，Home Assistant 会检查这些条件。如果不满足，自动化将停止。默认情况下，列出的所有条件都必须为 `true`。要改变这一点，请使用 [And](/conditions/and/)、[Or](/conditions/or/) 和 [Not](/conditions/not/) 条件。
   required: false
   type: list
 actions:
-  description: "The sequence of actions to be performed in the automation."
+  description: "自动化中要执行的动作序列。"
   required: true
   type: list
 {% endconfiguration %}
 
 
-## YAML example
+## YAML 示例
 
-Example of a {% term YAML %} based automation that you can add to {% term "`configuration.yaml`" %}.
+一个基于 {% term YAML %} 的自动化示例，你可以将其添加到 {% term "`configuration.yaml`" %} 中。
 
 
 ```yaml
@@ -205,30 +205,30 @@ automation my_lights:
           message: "Cube has triggered this event: {{ trigger.event }}"
 ```
 
-## Older YAML syntax
+## 旧版 YAML 语法
 
-Older examples, such as in forum posts, guides, or blueprints, can use keys that have been renamed since. Home Assistant still accepts the old keys, so these examples keep working. When you save an automation in the editor, Home Assistant changes the keys to the current names.
+较旧的示例（例如论坛帖子、指南或蓝图中的示例）可能使用已被重命名的键。Home Assistant 仍然接受旧键，因此这些示例可以继续使用。当你在编辑器中保存自动化时，Home Assistant 会将键更改为当前名称。
 
-The renamed keys are:
+被重命名的键包括：
 
-- `service:` in an action is now `action:`.
-  - Renamed in Home Assistant 2024.8.
-- `platform:` in a trigger is now `trigger:`.
-  - Renamed in Home Assistant 2024.10.
-- The top-level `trigger:`, `condition:`, and `action:` keys of an automation are now `triggers:`, `conditions:`, and `actions:`.
-  - Renamed in Home Assistant 2024.10.
+- 动作中的 `service:` 现在是 `action:`。
+  - 在 Home Assistant 2024.8 中重命名。
+- 触发器中的 `platform:` 现在是 `trigger:`。
+  - 在 Home Assistant 2024.10 中重命名。
+- 自动化的顶层 `trigger:`、`condition:` 和 `action:` 键现在是 `triggers:`、`conditions:` 和 `actions:`。
+  - 在 Home Assistant 2024.10 中重命名。
 
-At the automation level, `triggers:`, `conditions:`, and `actions:` are plural. The key that identifies a trigger or condition within those lists stays singular (`trigger:` or `condition:`), and an action call uses singular `action:`.
+在自动化级别，`triggers:`、`conditions:` 和 `actions:` 使用复数形式。而在这些列表中标识触发器或条件的键保持单数形式（`trigger:` 或 `condition:`），动作调用使用单数形式的 `action:`。
 
-Use either the old key or the new key, not both in the same place. For example, an automation can't have both `trigger:` and `triggers:`. Before you copy part of an older example into your automation, change its keys to the current names.
+要么使用旧键，要么使用新键，不要在同一位置同时使用两者。例如，一个自动化不能同时拥有 `trigger:` 和 `triggers:`。在将旧示例的一部分复制到你的自动化之前，请将其键更改为当前名称。
 
-## Additional options
+## 附加选项
 
-Some options are only available when writing automations directly in {% term YAML %} and cannot be configured through the user interface.
+某些选项只有在直接用 {% term YAML %} 编写自动化时才可用，无法通过用户界面配置。
 
-### Automation initial state
+### 自动化初始状态
 
-At startup, automations by default restore their last state of when Home Assistant ran. This can be controlled with the `initial_state` option. Set it to `false` or `true` to force initial state to be off or on.
+启动时，自动化默认会恢复 Home Assistant 上次运行时的状态。这可以通过 `initial_state` 选项控制。将其设置为 `false` 或 `true` 可强制初始状态为关闭或开启。
 
 ```yaml
 automation:
@@ -238,9 +238,9 @@ automation:
       - trigger: ...
 ```
 
-### Number of debug traces stored
+### 存储的调试跟踪数量
 
-When using {% term YAML %} you can configure the number of debugging traces stored for an automation. This is controlled with the `stored_traces` option under `trace`. Set `stored_traces` to the number of traces you wish to store for the particular automation. If not specified the default value of 5 will be used.
+使用 {% term YAML %} 时，你可以配置为自动化存储的调试跟踪数量。这通过 `trace` 下的 `stored_traces` 选项控制。将 `stored_traces` 设置为你希望为该特定自动化存储的跟踪数量。如果未指定，将使用默认值 5。
 
 ```yaml
 automation:
@@ -251,9 +251,9 @@ automation:
       - trigger: ...
 ```
 
-## Migrating your YAML automations to `automations.yaml`
+## 将 YAML 自动化迁移到 `automations.yaml`
 
-If you want to migrate your manual automations to use the editor, you'll have to copy them to `automations.yaml`. Make sure that `automations.yaml` remains a list! For each automation that you copy over, you'll have to add an `id`. This can be any string as long as it's unique.
+如果你想将手动编写的自动化迁移到编辑器中管理，则需要将它们复制到 `automations.yaml`。请确保 `automations.yaml` 保持为列表！对于复制的每个自动化，你都必须添加一个 `id`。它可以是任何字符串，只要唯一即可。
 
 
 ```yaml
@@ -278,35 +278,35 @@ If you want to migrate your manual automations to use the editor, you'll have to
 
 <a id="deleting-automations"></a>
 
-## Removing an automation from a YAML file
+## 从 YAML 文件中移除自动化
 
-To delete an automation that you manage in the UI, use the automation editor. For the steps, refer to [Duplicating, turning off, or deleting an automation](/docs/automation/editor/#duplicating-turning-off-or-deleting-an-automation).
+要删除你在用户界面中管理的自动化，请使用自动化编辑器。具体步骤请参考[复制、关闭或删除自动化](/docs/automation/editor/#duplicating-turning-off-or-deleting-an-automation)。
 
-Before you remove an automation, check whether another automation, a script, or a dashboard uses it.
+在移除自动化之前，请检查是否有其他自动化、脚本或仪表盘在使用它。
 
-To remove an automation that you wrote in {% term YAML %}:
+要移除你用 {% term YAML %} 编写的自动化：
 
-1. Open the YAML file that contains the automation, such as `configuration.yaml`. For how to set up file access and an editor, refer to [Editing `configuration.yaml`](/docs/configuration/#editing-configurationyaml).
-   - If the automation is in `automations.yaml` and has an `id`, delete it in the automation editor instead.
-2. Delete the entire automation. It starts with a line that begins with `-`, such as `- id:`, `- alias:`, or `- triggers:`. It ends before the next line that begins with `-` at the same indentation.
-   - If you split your automations into one file per automation with [`!include_dir_list`](/docs/configuration/splitting_configuration/#example-include_dir_list), the file contains only this automation, without a `-` at the start. Delete the entire file instead.
-3. [Check the configuration](/docs/configuration/#validating-the-configuration), and then [reload your automations](#reloading-automations).
-   - Result: The automation is removed. If it had an `id`, its entity stays until you delete it.
-4. If the automation had an `id`, delete its entity:
-   1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %}.
-   2. Select **Enter selection mode**, and then select the automation.
-   3. Select the three dots {% icon "mdi:dots-vertical" %} menu, and then select **Delete selected**. Confirm the deletion.
+1. 打开包含该自动化的 YAML 文件，例如 `configuration.yaml`。关于如何设置文件访问权限和编辑器，请参考[编辑 `configuration.yaml`](/docs/configuration/#editing-configurationyaml)。
+   - 如果该自动化位于 `automations.yaml` 中并且有 `id`，请改为在自动化编辑器中删除它。
+2. 删除整个自动化。它以一行以 `-` 开头的内容开始，例如 `- id:`、`- alias:` 或 `- triggers:`。它在下一个以相同缩进的 `-` 开头的行之前结束。
+   - 如果你使用 [`!include_dir_list`](/docs/configuration/splitting_configuration/#example-include_dir_list) 将自动化拆分为每个自动化一个文件，则该文件只包含此自动化，且开头没有 `-`。此时应删除整个文件。
+3. [检查配置](/docs/configuration/#validating-the-configuration)，然后[重新加载你的自动化](#reloading-automations)。
+   - 结果：该自动化被移除。如果它有 `id`，其实体将保留，直到你删除它。
+4. 如果该自动化有 `id`，请删除其实体：
+   1. 前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}。
+   2. 选择 **Enter selection mode**（进入选择模式），然后选择该自动化。
+   3. 选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Delete selected**（删除所选）。确认删除。
 
-## Reloading automations
+## 重新加载自动化
 
-After you change automations in a YAML file, reload them to apply the changes. Reloading only affects the automations that you changed:
+在 YAML 文件中更改自动化后，请重新加载它们以应用更改。重新加载只影响你更改过的自动化：
 
-- If one of them is running, the run stops.
-- If one of them has a **For at least** duration in progress, the duration is lost.
+- 如果其中某个自动化正在运行，该运行将停止。
+- 如果其中某个自动化的 **For at least**（至少持续）时长正在进行中，该时长将丢失。
 
-For details, refer to [When a run stops before it finishes](/docs/automation/modes/#when-a-run-stops-before-it-finishes).
+详情请参考[当运行在完成前停止时](/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
 
-1. Go to {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}.
-2. Under **YAML configuration reloading**, select **Automations**.
+1. 前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %}。
+2. 在 **YAML configuration reloading**（YAML 配置重新加载）下，选择 **Automations**（自动化）。
 
-To reload automations from an automation or a script, use the [Reload automations](/actions/automation.reload/) action.
+要从自动化或脚本中重新加载自动化，请使用[重新加载自动化](/actions/automation.reload/)动作。

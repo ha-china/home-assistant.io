@@ -1,30 +1,27 @@
 ---
 title: "Network Manager"
-description: "More information on why the Network Manager marks the installation as unsupported."
+description: "关于 Network Manager 为何将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题
 
-The Supervisor utilizes the Network Manager on the host to offer network information
-to add-ons and to give you the option to manage the network interfaces using the UI
-or via the command-line.
+Supervisor 利用主机上的 Network Manager 向附加组件提供网络信息，并让您可以选择通过 UI 或命令行管理网络接口。
 
-This requires NetworkManager to be installed, active
-and in control of at least one network interface on the host.
+这要求 NetworkManager 已安装、处于活动状态，并且控制着主机上至少一个网络接口。
 
-The current minimum supported version of NetworkManager is: 1.14.6.
+当前支持的 NetworkManager 最低版本为：1.14.6。
 
-## The solution
+## 解决方法
 
-If you have not already, install or update Network Manager on the host.
+如果您尚未安装，请在主机上安装或更新 Network Manager。
 
-When it is installed, you need to make sure it manages at least one interface
-[see the documentation for the network manager](https://wiki.debian.org/NetworkManager).
+安装后，您需要确保它管理着至少一个接口
+[请参阅 network manager 的文档](https://wiki.debian.org/NetworkManager)。
 
-Here are some example files that can be used to make the Network Manager control all
-physical interfaces.
+以下是一些示例文件，可用于让 Network Manager 控制所有
+物理接口。
 
-`/etc/NetworkManager/NetworkManager.conf`:
+`/etc/NetworkManager/NetworkManager.conf`：
 
 ```txt
 [main]
@@ -40,7 +37,7 @@ unmanaged-devices=type:bridge;type:tun;driver:veth
 backend=journal
 ```
 
-`/etc/NetworkManager/system-connections/default`:
+`/etc/NetworkManager/system-connections/default`：
 
 ```txt
 [connection]
@@ -58,7 +55,7 @@ addr-gen-mode=stable-privacy
 method=auto
 ```
 
-`/etc/network/interfaces`:
+`/etc/network/interfaces`：
 
 ```txt
 source /etc/network/interfaces.d/*
@@ -67,12 +64,9 @@ auto lo
 iface lo inet loopback
 ```
 
-You can also just re-run our
-[convenience installation script](https://github.com/home-assistant/supervised-installer).
+您也可以直接重新运行我们的
+[便捷安装脚本](https://github.com/home-assistant/supervised-installer)。
 
-If you haven't done anything manually with the network on the host, you should just
-re-run the convenience installation script.
+如果您没有在主机上手动对网络进行过任何操作，那么只需重新运行便捷安装脚本即可。
 
-When you have changed your network configuration manually or with the script,
-you should restart the host so the change will be populated to all services that
-needs it.
+在您手动或通过脚本更改了网络配置之后，应重启主机，以便将更改传播到所有需要它的服务。

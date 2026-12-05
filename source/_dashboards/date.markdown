@@ -1,111 +1,111 @@
 ---
 type: card
-title: "Date card"
-sidebar_label: Date
-description: "The date card shows the current date in a variety of formats and sizes."
+title: "日期卡片"
+sidebar_label: 日期
+description: "日期卡片以多种格式和尺寸显示当前日期。"
 related:
   - docs: /docs/configuration/basic/
-    title: Set your time zone
+    title: 设置您的时区
 ---
 
-The date card shows the current date in a variety of formats, sizes, and time zones. It pairs well with the [Clock card](/dashboards/clock/) on dashboards used as a daily overview or wall-mounted display.
+日期卡片以多种格式、尺寸和时区显示当前日期。它与用作每日概览或壁挂式显示屏的仪表盘上的[时钟卡片](/dashboards/clock/)搭配使用效果很好。
 
 <p class='img'>
-<img src='/images/dashboards/date_card_large.png' alt='Screenshot of the date card'>
-Screenshot of the date card
+<img src='/images/dashboards/date_card_large.png' alt='日期卡片截图'>
+日期卡片截图
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## Card settings
+## 卡片设置
 
 {% configuration %}
 title:
-  description: Adds a title to the top of the card.
+  description: 在卡片顶部添加标题。
   type: string
   required: false
 date_size:
-  description: Adjusts the size of the text, allowing a wider range of use with different types of dashboards. Defaults to small.
+  description: 调整文本大小，使其适用于更多不同类型的仪表盘。默认为 small。
   type: list
   required: false
   default: small
   keys:
     small:
-      description: Small date size.
+      description: 小号日期。
     medium:
-      description: Medium date size.
+      description: 中号日期。
     large:
-      description: Large date size.
+      description: 大号日期。
 date_format:
-  description: "Sets how the date is shown, either as a preset or as a list of date parts. If left empty, the card shows the weekday, day, and month, for example Monday 10 August. See [Formatting the date](#formatting-the-date) for the available presets and parts."
+  description: "设置日期的显示方式，可以是预设格式，也可以是日期部分的列表。如果留空，卡片将显示星期、日和月，例如 Monday 10 August。可用预设和部分请参见[日期格式化](#formatting-the-date)。"
   type: [string, list]
   required: false
 no_background:
-  description: Removes the background of the date card.
+  description: 移除日期卡片的背景。
   type: boolean
   required: false
   default: false
 time_zone:
-  description: Changes the time zone used for the date on a per-card level. Defaults to the user profile setting.
+  description: 在单个卡片级别更改日期使用的时区。默认使用用户配置文件中的设置。
   type: string
   required: false
 {% endconfiguration %}
 
-### Formatting the date
+### 日期格式化
 
-Use `date_format` to choose how the date is shown. Set it to one of the following presets, which follow your language's date format:
+使用 `date_format` 选择日期的显示方式。将其设置为以下预设之一，这些预设遵循您语言的日期格式：
 
-- `short`: A short numeric date, for example 8/10/26.
-- `medium`: A date with the abbreviated month name, for example Aug 10, 2026.
-- `long`: A date with the full month name, for example August 10, 2026.
-- `full`: A date with the weekday and full month name, for example Monday, August 10, 2026.
-- `iso`: An [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date, always year-month-day, for example 2026-08-10.
+- `short`：简短的数字日期，例如 8/10/26。
+- `medium`：带有缩写月份名称的日期，例如 Aug 10, 2026。
+- `long`：带有完整月份名称的日期，例如 August 10, 2026。
+- `full`：带有星期和完整月份名称的日期，例如 Monday, August 10, 2026。
+- `iso`：[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) 日期，始终为年-月-日，例如 2026-08-10。
 
-The examples above are in English (United States). Other languages order and punctuate the presets in their own way, except `iso`, which is always the same.
+以上示例为英语（美国）格式。其他语言会以自己的方式排列和标注这些预设的标点，但 `iso` 除外，它始终相同。
 
-For a custom format, set `date_format` to a list of the parts you want to show, in the order you want them. Choose from the following parts:
+要使用自定义格式，请将 `date_format` 设置为您想要显示的部分的列表，按您想要的顺序排列。可从以下部分中选择：
 
-- Weekday:
-  - `weekday-short`: Short weekday name, for example Mon.
-  - `weekday-long`: Full weekday name, for example Monday.
-- Day:
-  - `day-numeric`: Day of the month, for example 5.
-  - `day-2-digit`: Day of the month with a leading zero, for example 05.
-- Month:
-  - `month-short`: Short month name, for example Aug.
-  - `month-long`: Full month name, for example August.
-  - `month-numeric`: Month number, for example 8.
-  - `month-2-digit`: Month number with a leading zero, for example 08.
-- Year:
-  - `year-2-digit`: Last two digits of the year, for example 26.
-  - `year-numeric`: Full year, for example 2026.
-- Separator:
-  - `separator-dash`: Adds a dash (`-`) between parts.
-  - `separator-slash`: Adds a slash (`/`) between parts.
-  - `separator-dot`: Adds a dot (`.`) between parts.
-  - `separator-comma`: Adds a comma and a space (`, `) between parts.
-  - `separator-new-line`: Starts a new line.
+- 星期：
+  - `weekday-short`：简短的星期名称，例如 Mon。
+  - `weekday-long`：完整的星期名称，例如 Monday。
+- 日：
+  - `day-numeric`：月份中的日期，例如 5。
+  - `day-2-digit`：带前导零的月份中的日期，例如 05。
+- 月：
+  - `month-short`：缩写的月份名称，例如 Aug。
+  - `month-long`：完整的月份名称，例如 August。
+  - `month-numeric`：月份数字，例如 8。
+  - `month-2-digit`：带前导零的月份数字，例如 08。
+- 年：
+  - `year-2-digit`：年份的后两位数字，例如 26。
+  - `year-numeric`：完整年份，例如 2026。
+- 分隔符：
+  - `separator-dash`：在部分之间添加短横线（`-`）。
+  - `separator-slash`：在部分之间添加斜杠（`/`）。
+  - `separator-dot`：在部分之间添加点（`.`）。
+  - `separator-comma`：在部分之间添加逗号和空格（`, `）。
+  - `separator-new-line`：开始新的一行。
 
-The parts are shown in the order you add them. A space is automatically added between two parts that aren't separators, so you only need to add a separator when you want different punctuation, such as a slash-separated date.
+各部分按您添加的顺序显示。两个非分隔符的部分之间会自动添加空格，因此只有当您想要不同的标点符号（例如以斜杠分隔的日期）时，才需要添加分隔符。
 
-In the card editor, choose **Custom** to build your own format. If a preset was selected, the custom format starts from that preset's parts.
+在卡片编辑器中，选择 **Custom** 来构建您自己的格式。如果之前选择了某个预设，自定义格式将从该预设的部分开始。
 
-### Examples
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: date
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_default.png' alt='Screenshot of the basic date card'>
-Screenshot of the basic date card
+<img src='/images/dashboards/date_card_default.png' alt='基本日期卡片截图'>
+基本日期卡片截图
 </p>
 
-A larger date card with a title, for a tablet or wall-mounted dashboard:
+带标题的较大日期卡片，适用于平板电脑或壁挂式仪表盘：
 
 ```yaml
 type: date
@@ -114,18 +114,18 @@ date_size: large
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_large.png' alt='Screenshot of a large date card with a title'>
-Screenshot of a large date card with a title
+<img src='/images/dashboards/date_card_large.png' alt='带标题的大号日期卡片截图'>
+带标题的大号日期卡片截图
 </p>
 
-A date card using the full date preset:
+使用完整日期预设的日期卡片：
 
 ```yaml
 type: date
 date_format: full
 ```
 
-A date card formatted as day/month/year:
+格式化为日/月/年的日期卡片：
 
 ```yaml
 type: date
@@ -138,11 +138,11 @@ date_format:
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_format_dmy.png' alt='Screenshot of a date card showing a day/month/year formatted date'>
-Screenshot of a date card showing a day/month/year formatted date
+<img src='/images/dashboards/date_card_format_dmy.png' alt='显示日/月/年格式日期的日期卡片截图'>
+显示日/月/年格式日期的日期卡片截图
 </p>
 
-A date card without a background, showing a different time zone:
+无背景、显示不同时区的日期卡片：
 
 ```yaml
 type: date
@@ -152,6 +152,6 @@ no_background: true
 ```
 
 <p class='img'>
-<img src='/images/dashboards/date_card_tokyo.png' alt='Screenshot of a date card without a background, showing the date in Tokyo'>
-Screenshot of a date card without a background, showing the date in Tokyo
+<img src='/images/dashboards/date_card_tokyo.png' alt='无背景、显示东京日期的日期卡片截图'>
+无背景、显示东京日期的日期卡片截图
 </p>

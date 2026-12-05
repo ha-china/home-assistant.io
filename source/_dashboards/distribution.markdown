@@ -1,33 +1,33 @@
 ---
 type: card
-title: "Distribution card"
-sidebar_label: Distribution
-description: "The distribution card displays the values of multiple entities as a segmented bar."
+title: "分布卡片"
+sidebar_label: 分布
+description: "分布卡片将多个实体的值显示为分段条。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The distribution card displays the values of multiple entities as a segmented bar. Each entity is shown as a colored segment and listed in a legend below the bar.
+分布卡片将多个实体（entity）的值显示为分段条。每个实体显示为一个彩色分段，并在条形图下方的图例中列出。
 
-Use this card to compare the current values of related entities, for example power sensors from different sources or loads.
+使用此卡片可以比较相关实体的当前值，例如来自不同电源或负载的功率传感器。
 
 <p class='img'>
-<img src='/images/blog/2026-02/distribution-card.png' alt='Screenshot of the distribution card'>
-Screenshot of the distribution card.
+<img src='/images/blog/2026-02/distribution-card.png' alt='分布卡片的截图'>
+分布卡片的截图。
 </p>
 
-Selecting a segment in the bar opens the {% term "more info dialog" %} for that entity. You can also select legend items to hide or show individual segments.
+在条形图中选择一个分段会打开该实体的{% term "more info dialog" %}。您也可以选择图例项来隐藏或显示各个分段。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -36,41 +36,41 @@ type:
   type: string
 entities:
   required: true
-  description: "A list of entity IDs or `entity` objects, see below."
+  description: "实体 ID 或 `entity` 对象的列表，见下文。"
   type: list
 title:
   required: false
-  description: The card title.
+  description: 卡片标题。
   type: string
 expand_legend:
   required: false
-  description: Show all legend items when the card loads. By default, a long legend is collapsed and you select **More** to see the remaining items.
+  description: 卡片加载时显示所有图例项。默认情况下，较长的图例会折叠，您可以选择**更多**来查看其余项目。
   type: boolean
   default: false
 {% endconfiguration %}
 
-### Options for entities
+### 实体的选项
 
-If you define entities as objects instead of strings, you can add more customization and configuration:
+如果您将实体定义为对象而不是字符串，则可以添加更多自定义和配置：
 
 {% configuration %}
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 color:
   required: false
-  description: Overrides the color of the entity segment and legend marker.
+  description: 覆盖实体分段和图例标记的颜色。
   type: string
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: distribution
@@ -80,7 +80,7 @@ entities:
   - sensor.home_battery_power
 ```
 
-With custom names and colors:
+使用自定义名称和颜色：
 
 ```yaml
 type: distribution

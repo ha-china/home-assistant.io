@@ -1,192 +1,192 @@
 ---
 type: view
-title: Sections
-sidebar_label: Sections (default)
-description: "Lets you organize your cards in sections on a grid."
-description: "The panel view shows a single card in the full width of the screen."
+title: 分区视图
+sidebar_label: 分区视图（默认）
+description: "让您可以在网格上以分区的方式组织卡片。"
+description: "面板视图在整个屏幕宽度上显示单个卡片。"
 related:
   - docs: /dashboards/masonry/
-    title: Masonry view
+    title: 瀑布流视图
   - docs: /dashboards/sidebar/
-    title: Sidebar view
+    title: 侧边栏视图
   - docs: /dashboards/panel/
-    title: Panel view
+    title: 面板视图
   - docs: /blog/2024/03/04/dashboard-chapter-1/
-    title: Dashboard chapter 1 blog post
+    title: 仪表盘第一章博客文章
   - docs: /dashboards/cards/#adding-cards-to-your-dashboard
-    title: Adding cards to a view
+    title: 向视图添加卡片
   - docs: /dashboards/views/#adding-a-view-to-a-dashboard
-    title: Adding a new view
+    title: 添加新视图
 ---
 
-The sections view lets you organize your cards in sections on a grid.
-You can group cards without using horizontal or vertical stack cards.
+分区视图（sections view）让您可以在网格上以分区的方式组织卡片。
+您无需使用水平或垂直堆叠卡片即可对卡片进行分组。
 
 <p class='img'>
     <img src="/images/dashboards/section_view.png" alt="A fully populated dashboard in Sections view layout"/>
-    A fully populated dashboard in Sections view layout
+    分区视图布局下内容完整的仪表盘
 </p>
 
-## Creating a sections view
+## 创建分区视图
 
-1. If you have multiple dashboards, in the left sidebar, select the dashboard to which you want to add the sections view.
-2. Follow the steps on [adding a new view](/dashboards/views/#adding-a-view-to-a-dashboard).
-   - Under **View type**, select **Sections**.
-3. Under **Max sections side by side**, select how many sections can be placed next to each other.
-   - Smaller screens fit fewer sections side by side, and phones stack them one under the other.
-4. Under **Dense section placement**, select if you want to allow the cards to be arranged automatically in order to fill gaps between cards.
-   - This will remove some gaps, but it also means you have less control over the order of the cards.
-   - Note that this only applies to horizontal gaps if you made some sections wider.
-5. When you are done, select **Save**.
-   - You are now presented with a new, empty view.
-   - If you chose a background image, the page is filled with that image.
-6. Once you have created a sections view, you can start curating it:
-   - [Add sections and cards](#adding-sections-and-cards-to-a-sections-view).
-   - [Rearrange](#rearranging-sections-and-cards) and [show or hide sections conditionally](#show-or-hide-section-conditionally).
-   - [Add a dashboard header with a title and badges](#editing-the-header).
+1. 如果您有多个仪表盘，请在左侧边栏中选择要添加分区视图的仪表盘。
+2. 按照[添加新视图](/dashboards/views/#adding-a-view-to-a-dashboard)中的步骤操作。
+   - 在**视图类型**下，选择**分区**。
+3. 在**并排最大分区数**下，选择可以并排放置的分区数量。
+   - 较小的屏幕能并排容纳的分区更少，手机上则会将它们上下堆叠。
+4. 在**紧凑分区布局**下，选择是否允许卡片自动排列以填补卡片之间的空隙。
+   - 这会消除一些空隙，但也意味着您对卡片顺序的控制会减少。
+   - 请注意，如果您将某些分区加宽了，此选项仅适用于水平方向的空隙。
+5. 完成后，选择**保存**。
+   - 此时您将看到一个全新的空视图。
+   - 如果您选择了背景图片，页面将填充该图片。
+6. 创建分区视图后，您可以开始对其进行整理：
+   - [添加分区和卡片](#adding-sections-and-cards-to-a-sections-view)。
+   - [重新排列](#rearranging-sections-and-cards)以及[按条件显示或隐藏分区](#show-or-hide-section-conditionally)。
+   - [添加带有标题和徽章的仪表盘页眉](#editing-the-header)。
 
-## Editing the header
+## 编辑页眉
 
 <p class='img'>
   <img src="/images/dashboards/sections_view_header_edit.png" alt="Editing the header"/>
-  Editing the header
+  编辑页眉
 </p>
 
-1. To add a title, select the **Add title** button. The title supports [Markdown](https://commonmark.org/help/) and [templating](/docs/templating/).
-2. To add badges, select the **Add badge** button. Follow [steps on adding badges](/dashboards/badges) to see the different possible options.
-3. To change the title and badges disposition, select the edit {% icon "mdi:edit" %} button to access header settings.
+1. 要添加标题，请选择**添加标题**按钮。标题支持 [Markdown](https://commonmark.org/help/) 和[模板](/docs/templating/)。
+2. 要添加徽章，请选择**添加徽章**按钮。按照[添加徽章的步骤](/dashboards/badges)了解各种可用的选项。
+3. 要更改标题和徽章的布局，请选择编辑 {% icon "mdi:edit" %} 按钮以访问页眉设置。
 
 ![Edit view heading section button](/images/dashboards/sections_view_header_editor.png)
 
-## Adding sections and cards to a sections view
+## 向分区视图添加分区和卡片
 
-The view comes with one section to which you can directly add a card.
+该视图自带一个分区，您可以直接向其中添加卡片。
 
-1. To add a card, select the **Add card** button.
-   - Follow the [steps on adding cards](/dashboards/cards/#adding-cards-to-your-dashboard).
+1. 要添加卡片，请选择**添加卡片**按钮。
+   - 按照[添加卡片的步骤](/dashboards/cards/#adding-cards-to-your-dashboard)操作。
 
    ![Add Section button](/images/dashboards/sections_view_add-card-or-section.png)
 
-2. To add a new section, select **Create section**, and then choose the kind of section:
-   - **Manual section**: An empty section that you fill card by card.
-   - **Automatic section**: A section that picks its own cards. For details, refer to [Adding an automatic section](#adding-an-automatic-section).
-   - **Paste section**: The section you copied, if you [copied a section](#copying-cutting-and-pasting-a-section).
-3. If you chose **Manual section**, a [heading card](/dashboards/heading) is automatically added to the top of the section.
-   - To edit it, select the card.
-   - If you don't want a heading title at the top of the section, delete this card.
-   - The title can be added again later, like any other card.
-4. If you want this section to be visible only to specific users or under a certain condition, you can define those conditions:
-   - On the **Visibility** tab, select **Add condition**.
-   - Select the type of condition, and enter the parameters.
-   - If you define multiple conditions, the section is only shown when all conditions are met.
-   - If you did not define any conditions, the section is always shown, to all users.
+2. 要添加新分区，请选择**创建分区**，然后选择分区类型：
+   - **手动分区**：一个空分区，由您逐个添加卡片来填充。
+   - **自动分区**：自动选择卡片的分区。详情请参阅[添加自动分区](#adding-an-automatic-section)。
+   - **粘贴分区**：您复制的分区（如果您[复制了某个分区](#copying-cutting-and-pasting-a-section)）。
+3. 如果您选择了**手动分区**，系统会自动在分区顶部添加一个[标题卡片](/dashboards/heading)。
+   - 要编辑它，请选择该卡片。
+   - 如果您不希望在分区顶部显示标题，可以删除此卡片。
+   - 之后可以像添加其他卡片一样重新添加标题。
+4. 如果您希望此分区仅对特定用户或在特定条件下可见，可以定义这些条件：
+   - 在**可见性**选项卡上，选择**添加条件**。
+   - 选择条件类型，并输入参数。
+   - 如果您定义了多个条件，则只有当所有条件都满足时才会显示该分区。
+   - 如果您没有定义任何条件，则该分区始终对所有用户显示。
 
-## Adding an automatic section
+## 添加自动分区
 
-An automatic section picks its cards itself, and stays up to date when you add or remove devices and entities. For example, add a light to the ground floor, and it shows up in your ground floor lights section on its own.
+自动分区会自行选择卡片，并在您添加或移除设备和实体（entity）时自动保持更新。例如，在一楼添加一盏灯，它会自动显示在您的一楼灯光分区中。
 
-1. To edit your dashboard, in the top right corner, select the edit {% icon "mdi:edit" %} button.
-2. Select **Create section** > **Automatic section**.
-   - Result: The list of automatic sections opens, each with a live preview.
-3. Select the section you want, and set its options:
-   - **Common controls**: The entities you use the most, like on the **Overview** dashboard.
-   - **Device**: The entities of one device, as tiles or in a single entities card, grouped by category. The heading shows the device name, its area, and its battery level.
-   - **Entities**: Every entity of the types you select, such as all lights or all batteries, in the areas, floors, devices, or labels you select. You can exclude entities you don't want.
-   - **Community sections**: Sections you installed from the [Marketplace](/integrations/marketplace/).
-4. Select **Save**.
+1. 要编辑您的仪表盘，请在右上角选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 选择**创建分区** > **自动分区**。
+   - 结果：自动分区列表将打开，每个分区都带有实时预览。
+3. 选择您想要的分区，并设置其选项：
+   - **常用控件**：您最常用的实体，就像**概览**仪表盘上那样。
+   - **设备**：某个设备的实体，以磁贴或单个实体卡片的形式按类别分组。标题显示设备名称、其所在区域和电池电量。
+   - **实体**：您所选类型的所有实体，例如所有灯光或所有电池，范围限于您选择的区域、楼层、设备或标签。您可以排除不需要的实体。
+   - **社区分区**：您从[市场（Marketplace）](/integrations/marketplace/)安装的分区。
+4. 选择**保存**。
 
-## Converting an automatic section to a manual section
+## 将自动分区转换为手动分区
 
-To edit, reorder, or remove the cards of an automatic section one by one, convert it to a manual section. The section keeps its cards, but it no longer updates on its own.
+要逐个编辑、重新排序或移除自动分区中的卡片，请将其转换为手动分区。该分区会保留其卡片，但不再自动更新。
 
-1. In the top right corner of your dashboard, select the edit {% icon "mdi:edit" %} button.
-2. In the top right corner of the section, select **Menu** {% icon "mdi:dots-vertical" %} > **Convert to manual section**.
-3. Select **Convert**.
+1. 在仪表盘的右上角，选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 在分区的右上角，选择**菜单** {% icon "mdi:dots-vertical" %} > **转换为手动分区**。
+3. 选择**转换**。
 
-## Adding a section background
+## 添加分区背景
 
-You can add a colored background to individual sections. This is a great way to visually group related cards or highlight important sections on your dashboard.
+您可以为单个分区添加彩色背景。这是在视觉上对相关卡片进行分组或突出显示仪表盘上重要分区的好方法。
 
-The background is applied to the section itself, not to the cards inside it. The cards keep their own background.
+背景应用于分区本身，而不是其中的卡片。卡片保留自己的背景。
 
-1. To edit your dashboard, in the top right corner, select the edit {% icon "mdi:edit" %} button.
-2. Select the edit {% icon "mdi:edit" %} button on the section you want to customize.
-3. Enable the **Background** toggle.
-4. To change the background color and opacity, expand **Background options**.
-   - Select **Default** to use the background color from your theme.
-   - Alternatively, pick a color from the predefined list, or enter a custom hex color code.
-   - Use the **Opacity** slider to adjust the transparency of the background.
+1. 要编辑您的仪表盘，请在右上角选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 在要自定义的分区上选择编辑 {% icon "mdi:edit" %} 按钮。
+3. 启用**背景**开关。
+4. 要更改背景颜色和不透明度，请展开**背景选项**。
+   - 选择**默认**以使用主题中的背景颜色。
+   - 或者，从预定义列表中选择一种颜色，或输入自定义的十六进制颜色代码。
+   - 使用**不透明度**滑块调整背景的透明度。
 
-If you have sections side by side on the same row, sections without a background automatically align with those that have one, keeping the row looking tidy.
+如果同一行中有并排的分区，没有背景的分区会自动与有背景的分区对齐，使该行看起来整齐。
 
 {% note %}
-If the cards in a section appear to take on the background color, your theme most likely uses a transparent card background. Set a card background color in your theme to keep the cards visually distinct.
+如果分区中的卡片看起来带有背景颜色，您的主题很可能使用了透明的卡片背景。请在主题中设置卡片背景颜色，以使卡片在视觉上保持区分。
 
-You can customize the default background color and the section corner rounding in a [custom theme](/integrations/frontend/#defining-themes) using the `ha-section-background-color` and `ha-section-border-radius` variables.
+您可以在[自定义主题](/integrations/frontend/#defining-themes)中使用 `ha-section-background-color` 和 `ha-section-border-radius` 变量来自定义默认背景颜色和分区圆角。
 {% endnote %}
 
-## Changing the width of a section
+## 更改分区宽度
 
-To make a section wider, select the edit {% icon "mdi:edit" %} button on the section, and on the **Appearance** tab, select a **Width**. Cards keep their size, so a wider section fits more of them on each row. Cards with **Full width card** enabled stretch to the new width of the section.
+要加宽分区，请在该分区上选择编辑 {% icon "mdi:edit" %} 按钮，然后在**外观**选项卡上选择**宽度**。卡片保持其大小，因此更宽的分区在每行可以容纳更多卡片。启用了**全宽卡片**的卡片会拉伸至分区的新宽度。
 
-## Deleting a section
+## 删除分区
 
-1. To delete a section, go to the dashboard and in the top right corner, select the edit {% icon "mdi:edit" %} button.
-2. Open the view with the section you want to delete.
-3. Select the delete {% icon "mdi:trash" %} button.
+1. 要删除分区，请转到仪表盘，并在右上角选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 打开包含要删除分区的视图。
+3. 选择删除 {% icon "mdi:trash" %} 按钮。
 
-## Copying, cutting, and pasting a section
+## 复制、剪切和粘贴分区
 
-You can copy or move a section to another place in the same view, to another view, or to another dashboard.
+您可以将分区复制或移动到同一视图中的其他位置、另一个视图或另一个仪表盘。
 
-1. To edit your dashboard, in the top right corner, select the edit {% icon "mdi:edit" %} button.
-2. In the top right corner of the section, select **Menu** {% icon "mdi:dots-vertical" %} and then select **Copy**, or select **Cut** to move it.
-3. Go to the view where you want the section. If it is on another dashboard, select that dashboard's edit {% icon "mdi:edit" %} button before continuing.
-4. In the section after which you want to add the new one, select **Menu** {% icon "mdi:dots-vertical" %} > **Paste**.
-   - Result: The section is added after that section.
-5. Select **Done**.
+1. 要编辑您的仪表盘，请在右上角选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 在分区的右上角，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**复制**，或选择**剪切**以移动它。
+3. 转到您想要放置该分区的视图。如果它在另一个仪表盘上，请先选择该仪表盘的编辑 {% icon "mdi:edit" %} 按钮再继续。
+4. 在您想要在其后添加新分区的分区上，选择**菜单** {% icon "mdi:dots-vertical" %} > **粘贴**。
+   - 结果：该分区将被添加到那个分区之后。
+5. 选择**完成**。
 
-When you create a section, you can also select the section you copied. For details, refer to [Adding sections and cards to a sections view](#adding-sections-and-cards-to-a-sections-view).
+创建分区时，您也可以选择您复制的分区。详情请参阅[向分区视图添加分区和卡片](#adding-sections-and-cards-to-a-sections-view)。
 
-## Rearranging sections and cards
+## 重新排列分区和卡片
 
-In the sections view, you can rearrange sections and cards by dragging them to a new location. This is not yet possible in other views.
+在分区视图中，您可以通过将分区和卡片拖动到新位置来重新排列它们。此功能在其他视图中尚不可用。
 
-1. To edit your dashboard, in the top right corner, select the edit {% icon "mdi:edit" %} button.
-2. To rearrange sections, hold the move {% icon "mdi:cursor-move" %} button and move the card.
+1. 要编辑您的仪表盘，请在右上角选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 要重新排列分区，请按住移动 {% icon "mdi:cursor-move" %} 按钮并移动卡片。
 
     <p class='img'>
       <img src="/images/dashboards/section_view_rearrange_sections.gif" alt="Rearranging sections by dragging"/>
-      Rearranging sections by dragging
+      通过拖动重新排列分区
     </p>
 
-3. To rearrange cards, tap and hold the card and move it to your desired location.
+3. 要重新排列卡片，请点按并按住卡片，然后将其移动到您想要的位置。
 
     <p class='img'>
       <img src="/images/dashboards/section_view_rearrange_cards.gif" alt="Rearranging cards by dragging"/>
-      Rearranging cards by dragging
+      通过拖动重新排列卡片
     </p>
 
-## Setting a section theme
+## 设置分区主题
 
-You can apply different themes to individual sections within a view. This allows you to visually distinguish different areas of your dashboard, such as using warm colors for alerts or cool colors for general information.
+您可以为视图中的单个分区应用不同的主题。这使您可以在视觉上区分仪表盘的不同区域，例如为警报使用暖色调，为一般信息使用冷色调。
 
-### Prerequisites
+### 前提条件
 
-Before setting a section theme, you must [create your custom themes in YAML configuration](/integrations/frontend/#defining-themes).
+在设置分区主题之前，您必须[在 YAML 配置中创建自定义主题](/integrations/frontend/#defining-themes)。
 
-### To set a section theme via the UI
+### 通过 UI 设置分区主题
 
-1. Open your dashboard in edit mode: in the top right of the screen, select the edit {% icon "mdi:edit" %} button.
-2. On the section you want to theme, select the edit {% icon "mdi:edit" %} button.
-3. Select **Edit Section**.
-4. Go to the **Settings** tab.
-5. Use the **Theme** dropdown to select a theme for this section.
-6. Select **Save**.
+1. 在编辑模式下打开您的仪表盘：在屏幕右上角，选择编辑 {% icon "mdi:edit" %} 按钮。
+2. 在要设置主题的分区上，选择编辑 {% icon "mdi:edit" %} 按钮。
+3. 选择**编辑分区**。
+4. 转到**设置**选项卡。
+5. 使用**主题**下拉菜单为此分区选择一个主题。
+6. 选择**保存**。
 
-### To set a section theme via YAML
+### 通过 YAML 设置分区主题
 
-Add the `theme` property to a section configuration:
+将 `theme` 属性添加到分区配置中：
 
 ```yaml
 views:
@@ -208,7 +208,7 @@ views:
             entity: sensor.temperature
 ```
 
-### YAML example
+### YAML 示例
 
 ```yaml
 views:
@@ -240,39 +240,39 @@ views:
 
 <p class='img'>
     <img src="/images/dashboards/section-theme-light.png" alt="Dashboard with themed sections in light mode"/>
-    Dashboard with section themes in light mode
+    浅色模式下带有分区主题的仪表盘
 </p>
 
 <p class='img'>
     <img src="/images/dashboards/section-theme-dark.png" alt="Dashboard with themed sections in dark mode"/>
-    Dashboard with section themes in dark mode
+    深色模式下带有分区主题的仪表盘
 </p>
 
-## Show or hide section conditionally
+## 按条件显示或隐藏分区
 
-You can choose to show or hide certain sections based on different conditions. The [available conditions](/dashboards/conditional/#conditions-options) are the same as the ones for the conditional card.
+您可以选择根据不同的条件显示或隐藏某些分区。[可用的条件](/dashboards/conditional/#conditions-options)与条件卡片所使用的相同。
 
-To edit the section visibility conditions, select the edit {% icon "mdi:edit" %} button and then select the **Visibility** tab. Adding, reordering, and checking conditions work the same way as for cards. For the steps, refer to [Showing or hiding a card or badge conditionally](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally).
+要编辑分区可见性条件，请选择编辑 {% icon "mdi:edit" %} 按钮，然后选择**可见性**选项卡。添加、重新排序和检查条件的方式与卡片相同。具体步骤请参阅[按条件显示或隐藏卡片或徽章](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
 
-## Editing the footer
+## 编辑页脚
 
-The footer lets you choose one card to show at the bottom of the view. This card stays on top of other cards while you scroll and only moves out of the way when you reach the bottom of the view.
+页脚允许您选择一个卡片显示在视图底部。当您滚动时，此卡片会保持在其他卡片之上，只有当您滚动到视图底部时才会移开。
 
-1. To add a footer, select the **Add footer** button.
-2. Select a card type to be used as the footer.
-3. To change the maximum width of the footer, select the edit {% icon "mdi:edit" %} button to access footer settings.
+1. 要添加页脚，请选择**添加页脚**按钮。
+2. 选择要用作页脚的卡片类型。
+3. 要更改页脚的最大宽度，请选择编辑 {% icon "mdi:edit" %} 按钮以访问页脚设置。
 
-## Check out the demo
+## 查看演示
 
-Check out the demo from the March live stream on dashboards.
+请查看三月份关于仪表盘直播中的演示。
 
 <lite-youtube videoid="XyBy0ckkiDU" videoStartAt="2047" videotitle="A Home-Approved Dashboard - Chapter 1: What about Grace?" posterquality="maxresdefault"></lite-youtube>
 
-## About the sections view layout
+## 关于分区视图布局
 
-To learn all about the design decisions and the grid layout used for the sections view, refer to the [Dashboard chapter 1 blog post](/blog/2024/03/04/dashboard-chapter-1/).
+要了解有关分区视图的设计决策和网格布局的所有信息，请参阅[仪表盘第一章博客文章](/blog/2024/03/04/dashboard-chapter-1/)。
 
-## YAML configuration
+## YAML 配置
 
 {% configuration %}
 type:
@@ -281,60 +281,60 @@ type:
   type: string
 max_columns:
   required: false
-  description: "Maximum number of sections placed side by side. Smaller screens fit fewer sections side by side."
+  description: "并排放置的最大分区数量。较小的屏幕能并排容纳的分区更少。"
   type: integer
   default: 4
 {% endconfiguration %}
 
-## Header YAML configuration
+## 页眉 YAML 配置
 
 {% configuration %}
 layout:
   required: false
-  description: Layout of the different elements. Can be `start`, `center`, or `responsive`. `responsive` is the same as `start` on mobile devices. It places badges and title side by side on desktop.
+  description: 不同元素的布局。可以是 `start`、`center` 或 `responsive`。在移动设备上 `responsive` 与 `start` 相同。它在桌面上将徽章和标题并排放置。
   type: string
   default: center
 badges_position:
   required: false
-  description: Badges position. Can be `bottom` or `top`.
+  description: 徽章位置。可以是 `bottom` 或 `top`。
   type: string
   default: bottom
 card:
   required: true
-  description: Card to be used as title. If you are configuring the view using the visual editor, the configuration of the [Markdown card](/dashboards/markdown) is used.
+  description: 用作标题的卡片。如果您使用可视化编辑器配置视图，则使用 [Markdown 卡片](/dashboards/markdown)的配置。
   type: map
 {% endconfiguration %}
 
-## Section YAML configuration
+## 分区 YAML 配置
 
 {% configuration %}
 column_span:
   required: false
-  description: "Width of the section, as a number of sections. For example, `2` makes the section twice as wide as a single section. It is limited by the `max_columns` setting of the view and by the screen size."
+  description: "分区的宽度，以分区数量表示。例如，`2` 会使该分区的宽度是单个分区的两倍。它受视图的 `max_columns` 设置和屏幕大小的限制。"
   type: integer
   default: 1
 background:
   required: false
-  description: "Adds a colored background behind the section. Use `true` for the default color and opacity, or provide a map with `color` and `opacity` options."
+  description: "在分区后面添加彩色背景。使用 `true` 表示默认颜色和不透明度，或提供一个包含 `color` 和 `opacity` 选项的映射。"
   type: [boolean, map]
   default: false
   keys:
     color:
       required: false
-      description: "The background color. Accepts a predefined color name or a hex color code."
+      description: "背景颜色。接受预定义的颜色名称或十六进制颜色代码。"
       type: string
     opacity:
       required: false
-      description: "The opacity of the background, from fully transparent to fully opaque."
+      description: "背景的不透明度，从完全透明到完全不透明。"
       type: integer
       default: 50
 theme:
   required: false
-  description: Theme to apply to this section. Overrides the view theme for this section only. See [themes](/integrations/frontend/#defining-themes).
+  description: 应用于此分区的主题。仅对此分区覆盖视图主题。请参阅[主题](/integrations/frontend/#defining-themes)。
   type: string
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 # Section with default background
@@ -348,12 +348,12 @@ background:
   opacity: 80
 ```
 
-## Footer YAML configuration
+## 页脚 YAML 配置
 
 {% configuration %}
 max_width:
   required: false
-  description: Maximum width of the footer.
+  description: 页脚的最大宽度。
   type: integer
   default: 600
 {% endconfiguration %}

@@ -1,26 +1,26 @@
 ---
-title: "Setup of the Supervisor failed"
-description: "More information on why failing the setup stage makes an installation as unhealthy."
+title: "Supervisor 设置失败"
+description: "有关设置阶段失败为何导致安装处于不健康状态的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-This happens when any of the setup tasks fails to complete, this can be due to the host not being completely ready when the Supervisor starts or that [DBUS] is not properly working.
+当任何设置任务未能完成时就会发生这种情况，原因可能是 Supervisor 启动时主机尚未完全就绪，或者 [DBUS] 未正常工作。
 
-## The solution
+## 解决方案
 
-If the issue is related to DBUS, you will see an unsupported message about that as well; You can have a look [here][DBUS] on how to resolve that.
+如果问题与 DBUS 有关，你还会看到一条关于此问题的不受支持提示；你可以查看[这里][DBUS]了解如何解决。
 
-If DBUS is not the problem, the first thing you should try is to restart the Supervisor.
+如果 DBUS 不是问题所在，你首先应该尝试重启 Supervisor。
 
-This can also be done with the CLI, by running the following command:
+也可以通过 CLI 运行以下命令来完成此操作：
 
 ```bash
 ha supervisor restart
 ```
 
-If this does not help or you do not have any way to access the CLI, you can try to reboot the host. This can be done by going to {% my hardware title="**Settings** > **System** > **Hardware**" %}. Then, select the power {% icon "mdi:power" %} icon in the top-right corner, select **More options**, and then select **Reboot system**.
+如果这没有帮助，或者你无法访问 CLI，可以尝试重启主机。可以通过前往 {% my hardware title="**Settings** > **System** > **Hardware**" %} 来完成。然后，选择右上角的电源 {% icon "mdi:power" %} 图标，选择 **More options**，然后选择 **Reboot system**。
 
-To help us make the setup more robust, please enable the sharing of diagnostics and crash logs on the {% my analytics title="**Settings** > **System** > **Analytics**" %} panel.
+为帮助我们使设置更加稳健，请在 {% my analytics title="**Settings** > **System** > **Analytics**" %} 面板中启用诊断和崩溃日志的共享。
 
 [DBUS]: /more-info/unsupported/dbus

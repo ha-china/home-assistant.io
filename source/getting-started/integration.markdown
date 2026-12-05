@@ -1,69 +1,69 @@
 ---
-title: "Adding integrations"
-description: "Add your first integration to Home Assistant. Choose from over a thousand brands, with most setups handled by the user interface."
+title: "添加集成"
+description: "将你的第一个集成添加到 Home Assistant。可从一千多个品牌中选择，大多数设置都可以通过用户界面完成。"
 ---
-Let's start by adding your first {% term integration %}. Home Assistant works with devices and services from over a thousand brands, and most of them can be added through the user interface in just a few steps.
+让我们从添加你的第一个 {% term integration %} 开始。Home Assistant 支持来自一千多个品牌的设备和服务，其中大多数只需几个步骤即可通过用户界面添加。
 
-In this tutorial, you use the **Workday** integration. It can be used to automate based on workdays, days off, or holidays. No smart device is needed for this tutorial.
+在本教程中，你将使用 **Workday** 集成。它可用于基于工作日、休息日或节假日进行自动化。本教程不需要任何智能设备。
 
-## Prerequisites
+## 前提条件
 
-This tutorial assumes that you have [installed Home Assistant](/installation/) and have at least completed the [onboarding steps](/getting-started/onboarding/).
+本教程假设你已经[安装了 Home Assistant](/installation/)，并且至少完成了[入门步骤](/getting-started/onboarding/)。
 
-## Adding integrations
+## 添加集成
 
-1. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-   - The integrations page shows all the integrations you have already installed. Some of them were installed automatically.
-   - If devices were discovered in your network, you see them in the **Discovered** section.
-2. If there are any devices discovered for you, you can add them now.
-   - Under **Discovered**, on the integration, select **Add**.
-   - Follow the steps in the UI if additional configuration is required.
-   - If no devices were discovered, don't worry. You add an integration in the next step.
-3. In the bottom-right corner, select **Add integration**.
-4. Type `workd` and select the **Workday** integration.
-5. Select your country, and then select **Submit**.
-   - The country is used to determine the local holidays.
-6. Configure the options, and then select **Submit**.
-   - For example, if Monday is not a workday for you, under **Days to include**, select the "x" next to Monday.
-   - To check if tomorrow is a workday, under **Offset**, enter `1`.
-   - To include regional holidays, under **Subdivision of country**, select your region.
-7. In the **Name and assign** dialog, select the {% term area %}, for example, office, and select **Finish**.
-8. You now see the **Workday** integration in the list.
-   - {% icon "mdi:party-popper" %} Congratulations! You've added your first integration. Job done.
+1. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+   - 集成页面会显示你已安装的所有集成。其中一些是自动安装的。
+   - 如果在你的网络中发现了设备，你会在 **Discovered** 部分看到它们。
+2. 如果有为你发现的设备，你现在就可以添加它们。
+   - 在 **Discovered** 下，在集成上选择 **Add**。
+   - 如果需要额外配置，请按照界面中的步骤操作。
+   - 如果没有发现任何设备，不用担心。你将在下一步中添加一个集成。
+3. 在右下角，选择 **Add integration**。
+4. 输入 `workd` 并选择 **Workday** 集成。
+5. 选择你的国家/地区，然后选择 **Submit**。
+   - 该国家/地区用于确定当地的节假日。
+6. 配置选项，然后选择 **Submit**。
+   - 例如，如果周一对你来说不是工作日，在 **Days to include** 下，选择周一旁边的“x”。
+   - 要检查明天是否是工作日，在 **Offset** 下输入 `1`。
+   - 要包含地区性节假日，在 **Subdivision of country** 下选择你的地区。
+7. 在 **Name and assign** 对话框中，选择 {% term area %}，例如办公室，然后选择 **Finish**。
+8. 现在你可以在列表中看到 **Workday** 集成了。
+   - {% icon "mdi:party-popper" %} 恭喜！你已经添加了你的第一个集成。大功告成。
 
-## Finding a device or integration
+## 查找设备或集成
 
-When you select **Add integration**, the **Add device or integration** dialog opens.
-Use the search field to find brands, categories, integrations, and helpers, or explore the available options.
-You can also open the dialog from a dashboard's three dots {% icon "mdi:dots-vertical" %} menu by selecting **Add device or integration**.
+当你选择 **Add integration** 时，会打开 **Add device or integration** 对话框。
+使用搜索字段查找品牌、类别、集成和辅助元素（helper），或者浏览可用选项。
+你也可以从仪表盘的三点 {% icon "mdi:dots-vertical" %} 菜单中选择 **Add device or integration** 来打开该对话框。
 
-- Select **Discovered**, when shown, to set up devices Home Assistant has found on your network.
-- Use the Zigbee, Z-Wave, or Matter shortcuts to start adding a device using that protocol. The setup flow guides you through any required integration setup.
-- Use **Browse by** to switch between **Brand** and **Category**. Categories help you find integrations by what they do, even if you do not know the brand or integration name.
-- Use **Connection** to show **Local**, **Cloud**, or **All** integrations.
+- 如果显示 **Discovered**，选择它以设置 Home Assistant 在你的网络上发现的设备。
+- 使用 Zigbee、Z-Wave 或 Matter 快捷方式，开始使用该协议添加设备。设置流程会引导你完成所需的集成设置。
+- 使用 **Browse by** 在 **Brand** 和 **Category** 之间切换。类别可以帮助你根据集成的功能查找集成，即使你不知道品牌或集成名称。
+- 使用 **Connection** 显示 **Local**、**Cloud** 或 **All** 集成。
 
-After selecting a device or integration, follow its setup instructions.
+选择设备或集成后，请按照其设置说明操作。
 
-## Looking at integration details
+## 查看集成详情
 
-1. Select the **Workday** integration.
-   - Result: The integration page opens. It lists your Workday entry, named for example **Workday Sensor US**, after your country.
-2. Select **1 service**.
-   - Result: The service page opens. It shows the following:
-     - The two {% term entities %} that this integration provides: a binary sensor that is on when the day is a workday, and a calendar.
-     - A list of related automations, scripts, and scenes.
-     - The activity of updates and changes related to the service.
+1. 选择 **Workday** 集成。
+   - 结果：集成页面打开。它会列出你的 Workday 条目，例如根据你的国家/地区命名为 **Workday Sensor US**。
+2. 选择 **1 service**。
+   - 结果：服务页面打开。它显示以下内容：
+     - 该集成提供的两个 {% term entities %}：一个在工作日时处于开启状态的二进制传感器，以及一个日历。
+     - 相关自动化、脚本和场景的列表。
+     - 与该服务相关的更新和更改的活动记录。
 
-## Modifying the integration
+## 修改集成
 
-1. To rename the entry, go back to the integration page. On the entry, select **Menu** {% icon "mdi:dots-vertical" %} > **Rename**.
-2. You can also add another Workday {% term sensor %}. For example, if you want to know when your colleagues have a holiday.
-   - On the integration page, select **Add service**.
-   - Select the country of interest, and define your options.
-3. That's it! {% icon "mdi:party-popper" %}
-   - {% icon "mdi:checkbox-outline" %} You have gained an overview of the integrations page, and know where to find the integration page and the service page with its entities.
-   - {% icon "mdi:checkbox-outline" %} You have learned to rename an integration entry and add another one.
-   - To find more integrations, check out the [integrations](/integrations/) page.
-   - You are now ready to use **Workday** in an automation.
+1. 要重命名该条目，请返回集成页面。在该条目上，选择 **Menu** {% icon "mdi:dots-vertical" %} > **Rename**。
+2. 你还可以添加另一个 Workday {% term sensor %}。例如，如果你想了解你的同事什么时候放假。
+   - 在集成页面上，选择 **Add service**。
+   - 选择你感兴趣的国家/地区，并定义你的选项。
+3. 就是这样！{% icon "mdi:party-popper" %}
+   - {% icon "mdi:checkbox-outline" %} 你已经了解了集成页面的概况，并知道在哪里可以找到集成页面以及包含其实体的服务页面。
+   - {% icon "mdi:checkbox-outline" %} 你已经学会了如何重命名集成条目以及添加另一个条目。
+   - 要查找更多集成，请查看[集成](/integrations/)页面。
+   - 现在你已经可以在自动化中使用 **Workday** 了。
 
 {% include getting-started/next_step.html step="Automate Home Assistant" link="/getting-started/automation/" %}

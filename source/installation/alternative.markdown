@@ -1,6 +1,6 @@
 ---
-title: "Other systems"
-description: "Run Home Assistant on a hypervisor like Proxmox or VMware ESXi, or in a container on a Synology or QNAP NAS."
+title: "其他系统"
+description: "在 Proxmox 或 VMware ESXi 等虚拟机管理程序上运行 Home Assistant，或在 Synology 或 QNAP NAS 的容器中运行。"
 installation_type: alternative
 ---
 {% comment %}
@@ -8,40 +8,40 @@ The shared VM tab comes from source/_includes/installation/vm/.
 The Container section comes from source/_includes/installation/container.md.
 {% endcomment %}
 
-This page describes other ways to run Home Assistant:
+本页介绍运行 Home Assistant 的其他方式：
 
-- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): You run the {% term "Home Assistant Operating System" %} in a virtual machine on a hypervisor you already use. For example, Proxmox or VMware ESXi.
-- [Home Assistant Container on a NAS](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Synology or QNAP NAS. The Container installation type doesn't support {% term apps %}.
+- [在虚拟机中运行 Home Assistant Operating System](#install-home-assistant-operating-system)：在你已使用的虚拟机管理程序（hypervisor）上的虚拟机中运行 {% term "Home Assistant Operating System" %}。例如 Proxmox 或 VMware ESXi。
+- [在 NAS 上运行 Home Assistant Container](#install-home-assistant-container)：使用 {% term "Home Assistant Container" %}，Home Assistant 在你的 Synology 或 QNAP NAS 上的容器中运行。Container 安装类型不支持 {% term apps %}。
 
-If you are not familiar with virtual machines, use [Home Assistant Green](/green/) instead. It comes with Home Assistant already installed.
-You can also install the Home Assistant Operating System directly on a [Raspberry Pi](/installation/raspberrypi) or an [ODROID](/installation/odroid).
+如果你不熟悉虚拟机，请改用 [Home Assistant Green](/green/)。它已预装 Home Assistant。
+你也可以将 Home Assistant Operating System 直接安装到 [Raspberry Pi](/installation/raspberrypi) 或 [ODROID](/installation/odroid) 上。
 
-## Install Home Assistant Operating System
+## 安装 Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+前提条件：
 
-- A hypervisor. For example, Proxmox or VMware ESXi.
-  - If you use VirtualBox or KVM on your computer, follow the steps for [Windows](/installation/windows/), [macOS](/installation/macos/), or [Linux](/installation/linux/).
+- 一个虚拟机管理程序。例如 Proxmox 或 VMware ESXi。
+  - 如果你在自己的电脑上使用 VirtualBox 或 KVM，请按照 [Windows](/installation/windows/)、[macOS](/installation/macos/) 或 [Linux](/installation/linux/) 的步骤操作。
 
-### Download the appropriate image
+### 下载合适的镜像
 
-- [Proxmox and other KVM-based hypervisors][qcow2] (.qcow2)
+- [Proxmox 及其他基于 KVM 的虚拟机管理程序][qcow2] (.qcow2)
 - [VMware ESXi/vSphere][Virtual Appliance] (.ova)
 
-After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
+下载镜像后，如有必要请先解压。例如，如果它是 ZIP 文件，请先解压。
 
-### Create and configure the virtual machine
+### 创建并配置虚拟机
 
-When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
+创建虚拟机时，请根据预期的工作负载分配内存和 CPU 资源。如果工作负载增加，你可以稍后再提高这些资源。
 
-The virtual machine needs at least the following resources:
+虚拟机至少需要以下资源：
 
-- Memory: 2 GB of RAM
-- Processors: 2 vCPUs
+- 内存：2 GB RAM
+- 处理器：2 个 vCPU
 
-To create the virtual machine, follow the instructions for the hypervisor you use:
+要创建虚拟机，请按照你所使用的虚拟机管理程序的说明操作：
 
 {% tabbed_block %}
 
@@ -68,17 +68,17 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### 启动你的虚拟机
 
-1. Start the virtual machine.
-   - Result: The Home Assistant Operating System starts. This can take a few minutes.
-2. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+1. 启动虚拟机。
+   - 结果：Home Assistant Operating System 启动。这可能需要几分钟。
+2. 在你电脑的浏览器中，访问 <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>。
 
 {% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
+如果你的网络配置较为严格，你可能需要通过 <a href="http://homeassistant" target="_blank">homeassistant</a> 或 `http://X.X.X.X`（将 X.X.X.X 替换为你虚拟机的 IP 地址）来访问 Home Assistant。
 {% endnote %}
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+Home Assistant Operating System 已安装并可访问后，你可以继续进行入门引导（onboarding）。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
@@ -87,8 +87,8 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 {% include installation/container.md %}
 
-## Community provided guides
+## 社区提供的指南
 
-You can find more installation guides on the [Community Forum](https://community.home-assistant.io/tags/c/51/installation).
+你可以在[社区论坛](https://community.home-assistant.io/tags/c/51/installation)上找到更多安装指南。
 
-The community provides these guides as they are. Some of these installation methods are more limited than the methods on this page. Some integrations might not work because of limitations of the platform.
+社区按原样提供这些指南。其中一些安装方法比本页介绍的方法功能更受限。由于平台限制，某些集成（integration）可能无法工作。

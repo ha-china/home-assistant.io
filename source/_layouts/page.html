@@ -8,12 +8,12 @@ layout: default
     {% assign crumbs = page.url | split: '/' %}
     {% if crumbs.size > 2 %}
       <div class="breadcrumbs">
-        <a href="/">Home</a>
+        <a href="/">首页</a>
         {% for crumb in crumbs offset: 1 %}
           {% if page.integration_category and crumb == 'category' %}{% continue %}{% endif %}
           {% unless forloop.last %}
             {% assign crumb_limit = forloop.index | plus: 1 %}
-            ▸ <a href="{% for crumb in crumbs limit: crumb_limit %}{{ crumb | append: '/' }}{% endfor %}">{% if page.integration_subcategory and crumb == page.integration_category %}{{ page.integration_category_name }}{% else %}{{ crumb | replace:'docs','documentation' | replace:'-',' ' | replace:'_',' ' | capitalize }}{% endif %}</a>
+            ▸ <a href="{% for crumb in crumbs limit: crumb_limit %}{{ crumb | append: '/' }}{% endfor %}">{% if page.integration_subcategory and crumb == page.integration_category %}{{ page.integration_category_name }}{% else %}{{ crumb | replace:'docs','documentation' | replace:'-',' ' | replace:'_',' ' | replace:'_',' ' | capitalize }}{% endif %}</a>
           {% endunless %}
         {% endfor %}
       </div>
@@ -67,8 +67,8 @@ layout: default
           <svg preserveAspectRatio="xMidYMid meet" focusable="false" role="img" aria-hidden="true" viewBox="0 0 24 24" color="currentColor">
             <g><path d="M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16"></path></g>
           </svg>
-          <div class="content">There is an active alert for this integration!</div>
-          <div class="learn-more">LEARN MORE</div>
+          <div class="content">此集成存在一个生效中的警报！</div>
+          <div class="learn-more">了解更多</div>
         </a>
       </div>
     {% endif %}

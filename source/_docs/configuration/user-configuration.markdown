@@ -1,212 +1,212 @@
 ---
-title: "People and user configuration"
-description: "Manage your own profile and the people who use your Home Assistant, such as display names, usernames, and authentication settings."
+title: "人员和用户配置"
+description: "管理您自己的个人资料以及使用 Home Assistant 的人员，例如显示名称、用户名和身份验证设置。"
 related:
   - docs: /docs/authentication/
-    title: Authentication
+    title: 身份验证
   - docs: /docs/authentication/multi-factor-auth/
-    title: Multi-factor authentication
+    title: 多重身份验证
   - docs: /integrations/person/
-    title: Person
+    title: 人员（Person）
   - docs: /docs/locked_out/
-    title: Help, I'm locked out
+    title: 帮助，我被锁在外面了
   - docs: /docs/configuration/basic/
-    title: Home information
+    title: 家庭信息
 ---
 
-Each person who uses Home Assistant can have their own display name and login credentials. This page explains how to change your own profile, and how administrators and the owner manage other people's display names, usernames, and accounts.
+每位使用 Home Assistant 的人员都可以拥有自己的显示名称和登录凭据。本页面介绍如何更改您自己的个人资料，以及管理员和所有者如何管理其他人员的显示名称、用户名和账户。
 
-## About persons and users
+## 关于人员与用户
 
-A person and a user are two different concepts in Home Assistant:
+在 Home Assistant 中，人员（person）和用户（user）是两个不同的概念：
 
-- A _person_ is used for presence detection. A person can be tracked, shown on the map, and used in automations that react when someone arrives or leaves.
-- A _user_ is a login account. It is what someone uses to sign in to Home Assistant, see their own dashboards, and, with the right permissions, manage the system.
+- _人员_ 用于在场检测。人员可以被追踪、显示在地图上，并用于在有人到家或离开时做出反应的自动化中。
+- _用户_ 是一个登录账户。它是某人用来登录 Home Assistant、查看自己仪表盘的凭据，并且在拥有相应权限时可以管理系统。
 
-The two are linked only when the same individual needs both. You attach a user to a person by turning on **Allow login** for that person. You can then create a new user account, or [link an existing user account](/integrations/person/#linking-an-existing-user-account-to-a-person) that is not linked to a person yet. This means you can have each one on its own:
+只有当同一个人需要两者时，二者才会关联。您可以通过为某位人员开启 **允许登录** 来将用户关联到该人员。然后您可以创建一个新的用户账户，或者[关联一个尚未与人员关联的现有用户账户](/integrations/person/#linking-an-existing-user-account-to-a-person)。这意味着您可以单独使用其中之一：
 
-- A _person without a user_ cannot sign in, but can still be tracked for presence, shown on the map, and used in automations. This is useful for household members, such as children, whose phone you track but who do not need their own login.
-- A _user without a person_ can sign in, but is not tracked for presence and does not appear on the map or in presence-based automations. This is useful for logins that do not belong to a tracked person, such as:
-  - A service or integration account that authenticates with the API, for example for a script or another app.
-  - A local-only account for a wall-mounted tablet or kiosk.
-  - An administrative or guest login where presence tracking is not needed.
+- _没有用户的人员_ 无法登录，但仍可被追踪在场状态、显示在地图上，并用于自动化中。这对于家庭成员（例如孩子）很有用：您可以追踪他们的手机，但他们不需要自己的登录账户。
+- _没有人员的用户_ 可以登录，但不会被追踪在场状态，也不会出现在地图上或基于在场的自动化中。这适用于不属于被追踪人员的登录账户，例如：
+  - 通过 API 进行身份验证的服务或集成账户，例如用于脚本或其他应用。
+  - 用于壁挂式平板电脑或信息亭的仅本地账户。
+  - 不需要在场追踪的管理员或访客登录。
 
-To create a user that is not linked to a person, add it from the **Users** tab instead of from **People**. You can still [link it to a person](/integrations/person/#linking-an-existing-user-account-to-a-person) later.
+要创建未与人员关联的用户，请从 **用户** 标签页而不是 **人员** 中添加。您以后仍然可以[将其关联到某位人员](/integrations/person/#linking-an-existing-user-account-to-a-person)。
 
-A user with **Local access only** turned on can sign in and connect only from your local network. This applies to every such user, whether or not the user is linked to a person. From outside your network, the user cannot sign in or use Home Assistant, neither through Home Assistant Link nor through direct remote access. This includes the Home Assistant app on a phone.
+开启了 **仅限本地访问** 的用户只能从您的本地网络登录和连接。这适用于每个此类用户，无论该用户是否与人员关联。从您的网络外部，该用户无法登录或使用 Home Assistant，无论是通过 Home Assistant Link 还是直接的远程访问。这包括手机上的 Home Assistant 应用。
 
-## About user accounts
+## 关于用户账户
 
-When you start Home Assistant for the first time, the _owner_ user account is created. The owner has the highest level of access and can manage every part of the system, including creating and managing other user accounts.
+首次启动 Home Assistant 时，会创建 _所有者_ 用户账户。所有者拥有最高级别的访问权限，可以管理系统的每个部分，包括创建和管理其他用户账户。
 
-Only the owner can:
+只有所有者可以：
 
-- Change usernames.
-- Change the password of other users.
+- 更改用户名。
+- 更改其他用户的密码。
 
-The owner account cannot be deleted, and it is always an administrator. If you lose the owner's password, refer to [Lost owner password](/docs/authentication/#lost-owner-password).
+所有者账户无法删除，并且始终是管理员。如果您丢失了所有者的密码，请参阅[丢失所有者密码](/docs/authentication/#lost-owner-password)。
 
-User accounts come in two levels of access:
+用户账户有两种访问级别：
 
-- _Administrators_ can configure integrations, devices, and system settings, and manage other users.
-- _Non-administrator users_ have restricted access. They can use Home Assistant and see their own dashboards, but cannot reach the configuration and system settings.
+- _管理员_ 可以配置集成、设备和系统设置，并管理其他用户。
+- _非管理员用户_ 拥有受限的访问权限。他们可以使用 Home Assistant 并查看自己的仪表盘，但无法访问配置和系统设置。
 
-You set whether a user is an administrator with the **Administrator** toggle when you create or edit their account.
+您可以在创建或编辑用户账户时，通过 **管理员** 开关来设置该用户是否为管理员。
 
-### Username format
+### 用户名格式
 
-Usernames must be lowercase and can't start or end with a space. We recommend not using spaces at all. When someone signs in, Home Assistant ignores uppercase and lowercase letters, and spaces before or after the username.
+用户名必须为小写，且不能以空格开头或结尾。我们建议完全不要使用空格。当某人登录时，Home Assistant 会忽略大小写字母以及用户名前后的空格。
 
-Some older usernames still contain uppercase letters or start or end with a space. Those keep working unless two usernames differ only in uppercase and lowercase letters, or in spaces before or after them. In that case, only one of these users can sign in. For example, `Bob` and `bob` match the same login.
+一些较旧的用户名仍包含大写字母，或以空格开头或结尾。除非两个用户名仅在大写和小写字母上不同，或在用户名前后的空格上不同，否则它们仍可正常使用。在这种情况下，这些用户中只有一个可以登录。例如，`Bob` 和 `bob` 匹配同一个登录。
 
-## About your account profile
+## 关于您的账户个人资料
 
-Once you're signed in, you can manage your personal settings on the {% my profile title="**User profile**" %} page. To open it, select your name at the very bottom of the sidebar.
+登录后，您可以在 {% my profile title="**用户资料**" %} 页面上管理您的个人设置。要打开它，请选择侧边栏最底部您的名字。
 
-The profile page shows your account details, a **Theme** card, and a list of sections you can open:
+个人资料页面显示您的账户详情、一个 **主题** 卡片，以及一个可以打开的分区列表：
 
-- **Appearance**: Set your default dashboard and organize your sidebar.
-- **Localization**: Set your language, time zone, and how dates, times, and numbers are shown.
-- **This browser** (called **This mobile app** in the companion app): Adjust settings for the device you are currently using.
-- **Security**: Manage how you sign in, such as your password, multi-factor authentication, and access tokens. For more information, refer to [Authentication](/docs/authentication/).
+- **外观**：设置您的默认仪表盘并整理您的侧边栏。
+- **本地化**：设置您的语言、时区，以及日期、时间和数字的显示方式。
+- **此浏览器**（在伴侣应用中称为 **此移动应用**）：调整您当前使用设备的设置。
+- **安全**：管理您的登录方式，例如密码、多重身份验证和访问令牌。更多信息请参阅[身份验证](/docs/authentication/)。
 
-From the profile page, you can also [change your name and picture](#changing-your-name-and-picture), and sign out of Home Assistant.
+在个人资料页面上，您还可以[更改您的名字和头像](#changing-your-name-and-picture)，以及退出登录 Home Assistant。
 
-## Changing your name and picture
+## 更改您的名字和头像
 
-You can change your own name and picture. Your name is used for both your user and the person linked to it, so it is the same everywhere, such as in the sidebar, on your profile, and on dashboards. Your picture is stored on that person.
+您可以更改自己的名字和头像。您的名字同时用于您的用户及其关联的人员，因此在所有地方都是相同的，例如在侧边栏、您的个人资料和仪表盘上。您的头像存储在该人员上。
 
-### Prerequisites
+### 前提条件
 
-- To change your picture, your user must be linked to a person that was created in the UI.
-  - If it isn't, ask an administrator to link your user to a person. For the steps, refer to [Linking an existing user account to a person](/integrations/person/#linking-an-existing-user-account-to-a-person).
+- 要更改您的头像，您的用户必须与在 UI 中创建的人员关联。
+  - 如果没有，请让管理员将您的用户关联到某位人员。具体步骤请参阅[将现有用户账户关联到人员](/integrations/person/#linking-an-existing-user-account-to-a-person)。
 
-### To change your name and picture
+### 更改您的名字和头像
 
-1. Go to {% my profile title="**User profile**" %} and select **Edit profile**.
-2. To change your picture, drop an image file into the picture field or select it, and then crop it. Supported formats are JPEG, PNG, and GIF.
-   - To remove your picture, select **Clear picture**.
-3. Under **Name**, enter your name.
-4. Select **Save**.
-   - Result: Your new name and picture are shown in the sidebar and on your profile.
+1. 前往 {% my profile title="**用户资料**" %} 并选择 **编辑资料**。
+2. 要更改您的头像，请将图像文件拖入头像字段或选择它，然后进行裁剪。支持的格式为 JPEG、PNG 和 GIF。
+   - 要移除您的头像，请选择 **清除头像**。
+3. 在 **名字** 下，输入您的名字。
+4. 选择 **保存**。
+   - 结果：您的新名字和头像将显示在侧边栏和您的个人资料上。
 
-## Changing the theme and organizing your sidebar
+## 更改主题和整理侧边栏
 
-User preferences are tied to your account and follow you across the devices you sign in to.
+用户偏好与您的账户绑定，并会在您登录的所有设备上跟随您。
 
-1. Go to {% my profile title="**User profile**" %} and, under **Theme**, select the theme you want to use.
-2. Go to {% my profile_preferences title="**User profile** > **Appearance**" %} and, under **Default dashboard**, choose the dashboard that opens when you start Home Assistant.
-3. To change which items appear in the sidebar and in what order, select **Edit** next to **Change the order and hide items from the sidebar**.
+1. 前往 {% my profile title="**用户资料**" %}，在 **主题** 下选择您要使用的主题。
+2. 前往 {% my profile_preferences title="**用户资料** > **外观**" %}，在 **默认仪表盘** 下选择启动 Home Assistant 时打开的仪表盘。
+3. 要更改侧边栏中显示的项目及其顺序，请选择 **更改侧边栏中的项目顺序并隐藏项目** 旁边的 **编辑**。
 
-## Changing your localization settings
+## 更改您的本地化设置
 
-Localization settings control how dates, times, and numbers are shown. They are tied to your account.
+本地化设置控制日期、时间和数字的显示方式。它们与您的账户绑定。
 
-1. Go to {% my profile_localization title="**User profile** > **Localization**" %}.
-2. Under **Language**, select the language of the interface.
-3. Adjust any of the following:
-   - **Time zone**
-   - **Number format**
-   - **Time format**
-   - **Date format**
-   - **First day of the week**
+1. 前往 {% my profile_localization title="**用户资料** > **本地化**" %}。
+2. 在 **语言** 下，选择界面的语言。
+3. 调整以下任意设置：
+   - **时区**
+   - **数字格式**
+   - **时间格式**
+   - **日期格式**
+   - **每周第一天**
 
-## Changing your browser settings
+## 更改您的浏览器设置
 
-These settings apply only to the device you are currently using and may reset when you sign out or clear local data. In the companion app, this section is called **This mobile app**.
+这些设置仅适用于您当前使用的设备，并且在您退出登录或清除本地数据时可能会重置。在伴侣应用中，此分区称为 **此移动应用**。
 
-1. Go to {% my profile_browser title="**User profile** > **This browser**" %}.
-2. Adjust any of the available options, such as:
-   - Always hide the sidebar.
-   - Prevent automatic logout.
-   - Enable keyboard shortcuts.
-   - Vibration and push notifications, depending on your device.
+1. 前往 {% my profile_browser title="**用户资料** > **此浏览器**" %}。
+2. 调整任何可用的选项，例如：
+   - 始终隐藏侧边栏。
+   - 阻止自动注销。
+   - 启用键盘快捷键。
+   - 振动和推送通知，具体取决于您的设备。
 
-## Adding a person
+## 添加人员
 
-To add a new person and optionally create a user account for them, refer to [adding a person to Home Assistant](/integrations/person/#adding-a-person-to-home-assistant).
+要添加新人员并可选择为其创建用户账户，请参阅[向 Home Assistant 添加人员](/integrations/person/#adding-a-person-to-home-assistant)。
 
-## Changing another person's display name
+## 更改其他人员的显示名称
 
-The display name is the name that is shown in Home Assistant. It can differ from the username, which is the name used to log in. Administrators can change the display name of any person. To change your own name, refer to [Changing your name and picture](#changing-your-name-and-picture).
+显示名称是在 Home Assistant 中显示的名称。它可以与用户名不同，用户名是用于登录的名称。管理员可以更改任何人员的显示名称。要更改您自己的名字，请参阅[更改您的名字和头像](#changing-your-name-and-picture)。
 
-### Prerequisites
+### 前提条件
 
-- You need administrator rights.
+- 您需要管理员权限。
 
-### To change another person's display name
+### 更改其他人员的显示名称
 
-1. Go to {% my people title="**Settings** > **People**" %}.
-2. Select the person whose display name you want to change.
-3. Change the **Name**, and then select **Save**.
+1. 前往 {% my people title="**设置** > **人员**" %}。
+2. 选择您要更改其显示名称的人员。
+3. 更改 **名字**，然后选择 **保存**。
 
-## Changing a username
+## 更改用户名
 
-The username is the name that is used to log in. It can differ from the display name. Only the owner can change usernames, for any user, including their own. Other users can't change their own username.
+用户名是用于登录的名称。它可以与显示名称不同。只有所有者可以更改任何用户（包括其自己）的用户名。其他用户无法更改自己的用户名。
 
-### Prerequisites
+### 前提条件
 
-- You need owner rights.
+- 您需要所有者权限。
 
-### To change a username
+### 更改用户名
 
-1. Go to {% my people title="**Settings** > **People**" %}.
-2. Select the person whose username you want to change.
-3. Next to the username, select {% icon "mdi:pencil" %} **Edit**.
-4. In the **Change username** dialog, enter the **New username** and select **Change**.
-   - The username must be lowercase and can't start or end with a space. For details, refer to [Username format](#username-format).
+1. 前往 {% my people title="**设置** > **人员**" %}。
+2. 选择您要更改其用户名的人员。
+3. 在用户名旁边，选择 {% icon "mdi:pencil" %} **编辑**。
+4. 在 **更改用户名** 对话框中，输入 **新用户名** 并选择 **更改**。
+   - 用户名必须为小写，且不能以空格开头或结尾。详情请参阅[用户名格式](#username-format)。
 
-## Changing authentication settings
+## 更改身份验证设置
 
-To learn how to edit authentication settings such as password or multi-factor authentication, refer to the following topics:
+要了解如何编辑密码或多重身份验证等身份验证设置，请参阅以下主题：
 
-- [Authentication](/docs/authentication/)
-- [Multi-factor authentication](/docs/authentication/multi-factor-auth/)
-- [Help, I'm locked out](/docs/locked_out/)
+- [身份验证](/docs/authentication/)
+- [多重身份验证](/docs/authentication/multi-factor-auth/)
+- [帮助，我被锁在外面了](/docs/locked_out/)
 
-## Deleting a user or person
+## 删除用户或人员
 
-Administrators can delete other people and their user accounts. Because a person and a user are [two different concepts](#about-persons-and-users), you can delete one without the other:
+管理员可以删除其他人员及其用户账户。由于人员和用户是[两个不同的概念](#about-persons-and-users)，您可以只删除其中一个：
 
-- If you delete the person, the linked user account is deleted as well.
-- If you delete only the user, the person stays. The person can no longer sign in, but it can still be used for presence detection, shown on the map, and used in automations.
+- 如果您删除人员，其关联的用户账户也会被删除。
+- 如果您只删除用户，人员会保留。该人员无法再登录，但仍可用于在场检测、显示在地图上，并用于自动化中。
 
-### Prerequisites
+### 前提条件
 
-- You need administrator rights.
-- You cannot delete the owner account or the account you are currently signed in with.
+- 您需要管理员权限。
+- 您无法删除所有者账户或您当前登录所用的账户。
 
-### To delete a person and its user account
+### 删除人员及其用户账户
 
-1. Go to {% my people title="**Settings** > **People**" %} and select the person you want to delete.
-2. At the bottom of the dialog, select **Delete**.
-3. To confirm, select **OK**.
+1. 前往 {% my people title="**设置** > **人员**" %} 并选择您要删除的人员。
+2. 在对话框底部，选择 **删除**。
+3. 要确认，请选择 **确定**。
 
-### To delete only the user account and keep the person
+### 只删除用户账户并保留人员
 
-Delete only the user when you want to revoke someone's access to Home Assistant while still tracking them for presence. For example, when a household member should no longer be able to sign in, but you still want their presence to drive automations and show on the map.
+当您想撤销某人对 Home Assistant 的访问权限，但仍希望追踪其在场状态时，可以只删除用户。例如，当家庭成员不应再能登录，但您仍希望其在场状态驱动自动化并显示在地图上时。
 
 {% important %}
-**Risk of losing the user account**
+**丢失用户账户的风险**
 
-Turning off **Allow login** permanently deletes the user account and its login credentials. You cannot link the same account to the person again later.
+关闭 **允许登录** 将永久删除该用户账户及其登录凭据。您以后无法再将同一账户关联到该人员。
 
-To avoid this:
+为避免这种情况：
 
-- If the person should only stop signing in for a while, deactivate the user account instead. On the **Users** tab, select the user, turn off **Active**, and select **Save**.
+- 如果该人员只是暂时不应登录，请改为停用该用户账户。在 **用户** 标签页上，选择该用户，关闭 **活跃**，然后选择 **保存**。
 {% endimportant %}
 
-1. Go to {% my people title="**Settings** > **People**" %} and select the person whose login you want to delete.
-2. Turn off **Allow login**.
-3. In the **Delete user account** dialog, select **Delete**.
+1. 前往 {% my people title="**设置** > **人员**" %} 并选择您要删除其登录的人员。
+2. 关闭 **允许登录**。
+3. 在 **删除用户账户** 对话框中，选择 **删除**。
 
-The user account and its login credentials are deleted, but the person remains.
+该用户账户及其登录凭据将被删除，但人员会保留。
 
-### To delete a user via the Users tab
+### 通过用户标签页删除用户
 
-You can also delete a user account without going through the person. This is useful for user-only accounts.
+您也可以不通过人员直接删除用户账户。这对于仅用户的账户很有用。
 
-1. Go to {% my people title="**Settings** > **People**" %} and select the **Users** tab.
-2. Select the user you want to delete.
-3. At the bottom of the dialog, select **Delete user**.
-4. To confirm, select **OK**.
+1. 前往 {% my people title="**设置** > **人员**" %} 并选择 **用户** 标签页。
+2. 选择您要删除的用户。
+3. 在对话框底部，选择 **删除用户**。
+4. 要确认，请选择 **确定**。

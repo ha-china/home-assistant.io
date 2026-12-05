@@ -1,33 +1,31 @@
 ---
-title: "About the blueprint schema"
-description: "Introduction to the blueprint schema."
+title: "关于蓝图（blueprint）模式"
+description: "蓝图模式简介。"
 related:
   - docs: /docs/blueprint/
-    title: About blueprints
+    title: 关于蓝图
   - docs: /docs/blueprint/selectors/
-    title: Blueprint selectors
+    title: 蓝图选择器
   - docs: /docs/automation/using_blueprints/
-    title: Using blueprints in automations
+    title: 在自动化中使用蓝图
   - docs: /docs/blueprint/tutorial/
-    title: "Tutorial: Create an automation blueprint"
-  - title: "Blueprint community forum"
+    title: "教程：创建自动化蓝图"
+  - title: "蓝图社区论坛"
     url: /get-blueprints
 ---
 
-## The blueprint schema
+## 蓝图模式
 
-Blueprint schemas currently supports three types of schema depending on its domain: [`automation`](/docs/automation/yaml/); `script`; and [`template`](/integrations/template/#using-blueprints).
+蓝图模式目前根据其所属域（domain）支持三种模式类型：[`automation`](/docs/automation/yaml/)、`script` 和 [`template`](/integrations/template/#using-blueprints)。
 
-The configuration schema of a blueprint consists of 2 parts:
+蓝图的配置模式由 2 部分组成：
 
-1. The blueprint's high-level metadata: name, domain and, optionally, any input required from the user.
-2. The schema for the blueprint domain it describes.
+1. 蓝图的高层元数据：名称、域，以及（可选的）需要用户提供的输入。
+2. 蓝图所描述的域的模式。
 
-The first part is referred to as the *blueprint schema*. It contains the
-blueprint's metadata.
+第一部分被称为*蓝图模式*。它包含蓝图的元数据。
 
-Minimum required metadata for a blueprint is its name and domain. In its most basic form,
-a blueprint looks like:
+蓝图所需的最低元数据是其名称和域。在最基本的形式下，蓝图如下所示：
 
 ```yaml
 blueprint:
@@ -35,107 +33,90 @@ blueprint:
   domain: automation
 ```
 
-Although this is a valid blueprint, it is not very useful.
+虽然这是一个有效的蓝图，但它并没有什么用处。
 
-The second part depends on its domain, the type of blueprint. For example, when creating a blueprint for an automation, the full
-schema for an [automation](/docs/automation/yaml/) applies.
+第二部分取决于其域，即蓝图的类型。例如，在为自动化创建蓝图时，将适用[自动化](/docs/automation/yaml/)的完整模式。
 
 
-This is the full blueprint schema:
+以下是完整的蓝图模式：
 
 {% configuration %}
 name:
-  description: The name of the blueprint. Keep this short and descriptive.
+  description: 蓝图的名称。请保持简短且具有描述性。
   type: string
   required: true
 description:
   description: >
-    The description of the blueprint. While optional, this field is highly
-    recommended. Describe what the blueprint does and describe the inputs the blueprint requires. The description can
-    include [Markdown](https://commonmark.org/help/).
+    蓝图的描述。虽然此字段是可选的，但强烈建议填写。描述蓝图的功能以及蓝图所需的输入。描述可以包含 [Markdown](https://commonmark.org/help/)。
   type: string
   required: false
 domain:
   description: >
-    The domain in which this blueprint is used. Currently, only three types,
-    [`automation`](/docs/automation/yaml/), `script` and [`template`](/integrations/template/#using-blueprints) are supported.
+    使用此蓝图的域。目前仅支持三种类型：[`automation`](/docs/automation/yaml/)、`script` 和 [`template`](/integrations/template/#using-blueprints)。
   type: string
   required: true
 author:
-  description: The name of the blueprint author.
+  description: 蓝图作者的名称。
   type: string
   required: false
 homeassistant:
   description: >
-    Home Assistant version required for the blueprint to work successfully.
+    蓝图成功运行所需的 Home Assistant 版本。
   type: map
   required: false
   keys:
     min_version:
       description: >
-        Minimum required version of Home Assistant to use the blueprint in the format of
-        *major*.*minor*.*patch* (all parts are required). For example, `2022.4.0`. It is
-        important to set this if the blueprint uses any features introduced in recent
-        releases to head off issues.
+        使用该蓝图所需的 Home Assistant 最低版本，格式为 *major*.*minor*.*patch*（所有部分均为必填）。例如 `2022.4.0`。如果蓝图使用了近期版本中引入的任何功能，设置此项非常重要，以避免出现问题。
       type: string
       required: false
 input:
   description: >
-    A dictionary of defined user inputs or sections. These are the input fields that the
-    consumer of your blueprint can provide using YAML definition, or via
-    a configuration form in the UI. Sections provide a way to visually group a set of 
-    related inputs (see below).
+    已定义的用户输入或分区的字典。这些是蓝图的消费者可以通过 YAML 定义或 UI 中的配置表单提供的输入字段。分区提供了一种将一组相关输入在视觉上进行分组的方式（见下文）。
   type: map
   required: false
 {% endconfiguration %}
 
-### Blueprint inputs
+### 蓝图输入
 
-A blueprint can accept one or multiple inputs from the user, but does not require any input.
+蓝图可以接受用户的一个或多个输入，但并不要求必须有输入。
 
-These inputs can be of any type (string, boolean, list, map). They can have
-a default value and provide a [selector](/docs/blueprint/selectors/) that
-ensures a matching input field in the user interface.
+这些输入可以是任何类型（字符串、布尔值、列表、映射）。它们可以有默认值，并提供一个[选择器](/docs/blueprint/selectors/)，以确保在用户界面中显示匹配的输入字段。
 
-A blueprint input has the following configuration:
+蓝图输入具有以下配置：
 
 {% configuration %}
   name:
-    description: The name of the input field.
+    description: 输入字段的名称。
     type: string
     required: false
   description:
     description: >
-      A short description of the input field. Keep this short and descriptive.
-      The description can include [Markdown](https://commonmark.org/help/).
+      输入字段的简短描述。请保持简短且具有描述性。描述可以包含 [Markdown](https://commonmark.org/help/)。
     type: string
     required: false
   selector:
     description: >
-      The [selector](/docs/blueprint/selectors/) to use for this input. A
-      selector defines how the input is displayed in the frontend UI.
+      用于此输入的[选择器](/docs/blueprint/selectors/)。选择器定义了该输入在前端 UI 中的显示方式。
     type: selector
     required: false
   default:
     description: >
-      The default value of this input, in case the input is not provided
-      by the user of this blueprint.
+      此输入的默认值，用于在蓝图的使用者未提供该输入时使用。
     type: any
     required: false
   visible:
     description: >
-      Show this input only while other inputs have certain values. See
-      [showing inputs based on other inputs](#showing-inputs-based-on-other-inputs).
+      仅当其他输入具有特定值时才显示此输入。参见[基于其他输入显示输入](#showing-inputs-based-on-other-inputs)。
     type: [boolean, map, list]
     default: true
     required: false
 
 {% endconfiguration %}
 
-Each input field can be referred to, outside of the blueprint metadata, using
-the `!input` custom YAML tag before its name.
+每个输入字段都可以在蓝图元数据之外，通过在其名称前使用 `!input` 自定义 YAML 标签来引用。
 
-The following example shows a minimal *blueprint schema* with a single input:
+以下示例展示了一个带有单个输入的最小*蓝图模式*：
 
 ```yaml
 blueprint:
@@ -147,65 +128,59 @@ blueprint:
       name: Example input
 ```
 
-In the above example, `my_input` is the identifier of the input. It can be
-referenced by using the `!input my_input` custom tag.
+在上面的示例中，`my_input` 是该输入的标识符。可以通过使用 `!input my_input` 自定义标签来引用它。
 
-In this example, no [`selector`](/docs/blueprint/selectors/) was provided. In the user interface, a text input field would be shown to the user.
-It is then up to the user to find out what to enter there. Blueprints that come with [selectors](/docs/blueprint/selectors/) are easier to use.
+在此示例中，未提供[`选择器`](/docs/blueprint/selectors/)。在用户界面中，将向用户显示一个文本输入字段。用户需要自行判断该输入什么。带有[选择器](/docs/blueprint/selectors/)的蓝图更易于使用。
 
-A blueprint can have as many inputs as you like.
+蓝图可以拥有任意数量的输入。
 
-### Blueprint input sections
+### 蓝图输入分区
 
-One or more input sections can be added under the main `input` key. Each section visually groups the inputs in that section, 
-allows an optional description, and optionally allows for collapsing those inputs. Note that the section only impacts how 
-inputs are displayed to the user when they fill in the blueprint. Inputs must have unique names and be referenced directly
-by their name; not by section and name.
+可以在主 `input` 键下添加一个或多个输入分区。每个分区会在视觉上对该分区中的输入进行分组，允许添加可选的描述，并可选择允许折叠这些输入。请注意，分区仅影响用户填写蓝图时输入的显示方式。输入必须具有唯一的名称，并直接通过其名称引用；而不是通过分区和名称。
 
-A section is differentiated from an input by the presence of an additional `input` key within that section. 
+分区与输入的区别在于该分区内存在一个额外的 `input` 键。
 
 {% caution %}
-Input sections are a new feature in version 2024.6.0. Set the `min_version` for the blueprint to at least this version if using input sections. Otherwise, the blueprint will generate errors on older versions. See [this section](/docs/blueprint/schema/#min_version) for more details.
+输入分区是 2024.6.0 版本中的新功能。如果使用输入分区，请将蓝图的 `min_version` 设置为至少此版本。否则，蓝图在较旧版本上会产生错误。更多详情请参见[此部分](/docs/blueprint/schema/#min_version)。
 {% endcaution %}
 
-The full configuration for an input section is below:
+输入分区的完整配置如下：
 
 {% configuration %}
 
 name:
-  description: A name for the section. If omitted the key of the section is used.
+  description: 分区的名称。如果省略，则使用分区的键。
   type: string
   required: false
 icon:
-  description: An icon to display next to the name of the section.
+  description: 显示在分区名称旁边的图标。
   type: string
   required: false
 description:
   description: >
-    An optional description of this section, which will be displayed at the top of the section.
-    The description can include [Markdown](https://commonmark.org/help/).
+    此分区的可选描述，将显示在分区的顶部。描述可以包含 [Markdown](https://commonmark.org/help/)。
   type: string
   required: false
 collapsed:
-  description: If `true`, the section will be collapsed by default. Useful for optional or less important inputs. All collapsed inputs must also have a defined `default` before they can be hidden.
+  description: 如果为 `true`，则该分区默认折叠。适用于可选或不太重要的输入。所有折叠的输入还必须定义了 `default` 才能被隐藏。
   type: boolean
   default: false
   required: false
 visible:
-  description: Show this section and its inputs only while other inputs have certain values. See [showing inputs based on other inputs](#showing-inputs-based-on-other-inputs).
+  description: 仅当其他输入具有特定值时才显示此分区及其输入。参见[基于其他输入显示输入](#showing-inputs-based-on-other-inputs)。
   type: [boolean, map, list]
   default: true
   required: false
 input:
   description: >
-    A dictionary of defined user inputs within this section.
+    此分区中已定义的用户输入的字典。
   type: map
   required: true
 
 {% endconfiguration %}
 
 
-The following example shows a *blueprint schema* with some inputs in a section:
+以下示例展示了一个在分区中包含一些输入的*蓝图模式*：
 
 ```yaml
 blueprint:
@@ -225,9 +200,9 @@ blueprint:
           name: 2nd example input
 ```
 
-### Showing inputs based on other inputs
+### 基于其他输入显示输入
 
-An input or a section can be shown only while other inputs have certain values, using `visible`. This keeps the form short when some inputs only matter for one choice.
+可以使用 `visible` 使某个输入或分区仅在其他输入具有特定值时才显示。当某些输入仅与某一个选择相关时，这可以使表单保持简短。
 
 ```yaml
 blueprint:
@@ -255,40 +230,36 @@ blueprint:
           unit_of_measurement: "%"
 ```
 
-In this example, **Brightness** is only shown when **Dimming** is set to `fixed`.
+在此示例中，**亮度（Brightness）**仅在**调光（Dimming）**设置为 `fixed` 时才显示。
 
-A condition looks at the value of another input, by its name. The input can be in any section.
+条件通过名称查看另一个输入的值。该输入可以位于任何分区中。
 
 {% configuration %}
 field:
-  description: The name of the input to look at.
+  description: 要查看的输入的名称。
   type: string
   required: true
 operator:
   description: >
-    How to compare the input with `value`: `eq` (equal), `not_eq` (not equal), `in` (one of the values in a list),
-    `not_in` (none of the values in a list), `exists` (the input has a value), or `not_exists` (the input has no value).
+    如何将输入与 `value` 进行比较：`eq`（等于）、`not_eq`（不等于）、`in`（是列表中的值之一）、`not_in`（不是列表中的任何值）、`exists`（输入有值）或 `not_exists`（输入没有值）。
   type: string
   default: eq
   required: false
 value:
   description: >
-    The value to compare the input with: a string, a number, or a boolean. Use a list of them for `in` and `not_in`.
-    Required for all operators except `exists` and `not_exists`.
+    用于与输入进行比较的值：字符串、数字或布尔值。对于 `in` 和 `not_in`，请使用它们的列表。除 `exists` 和 `not_exists` 外，所有运算符均必填。
   type: any
   required: false
 {% endconfiguration %}
 
-`visible` also accepts a list of conditions, which must all match, or `true` or `false`.
+`visible` 还接受一个条件列表，所有条件都必须匹配，或者接受 `true` 或 `false`。
 
-When an input is hidden, the user doesn't need to fill it in, and anything they entered is ignored. Where the blueprint uses it with `!input`, it gets its `default`, or nothing if it has no default. An input in a hidden section is hidden too.
+当输入被隐藏时，用户无需填写它，用户输入的任何内容都会被忽略。当蓝图通过 `!input` 使用它时，它将获得其 `default`，如果没有默认值则为空。隐藏分区中的输入也会被隐藏。
 
-### Blueprint inputs in templates
+### 模板中的蓝图输入
 
-The inputs are available as custom YAML tags, but not as template variables.
-To use a blueprint input in a template, it first needs to be exposed as either
-a [script level variable](/integrations/script/#variables) or in
-a [**Define variables**](/building-blocks/variables/) building block.
+输入可以作为自定义 YAML 标签使用，但不能作为模板变量使用。
+要在模板中使用蓝图输入，首先需要将其暴露为[脚本级变量](/integrations/script/#variables)，或通过[**定义变量**](/building-blocks/variables/)构建模块。
 
 ```yaml
 variables:
@@ -296,13 +267,13 @@ variables:
   my_input: !input my_input
 ```
 
-### Example blueprints
+### 蓝图示例
 
-The [built-in blueprints][blueprint-built-in]
-are great examples to get a bit of a feeling of how blueprints work.
+[内置蓝图][blueprint-built-in]
+是帮助您感受蓝图工作方式的绝佳示例。
 
-Here is the built-in motion light automation blueprint.
-Note the *blueprint schema* under the blueprint key is followed by its domain schema. In this example, an automation schema.
+以下是内置的移动侦测灯光自动化蓝图。
+请注意，蓝图键下的*蓝图模式*之后紧随其域模式。在此示例中，为自动化模式。
 
 ```yaml
 blueprint:

@@ -1,144 +1,144 @@
 ---
-title: "Automation targets: entities, devices, areas, floors, and labels"
-description: "Use areas, floors, labels, and devices as targets in automations. Learn which entities a target covers, how to exclude some of them, and how triggers and conditions react when a target covers several entities."
+title: "自动化目标：实体、设备、区域、楼层和标签"
+description: "在自动化中使用区域、楼层、标签和设备作为目标。了解目标涵盖哪些实体、如何排除其中部分实体，以及当目标涵盖多个实体时触发器和条件如何反应。"
 related:
   - docs: /docs/automation/basics/
-    title: Understanding automations
+    title: 了解自动化
   - docs: /docs/automation/trigger/
-    title: Automation triggers
+    title: 自动化触发器
   - docs: /docs/automation/condition/
-    title: Automation conditions
+    title: 自动化条件
   - docs: /docs/automation/action/
-    title: Actions in automations and scripts
+    title: 自动化和脚本中的动作
   - docs: /docs/organizing/
-    title: Grouping your assets
+    title: 对你的资产进行分组
 ---
 
-A target is what a {% term trigger %}, a {% term condition %}, or an {% term action %} works with, in both {% term automations %} and {% term scripts %}. A trigger monitors its targets for a change, a condition checks the {% term state %} of its targets, and an action controls its targets. For example, the **Light turned on** trigger reacts when a targeted light turns on, and the **Turn on light** action turns on the targeted lights.
+目标是 {% term trigger %}、{% term condition %} 或 {% term action %} 所操作的对象，适用于 {% term automations %} 和 {% term scripts %}。触发器监视其目标的变化，条件检查其目标的 {% term state %}，动作控制其目标。例如，**Light turned on** 触发器在目标灯打开时作出反应，而 **Turn on light** 动作会打开目标灯。
 
-A target can be a single {% term entity %}, or a group of entities, such as all lights in an {% term area %}, like a room in your home. Home Assistant finds the matching entities for you.
+目标可以是单个 {% term entity %}，也可以是一组实体，例如某个 {% term area %} 中的所有灯，比如你家里的一个房间。Home Assistant 会为你找出匹配的实体。
 
-## Types of targets
+## 目标的类型
 
-You can use one or more targets in a trigger, condition, or action. You can also combine different target types, for example, one entity and an entire area.
+你可以在触发器、条件或动作中使用一个或多个目标。你还可以组合不同的目标类型，例如一个实体和整个区域。
 
-- **Entity**: That one entity, for example, the hallway light.
-- **Device**: The matching entities of that {% term device %}. If the device has [child devices](/docs/configuration/customizing-entities/#parent-and-child-devices), such as the outlets of a power strip, their matching entities are part of the target as well.
-- **Area**: The matching entities in that area.
-- **Floor**: The matching entities in all areas on that {% term floor %}.
-- **Label**: The matching entities that have that {% term label %}. If the label is on a device or an area, the matching entities of that device or area are part of the target as well.
+- **实体**：那一个实体，例如走廊的灯。
+- **设备**：该 {% term device %} 的匹配实体。如果该设备有[子设备](/docs/configuration/customizing-entities/#parent-and-child-devices)，例如插线板上的插座，它们的匹配实体也属于该目标。
+- **区域**：该区域中的匹配实体。
+- **楼层**：该 {% term floor %} 上所有区域中的匹配实体。
+- **标签**：带有该 {% term label %} 的匹配实体。如果标签在设备或区域上，则该设备或区域的匹配实体也属于该目标。
 
-## Entities that are part of a target
+## 属于目标的实体
 
-When a target is a device, an area, a floor, or a label, not every entity that belongs to it is part of the target. An entity is part of a target if both of the following are true:
+当目标是设备、区域、楼层或标签时，并非属于它的每个实体都是目标的一部分。只有同时满足以下两个条件，实体才属于目标：
 
-- It belongs to the device, area, floor, or label you selected.
-- The trigger, condition, or action can work with it.
+- 它属于你选择的设备、区域、楼层或标签。
+- 触发器、条件或动作能够操作它。
 
-For example, a **Light turned on** trigger that targets the living room area monitors all lights in the living room.
+例如，以客厅区域为目标的 **Light turned on** 触发器会监视客厅中的所有灯。
 
-An entity belongs to an area if one of the following is true:
+实体属于某个区域，只要满足以下条件之一：
 
-- The entity is assigned to that area.
-- The device of the entity is in that area, and the entity has no area of its own.
+- 该实体被分配到了该区域。
+- 该实体的设备在该区域中，且该实体自身没有区域。
 
-To learn how to assign devices and entities to areas, refer to [Grouping your assets](/docs/organizing/).
+要了解如何将设备和实体分配到区域，请参阅[对你的资产进行分组](/docs/organizing/)。
 
-If you select an entity directly, it's always part of the target, even if it's one of the entities listed in the next section.
+如果你直接选择了一个实体，它始终是目标的一部分，即使它是下一节中列出的实体之一。
 
-## Entities that are not part of a target
+## 不属于目标的实体
 
-Some entities are not part of a target, even if they belong to the device, area, floor, or label you selected.
+有些实体不属于目标，即使它们属于你选择的设备、区域、楼层或标签。
 
-The following entities are not part of a target because of what the trigger, condition, or action works with:
+以下实体因为触发器、条件或动作所操作的对象而不属于目标：
 
-- Entities of a different type. For example, for **Light turned on**, the switches and sensors in the room are not part of the target, and for **Window opened**, door sensors are not, because the trigger checks the device class.
-- For triggers and conditions, the members of [old-style groups](/integrations/group/#old-style-groups). These are groups set up in YAML, with an entity ID that starts with `group.`, such as `group.downstairs_lights`.
+- 不同类型的实体。例如，对于 **Light turned on**，房间里的开关和传感器不属于目标；对于 **Window opened**，门传感器不属于目标，因为触发器会检查设备类别。
+- 对于触发器和条件，[旧式分组](/integrations/group/#old-style-groups)的成员。这些是在 YAML 中设置的分组，其实体 ID 以 `group.` 开头，例如 `group.downstairs_lights`。
 
-The following entities are not part of a target because of how they are set up:
+以下实体因为其设置方式而不属于目标：
 
-- Entities that you assigned to a different area than their device, when you target the area of the device. These entities belong to their own area only.
-- [Hidden entities](/docs/configuration/customizing-entities/#hidden-entities). For example, if an action turns on all lights in the living room, a hidden light in that room stays off. To hide or show an entity, refer to [Hiding an entity](/docs/configuration/customizing-entities/#hiding-an-entity).
-- Configuration and diagnostic entities, such as a firmware update or the signal strength of a device. If you put a label on the entity itself, and target that label, the entity is part of the target.
-  - Battery triggers and conditions, such as [Battery became low](/triggers/battery.became_low/) and [Battery is low](/conditions/battery.is_low/), are an exception. They include configuration and diagnostic entities, because many devices show their battery as a diagnostic entity.
+- 当你以设备的区域为目标时，被你分配到与其设备不同区域的实体。这些实体只属于它们自己的区域。
+- [隐藏实体](/docs/configuration/customizing-entities/#hidden-entities)。例如，如果某个动作打开客厅中的所有灯，该房间中隐藏的灯将保持关闭。要隐藏或显示实体，请参阅[隐藏实体](/docs/configuration/customizing-entities/#hiding-an-entity)。
+- 配置和诊断实体，例如固件更新或设备的信号强度。如果你把标签放在实体本身上并以该标签为目标，则该实体属于目标。
+  - 电池触发器和条件是例外，例如 [Battery became low](/triggers/battery.became_low/) 和 [Battery is low](/conditions/battery.is_low/)。它们包含配置和诊断实体，因为许多设备将电池显示为诊断实体。
 
-## Targets stay up to date
+## 目标保持最新
 
-Home Assistant keeps the entities in a target up to date. If you've selected an area as a target, and later add a light to that area, the light becomes part of the target right away. You don't need to edit the automation.
+Home Assistant 会保持目标中的实体为最新状态。如果你选择了一个区域作为目标，之后向该区域添加了一盏灯，这盏灯会立即成为目标的一部分。你无需编辑自动化。
 
-## Excluding targets
+## 排除目标
 
-Sometimes a target is broader than you want. For example, you want to turn on all lights on the ground floor, except the lights in the kitchen. You can exclude entities, devices, areas, floors, and labels from the targets of a trigger, condition, or action.
+有时目标比你想要的范围更广。例如，你想打开一楼的所有灯，但排除厨房里的灯。你可以从触发器、条件或动作的目标中排除实体、设备、区域、楼层和标签。
 
-- To exclude something that isn't shown in the targets, select **Exclude target** under **Targets**, and then select what to leave out. For example, select a label to leave out all entities with that label.
-- To exclude some of the entities a target covers, open the target's details, clear the checkboxes for the items you want to leave out, and then select **Apply**. To include them again, select the checkbox again and select **Apply**.
+- 要排除未显示在目标中的内容，请在 **Targets** 下选择 **Exclude target**，然后选择要排除的内容。例如，选择一个标签以排除所有带有该标签的实体。
+- 要排除目标涵盖的部分实体，请打开目标的详细信息，清除要排除项的复选框，然后选择 **Apply**。要重新包含它们，请再次选中复选框并选择 **Apply**。
 
-Each exclusion is listed below the targets it excludes, with the number of entities it removes. An exclusion applies to all targets. If an exclusion matches nothing in the targets, it has no effect and is listed under **Exclusions with no effect**, where you can remove it.
+每个排除项都列在它所排除的目标下方，并显示它移除的实体数量。排除项适用于所有目标。如果某个排除项在目标中没有匹配到任何内容，它将不起作用，并会列在 **Exclusions with no effect** 下，你可以在那里将其移除。
 
-Exclusions stay up to date, like targets. If you exclude an area and later add a light to that area, the light is left out as well. An entity excluded by an area, a device, a floor, or a label can't be included again on its own. The same applies to an entity whose exclusion also leaves out entities from another target. To include it again, remove that exclusion.
+排除项与目标一样保持最新。如果你排除了一个区域，之后向该区域添加了一盏灯，这盏灯也会被排除。被区域、设备、楼层或标签排除的实体无法再被单独重新包含。对于其排除项同时也排除了另一个目标中实体的实体，也是如此。要重新包含它，请移除该排除项。
 
-If you exclude a {% term group %}, only the group entity is excluded, not its members.
-If you exclude an [old-style group](/integrations/group/#old-style-groups), such as `group.downstairs_lights`:
+如果你排除一个 {% term group %}，只有分组实体会被排除，其成员不会被排除。
+如果你排除一个[旧式分组](/integrations/group/#old-style-groups)，例如 `group.downstairs_lights`：
 
-- In actions: the group entity is excluded, as well as its members and any groups nested inside it.
-- In triggers and conditions: only the group entity is excluded, not its members. Exclude its members, their area, or their label separately.
+- 在动作中：分组实体及其成员以及嵌套在其中的任何分组都会被排除。
+- 在触发器和条件中：只有分组实体会被排除，其成员不会被排除。请单独排除其成员、它们的区域或它们的标签。
 
-## When a target covers several entities
+## 当目标涵盖多个实体时
 
-When a target covers more than one entity, you can decide how the trigger or condition combines them. The **Trigger when** and **Condition passes if** options are only shown when the target covers more than one entity.
+当目标涵盖多个实体时，你可以决定触发器或条件如何组合它们。**Trigger when** 和 **Condition passes if** 选项仅在目标涵盖多个实体时显示。
 
-### Triggers: Each, First, and All
+### 触发器：Each、First 和 All
 
-Under **Trigger when**, select one of the following:
+在 **Trigger when** 下，选择以下选项之一：
 
-- **Each** (default): The trigger reacts every time one of the targets makes the change. For example, if three lights turn on, the automation starts three times.
-- **First**: The trigger reacts when the first target makes the change. It reacts again only after none of the targets is in that state anymore. For example, the automation starts when the first light in the living room turns on, and doesn't start again until all of them are off.
-- **All**: The trigger reacts when the last target makes the change, so that all targets are in that state. For example, the automation starts when the last window is closed.
+- **Each**（默认）：每当其中一个目标发生该变化时，触发器都会作出反应。例如，如果三盏灯打开，自动化会启动三次。
+- **First**：当第一个目标发生该变化时，触发器作出反应。只有在所有目标都不再处于该状态后，它才会再次作出反应。例如，当客厅中第一盏灯打开时自动化启动，并且直到所有灯都关闭后才会再次启动。
+- **All**：当最后一个目标发生该变化时，触发器作出反应，此时所有目标都处于该状态。例如，当最后一扇窗户关闭时自动化启动。
 
-For **First** and **All**, Home Assistant skips targets that are **Unavailable** or **Unknown**. Most triggers also don't react when a target comes back from **Unavailable** or **Unknown**. For details, refer to [Unavailable and unknown state behavior in triggers](/docs/automation/trigger/#unavailable-and-unknown-state-behavior-in-triggers).
+对于 **First** 和 **All**，Home Assistant 会跳过处于 **Unavailable** 或 **Unknown** 状态的目标。大多数触发器在目标从 **Unavailable** 或 **Unknown** 恢复时也不会作出反应。详情请参阅[触发器中不可用和未知状态的行为](/docs/automation/trigger/#unavailable-and-unknown-state-behavior-in-triggers)。
 
-If the trigger has a **For at least** duration, it reacts only after the change has lasted that long. Home Assistant times the duration as follows:
+如果触发器设置了 **For at least** 持续时间，则只有在该变化持续了那么久之后它才会作出反应。Home Assistant 按如下方式计时：
 
-- With **Each**, it times the duration separately for every target.
-- With **First** and **All**, it times the duration once, for all the entities covered by the target.
-- A restart of Home Assistant, or a reload of the automation, stops the timing.
-- After a restart or reload, the timing only starts again when the target changes again, even if the target is still in the new state. For details, refer to [How automations react to changes](/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change).
+- 使用 **Each** 时，它会为每个目标分别计时。
+- 使用 **First** 和 **All** 时，它会为目标涵盖的所有实体统一计时一次。
+- 重启 Home Assistant 或重新加载自动化会停止计时。
+- 重启或重新加载后，只有当目标再次发生变化时才会重新开始计时，即使目标仍处于新状态。详情请参阅[自动化如何对变化作出反应](/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change)。
 
-When an automation starts, the trigger data describes the one entity that made the change, not the entire target. For example, `trigger.entity_id` is the light that turned on, and `trigger.from_state` and `trigger.to_state` are the states of that light before and after the change. To learn how to use this data, refer to [Trigger data in templates](/docs/automation/trigger-data/).
+当自动化启动时，触发器数据描述的是发生该变化的那一个实体，而不是整个目标。例如，`trigger.entity_id` 是打开的那盏灯，`trigger.from_state` 和 `trigger.to_state` 是该灯在变化前后的状态。要了解如何使用这些数据，请参阅[模板中的触发器数据](/docs/automation/trigger-data/)。
 
-### Conditions: Any and All
+### 条件：Any 和 All
 
-Under **Condition passes if**, select one of the following:
+在 **Condition passes if** 下，选择以下选项之一：
 
-- **Any** (default): The condition passes if at least one of the targets is in that state. For example, at least one light in the living room is on.
-- **All**: The condition passes only if all targets are in that state. For example, all windows are closed.
+- **Any**（默认）：只要至少一个目标处于该状态，条件即通过。例如，客厅中至少有一盏灯是开着的。
+- **All**：只有所有目标都处于该状态，条件才通过。例如，所有窗户都已关闭。
 
-Targets that are **Unavailable** or **Unknown** don't count. If all targets are **Unavailable** or **Unknown**, **Any** fails and **All** passes. For example, if all window sensors in the bedroom are **Unavailable**, because their hub is offline, **Window is closed** with **All** passes, even though Home Assistant can't tell whether the windows are closed.
+处于 **Unavailable** 或 **Unknown** 状态的目标不计入。如果所有目标都是 **Unavailable** 或 **Unknown**，**Any** 失败而 **All** 通过。例如，如果卧室中所有窗户传感器都处于 **Unavailable** 状态（因为它们的网关离线），使用 **All** 的 **Window is closed** 会通过，即使 Home Assistant 无法判断窗户是否关闭。
 
-**Any** and **All** combine the targets of one condition. To combine different conditions, use the [**And**](/conditions/and/) and [**Or**](/conditions/or/) conditions. For example, to check whether a light is on or a door is open, add an **Or** condition with both conditions in it.
+**Any** 和 **All** 组合的是一个条件的目标。要组合不同的条件，请使用 [**And**](/conditions/and/) 和 [**Or**](/conditions/or/) 条件。例如，要检查灯是否打开或门是否打开，请添加一个包含这两个条件的 **Or** 条件。
 
-### Actions
+### 动作
 
-An action controls all of its targets. For example, if **Turn on light** targets an area, all lights in that area turn on. For details, refer to [Action targets](/docs/automation/action/#action-targets).
+动作会控制其所有目标。例如，如果 **Turn on light** 以一个区域为目标，该区域中的所有灯都会打开。详情请参阅[动作目标](/docs/automation/action/#action-targets)。
 
-#### Targeting all entities or no entities in YAML
+#### 在 YAML 中以所有实体或无实体为目标
 
-In YAML, actions also accept two special values for `entity_id`:
+在 YAML 中，动作还接受 `entity_id` 的两个特殊值：
 
-- `all`: All available entities that the action can control. For example, `light.turn_off` with `entity_id: all` turns off all lights.
-- `none`: No entities. This is useful in a template that sometimes has no target. You can also use `none` for `device_id`, `area_id`, `floor_id`, and `label_id`.
+- `all`：动作可以控制的所有可用实体。例如，`light.turn_off` 配合 `entity_id: all` 会关闭所有灯。
+- `none`：无实体。这在有时没有目标的模板中很有用。你也可以将 `none` 用于 `device_id`、`area_id`、`floor_id` 和 `label_id`。
 
-Triggers and conditions don't support `all` or `none`.
+触发器和条件不支持 `all` 或 `none`。
 
-## Targets in YAML
+## YAML 中的目标
 
-In {% term YAML %}, enter the targets under `target`. Use one or more of the following keys: `entity_id`, `device_id`, `area_id`, `floor_id`, and `label_id`. Each key can contain a single ID or a list of IDs. Use the IDs, not the names.
+在 {% term YAML %} 中，在 `target` 下输入目标。使用以下一个或多个键：`entity_id`、`device_id`、`area_id`、`floor_id` 和 `label_id`。每个键可以包含单个 ID 或 ID 列表。请使用 ID，而不是名称。
 
-To exclude targets, add an `exclude` block to the `target`. It uses the same keys as the target, but it can't use `all` or `none`, and it can't contain another `exclude` block. An `exclude` block on its own is not a valid target.
+要排除目标，请在 `target` 中添加一个 `exclude` 块。它使用与目标相同的键，但不能使用 `all` 或 `none`，也不能包含另一个 `exclude` 块。单独的 `exclude` 块不是有效的目标。
 
-For triggers, set **Trigger when** with `behavior` under `options`. The values are `each`, `first`, and `all`. For conditions, set **Condition passes if** the same way. The values are `any` and `all`.
+对于触发器，在 `options` 下使用 `behavior` 设置 **Trigger when**。取值为 `each`、`first` 和 `all`。对于条件，以相同方式设置 **Condition passes if**。取值为 `any` 和 `all`。
 
-The following automation reacts when the first light in the living room turns on. If all lights upstairs are off, it turns on the hallway lights.
+以下自动化在客厅中第一盏灯打开时作出反应。如果楼上所有灯都关闭，它会打开走廊的灯。
 
 {% example %}
 automation: |
@@ -161,7 +161,7 @@ automation: |
         area_id: hallway
 {% endexample %}
 
-The following action turns on all lights on the ground floor, except the lights in the kitchen and the lights with the **Night light** label:
+以下动作会打开一楼的所有灯，但排除厨房里的灯以及带有 **Night light** 标签的灯：
 
 {% example %}
 action: |

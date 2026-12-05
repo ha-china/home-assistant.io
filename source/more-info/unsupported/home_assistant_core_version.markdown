@@ -1,36 +1,33 @@
 ---
-title: "Home Assistant Core version"
-description: "More information on why Home Assistant Core version marks the installation as unsupported."
+title: "Home Assistant Core 版本"
+description: "有关为什么 Home Assistant Core 版本会导致安装被标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-Supervisor considers Home Assistant Core versions older than 24 months (approximately 24 releases) as unsupported.
-It is strongly recommend to keeping Home Assistant Core updated to the latest version.
-At a minimum, update within 6 months (6 release cycles) to ensure you don't miss
-automatic YAML integration migrations. Migration code that converts YAML-based
-integrations to modern UI-based configuration is only available for 6 months
-after deprecation, which corresponds to 6 Home Assistant Core releases.
+Supervisor 将超过 24 个月（约 24 个版本）未更新的 Home Assistant Core 版本视为不受支持。
+强烈建议将 Home Assistant Core 保持更新到最新版本。
+至少应在 6 个月（6 个发布周期）内进行更新，以确保不会错过
+自动的 YAML 集成迁移。将基于 YAML 的集成转换为现代基于 UI 的配置的迁移代码，
+仅在其被弃用后的 6 个月内可用，对应 6 个 Home Assistant Core 版本。
 
-On installations using an unsupported Home Assistant Core release, the
-Supervisor stops refreshing its update information. This means you will no
-longer receive updates for any component, including Home Assistant Core or
-app (formerly known as add-ons) updates.
+在使用不受支持的 Home Assistant Core 版本的安装上，
+Supervisor 将停止刷新其更新信息。这意味着您将不再收到任何组件的更新，
+包括 Home Assistant Core 或应用（app，以前称为加载项（add-on））的更新。
 
-## The solution
+## 解决方法
 
-1. Since you've not updated your system in a while, it is recommended to
-   [create a backup](/common-tasks/general/backups/) before updating your system.
-    - Make sure to download the backup or store it in a remote location.
+1. 由于您已经有一段时间没有更新系统，建议在更新系统之前
+   [创建备份](/common-tasks/general/backups/)。
+    - 请确保下载该备份或将其存储在远程位置。
 
-2. Update your Home Assistant Core version.
-    - Go to {% my updates title="**System** > **Updates**" %} to update Home Assistant Core.
-    - If you don't see the update, you may have skipped it in the past. To see
-      previously skipped updates, select the three dots {% icon "mdi:dots-vertical" %}
-      and enable skipped updates.
+2. 更新您的 Home Assistant Core 版本。
+    - 前往 {% my updates title="**System** > **Updates**" %} 更新 Home Assistant Core。
+    - 如果您没有看到更新，可能是您之前跳过了它。要查看
+      之前跳过的更新，请选择三个点 {% icon "mdi:dots-vertical" %}
+      并启用已跳过的更新。
 
-    - If you're significantly behind and have YAML-based integrations that need
-      migration, update in increments of no more than 6 releases at a time
-      (for example, from Home Assistant Core 2024.2 to 2024.8, then to 2025.2).
-      - This ensures automatic migrations can run properly during each update.
-      - You can use the Home Assistant CLI to update to a [specific Home Assistant Core version](/common-tasks/os/#home-assistant-versions).
+    - 如果您落后很多个版本，并且有需要迁移的基于 YAML 的集成，请每次更新不超过 6 个版本
+      （例如，从 Home Assistant Core 2024.2 更新到 2024.8，再更新到 2025.2）。
+      - 这可以确保自动迁移在每次更新期间正常运行。
+      - 您可以使用 Home Assistant CLI 更新到[特定的 Home Assistant Core 版本](/common-tasks/os/#home-assistant-versions)。

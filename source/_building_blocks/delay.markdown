@@ -1,39 +1,39 @@
 ---
-title: "Wait for time to pass (delay)"
+title: "等待时间过去（延迟）"
 building_block: delay
 category: waiting
-description: "Pause the automation or script for a set time."
+description: "将自动化或脚本暂停一段设定的时间。"
 related_building_blocks:
   - wait_template
   - wait_for_trigger
 ---
 
-The **Wait for time to pass (delay)** building block pauses the automation or script for a set time. Use it when the next steps should run a while later, for example, to turn off a light 5 minutes after it turned on.
+**等待时间过去（延迟）**构建块会将自动化或脚本暂停一段设定的时间。当后续步骤应在一段时间后运行时可以使用它，例如，在灯打开 5 分钟后将其关闭。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Wait for time to pass (delay)**.
-4. In **Duration**, enter how long to wait.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往 **脚本** 标签页并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 选择 **构建块**，然后选择 **等待时间过去（延迟）**。
+4. 在 **时长** 中，输入等待的时间。
+5. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Duration:
-  description: How long to wait, in hours, minutes, seconds, and milliseconds.
+  description: 等待多长时间，以小时、分钟、秒和毫秒为单位。
   required: true
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `delay`. You can enter the duration in several formats:
+在 YAML 中，使用 `delay`。你可以用多种格式输入时长：
 
-- A number of seconds, for example, `5` to wait 5 seconds, or `1.5` to wait 1.5 seconds.
-- A time in `HH:MM` format, for example, `"01:00"` to wait 1 hour.
-- A time in `HH:MM:SS` format, for example, `"00:01:30"` to wait 1 minute and 30 seconds.
-- A mapping with `days`, `hours`, `minutes`, `seconds`, and `milliseconds`. You can combine them, and you need at least one.
+- 秒数，例如 `5` 表示等待 5 秒，或 `1.5` 表示等待 1.5 秒。
+- `HH:MM` 格式的时间，例如 `"01:00"` 表示等待 1 小时。
+- `HH:MM:SS` 格式的时间，例如 `"00:01:30"` 表示等待 1 分 30 秒。
+- 包含 `days`、`hours`、`minutes`、`seconds` 和 `milliseconds` 的映射。可以组合使用，但至少需要其中一项。
 
 {% example %}
 action: |
@@ -47,46 +47,46 @@ action: |
     minutes: 1
 {% endexample %}
 
-All formats accept templates. This example waits as many minutes as `input_number.minute_delay` is set to:
+所有格式都支持模板。此示例将等待 `input_number.minute_delay` 所设定的分钟数：
 
 {% example %}
 action: |
   delay: "{{ states('input_number.minute_delay') | multiply(60) | int }}"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 delay:
-  description: How long to wait. Use a number of seconds, a time in `HH:MM` or `HH:MM:SS` format, or a mapping with `days`, `hours`, `minutes`, `seconds`, and `milliseconds`. All formats accept templates.
+  description: 等待多长时间。可以使用秒数、`HH:MM` 或 `HH:MM:SS` 格式的时间，或包含 `days`、`hours`、`minutes`、`seconds` 和 `milliseconds` 的映射。所有格式都支持模板。
   required: true
   type: [integer, float, string, map, template]
 {% endoptions_yaml %}
 
-## Good to know
+## 小贴士
 
-- A delay in milliseconds is at least that long, but not exact.
-- A delay with a template can only be edited in YAML.
-- A restart of Home Assistant stops automations and scripts that are waiting. They don't continue after the restart.
+- 以毫秒为单位的延迟至少会持续那么长时间，但并不精确。
+- 使用模板的延迟只能在 YAML 中编辑。
+- 重启 Home Assistant 会停止正在等待的自动化和脚本。重启后它们不会继续执行。
 
-## Examples
+## 示例
 
-### Automation: Turn off the light 5 minutes after the last motion
+### 自动化：在最后一次检测到移动 5 分钟后关闭灯
 
-When the hallway motion sensor detects motion, this automation turns on the hallway light, waits 5 minutes, and turns the light off again. The automation uses the **Restart** [mode](/docs/automation/modes/): each time the sensor detects new motion, the automation starts over, and the 5 minutes start again. With the default **Single** mode, the light turns off 5 minutes after the first motion, even if the sensor detects new motion in the meantime.
+当走廊移动传感器检测到移动时，此自动化会打开走廊灯，等待 5 分钟，然后再次关闭灯。该自动化使用 **重新启动** [模式](/docs/automation/modes/)：每次传感器检测到新的移动时，自动化都会重新开始，5 分钟的计时也会重新开始。如果使用默认的 **单一** 模式，灯会在第一次检测到移动 5 分钟后关闭，即使期间传感器检测到新的移动也是如此。
 
-- **Trigger**: State changed
-  - **Entity**: Hallway motion (`binary_sensor.hallway_motion`)
-  - **To**: Detected
-- **Action**: Turn on light
-  - **Target**: Hallway light (`light.hallway`)
-- **Action**: Wait for time to pass (delay)
-  - **Duration**: `5` minutes
-- **Action**: Turn off light
-  - **Target**: Hallway light (`light.hallway`)
-- **Mode**: Restart. To change it, select **Menu** {% icon "mdi:dots-vertical" %} > **Change mode**.
+- **触发器**：状态改变
+  - **实体**：走廊移动传感器（`binary_sensor.hallway_motion`）
+  - **到**：已检测到
+- **动作**：打开灯
+  - **目标**：走廊灯（`light.hallway`）
+- **动作**：等待时间过去（延迟）
+  - **时长**：`5` 分钟
+- **动作**：关闭灯
+  - **目标**：走廊灯（`light.hallway`）
+- **模式**：重新启动。要更改它，请选择 **菜单** {% icon "mdi:dots-vertical" %} > **更改模式**。
 
-{% details "YAML example" %}
+{% details "YAML 示例" %}
 
 {% example %}
 automation: |

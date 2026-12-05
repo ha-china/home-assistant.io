@@ -10,7 +10,7 @@
   {%- if has_related -%}
   <section class="aside-module grid__item one-whole lap-one-half">
     <div class='section'>
-      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} Related triggers</h2>
+      <h2 class="h1 title epsilon">{% icon "mdi:link-variant" %} 相关触发器</h2>
       <ul class='divided'>
         {%- for trigger_name in page.related_triggers -%}
           {%- assign trg = all_triggers | where: "trigger", trigger_name | first -%}

@@ -1,56 +1,56 @@
 ---
-title: "Types and type conversion"
-description: "Understand the data types in templates and how to convert between them."
+title: "类型与类型转换"
+description: "了解模板中的数据类型以及如何在它们之间进行转换。"
 related:
   - docs: /template-functions/float/
-    title: "`float` filter"
+    title: "`float` 过滤器"
   - docs: /template-functions/int/
-    title: "`int` filter"
+    title: "`int` 过滤器"
   - docs: /template-functions/list/
-    title: "`list` filter"
+    title: "`list` 过滤器"
   - docs: /template-functions/typeof/
-    title: "`typeof` function"
+    title: "`typeof` 函数"
   - docs: /docs/templating/debugging/
-    title: Debugging templates
+    title: 调试模板
 ---
 
-Templates work with several kinds of values: text, numbers, lists, and a few others. Each kind is called a **type**, and knowing which type you have matters because most operations only work with specific types. Trying to do math on text, or count items in an iterable, gives you surprising results until you convert first.
+模板会处理多种类型的值：文本、数字、列表以及其他一些类型。每一种都称为一个**类型**，了解你手上的值是什么类型很重要，因为大多数操作只适用于特定类型。在文本上做数学运算，或者对可迭代对象（iterable）进行计数，在转换之前都会给你带来意想不到的结果。
 
-This page walks through the types you will meet, how they interact, and when you need to convert between them.
+本页将介绍你会遇到的各种类型、它们之间如何交互，以及何时需要在它们之间进行转换。
 
-## The types you will meet
+## 你会遇到的各种类型
 
-- **Text** (`str` or `string`): a piece of text, written in single or double quotes. Every entity state in Home Assistant is stored as text.
-- **Integer** (`int` or `integer`): a whole number without a decimal point. Examples: `0`, `42`, `-7`.
-- **Float** (`float`): a number with a decimal point. Examples: `3.14`, `-0.5`, `22.0`.
-- **Boolean** (`bool` or `boolean`): either `True` or `False`. The answer to yes-or-no questions.
-- **None** (`NoneType` or `None`): the absence of a value. Returned when something does not exist.
-- **List**: an ordered collection of values, written with square brackets. Example: `[1, 2, 3]` or `['kitchen', 'bedroom']`. Also called an array or sequence.
-- **Dictionary** (`dict`): a set of key/value pairs, written with curly braces. Example: `{'temp': 22, 'humidity': 54}`. Also called a map or mapping.
-- **Iterable**: a sequence of values you can loop over **once**. Also called a generator. Filters like [`map`](/template-functions/map/), [`select`](/template-functions/select/), and [`selectattr`](/template-functions/selectattr/) return iterables. You cannot count them, index them, or use them twice until you turn them into a list. Covered in detail [below](#iterables-look-like-lists-but-are-not).
-- **Datetime**: a moment in time with a date, time, and time zone. Returned by `now()` and the `last_changed` attribute on states.
+- **文本**（`str` 或 `string`）：一段文本，用单引号或双引号书写。Home Assistant 中每个实体的状态都以文本形式存储。
+- **整数**（`int` 或 `integer`）：不带小数点的整数。例如：`0`、`42`、`-7`。
+- **浮点数**（`float`）：带小数点的数字。例如：`3.14`、`-0.5`、`22.0`。
+- **布尔值**（`bool` 或 `boolean`）：`True` 或 `False`。用于回答是或否的问题。
+- **None**（`NoneType` 或 `None`）：值的缺失。当某个东西不存在时返回。
+- **列表**（List）：一组有序的值，用方括号书写。例如：`[1, 2, 3]` 或 `['kitchen', 'bedroom']`。也称为数组（array）或序列（sequence）。
+- **字典**（`dict`）：一组键/值对，用花括号书写。例如：`{'temp': 22, 'humidity': 54}`。也称为映射（map 或 mapping）。
+- **可迭代对象**（Iterable）：可以**一次性**遍历的值序列。也称为生成器（generator）。像 [`map`](/template-functions/map/)、[`select`](/template-functions/select/) 和 [`selectattr`](/template-functions/selectattr/) 这样的过滤器会返回可迭代对象。在将其转换为列表之前，你无法对它们计数、索引或使用两次。详细内容见[下文](#iterables-look-like-lists-but-are-not)。
+- **日期时间**（Datetime）：带有日期、时间和时区的某一时刻。由 `now()` 和状态上的 `last_changed` 属性返回。
 
-## Why types matter
+## 为什么类型很重要
 
-Most functions and operators only work with specific types. Here are some examples:
+大多数函数和运算符只适用于特定类型。以下是一些例子：
 
-- Math operators (`+`, `-`, `*`, `/`) need **numbers**. Using them on text fails.
-- `| count` or `| length` needs a **list** or similar countable. It does not work on an iterable.
-- Comparison with `<`, `>` works on numbers correctly, but on text it compares alphabetically (`'6' > '10'` is `True` because `'6'` comes after `'1'`).
-- The `in` operator works on lists, text, and dicts, but the behavior is different for each.
+- 数学运算符（`+`、`-`、`*`、`/`）需要**数字**。对文本使用它们会失败。
+- `| count` 或 `| length` 需要**列表**或类似的可计数对象。它不能用于可迭代对象。
+- 使用 `<`、`>` 对数字进行比较是正确的，但对文本则是按字母顺序比较（`'6' > '10'` 为 `True`，因为 `'6'` 排在 `'1'` 之后）。
+- `in` 运算符可用于列表、文本和字典，但对每种类型的行为都不同。
 
-When a template produces an unexpected result, the type of the values involved is usually the first thing to check.
+当模板产生意外结果时，通常首先要检查的就是所涉及值的类型。
 
-## Every state is text
+## 每个状态都是文本
 
-This is the single most important type fact in Home Assistant templates: **every entity state is stored as text**. Even when a sensor looks like it reports a number, `states('sensor.temperature')` returns the text `'22.5'`, not the number `22.5`.
+这是 Home Assistant 模板中最重要的类型事实：**每个实体状态都以文本形式存储**。即使传感器看起来报告的是数字，`states('sensor.temperature')` 返回的也是文本 `'22.5'`，而不是数字 `22.5`。
 
 {% example %}
 template: "{{ states('sensor.temperature') | typeof }}"
 output: "str"
 {% endexample %}
 
-This is why you see `| float(0)` or `| int(0)` everywhere in template examples. Before you can do math, compare numerically, or average a bunch of values, you have to convert them to numbers.
+这就是为什么你在模板示例中到处都能看到 `| float(0)` 或 `| int(0)`。在进行数学运算、数值比较或求平均值之前，你必须先把它们转换为数字。
 
 {% example %}
 template: |
@@ -66,17 +66,17 @@ template: |
 output: "41.0"
 {% endexample %}
 
-## Converting between types
+## 在类型之间转换
 
-Each type has a matching filter (and function) to convert a value to that type:
+每种类型都有一个对应的过滤器（和函数）来将值转换为该类型：
 
-- [`| float(default)`](/template-functions/float/): converts to a decimal number. If the value cannot be converted, the default is used.
-- [`| int(default)`](/template-functions/int/): converts to a whole number. Decimals are dropped.
-- [`| string`](/template-functions/string/): converts anything to text.
-- [`| bool(default)`](/template-functions/bool/): converts to `True` or `False`.
-- [`| list`](/template-functions/list/): materializes an iterable into a list.
+- [`| float(default)`](/template-functions/float/)：转换为小数。如果值无法转换，则使用默认值。
+- [`| int(default)`](/template-functions/int/)：转换为整数。小数部分会被舍弃。
+- [`| string`](/template-functions/string/)：将任何内容转换为文本。
+- [`| bool(default)`](/template-functions/bool/)：转换为 `True` 或 `False`。
+- [`| list`](/template-functions/list/)：将可迭代对象具体化为列表。
 
-The `default` arguments for [`float`](/template-functions/float/), [`int`](/template-functions/int/), and [`bool`](/template-functions/bool/) are fallbacks used when the conversion fails (for example, a sensor that reports `unavailable`).
+[`float`](/template-functions/float/)、[`int`](/template-functions/int/) 和 [`bool`](/template-functions/bool/) 的 `default` 参数是转换失败时使用的后备值（例如，报告 `unavailable` 的传感器）。
 
 {% example %}
 template: |
@@ -95,13 +95,13 @@ output: |
   True
 {% endexample %}
 
-**Rule of thumb:** whenever you read a state and need to do math with it, add `| float(0)` or `| int(0)` with a sensible fallback.
+**经验法则：**每当你读取一个状态并需要对其进行数学运算时，请加上 `| float(0)` 或 `| int(0)` 并提供合理的后备值。
 
-## Iterables look like lists, but are not
+## 可迭代对象看起来像列表，但不是列表
 
-Some filters return an iterable instead of a list. An iterable is a lazy sequence. It gives you values one at a time when you loop over it, but it is not a list. You cannot count it, index it, or use it twice.
+有些过滤器返回的是可迭代对象而不是列表。可迭代对象是一种惰性序列。当你遍历它时，它会一次给你一个值，但它不是列表。你无法对它计数、索引或使用两次。
 
-The Home Assistant filters that return iterables are:
+Home Assistant 中返回可迭代对象的过滤器有：
 
 - [`map`](/template-functions/map/)
 - [`select`](/template-functions/select/)
@@ -109,7 +109,7 @@ The Home Assistant filters that return iterables are:
 - [`selectattr`](/template-functions/selectattr/)
 - [`rejectattr`](/template-functions/rejectattr/)
 
-If you try to count an iterable directly, you get an error:
+如果你尝试直接对可迭代对象计数，会得到一个错误：
 
 {% example %}
 template: |
@@ -118,7 +118,7 @@ template: |
 output: "Error: object of type 'generator' has no len()"
 {% endexample %}
 
-The fix is to add `| list` to turn the iterable into a list first:
+解决方法是先加上 `| list`，将可迭代对象转换为列表：
 
 {% example %}
 template: |
@@ -127,15 +127,15 @@ template: |
 output: "3"
 {% endexample %}
 
-You will see `| list` at the end of filter chains all over Home Assistant templates. It is not optional decoration, it is the step that makes the result countable, sortable, and reusable. A good habit: if you feed the result of [`map`](/template-functions/map/), [`select`](/template-functions/select/), [`reject`](/template-functions/reject/), [`selectattr`](/template-functions/selectattr/), or [`rejectattr`](/template-functions/rejectattr/) into anything that needs a list, add `| list`.
+你会在 Home Assistant 模板中到处看到过滤器链末尾的 `| list`。它不是可有可无的装饰，而是让结果可计数、可排序、可复用的关键步骤。一个好习惯：如果你要将 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`selectattr`](/template-functions/selectattr/) 或 [`rejectattr`](/template-functions/rejectattr/) 的结果输入到任何需要列表的地方，请加上 `| list`。
 
-## Getting items from lists and dictionaries
+## 从列表和字典中获取元素
 
-Collections give you several ways to reach the items inside them.
+集合提供了多种方式来访问其中的元素。
 
-### From a list
+### 从列表中获取
 
-Use the [`first`](/template-functions/first/) and [`last`](/template-functions/last/) filters to grab the ends, or square brackets with an index to reach a specific position. Indices start at `0`, and negative numbers count from the end.
+使用 [`first`](/template-functions/first/) 和 [`last`](/template-functions/last/) 过滤器获取首尾元素，或使用带索引的方括号访问特定位置。索引从 `0` 开始，负数从末尾开始计数。
 
 {% example %}
 template: |
@@ -153,9 +153,9 @@ output: |
   Index -1: garage
 {% endexample %}
 
-### From a dictionary
+### 从字典中获取
 
-Dictionaries support two ways to read a value: bracket notation (`data['key']`) and dot notation (`data.key`). Both usually work.
+字典支持两种读取值的方式：方括号表示法（`data['key']`）和点表示法（`data.key`）。两者通常都可以使用。
 
 {% example %}
 template: |
@@ -167,7 +167,7 @@ output: |
   Dot:     22.5
 {% endexample %}
 
-**Use bracket notation when a key name could conflict with a dict method.** If a key is named `values`, `keys`, `items`, `get`, or any other built-in dict method, dot notation returns the method instead of your value. This is common with API responses.
+**当键名可能与字典方法冲突时，请使用方括号表示法。**如果某个键名为 `values`、`keys`、`items`、`get` 或任何其他内置字典方法，点表示法会返回该方法而不是你的值。这在处理 API 响应时很常见。
 
 {% example %}
 template: |
@@ -176,11 +176,11 @@ template: |
 output: "[1, 2, 3]"
 {% endexample %}
 
-When in doubt, reach for bracket notation. It always looks up the dictionary value first.
+拿不准时，就使用方括号表示法。它总是优先查找字典中的值。
 
-## Checking what type you have
+## 检查你拥有的是什么类型
 
-When you are not sure what type a value is, use [`typeof`](/template-functions/typeof/) to inspect it:
+当你不确定某个值是什么类型时，可以使用 [`typeof`](/template-functions/typeof/) 来检查它：
 
 {% example %}
 template: |
@@ -199,11 +199,11 @@ output: |
   NoneType
 {% endexample %}
 
-The names you get back are the Python type names: `str` for text, `int` for whole numbers, `float` for decimals, `bool` for booleans, `list`, `dict`, `NoneType` for `None`.
+你得到的名称是 Python 类型名称：`str` 表示文本，`int` 表示整数，`float` 表示小数，`bool` 表示布尔值，`list`、`dict`、`NoneType` 表示 `None`。
 
-## Testing types with tests
+## 使用测试来测试类型
 
-Tests let you check a type inside an [`if` condition](/docs/templating/loops-and-conditions/#conditions-with-if), without calling [`typeof`](/template-functions/typeof/):
+测试（test）让你可以在 [`if` 条件](/docs/templating/loops-and-conditions/#conditions-with-if)中检查类型，而无需调用 [`typeof`](/template-functions/typeof/)：
 
 {% example %}
 template: |
@@ -226,39 +226,39 @@ output: |
   False
 {% endexample %}
 
-The `iterable` test is true for anything you can loop over, including text, lists, and dictionaries. To check for a list, use the `list` test. To check for a set or a tuple, use the `set` or `tuple` test.
+`iterable` 测试对任何可以遍历的内容都为真，包括文本、列表和字典。要检查是否为列表，请使用 `list` 测试。要检查是否为集合（set）或元组（tuple），请使用 `set` 或 `tuple` 测试。
 
-Useful type tests: `number`, [`string`](/template-functions/string/), `boolean`, `integer`, [`float`](/template-functions/float/), `list`, `set`, `tuple`, [`iterable`](/template-functions/iterable/), [`mapping`](/template-functions/mapping/), [`none`](/template-functions/none/), [`defined`](/template-functions/defined/). See the [Comparison](/template-functions/#comparison) category in the reference for the full list.
+有用的类型测试：`number`、[`string`](/template-functions/string/)、`boolean`、`integer`、[`float`](/template-functions/float/)、`list`、`set`、`tuple`、[`iterable`](/template-functions/iterable/)、[`mapping`](/template-functions/mapping/)、[`none`](/template-functions/none/)、[`defined`](/template-functions/defined/)。完整列表请参阅参考文档中的[比较](/template-functions/#comparison)类别。
 
-## What type does my template return?
+## 我的模板返回什么类型？
 
-Inside a template, each value has its own type. The final result of a template, however, starts out as text. In most places, before Home Assistant uses the result, it removes spaces and line breaks at the start and end, and converts the result to the type it looks like:
+在模板内部，每个值都有自己的类型。然而，模板的最终结果最初是文本。在大多数情况下，在 Home Assistant 使用结果之前，它会去除开头和结尾的空格和换行符，并将结果转换为它看起来像的类型：
 
-- A whole number, such as `42`, becomes an integer. A number with a decimal point, such as `22.5`, becomes a float.
-- `True` and `False` become booleans, and `None` becomes `None`.
-- A list, dictionary, set, or tuple, such as `[1, 2, 3]` or `{'temp': 22}`, becomes that type.
-- Everything else stays text.
+- 整数（如 `42`）会变成整数。带小数点的数字（如 `22.5`）会变成浮点数。
+- `True` 和 `False` 会变成布尔值，`None` 会变成 `None`。
+- 列表、字典、集合或元组（如 `[1, 2, 3]` 或 `{'temp': 22}`）会变成相应的类型。
+- 其他所有内容都保持为文本。
 
-Some results look like a number or a boolean, but stay text:
+有些结果看起来像数字或布尔值，但保持为文本：
 
-- Numbers with a leading zero, such as a postal code like `01234`
-- Numbers in scientific notation, such as `1e5`
-- Lowercase `true`, `false`, and `none`
+- 带前导零的数字，例如像 `01234` 这样的邮政编码
+- 科学计数法表示的数字，例如 `1e5`
+- 小写的 `true`、`false` 和 `none`
 
-Text with commas between numbers, such as `22, 54`, doesn't stay text. It becomes a tuple, such as `(22, 54)`.
+数字之间带逗号的文本（如 `22, 54`）不会保持为文本。它会变成一个元组，例如 `(22, 54)`。
 
-This is why a template that returns a sensor state can show up as a number, even though the state is text inside the template. In the template editor, **Result type** shows the type after this conversion. To check the type of a value inside the template, use [`typeof`](#checking-what-type-you-have).
+这就是为什么返回传感器状态的模板可以显示为数字，即使该状态在模板内部是文本。在模板编辑器中，**结果类型**（Result type）会显示此转换后的类型。要检查模板内部某个值的类型，请使用 [`typeof`](#checking-what-type-you-have)。
 
-## Common type mistakes
+## 常见的类型错误
 
-- **Doing math on a sensor state without `| float(0)`**. Always convert first.
-- **Comparing text to a number**. `states('sensor.temp') < 20` compares text to a number. Always `| float(0)` first.
-- **Using `< `or `>` on text**. Text compares alphabetically, which rarely does what you want for numbers.
-- **Forgetting `| list` after [`map`](/template-functions/map/), [`select`](/template-functions/select/), [`reject`](/template-functions/reject/), [`selectattr`](/template-functions/selectattr/), [`rejectattr`](/template-functions/rejectattr/)**. The result is an iterable, not a list, so `| count` and `| length` fail.
-- **Expecting `None` or `unknown` to be a number**. Both break math operations. Use a fallback.
+- **在没有 `| float(0)` 的情况下对传感器状态进行数学运算**。请务必先转换。
+- **将文本与数字进行比较**。`states('sensor.temp') < 20` 是在将文本与数字进行比较。请务必先使用 `| float(0)`。
+- **对文本使用 `<` 或 `>`**。文本是按字母顺序比较的，对于数字来说这很少是你想要的结果。
+- **在 [`map`](/template-functions/map/)、[`select`](/template-functions/select/)、[`reject`](/template-functions/reject/)、[`selectattr`](/template-functions/selectattr/)、[`rejectattr`](/template-functions/rejectattr/) 之后忘记 `| list`**。结果是可迭代对象而不是列表，因此 `| count` 和 `| length` 会失败。
+- **期望 `None` 或 `unknown` 是数字**。两者都会破坏数学运算。请使用后备值。
 
-## Next steps
+## 后续步骤
 
-- For hands-on debugging, see [Debugging templates](/docs/templating/debugging/).
-- For more on working with states, see [Working with states](/docs/templating/states/).
-- For recipes that use these conversions, see [Common template patterns](/docs/templating/patterns/).
+- 有关实际调试，请参阅[调试模板](/docs/templating/debugging/)。
+- 有关处理状态的更多信息，请参阅[处理状态](/docs/templating/states/)。
+- 有关使用这些转换的示例，请参阅[常见模板模式](/docs/templating/patterns/)。

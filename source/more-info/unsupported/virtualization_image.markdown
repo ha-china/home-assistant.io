@@ -1,18 +1,14 @@
 ---
-title: "Incorrect image for virtualization"
-description: "More information on why virtualization image marks the installation as unsupported."
+title: "虚拟化使用了错误的镜像"
+description: "有关虚拟化镜像为何将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-Your Home Assistant OS installation appears to run in a virtualized environment using
-a disk image which is not meant to run in a virtualized environment.
- 
-Home Assistant OS publishes specific images which support being run on a virtualized
-system. These are optimized to run in virtual environments, e.g. have guest tools installed
-and para-virtualization drivers enabled.
+您的 Home Assistant OS 安装似乎运行在虚拟化环境中，但使用的磁盘镜像并不适合在虚拟化环境中运行。
 
-## The solution
+Home Assistant OS 提供了专门支持在虚拟化系统上运行的镜像。这些镜像针对虚拟环境进行了优化，例如安装了客户机工具（guest tools）并启用了半虚拟化（para-virtualization）驱动。
 
-You need to reinstall Home Assistant OS using an image which supports being run
-on a virtualized system, [see instructions here](/installation/alternative).
+## 解决方法
+
+您需要使用支持在虚拟化系统上运行的镜像重新安装 Home Assistant OS，[请参阅此处的说明](/installation/alternative)。

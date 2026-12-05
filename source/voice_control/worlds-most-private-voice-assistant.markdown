@@ -1,135 +1,133 @@
 ---
-title: "World's most private voice assistant"
+title: "全球最私密的语音助手"
 related:
   - docs: /voice_control/voice_remote_cloud_assistant/
-    title: Creating an assistant with Home Assistant Link
+    title: 使用 Home Assistant Link 创建助手
   - docs: /voice_control/voice_remote_local_assistant/
-    title: Creating a local assistant
+    title: 创建本地助手
   - docs: /voice_control/assist_create_open_ai_personality/
-    title: Creating an assistant personality with AI
+    title: 使用 AI 创建助手个性
   - url: https://www.amazon.com/dp/B06XW1BQHC
     title: Grandstream HT801
   - url: https://www.nabucasa.com
     title: Home Assistant Link
 ---
 
-This tutorial will guide you to turn your old landline phone into the
-world's most private voice assistant. Pick up the phone to talk to
-your smart home and issue commands and get responses.
+本教程将指导您把旧的有线电话变成全球最私密的语音助手。拿起电话即可与您的智能家居对话，发出指令并获得响应。
 
 <lite-youtube videoid="0YJzLIMrnGk" videotitle="Using an analog phone to control Home Assistant"></lite-youtube>
 
-## Required material
+## 所需材料
 
-- Home Assistant 2023.5 or later, installed with the Home Assistant Operating System. If you do not have Home Assistant installed yet, refer to the [installation page](/installation/) for instructions.
-- An [analog phone](#about-the-analog-phone) with an RJ11 socket
-- An analog telephone adapter
+- Home Assistant 2023.5 或更高版本，通过 Home Assistant Operating System 安装。如果您尚未安装 Home Assistant，请参阅[安装页面](/installation/)获取说明。
+- 一部带 RJ11 插口的[模拟电话](#about-the-analog-phone)
+- 一个模拟电话适配器
   [Grandstream HT801](https://www.amazon.com/dp/B06XW1BQHC)
-  - includes a 5&nbsp;V power adapter and an Ethernet cable
-- RJ11 phone cable to connect the phone to the Grandstream
-- An assistant, for example with [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) or a manually configured [local assistant](/voice_control/voice_remote_local_assistant/)
+  - 附带 5&nbsp;V 电源适配器和一根以太网线
+- 用于连接电话和 Grandstream 的 RJ11 电话线
+- 一个助手，例如使用 [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的[本地助手](/voice_control/voice_remote_local_assistant/)
 
-## Setting up Grandstream
+## 设置 Grandstream
 
-1. Connect the RJ11 cable from the phone to the green socket on the Grandstream.
+1. 将电话的 RJ11 线连接到 Grandstream 上的绿色插口。
    ![Grandstream HT801 ports](/images/assist/grandstream-ht801-interfaces.png)
-2. Connect the Grandstream to your network:
-   - Plug the Ethernet cable into the blue socket and connect it to your router.
-3. Start up the Grandstream.
-   - Connect the power supply.
-   - Once the Grandstream has booted, the two LEDs for power and Ethernet light up solid blue. The phone LED won't light up.
-4. Identify the IP address of the Grandstream.
-   - If your phone has a star * key, you can get your phone to tell you it's IP address:
-      - Press *** (press the star key three times) and wait until you hear *Enter the menu option*.
-      - Press 02 and the phone will tell you its IP address.
-   - If your phone does not have a star * key, log onto your router to find the IP address.
-5. Enter the IP address into a browser window and log onto the Grandstream *Device Configuration* software.
-   - The default credentials are:
-     - **Username**: `admin`
-     - **Password**: `admin`  
+2. 将 Grandstream 连接到您的网络：
+   - 将以太网线插入蓝色插口，并连接到您的路由器。
+3. 启动 Grandstream。
+   - 连接电源。
+   - Grandstream 启动后，电源和以太网的两个 LED 指示灯会常亮蓝色。电话 LED 指示灯不会亮起。
+4. 查明 Grandstream 的 IP 地址。
+   - 如果您的电话有星号 * 键，您可以让电话告诉您它的 IP 地址：
+      - 按 ***（连按三次星号键），然后等待听到 *Enter the menu option*。
+      - 按 02，电话将播报它的 IP 地址。
+   - 如果您的电话没有星号 * 键，请登录路由器查找 IP 地址。
+5. 在浏览器窗口中输入该 IP 地址，登录 Grandstream 的 *Device Configuration* 软件。
+   - 默认凭据为：
+     - **用户名**：`admin`
+     - **密码**：`admin`  
    ![Login to Grandstream](/images/assist/grandstream_login.png)
-6. Open the **FXS Port** tab and in the **Offhook Auto-Dial** field, enter the Home Assistant IP address in the following format:
+6. 打开 **FXS Port** 标签页，在 **Offhook Auto-Dial** 字段中，按以下格式输入 Home Assistant 的 IP 地址：
    - \*47192\*168\*1\*100\*5060
    ![Define IP for autodial](/images/assist/grandstream_autodial.png)
-   - Note: instead of 192\*168\*1\*100\*, enter the IP address of your Home Assistant instance.
-   - At the bottom of the page, select **Apply**.
+   - 注意：请将 192\*168\*1\*100\* 替换为您的 Home Assistant 实例的 IP 地址。
+   - 在页面底部，选择 **Apply**。
    ![Define IP for autodial](/images/assist/grandstream_apply.png)
-   - *Offhook Auto-Dial* means that when you pick up the phone, it directly calls Home Assistant. No need to dial.
+   - *Offhook Auto-Dial* 的意思是，当您拿起电话时，它会直接呼叫 Home Assistant，无需拨号。
 
-## Setting up the phone in Home Assistant
+## 在 Home Assistant 中设置电话
 
-1. In Home Assistant, go to {% my config_flow_start domain="voip" title="**Settings** > **Devices & services** > **Add integration**" %} and add the **Voice over IP** integration.
+1. 在 Home Assistant 中，前往 {% my config_flow_start domain="voip" title="**Settings** > **Devices & services** > **Add integration**" %} 并添加 **Voice over IP** 集成。
     ![Voice over IP integration](/images/assist/voip_install.png)
-2. Once you see the integration, pick up the phone.
-   - You should now hear the message *This is your smart home speaking. Your phone is connected, but you must configure it within Home Assistant.*
-   - The integration should now include a device and entities.
+2. 看到该集成后，拿起电话。
+   - 您现在应该听到消息 *This is your smart home speaking. Your phone is connected, but you must configure it within Home Assistant.*
+   - 该集成现在应包含一个设备和若干实体。
     ![Voice over IP integration with device and entities](/images/assist/voip_device_available.png)
-   - Don't hear the voice? Try these [troubleshooting steps](/voice_control/worlds-most-private-voice-assistant/#troubleshoot-grandstream).
-3. Allow calls.
-   - Calls from new devices are blocked by default since voice commands could be used to control sensitive devices, such as locks and garage doors.
-   - In the **Voice over IP** integration, select the **device** link.
-   - To allow this phone to control your smart home, under **Configuration**, enable **Allow calls**.
-4. Congratulations! You set up your analog phone to work with Home Assistant. Now pick up the phone and control your device.
-   - Say a [supported voice command](/voice_control/builtin_sentences/). For example, *Turn off the light in the kitchen*.
-   - You can also ask a question, such as
+   - 没有听到语音？请尝试这些[故障排除步骤](/voice_control/worlds-most-private-voice-assistant/#troubleshoot-grandstream)。
+3. 允许呼叫。
+   - 默认情况下，来自新设备的呼叫会被阻止，因为语音指令可能被用于控制敏感设备，例如门锁和车库门。
+   - 在 **Voice over IP** 集成中，选择 **device** 链接。
+   - 要允许这部电话控制您的智能家居，请在 **Configuration** 下启用 **Allow calls**。
+4. 恭喜！您已设置好模拟电话与 Home Assistant 配合使用。现在拿起电话控制您的设备吧。
+   - 说一个[受支持的语音指令](/voice_control/builtin_sentences/)。例如，*Turn off the light in the kitchen*。
+   - 您也可以提问，例如：
      - *Is the front door locked?*
      - *Which lights are on in the living room?*
-   - Make sure you're using the area name as you defined it in Home Assistant. If you have a room called *bathroom*, the phrase *Turn on the lights in the bath* won't work.
-   - Your command is not supported? [Add your own commands](/integrations/conversation/).
+   - 请确保使用您在 Home Assistant 中定义的区域名称。如果您有一个名为 *bathroom* 的房间，那么短语 *Turn on the lights in the bath* 将不起作用。
+   - 您的指令不受支持？[添加您自己的指令](/integrations/conversation/)。
 
-## Give your voice assistant personality using the OpenAI integration
+## 使用 OpenAI 集成为您的语音助手赋予个性
 
 <lite-youtube videoid="eLx8_NAqptk" videotitle="Give your voice assistant personality using the OpenAI integration"></lite-youtube>
 
-To reproduce this example, follow these steps:
+要重现此示例，请按照以下步骤操作：
 
-Note: this procedure requires an OpenAI account. To just run the example, the free trial option is sufficient. No need to leave your credit card information.
+注意：此过程需要一个 OpenAI 账户。仅运行该示例的话，免费试用选项就足够了，无需提供您的信用卡信息。
 
-1. [Create a Mario personality](/voice_control/assist_create_open_ai_personality/).
-2. In the **Voice over IP** integration, under **Configuration**, select the Mario assistant you just created.
-3. That's it! Pick up your phone and ask Mario a question.
-4. You can repeat this with other OpenAI personalities. You can add as many OpenAI Conversation integrations as you would like.
-   - To add a new personality, you need to create a new API key. Then, add a new OpenAI Conversation integration with that API key.
+1. [创建一个 Mario 个性](/voice_control/assist_create_open_ai_personality/)。
+2. 在 **Voice over IP** 集成的 **Configuration** 下，选择您刚创建的 Mario 助手。
+3. 就这样！拿起电话向 Mario 提问吧。
+4. 您可以用其他 OpenAI 个性重复此操作。您可以根据需要添加任意多个 OpenAI Conversation 集成。
+   - 要添加新个性，您需要创建一个新的 API 密钥。然后，使用该 API 密钥添加一个新的 OpenAI Conversation 集成。
 
-## Troubleshoot Grandstream
+## Grandstream 故障排除
 
-### The test call does not work
+### 测试呼叫不起作用
 
-If you’re unable to call Home Assistant, confirm the following settings in your Grandstream device’s web interface.
+如果您无法呼叫 Home Assistant，请在 Grandstream 设备的网页界面中确认以下设置。
 
-1. On the **FXS Port** tab, check the **Preferred Vocoder** list.
-   - Make sure that **OPUS** is selected for one of the choices:
+1. 在 **FXS Port** 标签页上，检查 **Preferred Vocoder** 列表。
+   - 确保其中一个选项选择了 **OPUS**：
    ![Vocoder OPUS option](/images/assist/grandstream_vocoder.png)
-2. Under **OPUS Payload type**, make sure the value is `123`. It's the default option.
+2. 在 **OPUS Payload type** 下，确保值为 `123`。这是默认选项。
    ![Vocoder OPUS payload type](/images/assist/grandstream_opus_payload.png)
-3. At the bottom of the page, select **Apply**.
-4. Pick up the phone again and check if you hear the voice.
+3. 在页面底部，选择 **Apply**。
+4. 再次拿起电话，检查是否能听到语音。
 
-### The Voice over IP integration no longer works
+### Voice over IP 集成不再工作
 
-**Symptom**
-You were able to control Home Assistant over the phone but it no longer works. When picking up the phone, no sound is played.
-The [debug information](/voice_control/troubleshooting/#viewing-debug-information) shows no runs.
+**症状**
+您之前可以通过电话控制 Home Assistant，但现在不起作用了。拿起电话时没有播放任何声音。
+[调试信息](/voice_control/troubleshooting/#viewing-debug-information)显示没有任何运行记录。
 
-**Potential remedy**
+**可能的解决方法**
 
-1. Log onto the Grandstream *Device Configuration* software.
-2. On the **Status** page, check if the **Hook** status changes from **On Hook** to **In Use** after you picked up the phone.
+1. 登录 Grandstream 的 *Device Configuration* 软件。
+2. 在 **Status** 页面上，检查拿起电话后 **Hook** 状态是否从 **On Hook** 变为 **In Use**。
    ![Check the Grandstream status](/images/assist/grandstream-troubleshoot-10.png)
-   - The software is quite slow. Refresh the page and wait for a while before hanging up again.
-3. If the status does not change, reboot the Grandstream and try calling Home Assistant again.
+   - 该软件响应较慢。请刷新页面并等待一段时间，然后再挂断电话。
+3. 如果状态没有变化，请重启 Grandstream 并再次尝试呼叫 Home Assistant。
 
-## Other troubleshooting steps
+## 其他故障排除步骤
 
-Are things still not working as expected?
+仍然无法按预期工作？
 
-- Checkout the [general troubleshooting section for Assist](/voice_control/troubleshooting).
+- 查看 [Assist 的常规故障排除部分](/voice_control/troubleshooting)。
 
-## About the analog phone
+## 关于模拟电话
 
-You can use any analog landline phone with an RJ11 socket.
+您可以使用任何带 RJ11 插口的模拟有线电话。
 
-The phone shown in the video by TheFes is a *Heemaf type 1955*, which was used by the Dutch telephone company PTT at the time.
+视频中 TheFes 展示的电话是一部 *Heemaf type 1955*，当时由荷兰电话公司 PTT 使用。
 
-The phone used during creation of this tutorial is a 1953 [*Tischstation Mod.29 HF-TR* by Autophon AG](https://www.radiomuseum.org/r/autophon_tischstation_mod29_hf_tr.html).
+本教程制作过程中使用的电话是 1953 年的 [Autophon AG 出品的 *Tischstation Mod.29 HF-TR*](https://www.radiomuseum.org/r/autophon_tischstation_mod29_hf_tr.html)。
 ![Analog phone Tischstation Mod.29 by Autophon AG](/images/assist/autophon-mod-29.jpg)

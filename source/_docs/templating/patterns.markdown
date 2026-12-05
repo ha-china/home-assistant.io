@@ -1,36 +1,36 @@
 ---
-title: "Common template patterns"
-description: "Cookbook-style recipes for the things you'll actually want to do with templates."
+title: "常见模板模式"
+description: "以菜谱形式收录的实用模板技巧，涵盖你真正想用模板完成的事情。"
 related:
   - docs: /docs/templating/types/
-    title: Types and conversion
+    title: 类型与转换
   - docs: /template-functions/selectattr/
-    title: "`selectattr` filter"
+    title: "`selectattr` 过滤器"
   - docs: /template-functions/rejectattr/
-    title: "`rejectattr` filter"
+    title: "`rejectattr` 过滤器"
   - docs: /template-functions/map/
-    title: "`map` filter"
+    title: "`map` 过滤器"
   - docs: /template-functions/namespace/
-    title: "`namespace` function"
+    title: "`namespace` 函数"
   - docs: /template-functions/from_json/
-    title: "`from_json` filter"
+    title: "`from_json` 过滤器"
   - docs: /docs/templating/debugging/
-    title: Debugging templates
+    title: 模板调试
 ---
 
-Templates are most useful when you can reach for an example that already does what you need. This page collects recipes for the situations that come up again and again: counting things, summarizing data, building nice-sounding sentences, and dealing with values that might be missing.
+当你能找到一个已经实现了你所需功能的示例时，模板才能发挥最大作用。本页面收集了那些反复出现的场景的实用配方：统计数量、汇总数据、生成通顺的句子，以及处理可能缺失的值。
 
-Each recipe explains what it does, shows you a working template, and links to the reference pages for the functions it uses. Copy the template you need, swap in your own entity IDs, and adjust the wording.
+每个配方都会说明它的作用，展示一个可用的模板，并链接到所用函数的参考页面。复制你需要的模板，替换成你自己的实体 ID，再调整措辞即可。
 
-## Counting entities
+## 统计实体
 
-Counting is one of the most common things you do with templates. "How many lights are on?" "How many windows are open?" These templates follow the same shape every time: list the entities, filter them, count the result.
+统计是模板最常见的用途之一。“有多少盏灯开着？”“有多少扇窗开着？”这些模板每次都遵循相同的结构：列出实体、过滤它们、统计结果。
 
 {% tip %}
-If you only need to know whether any of the entities is on, a [Group helper](/integrations/group/) can gather them. By default, its state is on when at least one member is on. It doesn't show how many, so to count them, use one of the templates below.
+如果你只需要知道这些实体中是否有任何一个处于开启状态，可以使用[分组辅助元素（Group helper）](/integrations/group/)将它们聚合起来。默认情况下，只要至少有一个成员开启，它的状态就是开启。但它不会显示数量，所以要统计数量，请使用下面的模板之一。
 {% endtip %}
 
-**Count how many lights are on:**
+**统计有多少盏灯开着：**
 
 {% example %}
 template: |
@@ -38,9 +38,9 @@ template: |
 output: "3"
 {% endexample %}
 
-Read the template left to right: take every light, keep only the ones whose state is `on`, turn that into a list, count the items in the list.
+从左到右阅读这个模板：取出所有的灯，只保留状态为 `on` 的，将其转换为列表，然后统计列表中的项目数。
 
-**Count how many doors are open:**
+**统计有多少扇门开着：**
 
 {% example %}
 template: |
@@ -53,19 +53,19 @@ template: |
 output: "2"
 {% endexample %}
 
-Here the filter is stricter. First keep only binary sensors whose device class is `door`, then only the ones that are `on` (binary sensors that represent doors report `on` when the door is open).
+这里的过滤更严格。首先只保留设备类别（device class）为 `door` 的二进制传感器，然后只保留状态为 `on` 的（表示门的二进制传感器在门打开时报告 `on`）。
 
-See [`selectattr`](/template-functions/selectattr/), [`list`](/template-functions/list/), and [`count`](/template-functions/count/).
+参见 [`selectattr`](/template-functions/selectattr/)、[`list`](/template-functions/list/) 和 [`count`](/template-functions/count/)。
 
-## Finding the highest or lowest value
+## 查找最高或最低值
 
-When you have several sensors of the same kind, you often want to pick out the extreme. The warmest room. The coldest fridge. The lowest battery. The heaviest power draw.
+当你有多个同类传感器时，你常常想找出其中的极值。最暖和的房间。最冷的冰箱。电量最低的电池。最大的功率。
 
 {% tip %}
-A [Group helper](/integrations/group/) can pick the minimum, maximum, or mean from a group of sensors and expose it as a regular sensor. No template needed if you only need the value.
+[分组辅助元素（Group helper）](/integrations/group/)可以从一组传感器中选取最小值、最大值或平均值，并将其作为一个普通传感器呈现。如果你只需要这个值，就无需使用模板。
 {% endtip %}
 
-**The lowest battery:**
+**电量最低的电池：**
 
 {% example %}
 template: |
@@ -81,11 +81,11 @@ template: |
 output: "18%"
 {% endexample %}
 
-We gather all battery sensors, use [`has_value`](/template-functions/has_value/) to remove any that are `unknown` or `unavailable`, convert their states to numbers, then [`min`](/template-functions/min/) picks the smallest. The `| float` conversion is important because sensor states are text, and comparing text alphabetically gives wrong results (`"9"` would beat `"23"` because `"9"` comes after `"2"`).
+我们收集所有电池传感器，使用 [`has_value`](/template-functions/has_value/) 移除任何处于 `unknown` 或 `unavailable` 状态的传感器，将它们的状态转换为数字，然后由 [`min`](/template-functions/min/) 选出最小值。`| float` 转换非常重要，因为传感器状态是文本，按字母顺序比较文本会得到错误的结果（`"9"` 会胜过 `"23"`，因为 `"9"` 排在 `"2"` 之后）。
 
-**The warmest room (with the room name):**
+**最暖和的房间（带房间名称）：**
 
-The previous example gives you the value but not which sensor it came from. When you need both, loop through the sensors and track the winner in a [`namespace`](/template-functions/namespace/):
+上一个示例只给出了值，却没有说明它来自哪个传感器。当你两者都需要时，可以遍历传感器，并用 [`namespace`](/template-functions/namespace/) 记录胜出者：
 
 {% example %}
 template: |
@@ -103,13 +103,13 @@ template: |
 output: "Kitchen: 23.5°C"
 {% endexample %}
 
-Same filtering as before, but instead of extracting the values and losing track of which entity they belong to, we keep the full entity reference. The loop compares each sensor's state as a number and remembers the winner. At the end, we can show both the name and the value.
+过滤方式与之前相同，但这次不是提取值后丢失它们所属的实体信息，而是保留完整的实体引用。循环将每个传感器的状态作为数字进行比较，并记住胜出者。最后，我们就可以同时显示名称和值。
 
-See also [`map`](/template-functions/map/) and [`namespace`](/template-functions/namespace/).
+另请参见 [`map`](/template-functions/map/) 和 [`namespace`](/template-functions/namespace/)。
 
-## Safe numbers from a sensor
+## 从传感器安全地获取数字
 
-This one deserves its own section because it comes up constantly. Sensors return their state as text, even when the content looks like a number. If you try to do math on that text directly, you get errors. The fix is always the same: convert with a fallback.
+这一节值得单独列出，因为它实在太常用了。传感器返回的状态是文本，即使内容看起来像数字。如果你直接对这段文本进行数学运算，就会报错。解决方法始终相同：带后备值进行转换。
 
 {% example %}
 template: |
@@ -118,15 +118,15 @@ template: |
 output: "22.5°C"
 {% endexample %}
 
-Use [`float(0)`](/template-functions/float/) for decimals and [`int(0)`](/template-functions/int/) for whole numbers. The `0` inside the parentheses is the fallback value: if the sensor is offline or reports something that cannot be converted to a number, the template uses `0` instead of crashing.
+小数使用 [`float(0)`](/template-functions/float/)，整数使用 [`int(0)`](/template-functions/int/)。括号中的 `0` 是后备值：如果传感器离线或报告了无法转换为数字的内容，模板会使用 `0` 而不是崩溃。
 
-Pick a fallback value that makes sense for your situation. For a temperature, `0` might be misleading. For a counter, `0` is fine. For a power draw, `0` is accurate. Think about what should happen when things go wrong.
+请选择一个对你的场景有意义后备值。对于温度，`0` 可能具有误导性。对于计数器，`0` 没问题。对于功率，`0` 是准确的。想一想出错时应该发生什么。
 
-## Building a sentence from a list of names
+## 用名称列表构建句子
 
-When you're sending a notification, writing "Kitchen, Hallway, Desk" looks robotic. "Kitchen, Hallway, and Desk are on." reads much better. Here is a template that does that formatting with a proper Oxford comma:
+发送通知时，写成“厨房、走廊、书桌”显得很机械。“厨房、走廊和书桌已开启。”读起来好得多。下面这个模板使用规范的牛津逗号来完成这种格式化：
 
-**All lights that are on, in one sentence:**
+**所有开启的灯，合成一句话：**
 
 {% example %}
 template: |
@@ -145,13 +145,13 @@ template: |
 output: "Kitchen, Hallway, and Desk are on."
 {% endexample %}
 
-The template handles three cases: nothing, exactly one thing, or more than one. The tricky part is `lights[:-1]` which means "all items except the last", and `lights[-1]` which means "the last item". That lets us put "and" before the final name.
+这个模板处理三种情况：没有、恰好一个、或多个。关键在于 `lights[:-1]` 表示“除最后一项外的所有项目”，而 `lights[-1]` 表示“最后一项”。这样我们就能在最后一个名称前加上“and”。
 
-See [`join`](/template-functions/join/) and [`map`](/template-functions/map/).
+参见 [`join`](/template-functions/join/) 和 [`map`](/template-functions/map/)。
 
-## Picking the right word: pluralization
+## 选择正确的词：单复数
 
-"1 door is open" and "3 doors are open" both need to sound right. Templates handle this with a small [inline `if`](/docs/templating/loops-and-conditions/#inline-if-for-one-liners).
+“1 扇门开着”和“3 扇门开着”都需要听起来正确。模板使用一个小的[内联 `if`](/docs/templating/loops-and-conditions/#inline-if-for-one-liners) 来处理这个问题。
 
 {% example %}
 template: |
@@ -163,13 +163,13 @@ template: |
 output: "2 doors are open."
 {% endexample %}
 
-Two small tricks there: `{{ 's' if count != 1 }}` adds an `s` when the count is not 1 (so "doors" instead of "door"), and `{{ 'is' if count == 1 else 'are' }}` picks the right verb.
+这里有两个小技巧：`{{ 's' if count != 1 }}` 在数量不为 1 时添加一个 `s`（所以是“doors”而不是“door”），而 `{{ 'is' if count == 1 else 'are' }}` 选择正确的动词。
 
-## Time differences
+## 时间差
 
-Home Assistant records when each state last changed, and you can reach that timestamp from any state in a template. That opens up "how long ago" questions.
+Home Assistant 会记录每个状态最后一次变化的时间，你可以在模板中从任何状态获取该时间戳。这就打开了“多久之前”这类问题的大门。
 
-**How long ago did the front door change?**
+**前门多久之前发生了变化？**
 
 {% example %}
 template: |
@@ -179,9 +179,9 @@ template: |
 output: "The front door changed 15 minutes ago."
 {% endexample %}
 
-[`time_since`](/template-functions/time_since/) produces nice human-readable text like "15 minutes" or "2 hours".
+[`time_since`](/template-functions/time_since/) 会生成易于阅读的文本，例如“15 minutes”或“2 hours”。
 
-**Has it been more than 10 minutes?**
+**是否已经超过 10 分钟？**
 
 {% example %}
 template: |
@@ -192,13 +192,13 @@ template: |
 output: "True"
 {% endexample %}
 
-`now()` gives you the current moment. Subtracting two moments gives you the duration between them. `.total_seconds()` turns that duration into a number of seconds, and `600` is ten minutes. This pattern is handy for conditions like "only notify me if the door has been open for more than 10 minutes".
+`now()` 给你当前时刻。两个时刻相减得到它们之间的时长。`.total_seconds()` 将该时长转换为秒数，而 `600` 就是十分钟。这个模式非常适合“仅在前门打开超过 10 分钟时才通知我”这类条件。
 
-See [`now`](/template-functions/now/) and [`time_since`](/template-functions/time_since/).
+参见 [`now`](/template-functions/now/) 和 [`time_since`](/template-functions/time_since/)。
 
-## Formatting timestamps
+## 格式化时间戳
 
-Humans read dates and times in all sorts of ways. Templates use `strftime` (the standard date-formatting tool) to turn a timestamp into whichever shape you want.
+人们阅读日期和时间的方式五花八门。模板使用 `strftime`（标准的日期格式化工具）将时间戳转换成你想要的任何形式。
 
 {% example %}
 template: |
@@ -206,27 +206,27 @@ template: |
 output: "Saturday April 4 at 14:30"
 {% endexample %}
 
-The mysterious characters (`%A`, `%B`, `%H`, `%M`) are format codes. Each one stands for a piece of the date or time. You can mix them freely with plain text.
+那些神秘的字符（`%A`、`%B`、`%H`、`%M`）是格式代码。每个代码代表日期或时间的一部分。你可以将它们与普通文本自由组合。
 
-Common codes:
+常用代码：
 
-- `%H:%M` for 24-hour time (`14:30`).
-- `%I:%M %p` for 12-hour time with AM/PM (`02:30 PM`).
-- `%A` for the full weekday name (`Saturday`).
-- `%B` for the full month name (`April`).
-- `%Y-%m-%d` for ISO-style dates (`2026-04-04`).
+- `%H:%M` 表示 24 小时制时间（`14:30`）。
+- `%I:%M %p` 表示带 AM/PM 的 12 小时制时间（`02:30 PM`）。
+- `%A` 表示完整的星期名称（`Saturday`）。
+- `%B` 表示完整的月份名称（`April`）。
+- `%Y-%m-%d` 表示 ISO 风格的日期（`2026-04-04`）。
 
-The Python documentation has the [full list of format codes](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) if you need something unusual.
+如果你需要不常见的格式，Python 文档中有[完整的格式代码列表](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)。
 
-## Summing values across sensors
+## 跨传感器求和
 
-When you have several sensors measuring the same thing, summing them gives you a household total. Total power draw, total water usage, total number of people home.
+当你有多个测量同一事物的传感器时，对它们求和就能得到整个家庭的总值。总功率、总用水量、在家总人数。
 
 {% tip %}
-A [Group helper](/integrations/group/) with a `sum` type adds up its members and exposes the result as a sensor. For energy specifically, the [Energy dashboard](/docs/energy/) handles totals automatically.
+带有 `sum` 类型的[分组辅助元素（Group helper）](/integrations/group/)会对其成员求和，并将结果作为一个传感器呈现。特别是对于能源，[能源仪表盘](/docs/energy/)会自动处理总量。
 {% endtip %}
 
-**Total power draw across all power sensors:**
+**所有功率传感器的总功率：**
 
 {% example %}
 template: |
@@ -237,11 +237,11 @@ template: |
 output: "427.3 W"
 {% endexample %}
 
-The steps: keep only power sensors, skip offline ones, pull out their states, convert to numbers, add them up, round the total. See [`sum`](/template-functions/sum/).
+步骤：只保留功率传感器，跳过离线的，提取它们的状态，转换为数字，求和，并对总数四舍五入。参见 [`sum`](/template-functions/sum/)。
 
-## Parsing JSON
+## 解析 JSON
 
-REST sensors, MQTT topics, and command-line sensors often return their data as JSON. [`from_json`](/template-functions/from_json/) turns JSON text into something you can read with dots and brackets.
+REST 传感器、MQTT 主题和命令行传感器通常以 JSON 形式返回数据。[`from_json`](/template-functions/from_json/) 将 JSON 文本转换为可以用点和方括号读取的内容。
 
 {% example %}
 template: |
@@ -253,13 +253,13 @@ output: |
   Humidity: 60%
 {% endexample %}
 
-In real use, you'd pass a variable (like `value` from an MQTT payload) instead of a hardcoded piece of text.
+在实际使用中，你会传入一个变量（例如来自 MQTT 载荷的 `value`），而不是硬编码的文本。
 
-## Handling missing values
+## 处理缺失值
 
-Home Assistant entities can go missing, go offline, or report `unknown`. Templates that don't handle these cases produce noisy output or outright errors. Add a safety net.
+Home Assistant 实体可能会消失、离线或报告 `unknown`。不处理这些情况的模板会产生嘈杂的输出或直接报错。请加上安全网。
 
-**With [`default`](/template-functions/default/):**
+**使用 [`default`](/template-functions/default/)：**
 
 {% example %}
 template: |
@@ -267,9 +267,9 @@ template: |
 output: "not available"
 {% endexample %}
 
-The [`default`](/template-functions/default/) filter replaces a missing value with one you choose. With `true` as the second argument, it also replaces `None`, which [`state_attr`](/template-functions/state_attr/) returns for a missing entity or attribute. `default` doesn't help with [`states`](/template-functions/states/): for a missing entity, `states()` returns the text `unknown`, which isn't a missing value. To check an entity, use `has_value`.
+[`default`](/template-functions/default/) 过滤器会用你选择的值替换缺失值。当第二个参数为 `true` 时，它还会替换 `None`，而 [`state_attr`](/template-functions/state_attr/) 在实体或属性缺失时返回的就是 `None`。`default` 对 [`states`](/template-functions/states/) 无济于事：对于缺失的实体，`states()` 返回文本 `unknown`，这并不是缺失值。要检查实体，请使用 `has_value`。
 
-**With [`has_value`](/template-functions/has_value/):**
+**使用 [`has_value`](/template-functions/has_value/)：**
 
 {% example %}
 template: |
@@ -281,17 +281,17 @@ template: |
 output: "22.5°C"
 {% endexample %}
 
-Use [`has_value`](/template-functions/has_value/) when you want a completely different branch for missing data, not only a replacement word.
+当你希望对缺失数据采用完全不同的分支，而不仅仅是替换一个词时，请使用 [`has_value`](/template-functions/has_value/)。
 
-## Finding entities by device class
+## 按设备类别查找实体
 
-The **device class** tells Home Assistant what kind of thing a sensor measures: temperature, humidity, battery, power, door, motion, and many others. Filtering by device class is the most reliable way to pick out "all the X sensors" without listing them by name.
+**设备类别（device class）**告诉 Home Assistant 传感器测量的是什么类型的东西：温度、湿度、电池、功率、门、运动等等。按设备类别过滤是找出“所有 X 类传感器”最可靠的方式，无需逐一列出名称。
 
 {% tip %}
-On dashboards, a grid of [Tile cards](/dashboards/tile/) shows individual entities cleanly. Templates are the right tool when you need the result as text inside an automation or notification.
+在仪表盘上，[Tile 卡片](/dashboards/tile/)网格可以清晰地展示单个实体。当你需要在自动化或通知中以文本形式呈现结果时，模板才是合适的工具。
 {% endtip %}
 
-**All temperature sensors in the house:**
+**家中所有温度传感器：**
 
 {% example %}
 template: |
@@ -306,7 +306,7 @@ output: |
   Bedroom: 20.1°C
 {% endexample %}
 
-**All open doors and windows:**
+**所有打开的门和窗：**
 
 {% example %}
 template: |
@@ -319,9 +319,9 @@ template: |
 output: "Front door, Kitchen window"
 {% endexample %}
 
-The pattern is always the same: take a list of entities, keep only those with the device class you care about, drop the offline ones, then do whatever you need with the remaining list. Swap `temperature` for `humidity`, `battery`, `power`, or any other device class to cover a different kind of sensor.
+这个模式始终相同：取出实体列表，只保留你关心的设备类别，去掉离线的，然后对剩余列表做任何你需要的事情。将 `temperature` 换成 `humidity`、`battery`、`power` 或任何其他设备类别，即可覆盖不同类型的传感器。
 
-**All temperature sensors on a specific floor:**
+**特定楼层上的所有温度传感器：**
 
 {% example %}
 template: |
@@ -337,13 +337,13 @@ output: |
   Kitchen: 23.5°C
 {% endexample %}
 
-This combines [`floor_entities`](/template-functions/floor_entities/) with a device-class check. Use [`area_entities`](/template-functions/area_entities/) or [`label_entities`](/template-functions/label_entities/) in the same shape when you want to filter by area or label instead.
+这将 [`floor_entities`](/template-functions/floor_entities/) 与设备类别检查结合在一起。如果你想改为按区域或标签过滤，可以用相同结构使用 [`area_entities`](/template-functions/area_entities/) 或 [`label_entities`](/template-functions/label_entities/)。
 
-## Aggregating entities by label
+## 按标签聚合实体
 
-{% term Labels %} let you group entities in ways that don't match your area/floor structure. A classic use is collecting everything you want to control together, like all TRVs or all radiators in a "Heating Zone".
+{% term 标签 %}让你能以不匹配区域/楼层结构的方式对实体进行分组。一个经典用途是收集你想要一起控制的所有东西，例如“供暖区域”中的所有 TRV（恒温散热器阀）或所有散热器。
 
-**Any radiator calling for heat (boiler demand signal):**
+**任何正在请求供暖的散热器（锅炉需求信号）：**
 
 {% example %}
 template: |
@@ -355,11 +355,11 @@ template: |
 output: "True"
 {% endexample %}
 
-This template returns `True` whenever at least one climate {% term entity %} with the `Heating Zone` label has its `hvac_action` attribute set to `heating`. Drop this into a template binary sensor with `device_class: heat` and you have a boiler demand signal. Add it as a template trigger and you can turn the boiler on exactly when heat is needed.
+只要至少有一个带有 `Heating Zone` 标签的气候{% term 实体 %}的 `hvac_action` 属性被设置为 `heating`，这个模板就返回 `True`。把它放进一个带有 `device_class: heat` 的模板二进制传感器中，你就得到了一个锅炉需求信号。再把它添加为模板触发器，你就可以在恰好需要供暖时打开锅炉。
 
-## Which entity changed most recently
+## 哪个实体最近发生了变化
 
-When you have a group of similar sensors (doors, motion, windows), you sometimes want to know which one was active last. Every state tracks a `last_changed` timestamp, so you can sort by it.
+当你有一组相似的传感器（门、运动、窗）时，你有时想知道哪一个最后处于活动状态。每个状态都记录着 `last_changed` 时间戳，因此你可以按它排序。
 
 {% example %}
 template: |
@@ -371,9 +371,9 @@ template: |
 output: "Front door changed 3 minutes ago."
 {% endexample %}
 
-## Hold-last-value (ignore intermittent dropouts)
+## 保持最后值（忽略间歇性掉线）
 
-A sensor that goes `unknown` or `unavailable` for a moment can wreck your automations. A trigger-based template sensor lets you freeze the value during dropouts so downstream templates see a stable number.
+一个短暂变为 `unknown` 或 `unavailable` 的传感器可能会破坏你的自动化。基于触发器的模板传感器可以让你在掉线期间冻结数值，使下游的模板看到一个稳定的数字。
 
 {% example %}
 automation: |
@@ -394,14 +394,14 @@ automation: |
 output: "22.5 (even when the original sensor briefly goes unavailable)"
 {% endexample %}
 
-The trigger uses `not_to` so the sensor only updates when the source reports a real value. Between updates, the held sensor keeps whatever it had last. Pair this with a long-term alarm on the original sensor if you want to be notified about extended outages.
+触发器使用了 `not_to`，因此传感器只会在源报告真实值时更新。在两次更新之间，保持传感器会保留它上一次的值。如果你希望在长时间中断时收到通知，可以将它与针对原始传感器的长期报警配合使用。
 
-## Latch: keep a condition on until another clears it
+## 锁存：保持某个条件，直到另一个条件将其清除
 
-Sometimes a condition needs to "latch" on: once it becomes true, it stays true until a different condition clears it. Heating control with hysteresis is a common example. Turn the heater on when the temperature drops below 18°, keep it on until the temperature rises above 20°.
+有时一个条件需要“锁存”：一旦变为真，它就保持为真，直到另一个条件将其清除。带滞回的供暖控制就是一个常见的例子。当温度降到 18° 以下时打开加热器，保持开启直到温度升到 20° 以上。
 
 {% tip %}
-For heating specifically, the [Generic thermostat](/integrations/generic_thermostat/) integration has hysteresis built in. For a generic two-threshold switch, see the [Threshold helper](/integrations/threshold/).
+对于供暖场景，[通用恒温器（Generic thermostat）](/integrations/generic_thermostat/)集成内置了滞回功能。对于通用的双阈值开关，请参见[阈值辅助元素（Threshold helper）](/integrations/threshold/)。
 {% endtip %}
 
 {% example %}
@@ -414,11 +414,11 @@ template: |
 output: "True"
 {% endexample %}
 
-Reading it aloud: "the heater is on if the temperature is below 18, OR if the heater is already on AND the temperature is still below 20". Put this in a template binary sensor; the `this.state` reference reads the binary sensor's own previous value, creating the latching behavior.
+把它读出来就是：“如果温度低于 18，或者加热器已经开启且温度仍低于 20，则加热器开启”。把它放进一个模板二进制传感器中；`this.state` 引用会读取该二进制传感器自身之前的值，从而产生锁存行为。
 
-## Loop over a dictionary
+## 遍历字典
 
-Dictionaries come from JSON responses, entity attributes, action responses, and many other places. Iterate through one with `.items()`:
+字典来自 JSON 响应、实体属性、动作响应以及许多其他地方。使用 `.items()` 遍历字典：
 
 {% example %}
 template: |
@@ -432,7 +432,7 @@ output: |
   pressure: 1013
 {% endexample %}
 
-To list all attributes of an entity, call `.items()` on its `attributes`:
+要列出一个实体的所有属性，请对它的 `attributes` 调用 `.items()`：
 
 {% example %}
 template: |
@@ -445,18 +445,18 @@ output: |
   friendly_name: Outdoor temperature
 {% endexample %}
 
-## Data navigation cheat sheet
+## 数据导航速查表
 
-Templates read data using three tools: dots, brackets, and iteration. Here are the common shapes you will run into.
+模板使用三种工具读取数据：点、方括号和迭代。以下是你经常会遇到的常见形式。
 
-**Attribute with a dot:**
+**用点访问属性：**
 
 {% example %}
 template: '{{ states.sensor.outdoor_temperature.state }}'
 output: "22.5"
 {% endexample %}
 
-**Dictionary key with a bracket:**
+**用方括号访问字典键：**
 
 {% example %}
 template: |
@@ -465,7 +465,7 @@ template: |
 output: "22.5°C"
 {% endexample %}
 
-**List item by position (starting at 0):**
+**按位置访问列表项（从 0 开始）：**
 
 {% example %}
 template: |
@@ -477,7 +477,7 @@ output: |
   Last: TV
 {% endexample %}
 
-**Nested access:**
+**嵌套访问：**
 
 {% example %}
 template: |
@@ -489,7 +489,7 @@ output: |
   Via dots: 22.5
 {% endexample %}
 
-**List of dicts (common in action responses):**
+**字典列表（在动作响应中很常见）：**
 
 {% example %}
 template: |
@@ -505,17 +505,17 @@ output: |
   12:00: Lunch
 {% endexample %}
 
-When you don't know the shape of your data, pipe it through [`tojson`](/template-functions/tojson/) in the template editor. That gives you a JSON view of exactly what you're working with.
+当你不知道数据的结构时，可以在模板编辑器中将其通过 [`tojson`](/template-functions/tojson/) 管道输出。这会给你一个 JSON 视图，准确展示你正在处理的内容。
 
-## Next steps
+## 后续步骤
 
-- If you need to understand a pattern better, look up its functions in the [template functions reference](/template-functions/).
-- When a template does not work, see [Debugging templates](/docs/templating/debugging/).
+- 如果你需要更好地理解某个模式，请在[模板函数参考](/template-functions/)中查找其函数。
+- 当模板不起作用时，请参见[模板调试](/docs/templating/debugging/)。
 
-## Still stuck?
+## 仍然遇到问题？
 
-The Home Assistant community is quick to help: join [Discord](https://discord.gg/home-assistant) for real-time chat, post on the [community forum](https://community.home-assistant.io) with your template and expected result, or share on [our subreddit](https://reddit.com/r/homeassistant). The forum has thousands of community templates for all kinds of situations.
+Home Assistant 社区乐于提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你的模板和预期结果，或在[我们的 subreddit](https://reddit.com/r/homeassistant) 上分享。论坛上有数千个适用于各种场景的社区模板。
 
 {% tip %}
-AI assistants like ChatGPT or Claude can also explain or fix templates when you describe what you want in plain language.
+像 ChatGPT 或 Claude 这样的 AI 助手也可以在你用通俗语言描述需求时，解释或修复模板。
 {% endtip %}

@@ -1,14 +1,14 @@
 ---
-title: "Privileged"
-description: "More information on why not running with privileged marks the installation as unhealthy."
+title: "特权模式"
+description: "有关未以特权模式运行导致安装被标记为不健康的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-The Supervisor needs privileged access to the Docker runtime on your host so it can perform all required tasks.
+Supervisor 需要对主机上 Docker 运行时的特权访问，才能执行所有必需的任务。
 
-## The solution
+## 解决方法
 
-If you are running an older version of our Home Assistant OS, update it in the {% my configuration title="Configuration" %} panel.
+如果您运行的是较旧版本的 Home Assistant OS，请在 {% my configuration title="Configuration" %} 面板中进行更新。
 
-If this is not our Home Assistant OS, your operating system might be out of date. Try checking for and installing updates, then restarting your system. If this doesn't work, you may need to re-run our [convenience installation script](https://github.com/home-assistant/supervised-installer).
+如果这不是 Home Assistant OS，则您的操作系统可能已过时。请尝试检查并安装更新，然后重启系统。如果仍然无效，您可能需要重新运行我们的[便捷安装脚本](https://github.com/home-assistant/supervised-installer)。

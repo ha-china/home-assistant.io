@@ -1,20 +1,18 @@
 ---
 title: "Systemd-Resolved"
-description: "More information on why systemd-resolved marks the installation as unsupported."
+description: "关于为什么 systemd-resolved 会导致安装被标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题
 
-systemd-resolved is used over D-Bus to resolve DNS queries made by Home Assistant, Supervisor,
-and apps (formerly known as add-ons). Without it, DNS will not work correctly in your installation.
+systemd-resolved 通过 D-Bus 用于解析 Home Assistant、Supervisor 以及应用（apps，以前称为附加组件）发起的 DNS 查询。如果没有它，DNS 将无法在您的安装中正常工作。
 
-## The solution
+## 解决方法
 
-If you see a message about an issue with D-Bus, [resolve that first](/more-info/unsupported/dbus#the-solution).
+如果您看到关于 D-Bus 问题的消息，请[先解决该问题](/more-info/unsupported/dbus#the-solution)。
 
-If the systemd-resolved service is not running or disabled, enable and start it.
+如果 systemd-resolved 服务未运行或已被禁用，请启用并启动它。
 
-If that does not help, reboot your operating system.
+如果这没有帮助，请重新启动您的操作系统。
 
-As a last resort, you need to reinstall the host running the Supervisor
-with one of the supported operating systems, [see instructions here](/more-info/unsupported/os).
+作为最后的手段，您需要使用受支持的操作系统之一重新安装运行 Supervisor 的主机，[请参阅此处的说明](/more-info/unsupported/os)。

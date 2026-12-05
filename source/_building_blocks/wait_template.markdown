@@ -1,42 +1,42 @@
 ---
-title: "Wait for a template"
+title: "等待模板"
 building_block: wait_template
 category: waiting
-description: "Pause an automation or script until a template is true, with an optional timeout."
+description: "暂停自动化或脚本，直到模板为真，可设置超时时间。"
 related_building_blocks:
   - wait_for_trigger
   - delay
 ---
 
-The **Wait for a template** building block pauses the automation or script until a template is true. If the template is already true when the wait starts, the next steps run right away. Use it when the next steps should only run once something is in a certain state, for example, when the media player has stopped.
+**等待模板**构建块会暂停自动化或脚本，直到模板为真。如果等待开始时模板已经为真，则后续步骤会立即运行。当后续步骤只应在某个事物处于特定状态时才运行，例如媒体播放器已停止时，可以使用它。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Wait for a template**.
-4. In **Wait template**, enter the template to wait for, for example, `{{ is_state('media_player.living_room', 'idle') }}`.
-5. Optional: In **Timeout**, enter how long to wait at most.
-6. Optional: To stop the automation or script when the timeout ends, turn off **Continue on timeout**.
-7. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往**脚本**标签页并选择该脚本。
+2. 在自动化的**然后执行**部分，或脚本的**序列**部分，选择**添加动作**。
+3. 选择**构建块**，然后选择**等待模板**。
+4. 在**等待模板**中，输入要等待的模板，例如 `{{ is_state('media_player.living_room', 'idle') }}`。
+5. 可选：在**超时**中，输入最长等待时间。
+6. 可选：若要在超时结束时停止自动化或脚本，请关闭**超时后继续**。
+7. 选择**保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
 {% options_ui %}
 Wait template:
-  description: The template to wait for. The wait ends as soon as the template is true.
+  description: 要等待的模板。一旦模板为真，等待即结束。
   required: true
 Timeout:
-  description: The longest time to wait. If you leave it empty, the automation or script waits until the template is true.
+  description: 最长等待时间。如果留空，自动化或脚本将一直等待直到模板为真。
   required: false
 Continue on timeout:
-  description: If turned on, the next steps run when the timeout ends, even though the template is not true. If turned off, the automation or script stops. Turned on by default.
+  description: 如果开启，即使模板不为真，超时结束后也会运行后续步骤。如果关闭，自动化或脚本将停止。默认开启。
   required: false
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `wait_template`:
+在 YAML 中，使用 `wait_template`：
 
 {% example %}
 action: |
@@ -46,7 +46,7 @@ action: |
 
 <a id="wait-timeout"></a>
 
-To wait at most 1 minute, add a `timeout`:
+要最多等待 1 分钟，请添加 `timeout`：
 
 {% example %}
 action: |
@@ -54,43 +54,43 @@ action: |
   timeout: "00:01:00"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 wait_template:
-  description: The template to wait for. The wait ends as soon as the template is true.
+  description: 要等待的模板。一旦模板为真，等待即结束。
   required: true
   type: template
 timeout:
-  description: The longest time to wait. Uses the same formats as [Wait for time to pass (delay)](/building-blocks/delay/), including templates.
+  description: 最长等待时间。使用与[等待一段时间（delay）](/building-blocks/delay/)相同的格式，包括模板。
   required: false
   type: [string, integer, float, map, template]
 continue_on_timeout:
-  description: If `true`, the next steps run when the timeout ends. If `false`, the automation or script stops.
+  description: 如果为 `true`，超时结束后会运行后续步骤。如果为 `false`，自动化或脚本将停止。
   required: false
   type: boolean
   default: true
 {% endoptions_yaml %}
 
-### Wait variable
+### 等待变量
 
-After the wait ends, because the template is true or because the timeout ended, the `wait` variable shows the result:
+等待结束后（无论是模板为真还是超时结束），`wait` 变量会显示结果：
 
-- `wait.completed`: `true` if the template became true, `false` if the timeout ended first.
-- `wait.remaining`: The time left of the timeout, in seconds, or `none` if no timeout is set.
+- `wait.completed`：如果模板变为真，则为 `true`；如果超时先结束，则为 `false`。
+- `wait.remaining`：超时的剩余时间（以秒为单位），如果未设置超时，则为 `none`。
 
-## Good to know
+## 了解更多
 
-- If the template is already true when the wait starts, the next steps run right away. To wait for a change that happens after the wait starts, use [**Wait for a trigger**](/building-blocks/wait_for_trigger/). For more about this difference, refer to [Conditions check the current state](/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state).
-- The template is checked again whenever an entity that it references changes state. If the template uses [`now()`](/template-functions/now/), it is also checked at the start of every minute.
-- **Continue on timeout** is turned on by default. To check whether the template became true, use `wait.completed`.
-- A restart of Home Assistant stops automations and scripts that are waiting. They don't continue after the restart.
+- 如果等待开始时模板已经为真，后续步骤会立即运行。要等待等待开始之后发生的变化，请使用[**等待触发器**](/building-blocks/wait_for_trigger/)。有关此区别的更多信息，请参阅[条件检查当前状态](/docs/automation/how-automations-react-to-changes/#conditions-check-the-current-state)。
+- 每当模板引用的实体状态发生变化时，都会重新检查模板。如果模板使用了 [`now()`](/template-functions/now/)，则每分钟开始时也会检查一次。
+- **超时后继续**默认开启。要检查模板是否变为真，请使用 `wait.completed`。
+- 重启 Home Assistant 会停止正在等待的自动化和脚本。重启后它们不会继续运行。
 
-## Examples
+## 示例
 
-### Script: Take different actions depending on whether the door opened
+### 脚本：根据门是否打开采取不同的动作
 
-This script waits up to 10 seconds for the door to open, and then uses `wait.completed` to decide what to do.
+此脚本最多等待 10 秒让门打开，然后使用 `wait.completed` 来决定要做什么。
 
 {% details "YAML example" %}
 
@@ -113,4 +113,4 @@ script: |
 
 {% enddetails %}
 
-For an example that combines **Wait for a template** and **Wait for a trigger** with one timeout for both, refer to [Script: wait a total of 10 seconds](/building-blocks/wait_for_trigger/#script-wait-a-total-of-10-seconds).
+有关将**等待模板**和**等待触发器**结合使用并为两者设置一个超时的示例，请参阅[脚本：总共等待 10 秒](/building-blocks/wait_for_trigger/#script-wait-a-total-of-10-seconds)。

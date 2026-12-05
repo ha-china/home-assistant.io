@@ -1,31 +1,31 @@
 ---
 type: card
-title: "Humidifier card"
-sidebar_label: Humidifier
-description: "The humidifier card gives control of your humidifier entity, allowing you to change the target humidity and mode of the entity."
+title: "加湿器卡片"
+sidebar_label: 加湿器
+description: "加湿器卡片可让你控制加湿器实体，允许你更改实体的目标湿度和模式。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体与卡片命名
 ---
 
-The humidifier card lets you control and monitor humidifiers, dehumidifiers, and hygrostat devices.
+加湿器卡片可让你控制和监控加湿器、除湿器以及恒湿设备。
 
 <p class='img'>
-  <img src='/images/dashboards/humidifier_card.png' alt='Screenshot of the humidifier card'>
-  Screenshot of the humidifier card.
+  <img src='/images/dashboards/humidifier_card.png' alt='加湿器卡片的截图'>
+  加湿器卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项均可通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当你使用 YAML 模式，或只是更倾向于在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -34,33 +34,32 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of `humidifier` domain.
+  description: `humidifier` 域的实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体与卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Entity name
+  default: 实体名称
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 show_current_as_primary:
   required: false
-  description: Show current humidity as primary information instead of target humidity. The target humidity will be displayed as secondary information.
+  description: 将当前湿度作为主要信息显示，而不是目标湿度。目标湿度将作为次要信息显示。
   type: boolean
   default: false
 features:
   required: false
-  description: Additional widgets to control your entity. See [available features](/dashboards/features). Only humidifier related features are supported.
+  description: 用于控制实体的额外小组件。请参阅[可用功能](/dashboards/features)。仅支持与加湿器相关的功能。
   type: list
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: humidifier
 entity: humidifier.bedroom
 name: Bedroom Humidifier
 ```
-

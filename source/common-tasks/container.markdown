@@ -1,16 +1,16 @@
 ---
-title: "Common tasks - Home Assistant Container"
-description: "Tasks specific to Home Assistant Container installations, including updating the container image and managing the underlying Docker environment."
+title: "常见任务 - Home Assistant Container"
+description: "Home Assistant Container 安装特有的任务，包括更新容器镜像和管理底层 Docker 环境。"
 installation: container
 ---
 
-## Backup
+## 备份
 
-To learn how to back up the system or how to restore a system from a backup, refer to the backup documentation under [common tasks](/common-tasks/general/backups/).
+要了解如何备份系统或如何从备份恢复系统，请参阅[常见任务](/common-tasks/general/backups/)下的备份文档。
 
-## Update
+## 更新
 
-To update integrations and devices, to install several updates at once, or to skip an update, refer to [Updating Home Assistant, apps, and devices](/common-tasks/general/updating/).
+要更新集成和设备、一次安装多个更新或跳过某个更新，请参阅[更新 Home Assistant、应用和设备](/common-tasks/general/updating/)。
 
 {% include common-tasks/update.md %}
 {% include common-tasks/beta_version.md %}

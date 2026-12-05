@@ -1,77 +1,77 @@
 ---
-title: "How automations react to changes"
-description: "How triggers react to changes, what happens at startup and reload, when conditions are checked, and how to start an automation when two things are both true."
+title: "自动化如何响应变化"
+description: "触发器如何响应变化、启动和重新加载时会发生什么、条件何时被检查，以及如何在两个条件都为真时启动自动化。"
 related:
   - docs: /docs/automation/basics/
-    title: Understanding automations
+    title: 理解自动化
   - docs: /docs/configuration/events/
-    title: Events
+    title: 事件
   - docs: /docs/configuration/state_object/
-    title: State and state object
+    title: 状态与状态对象
 ---
 
-An automation starts when something changes, not while something is true. Its conditions are checked once, right after a trigger reacts. These two rules explain most automations that don't do what you expect. To learn about the parts of an automation, refer to [Understanding automations](/docs/automation/basics/). For help with a specific problem, refer to [Troubleshooting automations](/docs/automation/troubleshooting/).
+自动化是在某件事发生变化时启动的，而不是在某件事持续为真时启动。它的条件只会在触发器响应之后立即检查一次。这两条规则解释了大多数自动化没有按预期运行的原因。要了解自动化的组成部分，请参阅[理解自动化](/docs/automation/basics/)。如需针对具体问题的帮助，请参阅[自动化故障排除](/docs/automation/troubleshooting/)。
 
-## Triggers react to changes
+## 触发器响应变化
 
-A trigger reacts to a change, such as a light turning on or the sun setting. An automation does not keep checking whether something is true. It waits for the change and then starts. Behind the scenes, these changes are [events](/docs/configuration/events/), and most of them are changes to the [state](/docs/configuration/state_object/) of an entity.
+触发器响应的是变化，例如灯被打开或太阳落山。自动化不会持续检查某件事是否为真。它等待变化发生，然后启动。在幕后，这些变化是[事件](/docs/configuration/events/)，其中大多数是实体[状态](/docs/configuration/state_object/)的变化。
 
-This is why:
+这就是为什么：
 
-- A **Temperature crossed threshold** trigger with **Threshold type** set to **Above** and a threshold of 25&nbsp;°C does not react when you save the automation while the temperature is already 26&nbsp;°C. It reacts only after the temperature drops to 25&nbsp;°C or below and then rises above 25&nbsp;°C again.
-- An automation that should run while it's dark doesn't start just because it is dark. It starts when it becomes dark, for example, when the sun sets.
-- [**Wait for a trigger**](/building-blocks/wait_for_trigger/) works like a trigger: it waits for a change. If the state it waits for is already there when the wait starts, it keeps waiting.
+- 一个**温度越过阈值**触发器，其**阈值类型**设置为**高于**、阈值为 25&nbsp;°C，当你在温度已经是 26&nbsp;°C 时保存自动化，它不会响应。只有当温度降到 25&nbsp;°C 或以下，然后再次升到 25&nbsp;°C 以上时，它才会响应。
+- 一个应该在黑暗时运行的自动化，不会仅仅因为天已经黑了就启动。它是在天变黑时启动的，例如太阳落山时。
+- [**等待触发器**](/building-blocks/wait_for_trigger/)的工作方式与触发器相同：它等待变化。如果它等待的状态在等待开始时已经存在，它会继续等待。
 
-## What counts as a change
+## 什么算作变化
 
-Not every update of an entity starts an automation:
+并非实体的每次更新都会启动自动化：
 
-- A [**State changed** trigger](/triggers/state/) without a **From** or **To** state also reacts when only an attribute changes, such as the brightness of a light. The trigger page explains how to react only to changes of the state itself.
-- Normally, setting an entity to the state it already has does not produce a state change event, so the trigger does not react. Some entities can be configured to emit updates even when their value has not changed.
-- Most triggers for a specific kind of entity, such as [**Light turned on**](/triggers/light.turned_on/), do not react when an entity comes back from `unavailable` or `unknown`. The **State changed** trigger does react to that change, for example, from `unavailable` to `on`. If the **State changed** trigger has a **From** state, such as `off`, that change doesn't match. For details, refer to [unavailable and unknown states](/docs/automation/trigger/#unavailable-and-unknown-state-behavior-in-triggers).
-- With **For at least**, a change only counts when the new state has lasted for that time. For details, refer to the [**State changed** trigger](/triggers/state/).
+- 一个没有设置**从**或**到**状态的[**状态改变**触发器](/triggers/state/)，在只有属性变化时也会响应，例如灯的亮度。触发器页面解释了如何只对状态本身的变化做出响应。
+- 通常，将实体设置为它已有的状态不会产生状态改变事件，因此触发器不会响应。某些实体可以配置为即使值没有变化也发出更新。
+- 大多数针对特定类型实体的触发器，例如[**灯被打开**](/triggers/light.turned_on/)，在实体从 `unavailable` 或 `unknown` 恢复时不会响应。**状态改变**触发器会响应这种变化，例如从 `unavailable` 到 `on`。如果**状态改变**触发器设置了**从**状态，例如 `off`，那么这种变化就不匹配。详情请参阅 [unavailable 和 unknown 状态](/docs/automation/trigger/#unavailable-and-unknown-state-behavior-in-triggers)。
+- 使用**至少持续**时，只有当新状态持续了该时长，变化才算数。详情请参阅[**状态改变**触发器](/triggers/state/)。
 
-## Startup, reload, and restart
+## 启动、重新加载和重启
 
-Triggers only react to changes that happen while they are set up. Home Assistant sets them up at the end of its startup, and again when you reload or save an automation. Changes that happen earlier while Home Assistant starts, for example when integrations set up their entities, don't start automations.
+触发器只响应在它们被设置之后发生的变化。Home Assistant 在其启动结束时设置它们，并在你重新加载或保存自动化时再次设置。在 Home Assistant 启动过程中更早发生的变化，例如集成设置其实体时，不会启动自动化。
 
-This is why:
+这就是为什么：
 
-- The [**Home Assistant**](/triggers/homeassistant/) trigger with **Event** set to **Start** only reacts while Home Assistant starts. If you reload, save, or turn on the automation later, the trigger doesn't react until Home Assistant starts again.
-- A threshold that's already passed when a trigger is set up doesn't make it react, even after a restart. For an example, refer to [Triggers react to changes](#triggers-react-to-changes).
+- **事件**设置为**启动**的 [**Home Assistant**](/triggers/homeassistant/) 触发器只在 Home Assistant 启动时响应。如果你之后重新加载、保存或打开自动化，该触发器在 Home Assistant 再次启动之前不会响应。
+- 在触发器被设置时已经越过的阈值不会使其响应，即使重启之后也是如此。示例请参阅[触发器响应变化](#triggers-react-to-changes)。
 
-Reloading, turning an automation off and on, and restarting each affect your automations differently:
+重新加载、关闭再打开自动化以及重启，对自动化的影响各不相同：
 
-- When you reload automations, or save an automation in the editor:
-  - Only the automations that you changed are set up again. Other automations aren't affected.
-  - A run of a changed automation stops, and a **For at least** wait that's in progress is canceled.
-  - The **Home Assistant** trigger with **Start** doesn't react.
-- When you turn an automation off and on again:
-  - Only that automation is set up again.
-  - Turning it off stops its runs and cancels a **For at least** wait that's in progress.
-  - The **Home Assistant** trigger with **Start** doesn't react.
-- When you restart Home Assistant:
-  - All automations are set up again, at the end of the startup.
-  - All runs stop, and all **For at least** waits that are in progress are canceled.
-  - The **Home Assistant** trigger with **Start** reacts.
+- 当你重新加载自动化，或在编辑器中保存自动化时：
+  - 只有你更改过的自动化会被重新设置。其他自动化不受影响。
+  - 被更改自动化的运行会停止，正在进行中的**至少持续**等待会被取消。
+  - **启动**的 **Home Assistant** 触发器不会响应。
+- 当你关闭再打开一个自动化时：
+  - 只有该自动化会被重新设置。
+  - 关闭它会停止其运行，并取消正在进行中的**至少持续**等待。
+  - **启动**的 **Home Assistant** 触发器不会响应。
+- 当你重启 Home Assistant 时：
+  - 所有自动化都会在启动结束时被重新设置。
+  - 所有运行都会停止，所有正在进行中的**至少持续**等待都会被取消。
+  - **启动**的 **Home Assistant** 触发器会响应。
 
-A canceled **For at least** wait doesn't continue by itself. The trigger only starts waiting again after a new change that it reacts to. For the steps to reload automations, refer to [Reloading automations](/docs/automation/yaml/#reloading-automations). For what happens to a run that stops, refer to [When a run stops before it finishes](/docs/automation/modes/#when-a-run-stops-before-it-finishes).
+被取消的**至少持续**等待不会自行继续。触发器只有在响应了新的变化之后才会重新开始等待。重新加载自动化的步骤请参阅[重新加载自动化](/docs/automation/yaml/#reloading-automations)。停止的运行会发生什么，请参阅[当运行在完成之前停止时](/docs/automation/modes/#when-a-run-stops-before-it-finishes)。
 
-## Conditions check the current state
+## 条件检查当前状态
 
-A condition checks the current state once, right after a trigger reacts. By then, the state may already be different from the change that started the automation. It isn't checked again later, and it doesn't start the automation when it becomes true.
+条件会在触发器响应之后立即检查一次当前状态。到那时，状态可能已经与启动自动化的那个变化不同了。它之后不会被再次检查，也不会在它变为真时启动自动化。
 
-This is why:
+这就是为什么：
 
-- If the condition isn't met when the trigger reacts, nothing happens, even if the condition is met a minute later.
-- If a switch is turned on and quickly off again, the automation starts, but a condition that checks whether the switch is on is not met anymore.
-- [**Wait for a template**](/building-blocks/wait_template/) works like a condition: if the template is already true when the wait starts, the automation continues right away.
+- 如果触发器响应时条件不满足，则什么都不会发生，即使一分钟后条件满足了也是如此。
+- 如果一个开关被打开又很快关闭，自动化会启动，但检查开关是否处于打开状态的条件已不再满足。
+- [**等待模板**](/building-blocks/wait_template/)的工作方式与条件相同：如果模板在等待开始时已经为真，自动化会立即继续。
 
-## When two things must both be true
+## 当两件事必须同时为真时
 
-Sometimes you want an automation to run as soon as two things are both true. For example, you want the lights in the living room to turn on when Paulus is home and the sun has set. If the trigger is "Paulus enters home" and the condition is "it is after sunset", the automation only works if Paulus comes home after sunset. If Paulus comes home before sunset, nothing happens when the sun sets.
+有时你希望自动化在两件事都为真时立即运行。例如，你希望当 Paulus 在家且太阳已落山时打开客厅的灯。如果触发器是“Paulus 到家”，条件是“已过日落”，那么只有当 Paulus 在日落后回家时自动化才会生效。如果 Paulus 在日落前回家，太阳落山时什么都不会发生。
 
-A trigger only reacts to one change. To cover both cases, add a trigger for each change and a condition for each situation:
+触发器只响应一个变化。要覆盖两种情况，请为每个变化添加一个触发器，并为每种情况添加一个条件：
 
 ```text
 (triggers)    When Paulus enters home, or when the sun sets

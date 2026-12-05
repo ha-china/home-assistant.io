@@ -1,31 +1,31 @@
 ---
 type: card
-title: "Alarm panel card"
-sidebar_label: Alarm panel
-description: "The alarm panel card allows you to arm and disarm your alarm control panel integrations."
+title: "警报面板卡片"
+sidebar_label: 警报面板
+description: "警报面板卡片允许您布防和撤防您的警报控制面板集成。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The alarm panel card allows you to arm and disarm your [alarm control panel](/integrations/#alarm) {% term integrations %}.
+警报面板卡片允许您布防和撤防您的[警报控制面板](/integrations/#alarm) {% term integrations %}。
 
 <p class='img'>
-<img src='/images/dashboards/alarm_panel_card.gif' alt='Screenshot of the alarm panel card'>
-Screenshot of the alarm panel card.
+<img src='/images/dashboards/alarm_panel_card.gif' alt='警报面板卡片的截图'>
+警报面板卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式或只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -34,36 +34,36 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of `alarm_control_panel` domain.
+  description: `alarm_control_panel` 域的实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Current state of the alarm entity.
+  default: 警报实体的当前状态。
 states:
   required: false
-  description: Controls which states to have available.
+  description: 控制哪些状态可用。
   type: list
   default: "`arm_home, arm_away`"
   keys:
     arm_home:
-      description: Arm Home
+      description: 家中布防
     arm_away:
-      description: Arm Away
+      description: 外出布防
     arm_night:
-      description: Arm Night
+      description: 夜间布防
     arm_custom_bypass:
-      description: Arm Custom Bypass
+      description: 自定义旁路布防
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Title example:
+标题示例：
 
 ```yaml
 type: alarm-panel
@@ -72,11 +72,11 @@ entity: alarm_control_panel.alarm
 ```
 
 <p class='img'>
-<img src='/images/dashboards/alarm_panel_title_card.gif' alt='Screenshot of the alarm panel card'>
-Screenshot of the alarm panel card.
+<img src='/images/dashboards/alarm_panel_title_card.gif' alt='警报面板卡片的截图'>
+警报面板卡片的截图。
 </p>
 
-Define the state list:
+定义状态列表：
 
 ```yaml
 type: alarm-panel

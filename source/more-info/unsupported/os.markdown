@@ -1,14 +1,14 @@
 ---
-title: "Operating System"
-description: "More information on why the OS marks the installation as unsupported."
+title: "操作系统"
+description: "有关操作系统为何将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题所在
 
-The Home Assistant Supervisor is only supported on Home Assistant OS.
+Home Assistant Supervisor 仅在 Home Assistant OS 上受支持。
 
-## The solution
+## 解决方法
 
-You need to reinstall the host machine running the Supervisor using Home Assistant OS.
+您需要使用 Home Assistant OS 重新安装运行 Supervisor 的主机。
 
-The best approach here is to [create a backup](/common-tasks/general/backups/) of your current installation, then reinstall your system using Home Assistant OS. During [Onboarding of Home Assistant](/getting-started/onboarding/), choose to **Restore from backup**.
+最佳做法是先[创建备份](/common-tasks/general/backups/)，然后使用 Home Assistant OS 重新安装您的系统。在 [Home Assistant 的入门引导](/getting-started/onboarding/)过程中，选择**从备份恢复**。

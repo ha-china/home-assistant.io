@@ -1,19 +1,19 @@
 ---
-description: Instructions on how to integrate a Sharp Aquos TV into Home Assistant.
+description: 将 Sharp Aquos TV 集成到 Home Assistant 的说明。
 ha_release: 0.35
 ha_domain: aquostv
 related:
   - docs: /docs/configuration/
-    title: Configuration file
+    title: 配置文件
 ---
 
-The **Sharp Aquos TV** {% term integration %} allows you to control a [Sharp Aquos TV](https://global.sharp/aquos/index.html).
+**Sharp Aquos TV** {% term integration %} 集成允许您控制 [Sharp Aquos TV](https://global.sharp/aquos/index.html)。
 
-When the TV is first connected, you will need to accept Home Assistant on the TV to allow communication.
+首次连接电视时，您需要在电视上接受 Home Assistant，以允许通信。
 
-## Configuration
+## 配置
 
-To add a TV to your installation, add the following to your {% term "`configuration.yaml`" %} file.
+要将电视添加到您的安装中，请在您的 {% term "`configuration.yaml`" %} 文件中添加以下内容。
 {% include integrations/restart_ha_after_config_inclusion.md %}
 
 ```yaml
@@ -25,58 +25,58 @@ media_player:
 
 {% configuration %}
 host:
-  description: The IP/Hostname of the Sharp Aquos TV, e.g., `192.168.0.10`.
+  description: Sharp Aquos TV 的 IP 地址/主机名，例如 `192.168.0.10`。
   required: true
   type: string
 port:
-  description: The port of the Sharp Aquos TV.
+  description: Sharp Aquos TV 的端口。
   required: false
   default: 10002
   type: integer
 username:
-  description: The username of the Sharp Aquos TV.
+  description: Sharp Aquos TV 的用户名。
   required: false
   default: admin
   type: string
 password:
-  description: The password of the Sharp Aquos TV.
+  description: Sharp Aquos TV 的密码。
   required: false
   default: password
   type: string
 name:
-  description: The name you would like to give to the Sharp Aquos TV.
+  description: 您希望为 Sharp Aquos TV 起的名称。
   required: false
   type: string
 power_on_enabled:
-  description: If you want to be able to turn on your TV.
+  description: 是否希望能够打开您的电视。
   required: false
   default: false
   type: boolean
 {% endconfiguration %}
 
 {% important %}
-When you set **power_on_enabled** as True, you have to turn on your TV on the first time with the remote.
-Then you will be able to turn on with Home Assistant.
-Also, with **power_on_enabled** as True, the Aquos logo on your TV will stay on when you turn off the TV and your TV could consume more power.
+当您将 **power_on_enabled** 设置为 True 时，第一次必须使用遥控器打开电视。
+之后您就可以通过 Home Assistant 打开电视了。
+此外，当 **power_on_enabled** 设置为 True 时，关闭电视后电视上的 Aquos 标志将保持亮起，您的电视可能会消耗更多电量。
 {% endimportant %}
 
-## Currently known supported models
+## 目前已知支持的型号
 
 - LC-40LE830U
-- LC-40CFE6242E (no volume control, not fully tested but able to poll state)
+- LC-40CFE6242E（无音量控制，未经完整测试，但可以轮询状态）
 - LC-46LE830U
 - LC-52LE830U
 - LC-60LE830U
-- LC-60LE635 (no volume control)
+- LC-60LE635（无音量控制）
 - LC-52LE925UN
 - LC-60LE925UN
 - LC-60LE857U
 - LC-60EQ10U
 - LC-60SQ15U
-- LC-50US40 (no volume control, not fully tested)
+- LC-50US40（无音量控制，未经完整测试）
 - LC-70LE650U
-- LC-70LE747E (no volume control)
+- LC-70LE747E（无音量控制）
 - LC-60LE650U
 - LC-80LE632U
 
-If your model is not on the list, give it a test. If everything works correctly, then add it to the list on [GitHub](https://github.com/home-assistant/home-assistant.io/blob/current/source/_integrations/aquostv.markdown).
+如果您的型号不在列表中，请进行测试。如果一切正常，请将其添加到 [GitHub](https://github.com/home-assistant/home-assistant.io/blob/current/source/_integrations/aquostv.markdown) 上的列表中。

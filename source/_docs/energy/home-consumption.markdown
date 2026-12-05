@@ -1,27 +1,27 @@
 ---
-title: "Home consumption"
-description: "Configure a meter that measures the total consumption of your whole home in the Energy dashboard."
+title: "家庭用电"
+description: "在能源仪表盘中配置一个测量您整个家庭总用电量的电表。"
 ---
 
-If you have a meter that measures the consumption of your whole home, for example a main-panel energy monitor, you can add it to the Energy dashboard. When configured, it is used as the total home consumption instead of the value calculated from your grid, solar and battery sources.
+如果您有一个测量整个家庭用电量的电表，例如主配电板能源监测器，您可以将其添加到能源仪表盘中。配置后，它将作为家庭总用电量，而不是根据您的电网、太阳能和电池来源计算出的数值。
 
-## Requirements
+## 要求
 
-- A sensor with a `device_class` of `energy` and a `state_class` of `total` or `total_increasing`, measuring your whole home consumption.
-- Optionally, a sensor with a `device_class` of `power`, a `state_class` of `measurement`, and a supported power unit, such as `W` or `kW`. It is used by the live power views, such as the **Now** tab.
+- 一个 `device_class` 为 `energy`、`state_class` 为 `total` 或 `total_increasing` 的传感器，用于测量您整个家庭的用电量。
+- 可选：一个 `device_class` 为 `power`、`state_class` 为 `measurement` 且使用受支持功率单位（如 `W` 或 `kW`）的传感器。它用于实时功率视图，例如**现在**标签页。
 
-Only one home meter can be configured.
+只能配置一个家庭电表。
 
-## Configuring the home meter
+## 配置家庭电表
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. In the **Home consumption** section, select **Add home meter**.
-3. Select the energy sensor and, optionally, the power sensor.
-4. Optionally, enter a display name. If you leave it empty, the name of your home is used.
-5. Select **Save**.
+1. 前往 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 在**家庭用电**部分，选择**添加家庭电表**。
+3. 选择能源传感器，以及可选的功率传感器。
+4. 可选：输入显示名称。如果留空，将使用您家庭的名称。
+5. 选择**保存**。
 
-## How it is used
+## 使用方式
 
-- The meter replaces the calculated total consumption of your home.
-- [Individual devices](/docs/energy/individual-devices/) remain a breakdown of this total. Consumption not covered by your devices is shown as untracked.
-- Grid, solar and battery values always come from their own sensors. The home meter doesn't change them. If the home meter reads higher than your sources, the difference is shown under your home's name in the energy usage graph. If it reads lower, the sources are still shown as measured.
+- 该电表将替代计算得出的家庭总用电量。
+- [单个设备](/docs/energy/individual-devices/)仍作为此总量的细分展示。未被您的设备覆盖的用电量将显示为未追踪。
+- 电网、太阳能和电池的数值始终来自它们各自的传感器。家庭电表不会改变它们。如果家庭电表的读数高于您的能源来源，差值将显示在能源使用图表中您家庭名称的下方。如果读数较低，能源来源仍按实际测量值显示。

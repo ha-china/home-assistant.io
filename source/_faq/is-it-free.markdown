@@ -1,22 +1,22 @@
 ---
-title: "Is Home Assistant free?"
-description: "Yes. Home Assistant is free and open source. There is no subscription to use it, and no features are locked behind a paywall."
+title: "Home Assistant 是免费的吗？"
+description: "是的。Home Assistant 免费且开源。使用它无需订阅，也没有任何功能被付费墙锁定。"
 ha_category: About Home Assistant
 ---
 
-Yes. Home Assistant is free and open source. There is no subscription to use it, and no features are locked behind a paywall. You can install it, connect any number of devices, and build as many {% term automations %} and dashboards as you like, without paying for the software itself.
+是的。Home Assistant 免费且开源。使用它无需订阅，也没有任何功能被付费墙锁定。您可以安装它，连接任意数量的设备，并随心所欲地创建任意数量的{% term automations %}和仪表盘，而无需为软件本身付费。
 
-The Home Assistant project is run by the [Open Home Foundation](https://www.openhomefoundation.org), a non-profit dedicated to keeping smart home technology private, secure, and open.
+Home Assistant 项目由 [Open Home Foundation](https://www.openhomefoundation.org) 运营，这是一个致力于让智能家居技术保持私密、安全和开放的非营利组织。
 
-A few things are paid, but always optional:
+少数内容是付费的，但始终是可选的：
 
-- The hardware Home Assistant runs on. [Home Assistant Green](/green/) is the recommended plug-and-play option, but you can also bring your own Raspberry Pi, mini PC, or virtual machine.
-- [Home Assistant Link](https://www.nabucasa.com), an optional subscription that pays for hosted services like easy remote access and integration with Apple Home, Google Home, and Amazon Alexa. Revenue from Home Assistant Link directly funds development of Home Assistant itself.
-- Optional accessories like the [Home Assistant Connect ZBT-2](/connect/zbt-2/) for Zigbee, Thread, and Matter, or the [Home Assistant Voice Preview Edition](/voice-pe/) for local voice control.
+- 运行 Home Assistant 的硬件。[Home Assistant Green](/green/) 是推荐的即插即用选项，但您也可以使用自己的 Raspberry Pi、迷你电脑或虚拟机。
+- [Home Assistant Link](https://www.nabucasa.com)，一项可选的订阅服务，用于支付托管服务的费用，例如便捷的远程访问以及与 Apple Home、Google Home 和 Amazon Alexa 的集成。Home Assistant Link 的收入直接用于资助 Home Assistant 本身的开发。
+- 可选配件，例如支持 Zigbee、Thread 和 Matter 的 [Home Assistant Connect ZBT-2](/connect/zbt-2/)，或用于本地语音控制的 [Home Assistant Voice Preview Edition](/voice-pe/)。
 
-You never need any of these to use Home Assistant. The full software is free, forever.
+使用 Home Assistant 从不需要这些中的任何一项。完整的软件永远免费。
 
-Learn more:
+了解更多：
 
 - [Home Assistant Green](/green/)
 - [Home Assistant Link](https://www.nabucasa.com)

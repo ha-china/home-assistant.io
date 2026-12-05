@@ -1,53 +1,53 @@
 ---
-title: "Set up a voice assistant with Home Assistant Link"
-description: "The fastest way to get Assist running well: use the high-quality speech-to-text and text-to-speech voices included with a Home Assistant Link subscription."
+title: "使用 Home Assistant Link 设置语音助手"
+description: "让 Assist 快速良好运行的最快方法：使用 Home Assistant Link 订阅附带的高质量语音转文字和文字转语音语音。"
 related:
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 最佳实践
   - docs: /voice_control/expanding_assist/
-    title: Expanding Assist
+    title: 扩展 Assist
   - docs: /voice_control/voice_remote_local_assistant/
-    title: Creating a local assistant
+    title: 创建本地助手
   - docs: /voice_control/voice_remote_expose_devices/
-    title: Exposing entities to voice assistants
+    title: 将实体暴露给语音助手
   - url: https://support.nabucasa.com/hc/categories/24451727188125
-    title: Voice Preview Edition - Documentation
+    title: Voice Preview Edition - 文档
 ---
 
-The fastest way to get a great-sounding voice assistant up and running is to use the speech-to-text and text-to-speech voices included with a [Home Assistant Link](https://www.nabucasa.com/config/) subscription. They handle the heavy parts (turning your speech into text and turning Home Assistant's reply into a natural-sounding voice) on Nabu Casa's servers, so you can use Assist without needing extra hardware.
+要让语音助手快速上手并获得出色的语音效果，最快的方法是使用 [Home Assistant Link](https://www.nabucasa.com/config/) 订阅附带的语音转文字和文字转语音语音。它们在 Nabu Casa 的服务器上处理最繁重的部分（将您的语音转换为文字，并将 Home Assistant 的回复转换为自然听起来的语音），因此您无需额外硬件即可使用 Assist。
 
-Only the audio is sent to the cloud for processing. Everything Assist actually does in your home, opening lights, locking doors, running automations, still happens on your own Home Assistant.
+只有音频会被发送到云端进行处理。Assist 在您家中实际执行的所有操作，例如开灯、锁门、运行自动化，仍然在您自己的 Home Assistant 上进行。
 
-If you would prefer to keep absolutely everything local, see the [fully local voice assistant guide](/voice_control/voice_remote_local_assistant/) instead.
+如果您希望将所有内容完全保留在本地，请参阅[完全本地语音助手指南](/voice_control/voice_remote_local_assistant/)。
 
 
-## Setting up an assistant with Home Assistant Link
+## 使用 Home Assistant Link 设置助手
 
-To have the fastest processing voice assistant experience, follow these steps:
+要获得处理速度最快的语音助手体验，请按照以下步骤操作：
 
-1. If you haven't done this already, [enable Home Assistant Link](https://www.nabucasa.com/config/).
-2. As soon as you're connected to Home Assistant Link, a voice assistant has been created for you.
-   - This voice assistant is using text-to-speech and speech-to-text engines based on the region settings of your Home Assistant user.
-3. To view the settings, go to {% my voice_assistants title="**Settings** > **Voice assistants**" %} and under **Assist**, select **Home Assistant Link**.
-     - Troubleshooting: If you do not see any assistants here, you are not using the [default configuration](/integrations/default_config). In this case, you need to add the following to your `configuration.yaml` file:
+1. 如果您尚未执行此操作，请先[启用 Home Assistant Link](https://www.nabucasa.com/config/)。
+2. 连接到 Home Assistant Link 后，系统已为您创建了一个语音助手。
+   - 该语音助手使用的文字转语音和语音转文字引擎基于您的 Home Assistant 用户的区域设置。
+3. 要查看设置，请前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}，在 **Assist** 下选择 **Home Assistant Link**。
+     - 故障排除：如果此处没有显示任何助手，说明您没有使用[默认配置](/integrations/default_config)。在这种情况下，您需要在 `configuration.yaml` 文件中添加以下内容：
 
        ```yaml
        # Example configuration.yaml entry
        assist_pipeline:
        ```
-4. If the predefined language settings work for you, skip the next step.
-5. If you want to make some changes:
-   - If you like, change the name. You can pick any name that is meaningful to you.
-   - If you do not agree with the predefined language, select the language that you want to speak.
-   - Under **Conversation agent**, select **Home Assistant**.
-   - Under **Speech-to-text**, select the language you want to speak.
-   - Under **Text-to-speech**, select the language you want Assist to use when speaking to you.
-   - Depending on your language, you may be able to select different language variants.
+4. 如果预定义的语言设置符合您的需求，请跳过下一步。
+5. 如果您想进行一些更改：
+   - 您可以根据喜好更改名称。您可以选择任何对您有意义的名称。
+   - 如果您不同意预定义的语言，请选择您想要使用的语言。
+   - 在 **Conversation agent** 下，选择 **Home Assistant**。
+   - 在 **Speech-to-text** 下，选择您想要使用的语言。
+   - 在 **Text-to-speech** 下，选择您希望 Assist 与您对话时使用的语言。
+   - 根据您的语言，您可能可以选择不同的语言变体。
 
-6. That's it. You can now speak to your device, and the device can answer in the language you defined.
+6. 就这样。您现在可以对着设备说话，设备会以您定义的语言进行回答。
 
-## Next steps
+## 后续步骤
 
-Once Assist is configured, you can start using it. You can now talk through your device ([Android](/voice_control/android/), [iOS](/voice_control/apple/) or [Voice Preview edition](https://support.nabucasa.com/hc/en-us/categories/24451727188125-Home-Assistant-Voice-Preview-Edition).
+配置好 Assist 后，您就可以开始使用了。您现在可以通过设备进行对话（[Android](/voice_control/android/)、[iOS](/voice_control/apple/) 或 [Voice Preview edition](https://support.nabucasa.com/hc/en-us/categories/24451727188125-Home-Assistant-Voice-Preview-Edition)）。
 
-To get the best out of the voice interaction, don't forget to check the [best practices](/voice_control/best_practices/).
+要获得最佳的语音交互体验，别忘了查看[最佳实践](/voice_control/best_practices/)。

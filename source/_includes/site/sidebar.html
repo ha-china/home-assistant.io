@@ -35,8 +35,8 @@
     {%- endfor -%}
     <section id="category-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:category" %} Categories</h2>
-        <p class="integration-categories-intro">{{ page.title }} is listed under:</p>
+        <h2 class="h1 title epsilon">{% icon "mdi:category" %} 分类</h2>
+        <p class="integration-categories-intro">{{ page.title }} 列在以下分类下：</p>
         <ul class="integration-categories">
         {%- for parent_slug in parent_slugs -%}
           {%- assign category = site.data.integration_categories | where: 'slug', parent_slug | first %}
@@ -78,8 +78,8 @@
   {%- if page.ha_connectivity.first -%}
     <section id="connectivity-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:transit-connection-variant" %} Connectivity</h2>
-        <p class="integration-categories-intro">{{ page.title }} connects using:</p>
+        <h2 class="h1 title epsilon">{% icon "mdi:transit-connection-variant" %} 连接性</h2>
+        <p class="integration-categories-intro">{{ page.title }} 通过以下方式连接：</p>
         <ul class="integration-categories">
         {%- for slug in page.ha_connectivity -%}
           {%- assign connectivity = site.data.integration_connectivity | where: 'slug', slug | first -%}
@@ -104,7 +104,7 @@
   {%- if page.function_name -%}
     <section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
         <ul class='divided'>
           {% include asides/template_function_learn_more.html %}
         </ul>
@@ -115,7 +115,7 @@
   {%- if page.action -%}
     <section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
         <ul class='divided'>
           {% include asides/action_learn_more.html %}
         </ul>
@@ -126,7 +126,7 @@
   {%- if page.trigger -%}
     <section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
         <ul class='divided'>
           {% include asides/trigger_learn_more.html %}
         </ul>
@@ -137,7 +137,7 @@
   {%- if page.condition -%}
     <section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
         <ul class='divided'>
           {% include asides/condition_learn_more.html %}
         </ul>
@@ -148,7 +148,7 @@
   {%- if page.building_block -%}
     <section id="learn-more-module" class="aside-module grid__item one-whole lap-one-half">
       <div class='section'>
-        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} Learn more</h2>
+        <h2 class="h1 title epsilon">{% icon "mdi:book-open-variant" %} 了解更多</h2>
         <ul class='divided'>
           {% include asides/building_block_learn_more.html %}
         </ul>
@@ -160,7 +160,7 @@
     {%- unless page.no_toc -%}
       <section id="toc-module" class="aside-module grid__item one-whole lap-one-half">
         <div class='section'>
-          <h2 class="h1 title epsilon">{% icon "mdi:toc" %} On this page</h2>
+          <h2 class="h1 title epsilon">{% icon "mdi:toc" %} 本页内容</h2>
           {{ rendered_toc }}
         </div>
       </section>

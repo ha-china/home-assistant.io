@@ -1,33 +1,33 @@
 ---
 type: card
-title: "Light card"
-sidebar_label: Light
-description: "The light card allows you to change the brightness of a light."
+title: "灯光卡片"
+sidebar_label: 灯光
+description: "灯光卡片允许您更改灯光的亮度。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片操作
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The light card allows you to change the brightness of a light.
+灯光卡片允许您更改灯光的亮度。
 
 <p class='img'>
-<img src='/images/dashboards/light_card.png' alt='Screenshot of the Light card'>
-Screenshot of the light card.
+<img src='/images/dashboards/light_card.png' alt='灯光卡片的截图'>
+灯光卡片的截图。
 </p>
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -36,42 +36,42 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of `light` domain.
+  description: `light` 域的实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Name of entity
+  default: 实体名称
 icon:
   required: false
-  description: Overwrites icon.
+  description: 覆盖图标。
   type: string
-  default: Entity domain icon
+  default: 实体域图标
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 长按卡片时执行的操作。参见[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的操作。参见[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Basic example:
+基本示例：
 
 ```yaml
 type: light
 entity: light.bedroom
 ```
 
-Overwriting names example:
+覆盖名称的示例：
 
 ```yaml
 type: light
@@ -86,6 +86,6 @@ name: My Office
 ```
 
 <p class='img'>
-<img src='/images/dashboards/light_complex_card.png' alt='Screenshot of the Light card'>
-Screenshot of the Light card names.
+<img src='/images/dashboards/light_complex_card.png' alt='灯光卡片的截图'>
+灯光卡片名称的截图。
 </p>

@@ -1,13 +1,13 @@
 ---
-title: "The Docker environment is not working properly"
-description: "More information on why a misconfigured Docker environment marks the system as unhealthy."
+title: "Docker 环境无法正常工作"
+description: "有关 Docker 环境配置错误导致系统被标记为不健康的更多信息。"
 ---
 
-Docker is at the core of most operations that the Supervisor does, it is important that it is configured properly and is working the way the Supervisor expects.
+Docker 是 Supervisor 大部分操作的核心，因此正确配置 Docker 并使其按 Supervisor 预期的方式运行非常重要。
 
-The Supervisor will be marked as unhealthy if any of these requirements are not met:
+如果未满足以下任何要求，Supervisor 将被标记为不健康：
 
-- [Running unsupported software](/more-info/unsupported/software)
-- [Running an unsupported Docker version](/more-info/unsupported/docker_version)
-- [Running the Supervisor under LXC](/more-info/unsupported/lxc)
-- [Not running the Supervisor as privileged](/more-info/unsupported/privileged)
+- [运行不受支持的软件](/more-info/unsupported/software)
+- [运行不受支持的 Docker 版本](/more-info/unsupported/docker_version)
+- [在 LXC 下运行 Supervisor](/more-info/unsupported/lxc)
+- [未以特权模式运行 Supervisor](/more-info/unsupported/privileged)

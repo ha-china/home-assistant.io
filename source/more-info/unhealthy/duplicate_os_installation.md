@@ -1,33 +1,33 @@
 ---
-title: "Duplicate Home Assistant OS installation"
-description: "How to resolve issues caused by having multiple Home Assistant OS installations on the same system."
+title: "重复的 Home Assistant OS 安装"
+description: "如何解决同一系统上存在多个 Home Assistant OS 安装所导致的问题。"
 ---
 
-## The issue
+## 问题
 
-Multiple Home Assistant OS installations have been detected, which can lead to non-bootable systems, especially after updates. This problem typically occurs when you have installed Home Assistant OS multiple times on different storage devices (like SD cards, USB drives, or internal storage) that are all connected to the same device. This mismatch can lead to:
+检测到多个 Home Assistant OS 安装，这可能导致系统无法启动，尤其是在更新之后。此问题通常发生在您将 Home Assistant OS 多次安装到连接在同一设备上的不同存储设备（如 SD 卡、USB 驱动器或内部存储）时。这种不一致可能导致：
 
-- Your system booting into an old version of Home Assistant OS even after updating.
-- Complete boot failure, leaving your system unable to start.
-- Other forms of unpredictable behavior.
+- 即使更新后，系统仍启动到旧版本的 Home Assistant OS。
+- 完全无法启动，导致系统无法开机。
+- 其他形式的不可预测行为。
 
-## The solution
+## 解决方案
 
-Make sure you have only one Home Assistant OS installation on your system. To do that, follow these steps:
+请确保您的系统上只有一个 Home Assistant OS 安装。为此，请按照以下步骤操作：
 
-1. Create a [full backup][backup] of your system.
-2. Store the backup safely on another device. 
-3. Shut down your Home Assistant system and disconnect all storage devices.
-4. [Install Home Assistant OS][installation] on the storage device you want to use, wiping the other devices.
-5. Upload the backup during the [onboarding][onboarding] to restore your previous configuration.
+1. 创建系统的[完整备份][backup]。
+2. 将备份安全地存储到另一台设备上。
+3. 关闭您的 Home Assistant 系统并断开所有存储设备。
+4. 在您想使用的存储设备上[安装 Home Assistant OS][installation]，并擦除其他设备。
+5. 在[入门设置][onboarding]过程中上传备份，以恢复您之前的配置。
 
-Following these steps ensures that Home Assistant OS is installed on only a single storage device. In case you are using the [external data disk][data-disk] feature, wipe this disk as well prior to starting the device for the first time with this storage device connected.
+按照这些步骤操作可确保 Home Assistant OS 仅安装在单个存储设备上。如果您正在使用[外部数据磁盘][data-disk]功能，请在首次连接此存储设备启动设备之前，也擦除此磁盘。
 
-### Note on devices with non-removable storage
+### 关于不可拆卸存储设备的说明
 
-If you have Home Assistant Yellow or any other device with non-removable storage, you may need to wipe this storage as well before proceeding with the installation. This method may be different depending on the device you are using.
+如果您使用的是 Home Assistant Yellow 或其他带有不可拆卸存储的设备，您可能需要在继续安装之前也擦除此存储。具体方法可能因您使用的设备而异。
 
-For Home Assistant Yellow, the easiest way is to follow the [steps for reinstalling Home Assistant OS][yellow-rpiboot], but at the step where you would normally select the Home Assistant OS image, select the **Erase** option instead. Alternatively, once the device is initialized using the `rpiboot` utility, use any disk management tool to wipe the eMMC storage.
+对于 Home Assistant Yellow，最简单的方法是按照[重新安装 Home Assistant OS 的步骤][yellow-rpiboot]操作，但在通常选择 Home Assistant OS 镜像的步骤中，改为选择 **Erase**（擦除）选项。或者，在使用 `rpiboot` 工具初始化设备后，使用任何磁盘管理工具擦除 eMMC 存储。
 
 [backup]: /common-tasks/general/backups/
 [installation]: /installation/

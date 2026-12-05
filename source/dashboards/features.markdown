@@ -1,53 +1,53 @@
 ---
-title: "Card features"
-description: "Add quick controls to your dashboard cards, such as a brightness slider for a light, a fan speed selector, or a temperature setpoint."
+title: "卡片功能"
+description: "为您的仪表盘卡片添加快捷控制，例如灯光的亮度滑块、风扇速度选择器或温度设定点。"
 related:
   - docs: /dashboards/humidifier/
-    title: Humidifier card
+    title: 加湿器卡片
   - docs: /dashboards/thermostat/
-    title: Thermostat card
+    title: 温控器卡片
   - docs: /dashboards/tile/
-    title: Tile card
+    title: 磁贴卡片
 ---
 
-Some dashboard cards have support for features. These widgets add quick controls to the card. Supported features depend on the card and entity capabilities. Multiple features can be added to a single card.
+一些仪表盘卡片支持功能（features）。这些小部件为卡片添加快捷控制。支持的功能取决于卡片和实体的能力。一张卡片可以添加多个功能。
 
-<p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="Screenshot of tile cards with features.">
-Screenshot of tile cards with features.
+<p class='img'><img src='/images/dashboards/features/screenshot-tile-feature-grid.png' alt="带有功能的磁贴卡片截图。">
+带有功能的磁贴卡片截图。
 </p>
 
-Features can be enabled on the following cards:
+以下卡片可以启用功能：
 
-- [Humidifier](/dashboards/humidifier/)
-- [Thermostat](/dashboards/thermostat/)
-- [Tile](/dashboards/tile/)
-- [Area](/dashboards/area/)
+- [加湿器](/dashboards/humidifier/)
+- [温控器](/dashboards/thermostat/)
+- [磁贴](/dashboards/tile/)
+- [区域](/dashboards/area/)
 
-## Customizing features
+## 自定义功能
 
-1. Edit the card and open the **Features** section.
-2. To add an additional feature to your card, select **Add feature**.
-   - **Info**: The available options for a feature depend on the entity and type of feature.
-     - For example, not all entities have a [toggle](#toggle) or a [counter-action](#counter-actions).
-3. On tile cards, you can adjust the feature position.
-   - Under **Features** > **Feature position**, select **Bottom** or **Inline**:
+1. 编辑卡片并打开**功能**部分。
+2. 要为卡片添加其他功能，请选择**添加功能**。
+   - **信息**：功能可用的选项取决于实体和功能类型。
+     - 例如，并非所有实体都有[开关](#toggle)或[计数器操作](#counter-actions)。
+3. 在磁贴卡片上，您可以调整功能的位置。
+   - 在**功能** > **功能位置**下，选择**底部**或**内联**：
 
-   ![Screen recording showing how you can now reorder the HVAC modes on the thermostat shown in a tile card.](/images/dashboards/features/tile-card-feature-position.png)
+   ![屏幕录制，展示如何在磁贴卡片中显示的温控器上重新排列 HVAC 模式。](/images/dashboards/features/tile-card-feature-position.png)
 
-4. Reordering features:
-   - Some features of the tile card, such as the presets or the HVAC modes of a thermostat, can show buttons.
-   - To reorder the buttons, enable **Customize** and drag and drop the buttons into position.
-   - If you don't like the buttons, you can replace them by a **Dropdown** instead.
-     - Under **Style**, select the **Dropdown** option.
+4. 重新排列功能：
+   - 磁贴卡片的某些功能，例如预设或温控器的 HVAC 模式，可以显示按钮。
+   - 要重新排列按钮，请启用**自定义**，然后将按钮拖放到相应位置。
+   - 如果您不喜欢按钮，可以改用**下拉菜单**代替。
+     - 在**样式**下，选择**下拉菜单**选项。
   
-    ![Screen recording showing how you can now reorder the HVAC modes on the thermostat shown in a tile card.](/images/blog/2024-05/tile-card-reorder-features.gif)
+    ![屏幕录制，展示如何在磁贴卡片中显示的温控器上重新排列 HVAC 模式。](/images/blog/2024-05/tile-card-reorder-features.gif)
 
 
-## Alarm modes
+## 报警模式
 
-Widget that displays buttons to arm and disarm an [alarm](/integrations/alarm_control_panel).
+显示用于布防和撤防[报警](/integrations/alarm_control_panel)按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_alarm_modes" caption="The tile card with the alarm modes feature." %}
+{% include dashboard/demo.html demo="feature_alarm_modes" caption="带有报警模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -68,15 +68,15 @@ type:
   type: string
 modes:
   required: false
-  description: List of modes to show on the card. The list can contain `armed_home`, `armed_away`, `armed_night`, `armed_vacation`, `armed_custom_bypass`, and `disarmed`. If not set, all modes supported by the entity are shown.
+  description: 要在卡片上显示的模式列表。该列表可以包含 `armed_home`、`armed_away`、`armed_night`、`armed_vacation`、`armed_custom_bypass` 和 `disarmed`。如果未设置，将显示实体支持的所有模式。
   type: list
 {% endconfiguration %}
 
-## Bar gauge
+## 条形仪表
 
-Widget that displays the state of a numeric [sensor](/integrations/sensor) as a horizontal bar.
+以水平条形式显示数字[传感器](/integrations/sensor)状态的小部件。
 
-{% include dashboard/demo.html demo="feature_bar_gauge" caption="The tile card with the bar gauge feature." %}
+{% include dashboard/demo.html demo="feature_bar_gauge" caption="带有条形仪表功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -103,51 +103,51 @@ type:
   type: string
 min:
   required: false
-  description: Minimum value for the gauge range.
+  description: 仪表范围的最小值。
   type: integer
   default: 0
 max:
   required: false
-  description: Maximum value for the gauge range.
+  description: 仪表范围的最大值。
   type: integer
   default: 100
 severity:
   required: false
-  description: Allows setting of colors for different numbers.
+  description: 允许为不同数值设置颜色。
   type: map
   keys:
     green:
       required: false
-      description: Value from which to start green color.
+      description: 从该值开始显示绿色。
       type: float
     yellow:
       required: false
-      description: Value from which to start yellow color.
+      description: 从该值开始显示黄色。
       type: float
     red:
       required: false
-      description: Value from which to start red color.
+      description: 从该值开始显示红色。
       type: float
 segments:
   required: false
-  description: List of colors and their corresponding start values. Segments will override the severity settings.
+  description: 颜色及其对应起始值的列表。分段将覆盖严重性设置。
   type: list
   keys:
     from:
       required: true
-      description: Value from which to start the color.
+      description: 从该值开始显示颜色。
       type: float
     color:
       required: true
-      description: Color of the segment, may be any CSS color declaration like "red", "#0000FF" or "rgb(255, 120, 0)".
+      description: 分段的颜色，可以是任何 CSS 颜色声明，例如 "red"、"#0000FF" 或 "rgb(255, 120, 0)"。
       type: string
 {% endconfiguration %}
 
-## Button
+## 按钮
 
-Widget that displays buttons to control [button](/integrations/button), [input_button](/integrations/input_button), [scene](/integrations/scene), or [script](/integrations/script).
+显示用于控制[按钮](/integrations/button)、[input_button](/integrations/input_button)、[场景](/integrations/scene)或[脚本](/integrations/script)的按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_button" caption="The tile card with the button feature." %}
+{% include dashboard/demo.html demo="feature_button" caption="带有按钮功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -165,19 +165,19 @@ type:
 action_name:
   required: false
   type: string
-  description: Text inside the button.
+  description: 按钮内的文本。
   type: string
 data:
   required: false
-  description: Additional data to be passed when the action is executed. Only applies to script.
+  description: 执行动作时传递的附加数据。仅适用于脚本。
   type: map
 {% endconfiguration %}
 
-## Climate fan modes
+## 空调风扇模式
 
-Widget that displays buttons or icons to control the fan mode for a [climate](/integrations/climate) device.
+显示用于控制[空调](/integrations/climate)设备风扇模式的按钮或图标的小部件。
 
-{% include dashboard/demo.html demo="feature_climate_fan_modes" caption="The tile card with the climate fan modes feature." %}
+{% include dashboard/demo.html demo="feature_climate_fan_modes" caption="带有空调风扇模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -197,20 +197,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the fan modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "风扇模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: dropdown
 fan_modes:
   required: false
-  description: List of fan modes to show on the card. The list can contain `on`, `off`, `auto`, `low`, `medium`, `high`, `middle`, `focus` and `diffuse` or any other custom fan mode. If not set, all fan modes supported by the entity are shown.
+  description: 要在卡片上显示的风扇模式列表。该列表可以包含 `on`、`off`、`auto`、`low`、`medium`、`high`、`middle`、`focus` 和 `diffuse` 或任何其他自定义风扇模式。如果未设置，将显示实体支持的所有风扇模式。
   type: list
 {% endconfiguration %}
 
-## Climate HVAC modes
+## 空调 HVAC 模式
 
-Widget that displays buttons to control the HVAC mode for a [climate](/integrations/climate).
+显示用于控制[空调](/integrations/climate) HVAC 模式的按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_climate_hvac_modes" caption="The tile card with the climate HVAC modes feature." %}
+{% include dashboard/demo.html demo="feature_climate_hvac_modes" caption="带有空调 HVAC 模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -232,20 +232,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: icons
 hvac_modes:
   required: false
-  description: List of modes to show on the card. The list can contain `auto`, `heat_cool`, `heat`, `cool`, `dry`, `fan_only`, and `off`. If not set, all HVAC modes supported by the entity are shown.
+  description: 要在卡片上显示的模式列表。该列表可以包含 `auto`、`heat_cool`、`heat`、`cool`、`dry`、`fan_only` 和 `off`。如果未设置，将显示实体支持的所有 HVAC 模式。
   type: list
 {% endconfiguration %}
 
-## Climate preset modes
+## 空调预设模式
 
-Widget that displays buttons or icons to control the preset mode for a [climate](/integrations/climate).
+显示用于控制[空调](/integrations/climate)预设模式的按钮或图标的小部件。
 
-{% include dashboard/demo.html demo="feature_climate_preset_modes" caption="The tile card with the climate preset modes feature." %}
+{% include dashboard/demo.html demo="feature_climate_preset_modes" caption="带有空调预设模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -263,20 +263,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the preset modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "预设模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: dropdown
 preset_modes:
   required: false
-  description: List of preset modes to show on the card. The list can contain `eco`, `away`, `boost`, `comfort`, `home`, `sleep`, and `activity` or any other custom preset mode. If not set, all preset modes supported by the entity are shown.
+  description: 要在卡片上显示的预设模式列表。该列表可以包含 `eco`、`away`、`boost`、`comfort`、`home`、`sleep` 和 `activity` 或任何其他自定义预设模式。如果未设置，将显示实体支持的所有预设模式。
   type: list
 {% endconfiguration %}
 
-## Climate swing modes
+## 空调摆动模式
 
-Widget that displays a dropdown or icons to control the swing mode for a [climate](/integrations/climate).
+显示用于控制[空调](/integrations/climate)摆动模式的下拉菜单或图标的小部件。
 
-{% include dashboard/demo.html demo="feature_climate_swing_modes" caption="The tile card with the climate swing modes feature." %}
+{% include dashboard/demo.html demo="feature_climate_swing_modes" caption="带有空调摆动模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -294,20 +294,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the swing modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "摆动模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: dropdown
 swing_modes:
   required: false
-  description: List of swing modes to show on the card. The list can contain `on`, `off`, or any other custom swing mode supported by your climate device. If not set, all swing modes supported by the entity are shown.
+  description: 要在卡片上显示的摆动模式列表。该列表可以包含 `on`、`off` 或您的空调设备支持的任何其他自定义摆动模式。如果未设置，将显示实体支持的所有摆动模式。
   type: list
 {% endconfiguration %}
 
-## Climate swing horizontal modes
+## 空调水平摆动模式
 
-Widget that displays a dropdown or icons to control the horizontal swing mode for a [climate](/integrations/climate).
+显示用于控制[空调](/integrations/climate)水平摆动模式的下拉菜单或图标的小部件。
 
-{% include dashboard/demo.html demo="feature_climate_swing_horizontal_modes" caption="The tile card with the climate swing horizontal modes feature." %}
+{% include dashboard/demo.html demo="feature_climate_swing_horizontal_modes" caption="带有空调水平摆动模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -325,20 +325,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the horizontal swing modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "水平摆动模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: dropdown
 swing_horizontal_modes:
   required: false
-  description: List of horizontal swing modes to show on the card. The list can contain `on`, `off`, or any other custom horizontal swing mode supported by your climate device. If not set, all horizontal swing modes supported by the entity are shown.
+  description: 要在卡片上显示的水平摆动模式列表。该列表可以包含 `on`、`off` 或您的空调设备支持的任何其他自定义水平摆动模式。如果未设置，将显示实体支持的所有水平摆动模式。
   type: list
 {% endconfiguration %}
 
-## Counter actions
+## 计数器操作
 
-Widget that displays buttons to increment, decrement, and reset a [counter](/integrations/counter).
+显示用于递增、递减和重置[计数器](/integrations/counter)的按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_counter_actions" caption="The tile card with the counter actions feature." %}
+{% include dashboard/demo.html demo="feature_counter_actions" caption="带有计数器操作功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -356,15 +356,15 @@ type:
   type: string
 actions:
   required: false
-  description: List of actions to show on the card. The list can contain `increment`, `decrement`, and `reset`. If not set, all actions supported by the entity are shown.
+  description: 要在卡片上显示的操作列表。该列表可以包含 `increment`、`decrement` 和 `reset`。如果未设置，将显示实体支持的所有操作。
   type: list
 {% endconfiguration %}
 
-## Cover open/close
+## 窗帘打开/关闭
 
-Widget that displays buttons to open, close, or stop a [cover](/integrations/cover).
+显示用于打开、关闭或停止[窗帘](/integrations/cover)的按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_cover_open_close" caption="The tile card with the cover open/close feature." %}
+{% include dashboard/demo.html demo="feature_cover_open_close" caption="带有窗帘打开/关闭功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -378,11 +378,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Cover position
+## 窗帘位置
 
-Widget that displays a slider to control the position for a [cover](/integrations/cover).
+显示用于控制[窗帘](/integrations/cover)位置的滑块的小部件。
 
-{% include dashboard/demo.html demo="feature_cover_position" caption="The tile card with the cover position feature." %}
+{% include dashboard/demo.html demo="feature_cover_position" caption="带有窗帘位置功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -396,13 +396,13 @@ type:
   type: string
 {% endconfiguration %}
 
-## Cover favorite positions
+## 窗帘收藏位置
 
-Widget that displays a dropdown with favorite positions for a [cover](/integrations/cover).
+显示[窗帘](/integrations/cover)收藏位置下拉菜单的小部件。
 
-You can customize favorites in a cover's {% term "more info dialog" %}. To edit them, press and hold a favorite.
+您可以在窗帘的 {% term "more info dialog" %} 中自定义收藏位置。要编辑它们，请长按某个收藏位置。
 
-{% include dashboard/demo.html demo="feature_cover_position_favorite" caption="The tile card with the cover favorite positions feature." %}
+{% include dashboard/demo.html demo="feature_cover_position_favorite" caption="带有窗帘收藏位置功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -416,11 +416,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Cover tilt
+## 窗帘倾斜
 
-Widget that displays buttons to open, close, or stop a [cover](/integrations/cover).
+显示用于打开、关闭或停止[窗帘](/integrations/cover)的按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_cover_tilt" caption="The tile card with the cover tilt feature." %}
+{% include dashboard/demo.html demo="feature_cover_tilt" caption="带有窗帘倾斜功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -434,13 +434,13 @@ type:
   type: string
 {% endconfiguration %}
 
-## Cover favorite tilt positions
+## 窗帘收藏倾斜位置
 
-Widget that displays a dropdown with favorite tilt positions for a [cover](/integrations/cover).
+显示[窗帘](/integrations/cover)收藏倾斜位置下拉菜单的小部件。
 
-You can customize favorites in a cover's {% term "more info dialog" %}. To edit them, press and hold a favorite.
+您可以在窗帘的 {% term "more info dialog" %} 中自定义收藏位置。要编辑它们，请长按某个收藏位置。
 
-{% include dashboard/demo.html demo="feature_cover_tilt_favorite" caption="The tile card with the cover favorite tilt positions feature." %}
+{% include dashboard/demo.html demo="feature_cover_tilt_favorite" caption="带有窗帘收藏倾斜位置功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -454,11 +454,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Cover tilt position
+## 窗帘倾斜位置
 
-Widget that displays a slider to control the tilt position for a [cover](/integrations/cover).
+显示用于控制[窗帘](/integrations/cover)倾斜位置的滑块的小部件。
 
-{% include dashboard/demo.html demo="feature_cover_tilt_position" caption="The tile card with the cover tilt position feature." %}
+{% include dashboard/demo.html demo="feature_cover_tilt_position" caption="带有窗帘倾斜位置功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -472,11 +472,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Date
+## 日期
 
-Widget that displays a button to select a date using the date picker dialog for the [date](/integrations/date), [datetime](/integrations/datetime), and [input datetime](/integrations/input_datetime) entities.
+显示按钮以使用日期选择器对话框为[日期](/integrations/date)、[日期时间](/integrations/datetime)和[输入日期时间](/integrations/input_datetime)实体选择日期的小部件。
 
-{% include dashboard/demo.html demo="feature_date" caption="The tile card with the date feature." %}
+{% include dashboard/demo.html demo="feature_date" caption="带有日期功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -490,11 +490,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Fan direction
+## 风扇方向
 
-Widget that displays controls to change direction for a [fan](/integrations/fan).
+显示用于更改[风扇](/integrations/fan)方向的控制的小部件。
 
-{% include dashboard/demo.html demo="feature_fan_direction" caption="The tile card with the fan direction feature." %}
+{% include dashboard/demo.html demo="feature_fan_direction" caption="带有风扇方向功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -508,11 +508,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Fan oscillate
+## 风扇摆头
 
-Widget that displays controls to change oscillation state for a [fan](/integrations/fan).
+显示用于更改[风扇](/integrations/fan)摆头状态的控制的小部件。
 
-{% include dashboard/demo.html demo="feature_fan_oscillate" caption="The tile card with the fan oscillate feature." %}
+{% include dashboard/demo.html demo="feature_fan_oscillate" caption="带有风扇摆头功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -526,11 +526,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Fan preset modes
+## 风扇预设模式
 
-Widget that displays buttons or icons to control the preset mode for a [fan](/integrations/fan).
+显示用于控制[风扇](/integrations/fan)预设模式的按钮或图标的小部件。
 
-{% include dashboard/demo.html demo="feature_fan_preset_modes" caption="The tile card with the fan preset modes feature." %}
+{% include dashboard/demo.html demo="feature_fan_preset_modes" caption="带有风扇预设模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -549,29 +549,28 @@ type:
   type: string
 style:
   required: false
-  description: "How the preset modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "预设模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: dropdown
 preset_modes:
   required: false
-  description: List of preset modes to show on the card. The list can contain any supported preset modes. If not set, all preset modes supported by the entity are shown.
+  description: 要在卡片上显示的预设模式列表。该列表可以包含任何受支持的预设模式。如果未设置，将显示实体支持的所有预设模式。
   type: list
 {% endconfiguration %}
 
-## Fan speed
+## 风扇速度
+用于显示[风扇](/integrations/fan)速度控件的组件。
 
-Widget that displays speed controls for a [fan](/integrations/fan).
+{% include dashboard/demo.html demo="feature_fan_speed" caption="带有风扇速度功能的磁贴卡片。" %}
 
-{% include dashboard/demo.html demo="feature_fan_speed" caption="The tile card with the fan speed feature." %}
+可用的样式取决于您的风扇支持多少档速度：
 
-The available style depends on how many speeds your fan supports:
+- 仅支持开/关的风扇始终使用按钮。
+- 支持 2 到 5 档速度的风扇默认使用按钮，但您可以切换为滑块。
+- 支持 6 到 10 档速度的风扇默认使用滑块，但您可以切换为按钮。
+- 支持超过 10 档速度的风扇始终使用滑块。
 
-- Fans that only support being turned on or off always use buttons.
-- Fans with 2 to 5 speeds use buttons by default, but you can switch to a slider.
-- Fans with 6 to 10 speeds use a slider by default, but you can switch to buttons.
-- Fans with more than 10 speeds always use a slider.
-
-If the buttons don't fit the width of the card, a slider is shown instead, regardless of whether buttons are the default or your own choice.
+如果按钮无法适应卡片的宽度，则会显示滑块，无论按钮是默认设置还是您自己的选择。
 
 ```yaml
 features:
@@ -586,15 +585,15 @@ type:
   type: string
 style:
   required: false
-  description: "Which style of control to display. It can be either `buttons` or `slider`. The default depends on how many speeds the fan supports. See above."
+  description: "要显示的控件样式。可以是 `buttons` 或 `slider`。默认值取决于风扇支持的速度档数。见上文。"
   type: string
 {% endconfiguration %}
 
-## Humidifier modes
+## 加湿器模式
 
-Widget that displays buttons or icons to control the mode for a [humidifier](/integrations/humidifier).
+用于显示按钮或图标以控制[加湿器](/integrations/humidifier)模式的组件。
 
-{% include dashboard/demo.html demo="feature_humidifier_modes" caption="The tile card with the humidifier modes feature." %}
+{% include dashboard/demo.html demo="feature_humidifier_modes" caption="带有加湿器模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -612,20 +611,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the modes should be displayed. It can be either `dropdown` or `icons`."
+  description: "模式的显示方式。可以是 `dropdown` 或 `icons`。"
   type: string
   default: dropdown
 modes:
   required: false
-  description: List of modes to show on the card. The list can contain `normal`, `eco`, `away`, `boost`, `comfort`, `home`, `sleep`, `auto`, and `baby` or any other custom mode. If not set, all modes supported by the entity are shown.
+  description: 要在卡片上显示的模式列表。该列表可以包含 `normal`、`eco`、`away`、`boost`、`comfort`、`home`、`sleep`、`auto` 和 `baby`，或任何其他自定义模式。如果未设置，则显示实体支持的所有模式。
   type: list
 {% endconfiguration %}
 
-## Humidifier toggle
+## 加湿器开关
 
-Widget that displays buttons to turn on or off a [humidifier](/integrations/humidifier).
+用于显示按钮以打开或关闭[加湿器](/integrations/humidifier)的组件。
 
-{% include dashboard/demo.html demo="feature_humidifier_toggle" caption="The tile card with the humidifier toggle feature." %}
+{% include dashboard/demo.html demo="feature_humidifier_toggle" caption="带有加湿器开关功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -639,11 +638,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Lawn mower commands
+## 割草机命令
 
-Widget that displays buttons to control a [lawn mower](/integrations/lawn_mower).
+用于显示按钮以控制[割草机](/integrations/lawn_mower)的组件。
 
-{% include dashboard/demo.html demo="feature_lawn_mower_commands" caption="The tile card with the lawn mower commands feature." %}
+{% include dashboard/demo.html demo="feature_lawn_mower_commands" caption="带有割草机命令功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -660,15 +659,15 @@ type:
   type: string
 commands:
   required: false
-  description: List of commands to show on the card. The list can contain `start_pause`, `stop`, and `dock`. If not set, all commands supported by the entity are shown.
+  description: 要在卡片上显示的命令列表。该列表可以包含 `start_pause`、`stop` 和 `dock`。如果未设置，则显示实体支持的所有命令。
   type: list
 {% endconfiguration %}
 
-## Light brightness
+## 灯光亮度
 
-Widget that displays a slider to select the brightness for a [light](/integrations/light).
+用于显示滑块以选择[灯](/integrations/light)亮度的组件。
 
-{% include dashboard/demo.html demo="feature_light_brightness" caption="The tile card with the light brightness feature." %}
+{% include dashboard/demo.html demo="feature_light_brightness" caption="带有灯光亮度功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -682,13 +681,13 @@ type:
   type: string
 {% endconfiguration %}
 
-## Light color
+## 灯光颜色
 
-Widget that displays controls to select the color for a [light](/integrations/light).
+用于显示控件以选择[灯](/integrations/light)颜色的组件。
 
-You can show the hue, the saturation, or both. When both are shown, select the small button next to the control to switch between them.
+您可以显示色相、饱和度，或两者同时显示。当两者同时显示时，选择控件旁边的小按钮即可在它们之间切换。
 
-{% include dashboard/demo.html demo="feature_light_color" caption="The tile card with the light color feature." %}
+{% include dashboard/demo.html demo="feature_light_color" caption="带有灯光颜色功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -703,18 +702,18 @@ type:
   type: string
 controls:
   required: false
-  description: "Which controls to display. It can be `hue`, `saturation`, or `hue_saturation`."
+  description: "要显示的控件。可以是 `hue`、`saturation` 或 `hue_saturation`。"
   type: string
   default: hue
 {% endconfiguration %}
 
-## Light color favorites
+## 灯光颜色收藏
 
-Widget that displays a set of buttons to select a color for a [light](/integrations/light) from a list of favorites.
+用于显示一组按钮以从收藏列表中为[灯](/integrations/light)选择颜色的组件。
 
-You can customize favorites in a light's {% term "more info dialog" %}. The feature shows as many favorites as fit in the available width, following the favorites' sort order.
+您可以在灯光的 {% term "more info dialog" %} 中自定义收藏。该功能会按照收藏的排序顺序显示尽可能多的、能放入可用宽度的收藏。
 
-{% include dashboard/demo.html demo="feature_light_color_favorites" caption="The tile card with the light color favorites feature." %}
+{% include dashboard/demo.html demo="feature_light_color_favorites" caption="带有灯光颜色收藏功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -728,11 +727,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Light color temp
+## 灯光色温
 
-Widget that displays a slider to select the color temperature for a [light](/integrations/light).
+用于显示滑块以选择[灯](/integrations/light)色温的组件。
 
-{% include dashboard/demo.html demo="feature_light_color_temp" caption="The tile card with the light color temperature feature." %}
+{% include dashboard/demo.html demo="feature_light_color_temp" caption="带有灯光色温功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -746,11 +745,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Light effect
+## 灯光效果
 
-Widget that displays a dropdown to select an effect for a [light](/integrations/light).
+用于显示下拉菜单以选择[灯](/integrations/light)效果的组件。
 
-{% include dashboard/demo.html demo="feature_light_effect" caption="The tile card with the light effect feature." %}
+{% include dashboard/demo.html demo="feature_light_effect" caption="带有灯光效果功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -764,15 +763,15 @@ type:
   type: string
 effects:
   required: false
-  description: "List of effects to show in the dropdown. Use this to filter or reorder the available effects. The effect names depend on your device and can be found in the `effect_list` attribute of the entity in {% my tools_states title="**Settings** > **Tools** > **States**" %}. When not specified, all effects supported by the entity are shown."
+  description: "要在下拉菜单中显示的效果列表。使用它可以筛选或重新排序可用效果。效果名称取决于您的设备，可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中实体的 `effect_list` 属性中找到。未指定时，将显示实体支持的所有效果。"
   type: list
 {% endconfiguration %}
 
-## Lock commands
+## 锁命令
 
-Widget that displays buttons to lock or unlock a [lock](/integrations/lock).
+用于显示按钮以上锁或解锁[锁](/integrations/lock)的组件。
 
-{% include dashboard/demo.html demo="feature_lock_commands" caption="The tile card with the lock commands feature." %}
+{% include dashboard/demo.html demo="feature_lock_commands" caption="带有锁命令功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -786,11 +785,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Lock open door
+## 锁开门
 
-Widget that displays a button to [open a door](/integrations/lock).
+用于显示按钮以[开门](/integrations/lock)的组件。
 
-{% include dashboard/demo.html demo="feature_lock_open_door" caption="The tile card with the lock open door feature." %}
+{% include dashboard/demo.html demo="feature_lock_open_door" caption="带有锁开门功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -804,11 +803,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Media player playback controls
+## 媒体播放器播放控制
 
-Widget that displays playback controls for a [media player](/integrations/media_player).
+用于显示[媒体播放器](/integrations/media_player)播放控件的组件。
 
-{% include dashboard/demo.html demo="feature_media_player_playback" caption="The tile card with the media player playback controls feature." %}
+{% include dashboard/demo.html demo="feature_media_player_playback" caption="带有媒体播放器播放控制功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -827,15 +826,15 @@ type:
   type: string
 controls:
   required: false
-  description: "List of controls to show on the card. The list can contain `turn_on`, `turn_off`, `media_play`, `media_pause`, `media_play_pause`, `media_stop`, `media_previous_track`, `media_next_track`, `volume_down`, `volume_up`, `volume_mute`, `shuffle`, and `repeat`. When not specified, the controls are determined automatically based on the capabilities of the media player entity."
+  description: "要在卡片上显示的控件列表。该列表可以包含 `turn_on`、`turn_off`、`media_play`、`media_pause`、`media_play_pause`、`media_stop`、`media_previous_track`、`media_next_track`、`volume_down`、`volume_up`、`volume_mute`、`shuffle` 和 `repeat`。未指定时，将根据媒体播放器实体的功能自动确定控件。"
   type: list
 {% endconfiguration %}
 
-## Media player sound mode
+## 媒体播放器声音模式
 
-Widget that displays a dropdown to select the sound mode for a [media player](/integrations/media_player).
+用于显示下拉菜单以选择[媒体播放器](/integrations/media_player)声音模式的组件。
 
-{% include dashboard/demo.html demo="feature_media_player_sound_mode" caption="The tile card with the media player sound mode feature." %}
+{% include dashboard/demo.html demo="feature_media_player_sound_mode" caption="带有媒体播放器声音模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -853,15 +852,15 @@ type:
   type: string
 sound_modes:
   required: false
-  description: "List of sound modes to show in the dropdown. Use this to filter or reorder the available sound modes. The sound mode names depend on your device and can be found in the `sound_mode_list` attribute of the entity in {% my tools_states title="**Settings** > **Tools** > **States**" %}. When not specified, all available sound modes are shown."
+  description: "要在下拉菜单中显示的声音模式列表。使用它可以筛选或重新排序可用声音模式。声音模式名称取决于您的设备，可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中实体的 `sound_mode_list` 属性中找到。未指定时，将显示所有可用的声音模式。"
   type: list
 {% endconfiguration %}
 
-## Media player source
+## 媒体播放器音源
 
-Widget that displays a dropdown to select the source for a [media player](/integrations/media_player).
+用于显示下拉菜单以选择[媒体播放器](/integrations/media_player)音源的组件。
 
-{% include dashboard/demo.html demo="feature_media_player_source" caption="The tile card with the media player source feature." %}
+{% include dashboard/demo.html demo="feature_media_player_source" caption="带有媒体播放器音源功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -879,15 +878,15 @@ type:
   type: string
 sources:
   required: false
-  description: "List of sources to show in the dropdown. Use this to filter or reorder the available sources. The source names depend on your device. When not specified, all available sources are shown."
+  description: "要在下拉菜单中显示的音源列表。使用它可以筛选或重新排序可用音源。音源名称取决于您的设备。未指定时，将显示所有可用的音源。"
   type: list
 {% endconfiguration %}
 
-## Media player volume buttons
+## 媒体播放器音量按钮
 
-Widget that displays buttons to control the volume for a [media player](/integrations/media_player).
+用于显示按钮以控制[媒体播放器](/integrations/media_player)音量的组件。
 
-{% include dashboard/demo.html demo="feature_media_player_volume_buttons" caption="The tile card with the media player volume buttons feature." %}
+{% include dashboard/demo.html demo="feature_media_player_volume_buttons" caption="带有媒体播放器音量按钮功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -901,21 +900,21 @@ type:
   type: string
 step:
   required: false
-  description: "The step size of the volume. The default is 5%."
+  description: "音量的步进大小。默认为 5%。"
   type: integer
   default: 5
 show_mute_button:
   required: false
-  description: "Show a button to mute or unmute the volume."
+  description: "显示一个用于静音或取消静音的按钮。"
   type: boolean
   default: true
 {% endconfiguration %}
 
-## Media player volume slider
+## 媒体播放器音量滑块
 
-Widget that displays a slider to control the volume for a [media player](/integrations/media_player).
+用于显示滑块以控制[媒体播放器](/integrations/media_player)音量的组件。
 
-{% include dashboard/demo.html demo="feature_media_player_volume_slider" caption="The tile card with the media player volume slider feature." %}
+{% include dashboard/demo.html demo="feature_media_player_volume_slider" caption="带有媒体播放器音量滑块功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -929,16 +928,16 @@ type:
   type: string
 show_mute_button:
   required: false
-  description: "Show a button to mute or unmute the volume."
+  description: "显示一个用于静音或取消静音的按钮。"
   type: boolean
   default: true
 {% endconfiguration %}
 
-## Numeric input
+## 数字输入
 
-Widget that displays a slider or buttons to set the value for a [number](/integrations/number) or [input number](/integrations/input_number).
+用于显示滑块或按钮以设置[数字](/integrations/number)或[数字输入辅助元素](/integrations/input_number)值的组件。
 
-{% include dashboard/demo.html demo="feature_numeric_input" caption="The tile card with the numeric input feature." %}
+{% include dashboard/demo.html demo="feature_numeric_input" caption="带有数字输入功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -953,16 +952,16 @@ type:
   type: string
 style:
   required: false
-  description: "Which style of control to display. It can be either `buttons` or `slider`."
+  description: "要显示的控件样式。可以是 `buttons` 或 `slider`。"
   type: string
   default: slider
 {% endconfiguration %}
 
-## Select options
+## 选择选项
 
-Widget that displays a dropdown to select an option for a [select](/integrations/select) or [input select](/integrations/input_select).
+用于显示下拉菜单以选择[选择](/integrations/select)或[下拉选择辅助元素](/integrations/input_select)选项的组件。
 
-{% include dashboard/demo.html demo="feature_select_options" caption="The tile card with the select options feature." %}
+{% include dashboard/demo.html demo="feature_select_options" caption="带有选择选项功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -976,20 +975,20 @@ type:
   type: string
 style:
   required: false
-  description: "How the options should be displayed. It can be either `buttons` or `dropdown`."
+  description: "选项的显示方式。可以是 `buttons` 或 `dropdown`。"
   type: string
   default: dropdown
 options:
   required: false
-  description: List of options to show on the card. If not specified, all available options from the entity are displayed.
+  description: 要在卡片上显示的选项列表。如果未指定，则显示实体中所有可用的选项。
   type: list
 {% endconfiguration %}
 
-## Target humidity
+## 目标湿度
 
-Widget that displays a slider or buttons to select the target humidity for a [humidifier](/integrations/humidifier) or a [climate](/integrations/climate) entity.
+用于显示滑块或按钮以选择[加湿器](/integrations/humidifier)或[空调（climate）](/integrations/climate)实体目标湿度的组件。
 
-{% include dashboard/demo.html demo="feature_target_humidity" caption="The tile card with the target humidity feature." %}
+{% include dashboard/demo.html demo="feature_target_humidity" caption="带有目标湿度功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1004,16 +1003,16 @@ type:
   type: string
 style:
   required: false
-  description: "How the target humidity should be displayed. It can be either `buttons` or `slider`."
+  description: "目标湿度的显示方式。可以是 `buttons` 或 `slider`。"
   type: string
   default: slider
 {% endconfiguration %}
 
-## Target temperature
+## 目标温度
 
-Widget that displays buttons or a slider to select the target temperature for a [climate](/integrations/climate) or a [water heater](/integrations/water_heater). For climate entities with a target temperature range, the feature shows separate controls for the low and high targets.
+用于显示按钮或滑块以选择[空调（climate）](/integrations/climate)或[热水器](/integrations/water_heater)目标温度的组件。对于具有目标温度范围的空调实体，该功能会为低温和高温目标显示单独的控件。
 
-{% include dashboard/demo.html demo="feature_target_temperature" caption="Tile cards with the target temperature feature, using the buttons style (left) and the slider style (right)." %}
+{% include dashboard/demo.html demo="feature_target_temperature" caption="带有目标温度功能的磁贴卡片，分别使用按钮样式（左）和滑块样式（右）。" %}
 
 ```yaml
 features:
@@ -1028,16 +1027,16 @@ type:
   type: string
 style:
   required: false
-  description: "How the target temperature should be displayed. It can be either `buttons` or `slider`."
+  description: "目标温度的显示方式。可以是 `buttons` 或 `slider`。"
   type: string
   default: buttons
 {% endconfiguration %}
 
-## Timer actions
+## 计时器动作
 
-Widget that displays buttons to start, pause, cancel, and finish a [timer](/integrations/timer). Buttons are only enabled when the action is valid for the current timer state. While the timer is running, the start button becomes a restart button, which restarts the timer with the duration it was last started with, ignoring the remaining time.
+用于显示按钮以启动、暂停、取消和完成[计时器](/integrations/timer)的组件。仅当动作对计时器当前状态有效时，按钮才会启用。计时器运行时，启动按钮会变为重新启动按钮，它将以计时器上次启动时使用的时长重新启动计时器，而忽略剩余时间。
 
-{% include dashboard/demo.html demo="feature_timer_actions" caption="The tile card with the timer actions feature." %}
+{% include dashboard/demo.html demo="feature_timer_actions" caption="带有计时器动作功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1056,17 +1055,17 @@ type:
   type: string
 actions:
   required: false
-  description: List of actions to show on the card. The list can contain `start`, `pause`, `cancel`, and `finish`. If not set, `start`, `pause`, and `cancel` are shown.
+  description: 要在卡片上显示的动作列表。该列表可以包含 `start`、`pause`、`cancel` 和 `finish`。如果未设置，则显示 `start`、`pause` 和 `cancel`。
   type: list
 {% endconfiguration %}
 
-## Timer presets
+## 计时器预设
 
-Widget that displays the preset durations of a [timer](/integrations/timer). Selecting a preset starts the timer with that duration. Presets can be shown as a row of buttons or as a dropdown.
+用于显示[计时器](/integrations/timer)预设时长的组件。选择一个预设将以该时长启动计时器。预设可以显示为一排按钮，也可以显示为下拉菜单。
 
-Presets belong to the timer entity and are managed in its {% term "more info dialog" %}, that you open by selecting the entity. Then go to **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** to add, edit, delete, or reorder them. A timer has no presets until you add some, and the widget is hidden while the list is empty.
+预设属于计时器实体，并通过选择该实体打开的 {% term "more info dialog" %} 进行管理。然后前往 **Menu** {% icon "mdi:dots-vertical" %} > **Edit presets** 来添加、编辑、删除或重新排序预设。在您添加预设之前，计时器没有任何预设，且列表为空时该组件会被隐藏。
 
-{% include dashboard/demo.html demo="feature_timer_presets" caption="The tile card with the timer presets feature." %}
+{% include dashboard/demo.html demo="feature_timer_presets" caption="带有计时器预设功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1081,16 +1080,15 @@ type:
   type: string
 style:
   required: false
-  description: "Which style of control to display. It can be either `buttons` or `dropdown`."
+  description: "要显示的控件样式。可以是 `buttons` 或 `dropdown`。"
   type: string
   default: buttons
 {% endconfiguration %}
 
-## Toggle
+## 开关
+显示一个按钮的小部件，用于切换[开关（switch）](/integrations/switch)或[输入布尔值（input boolean）](/integrations/input_boolean)实体的开或关状态。
 
-Widget that displays a button to toggle a [switch](/integrations/switch) or [input boolean](/integrations/input_boolean) entity on or off.
-
-{% include dashboard/demo.html demo="feature_toggle" caption="The tile card with the toggle feature." %}
+{% include dashboard/demo.html demo="feature_toggle" caption="带有切换功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1104,11 +1102,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Trend graph
+## 趋势图
 
-Widget that displays a trend of the history for a numeric [sensor](/integrations/sensor).
+显示数字[传感器（sensor）](/integrations/sensor)历史趋势的小部件。
 
-{% include dashboard/demo.html demo="feature_trend_graph" caption="The tile card with the trend graph feature." %}
+{% include dashboard/demo.html demo="feature_trend_graph" caption="带有趋势图功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1124,25 +1122,25 @@ type:
   type: string
 hours_to_show:
   required: false
-  description: Hours to show in graph. Minimum is 1 hour. Big values can result in delayed rendering, especially if the selected entities have a lot of state changes.
+  description: 图表中显示的小时数。最小值为 1 小时。较大的值可能导致渲染延迟，尤其是当所选实体有大量状态变化时。
   type: integer
   default: 24
 detail:
   required: false
-  description: Show more detail in the graph. When enabled, samples to 1 point per 5 pixels. When disabled, samples to 1 point per hour using mean values for a smoother graph.
+  description: 在图表中显示更多细节。启用时，每 5 个像素采样一个点。禁用时，每小时采样一个点并使用平均值，以获得更平滑的图表。
   type: boolean
   default: true
 {% endconfiguration %}
 
 {% note %}
-The `hours_to_show` option controls the time range of historical data shown in the graph. The amount of history available depends on the Recorder's `purge_keep_days` setting. By default, the Recorder purges data older than 10 days. See the [Recorder integration documentation](/integrations/recorder/#purge_keep_days) for more information.
+`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用的历史数据量取决于记录器（Recorder）的 `purge_keep_days` 设置。默认情况下，记录器会清除超过 10 天的数据。更多信息请参阅[记录器集成文档](/integrations/recorder/#purge_keep_days)。
 {% endnote %}
 
-## Update actions
+## 更新操作
 
-Widget that displays actions to install or skip an [update](/integrations/update).
+显示用于安装或跳过[更新（update）](/integrations/update)操作的小部件。
 
-{% include dashboard/demo.html demo="feature_update_actions" caption="The tile card with the update actions feature." %}
+{% include dashboard/demo.html demo="feature_update_actions" caption="带有更新操作功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1157,16 +1155,16 @@ type:
   type: string
 backup:
   required: false
-  description: Whether a backup should be done before updating. The value can be `ask`, `yes`, or `no`. `ask` will open a dialog to ask if a backup should be done.
+  description: 更新前是否应进行备份。取值可以是 `ask`、`yes` 或 `no`。`ask` 会打开一个对话框，询问是否应进行备份。
   type: list
   default: ask
 {% endconfiguration %}
 
-## Vacuum commands
+## 吸尘器命令
 
-Widget that displays buttons to control a [vacuum](/integrations/vacuum).
+显示用于控制[吸尘器（vacuum）](/integrations/vacuum)按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_vacuum_commands" caption="The tile card with the vacuum commands feature." %}
+{% include dashboard/demo.html demo="feature_vacuum_commands" caption="带有吸尘器命令功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1186,15 +1184,15 @@ type:
   type: string
 commands:
   required: true
-  description: List of commands to show on the card. The list can contain `start_pause`, `stop`, `clean_spot`, `locate`, and `return_home`.
+  description: 卡片上显示的命令列表。该列表可以包含 `start_pause`、`stop`、`clean_spot`、`locate` 和 `return_home`。
   type: list
 {% endconfiguration %}
 
-## Vacuum fan speed
+## 吸尘器风速
 
-Widget that displays a dropdown to select the fan speed for a [vacuum](/integrations/vacuum).
+显示用于选择[吸尘器（vacuum）](/integrations/vacuum)风速的下拉列表的小部件。
 
-{% include dashboard/demo.html demo="feature_vacuum_fan_speed" caption="The tile card with the vacuum fan speed feature." %}
+{% include dashboard/demo.html demo="feature_vacuum_fan_speed" caption="带有吸尘器风速功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1208,15 +1206,15 @@ type:
   type: string
 fan_speeds:
   required: false
-  description: "List of fan speeds to show in the dropdown. Use this to filter or reorder the available fan speeds. The fan speed names depend on your device and can be found in the `fan_speed_list` attribute of the entity in {% my tools_states title="**Settings** > **Tools** > **States**" %}. When not specified, all available fan speeds are shown."
+  description: "下拉列表中显示的风速列表。使用此选项可以筛选或重新排序可用的风速。风速名称取决于您的设备，可以在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中实体的 `fan_speed_list` 属性中找到。未指定时，将显示所有可用的风速。"
   type: list
 {% endconfiguration %}
 
-## Valve open/close
+## 阀门开/关
 
-Widget that displays buttons to open, close, or stop a [valve](/integrations/valve).
+显示用于打开、关闭或停止[阀门（valve）](/integrations/valve)按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_valve_open_close" caption="The tile card with the valve open/close feature." %}
+{% include dashboard/demo.html demo="feature_valve_open_close" caption="带有阀门开/关功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1230,11 +1228,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Valve position
+## 阀门位置
 
-Widget that displays a slider to control the position for a [valve](/integrations/valve).
+显示用于控制[阀门（valve）](/integrations/valve)位置的滑块的小部件。
 
-{% include dashboard/demo.html demo="feature_valve_position" caption="The tile card with the valve position feature." %}
+{% include dashboard/demo.html demo="feature_valve_position" caption="带有阀门位置功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1248,13 +1246,13 @@ type:
   type: string
 {% endconfiguration %}
 
-## Valve favorite positions
+## 阀门常用位置
 
-Widget that displays a dropdown with favorite positions for a [valve](/integrations/valve).
+显示[阀门（valve）](/integrations/valve)常用位置下拉列表的小部件。
 
-You can customize favorites in a valve's {% term "more info dialog" %}. To edit them, press and hold a favorite.
+您可以在阀门的 {% term "more info dialog" %} 中自定义常用位置。要编辑它们，请长按某个常用位置。
 
-{% include dashboard/demo.html demo="feature_valve_position_favorite" caption="The tile card with the valve favorite positions feature." %}
+{% include dashboard/demo.html demo="feature_valve_position_favorite" caption="带有阀门常用位置功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1268,11 +1266,11 @@ type:
   type: string
 {% endconfiguration %}
 
-## Water heater operation modes
+## 热水器运行模式
 
-Widget that displays buttons to control the operation mode of a [water heater](/integrations/water_heater).
+显示用于控制[热水器（water heater）](/integrations/water_heater)运行模式按钮的小部件。
 
-{% include dashboard/demo.html demo="feature_water_heater_operation_modes" caption="The tile card with the water heater operation modes feature." %}
+{% include dashboard/demo.html demo="feature_water_heater_operation_modes" caption="带有热水器运行模式功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1294,15 +1292,15 @@ type:
   type: string
 operation_modes:
   required: false
-  description: List of modes to show on the card. The list can contain `electric`, `gas`, `heat_pump`, `eco`, `performance`, `high_demand`, and `off`. If not set, all operation modes supported by the entity are shown.
+  description: 卡片上显示的模式列表。该列表可以包含 `electric`、`gas`、`heat_pump`、`eco`、`performance`、`high_demand` 和 `off`。如果未设置，将显示实体支持的所有运行模式。
   type: list
 {% endconfiguration %}
 
-## Area control
+## 区域控制
 
-Widget that displays buttons to control different types of entities in your area. You can control all entities of a specific domain or select individual entities.
+显示用于控制您区域中不同类型实体按钮的小部件。您可以控制特定域（domain）的所有实体，或选择单个实体。
 
-{% include dashboard/demo.html demo="feature_area_controls" caption="The area card with the area controls feature." %}
+{% include dashboard/demo.html demo="feature_area_controls" caption="带有区域控制功能的区域卡片。" %}
 
 ```yaml
 features:
@@ -1321,15 +1319,15 @@ type:
   type: string
 controls:
   required: false
-  description: List of controls to show on the card. The list can contain domain names like `light`, `fan`, and `switch`, or mappings that specify a particular entity by using the `entity_id` key, as shown in the example above. If not set, the default set of controls supported in the area is shown.
+  description: 卡片上显示的控制项列表。该列表可以包含域名，如 `light`、`fan` 和 `switch`，也可以包含通过 `entity_id` 键指定特定实体的映射，如上面的示例所示。如果未设置，将显示该区域支持的默认控制项集合。
   type: list
 {% endconfiguration %}
 
-## Temperature forecast
+## 温度预报
 
-Widget that displays a bar chart of the upcoming high and low temperatures for a [weather](/integrations/weather) entity. When the forecast type is set to hourly, a filled curve is shown instead. By default, the bars use a temperature-aware gradient with cool blues for the lowest values and warm reds for the highest values.
+显示[天气（weather）](/integrations/weather)实体即将到来的最高和最低温度柱状图的小部件。当预报类型设置为每小时时，将显示填充曲线。默认情况下，柱状图使用温度感知渐变色，最低值使用冷蓝色，最高值使用暖红色。
 
-{% include dashboard/demo.html demo="feature_temperature_forecast" caption="The tile card with the temperature forecast feature." %}
+{% include dashboard/demo.html demo="feature_temperature_forecast" caption="带有温度预报功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1345,34 +1343,34 @@ type:
   type: string
 forecast_type:
   required: false
-  description: "The forecast resolution to display. The value can be `daily`, `twice_daily`, or `hourly`. When not specified, the best resolution supported by the entity is used, in this order: `daily`, `twice_daily`, `hourly`."
+  description: "要显示的预报分辨率。取值可以是 `daily`、`twice_daily` 或 `hourly`。未指定时，将按以下顺序使用实体支持的最佳分辨率：`daily`、`twice_daily`、`hourly`。"
   type: string
 days_to_show:
   required: false
-  description: "Number of days to show in the chart. Used when `forecast_type` is `daily` or `twice_daily`."
+  description: "图表中显示的天数。在 `forecast_type` 为 `daily` 或 `twice_daily` 时使用。"
   type: integer
   default: 7
 hours_to_show:
   required: false
-  description: "Number of hours to show in the chart. Used when `forecast_type` is `hourly`."
+  description: "图表中显示的小时数。在 `forecast_type` 为 `hourly` 时使用。"
   type: integer
   default: 24
 color:
   required: false
-  description: "Color to use for the bars or curve. Accepts any Home Assistant color token or CSS color value. When not specified, a temperature-aware gradient is used."
+  description: "柱状图或曲线使用的颜色。接受任何 Home Assistant 颜色令牌或 CSS 颜色值。未指定时，使用温度感知渐变色。"
   type: string
 show_labels:
   required: false
-  description: "Show day or hour labels under the chart."
+  description: "在图表下方显示天或小时标签。"
   type: boolean
   default: true
 {% endconfiguration %}
 
-## Precipitation forecast
+## 降水预报
 
-Widget that displays a bar chart of the upcoming precipitation for a [weather](/integrations/weather) entity. You can choose between showing the precipitation amount or the precipitation probability. Empty slots are shown as a small dot to keep the timeline easy to read.
+显示[天气（weather）](/integrations/weather)实体即将到来的降水柱状图的小部件。您可以选择显示降水量或降水概率。空槽位显示为一个小圆点，以保持时间线易于阅读。
 
-{% include dashboard/demo.html demo="feature_precipitation_forecast" caption="The tile card with the precipitation forecast feature." %}
+{% include dashboard/demo.html demo="feature_precipitation_forecast" caption="带有降水预报功能的磁贴卡片。" %}
 
 ```yaml
 features:
@@ -1389,30 +1387,30 @@ type:
   type: string
 forecast_type:
   required: false
-  description: "The forecast resolution to display. The value can be `daily`, `twice_daily`, or `hourly`. When not specified, the best resolution supported by the entity is used, in this order: `daily`, `twice_daily`, `hourly`."
+  description: "要显示的预报分辨率。取值可以是 `daily`、`twice_daily` 或 `hourly`。未指定时，将按以下顺序使用实体支持的最佳分辨率：`daily`、`twice_daily`、`hourly`。"
   type: string
 days_to_show:
   required: false
-  description: "Number of days to show in the chart. Used when `forecast_type` is `daily` or `twice_daily`."
+  description: "图表中显示的天数。在 `forecast_type` 为 `daily` 或 `twice_daily` 时使用。"
   type: integer
   default: 7
 hours_to_show:
   required: false
-  description: "Number of hours to show in the chart. Used when `forecast_type` is `hourly`."
+  description: "图表中显示的小时数。在 `forecast_type` 为 `hourly` 时使用。"
   type: integer
   default: 24
 precipitation_type:
   required: false
-  description: "What to display on the chart. The value can be `amount` to show the precipitation amount, or `probability` to show the chance of precipitation."
+  description: "图表上显示的内容。取值可以是 `amount`（显示降水量）或 `probability`（显示降水概率）。"
   type: string
   default: amount
 color:
   required: false
-  description: "Color to use for the bars. Accepts any Home Assistant color token or CSS color value. Defaults to the rainy weather state color."
+  description: "柱状图使用的颜色。接受任何 Home Assistant 颜色令牌或 CSS 颜色值。默认为雨天状态颜色。"
   type: string
 show_labels:
   required: false
-  description: "Show day or hour labels under the chart."
+  description: "在图表下方显示天或小时标签。"
   type: boolean
   default: true
 {% endconfiguration %}

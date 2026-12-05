@@ -1,311 +1,311 @@
 ---
-title: "Trigger data in templates"
-description: "Look up the data that each type of trigger passes to the templates in your automation, and the state and run context of the automation."
+title: "模板中的触发器数据"
+description: "查看每种类型的触发器传递给自动化模板的数据，以及自动化的状态和运行上下文。"
 ---
 
-When a trigger starts an automation, the trigger passes data to the automation about what happened, such as which entity changed, and its old and new state. You can use this trigger data in the [templates](/docs/templating/) of your conditions and actions. For example, you can turn off the light that triggered the automation, or put the name of the sensor that triggered it in a notification.
+当触发器启动自动化时，触发器会向自动化传递关于发生了什么的数据，例如哪个实体发生了变化，以及它的旧状态和新状态。你可以在条件和动作的[模板](/docs/templating/)中使用这些触发器数据。例如，你可以关闭触发自动化的那盏灯，或者在通知中放入触发它的传感器的名称。
 
-## Template variables
+## 模板变量
 
-The trigger data is in the `trigger` variable. To use a property of the trigger data in a template, write `trigger.` followed by the name of the property, such as `{{ trigger.to_state.state }}`. Each type of trigger passes different properties. For the full list, refer to [Trigger properties](#trigger-properties).
+触发器数据位于 `trigger` 变量中。要在模板中使用触发器数据的某个属性，请写 `trigger.` 后跟属性名称，例如 `{{ trigger.to_state.state }}`。每种类型的触发器传递的属性不同。完整列表请参阅[触发器属性](#trigger-properties)。
 
-Automations also have two more variables:
+自动化还有另外两个变量：
 
-- `this`: The [state of the automation](#state-of-the-automation) itself.
-- `context`: The [context of the run](#context-of-the-run). Only available in the actions.
+- `this`：自动化[自身的状态](#state-of-the-automation)。
+- `context`：[运行的上下文](#context-of-the-run)。仅在动作中可用。
 
-For example:
+例如：
 
-- `{{ trigger.platform }}` is the type of trigger, such as `state` or `calendar`
-- `{{ trigger.to_state.name }}` is the name of the entity that triggered a state trigger
-- `{{ this.attributes.friendly_name }}` is the name of the automation
+- `{{ trigger.platform }}` 是触发器的类型，例如 `state` 或 `calendar`
+- `{{ trigger.to_state.name }}` 是触发状态触发器的实体的名称
+- `{{ this.attributes.friendly_name }}` 是自动化的名称
 
-## Seeing the trigger data of a run
+## 查看某次运行的触发器数据
 
-To find out which properties a trigger passes, look at the trigger data of a real run:
+要了解触发器传递哪些属性，可以查看一次真实运行的触发器数据：
 
-- In the automation editor, when a trigger reacts, select the **Triggered** message on its row. The **Triggering event detail** dialog shows the trigger data. For details, refer to [Checking what triggered an automation](/docs/automation/testing/#checking-what-triggered-an-automation).
-- In the [trace](/docs/automation/testing/#traces) of a run, select the trigger. Under **Step details**, **Changed variables** shows the trigger data.
+- 在自动化编辑器中，当触发器响应时，选择其所在行上的 **Triggered** 消息。**Triggering event detail** 对话框会显示触发器数据。详情请参阅[检查是什么触发了自动化](/docs/automation/testing/#checking-what-triggered-an-automation)。
+- 在一次运行的[追踪](/docs/automation/testing/#traces)中，选择该触发器。在 **Step details** 下的 **Changed variables** 中会显示触发器数据。
 
-When you run the actions of an automation with **Run actions**, or start the automation with the **Trigger automation** action, there's no trigger data. `trigger.platform` is `None`, and templates that use other trigger properties fail. To test an automation with real trigger data, [use a simulated trigger](/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation).
+当你使用 **Run actions** 运行自动化的动作，或使用 **Trigger automation** 动作启动自动化时，没有触发器数据。`trigger.platform` 为 `None`，使用其他触发器属性的模板会失败。要使用真实的触发器数据测试自动化，请[使用模拟触发器](/docs/automation/testing/#using-a-simulated-trigger-to-test-an-automation)。
 
-## Trigger properties
+## 触发器属性
 
-The template variable `trigger` contains the data of the [trigger](/docs/automation/trigger/) that started the automation. All triggers include a few shared properties, and each type of trigger adds its own.
+模板变量 `trigger` 包含启动自动化的[触发器](/docs/automation/trigger/)的数据。所有触发器都包含一些共享属性，每种类型的触发器还会添加自己的属性。
 
-### Properties of all triggers
+### 所有触发器的属性
 
-All triggers include the following properties:
+所有触发器都包含以下属性：
 
-- `trigger.platform`: The type of trigger, such as `state` or `calendar`. For a trigger whose key contains a dot, such as an [entity trigger](#entity-triggers), it's the full trigger key, such as `light.turned_on`.
-- `trigger.alias`: The alias of the trigger, or `None` if the trigger has no alias.
-- `trigger.id`: The [`id` of the trigger](/docs/automation/trigger/#trigger-id). If you didn't set an `id`, it's the same as `trigger.idx`. To do something different depending on which trigger started the automation, use the [**Triggered by**](/conditions/trigger/) condition.
-- `trigger.idx`: The position of the trigger in the list of triggers, as a string. The first trigger is `"0"`, so compare it with a string, such as `trigger.idx == "0"`.
+- `trigger.platform`：触发器的类型，例如 `state` 或 `calendar`。对于键中包含点的触发器，例如[实体触发器](#entity-triggers)，它是完整的触发器键，例如 `light.turned_on`。
+- `trigger.alias`：触发器的别名，如果触发器没有别名则为 `None`。
+- `trigger.id`：触发器的 [`id`](/docs/automation/trigger/#trigger-id)。如果你没有设置 `id`，则与 `trigger.idx` 相同。要根据哪个触发器启动了自动化而执行不同的操作，请使用 [**Triggered by**](/conditions/trigger/) 条件。
+- `trigger.idx`：触发器在触发器列表中的位置，以字符串表示。第一个触发器是 `"0"`，因此要与字符串比较，例如 `trigger.idx == "0"`。
 
-Most triggers also include `trigger.description`, a short text that describes what triggered the automation, such as `state of light.kitchen`. The [sentence](#sentence-triggers) and [persistent notification](#persistent-notification-triggers) triggers don't include `trigger.description`.
+大多数触发器还包含 `trigger.description`，这是一段描述是什么触发了自动化的简短文本，例如 `state of light.kitchen`。[句子](#sentence-triggers)触发器和[持久通知](#persistent-notification-triggers)触发器不包含 `trigger.description`。
 
-### Entity triggers
+### 实体触发器
 
-Entity triggers react to a change of one or more entities, such as **Light turned on**. In YAML, an entity trigger uses the domain of the entities and the name of the trigger, such as `trigger: light.turned_on`.
+实体触发器对一个或多个实体的变化做出响应，例如 **Light turned on**。在 YAML 中，实体触发器使用实体的域名和触发器的名称，例如 `trigger: light.turned_on`。
 
-These are the properties available for an entity trigger:
+以下是实体触发器可用的属性：
 
-- `trigger.platform`: The full trigger key, such as `light.turned_on`.
-- `trigger.entity_id`: The entity ID of the entity that changed.
-- `trigger.from_state`: The previous [state object] of the entity.
-- `trigger.to_state`: The new [state object] of the entity.
-- `trigger.for`: Timedelta object of how long the entity had to stay in the new state, or `None` if the trigger has no duration.
-- `trigger.description`: `state of` followed by the entity ID, such as `state of light.kitchen`.
+- `trigger.platform`：完整的触发器键，例如 `light.turned_on`。
+- `trigger.entity_id`：发生变化的实体的实体 ID。
+- `trigger.from_state`：实体的上一个[状态对象]。
+- `trigger.to_state`：实体的新[状态对象]。
+- `trigger.for`：实体必须在新状态下保持多长时间的 Timedelta 对象，如果触发器没有持续时间则为 `None`。
+- `trigger.description`：`state of` 后跟实体 ID，例如 `state of light.kitchen`。
 
-Some other triggers with a full trigger key include different properties:
+其他一些具有完整触发器键的触发器包含不同的属性：
 
-- The [calendar](#calendar-triggers), [moon](#moon-triggers), and [sun](#sun-triggers) triggers, described on this page
-- [**Timer remaining time reached**](/triggers/timer.remaining_time_reached/#trigger-variables), described on its own page
-- The to-do item triggers, such as [**To-do item added**](/triggers/todo.item_added/#trigger-variables), described on their own pages
+- 本页描述的[日历](#calendar-triggers)、[月亮](#moon-triggers)和[太阳](#sun-triggers)触发器
+- [**Timer remaining time reached**](/triggers/timer.remaining_time_reached/#trigger-variables)，在其自己的页面上描述
+- 待办事项触发器，例如 [**To-do item added**](/triggers/todo.item_added/#trigger-variables)，在其自己的页面上描述
 
-### Calendar triggers
+### 日历触发器
 
-These are the properties available for a [**Calendar** trigger](/integrations/calendar/#automation).
+以下是[**Calendar** 触发器](/integrations/calendar/#automation)可用的属性。
 
-- `trigger.platform`: `calendar`. For the **Calendar event started** and **Calendar event ended** triggers, it's the full trigger key: `calendar.event_started` or `calendar.event_ended`.
-- `trigger.event`: The trigger event type, either `start` or `end`.
-- `trigger.entity_id`: The entity ID of the calendar.
-- `trigger.offset`: Timedelta object with the offset to the event. If the trigger has no offset, the offset is zero.
-- `trigger.calendar_event`: The calendar event object that matched.
-- `trigger.calendar_event.summary`: The title or summary of the calendar event.
-- `trigger.calendar_event.start`: The start date or date and time of the calendar event, as an ISO 8601 string, for example `2026-10-17` or `2026-10-17T11:30:00-07:00`.
-- `trigger.calendar_event.end`: The end date or date and time of the calendar event, as an ISO 8601 string, for example `2026-10-18` or `2026-10-17T11:45:00-07:00`. For an all-day event, the end date is the day after the last day of the event.
-- `trigger.calendar_event.all_day`: `true` if the event spans the entire day, otherwise `false`.
-- `trigger.calendar_event.description`: A detailed description of the calendar event, if available.
-- `trigger.calendar_event.location`: Location information for the calendar event, if available.
-- `trigger.calendar_event.status`: The status of the calendar event, either `confirmed` or `tentative`, if available. This is the status of the event itself, not your reply to an invitation.
-- `trigger.calendar_event.uid`: The unique ID of the calendar event, if available.
-- `trigger.calendar_event.rrule`: The recurrence rule of a recurring calendar event, such as `FREQ=WEEKLY;BYDAY=MO`, if available.
-- `trigger.calendar_event.recurrence_id`: The ID of this occurrence of a recurring calendar event, if available.
+- `trigger.platform`：`calendar`。对于 **Calendar event started** 和 **Calendar event ended** 触发器，它是完整的触发器键：`calendar.event_started` 或 `calendar.event_ended`。
+- `trigger.event`：触发器事件类型，为 `start` 或 `end`。
+- `trigger.entity_id`：日历的实体 ID。
+- `trigger.offset`：包含事件偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。
+- `trigger.calendar_event`：匹配到的日历事件对象。
+- `trigger.calendar_event.summary`：日历事件的标题或摘要。
+- `trigger.calendar_event.start`：日历事件的开始日期或日期和时间，为 ISO 8601 字符串，例如 `2026-10-17` 或 `2026-10-17T11:30:00-07:00`。
+- `trigger.calendar_event.end`：日历事件的结束日期或日期和时间，为 ISO 8601 字符串，例如 `2026-10-18` 或 `2026-10-17T11:45:00-07:00`。对于全天事件，结束日期是事件最后一天的次日。
+- `trigger.calendar_event.all_day`：如果事件跨越整天则为 `true`，否则为 `false`。
+- `trigger.calendar_event.description`：日历事件的详细描述（如果有）。
+- `trigger.calendar_event.location`：日历事件的位置信息（如果有）。
+- `trigger.calendar_event.status`：日历事件的状态，为 `confirmed` 或 `tentative`（如果有）。这是事件本身的状态，而不是你对邀请的回复。
+- `trigger.calendar_event.uid`：日历事件的唯一 ID（如果有）。
+- `trigger.calendar_event.rrule`：重复日历事件的重复规则，例如 `FREQ=WEEKLY;BYDAY=MO`（如果有）。
+- `trigger.calendar_event.recurrence_id`：重复日历事件中此次发生的 ID（如果有）。
 
-The time zone in `start` and `end` depends on the calendar integration.
+`start` 和 `end` 中的时区取决于日历集成。
 
-### Device triggers
+### 设备触发器
 
-These are the properties available for a [**Device** trigger](/triggers/device/).
+以下是[**Device** 触发器](/triggers/device/)可用的属性。
 
-A device trigger is built on another type of trigger, such as a [state](#state-triggers), [numeric state](#numeric-state-triggers), [event](#event-triggers), or [zone](#zone-triggers) trigger. It includes the properties of that trigger, except for `trigger.platform`:
+设备触发器建立在另一种类型的触发器之上，例如[状态](#state-triggers)、[数值状态](#numeric-state-triggers)、[事件](#event-triggers)或[地理位置区域](#zone-triggers)触发器。它包含该触发器的属性，但 `trigger.platform` 除外：
 
-- `trigger.platform`: `device` for most device triggers. Some integrations use a different value. For example, MQTT device triggers use `mqtt`.
+- `trigger.platform`：对于大多数设备触发器为 `device`。一些集成使用不同的值。例如，MQTT 设备触发器使用 `mqtt`。
 
-### Event triggers
+### 事件触发器
 
-An event trigger reacts when an [event](/docs/configuration/events/) of the configured event type fires.
+当配置的事件类型的[事件](/docs/configuration/events/)触发时，事件触发器会做出响应。
 
-These are the properties available for a [**Manual event received** trigger](/triggers/event/).
+以下是[**Manual event received** 触发器](/triggers/event/)可用的属性。
 
-- `trigger.platform`: `event`.
-- `trigger.event`: Event object that matched.
-- `trigger.event.event_type`: Event type.
-- `trigger.event.data`: Optional event data.
-- `trigger.event.context`: The context of the event. For example, `trigger.event.context.user_id` is the ID of the user who caused the event, if any.
+- `trigger.platform`：`event`。
+- `trigger.event`：匹配到的事件对象。
+- `trigger.event.event_type`：事件类型。
+- `trigger.event.data`：可选的事件数据。
+- `trigger.event.context`：事件的上下文。例如，`trigger.event.context.user_id` 是导致该事件的用户的 ID（如果有）。
 
-### Geolocation triggers
+### 地理位置触发器
 
-These are the properties available for a [**Geolocation** trigger](/triggers/geo_location/).
+以下是[**Geolocation** 触发器](/triggers/geo_location/)可用的属性。
 
-- `trigger.platform`: `geo_location`.
-- `trigger.entity_id`: Entity ID of the geolocation entity.
-- `trigger.from_state`: Previous [state object] of the entity. `None` if the entity was just created.
-- `trigger.to_state`: New [state object] of the entity. `None` if the entity was removed.
-- `trigger.event`: The trigger event type, either `enter` or `leave`.
-- `trigger.source`: The Geolocation platform creating the trigger event.
-- `trigger.zone`: State object of the zone.
+- `trigger.platform`：`geo_location`。
+- `trigger.entity_id`：地理位置实体的实体 ID。
+- `trigger.from_state`：实体的上一个[状态对象]。如果实体刚刚创建则为 `None`。
+- `trigger.to_state`：实体的新[状态对象]。如果实体已被移除则为 `None`。
+- `trigger.event`：触发器事件类型，为 `enter` 或 `leave`。
+- `trigger.source`：创建触发器事件的地理位置平台。
+- `trigger.zone`：地理位置区域的状态对象。
 
-### Home Assistant triggers
+### Home Assistant 触发器
 
-The Home Assistant trigger is recommended for automations instead of [homeassistant_start or homeassistant_stop events](/docs/configuration/events/#homeassistant_start-homeassistant_started).
+对于自动化，推荐使用 Home Assistant 触发器，而不是 [homeassistant_start 或 homeassistant_stop 事件](/docs/configuration/events/#homeassistant_start-homeassistant_started)。
 
-The Home Assistant triggers with a full trigger key include these properties:
+具有完整触发器键的 Home Assistant 触发器包含以下属性：
 
-- [**Restart required**](/triggers/homeassistant.restart_required/) (`homeassistant.restart_required`): `trigger.sources`, a list of the integrations that asked for a restart, by their domain. `trigger.description` is `Home Assistant restart required`.
-- [**Host reboot required**](/triggers/homeassistant.host_reboot_required/) (`homeassistant.host_reboot_required`): no more properties. `trigger.description` is `host reboot required`.
+- [**Restart required**](/triggers/homeassistant.restart_required/)（`homeassistant.restart_required`）：`trigger.sources`，按域名列出请求重启的集成。`trigger.description` 为 `Home Assistant restart required`。
+- [**Host reboot required**](/triggers/homeassistant.host_reboot_required/)（`homeassistant.host_reboot_required`）：没有更多属性。`trigger.description` 为 `host reboot required`。
 
-These are the properties available for a [**Home Assistant** trigger](/triggers/homeassistant/).
+以下是[**Home Assistant** 触发器](/triggers/homeassistant/)可用的属性。
 
-- `trigger.platform`: `homeassistant`.
-- `trigger.event`: The trigger event type, either `start` or `shutdown`.
+- `trigger.platform`：`homeassistant`。
+- `trigger.event`：触发器事件类型，为 `start` 或 `shutdown`。
 
-### Moon triggers
+### 月亮触发器
 
-These are the properties available for the [**Moon phase changed**](/triggers/moon.phase_changed/) trigger.
+以下是[**Moon phase changed**](/triggers/moon.phase_changed/) 触发器可用的属性。
 
-- `trigger.platform`: `moon.phase_changed`.
-- `trigger.phase`: The new moon phase, such as `full_moon`.
-- `trigger.previous_phase`: The previous moon phase, such as `waxing_gibbous`.
-- `trigger.description`: `moon phase changed`.
+- `trigger.platform`：`moon.phase_changed`。
+- `trigger.phase`：新的月相，例如 `full_moon`。
+- `trigger.previous_phase`：上一个月相，例如 `waxing_gibbous`。
+- `trigger.description`：`moon phase changed`。
 
-### MQTT triggers
+### MQTT 触发器
 
-These are the properties available for an [**MQTT message received** trigger](/triggers/mqtt/).
+以下是[**MQTT message received** 触发器](/triggers/mqtt/)可用的属性。
 
-- `trigger.platform`: `mqtt`.
-- `trigger.topic`: Topic that received the payload.
-- `trigger.payload`: Payload.
-- `trigger.payload_json`: The payload parsed as JSON. Only available if the payload is valid JSON. It can be a dictionary, a list, or a single value, such as a number.
-- `trigger.qos`: QoS of the payload.
+- `trigger.platform`：`mqtt`。
+- `trigger.topic`：接收到载荷的主题。
+- `trigger.payload`：载荷。
+- `trigger.payload_json`：解析为 JSON 的载荷。仅在载荷是有效 JSON 时可用。它可以是字典、列表或单个值，例如数字。
+- `trigger.qos`：载荷的 QoS。
 
-### Numeric state triggers
+### 数值状态触发器
 
-These are the properties available for a [**Numeric state crossed threshold** trigger](/triggers/numeric_state/).
+以下是[**Numeric state crossed threshold** 触发器](/triggers/numeric_state/)可用的属性。
 
-- `trigger.platform`: `numeric_state`.
-- `trigger.entity_id`: Entity ID that the trigger monitors.
-- `trigger.below`: The below threshold, if any. If the threshold is set by an entity, this is the entity ID.
-- `trigger.above`: The above threshold, if any. If the threshold is set by an entity, this is the entity ID.
-- `trigger.from_state`: The previous [state object] of the entity. `None` if the entity was just created.
-- `trigger.to_state`: The new [state object] that triggered the trigger.
-- `trigger.for`: Timedelta object of how long the state has met the above/below criteria, or `None` if the trigger has no duration.
+- `trigger.platform`：`numeric_state`。
+- `trigger.entity_id`：触发器监视的实体 ID。
+- `trigger.below`：低于阈值（如果有）。如果阈值由实体设置，则为该实体的实体 ID。
+- `trigger.above`：高于阈值（如果有）。如果阈值由实体设置，则为该实体的实体 ID。
+- `trigger.from_state`：实体的上一个[状态对象]。如果实体刚刚创建则为 `None`。
+- `trigger.to_state`：触发触发器的新[状态对象]。
+- `trigger.for`：状态满足高于/低于条件多长时间的 Timedelta 对象，如果触发器没有持续时间则为 `None`。
 
-### Persistent notification triggers
+### 持久通知触发器
 
-These properties are available for a [**Persistent notification** trigger](/triggers/persistent_notification/).
+以下是[**Persistent notification** 触发器](/triggers/persistent_notification/)可用的属性。
 
-- `trigger.platform`: `persistent_notification`.
-- `trigger.update_type`: Type of persistent notification update: `added`, `removed`, or `updated`.
-- `trigger.notification`: Notification object that triggered the persistent notification trigger.
-- `trigger.notification.notification_id`: The notification ID.
-- `trigger.notification.title`: Title of the notification, if any.
-- `trigger.notification.message`: Message of the notification.
-- `trigger.notification.created_at`: DateTime object indicating when the notification was created, in UTC.
+- `trigger.platform`：`persistent_notification`。
+- `trigger.update_type`：持久通知更新的类型：`added`、`removed` 或 `updated`。
+- `trigger.notification`：触发持久通知触发器的通知对象。
+- `trigger.notification.notification_id`：通知 ID。
+- `trigger.notification.title`：通知的标题（如果有）。
+- `trigger.notification.message`：通知的消息。
+- `trigger.notification.created_at`：指示通知创建时间的 DateTime 对象，为 UTC 时间。
 
-### Sentence triggers
+### 句子触发器
 
-These are the properties available for a [**Sentence** trigger](/triggers/conversation/).
+以下是[**Sentence** 触发器](/triggers/conversation/)可用的属性。
 
-- `trigger.platform`: `conversation`.
-- `trigger.sentence`: The text of the sentence that you said or typed.
-- `trigger.slots`: Object with matched slot values.
-- `trigger.details`: Object with matched slot details by name, such as [wildcards](/triggers/conversation/#sentence-wildcards). Each detail contains:
-  - `name`: The name of the slot.
-  - `text`: The matched text.
-  - `value`: The output value. For more information, refer to [lists](https://contributors.home-assistant.io/translate/voice/template-syntax/#lists).
-- `trigger.device_id`: The device ID that captured the command, if any.
-- `trigger.satellite_id`: The entity ID of the satellite that captured the command, if any.
-- `trigger.user_input`: Object with details about the command, such as `text`, `language`, `conversation_id`, `agent_id`, `device_id`, and `satellite_id`.
+- `trigger.platform`：`conversation`。
+- `trigger.sentence`：你所说或所输入的句子的文本。
+- `trigger.slots`：包含匹配到的槽位值的对象。
+- `trigger.details`：按名称包含匹配到的槽位详细信息的对象，例如[通配符](/triggers/conversation/#sentence-wildcards)。每个详细信息包含：
+  - `name`：槽位的名称。
+  - `text`：匹配到的文本。
+  - `value`：输出值。更多信息请参阅[列表](https://contributors.home-assistant.io/translate/voice/template-syntax/#lists)。
+- `trigger.device_id`：捕获命令的设备 ID（如果有）。
+- `trigger.satellite_id`：捕获命令的卫星设备的实体 ID（如果有）。
+- `trigger.user_input`：包含命令详细信息的对象，例如 `text`、`language`、`conversation_id`、`agent_id`、`device_id` 和 `satellite_id`。
 
-### State triggers
+### 状态触发器
 
-These are the properties available for a [**State changed** trigger](/triggers/state/).
+以下是[**State changed** 触发器](/triggers/state/)可用的属性。
 
-- `trigger.platform`: `state`.
-- `trigger.entity_id`: Entity ID that the trigger monitors.
-- `trigger.from_state`: The previous [state object] of the entity. `None` if the entity was just created.
-- `trigger.to_state`: The new [state object] that triggered the trigger. `None` if the entity was removed.
-- `trigger.for`: Timedelta object of how long the state has been in the new state, or `None` if the trigger has no duration.
-- `trigger.attribute`: The attribute that the trigger monitors, or `None` if the trigger monitors the state.
+- `trigger.platform`：`state`。
+- `trigger.entity_id`：触发器监视的实体 ID。
+- `trigger.from_state`：实体的上一个[状态对象]。如果实体刚刚创建则为 `None`。
+- `trigger.to_state`：触发触发器的新[状态对象]。如果实体已被移除则为 `None`。
+- `trigger.for`：状态在新状态下保持多长时间的 Timedelta 对象，如果触发器没有持续时间则为 `None`。
+- `trigger.attribute`：触发器监视的属性，如果触发器监视状态则为 `None`。
 
-### Sun triggers
+### 太阳触发器
 
-These are the properties available for a [**Sun** trigger](/docs/automation/trigger/#sun-trigger).
+以下是[**Sun** 触发器](/docs/automation/trigger/#sun-trigger)可用的属性。
 
-- `trigger.platform`: `sun`.
-- `trigger.event`: The event that just happened: `sunset` or `sunrise`.
-- `trigger.offset`: Timedelta object with the offset to the event. If the trigger has no offset, the offset is zero.
+- `trigger.platform`：`sun`。
+- `trigger.event`：刚刚发生的事件：`sunset` 或 `sunrise`。
+- `trigger.offset`：包含事件偏移量的 Timedelta 对象。如果触发器没有偏移量，则偏移量为零。
 
-The sun triggers with a full trigger key, such as **Sunrise** (`sun.sunrise`), have these properties instead:
+具有完整触发器键的太阳触发器，例如 **Sunrise**（`sun.sunrise`），则具有以下属性：
 
-- `trigger.platform`: The full trigger key, such as `sun.sunrise`.
-- `trigger.description`: `sun event` followed by the event, such as `sun event sunrise` or `sun event golden_hour_started`.
-- `trigger.type`: Only for **Dawn** (`sun.dawn`) and **Dusk** (`sun.dusk`). The type of twilight that you set: `civil`, `nautical`, or `astronomical`.
-- `trigger.period`: Only for the golden hour and blue hour triggers, such as **Golden hour started** (`sun.golden_hour_started`). The period that you set: `any`, `morning`, or `evening`. It's the option of the trigger, not the time of day when it reacted.
+- `trigger.platform`：完整的触发器键，例如 `sun.sunrise`。
+- `trigger.description`：`sun event` 后跟事件，例如 `sun event sunrise` 或 `sun event golden_hour_started`。
+- `trigger.type`：仅用于 **Dawn**（`sun.dawn`）和 **Dusk**（`sun.dusk`）。你设置的暮光类型：`civil`、`nautical` 或 `astronomical`。
+- `trigger.period`：仅用于黄金时刻和蓝色时刻触发器，例如 **Golden hour started**（`sun.golden_hour_started`）。你设置的时段：`any`、`morning` 或 `evening`。它是触发器的选项，而不是它响应时的时刻。
 
-**Sun elevation changed** (`sun.elevation_changed`) and **Sun elevation crossed threshold** (`sun.elevation_crossed_threshold`) have different properties because they're [entity triggers](#entity-triggers) of `sun.sun`.
+**Sun elevation changed**（`sun.elevation_changed`）和 **Sun elevation crossed threshold**（`sun.elevation_crossed_threshold`）具有不同的属性，因为它们是 `sun.sun` 的[实体触发器](#entity-triggers)。
 
-### Tag triggers
+### 标签触发器
 
-These are the properties available for a [**Tag** trigger](/triggers/tag/).
+以下是[**Tag** 触发器](/triggers/tag/)可用的属性。
 
-- `trigger.platform`: `tag`.
-- `trigger.event`: The `tag_scanned` event object.
-- `trigger.event.data.tag_id`: The tag ID captured.
-- `trigger.event.data.name`: The name of the tag, or `None` if the tag has no name.
-- `trigger.event.data.device_id`: The device ID that captured the tag, or `None` if not known.
+- `trigger.platform`：`tag`。
+- `trigger.event`：`tag_scanned` 事件对象。
+- `trigger.event.data.tag_id`：捕获到的标签 ID。
+- `trigger.event.data.name`：标签的名称，如果标签没有名称则为 `None`。
+- `trigger.event.data.device_id`：捕获标签的设备 ID，如果未知则为 `None`。
 
-### Template triggers
+### 模板触发器
 
-These are the properties available for a [**Template** trigger](/triggers/template/).
+以下是[**Template** 触发器](/triggers/template/)可用的属性。
 
-- `trigger.platform`: `template`.
-- `trigger.entity_id`: Entity ID that caused the change.
-- `trigger.from_state`: Previous [state object] of the entity that caused the change.
-- `trigger.to_state`: New [state object] of the entity that caused the template to change.
-- `trigger.for`: Timedelta object of how long the template has been true, or `None` if the trigger has no duration.
+- `trigger.platform`：`template`。
+- `trigger.entity_id`：导致变化的实体 ID。
+- `trigger.from_state`：导致变化的实体的上一个[状态对象]。
+- `trigger.to_state`：导致模板发生变化的实体的新[状态对象]。
+- `trigger.for`：模板为真多长时间的 Timedelta 对象，如果触发器没有持续时间则为 `None`。
 
-If the template changed because of time, for example because it uses `now()`, `trigger.entity_id`, `trigger.from_state`, and `trigger.to_state` are `None`.
+如果模板因时间而变化，例如因为它使用了 `now()`，则 `trigger.entity_id`、`trigger.from_state` 和 `trigger.to_state` 为 `None`。
 
-### Time triggers
+### 时间触发器
 
-These are the properties available for a [**Time** trigger](/triggers/time/).
+以下是[**Time** 触发器](/triggers/time/)可用的属性。
 
-- `trigger.platform`: `time`.
-- `trigger.now`: DateTime object that triggered the time trigger, in your local time zone.
-- `trigger.entity_id`: The entity ID of the **Date and/or time** helper or the sensor that set the time, or `None` if the trigger uses a fixed time.
+- `trigger.platform`：`time`。
+- `trigger.now`：触发时间触发器的 DateTime 对象，为你所在的本地时区。
+- `trigger.entity_id`：**Date and/or time** 辅助元素或设置时间的传感器的实体 ID，如果触发器使用固定时间则为 `None`。
 
-### Time pattern triggers
+### 时间模式触发器
 
-These are the properties available for a [**Time pattern** trigger](/triggers/time_pattern/).
+以下是[**Time pattern** 触发器](/triggers/time_pattern/)可用的属性。
 
-- `trigger.platform`: `time_pattern`.
-- `trigger.now`: DateTime object that triggered the time pattern trigger, in your local time zone. If the trigger reacts every second, for example with `seconds: "*"`, `trigger.now` is in UTC instead. To get the local time in that case, use [`as_local(trigger.now)`](/template-functions/as_local/).
+- `trigger.platform`：`time_pattern`。
+- `trigger.now`：触发时间模式触发器的 DateTime 对象，为你所在的本地时区。如果触发器每秒响应一次，例如使用 `seconds: "*"`，则 `trigger.now` 为 UTC 时间。在这种情况下要获取本地时间，请使用 [`as_local(trigger.now)`](/template-functions/as_local/)。
 
-### Webhook triggers
+### Webhook 触发器
 
-These are the properties available for a [**Webhook** trigger](/triggers/webhook/).
+以下是[**Webhook** 触发器](/triggers/webhook/)可用的属性。
 
-- `trigger.platform`: `webhook`.
-- `trigger.webhook_id`: The webhook ID that was triggered.
-- `trigger.json`: The JSON data of the request, if the request has a JSON content type.
-- `trigger.data`: The form data of the request, if the request doesn't have a JSON content type.
-- `trigger.query`: The URL query parameters of the request. Empty if the request has none.
+- `trigger.platform`：`webhook`。
+- `trigger.webhook_id`：被触发的 webhook ID。
+- `trigger.json`：请求的 JSON 数据（如果请求具有 JSON 内容类型）。
+- `trigger.data`：请求的表单数据（如果请求没有 JSON 内容类型）。
+- `trigger.query`：请求的 URL 查询参数。如果请求没有查询参数则为空。
 
-### Zone triggers
+### 地理位置区域触发器
 
-These are the properties available for a [**Zone** trigger](/docs/automation/trigger/#zone-trigger).
+以下是[**Zone** 触发器](/docs/automation/trigger/#zone-trigger)可用的属性。
 
-- `trigger.platform`: `zone`.
-- `trigger.entity_id`: Entity ID that the trigger monitors.
-- `trigger.from_state`: Previous [state object] of the entity. `None` if the entity was just created.
-- `trigger.to_state`: New [state object] of the entity. `None` if the entity was removed.
-- `trigger.zone`: State object of the zone.
-- `trigger.event`: Event that the trigger observed: `enter` or `leave`.
+- `trigger.platform`：`zone`。
+- `trigger.entity_id`：触发器监视的实体 ID。
+- `trigger.from_state`：实体的上一个[状态对象]。如果实体刚刚创建则为 `None`。
+- `trigger.to_state`：实体的新[状态对象]。如果实体已被移除则为 `None`。
+- `trigger.zone`：地理位置区域的状态对象。
+- `trigger.event`：触发器观察到的事件：`enter` 或 `leave`。
 
-Zone triggers with a full trigger key, such as **Zone entered** (`zone.entered`), are [entity triggers](#entity-triggers).
+具有完整触发器键的地理位置区域触发器，例如 **Zone entered**（`zone.entered`），是[实体触发器](#entity-triggers)。
 
-## State of the automation
+## 自动化的状态
 
-The template variable `this` contains the [state object] of the automation at the moment the automation is triggered, before the new run starts. You can also use `this` in [`trigger_variables`](/docs/automation/trigger/#trigger-variables). `this` doesn't change while the {% term actions %} run, even if the state of the automation changes. To find out who or what caused the run, refer to [Context of the run](#context-of-the-run).
+模板变量 `this` 包含自动化被触发那一刻、新运行开始之前的自动化[状态对象]。你也可以在 [`trigger_variables`](/docs/automation/trigger/#trigger-variables) 中使用 `this`。在{% term actions %}运行期间，`this` 不会改变，即使自动化的状态发生了变化。要了解是谁或什么导致了这次运行，请参阅[运行的上下文](#context-of-the-run)。
 
-These are the most useful properties of `this`:
+以下是 `this` 最有用的属性：
 
-- `this.attributes.last_triggered`: When the automation last ran before this run, or `None` if the automation never ran. A run only counts if the conditions of the automation were met. Use it to limit how often the automation does something, for example, to send a notification at most once an hour.
-- `this.entity_id`: The entity ID of the automation. Use it to refer to the automation itself, for example, in a {% term blueprint %}, where you don't know the entity ID in advance.
-- `this.attributes.friendly_name`: The name of the automation.
-- `this.attributes.current`: The number of runs of the automation that already existed. In **Queued** mode, this includes the runs that are waiting in the queue. Only useful if the [mode](/docs/automation/modes/) of the automation is **Parallel** or **Queued**.
-- `this.attributes.id`: The ID of the automation, if it has one.
+- `this.attributes.last_triggered`：本次运行之前自动化上次运行的时间，如果自动化从未运行过则为 `None`。只有当自动化的条件满足时，运行才会被计入。可以用它来限制自动化执行操作的频率，例如，最多每小时发送一次通知。
+- `this.entity_id`：自动化的实体 ID。用它来引用自动化本身，例如在{% term blueprint %}中，因为你事先不知道实体 ID。
+- `this.attributes.friendly_name`：自动化的名称。
+- `this.attributes.current`：已经存在的自动化运行的数量。在 **Queued** 模式下，这包括在队列中等待的运行。仅当自动化的[模式](/docs/automation/modes/)为 **Parallel** 或 **Queued** 时才有用。
+- `this.attributes.id`：自动化的 ID（如果有）。
 
-## Context of the run
+## 运行的上下文
 
-The template variable `context` contains the context of the current run. You can use `context` in the actions of an automation and in scripts. `context` isn't available in the `variables` section of an automation or script, or in the conditions of an automation.
+模板变量 `context` 包含当前运行的上下文。你可以在自动化的动作和脚本中使用 `context`。`context` 在自动化或脚本的 `variables` 部分中不可用，在自动化的条件中也不可用。
 
-`context` has the following properties:
+`context` 具有以下属性：
 
-- `context.id`: The ID of the run.
-- `context.parent_id`: In an automation, the ID of the context of the event that triggered the automation.
-- `context.user_id`: The ID of the user who started the run, if any. In an automation, `context.user_id` is always empty.
+- `context.id`：运行的 ID。
+- `context.parent_id`：在自动化中，触发自动化的事件的上下文 ID。
+- `context.user_id`：启动运行的用户的 ID（如果有）。在自动化中，`context.user_id` 始终为空。
 
-To find out which user caused an automation to run, use the context of the trigger instead. For example, use `trigger.to_state.context.user_id` for a state trigger, or `trigger.event.context.user_id` for an event trigger.
+要了解是哪个用户导致自动化运行，请改用触发器的上下文。例如，对于状态触发器使用 `trigger.to_state.context.user_id`，对于事件触发器使用 `trigger.event.context.user_id`。
 
-## Examples
+## 示例
 
-### Notify when a person changes location
+### 当一个人改变位置时通知
 
-The notification uses the old and new state of the entity, and the ID of the trigger.
+该通知使用实体的旧状态和新状态，以及触发器的 ID。
 
 {% example %}
 automation: |
@@ -323,9 +323,9 @@ automation: |
           This was triggered by {{ trigger.id }}
 {% endexample %}
 
-### Send an MQTT message to a notifier named in the topic
+### 向主题中指定的通知器发送 MQTT 消息
 
-The last part of the MQTT topic picks the notifier, and the payload is the message.
+MQTT 主题的最后一部分选择通知器，载荷即为消息。
 
 <!-- Disable terminology test, because the MQTT trigger key is lowercase. -->
 <!-- textlint-disable terminology -->
@@ -344,9 +344,9 @@ automation: |
 
 <!-- textlint-enable terminology -->
 
-### Turn off a light that was left on
+### 关闭忘记关掉的灯
 
-One trigger monitors several lights. The action turns off whichever light triggered the automation.
+一个触发器监视多盏灯。动作会关闭触发自动化的那盏灯。
 
 {% example %}
 automation: |
@@ -367,9 +367,9 @@ automation: |
         entity_id: "{{ trigger.entity_id }}"
 {% endexample %}
 
-### Turn off lights when certain people scan a tag
+### 当特定的人扫描标签时关灯
 
-The trigger only reacts to tag scans by certain users. The condition checks the ID of the scanned tag in the event data.
+触发器只对特定用户的标签扫描做出响应。条件会检查事件数据中被扫描标签的 ID。
 
 {% example %}
 automation: |

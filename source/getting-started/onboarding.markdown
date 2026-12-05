@@ -1,75 +1,75 @@
 ---
-title: "Onboarding Home Assistant"
-description: "Set up Home Assistant for the first time. Create your account, restore from a backup, or pick up where you left off."
+title: "Home Assistant 入门引导"
+description: "首次设置 Home Assistant。创建您的账户、从备份恢复，或从上次中断的地方继续。"
 ---
 
-After you have [installed](/installation/) Home Assistant on your device, there are three steps to complete the setup. The entire onboarding takes only a few minutes and is done in your browser. You don't need to use the command line or write any code.
+在您的设备上[安装](/installation/) Home Assistant 之后，还有三个步骤即可完成设置。整个入门引导只需几分钟，并且都在浏览器中完成。您无需使用命令行或编写任何代码。
 
-## Step 1: Open the welcome screen
+## 第 1 步：打开欢迎界面
 
-In your browser, open the address shown in your installation guide.
+在浏览器中打开安装指南中显示的地址。
 
-- For {% term "Home Assistant Operating System" %}, this is usually `http://homeassistant.local/`.
-  - If Home Assistant does not open at that address, try `http://homeassistant.local:8123/`.
-  - If neither address opens, check your router's web interface for the IP address of your Home Assistant device. Then try `http://x.x.x.x/`, and if needed `http://x.x.x.x:8123/`, replacing `x.x.x.x` with that IP address.
-  - Result: You now see the **Preparing Home Assistant** page, while Home Assistant downloads its latest version. This might take 20 minutes or more, depending on your hardware and internet connection. Once preparation is finished, the welcome screen is shown.
-- For {% term "Home Assistant Container" %}, this is usually `http://YOUR_HOST:8123`, where `YOUR_HOST` is the host name or IP address of the computer running Home Assistant Container.
-  - Result: The welcome screen is shown.
-- If you run into issues with this step, refer to the [installation troubleshooting](/installation/troubleshooting/).
+- 对于 {% term "Home Assistant Operating System" %}，通常是 `http://homeassistant.local/`。
+  - 如果 Home Assistant 未在该地址打开，请尝试 `http://homeassistant.local:8123/`。
+  - 如果两个地址都无法打开，请在路由器的 Web 界面中查找 Home Assistant 设备的 IP 地址。然后尝试 `http://x.x.x.x/`，如有需要再尝试 `http://x.x.x.x:8123/`，并将 `x.x.x.x` 替换为该 IP 地址。
+  - 结果：您现在会看到 **Preparing Home Assistant** 页面，同时 Home Assistant 正在下载其最新版本。这可能需要 20 分钟或更长时间，具体取决于您的硬件和互联网连接。准备工作完成后，将显示欢迎界面。
+- 对于 {% term "Home Assistant Container" %}，通常是 `http://YOUR_HOST:8123`，其中 `YOUR_HOST` 是运行 Home Assistant Container 的计算机的主机名或 IP 地址。
+  - 结果：将显示欢迎界面。
+- 如果在此步骤中遇到问题，请参阅[安装故障排除](/installation/troubleshooting/)。
 
-## Step 2: Create a new installation or restore a backup
+## 第 2 步：创建新安装或恢复备份
 
-On the welcome screen, choose whether to create an account for a new installation or restore a backup.
+在欢迎界面上，选择是为新安装创建账户，还是恢复备份。
 
-![Screenshot of the Home Assistant welcome screen.](/images/getting-started/onboarding_preparing_01_.png)
+![Home Assistant 欢迎界面截图。](/images/getting-started/onboarding_preparing_01_.png)
 
-### Creating an account for a new installation
+### 为新安装创建账户
 
-To create an account for your new installation:
+要为新安装创建账户：
 
-1. On the welcome screen, select **Create my smart home**.
-2. Enter a **Name**, **Username**, and **Password**, and repeat the password under **Confirm password** to create the owner account of Home Assistant.
-   - Make sure the username is lowercase and contains no spaces.
-   - The **Name** is shown in the interface. You use the **Username** to log in.
-   - Store the name, username, and password somewhere safe. There is no way to recover the owner credentials.
+1. 在欢迎界面上，选择 **Create my smart home**。
+2. 输入 **Name**、**Username** 和 **Password**，并在 **Confirm password** 下再次输入密码，以创建 Home Assistant 的所有者账户。
+   - 请确保用户名为小写且不含空格。
+   - **Name** 会显示在界面中。您使用 **Username** 登录。
+   - 请将名称、用户名和密码妥善保存。所有者凭据无法找回。
 
-   ![Screenshot of the Create user form.](/images/getting-started/onboarding_username.png)
+   ![创建用户表单截图。](/images/getting-started/onboarding_username.png)
 
-3. Select **Create account**.
-   - Result: The owner account of Home Assistant is created.
-   - This account is an administrator account. It can always change all settings.
+3. 选择 **Create account**。
+   - 结果：Home Assistant 的所有者账户已创建。
+   - 该账户是管理员账户，始终可以更改所有设置。
 
-### Restoring a configuration from a backup
+### 从备份恢复配置
 
-To restore a backup of a previous installation:
+要恢复之前安装的备份：
 
-1. On the welcome screen, under **Or restore**, select **Upload backup** or **Home Assistant Link**.
-2. Refer to [Restoring a backup during onboarding](/common-tasks/general/backups/#restoring-a-backup-during-onboarding) for the steps.
-   - If you have a Home Assistant Yellow, follow the [Yellow documentation on restoring or migrating from a backup](https://support.nabucasa.com/hc/articles/25454643790237).
-   - If you have a Home Assistant Green, follow the [Green documentation on restoring or migrating from a backup](https://support.nabucasa.com/hc/articles/25160431579165).
+1. 在欢迎界面上，在 **Or restore** 下选择 **Upload backup** 或 **Home Assistant Link**。
+2. 有关步骤，请参阅[入门引导期间恢复备份](/common-tasks/general/backups/#restoring-a-backup-during-onboarding)。
+   - 如果您使用的是 Home Assistant Yellow，请遵循[关于从备份恢复或迁移的 Yellow 文档](https://support.nabucasa.com/hc/articles/25454643790237)。
+   - 如果您使用的是 Home Assistant Green，请遵循[关于从备份恢复或迁移的 Green 文档](https://support.nabucasa.com/hc/articles/25160431579165)。
 
-## Step 3: Finish the setup
+## 第 3 步：完成设置
 
-In this last step, you define the location of your home, choose the data that you want to share, and finish your setup. The location of your home is used to create the [home zone](/integrations/zone/#about-the-home-zone). To change it later, refer to [editing zones](/integrations/zone/#adding-a-new-zone-or-editing-zones).
+在最后一步中，您需要定义家的位置、选择要共享的数据，并完成设置。家的位置用于创建[家庭地理位置区域（home zone）](/integrations/zone/#about-the-home-zone)。要稍后更改它，请参阅[编辑地理位置区域](/integrations/zone/#adding-a-new-zone-or-editing-zones)。
 
-1. Enter the location of your home. Do one of the following:
-   - Search for your address under **Search address**.
-   - Select **Detect** {% icon "mdi:crosshairs-gps" %} at the end of the search field to let Home Assistant detect the location of your home.
-     - If your browser can share its location (for example, when you access Home Assistant over HTTPS), your browser might ask for permission to share it.
-     - Otherwise, Home Assistant asks if it may detect your location by making a one-time request to an external service. Confirm to continue.
-   - Drag the home marker {% icon "mdi:home" %} on the map to the location of your home.
-2. Select **Next**.
-   - If Home Assistant can't determine the country or time zone from your location, it asks for them, so that it uses the correct units. Select your **Country** and, if shown, your **Time zone**, and then select **Next**.
-3. On the **Help us help you** screen, select which information you are willing to share, and then select **Next**.
+1. 输入您家的位置。请执行以下操作之一：
+   - 在 **Search address** 下搜索您的地址。
+   - 选择搜索字段末尾的 **Detect** {% icon "mdi:crosshairs-gps" %}，让 Home Assistant 检测您家的位置。
+     - 如果您的浏览器可以共享其位置（例如，当您通过 HTTPS 访问 Home Assistant 时），浏览器可能会请求共享位置的权限。
+     - 否则，Home Assistant 会询问是否允许它通过向外部服务发出一次性请求来检测您的位置。确认以继续。
+   - 将地图上的家标记 {% icon "mdi:home" %} 拖动到您家的位置。
+2. 选择 **Next**。
+   - 如果 Home Assistant 无法根据您的位置确定国家或时区，它会进行询问，以便使用正确的单位。选择您的 **Country**，以及（如果显示）您的 **Time zone**，然后选择 **Next**。
+3. 在 **Help us help you** 界面上，选择您愿意共享的信息，然后选择 **Next**。
 
-   ![Screenshot of the Help us help you screen with options to share basic analytics, usage, statistical data, and diagnostics.](/images/getting-started/onboarding_share_anonymized_info.png)
+   ![Help us help you 界面截图，包含共享基本分析、使用情况、统计数据和诊断信息的选项。](/images/getting-started/onboarding_share_anonymized_info.png)
 
-   - Sharing is turned off by default. Sharing some of this data helps the Home Assistant project find out which platforms to support and where to focus its efforts.
-   - **Usage** and **Statistical data** require **Basic analytics**. Turning on one of them also turns on **Basic analytics**. Turning off **Basic analytics** also turns them off.
-   - The data is anonymized and aggregated. To see the charts made from this data, take a look at the [analytics page](https://analytics.home-assistant.io/).
-4. Review the final setup screen.
-   - If Home Assistant has found compatible devices, you see **We found compatible devices!** and a list of the discovered {% term integrations %}. Some are already added, while others might need additional configuration.
-   - If no compatible devices are found, you see **All set!** instead.
-5. Select **Finish** to complete onboarding and open the default [dashboard](/dashboards/).
+   - 共享默认处于关闭状态。共享其中一些数据有助于 Home Assistant 项目了解应支持哪些平台以及应将精力集中在何处。
+   - **Usage** 和 **Statistical data** 依赖于 **Basic analytics**。开启其中任何一项也会开启 **Basic analytics**。关闭 **Basic analytics** 也会将它们关闭。
+   - 数据是匿名化并经过汇总的。要查看根据这些数据生成的图表，请访问[分析页面](https://analytics.home-assistant.io/)。
+4. 查看最终设置界面。
+   - 如果 Home Assistant 发现了兼容的设备，您会看到 **We found compatible devices!** 以及发现的{% term integrations %}（集成）列表。有些已经添加，而另一些可能需要额外配置。
+   - 如果未发现兼容的设备，您会看到 **All set!**。
+5. 选择 **Finish** 以完成入门引导并打开默认[仪表盘](/dashboards/)。
 
 {% include getting-started/next_step.html step="Concepts & Terminology" link="/getting-started/concepts-terminology/" %}

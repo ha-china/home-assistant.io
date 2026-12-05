@@ -1,51 +1,51 @@
 ---
 type: card
-title: "Alert card"
-sidebar_label: Alert
-description: "The alert card highlights an entity that needs attention, with an optional color and pulsing background."
+title: "警报卡片"
+sidebar_label: 警报
+description: "警报卡片突出显示需要关注的实体，可选用颜色和脉冲背景。"
 related:
   - docs: /dashboards/tile/
-    title: Tile card
+    title: 磁贴卡片
   - docs: /dashboards/badges/#alert-badge
-    title: Alert badge
+    title: 警报徽章
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The alert card highlights an {% term entity %} that needs attention, such as a door left open, a leak, or a triggered alarm. It looks like a [tile card](/dashboards/tile/) with a colored background that can pulse to draw the eye. Below the name, it shows the state, when it last changed, and the entity's area, unless you hide the state. By default, selecting the card opens the {% term "more info dialog" %}. This card supports [actions](/dashboards/actions/).
+警报卡片突出显示需要关注的{% term entity %}（实体），例如门未关、漏水或警报被触发。它看起来像一张[磁贴卡片](/dashboards/tile/)，带有彩色背景，并且可以脉冲闪烁以吸引注意。在名称下方，它会显示状态、上次更改时间以及实体所在的区域，除非你隐藏了状态。默认情况下，点击卡片会打开{% term "more info dialog" %}（更多信息对话框）。此卡片支持[动作](/dashboards/actions/)。
 
-The card supports alarm control panel, binary sensor, cover, and lock entities. Its color and pulse only show while the entity is in an alert state:
+该卡片支持警报控制面板、二进制传感器、卷帘和锁实体。只有当实体处于警报状态时，才会显示其颜色和脉冲效果：
 
-- Alarm control panel: triggered
-- Binary sensor: on
-- Cover: open
-- Lock: jammed, unlocked, or open
+- 警报控制面板：已触发（triggered）
+- 二进制传感器：开（on）
+- 卷帘：打开（open）
+- 锁：卡住（jammed）、未上锁（unlocked）或打开（open）
 
-The rest of the time, the card uses the clear color, if you set one, and doesn't pulse. To hide the card when nothing needs attention, add a [visibility condition](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) on the entity's state.
+其余时间，卡片会使用你设置的平静颜色（如果设置了），并且不会脉冲闪烁。若要在没有需要关注的事项时隐藏卡片，可以基于实体状态添加[可见性条件](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)。
 
 <p class='img'>
-  <img src='/images/dashboards/alert_card.png' alt='Screenshot of alert cards'>
-  Alert cards with red, orange, amber, and no color.
+  <img src='/images/dashboards/alert_card.png' alt='警报卡片截图'>
+  红色、橙色、琥珀色和无颜色的警报卡片。
 </p>
 
 {% include dashboard/edit_dashboard.md %}
 
-## Card settings
+## 卡片设置
 
 {% configuration_basic %}
 Entity:
-  description: The entity to show. Only alarm control panel, binary sensor, cover, and lock entities are supported.
+  description: 要显示的实体。仅支持警报控制面板、二进制传感器、卷帘和锁实体。
 Alert:
-  description: The clear color while the entity isn't in an alert state, the alert color while it is (the state color by default), and whether the background pulses during an alert. Colors accept a [color token](/dashboards/tile/#available-colors) or a hex color code. With no color, the background isn't colored and the icon is gray. When reduced motion is turned on in your system settings, a pulsing background stays tinted instead.
+  description: 实体不处于警报状态时的平静颜色、处于警报状态时的警报颜色（默认为状态颜色），以及警报期间背景是否脉冲闪烁。颜色接受[颜色标记](/dashboards/tile/#available-colors)或十六进制颜色代码。未设置颜色时，背景不着色，图标为灰色。当系统设置中开启了减弱动态效果时，脉冲背景将保持色调不变。
 Content:
-  description: The name, icon, and layout, and whether to hide the state. These options work the same as on the [tile card](/dashboards/tile/).
+  description: 名称、图标和布局，以及是否隐藏状态。这些选项与[磁贴卡片](/dashboards/tile/)上的工作方式相同。
 Interactions:
-  description: The actions to perform when you select the card. See [card actions](/dashboards/actions/).
+  description: 选择卡片时要执行的动作。参见[卡片动作](/dashboards/actions/)。
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or prefer to use YAML in the code editor in the UI.
+当你使用 YAML 模式或更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -54,65 +54,65 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of an alarm control panel, binary sensor, cover, or lock.
+  description: 警报控制面板、二进制传感器、卷帘或锁的实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Overwrites the entity icon.
+  description: 覆盖实体图标。
   type: string
 clear_color:
   required: false
-  description: The color of the icon and background when the entity isn't in an alert state. Accepts `state`, a [color token](/dashboards/tile/#available-colors), or hex color code. Set to `none` for no color.
+  description: 实体不处于警报状态时图标和背景的颜色。接受 `state`、[颜色标记](/dashboards/tile/#available-colors)或十六进制颜色代码。设置为 `none` 表示无颜色。
   type: string
   default: none
 alert_color:
   required: false
-  description: The color of the icon and background while the entity is in an alert state. Accepts the same values as `clear_color`.
+  description: 实体处于警报状态时图标和背景的颜色。接受与 `clear_color` 相同的值。
   type: string
   default: state
 pulse:
   required: false
-  description: Animates the colored background while the entity is in an alert state.
+  description: 实体处于警报状态时为彩色背景添加动画效果。
   type: boolean
   default: false
 vertical:
   required: false
-  description: Displays the icon above the name and state.
+  description: 将图标显示在名称和状态上方。
   type: boolean
   default: false
 hide_state:
   required: false
-  description: Hide the entity state.
+  description: 隐藏实体状态。
   type: boolean
   default: false
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
+  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。默认情况下，将显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 长按卡片时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-A red alert for a leak, using the default color:
+使用默认颜色的漏水红色警报：
 
 ```yaml
 type: alert
 entity: binary_sensor.kitchen_leak
 ```
 
-A pulsing alert for the front door, which is green while the door is closed:
+前门的脉冲警报，门关闭时为绿色：
 
 ```yaml
 type: alert
@@ -122,7 +122,7 @@ alert_color: deep-orange
 pulse: true
 ```
 
-A pulsing alert, shown only while the front door is open:
+仅在前门打开时显示的脉冲警报：
 
 ```yaml
 type: alert
@@ -135,7 +135,7 @@ visibility:
     state: "on"
 ```
 
-A vertical alert for the alarm, with its own name:
+警报的垂直警报卡片，带有自定义名称：
 
 ```yaml
 type: alert

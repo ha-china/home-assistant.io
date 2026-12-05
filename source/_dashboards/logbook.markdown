@@ -1,44 +1,44 @@
 ---
 type: card
-title: "Activity card"
-sidebar_label: Activity
-description: "The activity card displays the activity of specific entities, devices, areas, and/or labels."
+title: "活动卡片"
+sidebar_label: 活动
+description: "活动卡片显示特定实体、设备、区域和/或标签的活动。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The activity card displays entries from the activity for specific entities, devices, areas, and/or labels.
+活动卡片显示特定实体、设备、区域和/或标签的活动条目。
 
 <p class='img'>
-  <img src='/images/dashboards/activity-card.png' alt='Screenshot of the activity card'>
-  Screenshot of the activity card.
+  <img src='/images/dashboards/activity-card.png' alt='活动卡片的截图'>
+  活动卡片的截图。
 </p>
 
 {% include dashboard/edit_dashboard.md %}
 
-## Card settings
+## 卡片设置
 
 {% configuration_basic %}
 Target:
-  description: The entities, devices, areas and labels whose activity entries will show in the card. See [target selector](/docs/blueprint/selectors/#target-selector) for more information.
+  description: 活动条目将显示在卡片中的实体、设备、区域和标签。有关更多信息，请参阅[目标选择器](/docs/blueprint/selectors/#target-selector)。
 Title:
-  description: The title that shows on the top of the card.
+  description: 显示在卡片顶部的标题。
 Hours to show:
-  description: The number of hours in the past that will be tracked in the card.
+  description: 卡片中将要追踪的过去小时数。
 Theme:
-  description: Name of any loaded theme to be used for this card. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 用于此卡片的任意已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
 State filter:
-  description: Limit the displayed logbook entries to only the specified states.
+  description: 将显示的日志条目限制为仅指定的状态。
 Name detail:
-  description: How much naming context each entry shows. Choose **Automatic** to let the card pick the right level based on its target, or set a fixed level with **None**, **Entity**, **Device ▸ Entity**, or **Area ▸ Device ▸ Entity**.
+  description: 每个条目显示多少命名上下文。选择 **自动** 让卡片根据其目标选择适当的级别，或使用 **无**、**实体**、**设备 ▸ 实体** 或 **区域 ▸ 设备 ▸ 实体** 设置固定级别。
 {% endconfiguration_basic %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI. Activity used to be called "logbook" in the past, and is still called logbook in YAML.
+当您使用 YAML 模式，或只是更喜欢在 UI 的代码编辑器中使用 YAML 时，以下 YAML 选项可用。活动过去曾被称为“logbook”，在 YAML 中仍称为 logbook。
 
 {% configuration %}
 type:
@@ -47,33 +47,33 @@ type:
   type: string
 target:
   required: true
-  description: The target to use for the card.
+  description: 用于卡片的目标。
   type: map
 title:
   required: false
-  description: Title of the card.
+  description: 卡片的标题。
   type: string
 hours_to_show:
   required: false
-  description: Number of hours in the past to track. Minimum is 1 hour. Big values can result in delayed rendering, especially if the selected entities have a lot of state changes.
+  description: 要追踪的过去小时数。最小值为 1 小时。数值过大会导致渲染延迟，尤其是当选定的实体有大量状态变化时。
   type: integer
   default: 24
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任意已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 state_filter:
   required: false
-  description: Limit the displayed logbook entries to only the selected states. For example a list of `['on']` will display entries when targeted entities turn on, but not when they turn off.
+  description: 将显示的日志条目限制为仅选定的状态。例如，列表 `['on']` 将在目标实体开启时显示条目，但在它们关闭时不显示。
   type: list
 name_detail:
   required: false
-  description: "How much naming context each entry shows. With `auto`, the card derives the level from its target: a single entity shows no name, entities on one device show the entity name, entities in one area show `device ▸ entity`, and a mix across areas shows `area ▸ device ▸ entity`. Set a fixed level with `none`, `entity`, `device`, or `area`."
+  description: "每个条目显示多少命名上下文。使用 `auto` 时，卡片从目标推导级别：单个实体不显示名称，同一设备上的实体显示实体名称，同一区域中的实体显示 `设备 ▸ 实体`，跨区域混合则显示 `区域 ▸ 设备 ▸ 实体`。使用 `none`、`entity`、`device` 或 `area` 设置固定级别。"
   type: string
   default: auto
 {% endconfiguration %}
 
-### Examples
+### 示例
 
 ```yaml
 type: logbook

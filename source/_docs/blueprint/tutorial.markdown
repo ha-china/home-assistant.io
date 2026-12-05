@@ -1,45 +1,45 @@
 ---
-title: "Creating an automation blueprint"
-description: "Tutorial on creating an automation blueprint."
+title: "创建自动化蓝图"
+description: "关于创建自动化蓝图的教程。"
 related:
   - docs: /docs/configuration/
-    title: "Editing the configuration file"
+    title: "编辑配置文件"
   - docs: /docs/configuration/yaml/
   - docs: /docs/automation/yaml/
-    title: "YAML used in automations"
+    title: "自动化中使用的 YAML"
   - docs: /docs/script/
-    title: Scripts
+    title: 脚本
   - docs: /docs/blueprint/selectors/
-    title: Blueprint selectors
+    title: 蓝图选择器
   - docs: /docs/blueprint/schema/
-    title: Blueprint schema
+    title: 蓝图模式
   - docs: /docs/blueprint/
-    title: About blueprints
+    title: 关于蓝图
   - docs: /docs/automation/using_blueprints/
-    title: Using automation blueprints
+    title: 使用自动化蓝图
 ---
 
 {% tip %}
-While the tutorial only shows how to create an automation blueprint, {% term scripts %} also support blueprints in the same way.
+虽然本教程只展示了如何创建自动化蓝图，但{% term scripts %}也以同样的方式支持蓝图。
 {% endtip %}
 
-## Creating an automation blueprint
+## 创建自动化蓝图
 
-In this tutorial, we're going to create an automation blueprint that controls a light based on a motion sensor. We will do this by taking an existing automation and converting it to a blueprint.
+在本教程中，我们将创建一个根据运动传感器来控制灯光的自动化蓝图。我们将通过获取一个现有的自动化并将其转换为蓝图来实现。
 
-### Prerequisites
+### 前提条件
 
-- This tutorial assumes knowledge in the following topics:
-  - [Editing the configuration file](/docs/configuration/)
-  - [YAML](/docs/configuration/yaml/), and specifically, [YAML used in automations](/docs/automation/yaml/)
-  - [Scripts](/docs/script/)
+- 本教程假设您已了解以下主题：
+  - [编辑配置文件](/docs/configuration/)
+  - [YAML](/docs/configuration/yaml/)，特别是[自动化中使用的 YAML](/docs/automation/yaml/)
+  - [脚本](/docs/script/)
 
-### Creating an automation
+### 创建自动化
 
-To create a blueprint, we first need to have a working automation.
-For this tutorial, we use a simple automation. The process for converting a complex automation is no different.
+要创建蓝图，我们首先需要有一个可正常工作的自动化。
+在本教程中，我们使用一个简单的自动化。转换复杂自动化的过程并无不同。
 
-The automation we're going to use in this tutorial controls a light based on a motion sensor:
+我们将在本教程中使用的自动化根据运动传感器来控制灯光：
 
 
 ```yaml
@@ -59,21 +59,21 @@ actions:
 ```
 
 
-The options that can be used with the `trigger` object are listed under [automation trigger variables](/docs/automation/trigger-data/#trigger-properties).
-In this example, a [State changed trigger](/docs/automation/trigger-data/#state-triggers) is used.
-`turn_on` and `turn_off` are [`homeassistant` actions](/integrations/homeassistant/#list-of-actions). They are not tied to a specific domain. You can use them on lights, switches, and other domains.
+可与 `trigger` 对象一起使用的选项列在[自动化触发器变量](/docs/automation/trigger-data/#trigger-properties)下。
+在本示例中，使用了[状态改变触发器](/docs/automation/trigger-data/#state-triggers)。
+`turn_on` 和 `turn_off` 是 [`homeassistant` 动作](/integrations/homeassistant/#list-of-actions)。它们不绑定到特定的域。您可以在灯光、开关和其他域上使用它们。
 
-### Creating the blueprint file
+### 创建蓝图文件
 
-Automation blueprints are YAML files (with the `.yaml` extension) and live in the `<config>/blueprints/automation/` folder. You can create as many subdirectories in this folder as you want.
+自动化蓝图是 YAML 文件（扩展名为 `.yaml`），存放在 `<config>/blueprints/automation/` 文件夹中。您可以在此文件夹中创建任意数量的子目录。
 
-To get started with our blueprint, we're going to copy the above automation YAML and save it in that directory with the name `motion_light_tutorial.yaml`.
+要开始制作我们的蓝图，我们将复制上面的自动化 YAML，并以 `motion_light_tutorial.yaml` 的名称保存到该目录中。
 
-#### Add basic blueprint metadata
+#### 添加基本蓝图元数据
 
-Home Assistant needs to know about the blueprint. This is achieved by adding a `blueprint:` section. It should contain the `domain` of the integration it is for (`automation`) and `name`, the name of your blueprint. Optionally, you can also include a `description` for your blueprint.
+Home Assistant 需要了解这个蓝图。这是通过添加一个 `blueprint:` 部分来实现的。它应包含该蓝图所属集成的 `domain`（`automation`）以及 `name`，即您的蓝图名称。您还可以选择为蓝图添加 `description`。
 
-Add this to the top of the file:
+将以下内容添加到文件顶部：
 
 ```yaml
 blueprint:
@@ -82,11 +82,11 @@ blueprint:
   domain: automation
 ```
 
-#### Define the configurable parts as inputs
+#### 将可配置部分定义为输入
 
-Now we have to decide what steps we want to make configurable. We want to make it as re-usable as possible, without losing its original intent of turning on a light-based on a motion sensor.
+现在我们必须决定要让哪些步骤可配置。我们希望它尽可能可复用，同时不失去其根据运动传感器打开灯光的原始意图。
 
-Configurable parts in blueprints are called [inputs](/docs/blueprint/schema/#blueprint-inputs). To make the motion sensor entity configurable, we're replacing the entity ID with a custom YAML tag `!input`. This YAML tag has to be combined with the name of the input:
+蓝图中的可配置部分称为[输入](/docs/blueprint/schema/#blueprint-inputs)。为了让运动传感器实体可配置，我们将实体 ID 替换为自定义 YAML 标签 `!input`。此 YAML 标签必须与输入的名称结合使用：
 
 ```yaml
 triggers:
@@ -94,9 +94,9 @@ triggers:
     entity_id: !input motion_sensor
 ```
 
-For the light, we can offer some more flexibility. We want to allow the user to be able to define any device or area as the target. The `target` property in the action can contain references to areas, devices, and/or entities, so that's what we will use.
+对于灯光，我们可以提供更多的灵活性。我们希望允许用户将任何设备或区域定义为目标。动作中的 `target` 属性可以包含对区域、设备和/或实体的引用，所以我们将使用它。
 
-Inputs are not limited to strings. They can contain complex objects too. So in this case, we're going to mark the whole `target` as input:
+输入不仅限于字符串。它们也可以包含复杂对象。因此在本例中，我们将整个 `target` 标记为输入：
 
 
 ```yaml
@@ -111,9 +111,9 @@ actions:
 ```
 
 
-#### Add the inputs to the metadata
+#### 将输入添加到元数据中
 
-All parts that are marked as inputs need to be added to the metadata. The minimum is that we add their names as used in the automation:
+所有标记为输入的部分都需要添加到元数据中。最基本的要求是将它们在自动化中使用的名称添加进去：
 
 ```yaml
 blueprint:
@@ -125,13 +125,13 @@ blueprint:
     target_light:
 ```
 
-For more information on blueprint inputs, refer to the documentation of the [blueprint schema](/docs/blueprint/schema/#input)
+有关蓝图输入的更多信息，请参阅[蓝图模式](/docs/blueprint/schema/#input)的文档。
 
-## Using your blueprint via `configuration.yaml`
+## 通过 `configuration.yaml` 使用您的蓝图
 
-With the bare minimum metadata added, your blueprint is ready to use.
+添加了最基本的元数据后，您的蓝图就可以使用了。
 
-Open your {% term "`configuration.yaml`" %} and add the following:
+打开您的 {% term "`configuration.yaml`" %} 并添加以下内容：
 
 ```yaml
 automation tutorial:
@@ -143,15 +143,15 @@ automation tutorial:
         entity_id: light.kitchen
 ```
 
-Reload automations and your new automation should pop up. Because we configured the exact values as the original automation, they should work exactly the same.
+重新加载自动化，您的新自动化应该就会出现。因为我们配置的值与原始自动化完全相同，所以它们的工作方式应该完全一样。
 
-## Improving the inputs
+## 改进输入
 
-Blueprints are easier to use if it's easy to see what each field is used for.
+如果能够轻松看出每个字段的用途，蓝图就会更易于使用。
 
-### Add a user friendly names to the inputs
+### 为输入添加用户友好的名称
 
-We can improve this experience by adding names and descriptions to our inputs:
+我们可以通过为输入添加名称和描述来改善这种体验：
 
 ```yaml
 blueprint:
@@ -167,15 +167,15 @@ blueprint:
       description: The lights to keep in sync.
 ```
 
-### Describe the inputs
+### 描述输入
 
-Our blueprint doesn't currently describe what the inputs should contain. Without this information, Home Assistant will offer the user an empty text box.
+我们的蓝图目前没有描述输入应包含的内容。没有这些信息，Home Assistant 将为用户提供一个空文本框。
 
-To instead allow Home Assistant to offer more assistance, we will use [selectors](/docs/blueprint/selectors/). Selectors describe a type and can be used to help the user pick a matching value.
+为了让 Home Assistant 能够提供更多帮助，我们将使用[选择器](/docs/blueprint/selectors/)。选择器描述一种类型，可用于帮助用户选择匹配的值。
 
-The selector for the motion sensor entity should describe that we want entities from the binary sensor domain that have the device class `motion`.
+运动传感器实体的选择器应描述我们想要来自二进制传感器域且设备类别为 `motion` 的实体。
 
-The selector for the target light should describe that we want to target light entities.
+目标灯光的选择器应描述我们想要以灯光实体为目标。
 
 ```yaml
 blueprint:
@@ -199,11 +199,11 @@ blueprint:
             - domain: light
 ```
 
-By limiting our blueprint to working with lights and motion sensors, we unlock a couple of benefits: the UI will be able to limit suggested values to lights and motion sensors instead of all devices. It will also allow the user to pick an area to control the lights in.
+通过将我们的蓝图限制为仅适用于灯光和运动传感器，我们获得了一些好处：用户界面将能够把建议值限制为灯光和运动传感器，而不是所有设备。它还允许用户选择一个区域来控制其中的灯光。
 
-## The final blueprint
+## 最终的蓝图
 
-After we have added all the steps, our blueprint will look like this:
+在添加所有步骤之后，我们的蓝图将如下所示：
 
 
 ```yaml
@@ -243,39 +243,39 @@ actions:
 ```
 
 
-## Using the blueprint via the UI
+## 通过用户界面使用蓝图
 
-1. To configure your blueprint via the UI, go to {% my blueprints title="**Settings** > **Automations & scenes** > **Blueprints**" %}.
-2. Find the **Motion Light Tutorial** blueprint and select **Create Automation**.
+1. 要通过用户界面配置您的蓝图，请前往 {% my blueprints title="**设置** > **自动化与场景** > **蓝图**" %}。
+2. 找到 **Motion Light Tutorial** 蓝图并选择 **创建自动化**。
 
 {% important %}
-Don't forget to reload automations after you make changes to your blueprint to have the UI and the automation integration pick up the latest blueprint changes.
+在对蓝图进行更改后，不要忘记重新加载自动化，以便用户界面和自动化集成获取最新的蓝图更改。
 {% endimportant %}
 
-![Screenshot of the blueprint UI](/images/blueprints/tutorial-ui.png)
+![蓝图用户界面的截图](/images/blueprints/tutorial-ui.png)
 
-## Video tutorial
+## 视频教程
 
-This video tutorial explains how to create a blueprint that toggles a light on motion when the lux value is below a certain threshold.
+本视频教程讲解了如何创建一个在光照值低于某个阈值时根据运动切换灯光的蓝图。
 
 <lite-youtube videoid="ZxxxZ9Vci3I" videotitle="Blueprints in Home Assistant - Tutorial" posterquality="maxresdefault"></lite-youtube>
 
-## Share the love
+## 分享这份成果
 
-The final step is to share this blueprint with others. For this tutorial we're going to share it on GitHub Gists.
+最后一步是与其他人分享这个蓝图。在本教程中，我们将在 GitHub Gists 上分享它。
 
-### Share informally
+### 非正式分享
 
-For this tutorial, we're going to share it on GitHub Gists. This is a good option if you don't want to publish your blueprint to a larger audience.
+在本教程中，我们将在 GitHub Gists 上分享它。如果您不想将蓝图发布给更多受众，这是一个不错的选择。
 
-1. Go to [GitHub Gists](https://gist.github.com/)
-   - **Gist description**: blueprint tutorial
-   - **Filename including extension**: `motion_light_tutorial.yaml`
-   - **Content** is the content of the blueprint file.
-2. Select **Create Gist**.
-3. To share your blueprint with other people, copy the URL of your new Gist. They can import it by going to {% my blueprint_import title="**Settings** > **Automations & scenes** > **Blueprints**" %} and select **Import blueprint**.
-4. Celebrate! Cheers to you. You created your first blueprint and helped someone in the community.
+1. 前往 [GitHub Gists](https://gist.github.com/)
+   - **Gist 描述**：blueprint tutorial
+   - **文件名（包括扩展名）**：`motion_light_tutorial.yaml`
+   - **内容**为蓝图文件的内容。
+2. 选择 **Create Gist**。
+3. 要与其他人分享您的蓝图，请复制您新 Gist 的 URL。他们可以前往 {% my blueprint_import title="**设置** > **自动化与场景** > **蓝图**" %} 并选择 **导入蓝图** 来导入它。
+4. 庆祝吧！为您喝彩。您创建了第一个蓝图，并帮助了社区中的某个人。
 
-### Share on the Blueprint Exchange
+### 在 Blueprint Exchange 上分享
 
-If you follow the [Rules and format for posting](/get-blueprints), you can share your blueprint on the Home Assistant Blueprint Exchange forum. This option is accessible to the general Home Assistant community but recommended only for your original blueprints. Please don't post this tutorial to the Blueprint Exchange, but instead, remember this as an option for releasing your real blueprints.
+如果您遵循[发布规则和格式](/get-blueprints)，您可以在 Home Assistant Blueprint Exchange 论坛上分享您的蓝图。此选项面向整个 Home Assistant 社区开放，但仅建议用于您的原创蓝图。请不要将本教程发布到 Blueprint Exchange，而是记住这是一个发布您真正蓝图的选项。

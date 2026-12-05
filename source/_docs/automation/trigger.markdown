@@ -1,56 +1,56 @@
 ---
-title: "Automation triggers"
-description: "Triggers start an automation when something specific happens, such as a door opening, a time of day, the sun setting, or a person arriving home."
+title: "自动化触发器"
+description: "触发器在发生特定事件时启动自动化，例如门被打开、到达某个时刻、太阳落山或有人到家。"
 related:
   - docs: /voice_control/custom_sentences/#to-add-a-custom-sentence-to-trigger-an-automation
-    title: Adding a custom sentence to trigger an automation
+    title: 添加自定义语句以触发自动化
   - docs: /docs/automation/targets/
-    title: Automation targets
+    title: 自动化目标
   - docs: /docs/automation/durations/
-    title: Durations in automations and scripts
+    title: 自动化和脚本中的时长
 ---
 
-A trigger is the part of an automation that makes the automation start when something specific happens, for example, when the sun sets, a door opens, or a button is pressed. You add triggers in the **When** section of the automation editor.
+触发器是自动化的一部分，它在发生特定事件时启动自动化，例如太阳落山、门被打开或按钮被按下。您可以在自动化编辑器的**当（When）**部分添加触发器。
 
-When a trigger reacts, the automation starts: Home Assistant checks the [conditions](/docs/automation/condition/), and if they are met, performs the [actions](/docs/automation/action/). Each run is recorded in a [trace](/docs/automation/testing/#traces), which shows which trigger started it.
+当触发器响应时，自动化开始运行：Home Assistant 检查[条件](/docs/automation/condition/)，如果条件满足，则执行[动作](/docs/automation/action/)。每次运行都会记录在[追踪（trace）](/docs/automation/testing/#traces)中，其中显示了是哪个触发器启动了它。
 
-## Triggers react at a specific moment
+## 触发器在特定时刻响应
 
-A trigger reacts at a specific moment, not while something is true. For example, a trigger for a door that opens reacts when the door goes from closed to open. It doesn't react again while the door stays open. If the door is already open when you save the automation, the trigger doesn't react until the door closes and opens again.
+触发器在特定时刻响应，而不是在某个状态持续为真时响应。例如，针对门被打开的触发器，是在门从关闭变为打开的那一刻响应。门保持打开期间，它不会再次响应。如果您保存自动化时门已经是打开的，触发器不会响应，直到门关闭并再次打开。
 
-If an automation should only do something while something is true, combine a trigger for the change with a condition for the situation. For examples, refer to [Triggers react to changes](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes). For which changes count, refer to [What counts as a change](/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change).
+如果自动化应该只在某个状态为真期间执行某些操作，请将针对状态变化的触发器与针对该情形的条件结合使用。有关示例，请参阅[触发器响应变化](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。关于哪些变化算作变化，请参阅[什么算作变化](/docs/automation/how-automations-react-to-changes/#what-counts-as-a-change)。
 
-## What can trigger an automation
+## 什么可以触发自动化
 
-Almost anything that happens in your home or in Home Assistant can be a trigger, for example:
+家中或 Home Assistant 中发生的几乎所有事情都可以作为触发器，例如：
 
-- A device or entity changes: a door opens, motion is detected, a temperature rises above a value.
-- Time passes: a specific time of day, a repeating interval, sunrise, or sunset.
-- Something happens: a button is pressed, a tag is scanned, Home Assistant starts, or a webhook is called.
-- You say something to Assist: a sentence that you define.
+- 设备或实体发生变化：门被打开、检测到移动、温度超过某个值。
+- 时间流逝：一天中的特定时刻、重复的时间间隔、日出或日落。
+- 发生了某件事：按钮被按下、标签被扫描、Home Assistant 启动，或 webhook 被调用。
+- 您对 Assist 说了什么：您定义的语句。
 
-For a list of all triggers, refer to [All triggers](/triggers/). The general triggers, which work with any entity or event, are described in [Types of triggers](#types-of-triggers).
+有关所有触发器的列表，请参阅[所有触发器](/triggers/)。适用于任何实体或事件的通用触发器在[触发器类型](#types-of-triggers)中介绍。
 
-## Choosing a trigger
+## 选择触发器
 
-After you select **Add trigger** in the automation editor, Home Assistant shows triggers that match the target or type that you selected. For many devices and measurements, the best choice is the trigger named after the thing you want to happen. For example, select **Door opened** for a door sensor, **Temperature crossed threshold** for a temperature reading, or **Power crossed threshold** for a power reading.
+在自动化编辑器中选择**添加触发器**后，Home Assistant 会显示与您选择的目标或类型匹配的触发器。对于许多设备和测量值，最佳选择是名称与您想要发生的事情一致的触发器。例如，对于门传感器选择**门被打开**，对于温度读数选择**温度越过阈值**，对于功率读数选择**功率越过阈值**。
 
-These specific triggers handle Home Assistant details for you. Measurement triggers, such as temperature and power triggers, compare compatible units automatically. For example, a temperature sensor can report in Fahrenheit while the trigger threshold is set in Celsius.
+这些特定触发器会为您处理 Home Assistant 的细节。测量类触发器（如温度和功率触发器）会自动比较兼容的单位。例如，温度传感器可以以华氏度报告，而触发器阈值以摄氏度设置。
 
-General triggers, such as **State changed** and **Numeric state crossed threshold**, are still available. Use them when you need to watch an exact state, use an attribute, work with a trigger that does not have a more specific option, or edit existing YAML.
+通用触发器（如**状态改变**和**数值状态越过阈值**）仍然可用。当您需要监视确切的状态、使用属性、使用没有更具体选项的触发器，或编辑现有 YAML 时，可以使用它们。
 
-## Using several triggers
+## 使用多个触发器
 
-An automation can have more than one trigger. Any of them can start the automation. If the automation is still running when a trigger reacts, its [mode](/docs/automation/modes/) decides what happens. To do different things depending on which trigger reacted, add a **Triggered by** condition and select the trigger. For the steps, refer to [Creating an automation with actions that depend on different triggers](#creating-an-automation-with-actions-that-depend-on-different-triggers).
+一个自动化可以有多个触发器。其中任何一个都可以启动自动化。如果触发器响应时自动化仍在运行，其[模式（mode）](/docs/automation/modes/)决定接下来发生什么。要根据响应的触发器执行不同的操作，请添加一个**由触发器触发（Triggered by）**条件并选择该触发器。具体步骤请参阅[创建动作依赖于不同触发器的自动化](#creating-an-automation-with-actions-that-depend-on-different-triggers)。
 
-One trigger can also watch several targets, for example, all lights in a room. Its **Trigger when** option decides whether it reacts each time one of the targets changes, only for the first one, or once all targets have made the change. For details, refer to [Automation targets](/docs/automation/targets/#triggers-each-first-and-all). To leave out some of the targets, for example, one motion sensor in a room, refer to [Excluding targets](/docs/automation/targets/#excluding-targets).
+一个触发器也可以监视多个目标，例如一个房间里的所有灯。其**触发时机（Trigger when）**选项决定它是每次其中一个目标变化时都响应、只在第一个变化时响应，还是在所有目标都发生变化后响应一次。详情请参阅[自动化目标](/docs/automation/targets/#triggers-each-first-and-all)。要排除某些目标，例如房间里的一个移动传感器，请参阅[排除目标](/docs/automation/targets/#excluding-targets)。
 
-To start an automation only when two things are both true, add a trigger for each change, and a condition for each of the two things. For an example, refer to [when two things must both be true](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true).
+要只在两件事都为真时才启动自动化，请为每个变化添加一个触发器，并为这两件事各添加一个条件。有关示例，请参阅[当两件事必须都为真时](/docs/automation/how-automations-react-to-changes/#when-two-things-must-both-be-true)。
 
 <a id="multiple-triggers"></a>
 <a id="multiple-entity-ids-for-the-same-trigger"></a>
 
-In YAML, list each trigger under `triggers`. Any of them can start the automation:
+在 YAML 中，在 `triggers` 下列出每个触发器。其中任何一个都可以启动自动化：
 
 ```yaml
 automation:
@@ -61,7 +61,7 @@ automation:
       event: sunset
 ```
 
-To watch several entities with one trigger, list them under `entity_id`. The trigger reacts when any of the entities changes:
+要用一个触发器监视多个实体，请在 `entity_id` 下列出它们。当其中任何一个实体发生变化时，触发器就会响应：
 
 ```yaml
 automation:
@@ -73,31 +73,31 @@ automation:
         - sensor.three
 ```
 
-## Elements of a trigger in YAML
+## YAML 中触发器的组成元素
 
-In YAML, a trigger can also have the following elements:
+在 YAML 中，触发器还可以包含以下元素：
 
-- Trigger ID
-- Trigger variables
+- 触发器 ID
+- 触发器变量
 
-### Trigger ID
+### 触发器 ID
 
-In the visual automation editor, select triggers directly when you add a **Triggered by** condition.
-Home Assistant creates and manages the trigger IDs needed for those selections.
+在可视化自动化编辑器中，添加**由触发器触发（Triggered by）**条件时可以直接选择触发器。
+Home Assistant 会为这些选择创建并管理所需的触发器 ID。
 
-To set a specific trigger ID, [edit the ID from the user interface](#editing-the-id-of-a-trigger-from-the-ui) or change the `id` in YAML.
-If the ID is omitted, Home Assistant uses the trigger's position in the trigger list.
-You can reference the `id` in [Triggered by](/conditions/trigger/) conditions and in actions.
-IDs do not have to be unique.
-To check for several triggers in one condition, select all of them in the **Triggered by** condition instead of giving them the same ID.
-If triggers share an ID, the editor shows a warning and offers to fix it.
-For details, refer to [Triggered by](/conditions/trigger/#good-to-know).
+要设置特定的触发器 ID，可以[从用户界面编辑该 ID](#editing-the-id-of-a-trigger-from-the-ui)，或在 YAML 中修改 `id`。
+如果省略 ID，Home Assistant 会使用触发器在触发器列表中的位置。
+您可以在[由触发器触发](/conditions/trigger/)条件和动作中引用该 `id`。
+ID 不必唯一。
+要在一个条件中检查多个触发器，请在**由触发器触发**条件中选择所有这些触发器，而不是给它们相同的 ID。
+如果触发器共享一个 ID，编辑器会显示警告并提供修复选项。
+详情请参阅[由触发器触发](/conditions/trigger/#good-to-know)。
 
-Trigger IDs allow you to set up an automation with many actions, each action depending on a different trigger.
-An action is connected to a trigger through the trigger ID and runs only if that trigger reacted.
-To learn how to create an automation using trigger IDs, see [Creating an automation with actions that depend on different triggers](#creating-an-automation-with-actions-that-depend-on-different-triggers).
+触发器 ID 允许您创建一个包含多个动作的自动化，每个动作依赖于不同的触发器。
+动作通过触发器 ID 与触发器关联，只有当该触发器响应时才会运行。
+要了解如何使用触发器 ID 创建自动化，请参阅[创建动作依赖于不同触发器的自动化](#creating-an-automation-with-actions-that-depend-on-different-triggers)。
 
-#### YAML example
+#### YAML 示例
 
 ```yaml
 automation:
@@ -115,13 +115,13 @@ automation:
       to: "home"
 ```
 
-### Trigger variables
+### 触发器变量
 
-There are two different types of variables available for triggers. Both work like [variables in scripts](/building-blocks/variables/).
+触发器有两种不同类型的变量可用。它们的工作方式都类似于[脚本中的变量](/building-blocks/variables/)。
 
-The first variant allows you to define variables that are set when the trigger reacts. The variables will be able to use templates and have access to [the `trigger` variable](/docs/automation/trigger-data/#trigger-properties).
+第一种变体允许您定义在触发器响应时设置的变量。这些变量可以使用模板，并且可以访问[the `trigger` 变量](/docs/automation/trigger-data/#trigger-properties)。
 
-The second variant is setting variables that are available when attaching a trigger when the trigger can contain templated values. These are defined using the `trigger_variables` key at an automation level. These variables can only contain [limited templates](/docs/templating/limited-templates/). The triggers will not re-apply if the value of the template changes. Trigger variables are a feature meant to support using blueprint inputs in triggers.
+第二种变体是设置在附加触发器时（当触发器可以包含模板值时）可用的变量。这些变量在自动化级别使用 `trigger_variables` 键定义。这些变量只能包含[受限模板](/docs/templating/limited-templates/)。如果模板的值发生变化，触发器不会重新应用。触发器变量是一项旨在支持在触发器中使用蓝图输入的功能。
 
 ```yaml
 automation:
@@ -136,62 +136,62 @@ automation:
         name: "{{ trigger.event.data.name }}"
 ```
 
-## Types of triggers
+## 触发器类型
 
-Each trigger has a type that depends on the target of the trigger, usually corresponding to the {% term domain %} of the target.
+每个触发器都有一个类型，取决于触发器的目标，通常对应于目标的 {% term domain %}。
 
-For an overview of every trigger across all integrations, see the [triggers reference](/triggers/).
+有关所有集成中每个触发器的概览，请参阅[触发器参考](/triggers/)。
 
 <a id="event-trigger"></a>
 
-### Manual event received trigger
+### 手动事件接收触发器
 
-For setup steps, YAML options, and examples for the **Manual event received** trigger, see [Manual event received trigger](/triggers/event/).
+有关**手动事件接收**触发器的设置步骤、YAML 选项和示例，请参阅[手动事件接收触发器](/triggers/event/)。
 
-### Geolocation trigger
+### 地理位置触发器
 
-For setup steps, YAML options, and examples for the geolocation trigger, see [Geolocation trigger](/triggers/geo_location/).
+有关地理位置触发器的设置步骤、YAML 选项和示例，请参阅[地理位置触发器](/triggers/geo_location/)。
 
-### Home Assistant trigger
+### Home Assistant 触发器
 
-For setup steps, YAML options, and examples for the Home Assistant trigger, see [Home Assistant trigger](/triggers/homeassistant/).
+有关 Home Assistant 触发器的设置步骤、YAML 选项和示例，请参阅 [Home Assistant 触发器](/triggers/homeassistant/)。
 
-### MQTT trigger
+### MQTT 触发器
 
-For setup steps, YAML options, and examples for the MQTT trigger, see [MQTT trigger](/triggers/mqtt/).
+有关 MQTT 触发器的设置步骤、YAML 选项和示例，请参阅 [MQTT 触发器](/triggers/mqtt/)。
 
 <a id="numeric-state-trigger"></a>
 
-### Numeric state crossed threshold trigger
+### 数值状态越过阈值触发器
 
-For setup steps, YAML options, and examples for the **Numeric state crossed threshold** trigger, see [Numeric state crossed threshold trigger](/triggers/numeric_state/).
+有关**数值状态越过阈值**触发器的设置步骤、YAML 选项和示例，请参阅[数值状态越过阈值触发器](/triggers/numeric_state/)。
 
-### Sentence trigger
+### 语句触发器
 
-For setup steps, YAML options, and examples for the **Sentence** trigger, see [Sentence trigger](/triggers/conversation/).
+有关**语句**触发器的设置步骤、YAML 选项和示例，请参阅[语句触发器](/triggers/conversation/)。
 
-#### Sentence wildcards
+#### 语句通配符
 
-For wildcard syntax and examples, see [Sentence wildcards](/triggers/conversation/#sentence-wildcards).
+有关通配符语法和示例，请参阅[语句通配符](/triggers/conversation/#sentence-wildcards)。
 
 <a id="state-trigger"></a>
 
-### State changed trigger
+### 状态改变触发器
 
-For setup steps, YAML options, and examples for the **State changed** trigger, see [State changed trigger](/triggers/state/).
+有关**状态改变**触发器的设置步骤、YAML 选项和示例，请参阅[状态改变触发器](/triggers/state/)。
 
-### Sun trigger
+### 太阳触发器
 
-#### Sunset and Sunrise trigger
+#### 日落和日出触发器
 
-Reacts when the sun is setting or rising—that is, when the sun elevation reaches 0°.
+在太阳落山或升起时响应，即太阳高度角达到 0° 时。
 
-In the automation editor, use the **Sunset** or **Sunrise** trigger. For setup steps and options, refer to [Sunset](/triggers/sun.sunset/) and [Sunrise](/triggers/sun.sunrise/). The following YAML uses the older `sun` trigger, which still works.
+在自动化编辑器中，使用**日落**或**日出**触发器。有关设置步骤和选项，请参阅[日落](/triggers/sun.sunset/)和[日出](/triggers/sun.sunrise/)。以下 YAML 使用的是较旧的 `sun` 触发器，它仍然有效。
 
-An optional time offset can be given to have it react a set time before or after the sun event (for example, 45 minutes before sunset). A negative value makes it react before sunrise or sunset, a positive value afterwards. The offset needs to be specified in number of seconds, or in a hh:mm:ss format.
+可以提供一个可选的时间偏移量，让它在太阳事件之前或之后的设定时间响应（例如，日落前 45 分钟）。负值使其在日出或日落之前响应，正值使其在之后响应。偏移量需要以秒数或 hh:mm:ss 格式指定。
 
 {% tip %}
-Since the duration of twilight is different throughout the year, use the [Dusk](/triggers/sun.dusk/), [Dawn](/triggers/sun.dawn/), or [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) trigger instead of sunset or sunrise with a time offset to start automations during dusk or dawn.
+由于暮光（twilight）的持续时间在一年中有所不同，如果要在暮色或黎明期间启动自动化，请使用[黄昏（Dusk）](/triggers/sun.dusk/)、[黎明（Dawn）](/triggers/sun.dawn/)或[太阳高度角越过阈值](/triggers/sun.elevation_crossed_threshold/)触发器，而不是带时间偏移的日落或日出触发器。
 {% endtip %}
 
 ```yaml
@@ -204,11 +204,11 @@ automation:
       offset: "-00:45:00"
 ```
 
-#### Sun elevation trigger
+#### 太阳高度角触发器
 
-Sometimes you may want more granular control over an automation than simply sunset or sunrise and specify an exact elevation of the sun. This can be used to layer automations to occur as the sun lowers on the horizon or even after it is below the horizon. This is also useful when the "sunset" event is not dark enough outside and you would like the automation to run later at a precise solar angle instead of the time offset such as turning on exterior lighting. For most automations intended to run during dusk or dawn, a number between 0° and -6° is suitable.
+有时您可能希望对自动化进行比简单的日落或日出更精细的控制，并指定太阳的精确高度角。这可用于将自动化分层，使其随着太阳在地平线上降低甚至低于地平线后依次发生。当“日落”事件发生时室外还不够暗，而您希望自动化在精确的太阳角度下（而不是时间偏移）稍后运行时，这也很有用，例如打开室外照明。对于大多数旨在在暮色或黎明期间运行的自动化，0° 到 -6° 之间的数值是合适的。
 
-In the automation editor, use the [Sun elevation crossed threshold](/triggers/sun.elevation_crossed_threshold/) trigger. In YAML, you can also use a **Numeric state crossed threshold** trigger on the elevation of `sun.sun`, as in this example, which uses -4°:
+在自动化编辑器中，使用[太阳高度角越过阈值](/triggers/sun.elevation_crossed_threshold/)触发器。在 YAML 中，您也可以对 `sun.sun` 的高度角使用**数值状态越过阈值**触发器，如下例所示，它使用 -4°：
 
 ```yaml
 automation:
@@ -225,44 +225,44 @@ automation:
           entity_id: switch.exterior_lighting
 ```
 
-If you want to get more precise, you can use this [solar calculator](https://gml.noaa.gov/grad/solcalc/), which will help you estimate what the solar elevation will be at any specific time. Then from this, you can select from the defined twilight numbers.
+如果您想更精确，可以使用这个[太阳计算器](https://gml.noaa.gov/grad/solcalc/)，它可以帮助您估算任何特定时间的太阳高度角。然后据此从定义的暮光数值中进行选择。
 
-Although the actual amount of light depends on weather, topography and land cover, they are defined as:
+尽管实际的光照量取决于天气、地形和地表覆盖，但它们的定义如下：
 
-- Civil twilight: 0° > Solar angle > -6°
+- 民用暮光（Civil twilight）：0° > 太阳角度 > -6°
 
-  This is what is meant by twilight for the average person: Under clear weather conditions, civil twilight approximates the limit at which solar illumination suffices for the human eye to clearly distinguish terrestrial objects. Enough illumination renders artificial sources unnecessary for most outdoor activities.
+  这就是普通人所说的暮光：在晴朗天气条件下，民用暮光大致是太阳光照足以让人眼清晰分辨地面物体的界限。这种光照程度使得大多数人户外活动无需人工光源。
 
-- Nautical twilight: -6° > Solar angle > -12°
-- Astronomical twilight: -12° > Solar angle > -18°
+- 航海暮光（Nautical twilight）：-6° > 太阳角度 > -12°
+- 天文暮光（Astronomical twilight）：-12° > 太阳角度 > -18°
 
-A very thorough explanation of this is available in the Wikipedia article about the [Twilight](https://en.wikipedia.org/wiki/Twilight).
+关于这一点的非常详尽的解释，请参阅 Wikipedia 上关于[Twilight](https://en.wikipedia.org/wiki/Twilight)的文章。
 
-### Tag trigger
+### 标签触发器
 
-For setup steps, YAML options, and examples for the **Tag** trigger, see [Tag trigger](/triggers/tag/).
+有关**标签**触发器的设置步骤、YAML 选项和示例，请参阅[标签触发器](/triggers/tag/)。
 
-### Template trigger
+### 模板触发器
 
-For setup steps, YAML options, and examples for the **Template** trigger, see [Template trigger](/triggers/template/).
+有关**模板**触发器的设置步骤、YAML 选项和示例，请参阅[模板触发器](/triggers/template/)。
 
-### Time pattern trigger
+### 时间模式触发器
 
-For setup steps, YAML options, and examples for the **Time pattern** trigger, see [Time pattern trigger](/triggers/time_pattern/).
+有关**时间模式**触发器的设置步骤、YAML 选项和示例，请参阅[时间模式触发器](/triggers/time_pattern/)。
 
-### Time trigger
+### 时间触发器
 
-For setup steps, YAML options, and examples for the time trigger, see [Time trigger](/triggers/time/).
+有关时间触发器的设置步骤、YAML 选项和示例，请参阅[时间触发器](/triggers/time/)。
 
-### Webhook trigger
+### Webhook 触发器
 
-For setup steps, YAML options, and examples for the **Webhook** trigger, see [Webhook trigger](/triggers/webhook/).
+有关 **Webhook** 触发器的设置步骤、YAML 选项和示例，请参阅 [Webhook 触发器](/triggers/webhook/)。
 
-### Zone trigger
+### 地理位置区域触发器
 
-Zone trigger reacts when an entity is entering or leaving the zone. The entity can be either a [person](/integrations/person/) or a [device tracker](/integrations/device_tracker/).
+当实体进入或离开地理位置区域（zone）时，地理位置区域触发器会响应。实体可以是[person](/integrations/person/)或[device tracker](/integrations/device_tracker/)。
 
-In the automation editor, use the **Zone entered** or **Zone left** trigger. For setup steps and options, refer to [Zone entered](/triggers/zone.entered/) and [Zone left](/triggers/zone.left/). The following YAML uses the older `zone` trigger, which still works.
+在自动化编辑器中，使用**进入地理位置区域**或**离开地理位置区域**触发器。有关设置步骤和选项，请参阅[进入地理位置区域](/triggers/zone.entered/)和[离开地理位置区域](/triggers/zone.left/)。以下 YAML 使用的是较旧的 `zone` 触发器，它仍然有效。
 
 ```yaml
 automation:
@@ -274,13 +274,13 @@ automation:
       event: enter # or "leave"
 ```
 
-## Unavailable and unknown state behavior in triggers
+## 触发器中不可用和未知状态的行为
 
-Most triggers that have an entity as the target do not react when an entity transitions _from_ an `unavailable` or `unknown` state. For example, if a light goes offline and comes back on, the `light.turned_on` trigger does not react to that recovery. The **State changed** trigger does react to that change, for example, from `unavailable` to `on`.
+大多数以实体为目标的触发器，在实体从 `unavailable` 或 `unknown` 状态转换时不会响应。例如，如果一个灯离线后又恢复，`light.turned_on` 触发器不会对该恢复做出响应。**状态改变**触发器会对该变化做出响应，例如从 `unavailable` 变为 `on`。
 
-## Disabling a trigger
+## 禁用触发器
 
-You can disable a trigger without removing it. In the automation editor, on the trigger, select **Menu** {% icon "mdi:dots-vertical" %} > **Disable**. In YAML, add `enabled: false` to the trigger. For example:
+您可以在不删除触发器的情况下禁用它。在自动化编辑器中，在触发器上选择**菜单** {% icon "mdi:dots-vertical" %} > **禁用**。在 YAML 中，向触发器添加 `enabled: false`。例如：
 
 ```yaml
 # Example automation with a disabled trigger
@@ -296,7 +296,7 @@ automation:
       at: "15:32:00"
 ```
 
-Triggers can also be disabled based on [limited templates](/docs/templating/limited-templates/) or blueprint inputs. Home Assistant evaluates these when it sets up the triggers: when it loads the automation, when you reload automations, and when you turn the automation on. They don't update in between.
+触发器也可以基于[受限模板](/docs/templating/limited-templates/)或蓝图输入来禁用。Home Assistant 在设置触发器时会评估这些：加载自动化时、重新加载自动化时，以及打开自动化时。在此期间它们不会更新。
 
 ```yaml
 blueprint:
@@ -324,13 +324,13 @@ triggers:
     enabled: "{{ _sunset_threshold < 50 }}"
 ```
 
-## Merging lists of triggers
+## 合并触发器列表
 
 {% note %}
-This feature requires Home Assistant version 2024.10 or later. If using this in a blueprint, set the `min_version` for the blueprint to at least this version. See the [blueprint schema documentation](/docs/blueprint/schema/#min_version) for more details.
+此功能需要 Home Assistant 2024.10 或更高版本。如果在蓝图中使用此功能，请将蓝图的 `min_version` 设置为至少此版本。详情请参阅[蓝图模式文档](/docs/blueprint/schema/#min_version)。
 {% endnote %}
 
-In some cases, like when using blueprints with trigger selectors, you may need to insert a second list of triggers into the main trigger list. You can do this by adding a dictionary in the main trigger list with only the `triggers` key, and the value for that key contains a second list of triggers. These will then be flattened into a single list of triggers. For example:
+在某些情况下，例如使用带有触发器选择器的蓝图时，您可能需要将第二个触发器列表插入到主触发器列表中。您可以通过在主触发器列表中添加一个仅包含 `triggers` 键的字典来实现，该键的值包含第二个触发器列表。这些随后会被展平为单个触发器列表。例如：
 
 ```yaml
 blueprint:
@@ -347,31 +347,31 @@ triggers:
   - triggers: !input usertrigger
 ```
 
-This blueprint automation can then be triggered either by the fixed manual_event trigger, or additionally by any triggers selected in the trigger selector. This is also applicable for `wait_for_trigger` action.
+然后，这个蓝图自动化既可以由固定的 manual_event 触发器触发，也可以额外由触发器选择器中选择的任何触发器触发。这也适用于 `wait_for_trigger` 动作。
 
-## Editing the ID of a trigger from the UI
+## 从用户界面编辑触发器的 ID
 
-Trigger IDs are created automatically, so you don't need to set one yourself. Set your own ID if you want to refer to the trigger by a name you choose, for example, in [Triggered by](/conditions/trigger/) conditions, in templates as `trigger.id`, and in YAML as `id`.
+触发器 ID 是自动创建的，因此您无需自己设置。如果您希望通过自己选择的名称来引用触发器，例如在[由触发器触发](/conditions/trigger/)条件中、在模板中作为 `trigger.id`、在 YAML 中作为 `id`，则可以设置自己的 ID。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}, and open the automation.
-2. In the **When** section, on the right side of the trigger, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Edit ID**.
-   - Result: The **Edit trigger ID** dialog opens.
-3. In **Trigger ID**, enter the new ID. For example, `sun_has_set`.
-4. Select **Submit** to save the new ID.
-5. Select **Save** to save the automation.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}，并打开该自动化。
+2. 在**当（When）**部分，在触发器右侧选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**编辑 ID**。
+   - 结果：**编辑触发器 ID** 对话框打开。
+3. 在**触发器 ID** 中，输入新的 ID。例如，`sun_has_set`。
+4. 选择**提交**以保存新 ID。
+5. 选择**保存**以保存自动化。
 
-## Creating an automation with actions that depend on different triggers
+## 创建动作依赖于不同触发器的自动化
 
-Instead of creating many automations for different groups of related triggers and actions, you can build a single one in the visual editor of the UI by following the steps below.
+您无需为不同组的相关触发器和动作创建多个自动化，而是可以按照以下步骤在 UI 的可视化编辑器中构建单个自动化。
 
-1. Go to **Settings** > **Automations & scenes**.
-2. In the lower right corner, select **Create automation** > **Create new automation**.
-3. In the **When** section, select **Add trigger**.
-4. Search for the trigger using the search box, for example, and then select it.
-5. In the **Then do** section, select **Add action**, and then select **Blocks** > **Choose**.
-6. Expand the option section, select **Add condition** and, from the **By type** list, select **Triggered by**.
-7. In the condition window on the right, select the trigger that you added in step 4. Home Assistant creates an ID for the trigger if needed.
-8. In the same option, select **Add action**, and choose the action that runs when the related trigger starts the automation.
-9. In the action window on the right, select the target or group of targets, and enter any other requested data.
-10. To add another trigger and related option, repeat steps 3 to 9.
-11. Select **Save**.
+1. 前往**设置** > **自动化与场景**。
+2. 在右下角，选择**创建自动化** > **创建新自动化**。
+3. 在**当（When）**部分，选择**添加触发器**。
+4. 使用搜索框搜索触发器，然后选择它。
+5. 在**然后执行（Then do）**部分，选择**添加动作**，然后选择**块（Blocks）** > **选择（Choose）**。
+6. 展开选项部分，选择**添加条件**，并从**按类型**列表中选择**由触发器触发**。
+7. 在右侧的条件窗口中，选择您在步骤 4 中添加的触发器。如有需要，Home Assistant 会为该触发器创建一个 ID。
+8. 在同一选项中，选择**添加动作**，并选择当相关触发器启动自动化时要运行的动作。
+9. 在右侧的动作窗口中，选择目标或目标组，并输入所需的任何其他数据。
+10. 要添加另一个触发器和相关选项，请重复步骤 3 到 9。
+11. 选择**保存**。

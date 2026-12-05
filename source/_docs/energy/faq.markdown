@@ -1,130 +1,130 @@
 ---
-title: "Frequently Asked Questions about home energy management"
-description: "Home energy management is a vast topic and not everything might be clear. This page tries to clarify a couple of things."
+title: "家庭能源管理常见问题"
+description: "家庭能源管理是一个庞大的主题，并非所有内容都一目了然。本页面尝试澄清一些问题。"
 ---
 
-## Energy vs power
+## 能量与功率
 
-People often confuse [power](https://en.wikipedia.org/wiki/Electric_power) with [energy](https://en.wikipedia.org/wiki/Energy); they are different physical quantities. Power is the rate at which energy is transferred or converted (how fast), while energy is the amount that has been transferred or converted (how much).
+人们经常将[功率](https://en.wikipedia.org/wiki/Electric_power)与[能量](https://en.wikipedia.org/wiki/Energy)混淆；它们是不同的物理量。功率是能量传递或转换的速率（有多快），而能量是已经传递或转换的量（有多少）。
 
-Power is measured in watts (W) and energy is commonly measured in kilowatt-hours (kWh). Think of this as analogous to speed and distance: power is like the speed at which you are travelling, and energy is like the distance driven.
+功率以瓦特（W）为单位测量，能量通常以千瓦时（kWh）为单位测量。可以将其类比为速度和距离：功率就像你行进的速度，能量就像行驶的距离。
 
-Mathematically, energy is the integral of power over time. When working with sampled power values, the energy over an interval is the time integral of power (or a numerical approximation computed from the samples).
+从数学上讲，能量是功率对时间的积分。在处理采样的功率值时，某个区间内的能量是功率的时间积分（或根据采样值计算的数值近似值）。
 
-This distinction is important because you need to use the correct entities in the Energy dashboard.
+这一区别很重要，因为你需要在能源仪表盘中使用正确的实体。
 
-## Creating an energy sensor out of a power sensor
+## 从功率传感器创建能量传感器
 
-Since Home Assistant works with discrete samples of power rather than continuous power functions, you can't obtain an exact energy value by integrating from a single, sparsely sampled stream. Instead, you must approximate the integral from the available samples.
+由于 Home Assistant 处理的是功率的离散采样值，而不是连续的功率函数，因此无法通过从单一、稀疏采样的数据流进行积分来获得精确的能量值。相反，你必须根据可用的采样值来近似计算积分。
 
-If you can sample power values frequently enough (for example, every few seconds), you can reliably estimate transferred energy using numerical approximations such as [Riemann sums](https://en.wikipedia.org/wiki/Riemann_sum).
+如果你能够足够频繁地采样功率值（例如每隔几秒），就可以使用诸如[黎曼和](https://en.wikipedia.org/wiki/Riemann_sum)之类的数值近似方法可靠地估算传递的能量。
 
-## Using a power sensor or a flow rate sensor
+## 使用功率传感器或流量传感器
 
-The **Energy** dashboard tracks energy in kWh, and gas and water as volumes. If a device only reports power in watts, or a flow rate, Home Assistant can calculate the totals for you.
+**能源**仪表盘以 kWh 跟踪能量，以体积跟踪燃气和水。如果设备只报告以瓦特为单位的功率或流量，Home Assistant 可以为你计算总量。
 
-1. Go to {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}.
-2. Add an individual device, solar panels, home consumption, gas, or water, and select the power sensor or flow rate sensor.
-3. Select **Save**.
-   - Result: A dialog suggests a sensor that can be created from the sensor you selected.
-   - If a sensor that calculates the total from the same sensor already exists, the dialog lists that one instead, so you don't get a duplicate.
-4. Select **Create**, or **Use sensor** if the dialog only lists existing sensors.
-   - Result: The sensor is created or reused, and added to the **Energy** dashboard.
+1. 前往 {% my config_energy title="**Settings** > **Dashboards** > **Energy**" %}。
+2. 添加单个设备、太阳能电池板、家庭用电、燃气或水，并选择功率传感器或流量传感器。
+3. 选择 **Save**。
+   - 结果：对话框会建议一个可以从你选择的传感器创建的传感器。
+   - 如果已经存在一个从同一传感器计算总量的传感器，对话框会列出该传感器，以避免重复。
+4. 选择 **Create**，如果对话框只列出现有传感器，则选择 **Use sensor**。
+   - 结果：传感器被创建或复用，并添加到**能源**仪表盘中。
 
-New sensors start counting when you create them, so earlier values are not included. The sensor that Home Assistant creates is an [Integration (Riemann sum integral)](/integrations/integration/) helper. You can find it under {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+新传感器从创建时开始计数，因此不包含更早的值。Home Assistant 创建的传感器是一个[积分（黎曼和积分）](/integrations/integration/)辅助元素。你可以在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 下找到它。
 
-## Split consumption by tariffs
+## 按费率拆分用电量
 
-If you are using a third-party device (for example, not reading directly from your utility meter or from the utility provider's cloud service) you need Home Assistant to split your energy measurements into two or more tariffs in accordance with your utility provider contract.
+如果你使用的是第三方设备（例如，不是直接从公用事业电表或公用事业提供商的云服务读取数据），你需要 Home Assistant 根据你的公用事业提供商合同，将你的能量测量值拆分为两个或多个费率。
 
-To accomplish this, you can use the [utility_meter integration](/integrations/utility_meter/). With this integration you define as many tariffs as required by your utility provider.
+为此，你可以使用 [utility_meter 集成](/integrations/utility_meter/)。通过此集成，你可以定义公用事业提供商所需的任意数量的费率。
 
-## Setting up a dedicated solar export connection in the Energy dashboard
+## 在能源仪表盘中设置专用的太阳能输出连接
 
-If you have a solar installation with a dedicated grid connection that is used only for exporting production—separate from the main household consumption grid connection—you can configure the energy dashboard as follows:
+如果你的太阳能装置具有专用的并网连接，仅用于输出发电量——与家庭主要用电的并网连接分开——你可以按如下方式配置能源仪表盘：
 
-1. If not configured yet, add your main household grid connection as a **Grid** source with **Energy imported from grid**, **Energy exported to grid**, and **Power measurement** configured as normal. Do not add any sensor for the separate solar production to this connection.
-2. Add your inverter production energy and power sensors as a **Solar panels** source, as usual.
-3. Add the dedicated solar grid connection as a **Grid** source.
-    - Configure **Energy exported to grid** and leave **Energy imported from grid** empty, as this connection never imports.
-    - Set the **Power measurement** sensor for this connection to a sensor that reads the export power.
-    - Set the **Type of power measurement** setting to **Inverted** so that the value is negative when exporting to the grid. Most inverters report export power as a positive value.
-    - On the **Export compensation** setting, select one of the desired cost tracking options. Leave **Cost tracking** set to **Do not track costs**.
+1. 如果尚未配置，请将你的家庭主要并网连接添加为 **Grid** 来源，并照常配置 **Energy imported from grid**、**Energy exported to grid** 和 **Power measurement**。不要为该连接添加任何用于单独太阳能发电的传感器。
+2. 像往常一样，将你的逆变器发电能量和功率传感器添加为 **Solar panels** 来源。
+3. 将专用的太阳能并网连接添加为 **Grid** 来源。
+    - 配置 **Energy exported to grid**，并将 **Energy imported from grid** 留空，因为此连接从不输入电能。
+    - 将此连接的 **Power measurement** 传感器设置为读取输出功率的传感器。
+    - 将 **Type of power measurement** 设置为 **Inverted**，以便在向电网输出电能时数值为负。大多数逆变器将输出功率报告为正值。
+    - 在 **Export compensation** 设置中，选择所需的一种成本跟踪选项。将 **Cost tracking** 设置为 **Do not track costs**。
 
-With this setup, the dashboard correctly attributes solar production exported via the dedicated connection as **Solar → Grid**.
+通过此设置，仪表盘会将通过专用连接输出的太阳能发电量正确地归类为 **Solar → Grid**。
 
-## Why is my Energy dashboard showing inflated totals?
+## 为什么我的能源仪表盘显示的总数偏高？
 
-If you add up several sensors that reset on a schedule, for example with a template sensor or a **Group** helper that sums two `utility_meter` sensors, and use that combined sensor as an Energy dashboard source, your totals can become inflated. The individual sensors are unlikely to reset to zero at the exact same moment, so in the brief gap where one has reset and the other hasn't, the combined sensor reports a false, temporary value. Home Assistant records that value in long-term statistics, where it's easy to miss and requires manual correction.
+如果你将多个按计划重置的传感器相加，例如使用模板传感器或对两个 `utility_meter` 传感器求和的 **Group** 辅助元素，并将该组合传感器用作能源仪表盘的来源，你的总数可能会偏高。各个传感器不太可能在完全相同的时刻重置为零，因此在一个已重置而另一个尚未重置的短暂间隙中，组合传感器会报告一个虚假的临时值。Home Assistant 会将该值记录在长期统计中，很容易被忽略，并且需要手动修正。
 
-To avoid this, add each cumulative sensor to the Energy dashboard as its own separate source, instead of combining them into one summed sensor first.
+为避免这种情况，请将每个累计传感器作为其单独的来源添加到能源仪表盘中，而不是先将它们组合成一个求和传感器。
 
-If inflated data has already been recorded, you can review and adjust it from {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %}.
+如果已经记录了偏高的数据，你可以从 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} 中查看并调整它。
 
-## Why does grid charging of my battery look like solar charging?
+## 为什么我的电池的电网充电看起来像太阳能充电？
 
-If your battery only measures the total energy going in and out, the Energy dashboard doesn't know where that energy came from. It estimates the battery flows from the totals of your grid, solar panels, and battery.
+如果你的电池只测量输入和输出的总能量，能源仪表盘无法知道这些能量来自哪里。它会根据你的电网、太阳能电池板和电池的总量来估算电池的流动。
 
-The dashboard makes this estimate for each period of time. When you view a day, each period is an hour. When you view a week or a month, each period is a day. When you view a year, each period is a month. When your solar panels produce energy in the same period that your battery charges, the dashboard counts as much of the charging as it can as solar charging.
+仪表盘会为每个时间段进行此估算。当你查看一天时，每个时间段为一小时。当你查看一周或一个月时，每个时间段为一天。当你查看一年时，每个时间段为一个月。当你的太阳能电池板在电池充电的同一时间段内发电时，仪表盘会尽可能多地将充电计为太阳能充电。
 
-For example, your battery charges from the grid at night, when electricity is cheap. During the day, your solar panels power your home. In a week view, each period is a whole day, so the night and the day fall into the same period. The dashboard can then show some or all of the grid charging as solar charging.
+例如，你的电池在夜间电价便宜时从电网充电。白天，你的太阳能电池板为你的家庭供电。在周视图中，每个时间段是一整天，因此夜晚和白天落在同一时间段内。这样，仪表盘可能会将部分或全部电网充电显示为太阳能充电。
 
-To see the real flows, use sensors that measure each direction separately, if your battery provides them. The dashboard then shows the measured flows instead of estimates. To set this up, see [sensors for each direction](/docs/energy/battery/#sensors-for-each-direction).
+要查看真实的流动情况，如果你的电池提供相应传感器，请使用分别测量每个方向的传感器。这样仪表盘将显示测量的流动情况而不是估算值。要进行此设置，请参阅[每个方向的传感器](/docs/energy/battery/#sensors-for-each-direction)。
 
-## The Energy dashboard is not visible
+## 能源仪表盘不可见
 
-If you do not see the Energy dashboard in the sidebar, make sure you have not removed [`default_config:`](/integrations/default_config/) from your {% term "`configuration.yaml`" %}. If you have, you will need to enable the integrations and UI elements required for the dashboard to appear.
+如果你在侧边栏中看不到能源仪表盘，请确保你没有从 {% term "`configuration.yaml`" %} 中移除 [`default_config:`](/integrations/default_config/)。如果已移除，你需要启用仪表盘显示所需的集成和 UI 元素。
 
-## Troubleshooting
+## 故障排除
 
 {% details "Sensor is missing from the Energy dashboard" %}
 
-### Symptom: The sensor doesn't appear in the selection list
+### 症状：传感器未出现在选择列表中
 
-You are trying to add a sensor to the Energy dashboard, but it doesn't appear in the selection list.
+你正在尝试将传感器添加到能源仪表盘，但它没有出现在选择列表中。
 
-#### Description
+#### 描述
 
-The Energy dashboard only lists sensors that it can use for the field you're filling in. A sensor doesn't appear if it has the wrong attributes, if it isn't a `sensor` entity, or if it has statistics errors.
+能源仪表盘只列出可用于你所填写字段的传感器。如果传感器具有错误的属性、不是 `sensor` 实体，或者存在统计错误，则不会显示。
 
-#### Resolution
+#### 解决方法
 
-To find out why the sensor is not showing, check the following points:
+要找出传感器未显示的原因，请检查以下几点：
 
-- The sensor must have the appropriate attributes. Check your entity attributes in {% my tools_states title="**Settings** > **Tools** > **States**" %}. The required attributes depend on what the sensor measures:
-  - **Energy**: `device_class: energy` with `state_class: total` or `state_class: total_increasing`.
-  - **Power**: `device_class: power` with `state_class: measurement`.
-  - **Battery state of charge**: `device_class: battery`, `state_class: measurement`, and `unit_of_measurement: "%"`.
-  - **Gas**: `device_class: gas` with `state_class: total` or `state_class: total_increasing`.
-  - **Water**: `device_class: water` with `state_class: total` or `state_class: total_increasing`.
-  - The sensor must use a supported `unit_of_measurement`. See the help text for the Energy dashboard field for the accepted units. Units containing an exponent must match superscript characters exactly.
+- 传感器必须具有适当的属性。在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中检查你的实体属性。所需的属性取决于传感器测量的内容：
+  - **能量**：`device_class: energy` 以及 `state_class: total` 或 `state_class: total_increasing`。
+  - **功率**：`device_class: power` 以及 `state_class: measurement`。
+  - **电池电量状态**：`device_class: battery`、`state_class: measurement` 以及 `unit_of_measurement: "%"`。
+  - **燃气**：`device_class: gas` 以及 `state_class: total` 或 `state_class: total_increasing`。
+  - **水**：`device_class: water` 以及 `state_class: total` 或 `state_class: total_increasing`。
+  - 传感器必须使用受支持的 `unit_of_measurement`。请参阅能源仪表盘字段的帮助文本以了解可接受的单位。包含指数的单位必须与上标字符完全匹配。
 
-  If an attribute is missing or not correct, refer to [The sensor is missing an attribute that the Energy dashboard needs](#symptom-the-sensor-is-missing-an-attribute-that-the-energy-dashboard-needs).
-- The entity must be a `sensor`. If you are trying to add something from another domain (for example an `input_number`), then you must first [create a template sensor](/integrations/template/#creating-a-template-helper-from-the-user-interface) from it.
-- The entity must not have any statistics errors. Go to {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} to check your specific entity. If your unit has a listed issue here, address that first.
+  如果缺少属性或属性不正确，请参阅[传感器缺少能源仪表盘所需的属性](#symptom-the-sensor-is-missing-an-attribute-that-the-energy-dashboard-needs)。
+- 实体必须是 `sensor`。如果你尝试添加来自其他域的内容（例如 `input_number`），则必须先从中[创建模板传感器](/integrations/template/#creating-a-template-helper-from-the-user-interface)。
+- 实体不得有任何统计错误。前往 {% my tools_statistics title="**Settings** > **Tools** > **Statistics**" %} 检查你的特定实体。如果你的单位在此处列有问题，请先解决该问题。
 
 {% enddetails %}
 
 {% details "Sensor is missing the device class or state class" %}
 
-### Symptom: The sensor is missing an attribute that the Energy dashboard needs
+### 症状：传感器缺少能源仪表盘所需的属性
 
-In {% my tools_states title="**Settings** > **Tools** > **States**" %}, the device class, state class, or unit of measurement of your sensor is missing or not correct. You can't change it in the entity settings.
+在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中，你的传感器的设备类、状态类或测量单位缺失或不正确。你无法在实体设置中更改它。
 
-#### Description
+#### 描述
 
-The integration that provides the sensor sets these attributes. You can't change the device class or state class of a sensor in the entity settings.
+提供传感器的集成会设置这些属性。你无法在实体设置中更改传感器的设备类或状态类。
 
-#### Resolution
+#### 解决方法
 
-Create a template sensor helper that copies the value of your sensor and has the correct attributes:
+创建一个模板传感器辅助元素，复制你的传感器的值并具有正确的属性：
 
-1. Create a template sensor helper. For the steps, refer to [Creating a template helper from the user interface](/integrations/template/#creating-a-template-helper-from-the-user-interface).
-2. In **State**, enter a template that reads your sensor, for example `{{ states('sensor.garden_water_meter') | float(none) }}`.
-   - The [`float(none)`](/template-functions/float/) filter keeps the template sensor working while your sensor has no value, for example while Home Assistant starts.
-3. Select the **Unit of measurement**, **Device class**, and **State class** that the Energy dashboard needs.
-4. Add the new template sensor to the Energy dashboard.
+1. 创建一个模板传感器辅助元素。有关步骤，请参阅[从用户界面创建模板辅助元素](/integrations/template/#creating-a-template-helper-from-the-user-interface)。
+2. 在 **State** 中，输入一个读取你的传感器的模板，例如 `{{ states('sensor.garden_water_meter') | float(none) }}`。
+   - [`float(none)`](/template-functions/float/) 过滤器可在你的传感器没有值时（例如 Home Assistant 启动期间）保持模板传感器正常工作。
+3. 选择能源仪表盘所需的 **Unit of measurement**、**Device class** 和 **State class**。
+4. 将新的模板传感器添加到能源仪表盘中。
 
-Also open an issue against the integration that provides your sensor, so that it can set the correct attributes.
+同时，请向提供你的传感器的集成提交一个 issue，以便它能够设置正确的属性。
 
 {% enddetails %}

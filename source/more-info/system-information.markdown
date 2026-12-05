@@ -1,79 +1,79 @@
 ---
-title: "System information"
-description: "View detailed information about your Home Assistant installation."
+title: "系统信息"
+description: "查看 Home Assistant 安装的详细信息。"
 ---
 
-The **System information** dialog provides detailed technical information about your Home Assistant instance, including system architecture, operating system and version, installation type, Python version, frontend version, and more.
+**系统信息**对话框提供有关 Home Assistant 实例的详细技术信息，包括系统架构、操作系统及版本、安装类型、Python 版本、前端版本等。
 
-## Viewing system information
+## 查看系统信息
 
-1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-2. From the three dots {% icon "mdi:dots-vertical" %} menu (top right), select **System information**.
+1. 前往 {% my repairs title="**Settings** > **System** > **Repairs**" %}。
+2. 在右上角的三点 {% icon "mdi:dots-vertical" %} 菜单中，选择**系统信息**。
 
 <img class="no-shadow" src='/images/more-info/system_information.png' alt="Screenshot showing the System information dialog">
 
-### What information is available
+### 提供哪些信息
 
-The **System information** dialog provides system details, including:
+**系统信息**对话框提供系统详细信息，包括：
 
-- Home Assistant Core: Version, installation type, and Python version, architecture, operating system (kernel) version, and timezone
-- Home Assistant Supervisor: Version and disk usage (if applicable)
-- Home Assistant Operating System: Version and board type (if applicable)
-- Home Assistant Link: Connection status and certificate information (if configured)
-- Recorder: Database engine and estimated database size
-- Network: Network configuration details
-- Resources: Number of [Dashboards](/dashboards/dashboards/) and [Views](/dashboards/views/)
+- Home Assistant Core：版本、安装类型、Python 版本、架构、操作系统（内核）版本和时区
+- Home Assistant Supervisor：版本和磁盘使用情况（如适用）
+- Home Assistant Operating System：版本和主板类型（如适用）
+- Home Assistant Link：连接状态和证书信息（如已配置）
+- Recorder：数据库引擎和预计数据库大小
+- 网络：网络配置详情
+- 资源：[仪表盘](/dashboards/dashboards/)和[视图](/dashboards/views/)的数量
 
-This information is useful for:
+这些信息可用于：
 
-- Troubleshooting issues with your installation
-- Checking system resources before [creating backups](/common-tasks/general/backups/)
-- Verifying your installation meets [requirements for specific integrations](/integrations/)
-- Sharing technical details when [reporting issues on GitHub](#reporting-issues-on-github)
+- 排查安装中的问题
+- 在[创建备份](/common-tasks/general/backups/)之前检查系统资源
+- 验证您的安装是否满足[特定集成的要求](/integrations/)
+- 在[GitHub 上报告问题](#reporting-issues-on-github)时分享技术细节
 
-### Reporting issues on GitHub
+### 在 GitHub 上报告问题
 
-When reporting issues on GitHub, you're often asked to provide system information.
+在 GitHub 上报告问题时，通常会被要求提供系统信息。
 
-Follow these steps to copy your system information:
+按照以下步骤复制您的系统信息：
 
-1. In the bottom-right corner of the **System information** dialog, select the copy button.
-2. This formats the data and places it on your clipboard.
-3. Paste it into your GitHub issue.
+1. 在**系统信息**对话框的右下角，选择复制按钮。
+2. 这会格式化数据并将其放入剪贴板。
+3. 将其粘贴到您的 GitHub issue 中。
 
 <img class="no-shadow" src='/images/more-info/system_information_github.png' alt="Screenshot showing copy button in System information dialog">
 
-## Following the startup of Home Assistant
+## 跟踪 Home Assistant 的启动过程
 
-While Home Assistant starts, it shows the message **Home Assistant is starting** at the bottom of the screen. Until startup is finished, some features may not be available yet, for example, entities of integrations that are still being set up.
+Home Assistant 启动时，会在屏幕底部显示**Home Assistant is starting**消息。在启动完成之前，某些功能可能尚不可用，例如仍在设置中的集成（integration）的实体（entity）。
 
-If you are an administrator, you can see what Home Assistant is doing during startup, and which integrations are slow or failed to set up.
+如果您是管理员，可以查看 Home Assistant 在启动期间正在执行的操作，以及哪些集成设置缓慢或失败。
 
-1. In the **Home Assistant is starting** message, select the {% icon "mdi:information-outline" %} **Startup details** button.
-   - Result: The **Startup details** dialog opens. It updates while Home Assistant starts.
-2. At the top of the dialog, check the progress:
-   - The current phase: **Preparing startup**, **Setting up integrations**, **Finishing integration setup**, or **Running final startup tasks**.
-   - How many integrations are set up, for example, **42 of 57 integrations set up**, and for how many seconds Home Assistant has been starting.
-   - While integrations are being set up, the progress bar shows how far along this is. In the other phases, the bar keeps moving without showing a percentage.
-3. Under **Setting up now**, check which integrations are being set up at this moment, and for how many seconds each.
-   - Integrations are set up at the same time, not one after the other. An integration that stays in this list for a long time is often waiting for a device or service that doesn't respond.
-4. Under **Failed to set up**, check which integrations could not be set up. They are marked with {% icon "mdi:alert-circle" %}.
+1. 在**Home Assistant is starting**消息中，选择 {% icon "mdi:information-outline" %} **启动详情**按钮。
+   - 结果：**启动详情**对话框打开。它会在 Home Assistant 启动时实时更新。
+2. 在对话框顶部，查看进度：
+   - 当前阶段：**准备启动**、**正在设置集成**、**完成集成设置**或**运行最终启动任务**。
+   - 已设置多少个集成，例如**已设置 57 个集成中的 42 个**，以及 Home Assistant 已启动多少秒。
+   - 在集成设置过程中，进度条显示当前进度。在其他阶段，进度条会持续移动但不显示百分比。
+3. 在**正在设置**下方，查看当前正在设置哪些集成，以及每个集成已进行多少秒。
+   - 集成是同时设置的，而不是一个接一个。长时间停留在此列表中的集成，通常是在等待某个无响应的设备或服务。
+4. 在**设置失败**下方，查看哪些集成无法设置。它们会标记有 {% icon "mdi:alert-circle" %}。
 
-When startup is finished, the message changes to **Home Assistant has started!**. If integrations failed to set up, it says how many need attention instead. To open the details again, select **Details** in this message. If the dialog is still open when startup finishes, it shows the result right away.
+启动完成后，消息会变为**Home Assistant has started!**。如果有集成设置失败，则会显示有多少个需要关注。要再次打开详情，请在此消息中选择**详情**。如果启动完成时对话框仍然打开，它会立即显示结果。
 
-After startup, the **Startup details** dialog shows:
+启动后，**启动详情**对话框会显示：
 
-- How many seconds Home Assistant took to start, and how many integrations need attention, if any.
-- The integrations that failed to set up, under **Failed to set up**. To fix them, select **Open integrations**. This opens {% my integrations title="**Settings** > **Devices & services**" %}, where you can check the integrations that need attention.
-- The 10 slowest integrations and how many seconds each took to set up, under **Slowest integrations**.
+- Home Assistant 启动用了多少秒，以及有多少个集成需要关注（如有）。
+- 设置失败的集成，显示在**设置失败**下方。要修复它们，请选择**打开集成**。这会打开 {% my integrations title="**Settings** > **Devices & services**" %}，您可以在其中查看需要关注的集成。
+- 最慢的 10 个集成及每个集成设置所用的秒数，显示在**最慢的集成**下方。
 
-The **Home Assistant has started!** message disappears after a few seconds. To see the setup time of all integrations later, use [integration startup times](#viewing-integration-startup-times).
+**Home Assistant has started!**消息会在几秒钟后消失。之后要查看所有集成的设置时间，请使用[集成启动时间](#viewing-integration-startup-times)。
 
-## Viewing integration startup times
+## 查看集成启动时间
 
-If Home Assistant is taking a long time to start, you can identify which integrations are causing delays and potentially have connectivity issues.
+如果 Home Assistant 启动时间过长，您可以找出是哪些集成导致了延迟，以及哪些可能存在连接问题。
 
-To view integration startup times, follow these steps:
+要查看集成启动时间，请按照以下步骤操作：
 
-1. Go to {% my repairs title="**Settings** > **System** > **Repairs**" %}.
-2. From the three dots {% icon "mdi:dots-vertical" %} menu, select **Integration startup times**.
+1. 前往 {% my repairs title="**Settings** > **System** > **Repairs**" %}。
+2. 在三点 {% icon "mdi:dots-vertical" %} 菜单中，选择**集成启动时间**。

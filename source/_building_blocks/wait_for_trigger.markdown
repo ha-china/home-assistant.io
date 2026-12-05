@@ -1,41 +1,41 @@
 ---
-title: "Wait for a trigger"
+title: "等待触发器"
 building_block: wait_for_trigger
 category: waiting
-description: "Pause an automation or script until a trigger reacts, with an optional timeout."
+description: "暂停自动化或脚本，直到某个触发器作出反应，可选设置超时。"
 related_building_blocks:
   - wait_template
   - delay
 ---
 
-The **Wait for a trigger** building block pauses the automation or script until one of its triggers reacts to a change. Use it when the next steps should only run after something happens, for example, a door closing.
+**等待触发器**构建块会暂停自动化或脚本，直到其某个触发器对变化作出反应。当后续步骤只应在某事发生后（例如门关闭）才运行时，请使用它。
 
-## Using this building block from the user interface
+## 通过用户界面使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Wait for a trigger**.
-4. Select **Add trigger**, and add the trigger to wait for.
-   - You can use the same [triggers](/docs/automation/trigger/) as in the **When** section of an automation.
-   - You can add more than one trigger. The wait ends when any of them reacts.
-5. Optional: In **Timeout**, enter how long to wait at most.
-6. Optional: To stop the automation or script when the timeout ends, turn off **Continue on timeout**.
-7. Select **Save**.
+1. 转到 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请转到 **脚本** 选项卡并选择该脚本。
+2. 在自动化的 **然后执行** 部分或脚本的 **序列** 部分中，选择 **添加动作**。
+3. 选择 **构建块**，然后选择 **等待触发器**。
+4. 选择 **添加触发器**，并添加要等待的触发器。
+   - 你可以使用与自动化 **当** 部分相同的[触发器](/docs/automation/trigger/)。
+   - 你可以添加多个触发器。当其中任意一个作出反应时，等待即结束。
+5. 可选：在 **超时** 中，输入最长等待时间。
+6. 可选：要在超时结束时停止自动化或脚本，请关闭 **超时后继续**。
+7. 选择 **保存**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Timeout:
-  description: The longest time to wait. If you leave it empty, the automation or script waits until one of the triggers reacts.
+  description: 最长等待时间。如果留空，自动化或脚本将一直等到其中一个触发器作出反应。
   required: false
 Continue on timeout:
-  description: If turned on, the next steps run when the timeout ends, even though no trigger reacted. If turned off, the automation or script stops. Turned on by default.
+  description: 如果开启，超时结束时即使没有触发器作出反应，后续步骤也会运行。如果关闭，自动化或脚本将停止。默认开启。
   required: false
 {% endoptions_ui %}
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `wait_for_trigger` with a list of triggers. This example waits for a custom event, or for a light to turn on and stay on for 10 seconds:
+在 YAML 中，使用 `wait_for_trigger` 并提供一个触发器列表。此示例等待自定义事件，或等待某个灯打开并保持 10 秒：
 
 {% example %}
 action: |
@@ -50,7 +50,7 @@ action: |
       for: 10
 {% endexample %}
 
-To stop the script if the event doesn't happen in time, add a `timeout` and set `continue_on_timeout` to `false`:
+如果事件没有及时发生时要停止脚本，请添加 `timeout` 并将 `continue_on_timeout` 设置为 `false`：
 
 {% example %}
 action: |
@@ -64,7 +64,7 @@ action: |
   continue_on_timeout: false
 {% endexample %}
 
-You can give each trigger an `id`, like in the `triggers` of an automation. To check which trigger ended the wait, use `wait.trigger.id` in a template:
+你可以像在自动化的 `triggers` 中那样，为每个触发器指定一个 `id`。要检查是哪个触发器结束了等待，请在模板中使用 `wait.trigger.id`：
 
 {% example %}
 action: |
@@ -76,63 +76,63 @@ action: |
         entity_id: light.living_room_table
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 wait_for_trigger:
-  description: The triggers to wait for. Uses the same format as the `triggers` of an automation.
+  description: 要等待的触发器。使用与自动化的 `triggers` 相同的格式。
   required: true
   type: list
 timeout:
-  description: The longest time to wait. Uses the same formats as [Wait for time to pass (delay)](/building-blocks/delay/), including templates.
+  description: 最长等待时间。使用与[等待时间过去（delay）](/building-blocks/delay/)相同的格式，包括模板。
   required: false
   type: [string, integer, float, map, template]
 continue_on_timeout:
-  description: If `true`, the next steps run when the timeout ends. If `false`, the automation or script stops.
+  description: 如果为 `true`，超时结束时后续步骤会运行。如果为 `false`，自动化或脚本将停止。
   required: false
   type: boolean
   default: true
 {% endoptions_yaml %}
 
-### Wait variable
+### 等待变量
 
-After the wait ends, because a trigger reacted or because the timeout ended, the `wait` variable shows the result:
+等待结束后（无论是触发器作出反应还是超时结束），`wait` 变量会显示结果：
 
-- `wait.completed`: `true` if a trigger reacted, `false` if the timeout ended first.
-- `wait.remaining`: The time left of the timeout, in seconds, or `none` if no timeout is set.
-- `wait.trigger`: Information about the trigger that reacted, in the same format as the [trigger data](/docs/automation/trigger-data/#trigger-properties) of an automation. `none` if the timeout ended first.
+- `wait.completed`：如果触发器作出了反应，则为 `true`；如果先发生超时，则为 `false`。
+- `wait.remaining`：超时剩余时间，以秒为单位；如果未设置超时，则为 `none`。
+- `wait.trigger`：作出反应的触发器的信息，格式与自动化的[触发器数据](/docs/automation/trigger-data/#trigger-properties)相同。如果先发生超时，则为 `none`。
 
-## Good to know
+## 须知
 
-- The wait only reacts to a change that happens after the wait starts. If the state is already there, the automation or script keeps waiting. To continue right away in that case, use [**Wait for a template**](/building-blocks/wait_template/). For more about this difference, refer to [Triggers react to changes](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes).
-- **Continue on timeout** is turned on by default. To check whether a trigger reacted, use `wait.completed`.
-- A restart of Home Assistant stops automations and scripts that are waiting. They don't continue after the restart.
-- The triggers can use the [trigger variables](/docs/automation/trigger/#trigger-variables), [variables](/building-blocks/variables/), and [script variables](/integrations/script/#variables) that are defined before the wait.
-- The **Triggered by** condition only lists the triggers of the automation itself, not the triggers of the wait. To check which trigger ended the wait, use `wait.trigger.id`, as shown in [Using this building block in YAML](#using-this-building-block-in-yaml).
+- 等待只对等待开始后发生的变化作出反应。如果该状态已经存在，自动化或脚本会继续等待。若要在这种情况下立即继续，请使用[**等待模板**](/building-blocks/wait_template/)。有关此差异的更多信息，请参阅[触发器对变化作出反应](/docs/automation/how-automations-react-to-changes/#triggers-react-to-changes)。
+- **超时后继续** 默认开启。要检查触发器是否作出了反应，请使用 `wait.completed`。
+- Home Assistant 重启会停止正在等待的自动化和脚本。它们不会在重启后继续。
+- 触发器可以使用等待之前定义的[触发器变量](/docs/automation/trigger/#trigger-variables)、[变量](/building-blocks/variables/)和[脚本变量](/integrations/script/#variables)。
+- **由以下触发** 条件只列出自动化本身的触发器，不列出等待中的触发器。要检查是哪个触发器结束了等待，请使用 `wait.trigger.id`，如[在 YAML 中使用此构建块](#using-this-building-block-in-yaml)所示。
 
-## Examples
+## 示例
 
-### Automation: Turn off the heating when a window stays open
+### 自动化：窗户持续打开时关闭供暖
 
-When the window opens, this automation waits up to 5 minutes for it to close again. If the window is still open after 5 minutes, it turns off the heating.
+当窗户打开时，此自动化最多等待 5 分钟，等待窗户再次关闭。如果 5 分钟后窗户仍然打开，则关闭供暖。
 
-- **Trigger**: State changed
-  - **Entity**: Living room window (`binary_sensor.living_room_window`)
-  - **To**: Open
-- **Action**: Wait for a trigger
-  - **Timeout**: `5` minutes
-  - **Trigger**: State changed
-    - **Entity**: Living room window (`binary_sensor.living_room_window`)
-    - **To**: Closed
-- **Action**: If-then
-  - **If**:
-    - **Condition**: Template
-      - **Value template**: `{{ not wait.completed }}` (met if the wait ended because of the timeout)
-  - **Then**:
-    - **Action**: Turn off thermostat
-      - **Target**: Living room thermostat (`climate.living_room`)
+- **触发器**：状态变化
+  - **实体**：客厅窗户（`binary_sensor.living_room_window`）
+  - **变为**：打开
+- **动作**：等待触发器
+  - **超时**：`5` 分钟
+  - **触发器**：状态变化
+    - **实体**：客厅窗户（`binary_sensor.living_room_window`）
+    - **变为**：关闭
+- **动作**：如果-那么
+  - **如果**：
+    - **条件**：模板
+      - **值模板**：`{{ not wait.completed }}`（如果等待因超时而结束，则满足）
+  - **那么**：
+    - **动作**：关闭温控器
+      - **目标**：客厅温控器（`climate.living_room`）
 
-{% details "YAML example" %}
+{% details "YAML 示例" %}
 
 {% example %}
 automation: |
@@ -158,11 +158,11 @@ automation: |
 
 {% enddetails %}
 
-### Script: Wait a total of 10 seconds
+### 脚本：总共等待 10 秒
 
-This script uses two waits, with one timeout of 10 seconds for both. The second wait uses `wait.remaining`, the time that is left after the first wait.
+此脚本使用两次等待，并为两者设置一个 10 秒的超时。第二次等待使用 `wait.remaining`，即第一次等待后剩余的时间。
 
-{% details "YAML example" %}
+{% details "YAML 示例" %}
 
 {% example %}
 script: |

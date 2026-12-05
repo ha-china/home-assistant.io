@@ -1,30 +1,30 @@
 ---
-title: "YAML syntax"
-description: "How YAML works in Home Assistant: indentation, lists, and the small set of rules you need to know if you ever need to edit configuration.yaml by hand."
+title: "YAML 语法"
+description: "YAML 在 Home Assistant 中如何工作：缩进、列表，以及当您需要手动编辑 configuration.yaml 时需要了解的少量规则。"
 related:
   - docs: /docs/configuration/
-    title: configuration.yaml file
+    title: configuration.yaml 文件
   - docs: /docs/configuration/secrets/
-    title: Storing private data in separate file
+    title: 将私密数据存储在单独的文件中
   - docs: /docs/automation/yaml/
     title: Automation.yaml
   - docs: /docs/configuration/troubleshooting/
-    title: Troubleshooting the configuration files
+    title: 配置文件故障排除
   - docs: /docs/configuration/#validating-the-configuration
-    title: Validating the configuration
+    title: 验证配置
   - url: https://contributors.home-assistant.io/writing/reference/yaml/
-    title: YAML Style Guide for Home Assistant developers
+    title: 面向 Home Assistant 开发者的 YAML 风格指南
 ---
 
-Most things in Home Assistant can be set up directly from the user interface, and you never need to touch a YAML file. A small number of features and a few integrations still require entries in [`configuration.yaml`](/docs/configuration/), and this page explains the bit of YAML syntax you need for those cases.
+Home Assistant 中的大多数功能都可以直接在用户界面中设置，您无需接触任何 YAML 文件。少数功能和一些集成（integration）仍然需要在 [`configuration.yaml`](/docs/configuration/) 中添加条目，本页将介绍这些情况下您需要了解的一点 YAML 语法。
 
-## YAML style guide
+## YAML 风格指南
 
-This page gives a high-level introduction to the YAML syntax used in Home Assistant. For a more detailed description and more examples, refer to the [YAML style guide for Home Assistant developers](https://contributors.home-assistant.io/writing/reference/yaml/).
+本页对 Home Assistant 中使用的 YAML 语法进行了简要介绍。如需更详细的说明和更多示例，请参阅[面向 Home Assistant 开发者的 YAML 风格指南](https://contributors.home-assistant.io/writing/reference/yaml/)。
 
-## A first example
+## 第一个示例
 
-The following YAML example entry assumes that you would like to set up the [notify integration](/integrations/notify) with the [pushbullet platform](/integrations/pushbullet).
+以下 YAML 示例条目假设您想使用 [pushbullet 平台](/integrations/pushbullet)来设置 [notify 集成](/integrations/notify)。
 
 ```yaml
 notify:
@@ -33,25 +33,25 @@ notify:
   name: pushbullet
 ```
 
-- An **integration** provides the core logic for some functionality (like `notify` provides sending notifications).
-- A **platform** makes the connection to a specific software or hardware platform (like `pushbullet` works with the service from pushbullet.com).
+- **集成（integration）**为某些功能提供核心逻辑（例如 `notify` 提供发送通知的功能）。
+- **平台（platform）**负责连接到特定的软件或硬件平台（例如 `pushbullet` 与 pushbullet.com 的服务配合工作）。
 
-The basics of YAML syntax are block collections and mappings containing key-value pairs. Each item in a collection starts with a `-` while mappings have the format `key: value`. This is somewhat similar to a Hash table or more specifically a dictionary in Python. These can be nested as well. **Beware that if you specify duplicate keys, the last value for a key is used**.
+YAML 语法的基础是块集合（block collection）和包含键值对的映射（mapping）。集合中的每一项以 `-` 开头，而映射的格式为 `key: value`。这有点类似于哈希表，或者更具体地说，类似于 Python 中的字典（dictionary）。它们也可以嵌套。**请注意，如果您指定了重复的键，将使用该键的最后一个值**。
 
-## Indentation in YAML
+## YAML 中的缩进
 
-In YAML, indentation is important for specifying relationships. Indented lines are nested inside lines that are one level higher. In the above example, `platform: pushbullet` is a property of (nested inside) the `notify` integration.
+在 YAML 中，缩进对于表示层级关系非常重要。缩进的行嵌套在比它高一级的行之内。在上面的示例中，`platform: pushbullet` 是 `notify` 集成的一个属性（嵌套在其中）。
 
-Getting the right indentation can be tricky if you're not using an editor with a fixed-width font. Tabs are not allowed to be used for indentation. The convention is to use 2 spaces for each level of indentation.
+如果您使用的编辑器不是等宽字体，要获得正确的缩进可能会有些棘手。不允许使用制表符（Tab）进行缩进。惯例是每一级缩进使用 2 个空格。
 
-## Comments
+## 注释
 
-Strings of text following a `#` are comments. They are ignored by the system. Comments explain in plain language what a particular code block is supposed to do. For future-you or someone else looking at the file.
+`#` 之后的文本字符串是注释。系统会忽略它们。注释用通俗的语言解释某个代码块的作用，以便未来的您或其他查看该文件的人理解。
 
-### Example with comment and nesting
+### 带注释和嵌套的示例
 
-The next example shows an [input_select](/integrations/input_select) integration that uses a block collection for the values of options.
-The other properties (like `name:`) are specified using mappings. Note that the second line just has `threat:` with no value on the same line. Here, `threat` is the name of the input_select. The values for it are everything nested below it.
+下一个示例展示了一个 [input_select](/integrations/input_select) 集成，它使用块集合来表示 options 的值。
+其他属性（如 `name:`）则使用映射来指定。请注意，第二行只有 `threat:`，同一行上没有值。这里 `threat` 是该 input_select 的名称，它的值是嵌套在其下方的所有内容。
 
 ```yaml
 input_select:
@@ -66,9 +66,9 @@ input_select:
     initial: 0
 ```
 
-### Example of nested mapping
+### 嵌套映射的示例
 
-The following example shows nesting a collection of mappings in a mapping. In Home Assistant, this would create two sensors that each use the MQTT platform but have different values for their `state_topic` (one of the properties used for MQTT sensors).
+以下示例展示了在映射中嵌套一个映射集合。在 Home Assistant 中，这会创建两个传感器，它们都使用 MQTT 平台，但各自的 `state_topic`（MQTT 传感器使用的属性之一）具有不同的值。
 
 ```yaml
 sensor:
@@ -78,68 +78,68 @@ sensor:
     state_topic: "sensor2/topic"
 ```
 
-## Including values
+## 引入值
 
-### Environment variables
+### 环境变量
 
-On {% term "Home Assistant Core" %}  installations, you can include values from your system's environment variables with `!env_var`.
-Note that this will only work for {% term "Home Assistant Core" %}  installations, in a scenario where it is possible to specify these.
-Regular Home Assistant users are recommended to use `!include` statements instead.
+在 {% term "Home Assistant Core" %} 安装中，您可以使用 `!env_var` 引入系统环境变量中的值。
+请注意，这只适用于 {% term "Home Assistant Core" %} 安装，且仅在可以指定这些变量的场景下有效。
+建议普通 Home Assistant 用户改用 `!include` 语句。
 
 ```yaml
 example:
   password: !env_var PASSWORD
 ```
 
-#### Default value
+#### 默认值
 
-If an environment variable is not set, you can fall back to a default value.
+如果未设置某个环境变量，您可以回退到一个默认值。
 
 ```yaml
 example:
   password: !env_var PASSWORD default_password
 ```
 
-### Including entire files
+### 引入整个文件
 
-To improve readability, you can source out certain domains from your main configuration file with the `!include`-syntax.
+为了提高可读性，您可以使用 `!include` 语法将某些域从主配置文件中分离出来。
 
 ```yaml
 light: !include lights.yaml
 ```
 
-More information about this feature can also be found at [splitting configuration](/docs/configuration/splitting_configuration/).
+有关此功能的更多信息，请参阅[拆分配置](/docs/configuration/splitting_configuration/)。
 
-## Common issues
+## 常见问题
 
 ### found character '\t'
 
-If you see the following message:
+如果您看到以下消息：
 
 ```txt
 found character '\t' that cannot start any token
 ```
 
-This means that you've mistakenly entered a tab character, instead of spaces.
+这表示您误输入了制表符（Tab），而不是空格。
 
-### Upper and lower case
+### 大小写
 
-Home Assistant is case-sensitive. State values can use any case, so `'on'` is not the same as `'On'` or `'ON'`. Entity IDs, on the other hand, are always lowercase, so a reference like `binary_sensor.Front_Door` will not match the actual entity `binary_sensor.front_door`.
+Home Assistant 区分大小写。状态值可以使用任意大小写，因此 `'on'` 与 `'On'` 或 `'ON'` 并不相同。而实体 ID 始终为小写，因此像 `binary_sensor.Front_Door` 这样的引用将无法匹配实际的实体 `binary_sensor.front_door`。
 
-If you're unsure what case a state uses, check how Home Assistant reports it in {% my tools_states title="**Settings** > **Tools** > **States**" %}.
+如果您不确定某个状态使用的大小写，请在 {% my tools_states title="**Settings** > **Tools** > **States**" %} 中查看 Home Assistant 报告的方式。
 
-### Booleans
+### 布尔值
 
-YAML treats `Y`, `true`, `Yes`, `ON` all as `true` and `n`, `FALSE`, `No`, `off` as `false`. This means that if you want to set the state of an entity to `on` you *must* quote it as `'on'` otherwise it will be translated as setting the state to true. The same applies to `off`.
+YAML 将 `Y`、`true`、`Yes`、`ON` 都视为 `true`，将 `n`、`FALSE`、`No`、`off` 视为 `false`。这意味着，如果您想将某个实体的状态设置为 `on`，则*必须*将其加引号写为 `'on'`，否则它会被解释为将状态设置为 true。`off` 也同样如此。
 
-Not quoting the value may generate an error such as:
+不加引号可能会产生如下错误：
 
 ```txt
 not a valid value for dictionary value @ data
 ```
 
-## Validating YAML syntax
+## 验证 YAML 语法
 
-With all these indents and rules, it is easy to make a mistake. The best way to check if your YAML syntax is correct (validate) depends on the editor you use. We can't list them all here.
+面对这么多缩进和规则，很容易出错。检查 YAML 语法是否正确（验证）的最佳方式取决于您使用的编辑器，我们无法在此一一列举。
 
-- If you edit the files directly in Home Assistant, refer to the section: [Validating the configuration](/docs/configuration/#validating-the-configuration)
+- 如果您直接在 Home Assistant 中编辑文件，请参阅以下章节：[验证配置](/docs/configuration/#validating-the-configuration)

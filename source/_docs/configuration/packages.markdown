@@ -1,11 +1,11 @@
 ---
-title: "Configuration packages"
-description: "Configuration packages let you bundle related YAML configuration from multiple integrations into a single file, so you can keep large setups organized."
+title: "配置包"
+description: "配置包让您可以将来自多个集成的相关 YAML 配置打包到一个文件中，从而让大型配置保持井然有序。"
 ---
 
-Packages in Home Assistant provide a way to bundle configurations from multiple integrations. You can use packages to include multiple integrations, or parts of integrations, using any of the `!include` directives introduced in [splitting the configuration](/docs/configuration/splitting_configuration/).
+Home Assistant 中的配置包（packages）提供了一种将来自多个集成的配置打包在一起的方式。您可以使用配置包来包含多个集成或集成的部分内容，方式是使用[拆分配置](/docs/configuration/splitting_configuration/)中介绍的任意 `!include` 指令。
 
-Packages are configured under the core `homeassistant/packages` in the configuration and take the format of a package name (no spaces, all lowercase) followed by a dictionary with the package configuration. For example, package `pack_1` would be created as:
+配置包在配置文件的核心 `homeassistant/packages` 下进行配置，其格式为包名（不含空格，全部小写），后跟一个包含该包配置的字典。例如，包 `pack_1` 的创建方式如下：
 
 ```yaml
 homeassistant:
@@ -15,11 +15,11 @@ homeassistant:
       ...package configuration here...
 ```
 
-The package configuration can include: `switch`, `light`, `automation`, `groups`, or most other Home Assistant integrations including hardware platforms.
+包配置可以包含：`switch`、`light`、`automation`、`groups`，或大多数其他 Home Assistant 集成，包括硬件平台。
 
-It can be specified inline or in a separate {% term YAML %} file using `!include`.
+它可以内联指定，也可以使用 `!include` 放在单独的 {% term YAML %} 文件中。
 
-Inline example, main {% term "`configuration.yaml`" %}:
+内联示例，主 {% term "`configuration.yaml`" %}：
 
 ```yaml
 homeassistant:
@@ -34,7 +34,7 @@ homeassistant:
           ...
 ```
 
-Include example, main {% term "`configuration.yaml`" %}:
+包含示例，主 {% term "`configuration.yaml`" %}：
 
 ```yaml
 homeassistant:
@@ -43,7 +43,7 @@ homeassistant:
     pack_1: !include my_package.yaml
 ```
 
-The file `my_package.yaml` contains the "top-level" configuration:
+文件 `my_package.yaml` 包含“顶层”配置：
 
 ```yaml
 switch:
@@ -54,43 +54,43 @@ light:
     ...
 ```
 
-There are some rules for packages that will be merged:
+对于将被合并的配置包，有一些规则：
 
-1. Platform based integrations (`light`, `switch`, etc) can always be merged.
-2. Integrations where entities are identified by a key that will represent the entity_id (`{key: config}`) need to have unique 'keys' between packages and the main configuration file.
+1. 基于平台的集成（`light`、`switch` 等）总是可以合并。
+2. 实体由代表 entity_id 的键来标识的集成（`{key: config}`），其“键”在配置包之间以及与主配置文件之间必须唯一。
 
-    For example, if we have the following in the main configuration. You are not allowed to re-use "my_input" again for `input_boolean` in a package:
+    例如，如果主配置中有以下内容，则不允许在配置包中为 `input_boolean` 再次使用 "my_input"：
 
     ```yaml
     input_boolean:
       my_input:
     ```
 
-3. Any integration that is not a platform [1], or dictionaries with Entity ID keys [2] can only be merged if its keys, except those for lists, are solely defined once.
+3. 任何非平台 [1] 的集成，或以实体 ID 为键的字典 [2]，只有在其键（列表除外）仅被定义一次的情况下才能合并。
 
 {% tip %}
-Integrations inside packages can only specify platform entries using configuration style 1, where all the platforms are grouped under the integration name.
+配置包中的集成只能使用配置样式 1 来指定平台条目，即所有平台都归组在集成名称之下。
 {% endtip %}
 
-## Create a packages folder
+## 创建 packages 文件夹
 
-One way to organize packages is to create a folder named "packages" in your Home Assistant configuration directory. In this packages folder, you can store any number of packages in {% term YAML %} files, and organize those packages into {% term YAML %} files and subfolders as you see fit. With `!include_dir_named`, the filename is used as the package name. This means that file names must be globally unique, even across subfolders. This entry in your {% term "`configuration.yaml`" %} will load all {% term YAML %}-files in this _packages_ folder and its sub folders:
+组织配置包的一种方法是在 Home Assistant 配置目录中创建一个名为 "packages" 的文件夹。在这个 packages 文件夹中，您可以在 {% term YAML %} 文件中存储任意数量的配置包，并按照自己的需要将这些配置包组织到 {% term YAML %} 文件和子文件夹中。使用 `!include_dir_named` 时，文件名会被用作包名。这意味着文件名必须全局唯一，即使跨子文件夹也是如此。在 {% term "`configuration.yaml`" %} 中添加以下条目，将加载这个 _packages_ 文件夹及其子文件夹中的所有 {% term YAML %} 文件：
 
 ```yaml
 homeassistant:
   packages: !include_dir_named packages
 ```
 
-The benefit of this approach is to pull all configurations required to integrate a system into one file, rather than keeping them spread across several files.
+这种方法的好处是，可以将集成某个系统所需的全部配置集中到一个文件中，而不是分散在多个文件中。
 
-You can also use `!include_dir_merge_named` for packages. The two directives differ in how they handle the file contents. With `!include_dir_named`, each file's content is placed directly under the package name (which is the filename), so the content uses the same indentation as it would inside the `packages:` key in {% term "`configuration.yaml`" %}. This means you can copy and paste elements from the main config file. With `!include_dir_merge_named`, the package name has to be the top-level key inside the file, so the content needs an additional level of indentation and you cannot directly copy and paste from the configuration file.
+您也可以将 `!include_dir_merge_named` 用于配置包。这两个指令的区别在于它们处理文件内容的方式。使用 `!include_dir_named` 时，每个文件的内容直接放在包名（即文件名）之下，因此内容使用的缩进与它在 {% term "`configuration.yaml`" %} 中 `packages:` 键内的缩进相同。这意味着您可以从主配置文件中复制并粘贴元素。而使用 `!include_dir_merge_named` 时，包名必须是文件内的顶层键，因此内容需要额外一级缩进，并且无法直接从配置文件中复制粘贴。
 
 ```yaml
 homeassistant:
   packages: !include_dir_merge_named packages
 ```
 
-and in `packages/subsystem1/functionality1.yaml`:
+以及 `packages/subsystem1/functionality1.yaml` 中：
 
 ```yaml
 subsystem1_functionality1:
@@ -101,19 +101,17 @@ subsystem1_functionality1:
   automation:
 ```
 
+## 使用配置包自定义实体
 
-## Customizing entities with packages
-
-It is possible to [customize entities](/docs/configuration/customizing-entities/) within packages. Just create your customization entries under:
+可以在配置包内[自定义实体](/docs/configuration/customizing-entities/)。只需在以下位置创建您的自定义条目：
 
 ```yaml
 homeassistant:
   customize:
 ```
 
-
 {% important %}
-If you are moving configuration to packages, `auth_providers` must stay within your {% term "`configuration.yaml`" %} file. See the general documentation for [Authentication Providers](/docs/authentication/providers/#configuring-auth-providers).
+如果您正在将配置迁移到配置包中，`auth_providers` 必须保留在您的 {% term "`configuration.yaml`" %} 文件中。请参阅[身份验证提供程序](/docs/authentication/providers/#configuring-auth-providers)的一般文档。
 
-This is because Home Assistant processes the `auth_providers` configuration early during startup, before packages are processed.
+这是因为 Home Assistant 在启动过程中、在处理配置包之前，会先处理 `auth_providers` 配置。
 {% endimportant %}

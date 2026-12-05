@@ -1,6 +1,6 @@
 ---
-title: "Network"
-description: "Change the network settings of your Home Assistant system, such as the hostname, a static IP address, or the Wi-Fi network that it connects to."
+title: "网络"
+description: "更改 Home Assistant 系统的网络设置，例如主机名、静态 IP 地址或其连接的 Wi-Fi 网络。"
 related:
   - docs: /integrations/network/
     title: Network integration
@@ -10,175 +10,175 @@ related:
     title: Remote access to Home Assistant
 ---
 
-You can change the hostname, the IP address, and the Wi-Fi network of your Home Assistant system under {% my network title="**Settings** > **System** > **Network**" %}. These settings are only available on {% term "Home Assistant Operating System" %}.
+您可以在 {% my network title="**设置** > **系统** > **网络**" %} 下更改 Home Assistant 系统的主机名、IP 地址和 Wi-Fi 网络。这些设置仅在 {% term "Home Assistant Operating System" %} 上可用。
 
-The **Network** page also has settings for the Home Assistant URL, the network adapter, and the HTTP server. For these, refer to [Remote access to Home Assistant](/docs/configuration/remote/), the [Network integration](/integrations/network/#auto-detection), and the [HTTP integration](/integrations/http/#http-server-settings).
+**网络**页面还包含 Home Assistant URL、网络适配器和 HTTP 服务器的设置。相关内容请参阅[远程访问 Home Assistant](/docs/configuration/remote/)、[Network 集成](/integrations/network/#auto-detection)和 [HTTP 集成](/integrations/http/#http-server-settings)。
 
-When you open Home Assistant after changing the hostname or the IP address, keep the rest of the address the same: `http://` or `https://`, and the port, if your address has one. For example, `http://homeassistant.local:8123` becomes `http://kitchen.local:8123`.
+更改主机名或 IP 地址后打开 Home Assistant 时，请保持地址的其余部分不变：`http://` 或 `https://`，以及端口（如果您的地址包含端口）。例如，`http://homeassistant.local:8123` 变为 `http://kitchen.local:8123`。
 
-On {% term "Home Assistant Container" %}, the operating system of your computer manages the network. To change the IP address, the Wi-Fi network, or the hostname, use the settings of that operating system.
+在 {% term "Home Assistant Container" %} 上，网络由您计算机的操作系统管理。要更改 IP 地址、Wi-Fi 网络或主机名，请使用该操作系统的设置。
 
-## Changing the hostname
+## 更改主机名
 
-The hostname is the name of your system on your network. By default, it's `homeassistant`, so you can reach Home Assistant at `homeassistant.local`. If you have more than one Home Assistant system, give each one its own hostname to avoid hostname conflicts.
+主机名是您的系统在网络上的名称。默认情况下，它是 `homeassistant`，因此您可以通过 `homeassistant.local` 访问 Home Assistant。如果您有多个 Home Assistant 系统，请为每个系统设置不同的主机名，以避免主机名冲突。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
 
-### To change the hostname
+### 更改主机名的步骤
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
-2. In the **Hostname** section, enter the new name, and then select **Save**.
-3. Reboot the system.
-   - For the steps, refer to [Rebooting the system](/common-tasks/general/restarting/#rebooting-the-system).
-4. To open Home Assistant, use the new name.
-   - For example, if the new hostname is `kitchen`, `homeassistant.local` in your address changes to `kitchen.local`. Keep `http://` or `https://`, and the port.
+1. 前往 {% my network title="**设置** > **系统** > **网络**" %}。
+2. 在**主机名**部分，输入新名称，然后选择**保存**。
+3. 重启系统。
+   - 具体步骤请参阅[重启系统](/common-tasks/general/restarting/#rebooting-the-system)。
+4. 使用新名称打开 Home Assistant。
+   - 例如，如果新主机名是 `kitchen`，则地址中的 `homeassistant.local` 变为 `kitchen.local`。保持 `http://` 或 `https://` 以及端口不变。
 
-## Setting a static IP address
+## 设置静态 IP 地址
 
-By default, your router assigns an IP address to Home Assistant. This address can change, for example, after a restart of your router. A static IP address doesn't change.
+默认情况下，您的路由器会为 Home Assistant 分配一个 IP 地址。该地址可能会变化，例如在路由器重启之后。静态 IP 地址则不会变化。
 
-Instead of a static IP address, you can also reserve an IP address for Home Assistant in your router. This is called a DHCP reservation. The router then always assigns the same address. For the steps, refer to the documentation of your router.
+除了设置静态 IP 地址，您还可以在路由器中为 Home Assistant 保留一个 IP 地址。这称为 DHCP 保留。这样路由器将始终分配相同的地址。具体步骤请参阅您的路由器文档。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
-- The IP address that you want to use. Choose an address that no other device uses, and that is outside the range of addresses your router assigns automatically.
-- The IP address of your router, which is usually the gateway address.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
+- 您要使用的 IP 地址。请选择一个其他设备未使用、且不在路由器自动分配地址范围内的地址。
+- 您路由器的 IP 地址，通常就是网关地址。
 
-### To set a static IP address
+### 设置静态 IP 地址的步骤
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
-2. In the **Configure network interfaces** section, select the tab of your network interface, for example, `eth0`.
-3. Expand **IPv4**, and select **Static**.
-   - For an IPv6 address, expand **IPv6** instead. It uses **Subnet prefix** instead of **Netmask**.
-   - To turn off an IP version for this interface, select **Disabled**.
-4. Enter the following settings:
-   - Under **IP address**, enter the address that you want to use. To add more addresses, select **Add address**.
-   - Under **Netmask**, enter the netmask of your network, for example, `255.255.255.0`.
-   - Under **Gateway address**, enter the IP address of your router.
-   - Under **DNS server**, select a DNS server, or select **Custom** and enter the IP address of your router.
-5. Select **Save**.
-   - Home Assistant warns that you might lose the connection.
-6. To open Home Assistant, use the new IP address, with the same `http://` or `https://` and port as before.
-   - If you can't reach Home Assistant, refer to [I can't reach Home Assistant after changing the network settings](#symptom-i-cant-reach-home-assistant-after-changing-the-network-settings).
+1. 前往 {% my network title="**设置** > **系统** > **网络**" %}。
+2. 在**配置网络接口**部分，选择您的网络接口对应的标签页，例如 `eth0`。
+3. 展开 **IPv4**，然后选择**静态**。
+   - 对于 IPv6 地址，请改为展开 **IPv6**。它使用**子网前缀**而不是**子网掩码**。
+   - 要为该接口关闭某个 IP 版本，请选择**已禁用**。
+4. 输入以下设置：
+   - 在**IP 地址**下，输入您要使用的地址。要添加更多地址，请选择**添加地址**。
+   - 在**子网掩码**下，输入您网络的子网掩码，例如 `255.255.255.0`。
+   - 在**网关地址**下，输入您路由器的 IP 地址。
+   - 在 **DNS 服务器**下，选择一个 DNS 服务器，或选择**自定义**并输入您路由器的 IP 地址。
+5. 选择**保存**。
+   - Home Assistant 会警告您可能会失去连接。
+6. 使用新的 IP 地址打开 Home Assistant，并保持与之前相同的 `http://` 或 `https://` 以及端口。
+   - 如果无法访问 Home Assistant，请参阅[更改网络设置后无法访问 Home Assistant](#symptom-i-cant-reach-home-assistant-after-changing-the-network-settings)。
 
-## Connecting to a Wi-Fi network
+## 连接到 Wi-Fi 网络
 
-If your system has a Wi-Fi adapter, Home Assistant can connect to your network over Wi-Fi instead of an Ethernet cable.
+如果您的系统带有 Wi-Fi 适配器，Home Assistant 可以通过 Wi-Fi 而不是以太网线缆连接到您的网络。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
-- A device with a Wi-Fi adapter.
-- The name and the password of your Wi-Fi network.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
+- 一台带有 Wi-Fi 适配器的设备。
+- 您 Wi-Fi 网络的名称和密码。
 
-### To connect to a Wi-Fi network
+### 连接到 Wi-Fi 网络的步骤
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
-2. In the **Configure network interfaces** section, select the tab of your Wi-Fi interface, for example, `wlan0`.
-   - If there is no tab for a Wi-Fi interface, Home Assistant didn't find a Wi-Fi adapter on your device.
-3. Expand **Wi-Fi**, and then select **Search networks**.
-4. From the list, select your Wi-Fi network.
-5. Select the security type of your network, **Open**, **WEP**, or **WPA-PSK**, and enter the **Wi-Fi password**.
-6. Select **Save**.
-   - Home Assistant warns that you might lose the connection.
-7. To open Home Assistant, use the address that your router assigned to the Wi-Fi interface, or the hostname, for example, `homeassistant.local`. Keep `http://` or `https://`, and the port.
-   - If you can't reach Home Assistant, refer to [I can't reach Home Assistant after changing the network settings](#symptom-i-cant-reach-home-assistant-after-changing-the-network-settings).
+1. 前往 {% my network title="**设置** > **系统** > **网络**" %}。
+2. 在**配置网络接口**部分，选择您的 Wi-Fi 接口对应的标签页，例如 `wlan0`。
+   - 如果没有 Wi-Fi 接口的标签页，说明 Home Assistant 未在您的设备上找到 Wi-Fi 适配器。
+3. 展开 **Wi-Fi**，然后选择**搜索网络**。
+4. 从列表中选择您的 Wi-Fi 网络。
+5. 选择您网络的安全类型：**Open**、**WEP** 或 **WPA-PSK**，并输入 **Wi-Fi 密码**。
+6. 选择**保存**。
+   - Home Assistant 会警告您可能会失去连接。
+7. 使用路由器分配给 Wi-Fi 接口的地址或主机名打开 Home Assistant，例如 `homeassistant.local`。保持 `http://` 或 `https://` 以及端口不变。
+   - 如果无法访问 Home Assistant，请参阅[更改网络设置后无法访问 Home Assistant](#symptom-i-cant-reach-home-assistant-after-changing-the-network-settings)。
 
-## Resetting a network interface
+## 重置网络接口
 
-If you changed the settings of a network interface and want to start over, you can reset it. This sets **IPv4** and **IPv6** back to **Automatic**, removes the DNS servers, and forgets the Wi-Fi network.
+如果您更改了网络接口的设置并想重新开始，可以将其重置。这会将 **IPv4** 和 **IPv6** 恢复为**自动**，移除 DNS 服务器，并忘记 Wi-Fi 网络。
 
-### Prerequisites
+### 前提条件
 
-- Administrator rights.
-- {% term "Home Assistant Operating System" %}.
+- 管理员权限。
+- {% term "Home Assistant Operating System" %}。
 
-### To reset a network interface
+### 重置网络接口的步骤
 
-1. Go to {% my network title="**Settings** > **System** > **Network**" %}.
-2. In the **Configure network interfaces** section, select the tab of the network interface.
-3. Select **Reset configuration**, and then select **Save**.
-   - The reset only takes effect after you select **Save**.
+1. 前往 {% my network title="**设置** > **系统** > **网络**" %}。
+2. 在**配置网络接口**部分，选择该网络接口对应的标签页。
+3. 选择**重置配置**，然后选择**保存**。
+   - 重置只有在您选择**保存**后才会生效。
 
-## Changing network settings from the command line
+## 从命令行更改网络设置
 
-If you can't reach Home Assistant in your browser, you can change the network settings on the command line. On {% term "Home Assistant Operating System" %}, connect a monitor and a keyboard to your system, or open the console of your virtual machine. The console shows the `ha >` prompt.
+如果您无法在浏览器中访问 Home Assistant，可以在命令行上更改网络设置。在 {% term "Home Assistant Operating System" %} 上，将显示器和键盘连接到您的系统，或打开虚拟机的控制台。控制台会显示 `ha >` 提示符。
 
-At the `ha >` prompt, you enter the commands directly. You don't need to type `ha` first. If you use the command line of the [SSH app](/common-tasks/os/#installing-and-using-the-ssh-app) instead, start each command with `ha`, for example, `ha network info`.
+在 `ha >` 提示符下，您可以直接输入命令，无需先输入 `ha`。如果您使用的是 [SSH 应用](/common-tasks/os/#installing-and-using-the-ssh-app)的命令行，则每条命令都要以 `ha` 开头，例如 `ha network info`。
 
-1. To find the name of your network interface, enter `network info`.
-   - Interface names differ between devices, for example, `eth0`, `end0`, or `enp0s3`. In the following commands, replace `eth0` and `wlan0` with the names of your interfaces.
-2. Change the setting that you need:
-   - To let your router assign the IP address again, enter `network update eth0 --ipv4-method auto`.
-   - To set a static IP address, enter the address with its subnet prefix, your gateway, and a DNS server, for example:
+1. 要查找网络接口的名称，请输入 `network info`。
+   - 接口名称因设备而异，例如 `eth0`、`end0` 或 `enp0s3`。在以下命令中，请将 `eth0` 和 `wlan0` 替换为您接口的名称。
+2. 更改您需要的设置：
+   - 要让路由器重新分配 IP 地址，请输入 `network update eth0 --ipv4-method auto`。
+   - 要设置静态 IP 地址，请输入带有子网前缀的地址、您的网关和 DNS 服务器，例如：
 
      ```bash
      network update eth0 --ipv4-method static --ipv4-address 192.168.1.50/24 --ipv4-gateway 192.168.1.1 --ipv4-nameserver 192.168.1.1
      ```
 
-   - To connect to a Wi-Fi network, first enter `network scan wlan0` to see the networks nearby. Then, enter the name and the password of your network, for example:
+   - 要连接到 Wi-Fi 网络，请先输入 `network scan wlan0` 查看附近的网络。然后，输入您网络的名称和密码，例如：
 
      ```bash
      network update wlan0 --wifi-mode infrastructure --wifi-ssid "MyWiFi" --wifi-auth wpa-psk --wifi-psk "password" --ipv4-method auto
      ```
 
-   - To change the hostname, enter `host options --hostname kitchen`.
+   - 要更改主机名，请输入 `host options --hostname kitchen`。
 
-## Troubleshooting
+## 故障排除
 
-{% details "I can't reach Home Assistant after changing the network settings" %}
+{% details "更改网络设置后无法访问 Home Assistant" %}
 
-### Symptom: I can't reach Home Assistant after changing the network settings
+### 症状：更改网络设置后无法访问 Home Assistant
 
-After you changed the IP address or the Wi-Fi network, Home Assistant doesn't open in your browser anymore.
+更改 IP 地址或 Wi-Fi 网络后，Home Assistant 无法再在浏览器中打开。
 
-#### Description
+#### 描述
 
-Home Assistant now uses a different IP address or network, but your browser still uses the old address. If the new settings are wrong, for example, an address outside your network or a wrong Wi-Fi password, Home Assistant can't connect to your network at all.
+Home Assistant 现在使用不同的 IP 地址或网络，但您的浏览器仍在使用旧地址。如果新设置有误，例如地址不在您的网络范围内或 Wi-Fi 密码错误，Home Assistant 将完全无法连接到您的网络。
 
-#### Resolution
+#### 解决方法
 
-1. Try the new address, or the hostname, for example, `homeassistant.local`, in your browser.
-   - If you changed the hostname, use the new name, for example, `kitchen.local`.
-   - Keep `http://` or `https://`, and the port, if your address has one. For example, `http://homeassistant.local:8123`.
-2. If Home Assistant still doesn't open, connect a monitor and a keyboard to your system, or open the console of your virtual machine.
-3. At the `ha >` prompt, let your router assign the IP address again. Enter `network update eth0 --ipv4-method auto`.
-   - Replace `eth0` with the name of your interface. To find it, enter `network info`.
-   - If your system only connects over Wi-Fi, connect an Ethernet cable first. Or, correct the Wi-Fi settings with the command in [Changing network settings from the command line](#changing-network-settings-from-the-command-line).
-4. To find the address that your router assigned, enter `network info`.
-5. Open Home Assistant with that address, or with the hostname. Keep `http://` or `https://`, and the port.
+1. 在浏览器中尝试新地址或主机名，例如 `homeassistant.local`。
+   - 如果您更改了主机名，请使用新名称，例如 `kitchen.local`。
+   - 保持 `http://` 或 `https://` 以及端口（如果您的地址包含端口）不变。例如，`http://homeassistant.local:8123`。
+2. 如果 Home Assistant 仍然无法打开，请将显示器和键盘连接到您的系统，或打开虚拟机的控制台。
+3. 在 `ha >` 提示符下，让路由器重新分配 IP 地址。输入 `network update eth0 --ipv4-method auto`。
+   - 将 `eth0` 替换为您接口的名称。要查找它，请输入 `network info`。
+   - 如果您的系统仅通过 Wi-Fi 连接，请先连接以太网线缆。或者，使用[从命令行更改网络设置](#changing-network-settings-from-the-command-line)中的命令更正 Wi-Fi 设置。
+4. 要查找路由器分配的地址，请输入 `network info`。
+5. 使用该地址或主机名打开 Home Assistant。保持 `http://` 或 `https://` 以及端口不变。
 
 {% enddetails %}
 
-{% details "There's no network after changing the network adapter of a virtual machine" %}
+{% details "更改虚拟机的网络适配器后没有网络" %}
 
-### Symptom: There's no network after changing the network adapter of a virtual machine
+### 症状：更改虚拟机的网络适配器后没有网络
 
-You run {% term "Home Assistant Operating System" %} in a virtual machine. After you changed the type of its virtual network adapter, Home Assistant has no network access.
+您在虚拟机中运行 {% term "Home Assistant Operating System" %}。更改其虚拟网络适配器的类型后，Home Assistant 没有网络访问。
 
-#### Description
+#### 描述
 
-The new network adapter gets a different interface name inside the virtual machine. The saved network settings no longer match, so the virtual machine starts without network access.
+新的网络适配器在虚拟机内部会获得不同的接口名称。已保存的网络设置不再匹配，因此虚拟机启动时没有网络访问。
 
-#### Resolution
+#### 解决方法
 
-1. Open the console of the virtual machine.
-2. At the `ha >` prompt, enter `login`.
-   - Result: You're now in the shell of the operating system.
-3. To remove the saved network settings and restart, enter the following commands.
-   - This removes the saved settings of all network interfaces, not only the one that changed. This includes saved Wi-Fi networks and static IP addresses. After the restart, set them up again.
+1. 打开虚拟机的控制台。
+2. 在 `ha >` 提示符下，输入 `login`。
+   - 结果：您现在进入了操作系统的 shell。
+3. 要移除已保存的网络设置并重启，请输入以下命令。
+   - 这会移除所有网络接口的已保存设置，而不仅仅是更改的那个。这包括已保存的 Wi-Fi 网络和静态 IP 地址。重启后，需要重新设置它们。
 
    ```bash
    rm -r /mnt/overlay/etc/NetworkManager/system-connections
    reboot
    ```
 
-   - Result: Home Assistant OS creates new network settings for the new interface during the restart. Your router assigns the IP address automatically.
+   - 结果：Home Assistant OS 会在重启期间为新接口创建新的网络设置。您的路由器会自动分配 IP 地址。
 
 {% enddetails %}

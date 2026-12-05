@@ -1,19 +1,19 @@
 ---
-title: Removed integration
-description: The integration you requested has been removed
+title: 已移除的集成
+description: 您请求的集成已被移除
 sidebar: false
 ---
 
-The integration you requested has been removed.
+您请求的集成已被移除。
 
-Possible reasons for the removal:
+移除的可能原因：
 
-- It's unmaintained.
-- It's no longer working.
-- It does not comply with the rules described in our [ADR's][architecture-repo].
-- It does not follow our [design guidelines][dev-docs] for integrations.
+- 已无人维护。
+- 已无法正常工作。
+- 不符合我们 [ADR][architecture-repo] 中描述的规则。
+- 未遵循我们的集成[设计指南][dev-docs]。
 
-For alternative integrations have a look at the list of our [integrations here][integrations].
+如需替代的集成，请查看我们的[集成列表][integrations]。
 
 [architecture-repo]: https://github.com/home-assistant/architecture
 [dev-docs]: https://contributors.home-assistant.io/core/

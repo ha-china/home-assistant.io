@@ -1,162 +1,162 @@
 ---
-title: "Infrared"
+title: "红外"
 connectivity: infrared
-description: "Infrared uses invisible light to send commands to devices such as TVs and air conditioners. It needs a clear line of sight."
+description: "红外使用不可见光向电视和空调等设备发送指令。它需要无遮挡的视线。"
 related:
   - docs: /integrations/infrared/
-    title: Infrared integration
+    title: 红外集成
   - url: https://esphome.io/projects/?type=irrf
-    title: ESPHome infrared proxy projects
+    title: ESPHome 红外代理项目
 ---
 
-Infrared (IR) is invisible light that a handheld remote control uses to send commands to a device, such as a TV or an air conditioner. Infrared only works in a line of sight: the signal does not pass through walls or furniture.
+红外（IR）是一种不可见光，手持遥控器利用它向电视或空调等设备发送指令。红外只在视线范围内有效：信号无法穿透墙壁或家具。
 
-You can control infrared-controlled devices, such as a TV, air conditioner, amplifier, or soundbar, from Home Assistant without touching the handheld remote control. You can also send signals from the handheld remote control to Home Assistant. Home Assistant does this through an [infrared remote adapter](#infrared-remote-adapters). To learn how the integrations work together, refer to the [Infrared](/integrations/infrared/) {% term integration %}.
+您可以从 Home Assistant 控制红外控制的设备，例如电视、空调、功放或回音壁，而无需触碰手持遥控器。您也可以将手持遥控器的信号发送到 Home Assistant。Home Assistant 通过[红外遥控适配器](#infrared-remote-adapters)实现这一点。要了解这些集成如何协同工作，请参阅[红外](/integrations/infrared/) {% term integration %}。
 
-This page explains which remote adapters you can use, how to set up infrared control, and where to place your remote adapters.
+本页介绍您可以使用哪些遥控适配器、如何设置红外控制，以及遥控适配器的摆放位置。
 
-## Infrared remote adapters
+## 红外遥控适配器
 
-An infrared remote adapter is a small device that sends and receives infrared signals on behalf of Home Assistant. It connects to Home Assistant over Wi-Fi, Ethernet, or other technology. An infrared remote adapter is also known as an infrared proxy.
+红外遥控适配器是一种小型设备，代表 Home Assistant 发送和接收红外信号。它通过 Wi-Fi、以太网或其他技术连接到 Home Assistant。红外遥控适配器也被称为红外代理。
 
-- For some devices, there is a ready-made infrared proxy project that you can install from your browser. To see what is available, refer to the [ESPHome infrared proxy projects](https://esphome.io/projects/?type=irrf).
-- These integrations also provide infrared remote adapters:
-  - [Zigbee Home Automation](/integrations/zha/): Zigbee infrared emitters and receivers.
-  - [Broadlink](/integrations/broadlink/#infrared): Broadlink universal remotes with infrared, such as the RM mini and RM4 pro.
-  - [Shelly](/integrations/shelly/#shelly-ir-controller-gen4): Shelly devices with built-in infrared, such as the Shelly IR Controller Gen4.
-  - [SMLIGHT](/integrations/smlight/#infrared): SLZB-Ultima devices.
-  - [MQTT](/integrations/infrared.mqtt/): infrared emitters and receivers that you connect through MQTT.
+- 对于某些设备，有现成的红外代理项目，您可以直接从浏览器安装。要查看可用项目，请参阅 [ESPHome 红外代理项目](https://esphome.io/projects/?type=irrf)。
+- 以下集成也提供红外遥控适配器：
+  - [Zigbee Home Automation](/integrations/zha/)：Zigbee 红外发射器和接收器。
+  - [Broadlink](/integrations/broadlink/#infrared)：带红外功能的 Broadlink 万能遥控器，例如 RM mini 和 RM4 pro。
+  - [Shelly](/integrations/shelly/#shelly-ir-controller-gen4)：内置红外功能的 Shelly 设备，例如 Shelly IR Controller Gen4。
+  - [SMLIGHT](/integrations/smlight/#infrared)：SLZB-Ultima 设备。
+  - [MQTT](/integrations/infrared.mqtt/)：通过 MQTT 连接的红外发射器和接收器。
 
-## Setting up infrared control in Home Assistant
+## 在 Home Assistant 中设置红外控制
 
-You can set up an infrared remote adapter (proxy) to control devices directly from Home Assistant.
+您可以设置红外遥控适配器（代理），直接从 Home Assistant 控制设备。
 
-Prerequisites:
+前提条件：
 
-- Administrator rights in Home Assistant.
-- An infrared-controlled device, such as a TV, air conditioner, amplifier, or soundbar.
-- An infrared remote adapter. For devices to choose from, refer to [Infrared remote adapters](#infrared-remote-adapters).
+- Home Assistant 的管理员权限。
+- 一台红外控制的设备，例如电视、空调、功放或回音壁。
+- 一个红外遥控适配器。可选设备请参阅[红外遥控适配器](#infrared-remote-adapters)。
 
-1. Place the infrared remote adapter within line-of-sight of the infrared-controlled device. Infrared signals do not pass through walls or other objects. For more details, refer to [About device placement and coverage](#about-device-placement-and-coverage).
-2. In Home Assistant, add the integration for your infrared remote adapter. Home Assistant creates a separate infrared {% term entity %} for each emitter and receiver it provides.
-   - To add the integration, follow the steps in the integration documentation.
-3. Add the integration for your infrared-controlled device, such as [LG Infrared](/integrations/lg_infrared/). To find all of them, browse the [Infrared-controlled category](/integrations/#infrared-controlled).
-   - To add the integration, follow the steps in the integration documentation.
-   - During integration setup, when you are asked which infrared emitter to use, select the emitter from your infrared remote adapter.
-4. If you have infrared-controlled devices in different rooms, place multiple infrared remote adapters around your home.
-   - During setup of the infrared-controlled device, select the remote adapter closest to that device.
+1. 将红外遥控适配器放置在红外控制设备的视线范围内。红外信号无法穿透墙壁或其他物体。更多详情，请参阅[关于设备摆放与覆盖范围](#about-device-placement-and-coverage)。
+2. 在 Home Assistant 中，为您的红外遥控适配器添加集成。Home Assistant 会为其提供的每个发射器和接收器创建一个单独的红外 {% term entity %}。
+   - 要添加集成，请按照该集成文档中的步骤操作。
+3. 为您的红外控制设备添加集成，例如 [LG Infrared](/integrations/lg_infrared/)。要查找所有此类集成，请浏览[红外控制类别](/integrations/#infrared-controlled)。
+   - 要添加集成，请按照该集成文档中的步骤操作。
+   - 在集成设置过程中，当询问使用哪个红外发射器时，请选择您的红外遥控适配器上的发射器。
+4. 如果您的红外控制设备分布在不同房间，请在家中放置多个红外遥控适配器。
+   - 在设置红外控制设备时，请选择距离该设备最近的遥控适配器。
 
-## Viewing your infrared remote adapters
+## 查看您的红外遥控适配器
 
-You can see all your infrared remote adapters in one place from the **Infrared** configuration panel.
+您可以在**红外**配置面板中集中查看所有红外遥控适配器。
 
-1. Go to {% my config_infrared title="**Settings** > **Connectivity** > **Infrared**" %}.
-   - At the top, a status summary shows how many of your infrared remote adapters are currently online.
-2. Select **Devices** to open the list of infrared remote adapters. For each one, you can see:
-   - The name of the adapter.
-   - The type: emitter, receiver, or both.
-   - When it was last used.
-3. To view more details, select an infrared remote adapter to open its device page.
+1. 前往 {% my config_infrared title="**Settings** > **Connectivity** > **Infrared**" %}。
+   - 顶部会显示状态摘要，展示当前有多少红外遥控适配器在线。
+2. 选择**设备**以打开红外遥控适配器列表。对于每个适配器，您可以看到：
+   - 适配器的名称。
+   - 类型：发射器、接收器或两者兼有。
+   - 上次使用时间。
+3. 要查看更多详情，请选择一个红外遥控适配器以打开其设备页面。
 
-## About device placement and coverage
+## 关于设备摆放与覆盖范围
 
-Infrared is a line-of-sight technology. Unlike radio-based technologies, infrared signals do not pass through walls, furniture, or other objects. The placement of your infrared remote adapter has a direct effect on how reliably your devices respond.
+红外是一种视线技术。与基于无线电的技术不同，红外信号无法穿透墙壁、家具或其他物体。红外遥控适配器的摆放位置会直接影响设备响应的可靠性。
 
-For the best results, keep the following in mind:
+为获得最佳效果，请注意以下几点：
 
-- Place each infrared remote adapter so it has a clear, unobstructed line-of-sight to the devices it controls.
-- Keep the adapter within the range supported by your adapter’s emitter strength and the device’s infrared receiver sensitivity.
-- Point the emitter towards the device's infrared receiver window. A physical remote works best when aimed at the device, and an infrared remote adapter is no different.
-- Avoid placing the adapter where strong sunlight, direct light from fluorescent lamps, or other infrared sources shine onto the device's receiver, as these can interfere with the signal.
+- 摆放每个红外遥控适配器时，确保其与所控制的设备之间有清晰、无遮挡的视线。
+- 将适配器保持在适配器发射器强度和设备红外接收器灵敏度所支持的范围内。
+- 将发射器对准设备的红外接收窗口。物理遥控器对准设备时效果最佳，红外遥控适配器也是如此。
+- 避免将适配器放置在强烈阳光、荧光灯直射光或其他红外光源照射到设备接收器的位置，因为这些会干扰信号。
 
-To cover devices in more than one room, use a separate infrared remote adapter in each room. Infrared signals do not travel between rooms, so a single adapter cannot control devices behind a wall or in another space. During setup of each infrared-controlled device, select the remote adapter that is closest to it and has a clear line-of-sight.
+要覆盖多个房间的设备，请在每个房间使用单独的红外遥控适配器。红外信号无法在房间之间传播，因此单个适配器无法控制墙壁后面或其他空间中的设备。在设置每台红外控制设备时，请选择距离最近且视线清晰的遥控适配器。
 
-## Infrared terminology
+## 红外术语
 
-This section explains the key terms that the Home Assistant documentation uses to describe infrared control.
+本节介绍 Home Assistant 文档中用于描述红外控制的关键术语。
 
-### Infrared remote adapter (proxy)
+### 红外遥控适配器（代理）
 
-A device that relays <abbr title="Infrared">IR</abbr> commands on behalf of Home Assistant. An infrared remote adapter is also known as an infrared proxy.
+代表 Home Assistant 中继 <abbr title="Infrared">IR</abbr> 指令的设备。红外遥控适配器也被称为红外代理。
 
-It has the following characteristics:
+它具有以下特点：
 
-- The infrared remote adapter is the hardware device.
-- The infrared remote adapter contains one or more emitters, and sometimes a receiver.
-- Each emitter and receiver is shown as a separate {% term entity %} in Home Assistant.
+- 红外遥控适配器是硬件设备。
+- 红外遥控适配器包含一个或多个发射器，有时还包含接收器。
+- 每个发射器和接收器在 Home Assistant 中显示为单独的 {% term entity %}。
 
-To choose one, refer to [Infrared remote adapters](#infrared-remote-adapters).
+要选择适配器，请参阅[红外遥控适配器](#infrared-remote-adapters)。
 
-#### Infrared emitter
+#### 红外发射器
 
-The component of your remote adapter that sends out IR signals. This is the same kind of signal a physical remote sends. An emitter is what actually controls a device. In Home Assistant, each emitter appears as an infrared {% term entity %} that other integrations can use.
+遥控适配器中发送红外信号的组件。这与物理遥控器发送的信号类型相同。发射器是实际控制设备的部件。在 Home Assistant 中，每个发射器显示为一个红外 {% term entity %}，可供其他集成使用。
 
-#### Infrared receiver
+#### 红外接收器
 
-The component of your remote adapter that catches IR signals sent by a device like a handheld remote. Home Assistant can use those signals, for example to update the entity's {% term state %} or trigger {% term automations %}. Each receiver appears as an infrared {% term entity %}.
+遥控适配器中接收手持遥控器等设备发送的红外信号的组件。Home Assistant 可以使用这些信号，例如更新实体的 {% term state %} 或触发 {% term automations %}。每个接收器显示为一个红外 {% term entity %}。
 
-### Infrared-controlled device
+### 红外控制的设备
 
-The appliance you want to control, such as a TV, air conditioner, amplifier, or soundbar. It listens for IR signals but does not connect to your network. Integrations for these devices are listed in the [Infrared-controlled category](/integrations/#infrared-controlled).
+您想要控制的电器，例如电视、空调、功放或回音壁。它监听红外信号，但不连接到您的网络。这些设备的集成列在[红外控制类别](/integrations/#infrared-controlled)中。
 
-### Infrared entity
+### 红外实体
 
-The Home Assistant representation of a single emitter or receiver. This is what you select when configuring an integration for an infrared-controlled device.
+单个发射器或接收器在 Home Assistant 中的表示。在为红外控制设备配置集成时，您选择的就是它。
 
-## Troubleshooting
+## 故障排除
 
-### The device does not respond to commands
+### 设备不响应指令
 
-#### Symptom: "The command is sent, but nothing happens"
+#### 症状：“指令已发送，但没有任何反应”
 
-You send a command from Home Assistant, the infrared emitter's {% term state %} updates to show it was used, but the infrared-controlled device does not react.
+您从 Home Assistant 发送指令，红外发射器的 {% term state %} 已更新以显示其被使用，但红外控制的设备没有反应。
 
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Make sure nothing blocks the path between the emitter and the device:
-   - Infrared signals do not pass through walls, furniture, or cabinet doors.
-   - Remove any objects between the emitter and the device.
-2. Check the distance between the emitter and the device:
-   - Move the infrared remote adapter closer to the device.
-   - The usable range depends on your adapter's emitter strength and the device's receiver sensitivity.
-3. Point the emitter towards the device's infrared receiver window:
-   - Aim the emitter the same way you would aim a handheld remote.
-4. Reduce infrared interference:
-   - Avoid strong sunlight, direct light from fluorescent lamps, or other infrared sources shining onto the device's receiver.
+1. 确保发射器与设备之间的路径没有被阻挡：
+   - 红外信号无法穿透墙壁、家具或柜门。
+   - 移除发射器与设备之间的任何物体。
+2. 检查发射器与设备之间的距离：
+   - 将红外遥控适配器移近设备。
+   - 可用范围取决于适配器的发射器强度和设备的接收器灵敏度。
+3. 将发射器对准设备的红外接收窗口：
+   - 像对准手持遥控器一样对准发射器。
+4. 减少红外干扰：
+   - 避免强烈阳光、荧光灯直射光或其他红外光源照射到设备的接收器。
 
-For more details, refer to [About device placement and coverage](#about-device-placement-and-coverage).
+更多详情，请参阅[关于设备摆放与覆盖范围](#about-device-placement-and-coverage)。
 
-### The wrong device responds, or a device in another room does not respond
+### 响应的是错误的设备，或其他房间的设备不响应
 
-#### Symptom: "Commands reach the wrong device"
+#### 症状：“指令到达了错误的设备”
 
-A command controls a device in the wrong room, or a device does not respond even though another one does.
+指令控制了错误房间中的设备，或者某台设备不响应而另一台却响应了。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Check which emitter is selected for the infrared-controlled device:
-   - Open the integration for your infrared-controlled device, such as [LG Infrared](/integrations/lg_infrared/).
-   - Confirm the selected emitter belongs to the infrared remote adapter in the same room as the device.
-2. If needed, select the emitter from the adapter closest to the device.
-3. If you have devices in more than one room, use a separate infrared remote adapter in each room:
-   - Infrared signals do not travel between rooms.
+1. 检查红外控制设备选择了哪个发射器：
+   - 打开您的红外控制设备的集成，例如 [LG Infrared](/integrations/lg_infrared/)。
+   - 确认所选发射器属于与设备在同一房间的红外遥控适配器。
+2. 如有需要，请选择距离设备最近的适配器上的发射器。
+3. 如果您的设备分布在多个房间，请在每个房间使用单独的红外遥控适配器：
+   - 红外信号无法在房间之间传播。
 
-### An infrared receiver does not pick up signals
+### 红外接收器接收不到信号
 
-#### Symptom: "The receiver's state never updates"
+#### 症状：“接收器的状态从未更新”
 
-You send a signal from a handheld remote, but the infrared receiver's {% term state %} does not update to show a recent timestamp.
+您从手持遥控器发送信号，但红外接收器的 {% term state %} 没有更新以显示最近的时间戳。
 
-#### Resolution
+#### 解决方法
 
-To resolve this issue, try the following steps:
+要解决此问题，请尝试以下步骤：
 
-1. Aim the handheld remote directly at the infrared receiver.
-2. Move closer to the receiver and make sure nothing blocks the path.
-3. Replace the batteries in the handheld remote if signals are weak or intermittent.
-4. Reduce infrared interference from strong sunlight or other infrared sources near the receiver.
+1. 将手持遥控器直接对准红外接收器。
+2. 靠近接收器，并确保路径没有被阻挡。
+3. 如果信号微弱或不稳定，请更换手持遥控器的电池。
+4. 减少接收器附近强烈阳光或其他红外源造成的红外干扰。

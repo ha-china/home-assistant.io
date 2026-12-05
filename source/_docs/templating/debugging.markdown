@@ -1,58 +1,58 @@
 ---
-title: "Debugging templates"
-description: "Find and fix mistakes in your templates using the template editor and a few good habits."
+title: "调试模板"
+description: "使用模板编辑器和一些好习惯来查找并修复模板中的错误。"
 related:
   - docs: /docs/templating/errors/
-    title: Error messages and fixes
+    title: 错误信息与修复方法
   - docs: /docs/templating/types/
-    title: Types and conversion
+    title: 类型与转换
   - docs: /template-functions/typeof/
-    title: "`typeof` function"
+    title: "`typeof` 函数"
   - docs: /template-functions/has_value/
-    title: "`has_value` function"
+    title: "`has_value` 函数"
   - docs: /template-functions/default/
-    title: "`default` filter"
+    title: "`default` 过滤器"
   - docs: /docs/templating/yaml/
-    title: Templates in YAML
+    title: YAML 中的模板
   - url: https://community.home-assistant.io/
-    title: Home Assistant Community Forum
+    title: Home Assistant 社区论坛
 ---
 
-Every template author has stared at a template that refuses to work and wondered if they're losing it. You are not. Templates are fiddly, and even experienced people make the same mistakes over and over. This page walks through the tools and habits that turn "why isn't this working?" into "ah, that's the problem".
+每个模板作者都曾盯着一个不肯正常工作的模板，怀疑自己是不是疯了。你没有。模板本来就很难对付，即使是经验丰富的人也会一遍又一遍地犯同样的错误。本页将介绍一些工具和习惯，帮你把“为什么不能正常工作？”变成“啊，原来问题在这里”。
 
-## The template editor
+## 模板编辑器
 
-Home Assistant has a built-in template editor that shows the result of a template while you type. Open it from {% my tools_template title="**Settings** > **Tools** > **Template**" %}.
+Home Assistant 内置了一个模板编辑器，可以在你输入时实时显示模板的结果。从 {% my tools_template title="**设置** > **工具** > **模板**" %} 打开它。
 
-The editor is the fastest feedback loop you have. It:
+编辑器是你拥有的最快反馈循环。它可以：
 
-- Shows the output of your template live.
-- Shows errors and warnings as a message above the result.
-- Shows the type of the result, for example **Result type: string** or **Result type: boolean**.
-- Shows when the template updates, for example, when an entity it listens to changes.
-- Has access to all your entities, so you can try a template against real data.
+- 实时显示模板的输出。
+- 在结果上方以消息形式显示错误和警告。
+- 显示结果的类型，例如 **结果类型：字符串** 或 **结果类型：布尔值**。
+- 显示模板何时更新，例如，当它监听的实体发生变化时。
+- 可以访问你的所有实体，因此你可以用真实数据来测试模板。
 
-For everything the editor shows, refer to [Template editor tab](/docs/tools/dev-tools/#template-editor-tab).
+有关编辑器显示的所有内容，请参阅[模板编辑器标签页](/docs/tools/dev-tools/#template-editor-tab)。
 
-## Finding the problem in a template
+## 在模板中查找问题
 
-If a template in an automation or script misbehaves, start with the trace of the run. It shows which step went wrong and the error message. For the steps to open a trace, refer to [Viewing the traces of an automation](/docs/automation/testing/#viewing-the-traces-of-an-automation).
+如果自动化或脚本中的模板行为异常，请先查看该次运行的追踪信息。它会显示哪一步出了问题以及错误信息。有关打开追踪信息的步骤，请参阅[查看自动化的追踪信息](/docs/automation/testing/#viewing-the-traces-of-an-automation)。
 
-To fix a template in an automation, a script, or a template entity, use the template editor:
+要修复自动化、脚本或模板实体中的模板，请使用模板编辑器：
 
-1. Copy the template from your automation, script, or template entity.
-2. Go to {% my tools_template title="**Settings** > **Tools** > **Template**" %} and paste the template into the **Template editor**.
-   - If the template uses `trigger` or `this`, define them at the top with `{% set %}`. For the steps, refer to [Testing a template](/docs/tools/dev-tools/#testing-a-template).
-3. Under **Result**, check the output.
-   - If a message is shown above or instead of the result, refer to [Troubleshooting template errors](/docs/templating/errors/).
-   - Check the **Result type**. Home Assistant converts the final result of a template to the type it looks like, so a numeric-looking sensor state can appear as a number even though its value is text inside the template. To check a value inside the template, refer to [Check what a value actually is](#check-what-a-value-actually-is).
-   - Below the result, check what the template listens to. If neither the entity you expect nor its domain is listed, the template doesn't update when that entity changes. If the editor says that the template listens for all state changed events, it updates when any entity changes. For details, refer to [When does my template run?](#when-does-my-template-run).
-4. Change the template until the result is what you expect. If the template is long, take it apart first. For the steps, refer to [Narrow down the problem](#narrow-down-the-problem).
-5. If you defined `trigger` or `this` with `{% set %}`, remove those lines. Then copy the template, and paste it back into your automation, script, or template entity.
+1. 从你的自动化、脚本或模板实体中复制模板。
+2. 前往 {% my tools_template title="**设置** > **工具** > **模板**" %}，并将模板粘贴到**模板编辑器**中。
+   - 如果模板使用了 `trigger` 或 `this`，请在顶部用 `{% set %}` 定义它们。有关步骤，请参阅[测试模板](/docs/tools/dev-tools/#testing-a-template)。
+3. 在**结果**下方检查输出。
+   - 如果在结果上方或代替结果显示了消息，请参阅[模板错误故障排除](/docs/templating/errors/)。
+   - 检查**结果类型**。Home Assistant 会将模板的最终结果转换为它看起来像的类型，因此一个看起来是数字的传感器状态可能会显示为数字，即使它的值在模板内部是文本。要检查模板内部的值，请参阅[检查值实际上是什么](#check-what-a-value-actually-is)。
+   - 在结果下方，检查模板监听的内容。如果你期望的实体及其域（domain）都没有列出，那么当该实体变化时模板不会更新。如果编辑器显示模板监听所有状态变化事件，那么任何实体变化时它都会更新。详情请参阅[我的模板何时运行？](#when-does-my-template-run)。
+4. 修改模板，直到结果符合你的预期。如果模板很长，先把它拆开。有关步骤，请参阅[缩小问题范围](#narrow-down-the-problem)。
+5. 如果你用 `{% set %}` 定义了 `trigger` 或 `this`，请删除这些行。然后复制模板，并粘贴回你的自动化、脚本或模板实体中。
 
-## Narrow down the problem
+## 缩小问题范围
 
-When a long template doesn't work, the trick is to take it apart. Start with the smallest piece you can and add one thing at a time. The moment the result goes wrong, you know exactly which piece broke. This sounds slow, but it's usually faster than staring at the whole thing and hoping the problem jumps out.
+当一个长模板不能正常工作时，诀窍就是把它拆开。从你能得到的最小片段开始，一次只添加一个东西。一旦结果出错，你就确切地知道是哪个部分出了问题。这听起来很慢，但通常比盯着整个模板、指望问题自己跳出来要快。
 
 {% example %}
 template: |
@@ -83,9 +83,9 @@ template: |
 output: "It is 22.5°C outside."
 {% endexample %}
 
-## Check what a value actually is
+## 检查值实际上是什么
 
-When a template gives the wrong result, show the raw value to see what you're working with.
+当模板给出错误结果时，先显示原始值，看看你处理的是什么。
 
 {% example %}
 template: |
@@ -93,7 +93,7 @@ template: |
 output: "22.5"
 {% endexample %}
 
-In the editor, this result shows as a number, because Home Assistant converts the final result of a template to the type it looks like. Inside the template, the value is text. Entity states are always text, even when they look like numbers. Use [`typeof`](/template-functions/typeof/) to see the type inside the template:
+在编辑器中，这个结果显示为数字，因为 Home Assistant 会将模板的最终结果转换为它看起来像的类型。但在模板内部，这个值是文本。实体状态始终是文本，即使它们看起来像数字。使用 [`typeof`](/template-functions/typeof/) 来查看模板内部的类型：
 
 {% example %}
 template: |
@@ -101,11 +101,11 @@ template: |
 output: "str"
 {% endexample %}
 
-`str` is short for "string", which is how templates refer to text. If you see `str` where you expected a number, that's your clue to convert with [`float`](/template-functions/float/) or [`int`](/template-functions/int/). `int` and `float` in the output mean the value is already a whole number or decimal number.
+`str` 是“字符串（string）”的缩写，模板用它来指代文本。如果你在期望数字的地方看到了 `str`，这就是提示你需要用 [`float`](/template-functions/float/) 或 [`int`](/template-functions/int/) 进行转换。输出中的 `int` 和 `float` 表示该值已经是整数或小数。
 
-## Inspect attributes
+## 检查属性
 
-When you are not sure what attributes an entity has, show them all with [`tojson`](/template-functions/tojson/):
+当你不确定一个实体有哪些属性时，可以用 [`tojson`](/template-functions/tojson/) 显示全部属性：
 
 {% example %}
 template: |
@@ -113,7 +113,7 @@ template: |
 output: '["Spotify", "Bluetooth", "TV", "Radio"]'
 {% endexample %}
 
-Or list every attribute:
+或者列出每个属性：
 
 {% example %}
 template: |
@@ -127,97 +127,97 @@ output: |
   source_list: ['Spotify', 'Bluetooth', 'TV', 'Radio']
 {% endexample %}
 
-## When does my template run?
+## 我的模板何时运行？
 
-A common source of confusion is "why isn't my template updating?", or the opposite: "why is it running so often?". Home Assistant decides when to re-evaluate a template based on what is _inside_ it.
+一个常见的困惑来源是“为什么我的模板不更新？”，或者相反：“为什么它运行得这么频繁？”。Home Assistant 根据模板_内部_的内容来决定何时重新计算模板。
 
-**Entity states.** When your template reads a state, like `states('sensor.temperature')`, Home Assistant watches that entity. The template runs again every time the entity's state changes.
+**实体状态。** 当你的模板读取一个状态，比如 `states('sensor.temperature')`，Home Assistant 会监视该实体。每当实体的状态变化时，模板就会重新运行。
 
-**Time functions.** Templates that use `now()`, `utcnow()`, `today_at`, `relative_time`, `time_since`, or `time_until` re-run at the start of every minute. For details, refer to [Getting the current time](/docs/templating/dates-and-times/#getting-the-current-time).
+**时间函数。** 使用 `now()`、`utcnow()`、`today_at`、`relative_time`、`time_since` 或 `time_until` 的模板会在每分钟开始时重新运行。详情请参阅[获取当前时间](/docs/templating/dates-and-times/#getting-the-current-time)。
 
-**Other variables.** Templates that depend on `this`, `trigger`, or other context variables only re-run when the context changes (a new trigger fires, the entity updates).
+**其他变量。** 依赖于 `this`、`trigger` 或其他上下文变量的模板只在上下文变化时重新运行（新的触发器触发、实体更新）。
 
-If you write a template that does not read any state or use one of these time functions, it runs _once_ at startup and never again. That is fine for constant values, but it's a common trap when you want a template to react to something.
+如果你编写的模板不读取任何状态，也不使用这些时间函数，它会在启动时运行_一次_，之后不再运行。这对于常量值来说没问题，但当你希望模板对某些变化做出反应时，这是一个常见的陷阱。
 
 <a id="why-does-it-work-in-tools-but-not-in-my-automation"></a>
 
-## Why does my template behave differently in Tools?
+## 为什么我的模板在工具中表现不同？
 
-The **Template editor** shows the result of your template right away. It updates the result while you type, and when the states that the template uses change. That makes it great for testing, but the editor does not run your template the same way as an automation or a template entity. A template can work in the editor and not in your automation, or the other way around.
+**模板编辑器**会立即显示模板的结果。它会在你输入时以及模板所使用的状态变化时更新结果。这使它非常适合测试，但编辑器运行模板的方式与自动化或模板实体并不相同。模板可能在编辑器中正常工作而在自动化中不行，反之亦然。
 
 {% details "Template with `this` or `trigger` shows an error or an empty result in the editor" %}
 
-### Symptom 1
+### 症状 1
 
-Your template uses `this` or `trigger`, for example, `{{ trigger.to_state.state }}`. In the **Template editor**, it shows an error, or a warning and an empty result.
+你的模板使用了 `this` 或 `trigger`，例如 `{{ trigger.to_state.state }}`。在**模板编辑器**中，它显示错误，或者显示警告和空结果。
 
-#### Cause
+#### 原因
 
-The editor does not have the variables `this` and `trigger`. Home Assistant only provides them when the template runs in certain places, such as an automation or a template entity.
+编辑器没有 `this` 和 `trigger` 变量。Home Assistant 只在模板于某些地方运行时才提供它们，例如自动化或模板实体中。
 
-#### Resolution
+#### 解决方法
 
-1. In the **Template editor**, at the top of the template, define the variables yourself with `{% set %}`, using the values you expect. For an example, refer to [testing an incoming-data template](/docs/templating/where-to-use/#testing-an-incoming-data-template).
-2. Check the result.
-   - Result: The editor shows the result that the template gives with these values.
+1. 在**模板编辑器**中，在模板顶部用 `{% set %}` 自己定义这些变量，使用你期望的值。有关示例，请参阅[测试传入数据的模板](/docs/templating/where-to-use/#testing-an-incoming-data-template)。
+2. 检查结果。
+   - 结果：编辑器显示模板在这些值下给出的结果。
 
 {% enddetails %}
 
 {% details "Template trigger does not react" %}
 
-### Symptom 2
+### 症状 2
 
-In the **Template editor**, the result of your template is true, but the automation with the template trigger does not start.
+在**模板编辑器**中，模板的结果为 true，但带有模板触发器的自动化却没有启动。
 
-#### Cause
+#### 原因
 
-A template trigger only reacts when the result of the template changes from false to true. The editor only shows the current result. If the result is already true when you load the automation, the trigger does not react until the result has been false again.
+模板触发器只在模板的结果从 false 变为 true 时才做出反应。编辑器只显示当前结果。如果你加载自动化时结果已经是 true，触发器在结果再次变为 false 之前不会做出反应。
 
-#### Resolution
+#### 解决方法
 
-1. Make sure the result of the template is false, for example, by changing the state that the template checks.
-2. Cause the change that makes the result true.
-   - Result: The trigger reacts, and the automation starts.
+1. 确保模板的结果为 false，例如，通过改变模板所检查的状态。
+2. 制造使结果变为 true 的变化。
+   - 结果：触发器做出反应，自动化启动。
 
 {% enddetails %}
 
-## Common mistakes
+## 常见错误
 
-- **Sensor gives text, not a number.** Use `| float(0)` or `| int(0)`.
-- **Entity is `unknown` or `unavailable`.** Check it first with `if has_value(...)`, or give `float` and `int` a fallback, such as `| float(0)`.
-- **Variable changes inside a loop are lost.** Use [`namespace`](/template-functions/namespace/).
-- **YAML refuses to load your template.** Check quoting. See [Templates in YAML](/docs/templating/yaml/).
-- **Template appears as literal text in output.** The field does not support templating, or the template is inside a `{% raw %}` / `{% endraw %}` block.
-- **Template evaluates at the wrong time.** Triggers and conditions are checked on change, not continuously. A template condition that depends on `now()` only re-checks when something else triggers.
-- **Comparing text to a number.** `'6' < '10'` is `False` because text is compared alphabetically, not numerically. Convert with `| float(0)` or `| int(0)` on both sides first.
+- **传感器给出的是文本而不是数字。** 使用 `| float(0)` 或 `| int(0)`。
+- **实体是 `unknown` 或 `unavailable`。** 先用 `if has_value(...)` 检查，或者给 `float` 和 `int` 提供一个回退值，例如 `| float(0)`。
+- **循环内变量的更改丢失了。** 使用 [`namespace`](/template-functions/namespace/)。
+- **YAML 拒绝加载你的模板。** 检查引号。参见 [YAML 中的模板](/docs/templating/yaml/)。
+- **模板在输出中显示为字面文本。** 该字段不支持模板，或者模板位于 `{% raw %}` / `{% endraw %}` 块内。
+- **模板在错误的时间计算。** 触发器和条件是在变化时检查的，而不是持续检查。依赖于 `now()` 的模板条件只有在其他东西触发时才会重新检查。
+- **将文本与数字进行比较。** `'6' < '10'` 是 `False`，因为文本是按字母顺序而不是按数值比较的。先在两边用 `| float(0)` 或 `| int(0)` 进行转换。
 
-## Common Python mistakes
+## 常见的 Python 错误
 
-Templates use [Jinja2](https://jinja.palletsprojects.com/), a templating engine built on top of Python, but the syntax is not the same as Python. A few things that work in Python don't work in templates:
+模板使用 [Jinja2](https://jinja.palletsprojects.com/)，这是一个构建在 Python 之上的模板引擎，但它的语法与 Python 并不相同。一些在 Python 中可行的东西在模板中不起作用：
 
-- **No `print()`.** Write `{{ expression }}` to show a value. There is no print statement.
-- **No `import`.** You cannot import modules. The functions available to you are the ones in the [template functions reference](/template-functions/) plus the standard Jinja filters.
-- **No `=` inside `{{ }}` for assignment.** Use `{% set name = value %}` to create a variable. Inside `{{ }}`, `=` does not exist.
-- **Tests are lowercase.** In Python, you write `is None`. In templates, `is` runs a test, and test names are lowercase, so write `is none`. `is None` gives the error `No test named 'None'`. As values, `None`, `True`, and `False` work in either case, such as `none` or `None`.
-- **No f-strings.** Python's `f"hello {name}"` is not template syntax. Use `"hello " ~ name` (the `~` joins text) or `{{ name }}` directly.
-- **No `while` loops.** Templates only support `for` loops.
-- **List and dict methods are limited.** Read-only methods like `.items()`, `.values()`, `.keys()`, `.get()`, `.split()`, `.lower()`, and `.upper()` work fine. Methods that mutate a value in place, like `.append()`, `.pop()`, or `.update()`, are blocked as unsafe. To build up a list across loop iterations, use a [`namespace`](/template-functions/namespace/) instead. For the blocked methods and their alternatives, refer to [Methods that change a list](/docs/templating/python-methods/#methods-that-change-a-list).
+- **没有 `print()`。** 使用 `{{ expression }}` 来显示值。没有 print 语句。
+- **没有 `import`。** 你不能导入模块。你可用的函数是[模板函数参考](/template-functions/)中的函数加上标准的 Jinja 过滤器。
+- **`{{ }}` 内没有用于赋值的 `=`。** 使用 `{% set name = value %}` 来创建变量。在 `{{ }}` 内，`=` 不存在。
+- **测试名称是小写的。** 在 Python 中，你写 `is None`。在模板中，`is` 用于运行一个测试，而测试名称是小写的，所以要写 `is none`。`is None` 会给出错误 `No test named 'None'`。作为值，`None`、`True` 和 `False` 大小写均可，例如 `none` 或 `None`。
+- **没有 f-strings。** Python 的 `f"hello {name}"` 不是模板语法。使用 `"hello " ~ name`（`~` 用于连接文本）或直接使用 `{{ name }}`。
+- **没有 `while` 循环。** 模板只支持 `for` 循环。
+- **列表和字典方法有限。** 只读方法如 `.items()`、`.values()`、`.keys()`、`.get()`、`.split()`、`.lower()` 和 `.upper()` 可以正常使用。会原地修改值的方法，如 `.append()`、`.pop()` 或 `.update()`，会被视为不安全而阻止使用。要在循环迭代中逐步构建列表，请改用 [`namespace`](/template-functions/namespace/)。有关被阻止的方法及其替代方案，请参阅[修改列表的方法](/docs/templating/python-methods/#methods-that-change-a-list)。
 
-## Next steps
+## 后续步骤
 
-- Looking up a specific error message? See [Error messages and fixes](/docs/templating/errors/).
-- Need a working example to compare against? Browse [Common template patterns](/docs/templating/patterns/).
-- Want to refresh the basics? Review [Template syntax](/docs/templating/syntax/).
+- 想查找特定的错误信息？参见[错误信息与修复方法](/docs/templating/errors/)。
+- 需要一个可用的示例来对比？浏览[常见模板模式](/docs/templating/patterns/)。
+- 想温习基础知识？回顾[模板语法](/docs/templating/syntax/)。
 
-## Still stuck?
+## 仍然卡住了？
 
-The Home Assistant community is quick to help: join [Discord](https://discord.gg/home-assistant) for real-time chat, post on the [community forum](https://community.home-assistant.io) with your template and expected result, or share on [our subreddit](https://reddit.com/r/homeassistant). When you ask, include these four things and the answer usually comes within minutes:
+Home Assistant 社区乐于提供帮助：加入 [Discord](https://discord.gg/home-assistant) 进行实时聊天，在[社区论坛](https://community.home-assistant.io)上发布你的模板和期望结果，或者在[我们的 subreddit](https://reddit.com/r/homeassistant) 上分享。提问时，请包含以下四项内容，通常几分钟内就会得到答案：
 
-- The template you are using (copied from the editor, where you can see what it runs against).
-- What you expected the result to be.
-- What the actual result or error was.
-- The entity IDs involved (from {% my tools_states title="**Settings** > **Tools** > **States**" %}).
+- 你正在使用的模板（从编辑器中复制，在那里你可以看到它针对什么运行）。
+- 你期望的结果是什么。
+- 实际的结果或错误是什么。
+- 涉及的实体 ID（来自 {% my tools_states title="**设置** > **工具** > **状态**" %}）。
 
 {% tip %}
-AI assistants like ChatGPT or Claude can also explain or fix templates when you describe what you want in plain language.
+像 ChatGPT 或 Claude 这样的 AI 助手也可以在你用通俗语言描述需求时，解释或修复模板。
 {% endtip %}

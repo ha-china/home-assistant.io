@@ -1,25 +1,25 @@
 ---
 type: card
-title: "Tile card"
-sidebar_label: Tile
-description: "The tile card gives you a quick overview of an entity. The card allows you to toggle the entity, show the more info dialog, or custom actions."
+title: "磁贴卡片"
+sidebar_label: 磁贴
+description: "磁贴卡片可让你快速概览某个实体。该卡片允许你切换实体、显示更多信息对话框，或执行自定义操作。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片操作
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体与卡片命名
   - docs:  /dashboards/features/
-    title: Card features
+    title: 卡片功能
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The tile card gives you a quick overview of an {% term entity %}. The card allows you to add tap actions, and features to control the entity. You can also select the {% term entity %} to open the {% term "more info dialog" %}. A badge is shown for some {% term entities %} like the [climate](/integrations/climate) or [person](/integrations/person) {% term entities %}.
+磁贴卡片可让你快速概览某个{% term entity %}。该卡片允许你添加点按操作，以及用于控制该实体的功能。你还可以选择该{% term entity %}以打开{% term "more info dialog" %}。对于某些{% term entities %}（例如[气候](/integrations/climate)或[人员](/integrations/person){% term entities %}），会显示一个徽章。
 
 <p class='img'>
-  <img src='/images/dashboards/tile_card_tap_action.webp' alt='Screenshot of tile cards'>
-  The circular background behind an icon indicates that there is a tap action.
-  The "Downstairs" and "Upstairs" climate entities have a badge and a feature that is bottom-aligned.
+  <img src='/images/dashboards/tile_card_tap_action.webp' alt='磁贴卡片截图'>
+  图标后面的圆形背景表示存在点按操作。
+  “Downstairs”和“Upstairs”气候实体带有一个徽章以及一个底部对齐的功能。
 </p>
 
 {% include dashboard/edit_dashboard.md %}
@@ -31,85 +31,85 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体与卡片命名](/dashboards/naming/)。
   type: [string, map, list]
 icon:
   required: false
-  description: Overwrites the entity icon.
+  description: 覆盖实体图标。
   type: string
 color:
   required: false
-  description: Set the color when the entity is active. By default, the color is based on `state`, `domain`, and `device_class` of your entity. It accepts [color token](/dashboards/tile/#available-colors) or hex color code.
+  description: 设置实体处于活动状态时的颜色。默认情况下，颜色基于实体的`state`、`domain`和`device_class`。它接受[颜色令牌](/dashboards/tile/#available-colors)或十六进制颜色代码。
   type: string
   default: state
 show_entity_picture:
   required: false
-  description: If your entity has a picture, it will replace the icon.
+  description: 如果实体有图片，图片将替换图标。
   type: boolean
   default: false
 vertical:
   required: false
-  description: Displays the icon above the name and state.
+  description: 将图标显示在名称和状态上方。
   type: boolean
   default: false
 hide_state:
   required: false
-  description: Hide the entity state.
+  description: 隐藏实体状态。
   type: boolean
   default: false
 state_content:
   required: false
   description: >
-    Content to display for the state. Can be `state`, `last_changed`, `last_updated`, or any attribute of the entity. Can be either a string with a single item, or a list of string items. Default depends on the entity domain.
+    用于显示状态的内容。可以是`state`、`last_changed`、`last_updated`，或实体的任意属性。可以是包含单个项的字符串，也可以是字符串项的列表。默认值取决于实体所属域。
   type: [string, list]
 time_format:
   required: false
   description: >
-    Controls how timestamps in `state_content` are formatted. Valid values are `relative`, `total`, `date`, `time`, and `datetime`. Can also be defined as a map with a `type` key and an optional `style` key (`long` or `short`).
+    控制`state_content`中时间戳的格式。有效值为`relative`、`total`、`date`、`time`和`datetime`。也可以定义为包含`type`键以及可选`style`键（`long`或`short`）的映射。
   type: [string, map]
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will show the more info dialog.
+  description: 点按卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。默认情况下，会显示更多信息对话框。
   type: map
 hold_action:
   required: false
-  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点按并按住时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 icon_tap_action:
   required: false
-  description: Action taken on icon card tap. See [action documentation](/dashboards/actions/#tap-action). By default, it will `toggle` the entity (if possible), otherwise, show the more info dialog.
+  description: 点按图标时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。默认情况下，会切换（`toggle`）实体（如果可行），否则显示更多信息对话框。
   type: map
 icon_hold_action:
   required: false
-  description: Action taken on icon tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点按并按住图标时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 icon_double_tap_action:
   required: false
-  description: Action taken on icon double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击图标时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 features:
   required: false
-  description: Additional widgets to control your entity. See [available features](/dashboards/features).
+  description: 用于控制实体的额外小部件。请参阅[可用功能](/dashboards/features)。
   type: list
 features_position:
   required: false
-  description: Position of the features on the tile card. Can be `bottom` or `inline`. When set to `inline`, the first feature is displayed next to the name and any remaining features are displayed below it, two per row. A feature that is alone on a row takes the full width. `inline` is not compatible with the `vertical` option.
+  description: 功能在磁贴卡片上的位置。可以是`bottom`或`inline`。设置为`inline`时，第一个功能显示在名称旁边，其余功能显示在其下方，每行两个。若某一行只有一个功能，则该功能占满整行宽度。`inline`与`vertical`选项不兼容。
   type: string
   default: bottom
 
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-Alternatively, the card can be configured using YAML:
+或者，也可以使用 YAML 配置该卡片：
 
 ```yaml
 type: tile
@@ -155,6 +155,6 @@ features:
       - return_home
 ```
 
-## Available colors
+## 可用颜色
 
-The following colors are available to colorize the tile card: `primary`, `accent`, `disabled`, `red`, `pink`, `purple`, `deep-purple`, `indigo`, `blue`, `light-blue`, `cyan`, `teal`, `green`, `light-green`, `lime`, `yellow`, `amber`, `orange`, `deep-orange`, `brown`, `grey`, `blue-grey`, `black`, `white`, or any hex color code (for example, `#93c47d`).
+以下颜色可用于为磁贴卡片着色：`primary`、`accent`、`disabled`、`red`、`pink`、`purple`、`deep-purple`、`indigo`、`blue`、`light-blue`、`cyan`、`teal`、`green`、`light-green`、`lime`、`yellow`、`amber`、`orange`、`deep-orange`、`brown`、`grey`、`blue-grey`、`black`、`white`，或任意十六进制颜色代码（例如`#93c47d`）。

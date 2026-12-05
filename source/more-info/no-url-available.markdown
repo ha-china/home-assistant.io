@@ -1,64 +1,64 @@
 ---
-title: "No URL Available"
-description: "More information on how to resolve the No URL Available message in Home Assistant."
+title: "无可用 URL"
+description: "有关如何解决 Home Assistant 中“无可用 URL”消息的更多信息。"
 related:
   - url: https://support.nabucasa.com/hc/categories/24734619902749
-    title: Home Assistant Link user documentation
+    title: Home Assistant Link 用户文档
 ---
 
-When Home Assistant serves you the "No URL Available" message, you are probably trying to set up or configuring an integration that requires your account to be linked.
+当 Home Assistant 向您显示“无可用 URL”消息时，您可能正在尝试设置或配置一个需要关联您账户的集成（integration）。
 
-## What happened
+## 发生了什么
 
-The authentication method for linking such an account is called OAuth2, and is a modern and more common way of linking systems together, by logging in with the provider of the data.
+关联此类账户所使用的身份验证方法称为 OAuth2，这是一种现代且更常见的系统互联方式，通过登录数据提供方来完成关联。
 
-This means Home Assistant will redirect you to the provider to log in. After the login is successful, the third-party provider will redirect you back to your Home Assistant instance.
+这意味着 Home Assistant 会将您重定向到提供方进行登录。登录成功后，第三方提供方会将您重定向回您的 Home Assistant 实例。
 
-For the third-party to be able to redirect/link you back to Home Assistant after authentication, Home Assistant needs to tell the third-party application about the URL to access Home Assistant on / to redirect back to. Unfortunately, if the "No URL Available" error occurs, Home Assistant hasn't been able to figure out that URL.
+为了让第三方在身份验证后能够将您重定向/关联回 Home Assistant，Home Assistant 需要告知第三方应用程序用于访问 Home Assistant 的 URL / 重定向回的地址。遗憾的是，如果出现“无可用 URL”错误，说明 Home Assistant 未能确定该 URL。
 
-## How to solve it
+## 如何解决
 
-Home Assistant will try to find the URL you are currently using in your browser to use as this redirect URL for the authentication. However, Home Assistant is only able to determine this, if the URL is known in the configuration.
+Home Assistant 会尝试查找您当前在浏览器中使用的 URL，并将其用作身份验证的重定向 URL。然而，只有当该 URL 已在配置中设置时，Home Assistant 才能确定它。
 
-There are multiple options to consider:
+有多种可选方案：
 
-### Using Nabu Casa Home Assistant Link
+### 使用 Nabu Casa Home Assistant Link
 
-If you have Nabu Casa's [Home Assistant Link](https://support.nabucasa.com/hc/en-us/categories/24734619902749), the easiest way to resolve this, is by visiting your Home Assistant instance from the remote URL.
+如果您拥有 Nabu Casa 的 [Home Assistant Link](https://support.nabucasa.com/hc/en-us/categories/24734619902749)，解决此问题最简单的方法是通过远程 URL 访问您的 Home Assistant 实例。
 
-Go to {% my link title="**Settings** > **Home Assistant Link**" %}.
+前往 {% my link title="**Settings** > **Home Assistant Link**" %}。
 
-Visit your instance on the remote URL. Now you can set up the integration as normal, without getting the "No URL Available" message.
+通过远程 URL 访问您的实例。现在您可以正常设置集成，而不会出现“无可用 URL”消息。
 
-### Using your instance by IP address
+### 通过 IP 地址访问您的实例
 
-If you are on your home network, you can visit your instance using the IP address of your instance.
+如果您在家庭网络中，可以使用实例的 IP 地址访问您的实例。
 
-For example, `https://192.168.1.2:8123`
+例如，`https://192.168.1.2:8123`
 
-Replace the IP with the IP address of your Home Assistant instance. If you don't know this, you could also skip this and try the next solution.
+请将 IP 替换为您的 Home Assistant 实例的 IP 地址。如果您不知道该地址，也可以跳过此步骤，尝试下一个解决方案。
 
-Now you can set up the integration as normal, without getting the No URL Available message.
+现在您可以正常设置集成，而不会出现“无可用 URL”消息。
 
-### Configuring the instance URL
+### 配置实例 URL
 
-Another good solution is configuring the Home Assistant instance URL in Home Assistant. By letting Home Assistant know about the URL you use to access it, Home Assistant will be able to deal with that in a situation like this.
+另一个不错的解决方案是在 Home Assistant 中配置 Home Assistant 实例的 URL。通过让 Home Assistant 知道您用于访问它的 URL，Home Assistant 将能够在类似情况下妥善处理。
 
-Go to {% my network title="**Settings** > **System** > **Network**" %}.
+前往 {% my network title="**Settings** > **System** > **Network**" %}。
 
-On this page, two fields that can resolve this issue: **Local Network** and **Internet**.
+在此页面上，有两个字段可以解决此问题：**本地网络**和**互联网**。
 
-- **Local Network**: The URL you type in your browser when you are **at home**, connected to your home network. For example, `http://homeassistant.local:8123`
-- **Internet**: The URL you type in your browser when you are **not home**, connected to your home network. For example, `https://example.duckdns.org`
+- **本地网络**：当您**在家**并连接到家庭网络时，在浏览器中输入的 URL。例如，`http://homeassistant.local:8123`
+- **互联网**：当您**不在家**、未连接到家庭网络时，在浏览器中输入的 URL。例如，`https://example.duckdns.org`
 
-Some additional notes:
+一些补充说明：
 
-- Don't use the Nabu Casa remote UI URL in any of these fields. The remote access will automatically be handled correctly.
-- If the address you use is the same for both the "at home" and "not home" situations, it is recommended to only use the **External URL** field.
-- The internal URL should preferably not use SSL (have `https://`) in it, as it might cause problems with casting to media devices.
-- If you do not have an external address for your Home Assistant instance, leave that field empty.
-- Ensure that the URL you provide matches the true address your browser uses to reach the instance. Many popular browsers will hide the www subdomain; if you try to configure `http://foo.bar`, but you're actually at `http://www.foo.bar`, OAuth will fail and you will receive this error. You can always check the actual domain by pasting `javascript:alert(document.location)` in your address bar and pressing enter.
+- 请勿在任何这些字段中使用 Nabu Casa 远程 UI URL。远程访问会自动正确处理。
+- 如果您在“在家”和“不在家”两种情况下使用的地址相同，建议仅使用**外部 URL**字段。
+- 内部 URL 最好不要使用 SSL（即包含 `https://`），因为这可能会导致投屏到媒体设备时出现问题。
+- 如果您的 Home Assistant 实例没有外部地址，请将该字段留空。
+- 确保您提供的 URL 与浏览器实际用于访问实例的真实地址一致。许多流行的浏览器会隐藏 www 子域名；如果您尝试配置 `http://foo.bar`，但实际上位于 `http://www.foo.bar`，OAuth 将会失败，您会收到此错误。您可以在地址栏中粘贴 `javascript:alert(document.location)` 并按回车键，随时查看实际域名。
 
-After setting the URLs, click save. There is no need to restart Home Assistant your changes are applied immediately.
+设置完 URL 后，点击保存。无需重启 Home Assistant，您的更改会立即生效。
 
-Now you can set up the integration as normal, without getting the No URL Available message.
+现在您可以正常设置集成，而不会出现“无可用 URL”消息。

@@ -1,21 +1,21 @@
 ---
-title: "What hardware do I need to run Home Assistant?"
-description: "Home Assistant needs a small, always-on device. Home Assistant Green is the recommended plug-and-play option, but you can also run it on a Raspberry Pi, mini PC, or virtual machine."
+title: "运行 Home Assistant 需要什么硬件？"
+description: "Home Assistant 需要一台小型、始终在线的设备。Home Assistant Green 是推荐的即插即用选项，但你也可以在 Raspberry Pi、迷你电脑或虚拟机上运行它。"
 ha_category: About Home Assistant
 ---
 
-Home Assistant runs on a small device in your home that stays on all the time. There are several options, depending on how much you want to do yourself:
+Home Assistant 运行在家中一台始终保持开启的小型设备上。根据你想要自己动手的程度，有几种选择：
 
-- [Home Assistant Green](/green/) is the recommended option for most people. It is a plug-and-play smart home hub that comes with Home Assistant already installed. You connect it to your network, and you are ready to go.
-- A [Raspberry Pi](/installation/raspberrypi/), mini PC, NUC, or [virtual machine](/installation/) is a good option if you already own suitable hardware or want to run Home Assistant alongside other services.
+- [Home Assistant Green](/green/) 是大多数人的推荐选项。它是一个即插即用的智能家居中枢，已预装 Home Assistant。只需将其连接到网络，即可开始使用。
+- 如果你已经拥有合适的硬件，或者想让 Home Assistant 与其他服务一起运行，[Raspberry Pi](/installation/raspberrypi/)、迷你电脑、NUC 或[虚拟机](/installation/)都是不错的选择。
 
-You may have read that you need a Raspberry Pi to run Home Assistant. That used to be the most common option, but it is no longer the only one. Home Assistant Green now provides a true plug-and-play experience for people who do not want to source and assemble their own hardware.
+你可能听说过运行 Home Assistant 需要 Raspberry Pi。这曾经是最常见的选择，但如今已不再是唯一的选择。对于不想自己采购和组装硬件的人来说，Home Assistant Green 现在提供了真正的即插即用体验。
 
-You can also add accessories like the [Home Assistant Connect ZBT-2](/connect/zbt-2/) for Zigbee, Thread, and Matter, or the [Home Assistant Voice Preview Edition](/voice-pe/) for local voice control.
+你还可以添加配件，例如支持 Zigbee、Thread 和 Matter 的 [Home Assistant Connect ZBT-2](/connect/zbt-2/)，或用于本地语音控制的 [Home Assistant Voice Preview Edition](/voice-pe/)。
 
-Learn more:
+了解更多：
 
 - [Home Assistant Green](/green/)
 - [Home Assistant Voice Preview Edition](/voice-pe/)
-- [How Home Assistant runs](/installation/how-home-assistant-runs/)
-- [Installation](/installation/)
+- [Home Assistant 的运行方式](/installation/how-home-assistant-runs/)
+- [安装](/installation/)

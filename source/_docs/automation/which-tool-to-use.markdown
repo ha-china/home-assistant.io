@@ -1,6 +1,6 @@
 ---
-title: "Which tool to use: automation, script, scene, blueprint, or helper"
-description: "Automations, scripts, scenes, blueprints, and helpers overlap. Learn how they differ, when to use which, and how to combine them."
+title: "该使用哪个工具：自动化、脚本、场景、蓝图还是辅助元素"
+description: "自动化、脚本、场景、蓝图和辅助元素有重叠之处。了解它们的区别、何时使用哪个，以及如何组合使用。"
 related:
   - docs: /docs/automation/basics/
     title: Understanding automations
@@ -12,90 +12,90 @@ related:
     title: About blueprints
 ---
 
-Home Assistant has five tools for making your home do things: automations, scripts, scenes, blueprints, and helpers. They overlap, and many tasks use more than one of them. This page explains what each tool is for, and how they work together.
+Home Assistant 提供五种让家中实现各种功能的工具：自动化、脚本、场景、蓝图和辅助元素（helper）。它们有重叠之处，许多任务会同时用到其中多个。本页介绍每种工具的用途，以及它们如何协同工作。
 
-## The five tools
+## 五种工具
 
-For each tool, this section says what it is, when to use it, and when another tool fits better. If you're not sure where to start: most things that you want to happen in your home start with an automation. Add the other tools when your automation needs them.
+本节针对每种工具说明它是什么、何时使用，以及何时使用其他工具更合适。如果你不知道从哪里开始：家中大多数想要实现的功能都始于一个自动化。当自动化需要时，再添加其他工具。
 
-### Automation
+### 自动化
 
-- What it is
-  - A set of steps that starts by itself when something changes, for example, when the sun sets or a door opens.
-- Use it when
-  - Something should happen in response to a change in your home.
-- Not for
-  - Steps that you mainly want to start yourself, for example, from a button on a dashboard. You can run the actions of an automation yourself, but a script is a better fit.
+- 它是什么
+  - 一组在发生变化时自动启动的步骤，例如，日落时或门打开时。
+- 何时使用
+  - 当家中发生某种变化时，需要有相应的事情发生。
+- 不适用于
+  - 主要由你自己启动的步骤，例如，通过仪表盘上的按钮。你可以自己运行自动化的动作，但脚本更合适。
 
-For details, refer to [Understanding automations](/docs/automation/basics/).
+详情请参阅[了解自动化](/docs/automation/basics/)。
 
-### Script
+### 脚本
 
-- What it is
-  - A saved list of steps that runs when you start it. It has no triggers.
-- Use it when
-  - You want to start the same steps from a dashboard, with Assist, or from several automations.
-  - You want to give the steps different values each time, with fields.
-- Not for
-  - Reacting to a change by itself. A script only runs when something starts it. Use an automation for that.
+- 它是什么
+  - 一组保存下来的步骤，在你启动时运行。它没有触发器。
+- 何时使用
+  - 你想从仪表盘、通过 Assist 或从多个自动化中启动相同的步骤。
+  - 你想通过字段（field）在每次运行时为步骤提供不同的值。
+- 不适用于
+  - 自行对变化做出反应。脚本只有在被启动时才会运行。这请使用自动化。
 
-For details, refer to [Scripts](/docs/script/).
+详情请参阅[脚本](/docs/script/)。
 
-### Scene
+### 场景
 
-- What it is
-  - A saved set of states for several devices, which Home Assistant applies all at once.
-- Use it when
-  - Several lights and devices should go into a specific state together, for example, dimmed lights and closed blinds for a movie night.
-- Not for
-  - Steps that happen one after the other, waiting, or decisions. Use a script or an automation for that.
+- 它是什么
+  - 为多个设备保存的一组状态，Home Assistant 会一次性应用它们。
+- 何时使用
+  - 多个灯光和设备需要同时进入特定状态，例如，电影之夜时调暗灯光并关闭窗帘。
+- 不适用于
+  - 依次执行的步骤、等待或决策。这请使用脚本或自动化。
 
-For details, refer to [Scenes](/docs/scene/).
+详情请参阅[场景](/docs/scene/)。
 
-### Blueprint
+### 蓝图
 
-- What it is
-  - A reusable template for an automation, a script, or a template entity, with inputs that you fill in.
-- Use it when
-  - You need the same automation for several rooms or devices.
-  - You want to use an automation that someone in the community has already made.
-- Not for
-  - Writing your own blueprint for an automation that you only need once. Create the automation directly instead.
+- 它是什么
+  - 用于自动化、脚本或模板实体（template entity）的可复用模板，带有需要你填写的输入项。
+- 何时使用
+  - 你需要为多个房间或设备使用相同的自动化。
+  - 你想使用社区中其他人已经制作好的自动化。
+- 不适用于
+  - 为只需要使用一次的自动化编写自己的蓝图。请直接创建自动化。
 
-For details, refer to [About blueprints](/docs/blueprint/).
+详情请参阅[关于蓝图](/docs/blueprint/)。
 
-### Helper
+### 辅助元素
 
-- What it is
-  - An {% term entity %} that you create yourself.
-  - Some helpers store a value or a state, for example, a toggle, a timer, a schedule, or a dropdown.
-  - Others calculate a value from other entities, for example, the minimum of several sensors.
-  - A few combine or control other entities, for example, a group of lights that you control as one light.
-- Use it when
-  - An automation needs to remember something, or you want to change how an automation behaves without editing it.
-- Not for
-  - Reacting to changes or doing steps one after the other. Use an automation or a script for that, and let it use the helper.
+- 它是什么
+  - 一个由你自己创建的 {% term entity %}。
+  - 有些辅助元素存储一个值或状态，例如，开关、计时器、日程或下拉列表。
+  - 另一些从其他实体计算出一个值，例如，多个传感器的最小值。
+  - 还有一些组合或控制其他实体，例如，作为一个整体控制的灯光组。
+- 何时使用
+  - 自动化需要记住某些内容，或者你想在不编辑自动化的情况下改变其行为。
+- 不适用于
+  - 对变化做出反应或依次执行步骤。这请使用自动化或脚本，并让它使用该辅助元素。
 
-You create helpers in {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}. For all helpers you can create, refer to the [list of helpers](/integrations/#helper).
+你在 {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %} 中创建辅助元素。有关可创建的所有辅助元素，请参阅[辅助元素列表](/integrations/#helper)。
 
-Some helpers calculate their value with a [template](/docs/templating/), a small piece of code that, for example, combines the values of several sensors.
+有些辅助元素使用[模板](/docs/templating/)计算其值，模板是一小段代码，例如，组合多个传感器的值。
 
-For details, refer to [Helpers](/docs/configuration/helpers/).
+详情请参阅[辅助元素](/docs/configuration/helpers/)。
 
-## Combining the tools
+## 组合使用这些工具
 
-Most of the time, you combine the tools. These combinations come up often:
+大多数情况下，你会组合使用这些工具。以下组合很常见：
 
-- An automation that activates a scene
-  - For example, when you start a movie, an automation activates the movie night scene. The scene holds the states, and the automation decides when.
-- An automation that runs a script
-  - If several automations should do the same steps, put the steps in a script, and let each automation run it. When you change the steps, you only change the script.
-- A toggle helper to pause an automation
-  - Create a [**Toggle**](/integrations/input_boolean/) helper, for example, "Motion lights active", and add a condition to the automation that checks it. To pause the automation, turn off the toggle. Anyone who can use the dashboard can do that, without editing the automation.
-- A timer helper instead of a long delay
-  - A [delay](/building-blocks/delay/) in an automation stops when Home Assistant restarts. A [**Timer**](/integrations/timer/) helper with **Restore state and time when Home Assistant starts** turned on continues after a restart. Start the timer in one automation, and react to it in another one with the [**Timer finished**](/triggers/timer.finished/) trigger.
-  - If the timer ran out while Home Assistant was off, the **Timer finished** trigger doesn't run when Home Assistant starts again. For details, refer to the [**Timer finished**](/triggers/timer.finished/) trigger.
-- A schedule helper instead of several time triggers
-  - A [**Schedule**](/integrations/schedule/) helper holds time blocks for each day of the week, for example, the hours when the heating should be on. An automation reacts with the [**Schedule block started**](/triggers/schedule.block_started/) trigger, or checks the [**Schedule is on**](/conditions/schedule.is_on/) condition. To change the times, you edit the schedule, not the automation.
-- A blueprint for the same automation in each room
-  - For example, a motion-activated light. Create the automation once from the blueprint for each room, and fill in that room's motion sensor and light.
+- 激活场景的自动化
+  - 例如，当你开始看电影时，一个自动化激活电影之夜场景。场景保存状态，自动化决定何时应用。
+- 运行脚本的自动化
+  - 如果多个自动化需要执行相同的步骤，请将这些步骤放入一个脚本中，并让每个自动化运行它。当你更改步骤时，只需更改脚本。
+- 使用开关辅助元素暂停自动化
+  - 创建一个[**Toggle**](/integrations/input_boolean/)辅助元素，例如，“Motion lights active”，并在自动化中添加一个检查它的条件。要暂停自动化，只需关闭该开关。任何能使用仪表盘的人都可以做到，无需编辑自动化。
+- 使用计时器辅助元素代替长时间延迟
+  - 自动化中的[延迟](/building-blocks/delay/)在 Home Assistant 重启时会停止。启用了 **Restore state and time when Home Assistant starts** 的[**Timer**](/integrations/timer/)辅助元素在重启后会继续。在一个自动化中启动计时器，在另一个自动化中使用[**Timer finished**](/triggers/timer.finished/)触发器对其做出反应。
+  - 如果计时器在 Home Assistant 关闭期间到期，则当 Home Assistant 再次启动时，**Timer finished** 触发器不会运行。详情请参阅[**Timer finished**](/triggers/timer.finished/)触发器。
+- 使用日程辅助元素代替多个时间触发器
+  - [**Schedule**](/integrations/schedule/)辅助元素保存一周中每天的时间段，例如，供暖应开启的小时数。自动化通过[**Schedule block started**](/triggers/schedule.block_started/)触发器做出反应，或检查[**Schedule is on**](/conditions/schedule.is_on/)条件。要更改时间，你只需编辑日程，而无需编辑自动化。
+- 使用蓝图在每个房间创建相同的自动化
+  - 例如，由动作感应触发的灯。基于蓝图为每个房间创建一次自动化，并填入该房间的动作传感器和灯。

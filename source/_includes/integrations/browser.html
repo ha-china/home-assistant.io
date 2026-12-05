@@ -132,28 +132,28 @@ join: ',' | split: ',' -%}
   <button type="button" class="browse-button" data-open-panel="category-panel">
     <iconify-icon class="browse-button-icon" icon="{% if current_category %}{{ current_category.icon }}{% else %}mdi:view-grid-outline{% endif %}"></iconify-icon>
     <span class="browse-button-label">
-      <span class="browse-button-category">{% if current_category %}{{ current_category.name }}{% else %}All categories{% endif %}</span>
+      <span class="browse-button-category">{% if current_category %}{{ current_category.name }}{% else %}所有分类{% endif %}</span>
       <span class="browse-button-subcategory">{% if current_subcategory %} › {{ current_subcategory.name }}{% endif %}</span>
     </span>
   </button>
   <button type="button" class="browse-button" data-open-panel="filters-panel">
     <iconify-icon icon="mdi:tune-variant"></iconify-icon>
-    <span class="browse-button-label">Filters <span class="filters-count"></span></span>
+    <span class="browse-button-label">筛选 <span class="filters-count"></span></span>
   </button>
 </div>
 
-<dialog class="browse-panel category-panel" id="category-panel" aria-label="Categories">
+<dialog class="browse-panel category-panel" id="category-panel" aria-label="分类">
   <div class="browse-panel-header">
-    <h2>Categories</h2>
-    <button type="button" class="browse-panel-close" data-close-panel aria-label="Close">
+    <h2>分类</h2>
+    <button type="button" class="browse-panel-close" data-close-panel aria-label="关闭">
       <iconify-icon icon="mdi:close"></iconify-icon>
     </button>
   </div>
   <div class="browse-panel-content">
-  <nav class="category-sidebar" aria-label="Integration categories">
+  <nav class="category-sidebar" aria-label="集成分类">
     <a href="/integrations/" class="category-link{% unless current_category %} active{% endunless %}" data-category=""{% unless current_category %} aria-current="page"{% endunless %}>
       <iconify-icon icon="mdi:view-grid-outline"></iconify-icon>
-      <span class="category-name">All integrations</span>
+      <span class="category-name">所有集成</span>
       <span class="category-count" data-category-count=""></span>
     </a>
     {%- for category in site.data.integration_categories %}
@@ -165,7 +165,7 @@ join: ',' | split: ',' -%}
       <span class="category-count" data-category-count="{{ category.slug }}"></span>
     </a>
     {%- if category.subcategories.size > 0 %}
-    <ul class="subcategory-nav" data-category="{{ category.slug }}" aria-label="Subcategories of {{ category.name }}"{% unless is_current %} hidden{% endunless %}>
+    <ul class="subcategory-nav" data-category="{{ category.slug }}" aria-label="{{ category.name }}的子分类"{% unless is_current %} hidden{% endunless %}>
       {%- for subcategory in category.subcategories %}
       {%- assign is_current_subcategory = false %}
       {%- if is_current and current_subcategory.slug == subcategory.slug %}{% assign is_current_subcategory = true %}{% endif %}
@@ -183,17 +183,17 @@ join: ',' | split: ',' -%}
   </nav>
   </div>
   <div class="browse-panel-footer">
-    <button type="button" class="browse-panel-show" data-close-panel>Show integrations</button>
+    <button type="button" class="browse-panel-show" data-close-panel>显示集成</button>
   </div>
 </dialog>
 
 <div class="integrations-main">
 
 
-<dialog class="browse-panel filters-panel" id="filters-panel" aria-label="Filters">
+<dialog class="browse-panel filters-panel" id="filters-panel" aria-label="筛选">
   <div class="browse-panel-header">
-    <h2>Filters</h2>
-    <button type="button" class="browse-panel-close" data-close-panel aria-label="Close">
+    <h2>筛选</h2>
+    <button type="button" class="browse-panel-close" data-close-panel aria-label="关闭">
       <iconify-icon icon="mdi:close"></iconify-icon>
     </button>
   </div>
@@ -203,13 +203,13 @@ join: ',' | split: ',' -%}
   <div class="grid-filters">
     <div class="grid__item one-quarter lap-one-whole palm-one-whole">
       <div class="integration-filter integration-filter-select">
-        <label class="filter-title" for="filter-connection">Connection</label>
+        <label class="filter-title" for="filter-connection">连接方式</label>
         <div class="filter-field">
           <iconify-icon class="filter-icon" icon="mdi:lan-connect"></iconify-icon>
           <select class="filter-select" name="connection" data-id="connection" id="filter-connection">
-            <option value="#">All connections</option>
-            <option value="local">Local</option>
-            <option value="cloud">Cloud</option>
+            <option value="#">所有连接方式</option>
+            <option value="local">本地</option>
+            <option value="cloud">云端</option>
           </select>
           <iconify-icon class="filter-chevron" icon="mdi:chevron-down"></iconify-icon>
         </div>
@@ -218,11 +218,11 @@ join: ',' | split: ',' -%}
 
     <div class="grid__item one-quarter lap-one-whole palm-one-whole">
       <div class="integration-filter integration-filter-select">
-        <label class="filter-title" for="filter-version">Version</label>
+        <label class="filter-title" for="filter-version">版本</label>
         <div class="filter-field">
           <iconify-icon class="filter-icon" icon="mdi:tag-outline"></iconify-icon>
           <select class="filter-select" name="versions" data-id="version" id="filter-version">
-            <option value="#">All versions</option>
+            <option value="#">所有版本</option>
             {%- for group in components_by_version -%}
             <optgroup label="{{ group.label }} ({{group.new_components_count}})">
               {%- for version in group.versions -%}
@@ -238,11 +238,11 @@ join: ',' | split: ',' -%}
 
     <div class="grid__item one-quarter lap-one-whole palm-one-whole">
       <div class="integration-filter integration-filter-select">
-        <label class="filter-title" for="filter-iot_class">IoT Class</label>
+        <label class="filter-title" for="filter-iot_class">IoT 类别</label>
         <div class="filter-field">
           <iconify-icon class="filter-icon" icon="mdi:access-point"></iconify-icon>
           <select class="filter-select" name="iot_classes" data-id="iot_class" id="filter-iot_class">
-            <option value="#">All IoT classes</option>
+            <option value="#">所有 IoT 类别</option>
             {%- for iot_class in iot_classes -%}
               {%- assign iot_class_count = components | where: 'ha_iot_class', iot_class | size -%}
               {%- if iot_class_count != 0 -%}
@@ -257,17 +257,17 @@ join: ',' | split: ',' -%}
 
     <div class="grid__item one-quarter lap-one-whole palm-one-whole">
       <div class="integration-filter integration-filter-select">
-        <label class="filter-title" for="filter-quality_scale">Quality Scale</label>
+        <label class="filter-title" for="filter-quality_scale">质量等级</label>
         <div class="filter-field">
           <iconify-icon class="filter-icon" icon="mdi:medal-outline"></iconify-icon>
           <select class="filter-select" name="quality_scales" data-id="quality_scale" id="filter-quality_scale">
-            <option value="#">All quality scales</option>
+            <option value="#">所有质量等级</option>
             {%- for quality_scale in quality_scales -%}
               {%- assign quality_scale_count = components | where: 'ha_quality_scale', quality_scale | size -%}
               {%- if quality_scale_count != 0 -%}
                 <option value="{{ quality_scale }}">
                   {%- case quality_scale -%}
-                    {%- when 'gold', 'silver', 'bronze' -%}{{ quality_scale | capitalize }} or higher
+                    {%- when 'gold', 'silver', 'bronze' -%}{{ quality_scale | capitalize }} 或更高
                     {%- else -%}{{ quality_scale | capitalize }}
                   {%- endcase -%}
                 </option>
@@ -281,7 +281,7 @@ join: ',' | split: ',' -%}
   </div>
   </div>
   <div class="browse-panel-footer">
-    <button type="button" class="browse-panel-show" data-close-panel>Show integrations</button>
+    <button type="button" class="browse-panel-show" data-close-panel>显示集成</button>
   </div>
 </dialog>
 
@@ -291,20 +291,20 @@ join: ',' | split: ',' -%}
     <div class="component-search">
       <form onsubmit="event.preventDefault(); return false">
         <input type="text" name="search" id="search" data-id="search" class="search text-input"
-          placeholder="Search integrations..." autofocus />
-        <button type="button" class="search-clear" aria-label="Clear search" style="display: none">
+          placeholder="搜索集成..." autofocus />
+        <button type="button" class="search-clear" aria-label="清除搜索" style="display: none">
           <iconify-icon icon="mdi:close-circle"></iconify-icon>
         </button>
       </form>
     </div>
-    <div class="quick-filters" role="group" aria-label="Quick filters">
+    <div class="quick-filters" role="group" aria-label="快速筛选">
       <button type="button" class="quick-filter" data-quick-filter="featured" aria-pressed="false">
         <iconify-icon icon="mdi:star"></iconify-icon>
-        Featured
+        精选
       </button>
       <button type="button" class="quick-filter" data-quick-filter="partners" aria-pressed="false">
         <iconify-icon icon="mdi:check-decagram"></iconify-icon>
-        Works with Home Assistant
+        适用于 Home Assistant
       </button>
       <span class="results-count" aria-live="polite"></span>
     </div>
@@ -428,7 +428,6 @@ join: ',' | split: ',' -%}
     function showsFeatured(state) {
       return state.featured === 'true' || isLanding(state);
     }
-
     function urlFor(state) {
       let path = '/integrations/';
       if (state.category) {
@@ -551,10 +550,10 @@ join: ',' | split: ',' -%}
       const total = integrations.filter(integration => inPlace(integration, state)).length;
       resultsCountEl.textContent =
         shown.length === total
-          ? `${total.toLocaleString('en-US')} integrations`
-          : `${shown.length.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} integrations`;
+          ? `${total.toLocaleString('en-US')} 个集成`
+          : `${shown.length.toLocaleString('en-US')} / ${total.toLocaleString('en-US')} 个集成`;
       document.querySelectorAll('.browse-panel-show').forEach(button => {
-        button.textContent = `Show ${shown.length} integration${shown.length === 1 ? '' : 's'}`;
+        button.textContent = `显示 ${shown.length} 个集成`;
       });
     }
 
@@ -565,8 +564,8 @@ join: ',' | split: ',' -%}
       const category = findCategory(state.category);
       const subcategory = category && category.subcategories.find(item => item.slug === state.subcategory);
       const title = subcategory
-        ? `${subcategory.name} integrations`
-        : category ? `${category.name} integrations` : MAIN_TITLE;
+        ? `${subcategory.name} 集成`
+        : category ? `${category.name} 集成` : MAIN_TITLE;
       document.title = `${title} - ${SITE_TITLE}`;
       document.querySelector('h1.title').textContent = title;
       updateBreadcrumbs(category, subcategory);
@@ -579,7 +578,7 @@ join: ',' | split: ',' -%}
       }
 
       document.querySelector('.browse-button-icon').setAttribute('icon', category ? category.icon : 'mdi:view-grid-outline');
-      document.querySelector('.browse-button-category').textContent = category ? category.name : 'All categories';
+      document.querySelector('.browse-button-category').textContent = category ? category.name : '所有分类';
       document.querySelector('.browse-button-subcategory').textContent = subcategory ? ` › ${subcategory.name}` : '';
 
       categoryLinks.forEach(link => {
@@ -614,8 +613,8 @@ join: ',' | split: ',' -%}
         document.querySelector('h1.title').before(breadcrumbsEl);
       }
 
-      const crumbs = [['/', 'Home']];
-      if (category) crumbs.push(['/integrations/', 'Integrations', '']);
+      const crumbs = [['/', '首页']];
+      if (category) crumbs.push(['/integrations/', '集成', '']);
       if (subcategory) crumbs.push([`/integrations/category/${category.slug}/`, category.name, category.slug]);
       breadcrumbsEl.hidden = crumbs.length === 1;
       breadcrumbsEl.replaceChildren(...crumbs.flatMap(([href, name, browseCategory], index) => {
@@ -906,8 +905,7 @@ join: ',' | split: ',' -%}
       if (integration.searchExtra.includes(term)) return 10;
       return 0;
     }
-
-    function searchScores(search) {
+function searchScores(search) {
       const phrase = normalizeText(search);
       const terms = phrase.split(' ').filter(Boolean);
       const scores = new Map();
@@ -920,31 +918,31 @@ join: ',' | split: ',' -%}
           score += termScore;
         }
         if (integration.searchTitle.startsWith(phrase) || integration.searchTitleGerman.startsWith(phrase)) score += 200;
-        // A small nudge for featured integrations, to break ties.
+        // 为精选集成稍作加权，以便打破平局。
         if (integration.featured) score += 3;
         scores.set(integration, score);
       });
       return scores;
     }
 
-    // Say why nothing shows, and offer only the ways out that apply.
+    // 说明为什么没有显示结果，并只提供适用的解决途径。
     function updateEmptyState(state, counts) {
       const filters = [...QUICK_FILTERS, ...FILTERS].filter(key => state[key] && state[key] !== 'false');
       const placeName = CATEGORY_NAMES[state.subcategory ? `${state.category}.${state.subcategory}` : state.category];
       const where = placeName ? ` in ${placeName}` : '';
       const text = noResultsEl.querySelector('.empty-state-text');
       if (state.search && filters.length) {
-        text.textContent = `Nothing matches “${state.search}”${where} with these filters.`;
+        text.textContent = `在${where}，没有任何结果与“${state.search}”及这些筛选条件匹配。`;
       } else if (state.search) {
-        text.textContent = `Nothing matches “${state.search}”${where}.`;
+        text.textContent = `在${where}，没有任何结果与“${state.search}”匹配。`;
       } else {
-        text.textContent = `No integrations${where} match these filters.`;
+        text.textContent = `${where}没有符合这些筛选条件的集成。`;
       }
 
       const show = (action, visible) => {
         noResultsEl.querySelector(`[data-empty-action="${action}"]`).style.display = visible ? '' : 'none';
       };
-      // Matches in other categories: point there, best first.
+      // 其他类别中的匹配：指向那里，最匹配的优先。
       const carried = carriedState(state);
       const elsewhere = state.category
         ? CATEGORIES.filter(category => counts.get(category.slug))
@@ -971,13 +969,13 @@ join: ',' | split: ',' -%}
       show('filters', filters.length > 0);
       const everywhereEl = noResultsEl.querySelector('[data-empty-action="everywhere"]');
       everywhereEl.href = urlFor(carried);
-      everywhereEl.textContent = `Show all ${everywhere.toLocaleString('en-US')} in every category`;
+      everywhereEl.textContent = `显示所有类别中的全部 ${everywhere.toLocaleString('en-US')} 个结果`;
     }
 
-    // The cards are built once; filters only show, hide, and order them, so
-    // the list updates at once and loaded logos stay loaded.
+    // 卡片只构建一次；筛选器只负责显示、隐藏和排序，因此
+    // 列表会立即更新，且已加载的徽标保持加载状态。
     function renderCards() {
-      // Note: Assumes all data has already been sanitized
+      // 注意：假定所有数据均已消毒
       componentContainerEl.innerHTML = integrations.map(component => `
         <a href="${component.url}" class="option-card">
           <div class="img-container">${buildImageEl(component)}</div>
@@ -986,18 +984,18 @@ join: ',' | split: ',' -%}
         `).join('\n') + `
         <div class="empty-state" style="display: none">
           <iconify-icon icon="mdi:magnify-close"></iconify-icon>
-          <h2>No integrations found</h2>
+          <h2>未找到集成</h2>
           <p class="empty-state-text"></p>
           <div class="empty-state-elsewhere" hidden>
-            <p>Found in other categories:</p>
+            <p>在其他类别中找到：</p>
             <div class="empty-state-categories"></div>
           </div>
           <div class="empty-state-actions">
-            <button type="button" class="empty-state-action" data-empty-action="search">Clear search</button>
-            <a class="empty-state-action" data-empty-action="everywhere" href="/integrations/">Search all categories</a>
-            <button type="button" class="empty-state-action" data-empty-action="filters">Clear filters</button>
+            <button type="button" class="empty-state-action" data-empty-action="search">清除搜索</button>
+            <a class="empty-state-action" data-empty-action="everywhere" href="/integrations/">搜索所有类别</a>
+            <button type="button" class="empty-state-action" data-empty-action="filters">清除筛选条件</button>
           </div>
-          <p class="empty-state-marketplace">The community may have made an integration that isn't listed here. You can install it from the <a href="/integrations/marketplace/">Marketplace</a> in Home Assistant.</p>
+          <p class="empty-state-marketplace">社区可能制作了未在此列出的集成。你可以在 Home Assistant 中通过<a href="/integrations/marketplace/">市场（Marketplace）</a>安装它。</p>
         </div>`;
       const cards = componentContainerEl.querySelectorAll('.option-card');
       integrations.forEach((integration, index) => {
@@ -1019,10 +1017,10 @@ join: ',' | split: ',' -%}
       integration.shown = show;
     }
 
-    // Puts the shown cards in this order. The cards move in the page itself,
-    // so the keyboard and screen readers follow the same order. Hidden cards
-    // can stay where they are. Moving cards is costly, so only the cards
-    // that are out of place move: when you refine a search, often none at all.
+    // 将显示的卡片按此顺序排列。卡片在页面本身中移动，
+    // 因此键盘和屏幕阅读器会遵循相同的顺序。隐藏的卡片
+    // 可以留在原处。移动卡片开销较大，因此只移动位置
+    // 不正确的卡片：当你细化搜索时，通常一张都不用移动。
     function orderCards(ordered) {
       const position = new Map();
       [...componentContainerEl.children].forEach((card, index) => position.set(card, index));
@@ -1036,13 +1034,13 @@ join: ',' | split: ',' -%}
       }
     }
 
-    // The indexes of the longest run of numbers, not necessarily next to each
-    // other, that only go up. Those cards are already in order.
+    // 找出最长的一段只递增的数字序列（不必相邻）。
+    // 这些卡片已经处于正确的顺序。
     function longestIncreasing(numbers) {
       if (numbers.every((number, i) => i === 0 || numbers[i - 1] < number)) {
         return new Set(numbers.keys());
       }
-      // tails[length - 1] is the index that ends the best run of that length.
+      // tails[length - 1] 是结束该长度最佳序列的索引。
       const tails = [];
       const previous = [];
       numbers.forEach((number, i) => {
@@ -1072,11 +1070,11 @@ join: ',' | split: ',' -%}
       return `<img src="${urlBase}.png" srcset="${urlBase}@2x.png 2x" loading="lazy" decoding="async" alt="">`;
     }
 
-    // The URL, the headings, the sidebar, and Back and Forward work right
-    // away. The list follows once the integrations are in.
+    // URL、标题、侧边栏以及后退和前进功能立即生效。
+    // 列表会在集成加载完成后随之更新。
     upgradeOldURL();
-    // Back and Forward show the page as it was, so a search that was not
-    // saved yet is left behind.
+    // 后退和前进会显示页面当时的状态，因此尚未保存的
+    // 搜索会被丢弃。
     window.addEventListener('popstate', () => {
       clearTimeout(saveSearchTimeout);
       unsavedSearch = null;
@@ -1094,7 +1092,7 @@ join: ',' | split: ',' -%}
         init();
       })
       .catch(() => {
-        resultsCountEl.textContent = "The integrations couldn't be loaded. Reload the page to try again.";
+        resultsCountEl.textContent = "无法加载集成。请重新加载页面后重试。";
       });
   })();
 </script>
@@ -1108,9 +1106,9 @@ join: ',' | split: ',' -%}
   its own integrations.
 {%- endcomment -%}
 <noscript>
-  <nav class="noscript-categories" aria-label="Integration categories">
+  <nav class="noscript-categories" aria-label="集成类别">
     <ul>
-      <li><a href="/integrations/">All integrations</a></li>
+      <li><a href="/integrations/">所有集成</a></li>
       {%- for category in site.data.integration_categories %}
       <li><a href="/integrations/category/{{ category.slug }}/">{{ category.name }}</a></li>
       {%- endfor %}

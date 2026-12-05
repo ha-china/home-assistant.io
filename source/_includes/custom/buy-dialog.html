@@ -15,11 +15,11 @@
             </div>
         </div>
         {% if site.data.products[include.product].new %}
-            <div class="alert"><strong>New product!</strong> Stock may be limited, and please be patient while our distributors' product pages go live.</div>
+            <div class="alert"><strong>新产品！</strong>库存可能有限，经销商的产品页面上线期间，请耐心等待。</div>
         {% endif %}
         <div class="ha-buy-dialog-content">
             <div class="ha-buy-dialog-sidebar">
-                <div class="ha-buy-dialog-sidebar-label">Shipping to</div>
+                <div class="ha-buy-dialog-sidebar-label">配送至</div>
                 <div class="ha-buy-dialog-sidebar-tabs">
                     {% for distributor_region in distributor_regions %}
                     <div class="ha-buy-dialog-sidebar-tab {% if forloop.first %}active{% endif %}" aria-role="tab" aria-selected="true" aria-controls="#{{ distributor_region.name | slugify }}" data-tab="#{{ distributor_region.name | slugify }}">
@@ -42,7 +42,7 @@
                             {{ distributor.name }}
                             {% endif %}
                             <span>
-                                Ships from {{ distributor.ship_from }}
+                                从 {{ distributor.ship_from }} 发货
                             </span>
                         </a>
                         {% endfor %}

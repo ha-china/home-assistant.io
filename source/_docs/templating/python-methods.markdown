@@ -1,30 +1,30 @@
 ---
-title: "Python methods you can use in templates"
-description: "A reference of common Python string, list, and dictionary methods available in templates."
+title: "模板中可用的 Python 方法"
+description: "模板中可用的常见 Python 字符串、列表和字典方法参考。"
 related:
   - docs: /template-functions/
-    title: Template functions reference
+    title: 模板函数参考
   - docs: /template-functions/upper/
-    title: "`upper` filter"
+    title: "`upper` 过滤器"
   - docs: /template-functions/replace/
-    title: "`replace` filter"
+    title: "`replace` 过滤器"
   - docs: /template-functions/join/
-    title: "`join` filter"
+    title: "`join` 过滤器"
   - docs: /docs/templating/dates-and-times/
-    title: Working with dates and times
+    title: 处理日期和时间
 ---
 
-Templates are built on top of Python, and many standard Python methods are available to you. You call them the same way you would in Python: put a dot after the value, then the method name and parentheses. These methods are not listed in the [template functions reference](/template-functions/) because they come from Python itself, but they solve a lot of common tasks.
+模板构建在 Python 之上，许多标准 Python 方法都可以使用。调用方式与在 Python 中相同：在值后面加一个点，然后是方法名和括号。这些方法没有列在[模板函数参考](/template-functions/)中，因为它们来自 Python 本身，但它们能解决很多常见任务。
 
-This page is a cheat sheet of the ones that come up most often in Home Assistant templates. When in doubt, open the {% my tools_template title="template editor" %} and try it.
+本页是 Home Assistant 模板中最常用方法的速查表。拿不准时，打开 {% my tools_template title="template editor" %} 试一试即可。
 
-## String methods
+## 字符串方法
 
-Everything Home Assistant stores as text supports these. Since entity states are always text (until you convert them), these work directly on `states()` results.
+Home Assistant 存储为文本的一切都支持这些方法。由于实体的状态始终是文本（除非你进行转换），这些方法可以直接作用于 `states()` 的结果。
 
 ### split
 
-Splits a piece of text into a list at each occurrence of a separator.
+在分隔符每次出现的位置将一段文本拆分为列表。
 
 {% example %}
 template: |
@@ -32,11 +32,11 @@ template: |
 output: "['light', 'living_room']"
 {% endexample %}
 
-Useful for breaking entity IDs into their domain and name, splitting comma-separated strings, or pulling words out of a sentence.
+适用于将实体 ID 拆分为域和名称、拆分逗号分隔的字符串，或从句子中提取单词。
 
 ### replace
 
-Replaces one piece of text with another.
+将一段文本替换为另一段文本。
 
 {% example %}
 template: '{{ "light.living_room".replace("_", " ") }}'
@@ -45,7 +45,7 @@ output: "light.living room"
 
 ### lower, upper, title, capitalize
 
-Change the case of a piece of text.
+改变一段文本的大小写。
 
 {% example %}
 template: |
@@ -62,7 +62,7 @@ output: |
 
 ### strip
 
-Removes whitespace from the start and end of a piece of text.
+移除一段文本开头和结尾的空白字符。
 
 {% example %}
 template: "'{{ '  hello world  '.strip() }}'"
@@ -71,7 +71,7 @@ output: "'hello world'"
 
 ### startswith, endswith
 
-Check whether a piece of text begins or ends with another piece of text.
+检查一段文本是否以另一段文本开头或结尾。
 
 {% example %}
 template: |
@@ -82,11 +82,11 @@ output: |
   True
 {% endexample %}
 
-These are very handy for filtering entity IDs by domain.
+这些方法非常适合按域过滤实体 ID。
 
 ### find, index, count
 
-`find` returns the position of a piece of text, or `-1` if not found. `index` does the same but raises an error when not found. `count` counts how many times it appears.
+`find` 返回一段文本的位置，未找到时返回 `-1`。`index` 功能相同，但未找到时会抛出错误。`count` 统计它出现的次数。
 
 {% example %}
 template: |
@@ -99,31 +99,31 @@ output: |
 
 ### join
 
-Joins a list into a single piece of text using a separator.
+使用分隔符将列表连接为一段文本。
 
 {% example %}
 template: "{{ ', '.join(['apples', 'oranges', 'pears']) }}"
 output: "apples, oranges, pears"
 {% endexample %}
 
-Note the order: you call `.join()` on the separator, passing the list in. There is also a [`join` filter](/template-functions/join/) that reads more naturally: `['apples', 'oranges', 'pears'] | join(', ')`.
+注意顺序：你在分隔符上调用 `.join()`，把列表作为参数传入。还有一个可读性更好的 [`join` 过滤器](/template-functions/join/)：`['apples', 'oranges', 'pears'] | join(', ')`。
 
 ### format
 
-Inserts values into a piece of text using placeholders.
+使用占位符将值插入一段文本中。
 
 {% example %}
 template: '{{ "Temperature: {} {}".format(22.5, "°C") }}'
 output: "Temperature: 22.5 °C"
 {% endexample %}
 
-## List methods
+## 列表方法
 
-Lists show up in attributes, such as the `source_list` of a media player, and as the result of filters like [`map`](/template-functions/map/) after `| list`.
+列表出现在属性中，例如媒体播放器的 `source_list`，也出现在 [`map`](/template-functions/map/) 等过滤器在 `| list` 之后的返回结果中。
 
 ### index, count
 
-`.index()` finds the position of the first item that matches. Positions start at `0`. `.count()` counts how many items match.
+`.index()` 查找第一个匹配项的位置。位置从 `0` 开始。`.count()` 统计匹配项的数量。
 
 {% example %}
 template: |
@@ -135,24 +135,24 @@ output: |
   Count: 2
 {% endexample %}
 
-### Methods that change a list
+### 会修改列表的方法
 
-Templates run in a sandbox that doesn't let a template change a list in place. Methods such as `.append()`, `.extend()`, `.insert()`, `.remove()`, `.pop()`, `.sort()`, `.reverse()`, and `.clear()` give the error `access to attribute 'append' of 'list' object is unsafe`, with the name of the method. The same applies to methods that change a dictionary, such as `.update()`, `.pop()`, and `.setdefault()`, and to methods that change a set, such as `.add()`.
+模板在沙箱中运行，不允许模板原地修改列表。诸如 `.append()`、`.extend()`、`.insert()`、`.remove()`、`.pop()`、`.sort()`、`.reverse()` 和 `.clear()` 之类的方法会报错 `access to attribute 'append' of 'list' object is unsafe`，其中包含方法名。对于修改字典的方法（如 `.update()`、`.pop()` 和 `.setdefault()`）以及修改集合的方法（如 `.add()`）也是如此。
 
-Instead, create a new list:
+作为替代，请创建一个新列表：
 
-- To add items, join two lists with `+`, such as `rooms + ['garage']`.
-- To sort a list, use the [`sort`](/template-functions/sort/) filter. To reverse it, use the [`reverse`](/template-functions/reverse/) filter, followed by `| list`, such as `rooms | reverse | list`.
-- To remove items, use the [`reject`](/template-functions/reject/) filter, such as `rooms | reject('eq', 'garage') | list`.
-- To build up a list in a loop, use a [`namespace`](/template-functions/namespace/).
+- 要添加元素，用 `+` 连接两个列表，例如 `rooms + ['garage']`。
+- 要排序列表，使用 [`sort`](/template-functions/sort/) 过滤器。要反转列表，使用 [`reverse`](/template-functions/reverse/) 过滤器，后面跟上 `| list`，例如 `rooms | reverse | list`。
+- 要移除元素，使用 [`reject`](/template-functions/reject/) 过滤器，例如 `rooms | reject('eq', 'garage') | list`。
+- 要在循环中逐步构建列表，使用 [`namespace`](/template-functions/namespace/)。
 
-## Dictionary methods
+## 字典方法
 
-Dictionaries show up in entity attributes, JSON responses, and action responses.
+字典出现在实体属性、JSON 响应和动作（action）响应中。
 
 ### items
 
-Iterate over a dictionary's key-value pairs.
+遍历字典的键值对。
 
 {% example %}
 template: |
@@ -166,7 +166,7 @@ output: |
 
 ### keys, values
 
-Get only the keys or only the values.
+只获取键或只获取值。
 
 {% example %}
 template: |
@@ -180,7 +180,7 @@ output: |
 
 ### get
 
-Fetch a value by key, with a fallback if the key is missing. With bracket lookup, a missing key gives an undefined value instead. It shows as empty text, with a warning in the logs, and math with it fails.
+按键获取值，键不存在时使用回退值。使用方括号查找时，缺失的键会返回未定义（undefined）值。它显示为空文本，并在日志中产生警告，且与它进行数学运算会失败。
 
 {% example %}
 template: |
@@ -192,9 +192,9 @@ output: |
   Age: unknown
 {% endexample %}
 
-### When a key name conflicts with a dict method
+### 当键名与字典方法冲突时
 
-If a dictionary has a key with the same name as a dict method (like `values`, `keys`, `items`, or `get`), dot notation returns the method, not the value. This commonly happens when parsing API responses.
+如果字典中有一个键与字典方法同名（如 `values`、`keys`、`items` 或 `get`），点号表示法返回的是方法而不是值。这在解析 API 响应时很常见。
 
 {% example %}
 template: |
@@ -203,13 +203,13 @@ template: |
 output: "[1, 2, 3]"
 {% endexample %}
 
-Use bracket notation (`response['values']`) when a key might collide with a method. It always reaches the dictionary value first.
+当键名可能与方法冲突时，请使用方括号表示法（`response['values']`）。它总是优先访问字典的值。
 
-## Datetime methods
+## 日期时间方法
 
-When you have a datetime (for example, from `now()`), you can reach into its parts or format it.
+当你拥有一个日期时间（例如来自 `now()`）时，可以访问它的各个部分或对其进行格式化。
 
-### Accessing parts
+### 访问各个部分
 
 {% example %}
 template: |
@@ -224,11 +224,11 @@ output: |
   Day:     4
 {% endexample %}
 
-`weekday()` returns Monday as `0` through Sunday as `6`. Use `isoweekday()` if you prefer Monday as `1` through Sunday as `7`.
+`weekday()` 返回周一为 `0` 到周日为 `6`。如果你更喜欢周一为 `1` 到周日为 `7`，请使用 `isoweekday()`。
 
-### Formatting with strftime
+### 使用 strftime 格式化
 
-`strftime` formats a datetime using format codes. It is covered in detail on the [Working with dates and times](/docs/templating/dates-and-times/) page, but here is the short version:
+`strftime` 使用格式代码对日期时间进行格式化。[处理日期和时间](/docs/templating/dates-and-times/)页面有详细介绍，这里是简短版本：
 
 {% example %}
 template: |
@@ -236,17 +236,17 @@ template: |
 output: "Saturday, April 4, 2026"
 {% endexample %}
 
-### Parsing with strptime
+### 使用 strptime 解析
 
-The reverse of `strftime`. Parses a piece of text into a datetime using a format string. See [`strptime`](/template-functions/strptime/).
+`strftime` 的逆操作。使用格式字符串将一段文本解析为日期时间。参见 [`strptime`](/template-functions/strptime/)。
 
-## Number methods
+## 数字方法
 
-Numbers have a few helpful methods.
+数字有一些实用的方法。
 
 ### is_integer
 
-Check whether a floating-point number has no decimal part.
+检查一个浮点数是否没有小数部分。
 
 {% example %}
 template: |
@@ -257,17 +257,17 @@ output: |
   False
 {% endexample %}
 
-## When to use methods vs filters
+## 何时使用方法与过滤器
 
-Both work for many tasks. Pick whichever reads better:
+对于许多任务，两者都可行。选择可读性更好的那个：
 
-- **Methods** (with a dot) come from Python. `"text".upper()`, `data.get("key")`.
-- **Filters** (with a pipe) come from the template engine and Home Assistant. `"text" | upper`, `data | default("key")`.
+- **方法**（用点号）来自 Python。`"text".upper()`、`data.get("key")`。
+- **过滤器**（用管道符）来自模板引擎和 Home Assistant。`"text" | upper`、`data | default("key")`。
 
-Filters chain more naturally when you have several transformations. Methods can be clearer for a single transformation or when the method returns something unusual. The [template functions reference](/template-functions/) lists all the filters Home Assistant provides.
+当你有多个转换时，过滤器链起来更自然。对于单个转换，或当方法返回不寻常的结果时，方法可能更清晰。[模板函数参考](/template-functions/)列出了 Home Assistant 提供的所有过滤器。
 
-## Next steps
+## 后续步骤
 
-- If you're looking for a specific transformation, check the [template functions reference](/template-functions/) first.
-- For template debugging, see [Debugging templates](/docs/templating/debugging/).
-- For date and time formatting in particular, read [Working with dates and times](/docs/templating/dates-and-times/).
+- 如果你在寻找某个特定的转换，请先查看[模板函数参考](/template-functions/)。
+- 有关模板调试，请参阅[调试模板](/docs/templating/debugging/)。
+- 特别是有关日期和时间格式化的内容，请阅读[处理日期和时间](/docs/templating/dates-and-times/)。

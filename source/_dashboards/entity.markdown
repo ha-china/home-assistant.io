@@ -1,33 +1,33 @@
 ---
 type: card
-title: "Entity card"
-sidebar_label: Entity
-description: "The entity card gives you a quick overview of your entity's state"
+title: "实体卡片"
+sidebar_label: 实体
+description: "实体卡片让您快速概览实体的状态"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/header-footer/
-    title: Card header and footer
+    title: 卡片页眉和页脚
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
 ---
 
-The entity card gives you a quick overview of your entity's state.
+实体卡片让您快速概览实体的状态。
 
 <p class='img'>
-  <img src='/images/dashboards/entity_card.png' alt='Screenshot of the entity card'>
-  Screenshot of the Entity card.
+  <img src='/images/dashboards/entity_card.png' alt='实体卡片截图'>
+  实体卡片截图。
 </p>
 
 {% include dashboard/edit_dashboard.md %}
 
-All options for this card can be configured via the user interface.
+此卡片的所有选项都可以通过用户界面进行配置。
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -36,54 +36,54 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。参见[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Entity name.
+  default: 实体名称。
 icon:
   required: false
-  description: Overwrites icon.
+  description: 覆盖图标。
   type: string
 state_color:
   required: false
-  description: Set to `true` to have icon colored when entity is active.
+  description: 设置为 `true` 时，当实体处于活动状态时图标会着色。
   type: boolean
   default: false  
 attribute:
   required: false
-  description: An attribute associated with the `entity`.
+  description: 与 `entity` 关联的属性。
   type: string
 unit:
   required: false
-  description: Unit of measurement given to data.
+  description: 数据的计量单位。
   type: string
-  default: Unit of measurement given by entity.
+  default: 实体给定的计量单位。
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 长按卡片时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 footer:
   required: false
-  description: Footer widget to render. See [footer documentation](/dashboards/header-footer/).
+  description: 要渲染的页脚小部件。参见[页脚文档](/dashboards/header-footer/)。
   type: map
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 - type: entity

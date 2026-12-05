@@ -1,52 +1,52 @@
 ---
-title: "Floors"
-description: "Group your areas per floor"
+title: "楼层"
+description: "按楼层对区域进行分组"
 related:
   - docs: /docs/organizing/areas/
-    title: Areas
+    title: 区域
   - docs: /docs/organizing/
   - docs: /docs/organizing/labels/
-    title: Labels
+    title: 标签
   - docs: /template-functions/#floor
-    title: Using floors in templates
+    title: 在模板中使用楼层
   - docs: /voice_control/aliases/
-    title: Using floor alias for voice assistants
+    title: 为语音助手使用楼层别名
 ---
 
-A floor in Home Assistant is a logical grouping of {% term areas %} meant to match your home's physical floors.
+Home Assistant 中的楼层是 {% term areas %} 的逻辑分组，用于对应您家中的实际楼层。
 
-Devices and entities cannot be assigned to floors directly but to areas. Floors can be used in {% term automations %} and {% term scripts %} as a target for {% term actions %}. For example, to turn off all the lights on the downstairs floor when you go to bed.
+设备和实体（entity）不能直接分配给楼层，只能分配给区域。楼层可以在 {% term automations %} 和 {% term scripts %} 中用作 {% term actions %} 的目标。例如，在您上床睡觉时关闭楼下所有灯光。
 
-## Creating a floor
+## 创建楼层
 
-Follow these steps to create a new floor.
+按照以下步骤创建新楼层。
 
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %} and select **Add** > **Create floor**.
-2. In the dialog, enter the floor details:
-   - Give the floor a **Name** (required).
-   - Under **Level**, enter the floor level.
-     - The number can be negative. For example, for underground floors.
-     - The level determines the default floor icon. It doesn't change the order of the floors. To change the order, refer to [Reordering floors on built-in dashboards](#reordering-floors-on-built-in-dashboards).
-   - Under **Icon**, select an icon from the [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/).
-   - Under **Areas**, select **Add area** to add the areas that are on this floor.
-   - Under **Aliases**, add alternative names.
-     - Aliases are alternative names used in [voice assistants](/voice_control/aliases/) to refer to an entity, area, or floor.
-3. Select **Create**.
-   - Result: A new floor is created.
+1. 前往 {% my areas title="**Settings** > **Areas, labels & zones**" %} 并选择 **Add** > **Create floor**。
+2. 在对话框中，输入楼层详细信息：
+   - 为楼层输入**名称**（必填）。
+   - 在**层级**下，输入楼层级别。
+     - 数字可以为负数。例如，用于地下楼层。
+     - 层级决定了默认的楼层图标。它不会改变楼层的排序。要更改排序，请参阅[在内置仪表盘上重新排序楼层](#reordering-floors-on-built-in-dashboards)。
+   - 在**图标**下，从 [Material Design Icons (MDI)](https://pictogrammers.com/library/mdi/) 中选择一个图标。
+   - 在**区域**下，选择 **Add area** 以添加位于此楼层的区域。
+   - 在**别名**下，添加替代名称。
+     - 别名是[语音助手](/voice_control/aliases/)用来指代实体、区域或楼层的替代名称。
+3. 选择 **Create**。
+   - 结果：新楼层已创建。
 
-    ![Floors on the Areas page](/images/organizing/create_floor_02.png)
-4. You can also [assign areas to that floor](/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels) later.
+    ![区域页面上的楼层](/images/organizing/create_floor_02.png)
+4. 您也可以稍后[将区域分配给该楼层](/docs/organizing/areas/#assigning-areas-to-floors-and-adding-labels)。
 
-## Reordering floors on built-in dashboards
+## 在内置仪表盘上重新排序楼层
 
 {% include organizing/reorder-areas.md %}
 
-## Deleting a floor
+## 删除楼层
 
-Follow these steps to delete a floor. Areas that are assigned to a floor will become unassigned. {% term Automations %} and {% term scripts %} or voice assistants that used a floor as a target will no longer work as they no longer have a target.
+按照以下步骤删除楼层。分配给楼层的区域将变为未分配状态。使用楼层作为目标的 {% term Automations %}、{% term scripts %} 或语音助手将不再工作，因为它们不再有目标。
 
-1. Go to {% my areas title="**Settings** > **Areas, labels & zones**" %}.
-2. Next to the floor, select **Menu** {% icon "mdi:dots-vertical" %} > **Delete floor**.
-3. To confirm, select **Delete**.
-   - Result: The floor is deleted. Its areas are no longer assigned to a floor.
-4. If you have {% term automations %}, {% term scripts %}, or voice assistants that used floors as a target, you will need to update these.
+1. 前往 {% my areas title="**Settings** > **Areas, labels & zones**" %}。
+2. 在楼层旁边，选择 **Menu** {% icon "mdi:dots-vertical" %} > **Delete floor**。
+3. 要确认，请选择 **Delete**。
+   - 结果：楼层已删除。其区域不再分配给任何楼层。
+4. 如果您有使用楼层作为目标的 {% term automations %}、{% term scripts %} 或语音助手，则需要更新它们。

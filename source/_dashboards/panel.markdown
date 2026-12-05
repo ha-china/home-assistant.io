@@ -1,25 +1,25 @@
 ---
 type: view
-title: Panel view
+title: 面板视图
 sidebar_label: Panel
-description: "The panel view shows a single card in the full width of the screen."
+description: "面板视图会在屏幕的整个宽度上显示单张卡片。"
 related:
   - docs: /dashboards/masonry/
-    title: Masonry view
+    title: 瀑布流视图
   - docs: /dashboards/sidebar/
-    title: Sidebar view
+    title: 侧边栏视图
 ---
 
-The panel view must have exactly one card. This card is rendered full-width.
+面板视图必须恰好包含一张卡片。这张卡片会以全宽渲染。
 
 <p class='img'>
-<img src='/images/dashboards/panel_view.png' alt='Screenshot of the panel view'>
-Screenshot of the panel view.
+<img src='/images/dashboards/panel_view.png' alt='面板视图的截图'>
+面板视图的截图。
 </p>
 
-This view doesn't have support for badges.
+此视图不支持徽章。
 
-This view is good when using cards like [map](/dashboards/map/), [horizontal stack](/dashboards/horizontal-stack/), [vertical stack](/dashboards/vertical-stack/), [picture elements](/dashboards/picture-elements/), or [picture glance](/dashboards/picture-glance/).
+此视图适合使用诸如[地图](/dashboards/map/)、[水平堆叠](/dashboards/horizontal-stack/)、[垂直堆叠](/dashboards/vertical-stack/)、[图片元素](/dashboards/picture-elements/)或[图片概览](/dashboards/picture-glance/)等卡片时使用。
 
 {% configuration %}
 type:

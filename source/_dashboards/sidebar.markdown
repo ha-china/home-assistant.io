@@ -1,8 +1,8 @@
 ---
 type: view
-title: Sidebar view
+title: 侧边栏视图
 sidebar_label: Sidebar
-description: "The sidebar view has 2 columns, a wide one and a smaller one on the right."
+description: "侧边栏视图有 2 列，一列较宽，右侧一列较窄。"
 related:
   - docs: /dashboards/masonry/
     title: Masonry view
@@ -14,31 +14,31 @@ related:
     title: About views
 ---
 
-The sidebar view has 2 columns, a wide one and a smaller one on the right.
+侧边栏视图有 2 列，一列较宽，右侧一列较窄。
 
 <p class='img'>
-<img src='/images/dashboards/sidebar_view.png' alt='Screenshot of the sidebar view'>
-Screenshot of the sidebar view used for the energy dashboard.
+<img src='/images/dashboards/sidebar_view.png' alt='侧边栏视图的截图'>
+用于能源仪表盘的侧边栏视图截图。
 </p>
 
-To move the card from the main column into the sidebar (right) (and vice versa), select the arrow {% icon "mdi:arrow-left-bold" %} {% icon "mdi:arrow-right-bold" %} button on the card.
+要将卡片从主列移到侧边栏（右侧）（反之亦然），请选择卡片上的箭头 {% icon "mdi:arrow-left-bold" %} {% icon "mdi:arrow-right-bold" %} 按钮。
 
 <p class='img'>
-<img src='/images/dashboards/sidebar_view_move_card.png' alt='Screenshot showing how to move a card'>
-Screenshot showing the arrow buttons to move a card.
+<img src='/images/dashboards/sidebar_view_move_card.png' alt='显示如何移动卡片的截图'>
+显示用于移动卡片的箭头按钮的截图。
 </p>
 
-On mobile, all cards are rendered in 1 column and kept in the order indicated in the YAML configuration.
+在移动设备上，所有卡片都以 1 列渲染，并按照 YAML 配置中指示的顺序排列。
 
-1. To view the YAML configuration, on the view tab, select the {% icon "mdi:pencil" %} icon to open the edit view.
-2. In the configuration dialog, select the three dots {% icon "mdi:dots-vertical" %} menu, and **Edit in YAML**.
+1. 要查看 YAML 配置，请在视图选项卡上选择 {% icon "mdi:pencil" %} 图标以打开编辑视图。
+2. 在配置对话框中，选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Edit in YAML**。
 
 <p class='img'>
-<img src='/images/dashboards/view_edit_config.png' alt='Screenshot showing where to edit the view configuration'>
-Screenshot showing where to edit the view configuration.
+<img src='/images/dashboards/view_edit_config.png' alt='显示在哪里编辑视图配置的截图'>
+显示在哪里编辑视图配置的截图。
 </p>
 
-## View configuration
+## 视图配置
 
 {% configuration %}
 type:
@@ -47,18 +47,18 @@ type:
   type: string
 {% endconfiguration %}
 
-## Cards configuration
+## 卡片配置
 
 {% configuration %}
 view_layout.position:
   required: false
-  description: "The position of the card, `main` or `sidebar`"
+  description: "卡片的位置，`main` 或 `sidebar`"
   type: string
 {% endconfiguration %}
 
-### Example
+### 示例
 
-The position of the card is configured using YAML with the `view_layout` option:
+卡片的位置通过 `view_layout` 选项在 YAML 中配置：
 
 ```yaml
 type: sidebar

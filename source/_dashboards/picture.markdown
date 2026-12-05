@@ -1,29 +1,29 @@
 ---
 type: card
-title: "Picture card"
-sidebar_label: Picture
-description: "The picture card allows you to set an image to use for navigation to various paths in your interface or to perform an action."
+title: "图片卡片"
+sidebar_label: 图片
+description: "图片卡片允许您设置一张图片，用于导航到界面中的各种路径或执行某个动作。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片动作
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The picture card allows you to set an image to use for navigation to various paths in your interface or to perform an action.
+图片卡片允许您设置一张图片，用于导航到界面中的各种路径或执行某个动作。
 
 <p class='img'>
-<img src='/images/dashboards/picture.png' alt='Screenshot of the picture card'>
-Screenshot of the picture card.
+<img src='/images/dashboards/picture.png' alt='图片卡片截图'>
+图片卡片截图。
 </p>
 
 {% include dashboard/add_picture_to_card.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -32,37 +32,37 @@ type:
   type: string
 image:
   required: true
-  description: "The URL of an image. When you want to store images in your Home Assistant installation use the [hosting files documentation](/integrations/http/#hosting-files). After storing your files, use the `/local` path, for example, `/local/filename.jpg`. To use an image from an existing [media](/integrations/media_source/) directory, provide the full media-source identifier (see examples)."
+  description: "图片的 URL。如果您想在 Home Assistant 安装中存储图片，请参阅[文件托管文档](/integrations/http/#hosting-files)。存储文件后，使用 `/local` 路径，例如 `/local/filename.jpg`。要使用现有[媒体](/integrations/media_source/)目录中的图片，请提供完整的媒体源标识符（参见示例）。"
   type: string
 image_entity:
   required: false
-  description: Image or person entity to display.
+  description: 要显示的图片或人员实体（entity）。
   type: string
 alt_text:
   required: false
-  description: Alternative text for the image. This is necessary for users of assistive technology. The [W3C images tutorial](https://www.w3.org/WAI/tutorials/images/) provides simple guidance for writing alternative text.
+  description: 图片的替代文本。这对使用辅助技术的用户是必需的。[W3C 图片教程](https://www.w3.org/WAI/tutorials/images/)提供了编写替代文本的简单指南。
   type: string
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题来覆盖此卡片当前使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住卡片时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Examples
+### 示例
 
-Go to another view:
+跳转到另一个视图：
 
 ```yaml
 type: picture
@@ -72,9 +72,9 @@ tap_action:
   navigation_path: /lovelace/home
 ```
 
-Check the [views](/dashboards/views/) setup on how to setup custom IDs.
+有关如何设置自定义 ID，请查看[视图](/dashboards/views/)设置。
 
-Toggle entity using an action:
+使用动作切换实体：
 
 ```yaml
 type: picture
@@ -86,7 +86,7 @@ tap_action:
     entity_id: light.ceiling_lights
 ```
 
-Show an image from a [media](/integrations/media_source/) directory:
+显示[媒体](/integrations/media_source/)目录中的图片：
 
 ```yaml
 type: picture

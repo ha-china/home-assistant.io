@@ -1,168 +1,168 @@
 ---
-title: "Wake words for Assist"
+title: "Assist 的唤醒词"
 related:
   - docs: /voice_control/thirteen-usd-voice-remote/
-    title: $13 voice assistant for Home Assistant
+    title: 13 美元的 Home Assistant 语音助手
   - docs: /voice_control/custom_sentences/
-    title: Custom Sentences
+    title: 自定义句子
   - docs: /common-tasks/os/#configuring-access-to-files
-    title: Installing the Samba app
+    title: 安装 Samba 应用
   - docs: /voice_control/about_wake_word/
-    title: About wake words
+    title: 关于唤醒词
   - url: https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing#scrollTo=1cbqBebHXjFD
-    title: Wake word training environment
+    title: 唤醒词训练环境
   - url: https://github.com/dscripka/openWakeWord
     title: openWakeWord
 ---
 
-Wake words are special words or phrases that tell a voice assistant that a command is about to be spoken. The device then switches from passive to active listening. Examples are: Hey Google, Hey Siri, or Alexa. Home Assistant supports its own wake words, such as Okay Nabu.
+唤醒词是一些特殊的词语或短语，用于告诉语音助手即将说出一条命令。设备随后会从被动监听切换为主动监听。例如：Hey Google、Hey Siri 或 Alexa。Home Assistant 支持自己的唤醒词，例如 Okay Nabu。
 
-If you want to know more about this topic check [the Home Assistant approach to wake words](/voice_control/about_wake_word/).
+如果你想进一步了解这个主题，请查看 [Home Assistant 的唤醒词方案](/voice_control/about_wake_word/)。
 
-## Enabling a wake word
+## 启用唤醒词
 
-This tutorial shows how you can *enable* a wake word in Home Assistant. It does not describe how to *use* it. 
+本教程介绍如何在 Home Assistant 中*启用*唤醒词，并不介绍如何*使用*它。
 
-To *use* the wake word, you need some extra hardware. A low cost option is the [M5Stack ATOM Echo Development Kit](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit). To set that up, follow the [$13 voice assistant for Home Assistant](/voice_control/thirteen-usd-voice-remote/).
+要*使用*唤醒词，你需要一些额外的硬件。一个低成本的选择是 [M5Stack ATOM Echo Development Kit](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit)。要完成设置，请按照 [13 美元的 Home Assistant 语音助手](/voice_control/thirteen-usd-voice-remote/)进行操作。
 
-Enabling a wake word consists of 2 steps:
+启用唤醒词包括 2 个步骤：
 
-1. Installing the **openWakeWord** app.
-2. Enabling the wake word for a specific voice assistant.
+1. 安装 **openWakeWord** 应用。
+2. 为特定的语音助手启用唤醒词。
 
-### Prerequisites
+### 前提条件
 
-- Home Assistant version 2023.10 or later, installed with the Home Assistant Operating System
-- Assist configured either with [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) or a manually configured [local Assist pipeline](/voice_control/voice_remote_local_assistant)
-- All the [Best Practices](/voice_control/best_practices) we recommend.
+- Home Assistant 2023.10 或更高版本，并使用 Home Assistant Operating System 安装
+- 已配置 Assist，可以使用 [Home Assistant Link](/voice_control/voice_remote_cloud_assistant/) 或手动配置的[本地 Assist 管道](/voice_control/voice_remote_local_assistant)
+- 完成我们推荐的所有[最佳实践](/voice_control/best_practices)。
 
-### Installing the openWakeWord app
+### 安装 openWakeWord 应用
 
-1. Go to {% my supervisor_addon addon="core_openwakeword" title="**Settings** > **Apps** > **openWakeWord**" %} and select **Install**.
-2. **Start** the app.
-3. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-   - Under **Discovered**, you should now see the **openWakeWord** component of the **Wyoming** integration.
-   - Select **Configure** and **Submit**.
-   - Result: You have successfully installed the **openWakeWord** app and **Wyoming** integration.
+1. 前往 {% my supervisor_addon addon="core_openwakeword" title="**Settings** > **Apps** > **openWakeWord**" %} 并选择 **Install**。
+2. **Start** 该应用。
+3. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+   - 在 **Discovered** 下，你现在应该能看到 **Wyoming** 集成的 **openWakeWord** 组件。
+   - 选择 **Configure** 和 **Submit**。
+   - 结果：你已成功安装 **openWakeWord** 应用和 **Wyoming** 集成。
 
-### To enable wake word for your voice assistant
+### 为你的语音助手启用唤醒词
 
-1. Go to {% my voice_assistants title="**Settings** > **Voice assistants**" %}
-2. Choose the Assistant:
-   - To enable wake word for an existing assistant, select the Assistant and continue with step 6.
-   - To create a new Assistant: select **Add assistant**.
-3. Give your assistant a name, for example the wake word you are going to use.
-4. Select the language you are going to use to speak to Home Assistant.
-   - If the **Text-to-speech** and **Speech-to-text** sections do not provide language selectors, this means you do not have an Assist pipeline set up.
-   - Set up [Home Assistant Link](https://www.nabucasa.com) or a manually configured [Assist pipeline](/voice_control/voice_remote_local_assistant).
-5. Under **Text-to-speech**, select the language and voice you want Home Assistant to use when speaking to you.
-6. To define the wake word engine, in the top-right corner of the dialog, select the three dots {% icon "mdi:dots-vertical" %} menu and select **Add streaming wake word**.
-   - Troubleshooting: If you don't see the three dots {% icon "mdi:dots-vertical" %} menu, go to {% my integrations title="**Settings** > **Devices & services**" %} and make sure the **openWakeWord** component of the **Wyoming** integration is added.
-   - Result: On the bottom of the page, you now see a new section **Streaming wake word engine**.
-   - Troubleshooting: If you don't see the three dots {% icon "mdi:dots-vertical" %} menu, go to {% my integrations title="**Settings** > **Devices & services**" %} and make sure the **openWakeWord** component of the **Wyoming** integration is added.
-   - Result: on the bottom of the page, you now see a new section **Streaming wake word engine**.
-   - Select **openwakeword**, then select **ok nabu**.
-   - If you created a new assistant, select **Create**.
-   - If you edited an existing assistant, select **Update**.
-   - Result: You now have a voice assistant that listens to a wake word.
-7. For the first run, it is recommended to use **ok nabu**, just to test the setup.
-   - Once you have it all set up, you can create your own wake words.
+1. 前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}
+2. 选择助手：
+   - 要为现有助手启用唤醒词，请选择该助手并继续执行第 6 步。
+   - 要创建新的助手：选择 **Add assistant**。
+3. 为你的助手起一个名字，例如你将要使用的唤醒词。
+4. 选择你用来与 Home Assistant 对话的语言。
+   - 如果 **Text-to-speech** 和 **Speech-to-text** 部分没有提供语言选择器，这意味着你尚未设置 Assist 管道。
+   - 请设置 [Home Assistant Link](https://www.nabucasa.com) 或手动配置的 [Assist 管道](/voice_control/voice_remote_local_assistant)。
+5. 在 **Text-to-speech** 下，选择你希望 Home Assistant 与你对话时使用的语言和语音。
+6. 要定义唤醒词引擎，在对话框右上角选择三个点 {% icon "mdi:dots-vertical" %} 菜单，然后选择 **Add streaming wake word**。
+   - 故障排除：如果你没有看到三个点 {% icon "mdi:dots-vertical" %} 菜单，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，确保已添加 **Wyoming** 集成的 **openWakeWord** 组件。
+   - 结果：在页面底部，你现在会看到一个新部分 **Streaming wake word engine**。
+   - 故障排除：如果你没有看到三个点 {% icon "mdi:dots-vertical" %} 菜单，请前往 {% my integrations title="**Settings** > **Devices & services**" %}，确保已添加 **Wyoming** 集成的 **openWakeWord** 组件。
+   - 结果：在页面底部，你现在会看到一个新部分 **Streaming wake word engine**。
+   - 选择 **openwakeword**，然后选择 **ok nabu**。
+   - 如果你创建了新助手，请选择 **Create**。
+   - 如果你编辑了现有助手，请选择 **Update**。
+   - 结果：你现在拥有一个会监听唤醒词的语音助手。
+7. 首次运行时，建议使用 **ok nabu**，仅用于测试设置。
+   - 一切设置完成后，你可以创建自己的唤醒词。
 
-## Try it! 
+## 试试吧！
 
-Right now, there are two easy options to get started using wake words:
-- Follow the [guide to the $13 voice assistant](/voice_control/thirteen-usd-voice-remote/). This tutorial is using the tiny ATOM Echo, detecting wake words with openWakeWord.
-- Follow the [guide to set up an ESP32-S3-BOX-3 voice assistant](/voice_control/s3_box_voice_assistant/). This tutorial is using the bigger S3-BOX-3 device which features a display. It can detect wake words using openWakeWord. But it can also do on-device wake word detection using microWakeWord.
+目前，有两种简单的入门方式可以使用唤醒词：
+- 按照 [13 美元语音助手指南](/voice_control/thirteen-usd-voice-remote/)操作。本教程使用小巧的 ATOM Echo，通过 openWakeWord 检测唤醒词。
+- 按照 [设置 ESP32-S3-BOX-3 语音助手指南](/voice_control/s3_box_voice_assistant/)操作。本教程使用更大的、带显示屏的 S3-BOX-3 设备。它可以使用 openWakeWord 检测唤醒词，也可以使用 microWakeWord 在设备上进行唤醒词检测。
 
-## Creating your own wake word
+## 创建你自己的唤醒词
 
-You can now create your own wake word to use with Home Assistant. The procedure below will guide you to train a model. The model is trained using voice clips generated by our local neural text-to-speech system [Piper](https://github.com/OHF-Voice/piper1-gpl).
+你现在可以创建自己的唤醒词，供 Home Assistant 使用。下面的步骤将指导你训练一个模型。该模型使用我们本地神经文本转语音系统 [Piper](https://github.com/OHF-Voice/piper1-gpl) 生成的语音片段进行训练。
 
-_Want to know more about how this all works? Check out the [openWakeWord](https://github.com/dscripka/openWakeWord) project by David Scripka._
+_想进一步了解这一切是如何运作的吗？请查看 David Scripka 的 [openWakeWord](https://github.com/dscripka/openWakeWord) 项目。_
 
-Depending on the word, training a model on your own wake word may take a few iterations and a bit of tweaking. This guide will take you through the process step by step.
+根据词语的不同，在你自己的唤醒词上训练模型可能需要多次迭代和一些调整。本指南将带你逐步完成整个过程。
 
-### Prerequisites
+### 前提条件
 
-- Latest version of Home Assistant, installed with the Home Assistant Operating System
+- 最新版本的 Home Assistant，并使用 Home Assistant Operating System 安装
 - [M5Stack ATOM Echo Development Kit](https://shop.m5stack.com/products/atom-echo-smart-speaker-dev-kit)
-- Successfully completed the [$13 voice assistant for Home Assistant](/voice_control/thirteen-usd-voice-remote/) tutorial
+- 已成功完成 [13 美元的 Home Assistant 语音助手](/voice_control/thirteen-usd-voice-remote/)教程
 
-### To create your own wake word
+### 创建你自己的唤醒词
 
-1. Think of a wake word.
-   - A word or short phrase (3-4 syllables) that is not commonly used so that it does not trigger Assist by mistake.
-   - Currently, only wake words in English are supported.
-2. Open the [wake word training environment](https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing#scrollTo=1cbqBebHXjFD).
-3. In section 1, enter your wake word in the **target_word** field.
-![Enter wake word in target field](/images/assist/wake_word_enter_target_word.png)
-4. In the code section next to the **target_word**, select the play button. The first time this can take up to 30 seconds.
-   - If the play button does not appear, make sure your cursor is placed in the **target_word** field.
-     ![Select play button](/images/assist/wake_word_press_play_button.png)
-   - If it still does not show up, in the top right corner of the document, make sure it says **Connected**.
-     - If it is not connected, select **Connect to a hosted runtime**.
-     ![Connect to hosted runtime](/images/assist/wake_word_connect_to_hosted_runtime.png)
-   - Result: The pronunciation of your wake word is being created.
-     - Once it is finished, at the bottom of the section, you see an audio file. Listen to it.
+1. 想一个唤醒词。
+   - 一个不常用的单词或短语（3-4 个音节），以免误触发 Assist。
+   - 目前仅支持英语唤醒词。
+2. 打开[唤醒词训练环境](https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing#scrollTo=1cbqBebHXjFD)。
+3. 在第 1 部分，在 **target_word** 字段中输入你的唤醒词。
+![在 target 字段中输入唤醒词](/images/assist/wake_word_enter_target_word.png)
+4. 在 **target_word** 旁边的代码部分，选择播放按钮。第一次可能需要长达 30 秒。
+   - 如果播放按钮没有出现，请确保你的光标位于 **target_word** 字段中。
+     ![选择播放按钮](/images/assist/wake_word_press_play_button.png)
+   - 如果仍然没有出现，请在文档右上角确保显示 **Connected**。
+     - 如果未连接，请选择 **Connect to a hosted runtime**。
+     ![连接到托管运行时](/images/assist/wake_word_connect_to_hosted_runtime.png)
+   - 结果：正在生成你的唤醒词的发音。
+     - 完成后，在该部分底部你会看到一个音频文件。请试听一下。
   
-     ![Listen to demo of your wake word](/images/assist/wake_word_listen_demo.png)
-5. If the word does not sound correct to you:
-   - Follow the instructions in the document to tweak the spelling of the word and press play again.
-   - The word should sound the way you pronounce it.
-6. Once you are satisfied with the result, in the menu on top of the screen, select **Runtime** > **Run all**.
-   - This will take around an hour. Feel free to do something else but make sure to leave the browser tab open.
+     ![试听你的唤醒词演示](/images/assist/wake_word_listen_demo.png)
+5. 如果这个词听起来不正确：
+   - 按照文档中的说明调整该词的拼写，然后再次按下播放按钮。
+   - 这个词的发音应该与你自己的发音一致。
+6. 对结果满意后，在屏幕顶部的菜单中选择 **Runtime** > **Run all**。
+   - 这大约需要一个小时。你可以去做别的事情，但请确保保持浏览器标签页打开。
    ![Runtime: run all](/images/assist/wake_word_runtime_run_all.png)
-   - Result: Once this process is finished, you should have 2 files in your downloads folder:
-     - `.tflite` and `.onnx` files (only `.tflite` is used)
+   - 结果：此过程完成后，你的下载文件夹中应该有 2 个文件：
+     - `.tflite` 和 `.onnx` 文件（仅使用 `.tflite`）
 
-7. Congratulations! You just applied machine learning to create your own wake word model!
-   - The next step is to add it to Home Assistant.
+7. 恭喜！你刚刚应用机器学习创建了自己的唤醒词模型！
+   - 下一步是将其添加到 Home Assistant。
 
-### To add your personal wake word to Home Assistant
+### 将你的个人唤醒词添加到 Home Assistant
 
-1. Make sure you have the [Samba app installed](/common-tasks/os/#configuring-access-to-files).
-2. On your computer, access your Home Assistant server via Samba.
-   - Open the `share` folder and create a new folder `openwakeword` so that you have `/share/openwakeword`.
-3. Drop your shiny new wake word model file (`.tflite`) into that folder.
-4. Go to {% my voice_assistants title="**Settings** > **Voice assistants**" %}.
-   - Either create a new assistant and select **Add assistant**.
-   - Or, edit an existing assistant.
-5. Under **Wake word**, select **openwakeword**.
-   - Then, select your own personal wake word.
-   - If there is no **Wake word** option, make sure you have the app installed and successfully completed the [$13 voice assistant for Home Assistant](/voice_control/thirteen-usd-voice-remote/) tutorial.
-   - The model file added to `/share/openwakeword` is used by the streaming openWakeWord engine. It does not appear in the ESPHome device's **Wake word** selector, which is for on-device microWakeWord models.
-6. Enable this new assistant on your ATOM Echo device.
-   - Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **ESPHome** integration.
-      - Under **M5Stack ATOM Echo**, select **1 device**.
-   - Under **Configuration**, make sure **Use wake word** is enabled.
-   - Select the assistant with your wake word.
-7. Test your new wake word.
-   - Speak your wake word followed by a command, such as "Turn on the lights in the kitchen".
-   - When the ATOM Echo picks up the wake word, it starts blinking blue.
+1. 确保你已[安装 Samba 应用](/common-tasks/os/#configuring-access-to-files)。
+2. 在你的电脑上，通过 Samba 访问你的 Home Assistant 服务器。
+   - 打开 `share` 文件夹并创建一个新文件夹 `openwakeword`，这样你就有 `/share/openwakeword`。
+3. 将你崭新的唤醒词模型文件（`.tflite`）放入该文件夹。
+4. 前往 {% my voice_assistants title="**Settings** > **Voice assistants**" %}。
+   - 可以创建一个新助手并选择 **Add assistant**。
+   - 或者，编辑一个现有助手。
+5. 在 **Wake word** 下，选择 **openwakeword**。
+   - 然后，选择你自己的个人唤醒词。
+   - 如果没有 **Wake word** 选项，请确保你已安装该应用并成功完成了 [13 美元的 Home Assistant 语音助手](/voice_control/thirteen-usd-voice-remote/)教程。
+   - 添加到 `/share/openwakeword` 的模型文件由流式 openWakeWord 引擎使用。它不会出现在 ESPHome 设备的 **Wake word** 选择器中，该选择器用于设备端的 microWakeWord 模型。
+6. 在你的 ATOM Echo 设备上启用这个新助手。
+   - 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **ESPHome** 集成。
+      - 在 **M5Stack ATOM Echo** 下，选择 **1 device**。
+   - 在 **Configuration** 下，确保 **Use wake word** 已启用。
+   - 选择带有你的唤醒词的助手。
+7. 测试你的新唤醒词。
+   - 说出你的唤醒词，然后说一条命令，例如“打开厨房的灯”。
+   - 当 ATOM Echo 检测到唤醒词时，它会开始闪烁蓝灯。
 
-## Troubleshooting
+## 故障排除
 
-### Troubleshooting wake word recognition
+### 唤醒词识别故障排除
 
-1. If the ATOM Echo does not start blinking blue when you say the wake word, there are a few things you can try.
-2. Go to {% my integrations title="**Settings** > **Devices & services**" %} and select the **ESPHome** integration.
-   - Under **M5Stack ATOM Echo**, select **1 device**.
-   - Under **Controls**, make sure **Use wake word** is enabled.
-3. If this was not the issue, you may need to tweak the wake word model.
-     - Go back to the [wake word training environment](https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing#scrollTo=1cbqBebHXjFD).
-     - In section 3 of the document, follow the instructions on tweaking the settings and create a new model.
+1. 如果你说出唤醒词时 ATOM Echo 没有开始闪烁蓝灯，可以尝试以下几种方法。
+2. 前往 {% my integrations title="**Settings** > **Devices & services**" %} 并选择 **ESPHome** 集成。
+   - 在 **M5Stack ATOM Echo** 下，选择 **1 device**。
+   - 在 **Controls** 下，确保 **Use wake word** 已启用。
+3. 如果这不是问题所在，你可能需要调整唤醒词模型。
+     - 返回[唤醒词训练环境](https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing#scrollTo=1cbqBebHXjFD)。
+     - 在文档的第 3 部分，按照说明调整设置并创建一个新模型。
 
-### Troubleshooting performance issues of the training environment
+### 训练环境性能问题故障排除
 
-The environment on the Colab space runs on resources offered by Google. They are intended for small-scale, non-commercial personal use. There is no guarantee that resources are available.
-If many people use this environment at the same time or if the request itself uses a lot of resources, the execution might be very slow or won't run at all.
+Colab 空间上的环境运行在 Google 提供的资源上。这些资源仅用于小规模、非商业性的个人用途。无法保证资源一定可用。
+如果许多人同时使用此环境，或者请求本身占用大量资源，执行可能会非常缓慢，甚至完全无法运行。
 
-It may take 30-60 minutes for the run to complete. This is expected behavior.
+运行完成可能需要 30-60 分钟。这是正常现象。
 
-Things you can try if the execution is very slow:
+如果执行非常缓慢，可以尝试以下方法：
 
-1. Free of charge solution: This environment has worked for all the wake word models that were trained to create and test this procedure. There is a good chance that it will work for you. If it does not, try training your model another time. Maybe many people are using it right now.
-2. You can pay for more computing resources: In the top right corner, select the RAM | Disk icon.
-   - Select the link to **Upgrade to Colab Pro**.
-   - Select your price plan and follow the instructions on screen.
-   ![Connect to hosted runtime](/images/assist/wake_word_upgrade_to_colab.png)
+1. 免费方案：此环境在创建和测试本流程所训练的所有唤醒词模型上都运行良好。它很可能也适用于你。如果不适用，请尝试再次训练你的模型。也许现在有很多人正在使用它。
+2. 你可以付费购买更多计算资源：在右上角，选择 RAM | Disk 图标。
+   - 选择 **Upgrade to Colab Pro** 链接。
+   - 选择你的价格方案并按照屏幕上的说明操作。
+   ![连接到托管运行时](/images/assist/wake_word_upgrade_to_colab.png)

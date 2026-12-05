@@ -1,93 +1,93 @@
 ---
 title: "Thread"
 icon: "cbi:thread-net"
-description: "Thread is a low-power wireless mesh networking technology for devices such as sensors and switches. Devices use protocols such as Matter or Apple HomeKit for control."
+description: "Thread 是一种面向传感器和开关等设备的低功耗无线网状网络技术。设备使用 Matter 或 Apple HomeKit 等协议进行控制。"
 related:
   - docs: /integrations/thread/
-    title: Thread integration
+    title: Thread 集成
   - docs: /connectivity/matter/
-    title: About Matter
+    title: 关于 Matter
   - docs: /integrations/homekit_controller/#adding-a-homekit-device-through-thread
-    title: Adding an Apple HomeKit device through Thread
+    title: 通过 Thread 添加 Apple HomeKit 设备
 ---
 
-Thread is a low-power mesh networking standard for IoT devices. The low-power aspect is important for battery-powered smart home devices. However, it's also low-bandwidth, making it ideal for applications that don't send a lot of data, like switches or motion sensors.
+Thread 是一种面向物联网（IoT）设备的低功耗网状网络标准。低功耗这一特性对电池供电的智能家居设备非常重要。不过它的带宽也很低，因此非常适合那些不需要发送大量数据的应用场景，例如开关或运动传感器。
 
-Thread uses the same <abbr title="radio frequency">RF</abbr> technology as Zigbee (IEEE 802.15.4) but provides IP connectivity similar to Wi-Fi. Unlike Zigbee, Thread by itself does not allow controlling devices: It is just a communication protocol. To control the Thread devices, a higher-level protocol is required: {% term Matter %} or Apple HomeKit. Thread devices use the IPv6 standard to communicate both inside and outside the mesh network.
+Thread 使用与 Zigbee 相同的 <abbr title="radio frequency">RF</abbr>（射频）技术（IEEE 802.15.4），但提供类似 Wi-Fi 的 IP 连接能力。与 Zigbee 不同的是，Thread 本身并不能控制设备：它只是一种通信协议。要控制 Thread 设备，需要一个更高层的协议：{% term Matter %} 或 Apple HomeKit。Thread 设备使用 IPv6 标准在网状网络内部和外部进行通信。
 
-This page explains how to recognize and add Thread devices, and which Thread border routers you can use. To turn Home Assistant into a Thread border router, refer to the [Thread](/integrations/thread/) {% term integration %}.
+本页面介绍如何识别和添加 Thread 设备，以及可以使用哪些 Thread 边界路由器。要将 Home Assistant 变成 Thread 边界路由器，请参阅 [Thread](/integrations/thread/) {% term integration %}。
 
-## Logos on Thread-based smart home devices
+## 基于 Thread 的智能家居设备上的标志
 
-If you have a Thread-based consumer device, you will typically see a Thread logo on the packaging.
+如果你有一款基于 Thread 的消费类设备，通常会在包装上看到 Thread 标志。
 
 <p class='img'><img width="200" src='/images/integrations/thread/thread-requires-border-router.png'></p>
 
-The "Built on Thread: requires border router" logo means Thread is the only supported network protocol for this device. You cannot use Wi-Fi to communicate with this device.
+"Built on Thread: requires border router"（基于 Thread 构建：需要边界路由器）标志表示 Thread 是该设备唯一支持的网络协议。你无法通过 Wi-Fi 与该设备通信。
 
-In addition, you will see a {% term Matter %} or Apple HomeKit logo on the packaging.
+此外，你还会在包装上看到 {% term Matter %} 或 Apple HomeKit 标志。
 
-{% term Matter %} and Apple HomeKit are smart home protocols. They are responsible for handling the Thread credentials and connecting your Thread device to the Thread network. A smart home protocol is needed to control your device. Both home automation standards are supported natively by Home Assistant.
+{% term Matter %} 和 Apple HomeKit 是智能家居协议。它们负责处理 Thread 凭据，并将你的 Thread 设备连接到 Thread 网络。要控制你的设备，需要一个智能家居协议。这两种家居自动化标准都受到 Home Assistant 的原生支持。
 
-## Adding a Thread-based device to Home Assistant
+## 将基于 Thread 的设备添加到 Home Assistant
 
-How a Thread-based device is added to Home Assistant depends on the home automation standard it uses.
+基于 Thread 的设备如何添加到 Home Assistant，取决于它所使用的家居自动化标准。
 
-1. If you see the {% term Matter %} logo on your device packaging, follow the procedure [adding a Matter device to Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant).
+1. 如果你在设备包装上看到 {% term Matter %} 标志，请按照[将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant) 的步骤操作。
 
    <img src="/images/integrations/thread/matter_onpackbadge_logo.png"  width="200">
 
-2. If you see the Apple HomeKit logo on your device packaging, follow the procedure [adding a HomeKit device to Home Assistant](/integrations/homekit_controller/#adding-a-homekit-device-through-thread).
+2. 如果你在设备包装上看到 Apple HomeKit 标志，请按照[将 HomeKit 设备添加到 Home Assistant](/integrations/homekit_controller/#adding-a-homekit-device-through-thread) 的步骤操作。
 
    <img src="/images/integrations/thread/apple-works-with-homekit-logo.png"  width="200">
 
-## About Thread border routers
+## 关于 Thread 边界路由器
 
-A Thread border router is a network device that connects a Thread mesh network (consisting of low-power IoT devices) to other IP networks such as Ethernet or Wi-Fi.
+Thread 边界路由器是一种网络设备，它将 Thread 网状网络（由低功耗 IoT 设备组成）连接到其他 IP 网络，例如以太网或 Wi-Fi。
 
-The IoT devices use Thread border routers to communicate outside the mesh with any IPv6-capable device. A Thread border router is connected to your network either via Wi-Fi or Ethernet and uses its <abbr title="radio frequency">RF</abbr> radio chip to communicate with the Thread mesh network. The <abbr title="Thread border router">TBR</abbr> routes packets between your local network and the Thread mesh. The border router does not look at the content of these packets, it just forwards them.
+IoT 设备使用 Thread 边界路由器与网状网络之外的任何支持 IPv6 的设备通信。Thread 边界路由器通过 Wi-Fi 或以太网连接到你的网络，并使用其 <abbr title="radio frequency">RF</abbr> 射频芯片与 Thread 网状网络通信。<abbr title="Thread border router">TBR</abbr> 在你的本地网络和 Thread 网状网络之间路由数据包。边界路由器不会查看这些数据包的内容，只是转发它们。
 
-The Thread border router does not control devices. Device control is handled by application layer protocols like Matter or Apple HomeKit.
+Thread 边界路由器不控制设备。设备控制由应用层协议（如 Matter 或 Apple HomeKit）处理。
 
 ![image](/images/integrations/matter/matter_thread_infographic.png)
 
-Image taken from [the Thread Smart Home Fact Sheet](https://www.threadgroup.org/support#Resources) by the Thread Group. It illustrates the landscape of {% term Matter %}, {% term Thread %}, and Border routers. Instead of Matter, you could also see another protocol here, such as HomeKit.
+图片来自 Thread Group 的 [Thread Smart Home Fact Sheet](https://www.threadgroup.org/support#Resources)。它展示了 {% term Matter %}、{% term Thread %} 和边界路由器的整体格局。除了 Matter，这里也可能是其他协议，例如 HomeKit。
 
-Unlike other protocols, Thread can use multiple border routers in a single network. This increases wireless coverage and reduces the risk of a single point of failure. Ideal for home automation, with a potentially large number of devices spread over a large area.
+与其他协议不同，Thread 可以在单个网络中使用多个边界路由器。这可以扩大无线覆盖范围，并降低单点故障的风险。对于设备数量可能很多且分布范围较广的家居自动化场景来说，这非常理想。
 
-### OpenThread border routers
+### OpenThread 边界路由器
 
-OpenThread is an open source implementation of Thread, originally released by Google. Almost all commercially available Thread border routers are based on the open source implementation. However, the configuration of <abbr title="Thread border routers">TBRs</abbr> is not part of the Thread standard. This means that Google and Apple <abbr title="Thread border routers">TBRs</abbr> implementation setup and configured by their respective ecosystems.
+OpenThread 是 Thread 的开源实现，最初由 Google 发布。几乎所有市售的 Thread 边界路由器都基于该开源实现。然而，<abbr title="Thread border routers">TBR</abbr> 的配置并不属于 Thread 标准的一部分。这意味着 Google 和 Apple 的 <abbr title="Thread border routers">TBR</abbr> 实现由各自各自的生态系统进行设置和配置。
 
-While Home Assistant can *use* any border router, it can *configure* and *control* only OpenThread border routers built with the REST API available in the open source implementation. The **OpenThread Border Router** app is built from this open source OpenThread code and has the REST API enabled.
+虽然 Home Assistant 可以*使用*任何边界路由器，但它只能*配置*和*控制*基于开源实现中提供的 REST API 构建的 OpenThread 边界路由器。**OpenThread Border Router** 应用就是基于这个开源 OpenThread 代码构建的，并且启用了 REST API。
 
-## List of Thread border router devices
+## Thread 边界路由器设备列表
 
-Home Assistant can act as a Thread border router. But it also supports third-party border routers. Often, Thread border routing is only an auxiliary functionality of a smart home device. For example, the Nest Hub (2nd gen) is a smart display, a Google Home controller, and a Chromecast target, but also has a Thread border router included.
+Home Assistant 可以充当 Thread 边界路由器。但它也支持第三方边界路由器。通常，Thread 边界路由只是智能家居设备的一项辅助功能。例如，Nest Hub（第 2 代）是一个智能显示屏、一个 Google Home 控制器和一个 Chromecast 目标设备，但同时也内置了 Thread 边界路由器。
 
-Currently, the following <abbr title="Thread border router">TBR</abbr> devices are known to work with Home Assistant.
-These border routers may require an iPhone or Android phone for onboarding. What the exact requirements are, depends on the home automation protocol ({% term Matter %} or Apple HomeKit) that your devices are using. Before buying a border router, check the prerequisites in the corresponding procedures:
+目前，以下 <abbr title="Thread border router">TBR</abbr> 设备已知可与 Home Assistant 配合使用。
+这些边界路由器可能需要 iPhone 或 Android 手机进行初始设置。具体要求取决于你的设备所使用的家居自动化协议（{% term Matter %} 或 Apple HomeKit）。在购买边界路由器之前，请查看相应流程中的前提条件：
 
-- [Adding a Matter device to Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant)
-- [Adding an Apple HomeKit device through Thread](/integrations/homekit_controller/#adding-a-homekit-device-through-thread)
+- [将 Matter 设备添加到 Home Assistant](/integrations/matter/#adding-a-matter-device-to-home-assistant)
+- [通过 Thread 添加 Apple HomeKit 设备](/integrations/homekit_controller/#adding-a-homekit-device-through-thread)
 
 ### Home Assistant
 
-Out of the box, Home Assistant Connect&nbsp;ZBT-1, [Connect&nbsp;ZBT-2](/connect/zbt-2/), and Yellow run Zigbee, not Thread.
+开箱即用时，Home Assistant Connect&nbsp;ZBT-1、[Connect&nbsp;ZBT-2](/connect/zbt-2/) 和 Yellow 运行的是 Zigbee，而不是 Thread。
 
-- If you have a Home Assistant Yellow, Connect&nbsp;ZBT-1, or a [Connect&nbsp;ZBT-2](/connect/zbt-2/), you can use their Thread radio. Follow these steps to [turn Home Assistant into a Thread border router](/integrations/thread/#turning-home-assistant-into-a-thread-border-router).
+- 如果你拥有 Home Assistant Yellow、Connect&nbsp;ZBT-1 或 [Connect&nbsp;ZBT-2](/connect/zbt-2/)，你可以使用它们的 Thread 射频。按照以下步骤[将 Home Assistant 变成 Thread 边界路由器](/integrations/thread/#turning-home-assistant-into-a-thread-border-router)。
 
 ### Google
 
-- **Displays**: Nest Hub (2nd gen), Nest Hub Max
-- **Wi-Fi routers**: Nest Wifi Pro (Wi-Fi 6E), Nest Wifi
-- **TVs**: Google TV Streamer (4K)
+- **显示屏**：Nest Hub（第 2 代）、Nest Hub Max
+- **Wi-Fi 路由器**：Nest Wifi Pro（Wi-Fi 6E）、Nest Wifi
+- **电视**：Google TV Streamer（4K）
 
 ### Apple
 
-- **Speakers**: HomePod (2nd generation), HomePod mini
-- **TVs**: Apple TV 4K (3rd generation) Wi-Fi + Ethernet, Apple TV 4K (2nd generation)
+- **音箱**：HomePod（第 2 代）、HomePod mini
+- **电视**：Apple TV 4K（第 3 代）Wi-Fi + Ethernet、Apple TV 4K（第 2 代）
 
-### Others
+### 其他
 
-There are also other companies that provide devices with border router capability, such as Nanoleaf or Amazon.
+还有一些其他公司也提供具备边界路由器功能的设备，例如 Nanoleaf 或 Amazon。

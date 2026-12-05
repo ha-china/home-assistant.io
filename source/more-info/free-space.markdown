@@ -1,6 +1,6 @@
 ---
-title: "Clear up storage"
-description: "More information on how to clear up storage in Home Assistant."
+title: "清理存储空间"
+description: "有关如何在 Home Assistant 中清理存储空间的更多信息。"
 related:
   - docs: /integrations/recorder/#action-purge
     title: purge the contents of the database
@@ -12,77 +12,75 @@ related:
     title: Adding an SSD to Home Assistant Yellow
 ---
 
-Reaching your storage limit, this page will help you when that happens.
+当您的存储空间达到上限时，本页面将为您提供帮助。
 
-There are several things you can do to free up some space:
+您可以采取以下几种措施来释放一些空间：
 
-- [Clean the database](#cleaning-the-database)
-- [Reduce space used for backups](#reducing-space-used-for-backups)
-- [Uninstall unused apps](#uninstalling-unused-apps)
-- [Expand storage](#expanding-storage)
+- [清理数据库](#cleaning-the-database)
+- [减少备份占用的空间](#reducing-space-used-for-backups)
+- [卸载未使用的应用](#uninstalling-unused-apps)
+- [扩展存储空间](#expanding-storage)
 
-## Viewing the available disk space
+## 查看可用磁盘空间
 
-Follow these steps to check the available free disk space.
+按照以下步骤检查可用的空闲磁盘空间。
 
-1. Go to {% my storage title="**Settings** > **System** > **Storage**" %}.
-2. Under **Disk metrics**, hover over the status bar to view the details.
-   - {% icon "mdi:information-outline" %} [Network storage](/common-tasks/os/#network-storage) and [local disks](/common-tasks/os/#local-disk-storage) that you have added are listed under **Additional storage**.
+1. 前往 {% my storage title="**Settings** > **System** > **Storage**" %}。
+2. 在 **Disk metrics** 下，将鼠标悬停在状态栏上以查看详细信息。
+   - {% icon "mdi:information-outline" %} 您添加的[网络存储](/common-tasks/os/#network-storage)和[本地磁盘](/common-tasks/os/#local-disk-storage)会列在 **Additional storage** 下。
 
    ![Screenshot of the "Move datadisk" feature](/images/screenshots/storage_view_free-diskspace.png)
 
-The **Disk metrics** and **Additional storage** cards are only shown on installations with the Supervisor, such as {% term "Home Assistant Operating System" %}. On other installation types, such as {% term "Home Assistant Container" %}, the **Storage** page shows only the **Database** card. To check the free disk space there, use the tools of your operating system.
+**Disk metrics** 和 **Additional storage** 卡片仅在带有 Supervisor 的安装类型上显示，例如 {% term "Home Assistant Operating System" %}。在其他安装类型上，例如 {% term "Home Assistant Container" %}，**Storage** 页面仅显示 **Database** 卡片。要在那里检查空闲磁盘空间，请使用您操作系统的工具。
 
-## Cleaning the database
+## 清理数据库
 
-The Home Assistant database can become very large. Follow these steps to reduce the size of the database.
+Home Assistant 数据库可能会变得非常大。按照以下步骤减小数据库的大小。
 
-1. To see what uses the most space in the database, go to {% my storage title="**Settings** > **System** > **Storage**" %}.
-   - The **Database** card is available on all installation types.
-   - On the **Database** card, select **Calculate**. This can take a while on a large database.
-   - The card shows the size of the database, its tables, and which entities and statistics use the most space. Sizes are estimates, especially on MariaDB and MySQL.
-   - To find a specific entity, use **Search entities**. To change the settings of an entity, select it in the list.
-   - The card shows when the numbers were calculated. To update them, select **Recalculate**.
-2. [Purge the contents of the database](/integrations/recorder/#service-purge).
-3. To slow down the growth of the database, [filter](/integrations/recorder/#configure-filter) what you send to
-the database.
-4. Change how long it stores the data, using the [`purge_keep_days` setting](/integrations/recorder/#purge_keep_days).
+1. 要查看数据库中哪些内容占用了最多空间，请前往 {% my storage title="**Settings** > **System** > **Storage**" %}。
+   - **Database** 卡片在所有安装类型上都可用。
+   - 在 **Database** 卡片上，选择 **Calculate**。在大型数据库上这可能需要一些时间。
+   - 该卡片会显示数据库及其表的大小，以及哪些实体（entity）和统计数据占用了最多空间。大小为估算值，在 MariaDB 和 MySQL 上尤其如此。
+   - 要查找特定实体，请使用 **Search entities**。要更改某个实体的设置，请在列表中选择它。
+   - 该卡片会显示这些数字的计算时间。要更新它们，请选择 **Recalculate**。
+2. [清除数据库内容](/integrations/recorder/#service-purge)。
+3. 要减缓数据库的增长速度，请对发送到数据库的内容进行[筛选](/integrations/recorder/#configure-filter)。
+4. 使用 [`purge_keep_days` setting](/integrations/recorder/#purge_keep_days) 更改数据保留的时长。
 
-## Reducing space used for backups
+## 减少备份占用的空间
 
-### Deleting obsolete backups
+### 删除过时的备份
 
-Previous backups are not included when you create a new one. But they do take up space.
+创建新备份时不会包含之前的备份。但它们确实会占用空间。
 
-1. To delete old backups, follow the steps on [deleting obsolete backups](/common-tasks/general/backups/#deleting-obsolete-backups).
-2. Ideally, backups don't pile up on the system to begin with.
-   - To define how long automatic backups should be kept on the system, follow the steps on [setting up an automatic backup process](/common-tasks/general/backups/#setting-up-an-automatic-backup-process).
+1. 要删除旧备份，请按照[删除过时的备份](/common-tasks/general/backups/#deleting-obsolete-backups)中的步骤操作。
+2. 理想情况下，备份一开始就不应该在系统上不断堆积。
+   - 要定义自动备份在系统上保留的时长，请按照[设置自动备份流程](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)中的步骤操作。
 
-### Storing backups outside of Home Assistant
+### 将备份存储在 Home Assistant 之外
 
-Storing backups outside of Home Assistant makes sure they don't use space on Home Assistant to begin with. It also makes sure you can [restore Home Assistant from backup](/common-tasks/general/backups/#restoring-a-backup) in case you have an issue with your current installation. Follow the steps on [defining backup locations](/common-tasks/general/backups/#defining-backup-locations).
+将备份存储在 Home Assistant 之外可以确保它们从一开始就不会占用 Home Assistant 的空间。这还能确保在您当前的安装出现问题时，可以[从备份恢复 Home Assistant](/common-tasks/general/backups/#restoring-a-backup)。请按照[定义备份位置](/common-tasks/general/backups/#defining-backup-locations)中的步骤操作。
 
-## Uninstalling unused apps
+## 卸载未使用的应用
 
-Apps can take a lot of space, not just the app itself but also their data.
+应用可能会占用大量空间，不仅是应用本身，还包括它们的数据。
 
-1. Go to {% my supervisor title="**Settings** > **Apps**" %}.
-2. Look at your installed apps and identify the ones you no longer use.
-3. To remove the app, select the app and select **Uninstall**.
+1. 前往 {% my supervisor title="**Settings** > **Apps**" %}。
+2. 查看您已安装的应用，找出不再使用的应用。
+3. 要移除应用，请选择该应用并选择 **Uninstall**。
 
-## Expanding storage
+## 扩展存储空间
 
-If the above steps to free up space did not help, you need to expand your storage.
+如果上述释放空间的步骤没有帮助，您需要扩展存储空间。
 
-### Expanding storage: Home Assistant Operating System
+### 扩展存储空间：Home Assistant Operating System
 
-When you are running {% term "Home Assistant Operating System" %}, you can use the following options to expand your storage:
+当您运行 {% term "Home Assistant Operating System" %} 时，可以使用以下选项来扩展存储空间：
 
-- Replace your current storage medium, for example, the SD card, with a bigger one. Use a backup to [restore Home Assistant from backup](/common-tasks/general/backups/#restoring-a-backup) on the new SD card.
-- [Use an external data disk](/common-tasks/os/#using-external-data-disk)
+- 将当前的存储介质（例如 SD 卡）更换为更大的。使用备份在新 SD 卡上[从备份恢复 Home Assistant](/common-tasks/general/backups/#restoring-a-backup)。
+- [使用外部数据磁盘](/common-tasks/os/#using-external-data-disk)
 
-### Expanding storage on VM
+### 在虚拟机（VM）上扩展存储空间
 
-If you are running Home Assistant as a VM, look at the
-documentation for your hypervisor on how to expand disks for virtual machines.
-Home Assistant will auto-expand to use the newly added space.
+如果您以虚拟机（VM）方式运行 Home Assistant，请查阅您的虚拟机管理程序（hypervisor）关于如何为虚拟机扩展磁盘的文档。
+Home Assistant 会自动扩展以使用新添加的空间。

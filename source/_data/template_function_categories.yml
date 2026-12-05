@@ -1,119 +1,119 @@
 - key: area
-  label: Areas
+  label: 区域
   icon: "mdi:map-marker-radius"
-  description: "These template functions let you work with the areas you've set up in Home Assistant. Look up which entities or devices belong to an area, get area names and IDs, and build automations that operate on entire rooms at once."
+  description: "这些模板函数让您可以操作在 Home Assistant 中设置的区域。查询哪些实体或设备属于某个区域，获取区域名称和 ID，并构建可一次性对整个房间进行操作的自动化。"
   learn_more:
-    - title: Working with states
+    - title: 使用状态
       url: /docs/templating/states/
 - key: collection
-  label: Collections
+  label: 集合
   icon: "mdi:format-list-group"
-  description: "These template functions help you work with collections of data: lists, sets, dictionaries, and JSON. Use them to combine, filter, sort, and reshape data from your entities, API responses, and incoming messages."
+  description: "这些模板函数帮助您处理数据集合：列表、集合、字典和 JSON。使用它们来合并、过滤、排序和重塑来自实体、API 响应和传入消息的数据。"
   learn_more:
-    - title: Common template patterns
+    - title: 常用模板模式
       url: /docs/templating/patterns/
-    - title: Types and conversion
+    - title: 类型与转换
       url: /docs/templating/types/
-    - title: Loops and conditions
+    - title: 循环与条件
       url: /docs/templating/loops-and-conditions/
 - key: comparison
-  label: Comparison
+  label: 比较
   icon: "mdi:compare-horizontal"
-  description: "These template tests let you compare values in your templates. Use them inside if conditions and filters to check equality, order, or membership."
+  description: "这些模板测试让您可以在模板中比较值。在 if 条件和过滤器中使用它们来检查相等性、顺序或成员关系。"
   learn_more:
-    - title: Loops and conditions
+    - title: 循环与条件
       url: /docs/templating/loops-and-conditions/
-    - title: Types and conversion
+    - title: 类型与转换
       url: /docs/templating/types/
 - key: datetime
-  label: Date & Time
+  label: 日期与时间
   icon: "mdi:clock-outline"
-  description: "These template functions help you work with dates, times, and durations. Use them to get the current time, format timestamps for display, calculate how long ago something happened, or convert between different time representations."
+  description: "这些模板函数帮助您处理日期、时间和时长。使用它们获取当前时间、格式化时间戳以便显示、计算某件事发生在多久之前，或在不同时间表示之间进行转换。"
   learn_more:
-    - title: Working with dates and times
+    - title: 使用日期和时间
       url: /docs/templating/dates-and-times/
 - key: device
-  label: Devices
+  label: 设备
   icon: "mdi:devices"
-  description: "These template functions let you work with devices in Home Assistant. Look up device names, IDs, attributes, and find which entities belong to a device."
+  description: "这些模板函数让您可以操作 Home Assistant 中的设备。查询设备名称、ID、属性，并查找哪些实体属于某个设备。"
   learn_more:
-    - title: Working with states
+    - title: 使用状态
       url: /docs/templating/states/
 - key: encoding
-  label: Encoding
+  label: 编码
   icon: "mdi:lock-outline"
-  description: "These template functions encode, decode, and hash data. Use them to turn bytes into readable text, generate checksums, or prepare data for APIs that expect a specific encoding."
+  description: "这些模板函数用于编码、解码和哈希数据。使用它们将字节转换为可读文本、生成校验和，或为需要特定编码的 API 准备数据。"
   learn_more:
-    - title: Common template patterns
+    - title: 常用模板模式
       url: /docs/templating/patterns/
 - key: entity
-  label: Entities
+  label: 实体
   icon: "mdi:shape-outline"
-  description: "These template functions let you work with entities in Home Assistant. Get entity names, check visibility, and look up which integration or config entry an entity belongs to."
+  description: "这些模板函数让您可以操作 Home Assistant 中的实体。获取实体名称、检查可见性，并查询实体所属的集成或配置条目。"
   learn_more:
-    - title: Working with states
+    - title: 使用状态
       url: /docs/templating/states/
 - key: floor
-  label: Floors
+  label: 楼层
   icon: "mdi:layers-outline"
-  description: "These template functions let you work with floors in Home Assistant. Look up floor names and IDs, find which areas belong to a floor, and get all entities across an entire floor."
+  description: "这些模板函数让您可以操作 Home Assistant 中的楼层。查询楼层名称和 ID，查找哪些区域属于某个楼层，并获取整个楼层的所有实体。"
   learn_more:
-    - title: Working with states
+    - title: 使用状态
       url: /docs/templating/states/
 - key: functional
-  label: Functional
+  label: 函数式
   icon: "mdi:cog-outline"
-  description: "These template functions help with control flow, conditional logic, and general utility operations. They let you make decisions, transform values, and work with data in flexible ways."
+  description: "这些模板函数帮助您处理控制流、条件逻辑和通用工具操作。它们让您能够做出决策、转换值，并以灵活的方式处理数据。"
   learn_more:
-    - title: Loops and conditions
+    - title: 循环与条件
       url: /docs/templating/loops-and-conditions/
 - key: label
-  label: Labels
+  label: 标签
   icon: "mdi:tag-outline"
-  description: "These template functions let you work with labels in Home Assistant. Labels are tags you can assign to entities, devices, and areas to organize them. Use these functions to look up labels, find items with specific labels, and build automations that act on labeled groups of items."
+  description: "这些模板函数让您可以操作 Home Assistant 中的标签。标签是您可以分配给实体、设备和区域以进行组织的标记。使用这些函数查询标签、查找具有特定标签的项目，并构建对已标记项目组进行操作的自动化。"
   learn_more:
-    - title: Working with states
+    - title: 使用状态
       url: /docs/templating/states/
 - key: math
-  label: Math
+  label: 数学
   icon: "mdi:calculator-variant-outline"
-  description: "These template functions provide mathematical operations for your templates. From basic arithmetic helpers to trigonometry, statistics, and value constraining, they let you perform calculations on sensor data, averages across rooms, and more."
+  description: "这些模板函数为您的模板提供数学运算。从基本的算术辅助函数到三角函数、统计和数值约束，它们让您能够对传感器数据、跨房间的平均值等进行计算。"
   learn_more:
-    - title: Common template patterns
+    - title: 常用模板模式
       url: /docs/templating/patterns/
 - key: regex
-  label: Regex
+  label: 正则表达式
   icon: "mdi:regex"
-  description: "These template functions let you search, match, and transform text with regular expressions. Use them when you need to extract specific parts of a string, validate formats, or replace patterns in sensor values."
+  description: "这些模板函数让您可以使用正则表达式搜索、匹配和转换文本。当您需要提取字符串的特定部分、验证格式或替换传感器值中的模式时，可以使用它们。"
   learn_more:
-    - title: Python methods in templates
+    - title: 模板中的 Python 方法
       url: /docs/templating/python-methods/
-    - title: Common template patterns
+    - title: 常用模板模式
       url: /docs/templating/patterns/
 - key: repairs
-  label: Repairs
+  label: 修复
   icon: "mdi:wrench-outline"
-  description: "These template functions let you read the repair issues Home Assistant has flagged. Use them to build dashboards or notifications that surface problems needing your attention."
+  description: "这些模板函数让您可以读取 Home Assistant 标记的修复问题。使用它们构建仪表盘或通知，以呈现需要您关注的问题。"
 - key: state
-  label: States
+  label: 状态
   icon: "mdi:toggle-switch-outline"
-  description: "These template functions let you access and check the states of your entities. They are the foundation of most template logic in Home Assistant, letting you read sensor values, check if devices are on or off, and react to changes in your smart home."
+  description: "这些模板函数让您可以访问和检查实体的状态。它们是 Home Assistant 中大多数模板逻辑的基础，让您能够读取传感器值、检查设备的开或关状态，并对智能家居中的变化做出反应。"
   learn_more:
-    - title: Working with states
+    - title: 使用状态
       url: /docs/templating/states/
 - key: strings
-  label: Strings
+  label: 字符串
   icon: "mdi:format-text"
-  description: "These template functions help you format, transform, and shape text. Use them to build friendly messages, clean up sensor values, or prepare text for dashboards and notifications."
+  description: "这些模板函数帮助您格式化、转换和塑造文本。使用它们构建友好的消息、清理传感器值，或为仪表盘和通知准备文本。"
   learn_more:
-    - title: Python methods in templates
+    - title: 模板中的 Python 方法
       url: /docs/templating/python-methods/
 - key: type
-  label: Type Conversion
+  label: 类型转换
   icon: "mdi:swap-horizontal"
-  description: "These template functions convert values between text, numbers, and other types, and let you check what type a value currently is. Use them whenever you need to turn sensor states into numbers for math, or verify the shape of data before acting on it."
+  description: "这些模板函数在文本、数字和其他类型之间转换值，并让您可以检查值当前的类型。每当您需要将传感器状态转换为数字进行数学运算，或在处理数据之前验证其结构时，都可以使用它们。"
   learn_more:
-    - title: Types and conversion
+    - title: 类型与转换
       url: /docs/templating/types/
-    - title: Debugging templates
+    - title: 调试模板
       url: /docs/templating/debugging/

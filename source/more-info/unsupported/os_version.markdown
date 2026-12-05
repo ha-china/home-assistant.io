@@ -1,29 +1,18 @@
 ---
-title: "Home Assistant Operating System version"
-description: "More information on why Home Assistant Operating System version marks the installation as unsupported."
+title: "Home Assistant Operating System 版本"
+description: "有关 Home Assistant Operating System 版本为何将安装标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题
 
-Supervisor considers Home Assistant Operating System older than the last 4 major
-releases as unsupported. We generally recommend to always update to the latest
-Home Assistant Operating System.
+Supervisor 将早于最近 4 个主要版本的 Home Assistant Operating System 视为不受支持。我们通常建议始终更新到最新的 Home Assistant Operating System。
 
-On an unsupported Home Assistant OS, Supervisor stops refreshing its update
-information. This means you will no longer receive updates for any component,
-including Home Assistant Core or app (formerly known as add-ons) updates.
+在不受支持的 Home Assistant OS 上，Supervisor 会停止刷新其更新信息。这意味着你将不再收到任何组件的更新，包括 Home Assistant Core 或应用（以前称为加载项（add-on））的更新。
 
-## The solution
+## 解决方法
 
-Since you've not updated your system in a while, we recommend to [create a backup](/common-tasks/general/backups/)
-before updating your system. Make sure to download the backup or store it at
-a remote location.
+由于你已经有一段时间没有更新系统了，我们建议在更新系统之前先[创建备份](/common-tasks/general/backups/)。请确保下载该备份或将其存储在远程位置。
 
-To resolve this issue, update your Home Assistant Operating System version. Go
-to {% my updates title="**System** > **Updates**" %} to update the operating
-system. If you don't see the update you may have skipped it in the past. To see
-previously skipped updates, select the three dots {% icon "mdi:dots-vertical" %}
-enabling skipped updates no new OS updates appear, you may need to use [the CLI to update to the latest OS version {{site.data.version_data.hassos['ova']}}](/common-tasks/os/#to-update-the-home-assistant-operating-system).
+要解决此问题，请更新你的 Home Assistant Operating System 版本。前往 {% my updates title="**System** > **Updates**" %} 更新操作系统。如果你没有看到更新，可能是你之前跳过了它。要查看之前跳过的更新，请选择三个点 {% icon "mdi:dots-vertical" %} 启用已跳过的更新。如果没有出现新的 OS 更新，你可能需要使用 [CLI 更新到最新的 OS 版本 {{site.data.version_data.hassos['ova']}}](/common-tasks/os/#to-update-the-home-assistant-operating-system)。
 
-If your system is significantly out of date you may need to update multiple times
-to get to the latest version.
+如果你的系统明显过时，可能需要多次更新才能达到最新版本。

@@ -1,60 +1,60 @@
 ---
-title: "Tutorial: Get notified when a device needs a new battery"
-description: "Build a daily notification that lists devices with low batteries, step by step."
+title: "教程：设备需要更换电池时收到通知"
+description: "一步步构建一个每日通知，列出电量不足的设备。"
 related:
   - docs: /docs/templating/loops-and-conditions/
-    title: Loops and conditions
+    title: 循环与条件
   - docs: /docs/templating/patterns/
-    title: Common template patterns
+    title: 常见模板模式
   - docs: /template-functions/selectattr/
-    title: "`selectattr` filter"
+    title: "`selectattr` 过滤器"
   - docs: /template-functions/float/
-    title: "`float` filter"
+    title: "`float` 过滤器"
   - docs: /integrations/notify/
-    title: Notify actions
+    title: 通知（Notify）动作
 ---
 
-In this tutorial, you will build a daily notification that tells you which devices need new batteries. It looks at every battery sensor in your home, picks out the ones below a threshold you choose, and sends you a message listing each device with its location and current percentage.
+在本教程中，你将构建一个每日通知，告诉你哪些设备需要更换电池。它会检查你家中所有的电池传感器，筛选出低于你设定阈值的那些，然后发送一条消息，列出每个设备及其所在位置和当前电量百分比。
 
-This is one of the most popular templates in the Home Assistant community, and it is a great first real-world template. You will learn how to loop over a collection of sensors, filter by state, build up a list, and format a message. All of these skills carry over to many other templates you will write later.
+这是 Home Assistant 社区中最受欢迎的模板之一，也是一个很好的入门级实战模板。你将学习如何遍历一组传感器、按状态筛选、构建列表以及格式化消息。这些技能都可以应用到之后要编写的许多其他模板中。
 
-If you only want an overview of your battery status, open the {% my maintenance title="**Maintenance** dashboard" %}. It shows which batteries need attention without requiring an automation.
+如果你只想了解电池状态概览，可以打开 {% my maintenance title="**维护**仪表盘" %}。它无需自动化即可显示哪些电池需要关注。
 
-## What you will build
+## 你将构建的内容
 
-A notification that arrives each morning with a message like this:
+一条每天早上送达的通知，消息类似这样：
 
 ```text
 2 devices need new batteries: Front door lock in Hallway (15%), Motion sensor in Kitchen (12%).
 ```
 
-If everything is healthy, you get a reassuring message instead:
+如果一切正常，你会收到一条令人安心的消息：
 
 ```text
 All batteries are healthy.
 ```
 
-## Before you start
+## 开始之前
 
-You need:
+你需要：
 
-- At least one battery-powered device reporting a percentage through Home Assistant. Zigbee, Z-Wave, and Matter devices usually do this automatically.
-- A notification service set up on your phone, usually the [Home Assistant Companion app](/integrations/mobile_app/). The examples below use `notify.send_message`. Replace `my_device` in `notify.my_device` by your own target when you get there.
-- Five minutes with the [Template editor](/docs/templating/debugging/#the-template-editor) open.
+- 至少一台通过 Home Assistant 报告电量百分比的电池供电设备。Zigbee、Z-Wave 和 Matter 设备通常会自动完成此操作。
+- 在手机上设置好的通知服务，通常是 [Home Assistant Companion 应用](/integrations/mobile_app/)。下面的示例使用 `notify.send_message`。到时请将 `notify.my_device` 中的 `my_device` 替换为你自己的目标。
+- 五分钟时间，并打开[模板编辑器](/docs/templating/debugging/#the-template-editor)。
 
-## Step 1: See your battery sensors
+## 步骤 1：查看你的电池传感器
 
-Before you write a single template, it helps to see what you are working with. Open {% my tools_states title="**Settings** > **Tools** > **States**" %} and filter on `battery`.
+在编写任何模板之前，先了解你要处理的内容会很有帮助。打开 {% my tools_states title="**设置** > **工具** > **状态**" %} 并按 `battery` 筛选。
 
 <!-- screenshot placeholder: Tools > States filtered to battery sensors -->
 
-You should see battery entities with `device_class: battery` in their attributes. Numeric `sensor` entities show a number (like `85` or `12`) in the state column. These are the entities used by the main template below. If no battery entities appear, your devices do not expose battery information with the `battery` device class.
+你应该会看到属性中带有 `device_class: battery` 的电池实体。数值型 `sensor` 实体会在状态列中显示一个数字（如 `85` 或 `12`）。这些就是下面主模板所使用的实体。如果没有出现电池实体，说明你的设备没有以 `battery` 设备类别暴露电池信息。
 
-Some devices expose battery status through a `binary_sensor` with the `battery` device class instead. These entities report `on` when the battery is low and `off` when it is not. This tutorial focuses on numeric `sensor` entities, but the [Going further](#going-further) section shows how to include low-battery binary sensors as well.
+有些设备通过带有 `battery` 设备类别的 `binary_sensor` 来暴露电池状态。这些实体在电量低时报告 `on`，否则报告 `off`。本教程重点介绍数值型 `sensor` 实体，但[进一步探索](#going-further)部分会展示如何同时包含低电量二进制传感器。
 
-## Step 2: List the low batteries
+## 步骤 2：列出低电量设备
 
-Open {% my tools_template title="**Settings** > **Tools** > **Template**" %} and paste this in:
+打开 {% my tools_template title="**设置** > **工具** > **模板**" %} 并粘贴以下内容：
 
 {% example %}
 template: |
@@ -71,24 +71,24 @@ template: |
 output: "['Front door lock', 'Motion sensor', 'Bedroom sensor']"
 {% endexample %}
 
-Read it left to right:
+从左到右阅读：
 
-1. Create a namespace called `low` with an empty `batteries` list inside.
-2. For each sensor whose `device_class` is `battery`, skipping any that are `unknown` or `unavailable`...
-3. If its state (converted to a number) is below `20`...
-4. Add that sensor's **device** name to `low.batteries`.
+1. 创建一个名为 `low` 的命名空间（namespace），其中包含一个空的 `batteries` 列表。
+2. 对于每个 `device_class` 为 `battery` 的传感器，跳过任何处于 `unknown` 或 `unavailable` 状态的传感器……
+3. 如果其状态（转换为数字后）低于 `20`……
+4. 将该传感器的**设备**名称添加到 `low.batteries` 中。
 
-Why the device name? With modern Home Assistant naming, a battery sensor's own name is often only "Battery", which is not very helpful in a notification. The [`device_name`](/template-functions/device_name/) function gives you back the friendly name of the device the sensor is attached to (like "Front door lock" or "Motion sensor"). Some sensors don't belong to a device, for example, a battery sensor you created as a helper. For those, `device_name` returns `None`, so `or sensor.name` uses the sensor's own name instead.
+为什么使用设备名称？在现代 Home Assistant 命名方式下，电池传感器自身的名称通常只是“Battery”，这在通知中没什么帮助。[`device_name`](/template-functions/device_name/) 函数会返回传感器所附属设备的友好名称（如“Front door lock”或“Motion sensor”）。有些传感器不属于任何设备，例如你作为辅助元素（helper）创建的电池传感器。对于这些传感器，`device_name` 会返回 `None`，因此 `or sensor.name` 会改用传感器自身的名称。
 
-You should see a list of device names with low batteries. If the list is empty, you can temporarily raise the threshold (change `20` to `100`) to confirm the template is working.
+你应该会看到一份电量不足的设备名称列表。如果列表为空，可以临时提高阈值（把 `20` 改成 `100`）来确认模板是否正常工作。
 
 {% note %}
-Variables set inside a `for` loop do not survive outside the loop, so `low` is created with a [`namespace`](/template-functions/namespace/). That is the object whose attribute (`low.batteries`) can be updated inside the loop and still hold the full list afterwards. See [Loops and conditions](/docs/templating/loops-and-conditions/) for more on this quirk.
+在 `for` 循环内部设置的变量在循环外不会保留，因此 `low` 是用 [`namespace`](/template-functions/namespace/) 创建的。正是这个对象的属性（`low.batteries`）可以在循环内更新，并在循环结束后仍保留完整列表。有关此特性的更多信息，请参阅[循环与条件](/docs/templating/loops-and-conditions/)。
 {% endnote %}
 
-## Step 3: Format the message
+## 步骤 3：格式化消息
 
-A bare list is not what you want to send to your phone. Add the area the device is in, the current battery level, and turn the result into a friendly sentence. Replace the template with this:
+一个光秃秃的列表并不是你想发送到手机上的内容。添加设备所在的区域、当前电量，并把结果变成一句友好的话。将模板替换为：
 
 {% example %}
 template: |
@@ -117,37 +117,37 @@ output: |-
   Motion sensor in Kitchen (12%), Window sensor in Bedroom (8%).
 {% endexample %}
 
-A few things changed from the previous step:
+与上一步相比有几处变化：
 
-- Two helper variables: [`device_name`](/template-functions/device_name/) gives you the device's friendly name, and [`area_name`](/template-functions/area_name/) gives you the name of the {% term area %} it is assigned to.
-- `label` builds one formatted piece of text per device, combining the device name, the area (only if it is set), and the battery percentage. The `~` symbol glues text together.
-- An [`if`/`elif`/`else`](/docs/templating/loops-and-conditions/#multiple-paths-with-elif) picks between three messages based on how many items are in the list. No low batteries get a friendly "all healthy" message. One low battery uses singular wording. Two or more get the full list joined with commas.
+- 两个辅助变量：[`device_name`](/template-functions/device_name/) 返回设备的友好名称，[`area_name`](/template-functions/area_name/) 返回设备所分配到的{% term area %}的名称。
+- `label` 为每个设备构建一段格式化文本，组合设备名称、区域（仅在已设置时）和电池百分比。`~` 符号用于拼接文本。
+- [`if`/`elif`/`else`](/docs/templating/loops-and-conditions/#multiple-paths-with-elif) 根据列表中的条目数量在三种消息之间进行选择。没有低电量设备时发送友好的“一切正常”消息。只有一个低电量设备时使用单数措辞。两个或更多时输出用逗号连接的完整列表。
 
-Play with the template. Change the threshold, remove the `%`, reword the messages. The template editor updates as you type, so you can see the result of every change right away.
+试着修改模板。更改阈值、去掉 `%`、重新组织消息措辞。模板编辑器会随你的输入实时更新，因此你可以立即看到每次修改的结果。
 
-## Step 4: Create the automation
+## 步骤 4：创建自动化
 
-Now turn the template into an actual automation.
+现在把这个模板变成一个真正的自动化。
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Select **Create automation**, then **Create new automation**.
-3. Give it a name: `Low battery notification`.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %}。
+2. 选择**创建自动化**，然后选择**创建新自动化**。
+3. 为其命名：`Low battery notification`。
 
-### Add the trigger
+### 添加触发器
 
-You want this to run once every morning.
+你希望它每天早上运行一次。
 
-1. Under **When**, select **Add trigger**.
-2. Choose **Time**.
-3. Set the time to something reasonable, like `09:00:00`.
+1. 在**当（When）**下，选择**添加触发器**。
+2. 选择**时间**。
+3. 将时间设置为一个合理的时间，例如 `09:00:00`。
 
-### Add the action
+### 添加动作
 
-1. Under **Then do**, select **Add action**.
-2. Choose **Perform Action**, then pick your `notify` action (like `notify.send_message`).
-3. Fill in the message field with the template you built in step 3.
+1. 在**然后做（Then do）**下，选择**添加动作**。
+2. 选择**执行动作（Perform Action）**，然后选择你的 `notify` 动作（如 `notify.send_message`）。
+3. 在消息字段中填入你在步骤 3 中构建的模板。
 
-In YAML, the action looks like this:
+在 YAML 中，该动作如下所示：
 
 {% example %}
 action: |
@@ -179,30 +179,30 @@ action: |
         {% endif %}
 {% endexample %}
 
-4. Save the automation.
+4. 保存自动化。
 
-## Step 5: Test it
+## 步骤 5：测试它
 
-You do not want to wait until tomorrow morning to find out if it works.
+你肯定不想等到明天早上才知道它是否有效。
 
-1. Open your automation.
-2. Select the **Run** button (or use the three-dots menu and choose **Run actions**).
+1. 打开你的自动化。
+2. 选择**运行**按钮（或使用三点菜单并选择**运行动作**）。
 
-The notification should arrive on your phone within a few seconds. If it does not, check that the `notify` action name matches what you have on your setup, and look at the automation's trace for clues.
+通知应该会在几秒钟内到达你的手机。如果没有，请检查 `notify` 动作名称是否与你系统中的名称一致，并查看自动化的追踪（trace）信息以寻找线索。
 
-## Going further
+## 进一步探索
 
-A few ways to take this further:
+几种进一步改进的方式：
 
-- **Quiet "healthy" days**. Skip the notification entirely when the list is empty. Put the "all healthy" message in an [`if`](/docs/templating/loops-and-conditions/#conditions-with-if) branch that does nothing, or use a template condition before the notification action.
-- **Different thresholds**. Replace `20` with a helper input so you can tune the threshold from the dashboard without editing the automation.
-- **Weekly instead of daily**. Change the time trigger to a more specific schedule like "every Monday at 9am".
-- **Include unavailable devices**. The current template skips sensors that are `unknown` or `unavailable`, but those might indicate a completely dead battery. You can add a second list for offline devices and mention them in the message.
-- **Sort by percentage**. If you have many devices, sort the list with the most-drained device first so you know what to replace first.
+- **“正常”时保持安静**。当列表为空时完全跳过通知。把“一切正常”消息放在一个什么都不做的 [`if`](/docs/templating/loops-and-conditions/#conditions-with-if) 分支中，或者在通知动作之前使用模板条件。
+- **不同的阈值**。将 `20` 替换为一个辅助元素输入，这样你就可以从仪表盘上调整阈值，而无需编辑自动化。
+- **每周而不是每天**。将时间触发器改为更具体的计划，例如“每周一早上 9 点”。
+- **包含不可用设备**。当前模板会跳过处于 `unknown` 或 `unavailable` 状态的传感器，但这些状态可能意味着电池完全耗尽。你可以为离线设备添加第二个列表，并在消息中提及它们。
+- **按百分比排序**。如果你有很多设备，可以按电量消耗最多的设备排在最前面的方式对列表排序，这样你就知道该先更换哪个。
 
-### Include low-battery binary sensors
+### 包含低电量二进制传感器
 
-Some devices report only whether their battery is low. To include `binary_sensor` entities with the `battery` device class, add this loop after the numeric battery sensor loop and before the final message formatting:
+有些设备只报告电池是否电量不足。要包含带有 `battery` 设备类别的 `binary_sensor` 实体，请在数值型电池传感器循环之后、最终消息格式化之前添加这个循环：
 
 {% example %}
 template: |
@@ -218,11 +218,11 @@ template: |
   {% endfor %}
 {% endexample %}
 
-The `on` state means the battery is low, so only binary sensors that need attention are added to the existing `low.batteries` list.
+`on` 状态表示电池电量低，因此只有需要关注的二进制传感器才会被添加到现有的 `low.batteries` 列表中。
 
-### Exclude specific battery entities
+### 排除特定的电池实体
 
-If a battery entity should not be part of the notification, create a list of entity IDs to exclude before the loops:
+如果某个电池实体不应出现在通知中，请在循环之前创建一个要排除的实体 ID 列表：
 
 {% example %}
 template: |
@@ -232,12 +232,12 @@ template: |
   ] %}
 {% endexample %}
 
-Then add `| rejectattr('entity_id', 'in', excluded_entities)` after the `device_class` filter in each battery loop.
+然后在每个电池循环中 `device_class` 过滤器之后添加 `| rejectattr('entity_id', 'in', excluded_entities)`。
 
-This keeps the template generic while letting you ignore battery entities that do not represent replaceable device batteries.
+这样既保持了模板的通用性，又可以忽略那些不代表可更换设备电池的电池实体。
 
-## Next steps
+## 下一步
 
-- The [Loops and conditions](/docs/templating/loops-and-conditions/) page explains the `for` loop and `if`/`elif`/`else` used here.
-- The [Common template patterns](/docs/templating/patterns/) page has more cookbook-style recipes.
-- Try the [Tutorial: show the average home temperature on your dashboard](/docs/templating/tutorial-average-temperature/) next to learn how to build a template {% term sensor %}.
+- [循环与条件](/docs/templating/loops-and-conditions/)页面解释了这里使用的 `for` 循环和 `if`/`elif`/`else`。
+- [常见模板模式](/docs/templating/patterns/)页面有更多类似菜谱的示例。
+- 接下来可以尝试[教程：在仪表盘上显示家中平均温度](/docs/templating/tutorial-average-temperature/)，学习如何构建模板{% term sensor %}。

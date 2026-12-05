@@ -1,40 +1,40 @@
 ---
-title: "Trigger automation"
+title: "触发自动化"
 action: abode.trigger_automation
 domain: abode
-description: "Triggers an automation on your Abode system."
+description: "在您的 Abode 系统上触发一个自动化。"
 related_actions:
   - abode.capture_image
   - abode.change_setting
 ---
 
-The **Abode: Trigger automation** action triggers an automation that is set up in your Abode system.
+**Abode: Trigger automation** 动作会触发在您的 Abode 系统中设置的自动化。
 
-Abode automations are represented in Home Assistant as switch entities, so you select the switch that matches the automation you want to run.
+Abode 自动化在 Home Assistant 中以开关实体（entity）的形式表示，因此您需要选择与要运行的自动化相匹配的开关。
 
 {% include actions/ui_header.md %}
 
-To trigger an Abode automation from an automation or a script:
+要从自动化或脚本中触发 Abode 自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation or script, or select **Create automation** > **Create new automation**.
-3. If you're setting up a new automation, add a trigger in the **When** section. Scripts don't need a trigger. They run when something else calls them.
-4. In the **Then do** section, select **Add action**.
-5. From the search box, search for and select **Abode: Trigger automation**.
-6. Select the **Entity** for the Abode automation to trigger.
-7. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有的自动化或脚本，或者选择 **Create automation** > **Create new automation**。
+3. 如果您正在设置新的自动化，请在 **When** 部分添加一个触发器。脚本不需要触发器，它们在被其他内容调用时运行。
+4. 在 **Then do** 部分，选择 **Add action**。
+5. 在搜索框中搜索并选择 **Abode: Trigger automation**。
+6. 选择要触发的 Abode 自动化对应的 **Entity**。
+7. 选择 **Save**。
 
-### Options in the UI
+### 界面中的选项
 
 {% options_ui %}
 Entity:
-  description: The switch, or switches, that represent the Abode automations to trigger.
+  description: 代表要触发的 Abode 自动化的一个或多个开关。
   required: true
 {% endoptions_ui %}
 
 {% include actions/yaml_header.md %}
 
-In YAML, refer to this action as `abode.trigger_automation`. A basic example looks like this:
+在 YAML 中，此动作写作 `abode.trigger_automation`。一个基本示例如下：
 
 {% example %}
 action: |
@@ -43,15 +43,14 @@ action: |
     entity_id: switch.away_mode
 {% endexample %}
 
-This triggers the Abode automation represented by `switch.away_mode`.
+这会触发由 `switch.away_mode` 表示的 Abode 自动化。
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 entity_id:
   description: >
-    The entity ID, or list of entity IDs, of the switches that represent your
-    Abode automations.
+    代表您的 Abode 自动化的开关的实体 ID 或实体 ID 列表。
   required: true
   type: string
 {% endoptions_yaml %}

@@ -1,207 +1,207 @@
 ---
-title: "Helpers"
-description: "Helpers are entities that you create yourself, such as a toggle, a timer, or a sensor that combines other sensors. Learn which helpers there are, how to create them, and what happens to their values after a restart."
+title: "辅助元素"
+description: "辅助元素（helper）是您自己创建的实体，例如开关、计时器，或组合其他传感器的传感器。了解有哪些辅助元素、如何创建它们，以及重启后它们的值会发生什么。"
 related:
   - docs: /docs/automation/which-tool-to-use/
-    title: Which tool to use
+    title: 该使用哪种工具
   - docs: /docs/configuration/entities_domains/
-    title: Entities and domains
+    title: 实体和域
   - docs: /integrations/#helper
-    title: List of helpers
+    title: 辅助元素列表
 ---
 
-A helper is an {% term entity %} that you create yourself, without a device behind it. For example, a toggle that pauses an automation, a timer that counts down, or a sensor that shows the average temperature of several rooms. Helpers appear like other entities, so you can use them in automations, scripts, and dashboards.
+辅助元素是您自己创建的{% term entity %}，背后没有设备。例如，一个用于暂停自动化的开关、一个倒计时的计时器，或一个显示多个房间平均温度的传感器。辅助元素与其他实体一样显示，因此您可以在自动化、脚本和仪表盘中使用它们。
 
-You create and manage helpers in {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
+您可以在 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %} 中创建和管理辅助元素。
 
-## About the kinds of helpers
+## 关于辅助元素的种类
 
-There are three kinds of helpers:
+辅助元素有三种：
 
-- [Helpers that store a value](#helpers-that-store-a-value), such as a toggle or a timer
-- [Helpers that calculate a value](#helpers-that-calculate-a-value) from other entities, such as the average of several sensors
-- [Other helpers](#other-helpers), which combine or control other entities, such as a group of lights
+- [存储值的辅助元素](#helpers-that-store-a-value)，例如开关或计时器
+- [从其他实体计算值的辅助元素](#helpers-that-calculate-a-value)，例如多个传感器的平均值
+- [其他辅助元素](#other-helpers)，它们组合或控制其他实体，例如一组灯
 
-### Helpers that store a value
+### 存储值的辅助元素
 
-These helpers keep what you or an automation set: a value, like the state of a toggle, or settings values, like the time blocks of a schedule.
+这些辅助元素会保留您或自动化设置的内容：一个值，例如开关的状态，或设置值，例如日程的时间段。
 
-- [**Toggle**](/integrations/input_boolean/)
-  - An on/off switch. For example, use it to pause an automation or to show that a guest is staying over.
-- [**Number**](/integrations/input_number/)
-  - A number that you set with a slider or a box. For example, use it for a target temperature.
-- [**Dropdown**](/integrations/input_select/)
-  - One option from a list that you define. For example, use it for the mode of your home.
-- [**Text**](/integrations/input_text/)
-  - A short piece of text. For example, use it for a message to show on a dashboard.
-- [**Date and/or time**](/integrations/input_datetime/)
-  - A date, a time, or both. For example, use it for the time your alarm goes off.
-- [**Button**](/integrations/input_button/)
-  - A button that you press to start automations. It remembers when it was last pressed.
-- [**Counter**](/integrations/counter/)
-  - A whole number that goes up, goes down, or starts again from its initial value. For example, use it to count how many times a door opened today.
-- [**Timer**](/integrations/timer/)
-  - Counts down a time that you set. You can start, pause, cancel, finish, or change it.
-- [**Schedule**](/integrations/schedule/)
-  - Turns on during time blocks that you set for each day of the week. For example, use it for the hours when the heating should be on.
+- [**开关**](/integrations/input_boolean/)
+  - 一个开/关切换。例如，用它来暂停自动化，或表示有客人留宿。
+- [**数字**](/integrations/input_number/)
+  - 通过滑块或输入框设置的数字。例如，用它设置目标温度。
+- [**下拉选择**](/integrations/input_select/)
+  - 从您定义的列表中选择一个选项。例如，用它设置您家的模式。
+- [**文本**](/integrations/input_text/)
+  - 一小段文本。例如，用它设置要在仪表盘上显示的消息。
+- [**日期和/或时间**](/integrations/input_datetime/)
+  - 日期、时间，或两者。例如，用它设置闹钟响起的时间。
+- [**按钮**](/integrations/input_button/)
+  - 按下即可启动自动化的按钮。它会记住上次被按下的时间。
+- [**计数器**](/integrations/counter/)
+  - 一个可以递增、递减或从初始值重新开始的整数。例如，用它统计今天门被打开的次数。
+- [**计时器**](/integrations/timer/)
+  - 对您设定的时间进行倒计时。您可以启动、暂停、取消、完成或更改它。
+- [**日程**](/integrations/schedule/)
+  - 在您为每周每天设置的时间段内开启。例如，用它设置供暖应开启的时间。
 
-### Helpers that calculate a value
+### 计算值的辅助元素
 
-These helpers calculate their value from other entities, and update it when those entities change. For example:
+这些辅助元素从其他实体计算它们的值，并在这些实体变化时更新。例如：
 
-- [**Combine the state of several sensors**](/integrations/min_max/): The minimum, maximum, average, or sum of several sensors.
-- [**Derivative sensor**](/integrations/derivative/): How fast a value changes, such as how fast the temperature rises.
-- [**Integral sensor**](/integrations/integration/): A total over time. For example, it calculates the energy used from the power.
-- [**Utility Meter**](/integrations/utility_meter/): The use of energy, gas, or water per day, week, month, or another period.
-- [**History Stats**](/integrations/history_stats/): How long or how often an entity was in a state, such as how long the heating was on today.
-- [**Threshold Sensor**](/integrations/threshold/): Whether a value is above or below a limit that you set.
-- [**Template**](/integrations/template/): An entity whose state comes from a [template](/docs/templating/), a small piece of code.
+- [**组合多个传感器的状态**](/integrations/min_max/)：多个传感器的最小值、最大值、平均值或总和。
+- [**微分传感器**](/integrations/derivative/)：值变化的速度，例如温度上升的速度。
+- [**积分传感器**](/integrations/integration/)：随时间的总量。例如，根据功率计算所使用的电能。
+- [**公用事业表**](/integrations/utility_meter/)：每天、每周、每月或其他周期的能源、燃气或水用量。
+- [**历史统计**](/integrations/history_stats/)：实体处于某个状态的时长或频率，例如今天供暖开启了多久。
+- [**阈值传感器**](/integrations/threshold/)：值是否高于或低于您设置的限制。
+- [**模板**](/integrations/template/)：状态来自[模板](/docs/templating/)（一小段代码）的实体。
 
-For all helpers of this kind, refer to the [list of helpers](/integrations/#helper).
+有关此类所有辅助元素，请参阅[辅助元素列表](/integrations/#helper)。
 
-### Other helpers
+### 其他辅助元素
 
-Some helpers do more than store or calculate a value. For example:
+一些辅助元素不仅仅是存储或计算值。例如：
 
-- [**Generic thermostat**](/integrations/generic_thermostat/): Turns a heater or a cooler on and off, based on a temperature sensor.
-- [**Group**](/integrations/group/): Combines several entities into one, such as all lights in a room.
-- [**Change device type of a switch**](/integrations/switch_as_x/): Shows a switch as another type of device, such as a light.
+- [**通用恒温器**](/integrations/generic_thermostat/)：根据温度传感器开启和关闭加热器或冷却器。
+- [**分组**](/integrations/group/)：将多个实体组合为一个，例如一个房间的所有灯。
+- [**更改开关的设备类型**](/integrations/switch_as_x/)：将开关显示为另一种类型的设备，例如灯。
 
-## When do you need a helper?
+## 什么时候需要辅助元素？
 
-Most automations don't need a helper. You need one when Home Assistant has to remember something, when you want to set something yourself that an automation then uses, or when you want a sensor that calculates its value from other entities. For example:
+大多数自动化不需要辅助元素。当 Home Assistant 需要记住某些内容、当您想自己设置某个供自动化使用的值，或者当您想要一个从其他实体计算值的传感器时，才需要它。例如：
 
-- You want to pause an automation without editing it, such as while you're on vacation.
-  - Create a **Toggle**. The automation only runs while the toggle is on. To pause the automation, turn the toggle off on your dashboard.
-- You want to choose a value on your dashboard, and let automations use it.
-  - Create a **Number** for a value, such as the temperature the heating should reach.
-  - Or create a **Dropdown** for a choice, such as the mode of your home: **Home**, **Away**, or **Night**.
-- You want something to happen a while later, even if Home Assistant restarts in between.
-  - Create a **Timer**, and turn on **Restore state and time when Home Assistant starts**. One automation starts the timer, and another one reacts when it finishes.
-  - If the timer finishes while Home Assistant isn't running, the automation that reacts to it doesn't run. For details, refer to the [known limitations of the timer](/integrations/timer/#known-limitations).
-- You want to count something, such as how often the doorbell rang today.
-  - Create a **Counter**. An automation increases it each time.
-- You want a sensor that combines other sensors, such as the average temperature of all rooms.
-  - Create a **Combine the state of several sensors** helper.
+- 您想在不编辑自动化的情况下暂停它，例如在度假时。
+  - 创建一个**开关**。自动化只在开关开启时运行。要暂停自动化，在仪表盘上关闭开关即可。
+- 您想在仪表盘上选择一个值，并让自动化使用它。
+  - 创建一个**数字**来设置值，例如供暖应达到的温度。
+  - 或者创建一个**下拉选择**来做选择，例如您家的模式：**在家**、**离家**或**夜间**。
+- 您想让某件事在一段时间后发生，即使期间 Home Assistant 重启了。
+  - 创建一个**计时器**，并开启 **Home Assistant 启动时恢复状态和时间**。一个自动化启动计时器，另一个自动化在它完成时做出反应。
+  - 如果计时器在 Home Assistant 未运行时完成，对它做出反应的自动化不会运行。详情请参阅[计时器的已知限制](/integrations/timer/#known-limitations)。
+- 您想统计某件事，例如今天门铃响了多少次。
+  - 创建一个**计数器**。自动化每次都会使其递增。
+- 您想要一个组合其他传感器的传感器，例如所有房间的平均温度。
+  - 创建一个**组合多个传感器的状态**辅助元素。
 
-If none of these sounds like your situation, you probably don't need a helper yet.
+如果这些都不符合您的情况，您可能还不需要辅助元素。
 
-## Creating a helper
+## 创建辅助元素
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
-2. Select **Create helper**.
-3. Select the type of helper, such as **Toggle**.
-   - Each type has a short description of what it does.
-   - To narrow down the list, select a category: **Inputs**, **Time**, **Calculations**, or **Other**. Helpers from custom integrations are listed under **Other**.
-   - You can also type in **Search for a helper**. To select the first match, press **Enter**.
-4. Enter a name, and fill in the other options.
-   - For simple helpers, such as a toggle or a counter, you can also select an **Area** in this form.
-5. Select **Create** or **Submit**, depending on the type of helper.
-   - For simple helpers, Home Assistant now shows the new helper. For the other helpers, continue with the next step.
-6. For other helpers, a last step confirms that the helper was created.
-   - If the helper isn't linked to a device, you can select an **Area** for it.
-   - If the helper is linked to a device, it uses the area of that device.
-7. Select **Finish**.
-   - Result: If the helper is linked to a device, the device page opens. If the helper has one entity, its dialog opens, so you can check it right away.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}。
+2. 选择**创建辅助元素**。
+3. 选择辅助元素的类型，例如**开关**。
+   - 每种类型都有关于其功能的简短描述。
+   - 要缩小列表范围，请选择一个类别：**输入**、**时间**、**计算**或**其他**。来自自定义集成的辅助元素列在**其他**下。
+   - 您也可以在**搜索辅助元素**中输入。要选择第一个匹配项，请按**回车**。
+4. 输入名称，并填写其他选项。
+   - 对于简单的辅助元素，例如开关或计数器，您还可以在此表单中选择一个**区域**。
+5. 根据辅助元素的类型，选择**创建**或**提交**。
+   - 对于简单的辅助元素，Home Assistant 现在会显示新的辅助元素。对于其他辅助元素，请继续下一步。
+6. 对于其他辅助元素，最后一步会确认辅助元素已创建。
+   - 如果辅助元素未链接到设备，您可以为它选择一个**区域**。
+   - 如果辅助元素链接到设备，它将使用该设备的区域。
+7. 选择**完成**。
+   - 结果：如果辅助元素链接到设备，将打开设备页面。如果辅助元素有一个实体，将打开其对话框，以便您立即查看。
 
-Some places let you create a helper right where you need it. For example, if a field asks for a toggle, a number, or a dropdown, the list of entities offers to create a new helper of that type. When you create a helper this way, it is selected in the field, and Home Assistant doesn't open its page or dialog.
+有些地方允许您在需要的地方直接创建辅助元素。例如，如果某个字段要求输入开关、数字或下拉选择，实体列表会提供创建该类型新辅助元素的选项。以这种方式创建辅助元素时，它会在该字段中被选中，Home Assistant 不会打开其页面或对话框。
 
-## Changing a helper in the UI
+## 在 UI 中更改辅助元素
 
-You can change any helper that you created in the UI. For example, you can add an option to a **Dropdown**, or add a sensor to a **Combine the state of several sensors** helper.
+您可以更改在 UI 中创建的任何辅助元素。例如，您可以向**下拉选择**添加选项，或向**组合多个传感器的状态**辅助元素添加传感器。
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}, and select the helper.
-2. Select the cog {% icon "mdi:cog-outline" %} to open the settings.
-3. Change the settings that you need. Which settings you see depends on the type of helper:
-   - Every helper has the settings that all entities have, such as the name, the icon, the area, and **Voice assistants**. Some helpers, such as a **Button**, only have these settings.
-   - Some helpers also show their own settings, as in the following examples:
-     - A **Number** shows its **Minimum value** and **Maximum value**.
-     - A **Change device type of a switch** helper shows **Show switch as**.
-     - A **Toggle**, a **Counter**, or a **Text** helper shows its settings when you select **More options**.
-   - Helpers that calculate a value, and other helpers such as a **Group**, have their own settings in a separate entry, named after the helper type, such as **Template options** or **Derivative sensor options**. You find it above **Voice assistants**. Select it, change the settings, and then select **Submit**.
-4. If you changed settings in the settings dialog itself, select **Update**.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}，并选择该辅助元素。
+2. 选择齿轮图标 {% icon "mdi:cog-outline" %} 打开设置。
+3. 更改您需要的设置。您看到的设置取决于辅助元素的类型：
+   - 每个辅助元素都有所有实体共有的设置，例如名称、图标、区域和**语音助手**。一些辅助元素（例如**按钮**）只有这些设置。
+   - 一些辅助元素还会显示它们自己的设置，如下例所示：
+     - **数字**会显示其**最小值**和**最大值**。
+     - **更改开关的设备类型**辅助元素会显示**将开关显示为**。
+     - **开关**、**计数器**或**文本**辅助元素会在您选择**更多选项**时显示其设置。
+   - 计算值的辅助元素，以及其他辅助元素（例如**分组**），在单独的条目中有自己的设置，以辅助元素类型命名，例如**模板选项**或**微分传感器选项**。您可以在**语音助手**上方找到它。选择它，更改设置，然后选择**提交**。
+4. 如果您在设置对话框本身中更改了设置，请选择**更新**。
 
-## Changing a helper in YAML
+## 在 YAML 中更改辅助元素
 
-You can only change a helper in YAML if you set it up in YAML. Helpers that you created in the UI aren't stored in your YAML configuration.
+只有当您在 YAML 中设置辅助元素时，才能在 YAML 中更改它。您在 UI 中创建的辅助元素不会存储在您的 YAML 配置中。
 
-For a helper that you set up in YAML, you can't change its own settings in the UI, such as the range of a **Number**. If the helper has a unique ID, you can still change the settings that all entities have, such as the area, in the UI. Helpers that store a value, such as a **Toggle** or a **Number**, always have one. For other helpers, refer to [Why does this entity not have a unique ID?](/faq/unique_id/).
+对于在 YAML 中设置的辅助元素，您无法在 UI 中更改其自身设置，例如**数字**的范围。如果辅助元素有唯一 ID，您仍然可以在 UI 中更改所有实体共有的设置，例如区域。存储值的辅助元素（例如**开关**或**数字**）总是有唯一 ID。对于其他辅助元素，请参阅[为什么这个实体没有唯一 ID？](/faq/unique_id/)。
 
-### Prerequisites
+### 前提条件
 
-- The helper is set up in YAML.
-  - To check, go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}. A helper that you set up in YAML shows {% icon "mdi:pencil-off" %} in the **Editable** column. Its settings show one of the following messages:
-    - **The settings of this entity cannot be edited from the UI. Only entities set up from the UI are configurable from the UI.**
-    - A message that the entity doesn't have a unique ID, and that its settings can't be managed from the UI.
-  - You can also look for the helper in your YAML configuration, such as {% term "configuration.yaml" %}.
+- 辅助元素是在 YAML 中设置的。
+  - 要检查，请前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}。在 YAML 中设置的辅助元素会在**可编辑**列中显示 {% icon "mdi:pencil-off" %}。其设置会显示以下消息之一：
+    - **此实体的设置无法从 UI 编辑。只有从 UI 设置的实体才能从 UI 配置。**
+    - 一条消息，说明该实体没有唯一 ID，其设置无法从 UI 管理。
+  - 您也可以在您的 YAML 配置中查找该辅助元素，例如 {% term "configuration.yaml" %}。
 
-### To change a helper in YAML
+### 在 YAML 中更改辅助元素
 
-1. Open the YAML file where you set up the helper, such as {% term "configuration.yaml" %}.
-   - For ways to open and edit the file, refer to [Editing `configuration.yaml`](/docs/configuration/#editing-configurationyaml).
-2. Find the entry of the helper, and change its settings.
-   - For the settings of each type of helper, refer to its page, such as [Toggle](/integrations/input_boolean/).
-3. Save the file.
-4. [Reload the YAML configuration](/common-tasks/general/restarting/#reloading-the-yaml-configuration).
-   - Result: The helper uses its new settings.
-   - Some types of helpers, such as a **Counter**, don't support reloading. If the helper still uses its old settings, [restart Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant).
+1. 打开您设置辅助元素的 YAML 文件，例如 {% term "configuration.yaml" %}。
+   - 有关打开和编辑文件的方法，请参阅[编辑 `configuration.yaml`](/docs/configuration/#editing-configurationyaml)。
+2. 找到辅助元素的条目，并更改其设置。
+   - 有关每种辅助元素类型的设置，请参阅其页面，例如[开关](/integrations/input_boolean/)。
+3. 保存文件。
+4. [重新加载 YAML 配置](/common-tasks/general/restarting/#reloading-the-yaml-configuration)。
+   - 结果：辅助元素使用其新设置。
+   - 某些类型的辅助元素（例如**计数器**）不支持重新加载。如果辅助元素仍使用其旧设置，请[重启 Home Assistant](/common-tasks/general/restarting/#restarting-home-assistant)。
 
-## Creating a similar helper
+## 创建类似的辅助元素
 
-You can duplicate the following helpers that you set up in the UI:
-- toggle
-- button
-- text
-- number
-- date and/or time
-- dropdown
-- counter
-- timer
-- schedule helpers
+您可以复制以下在 UI 中设置的辅助元素：
+- 开关
+- 按钮
+- 文本
+- 数字
+- 日期和/或时间
+- 下拉选择
+- 计数器
+- 计时器
+- 日程辅助元素
 
-To duplicate a helper:
+要复制辅助元素：
 
-1. Go to {% my helpers title="**Settings** > **Devices & services** > **Helpers**" %}.
-2. Next to the helper, select the three dots {% icon "mdi:dots-vertical" %} menu, then select **Duplicate**.
-   - A new helper opens with the same settings. Its name is the original name followed by **(Copy)**.
-3. Change the name and any settings you need.
-4. Select **Create**.
+1. 前往 {% my helpers title="**设置** > **设备与服务** > **辅助元素**" %}。
+2. 在辅助元素旁边，选择三点 {% icon "mdi:dots-vertical" %} 菜单，然后选择**复制**。
+   - 将打开一个具有相同设置的新辅助元素。其名称是原始名称后跟 **(Copy)**。
+3. 更改名称和任何需要的设置。
+4. 选择**创建**。
 
-For other helpers, and for helpers set up in YAML, [create a new helper](#creating-a-helper) with the same settings instead. For example, to show the average temperature of each floor, create one **Combine the state of several sensors** helper per floor. In each one, select the temperature sensors of that floor.
+对于其他辅助元素，以及在 YAML 中设置的辅助元素，请改为[创建一个具有相同设置的新辅助元素](#creating-a-helper)。例如，要显示每个楼层的平均温度，请为每个楼层创建一个**组合多个传感器的状态**辅助元素。在每个辅助元素中，选择该楼层的温度传感器。
 
-## What happens to a helper value after a restart?
+## 重启后辅助元素的值会怎样？
 
-Home Assistant restarts now and then, such as after an update or a power cut. If your automations depend on a helper, it matters whether the helper still has its value afterwards. For example, if a "Guests staying over" toggle turned itself off, an automation could turn down the heating in the guest room. And if a timer started idle again, the reminder it was counting down to would never come.
+Home Assistant 会不时重启，例如在更新后或断电后。如果您的自动化依赖于辅助元素，那么辅助元素在重启后是否仍保留其值就很重要。例如，如果"客人留宿"开关自行关闭，自动化可能会调低客房的供暖。如果计时器重新启动后处于空闲状态，它正在倒计时的提醒将永远不会到来。
 
-Most helpers keep their value after a restart, so usually you don't need to do anything. Check these cases:
+大多数辅助元素在重启后会保留其值，因此通常您不需要做任何事情。请检查以下情况：
 
-- A timer that should keep running
-  - By default, a timer stops when Home Assistant restarts, and is idle afterwards. If an automation depends on the timer, turn on **Restore state and time when Home Assistant starts** in the settings of the timer. If the timer finishes while Home Assistant isn't running, automations that react to it don't run after the restart.
-- A toggle that should always start on or off
-  - By default, a toggle keeps its state. To change that, open the [settings](#changing-a-helper-in-the-ui) of the toggle, and select **More options**. Under **Each time Home Assistant starts**, select one of the following options:
-    - To always start on, select **Turn on**.
-    - To always start off, select **Turn off**.
-    - To keep the state from before the restart, select **Restore previous state**. This is the default.
-- A counter that should start again from its initial value
-  - By default, a counter keeps its value. To start at its initial value after every restart, turn off **Restore the last known value when Home Assistant starts** in the [settings](#changing-a-helper-in-the-ui) of the counter, under **More options**.
-- A number or a dropdown whose settings you changed
-  - If you change the range of a number, its value moves to the nearest new limit. For example, if the value is `30` and you change the maximum to `25`, the value becomes `25`. If you change the range in YAML instead, and the last value is outside the new range, the number starts at its minimum after the restart.
-  - If you remove the option that a dropdown is set to, the dropdown shows as **Unknown** until you select another option. After a restart, it starts at its first option.
+- 应该继续运行的计时器
+  - 默认情况下，计时器在 Home Assistant 重启时会停止，之后处于空闲状态。如果自动化依赖于计时器，请在计时器的设置中开启 **Home Assistant 启动时恢复状态和时间**。如果计时器在 Home Assistant 未运行时完成，对它做出反应的自动化在重启后不会运行。
+- 应该始终以开启或关闭状态启动的开关
+  - 默认情况下，开关会保留其状态。要更改这一点，请打开开关的[设置](#changing-a-helper-in-the-ui)，并选择**更多选项**。在**每次 Home Assistant 启动时**下，选择以下选项之一：
+    - 要始终以开启状态启动，请选择**开启**。
+    - 要始终以关闭状态启动，请选择**关闭**。
+    - 要保留重启前的状态，请选择**恢复之前的状态**。这是默认设置。
+- 应该从初始值重新开始的计数器
+  - 默认情况下，计数器会保留其值。要在每次重启后从初始值开始，请在计数器的[设置](#changing-a-helper-in-the-ui)中，在**更多选项**下，关闭 **Home Assistant 启动时恢复最后已知的值**。
+- 更改了设置的数字或下拉选择
+  - 如果您更改了数字的范围，其值会移动到最接近的新限制。例如，如果值为 `30`，而您将最大值更改为 `25`，则该值变为 `25`。如果您改为在 YAML 中更改范围，而最后一个值超出新范围，则数字在重启后从其最小值开始。
+  - 如果您删除了下拉选择当前设置的选项，下拉选择将显示为**未知**，直到您选择另一个选项。重启后，它从其第一个选项开始。
 
-In YAML, a number, dropdown, text, or date and time helper can have an `initial` value. It then starts with that value after every restart, instead of its last value.
+在 YAML 中，数字、下拉选择、文本或日期时间辅助元素可以有一个 `initial` 值。这样它在每次重启后都会以该值启动，而不是其最后一个值。
 
-Helpers that calculate a value calculate it again from their entities. A schedule works out from its time blocks whether it's on.
+计算值的辅助元素会从它们的实体重新计算。日程会根据其时间段计算出是否处于开启状态。
 
-## Where can you use helpers?
+## 您可以在哪里使用辅助元素？
 
-You can use helpers in these places:
+您可以在以下地方使用辅助元素：
 
-- In automations and scripts
-  - An automation can start when the helper changes. For example, the [Timer finished](/triggers/timer.finished/) trigger starts an automation when a timer finishes.
-  - An automation can check the helper in a condition. For example, the automation only continues if a toggle is on.
-  - An automation or a script can change the helper in an action. For example, an automation can turn on a toggle or [start a timer](/actions/timer.start/).
-  - For more examples, refer to [Which tool to use](/docs/automation/which-tool-to-use/#combining-the-tools).
-- On a dashboard
-  - You can see and change the helper yourself. For example, use a toggle to pause an automation, or a number to set a target temperature. Add the helper to a card, like any other entity.
-- With Assist
-  - You can change the helper with your voice. For example, you can turn a toggle on or off. First, [expose the helper to Assist](/voice_control/voice_remote_expose_devices/).
+- 在自动化和脚本中
+  - 当辅助元素变化时，自动化可以启动。例如，[计时器完成](/triggers/timer.finished/)触发器在计时器完成时启动自动化。
+  - 自动化可以在条件中检查辅助元素。例如，自动化只在开关开启时继续。
+  - 自动化或脚本可以在动作中更改辅助元素。例如，自动化可以开启开关或[启动计时器](/actions/timer.start/)。
+  - 有关更多示例，请参阅[该使用哪种工具](/docs/automation/which-tool-to-use/#combining-the-tools)。
+- 在仪表盘上
+  - 您可以自己查看和更改辅助元素。例如，使用开关暂停自动化，或使用数字设置目标温度。像任何其他实体一样，将辅助元素添加到卡片中。
+- 与 Assist 一起使用
+  - 您可以用语音更改辅助元素。例如，您可以开启或关闭开关。首先，[将辅助元素暴露给 Assist](/voice_control/voice_remote_expose_devices/)。

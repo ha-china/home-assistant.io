@@ -9,7 +9,7 @@
       <p class="meta">
         {% include post/date.html %}{{ time }}
         {% if page.comments != false and post.comments != false %}
-           | <a href="{% if index %}{{ post.url }}{% endif %}#post-comments">Comments</a>
+           | <a href="{% if index %}{{ post.url }}{% endif %}#post-comments">评论</a>
         {% endif %}
       </p>
     {% endunless %}
@@ -19,7 +19,7 @@
   <div class="entry-content">
     {% if post.excerpted %}
       {{ post.excerpt }}
-      <a href="{{ post.url }}"Continue reading →</a>
+      <a href="{{ post.url }}"继续阅读 →</a>
     {% else %}
       {{ post.content }}
     {% endif %}

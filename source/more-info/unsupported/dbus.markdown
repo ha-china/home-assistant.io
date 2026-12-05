@@ -1,18 +1,16 @@
 ---
-title: "D-Bus issues"
-description: "More information on why missing D-Bus marks the installation as unsupported."
+title: "D-Bus 问题"
+description: "关于缺少 D-Bus 为何会导致安装被标记为不受支持的更多信息。"
 ---
 
-## The issue
+## 问题
 
-D-Bus is how the Supervisor does most of the communication with the host,
-without this, multiple things that the Supervisor needs to do will fail.
+D-Bus 是 Supervisor 与宿主机进行大部分通信的方式，如果没有它，Supervisor 需要执行的许多操作都会失败。
 
-## The solution
+## 解决方法
 
-If the D-Bus daemon is not running, start it.
+如果 D-Bus 守护进程未运行，请启动它。
 
-If that does not help, reboot your operating system.
+如果这没有帮助，请重启您的操作系统。
 
-As a last resort, you need to reinstall the host running the Supervisor
-with one of the supported operating systems, [see instructions here](/more-info/unsupported/os).
+作为最后的手段，您需要使用一种受支持的操作系统重新安装运行 Supervisor 的宿主机，[请参阅此处的说明](/more-info/unsupported/os)。

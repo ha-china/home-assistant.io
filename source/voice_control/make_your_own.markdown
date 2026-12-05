@@ -1,19 +1,19 @@
 ---
-title: "Make your own Assist device"
+title: "制作你自己的 Assist 设备"
 related:
   - docs: /voice_control/best_practices/
-    title: Best Practices
+    title: 最佳实践
 ---
 
-If you wish to develop your own Assist device here are some useful advices we can think of:
+如果你想开发自己的 Assist 设备，以下是我们能想到的一些实用建议：
 
-1. Make sure you understand the setup and implications of voice Assistants. For reference, we have  and we highly recommend you check the information on the [contributors website](https://contributors.home-assistant.io/core/internals/assist-pipelines/).
+1. 确保你了解语音助手（voice Assistant）的设置及其影响。作为参考，我们强烈建议你查看[贡献者网站](https://contributors.home-assistant.io/core/internals/assist-pipelines/)上的信息。
 
-2. Make sure your setup is going to work with enough quality when adding a voice assistant.
+2. 确保你的设置在添加语音助手后能够以足够好的质量正常工作。
 
-3. Check hardware options, some options we cover in the documentation are:
+3. 查看硬件选项，文档中介绍的一些选项包括：
 - [ATOM Echo](/voice_control/thirteen-usd-voice-remote/)
-- [ESP32-S3-BOX devices](/voice_control/s3_box_voice_assistant/)
-- For [landline setups](/voice_control/worlds-most-private-voice-assistant/) be sure to have [VOIP](/integrations/voip/)
+- [ESP32-S3-BOX 设备](/voice_control/s3_box_voice_assistant/)
+- 对于[固定电话设置](/voice_control/worlds-most-private-voice-assistant/)，请确保拥有 [VOIP](/integrations/voip/)
 
-1. Be sure you check all the addons implied in text-to-speech and speech-to-text, like the [Wyoming protocol](/integrations/wyoming/).
+1. 请务必检查文本转语音和语音转文本所涉及的所有加载项（add-on），例如 [Wyoming 协议](/integrations/wyoming/)。

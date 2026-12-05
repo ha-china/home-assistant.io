@@ -1,33 +1,33 @@
 ---
-title: "About blueprints"
-description: "Blueprints are ready-made automations, scripts, and template entities that you can install with a few clicks and customize for your own home, no coding required."
+title: "关于蓝图"
+description: "蓝图是现成的自动化、脚本和模板实体，只需点击几下即可安装，并可根据您的家庭进行自定义，无需编写代码。"
 related:
   - docs: /docs/blueprint/schema/
-    title: About the blueprint schema
+    title: 关于蓝图模式
   - docs: /docs/blueprint/selectors/
-    title: About the blueprint selectors
+    title: 关于蓝图选择器
   - docs: /docs/automation/using_blueprints/
-    title: Using blueprints in automations
+    title: 在自动化中使用蓝图
   - docs: /docs/blueprint/tutorial/
-    title: "Tutorial: Create an automation blueprint"
-  - title: "Blueprint community forum"
+    title: "教程：创建自动化蓝图"
+  - title: "蓝图社区论坛"
     url: /get-blueprints
 ---
 
-Blueprints are the easiest way to add automations, scripts, or template entities to your Home Assistant. Someone in the community has already done the work of writing the configuration, and you fill in the bits that are specific to your home, like which sensor to watch and which light to control.
+蓝图是向 Home Assistant 添加自动化、脚本或模板实体（template entity）的最简单方式。社区中的某个人已经完成了编写配置的工作，而您只需填写与您家庭相关的部分，例如要监视哪个传感器、要控制哪盏灯。
 
-You can find a blueprint for almost any common use case in the [community blueprint forum][blueprint-forums]: motion-activated lights, low-battery notifications, holiday lighting, presence-based heating, and many more.
+您可以在[社区蓝图论坛][blueprint-forums]中找到适用于几乎所有常见用例的蓝图：运动感应灯、低电量通知、节日灯饰、基于在家的供暖控制等等。
 
-This page is a high-level introduction. If you want to create your own blueprint to share, see [About the blueprint schema](/docs/blueprint/schema/).
+本页面是一个概要介绍。如果您想创建自己的蓝图并分享，请参阅[关于蓝图模式](/docs/blueprint/schema/)。
 
-## What is a blueprint?
+## 什么是蓝图？
 
-A blueprint is a {% term script %}, {% term automation %}, or [template entity](/integrations/template/) configuration where some parts have been left blank, ready for you to fill in. That way, the same blueprint can be reused over and over with different devices and settings.
+蓝图是一种 {% term script %}、{% term automation %} 或[模板实体](/integrations/template/)配置，其中某些部分被留空，等待您来填写。这样，同一个蓝图就可以使用不同的设备和设置反复重用。
 
-Imagine you want to turn on a light when motion is detected. A blueprint provides the generic automation, while letting you select _which_ motion sensor and _which_ light. You can use that same blueprint twice, once for the hallway and once for the bathroom, and end up with two completely independent automations that each behave the way you configured them.
+假设您想在检测到运动时打开一盏灯。蓝图提供了通用的自动化，同时让您选择_哪个_运动传感器和_哪盏_灯。您可以两次使用同一个蓝图，一次用于走廊，一次用于浴室，最终得到两个完全独立的自动化，它们各自按照您配置的方式运行。
 
-Automations inherit from the blueprint they were built on, so if the blueprint is updated, all automations using it pick up the change the next time Home Assistant reloads them. To reload manually, go to {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %} and reload the automations.
+自动化会继承构建它们所用的蓝图，因此如果蓝图被更新，所有使用该蓝图的自动化都会在 Home Assistant 下次重新加载时应用更改。要手动重新加载，请前往 {% my tools_yaml title="**Settings** > **Tools** > **YAML**" %} 并重新加载自动化。
 
-Blueprints are shared by the community in the [blueprint community forum][blueprint-forums].
+蓝图由社区在[蓝图社区论坛][blueprint-forums]中分享。
 
 [blueprint-forums]: /get-blueprints

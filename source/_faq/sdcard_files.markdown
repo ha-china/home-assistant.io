@@ -1,9 +1,9 @@
 ---
-title: "I'm trying to find my files on the host or SD card. Where are they?"
+title: "我想在主机或 SD 卡上查找我的文件，它们在哪里？"
 ha_category: Home Assistant
 ---
 
-On a {% term "Home Assistant Operating System" %} installation, your files are on the data partition within `/mnt/data/supervisor/`.
-On the SD itself, this is an EXT4 partition labeled `hassos-data`.
+在 {% term "Home Assistant Operating System" %} 安装中，你的文件位于 `/mnt/data/supervisor/` 内的数据分区中。
+在 SD 卡本身上，这是一个标签为 `hassos-data` 的 EXT4 分区。
 
-For information on file access, refer to the section on [configuring access to files](/common-tasks/os/#configuring-access-to-files).
+有关文件访问的信息，请参阅[配置文件访问](/common-tasks/os/#configuring-access-to-files)部分。

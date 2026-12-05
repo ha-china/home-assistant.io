@@ -1,30 +1,30 @@
 ---
 type: view
-title: Masonry view
-sidebar_label: Masonry
-description: "The default panel layout uses a masonry algorithm."
+title: 瀑布流视图
+sidebar_label: 瀑布流
+description: "默认的面板布局使用瀑布流算法。"
 related:
   - docs: /dashboards/panel/
-    title: Panel view
+    title: 面板视图
   - docs: /dashboards/sidebar/
-    title: Sidebar view
+    title: 侧边栏视图
 ---
 
-The masonry view sorts cards in columns based on their card size.
+瀑布流视图根据卡片大小将卡片按列排序。
 
 <p class='img'>
-<img src='/images/getting-started/lovelace.png' alt='Screenshot of the masonry view'>
-Screenshot of the masonry view.
+<img src='/images/getting-started/lovelace.png' alt='瀑布流视图的截图'>
+瀑布流视图的截图。
 </p>
 
-Masonry sorts cards in columns based on size and places the next card below the smallest card on the dashboard.
+瀑布流根据大小将卡片按列排序，并将下一张卡片放在仪表盘上最小的卡片下方。
 
 <p class='img'>
-<img src='/images/dashboards/masonry.png' alt='Image showing how masonry arranges cards based on size.'>
-Masonry arranges cards based on size.
+<img src='/images/dashboards/masonry.png' alt='展示瀑布流如何根据大小排列卡片的图片。'>
+瀑布流根据大小排列卡片。
 </p>
 
-To group cards, you have to use [horizontal stack](/dashboards/horizontal-stack/), [vertical stack](/dashboards/vertical-stack/), or [grid](/dashboards/grid/) cards.
+要对卡片进行分组，您必须使用[水平堆叠](/dashboards/horizontal-stack/)、[垂直堆叠](/dashboards/vertical-stack/)或[网格](/dashboards/grid/)卡片。
 
 {% configuration %}
 type:

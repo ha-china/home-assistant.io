@@ -3,9 +3,9 @@
 
   {% assign livestream_channel = "home-assistant" %}
   <a class="material-card livestream-card" data-livestream-channel="{{ livestream_channel }}" data-state="loading"
-    target="_blank" rel="noopener noreferrer" aria-label="Watch our livestream on YouTube">
+    target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 上观看我们的直播">
     <div class="livestream-card-embed">
-      <iframe title="Livestream" allow="autoplay; encrypted-media; picture-in-picture"
+      <iframe title="直播" allow="autoplay; encrypted-media; picture-in-picture"
         referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
     </div>
     <div class="livestream-card-overlay">
@@ -27,7 +27,7 @@
         padding-top: 55%;
         aspect-ratio: 1200/600;
         width: 100%;
-      " aria-label="Join us in Utrecht on April 8 for State of the Open Home 2026.">
+      " aria-label="4 月 8 日与我们在乌得勒支共聚 State of the Open Home 2026。">
   </a>
   -->
 
@@ -35,7 +35,7 @@
   {% assign blog_post_limit = 4 %}
   <!-- Home Assistant updates posts -->
   <div class="recent-posts material-card text">
-    <h2 class="h1">{% icon "mdi:new-box" %} Release Notes</h2>
+    <h2 class="h1">{% icon "mdi:new-box" %} 发行说明</h2>
 
     <ol>
       {% assign current = 0 %}
@@ -62,7 +62,7 @@
 
   <!-- Recent blog posts -->
   <div class="recent-posts material-card text">
-    <h2 class="h1">{% icon "mdi:newspaper-variant-multiple" %} Recent Blog Posts</h2>
+    <h2 class="h1">{% icon "mdi:newspaper-variant-multiple" %} 最新博客文章</h2>
 
     <ol>
       {% assign current = 0 %}
@@ -81,7 +81,7 @@
       {% assign post.date_formatted = post_date_formatted %}
       <li class="post" style="display: grid; font-size: 16px">
         <a href="{{ post.url }}">{{ post.title }}</a>
-        <small class="blog-date">{{ post.date_formatted }}{% if post.external_url %}<span class="shared-from"> · Shared from {{ post.external_source | default: "original site" }}</span>{% endif %}</small>
+        <small class="blog-date">{{ post.date_formatted }}{% if post.external_url %}<span class="shared-from"> · 转载自 {{ post.external_source | default: "原网站" }}</span>{% endif %}</small>
       </li>
       {% endif %}
       {% endfor %}
@@ -92,53 +92,53 @@
   <a href="/community" class="material-card picture-promo" style="
         background-image: url(/images/frontpage/community-card.webp);
         aspect-ratio: 500/263;
-      " aria-label="Join the Home Assistant community">
+      " aria-label="加入 Home Assistant 社区">
   </a>
 
   <!-- OHF notice -->
   <a href="https://www.openhomefoundation.org/blog/announcing-the-open-home-foundation/"
     class="material-card highlight-blog-post">
     <div>
-      <p class="lead">We are a non-profit and can't be sold or acquired.</p>
-      <p>Home Assistant is a project by the Open Home Foundation.</p>
+      <p class="lead">我们是非营利组织，不会被出售或收购。</p>
+      <p>Home Assistant 是 Open Home Foundation 的一个项目。</p>
     </div>
     <iconify-icon icon="mdi:chevron-right"></iconify-icon>
   </a>
 
   <a class="material-card highlight-blog-post" href="/blog/2016/01/19/perfect-home-automation/">
-    <p class="lead">Read our founder's vision for the perfect home automation</p>
+    <p class="lead">阅读我们创始人关于完美家庭自动化的愿景</p>
     <iconify-icon icon="mdi:chevron-right"></iconify-icon>
   </a>
 
   <div class="join-community material-card text">
-    <h2 class="h1">{% icon "simple-icons:amazonalexa" %} Alexa, turn on the lights</h2>
+    <h2 class="h1">{% icon "simple-icons:amazonalexa" %} Alexa，把灯打开</h2>
 
-    Use Alexa to control Home Assistant.
+    使用 Alexa 控制 Home Assistant。
 
     <div class="links">
-      <a href="/link/">Learn more</a>
+      <a href="/link/">了解更多</a>
     </div>
   </div>
 
   <div class="join-community material-card text">
-    <h2 class="h1">{% icon "simple-icons:googlehome" title="Google Home" %} Ok Google, turn off the AC</h2>
+    <h2 class="h1">{% icon "simple-icons:googlehome" title="Google Home" %} Ok Google，把空调关掉</h2>
 
-    Use Google Home to control Home Assistant.
+    使用 Google Home 控制 Home Assistant。
 
     <div class="links">
-      <a href="/link/">Learn more</a>
+      <a href="/link/">了解更多</a>
     </div>
   </div>
 
   <div class="join-community material-card text">
-    <h2 class="h1">{% icon "mdi:people-group-outline" %} Join The Community</h2>
+    <h2 class="h1">{% icon "mdi:people-group-outline" %} 加入社区</h2>
 
-    Our vibrant community is very active and super friendly. We love to talk and share our passion for home automation.
+    我们充满活力的社区非常活跃，而且超级友好。我们乐于交流，并分享我们对家庭自动化的热情。
 
     <div class="links">
-      <a href="https://community.home-assistant.io">{% icon "simple-icons:discourse" %} Forums</a>
-      <a href="/join-chat/">{% icon "simple-icons:discord" %} Chat</a>
-      <a href="/newsletter/">{% icon "mdi:email-newsletter" %} Newsletter</a>
+      <a href="https://community.home-assistant.io">{% icon "simple-icons:discourse" %} 论坛</a>
+      <a href="/join-chat/">{% icon "simple-icons:discord" %} 聊天</a>
+      <a href="/newsletter/">{% icon "mdi:email-newsletter" %} 新闻通讯</a>
     </div>
   </div>
 
@@ -164,7 +164,7 @@
         <div class="title">
           Home Assistant Connect AUX-2
         </div>
-        <div class="subtitle">Bring your classic audio equipment into your smart home with advanced control and Power over Ethernet.</div>
+        <div class="subtitle">通过高级控制和以太网供电，将您的经典音频设备接入智能家居。</div>
       </div>
     </div>
   </a>
@@ -211,7 +211,7 @@
           State of the Open Home 2026
         </div>
         <div class="subtitle">
-          From a new Community department to a public roadmap awaiting your input – and more.
+          从全新的社区部门到等待您建言的公开路线图——还有更多精彩内容。
         </div>
       </div>
     </div>
@@ -219,7 +219,7 @@
 
   <!-- Merch store -->
   <a class="material-card picture-promo" href="https://store.openhomefoundation.org/" target="_blank"
-    release="noopener noreferrer" aria-label="Shop our merch store"
+    release="noopener noreferrer" aria-label="逛逛我们的周边商店"
     style="
       background-image: url(/images/frontpage/merch-store.webp);
       background-size: cover;
@@ -230,10 +230,10 @@
     <div class="caption">
       <div>
         <div class="title">
-          Shop our merch store!
+          逛逛我们的周边商店！
         </div>
         <div class="subtitle">
-          Grab some swag while supporting the Open Home Foundation
+          选购心仪的周边，同时支持 Open Home Foundation
         </div>
       </div>
     </div>
@@ -250,10 +250,10 @@
     <div class="caption">
       <div>
         <div class="title">
-          ESPHome&nbsp;Starter&nbsp;Kit
+          ESPHome&nbsp;入门套件
         </div>
         <div class="subtitle">
-          The easiest path to building your own smart home devices: no soldering, breadboarding, or coding required.
+          打造您自己的智能家居设备的最简单途径：无需焊接、面包板或编程。
         </div>
       </div>
     </div>
@@ -269,11 +269,10 @@
     <div class="caption">
       <div>
         <div class="title">
-          Control your home with Assist
+          使用 Assist 控制您的家
         </div>
         <div class="subtitle">
-          Our private, insanely fast, voice assistant running on affordable
-          hardware. Now supporting wake words.
+          我们注重隐私、速度极快的语音助手，可运行在价格实惠的硬件上。现已支持唤醒词。
         </div>
       </div>
     </div>
@@ -287,10 +286,10 @@
     <div class="caption">
       <div>
         <div class="title">
-          Home Energy Management
+          家庭能源管理
         </div>
         <div class="subtitle">
-          Monitor your energy usage, transition to sustainable energy and save money
+          监控您的能源使用，转向可持续能源并节省开支
         </div>
       </div>
     </div>
@@ -324,9 +323,9 @@
     const PLAYER_GIVE_UP_MS = 20 * 1000;
 
     const STATUS_LABEL = {
-      live: 'Live now',
-      upcoming: 'Upcoming livestream',
-      past: 'Our latest stream',
+      live: '正在直播',
+      upcoming: '即将开始的直播',
+      past: '我们的最新直播',
     };
 
     function resolveState(info, now) {
@@ -415,7 +414,7 @@
 
     function formatCountdown(startMs, now) {
       let secs = Math.floor((startMs - now) / 1000);
-      if (secs <= 0) return 'Live soon';
+      if (secs <= 0) return '即将开播';
 
       const days = Math.floor(secs / 86400);
       secs -= days * 86400;
@@ -424,11 +423,11 @@
       const mins = Math.floor(secs / 60);
       secs -= mins * 60;
 
-      if (days > 0) return 'Live in ' + days + 'd ' + hours + 'h';
-      if (hours >= 12) return 'Live in ' + hours + 'h';
-      if (hours > 0) return 'Live in ' + hours + 'h ' + mins + 'm';
-      if (mins > 0) return 'Live in ' + mins + 'm ' + secs + 's';
-      return 'Live in ' + secs + 's';
+      if (days > 0) return days + ' 天 ' + hours + ' 小时后开播';
+      if (hours >= 12) return hours + ' 小时后开播';
+      if (hours > 0) return hours + ' 小时 ' + mins + ' 分后开播';
+      if (mins > 0) return mins + ' 分 ' + secs + ' 秒后开播';
+      return secs + ' 秒后开播';
     }
 
     function formatLocalStartTime(startTime) {
@@ -573,11 +572,11 @@
       const status = card.querySelector('.livestream-card-eyebrow');
       const title = card.querySelector('.livestream-card-title');
       const meta = card.querySelector('.livestream-card-meta');
-      const label = info.title || info.channelName || 'Home Assistant livestream';
+      const label = info.title || info.channelName || 'Home Assistant 直播';
 
       if (link) card.href = link.href;
       else card.removeAttribute('href');
-      card.setAttribute('aria-label', label + ' on YouTube');
+      card.setAttribute('aria-label', label + '（YouTube）');
       if (title) title.textContent = label;
       if (meta) meta.textContent = '';
 

@@ -1,59 +1,59 @@
 ---
 type: card
-title: "Weather forecast card"
-sidebar_label: Weather forecast
-description: "The weather forecast card displays the weather. Very useful to include on interfaces that people display on the wall."
+title: "天气预报卡片"
+sidebar_label: 天气预报
+description: "天气预报卡片显示天气。非常适合放在人们挂在墙上的界面上。"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/naming/
-    title: Entity and card naming
+    title: 实体和卡片命名
   - docs: /integrations/weather/
-    title: Weather integration
+    title: 天气集成
   - docs: /integrations/#weather
-    title: List of weather integrations
+    title: 天气集成列表
 ---
 
-The weather forecast card displays the weather. This card is particularly useful on wall-mounted displays.
+天气预报卡片显示天气。这张卡片在壁挂式显示屏上特别有用。
 
 <p class='img'>
-  <img src='/images/dashboards/weather.png' alt='Screenshot of the weather card'>
-  Screenshot of the weather card.
+  <img src='/images/dashboards/weather.png' alt='天气卡片截图'>
+  天气卡片截图。
 </p>
 
 {% include dashboard/edit_dashboard.md %}
 
-## Card settings
+## 卡片设置
 
 {% configuration_basic %}
 Entity:
-  description: "The entity of the `weather` platform to use."
+  description: "要使用的 `weather` 平台的实体（entity）。"
 Name:
-  description: The name of the location where the weather platform is located. If not set, the name will be the name set on the weather entity
+  description: 天气平台所在位置的名称。如果未设置，名称将使用天气实体上设置的名称
 Show Forecast:
-  description: Check this if you would like to show the upcoming forecast under the current weather.
+  description: 如果希望在当前天气下方显示即将到来的预报，请勾选此项。
 Forecast type:
-  description: Select the forecast to display between **Daily**, **Hourly**, and **Twice daily**.
+  description: 选择要显示的预报类型：**每日**、**每小时**或**每天两次**。
 Secondary Info Attribute:
-  description: Here you can specify a secondary attribute to show under the current temperature. Ex. Extrema, Precipitation, Humidity. If not set, it will default to Extrema (High/Low) if available, if not available then Precipitation and if precipitation isn't available then Humidity.
+  description: 在这里您可以指定一个次要属性，显示在当前温度下方。例如：极值、降水量、湿度。如果未设置，默认显示极值（最高/最低）（如果可用），如果不可用则显示降水量，如果降水量不可用则显示湿度。
 Round temperature:
-  description: Check this if you would like to round all temperature values in the card to its nearest integer.
+  description: 如果希望将卡片中的所有温度值四舍五入到最接近的整数，请勾选此项。
 Theme:
-  description: Name of any loaded theme to be used for this card. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 用于此卡片的任何已加载主题的名称。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
 {% endconfiguration_basic %}
 
 {% important %}
-This card works only with platforms that define a `weather` entity.
-E.g., it works with [OpenWeatherMap](/integrations/openweathermap/#weather) but not [OpenWeatherMap Sensor](/integrations/openweathermap/#sensor)
+此卡片仅适用于定义了 `weather` 实体的平台。
+例如，它适用于 [OpenWeatherMap](/integrations/openweathermap/#weather)，但不适用于 [OpenWeatherMap Sensor](/integrations/openweathermap/#sensor)
 {% endimportant %}
 
 </div>
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -62,56 +62,56 @@ type:
   type: string
 entity:
   required: true
-  description: Entity ID of `weather` domain.
+  description: `weather` 域的实体 ID。
   type: string
 name:
   required: false
-  description: Overwrites the default name of the entity. Can be a string, or a name configuration object. See [Entity and card naming](/dashboards/naming/).
+  description: 覆盖实体的默认名称。可以是字符串，也可以是名称配置对象。请参阅[实体和卡片命名](/dashboards/naming/)。
   type: [string, map, list]
-  default: Entity name
+  default: 实体名称
 show_current:
   required: false
-  description: Show the current weather conditions above the forecast.
+  description: 在预报上方显示当前天气状况。
   type: boolean
   default: true
 show_forecast:
   required: false
-  description: Show next hours/days forecast.
+  description: 显示接下来几小时/几天的预报。
   type: boolean
   default: true
 forecast_type:
   required: true
-  description: Type of forecast to display, one of `daily`, `hourly` or `twice_daily`.
+  description: 要显示的预报类型，`daily`、`hourly` 或 `twice_daily` 之一。
   type: string
 secondary_info_attribute:
   required: false
-  description: Which attribute to display under the temperature.
+  description: 在温度下方显示的属性。
   type: string
-  default: Defaults to `extrema` if available, if not available then `precipitation` and if precipitation isn't available then `humidity`.
+  default: 默认显示 `extrema`（如果可用），如果不可用则显示 `precipitation`，如果降水量不可用则显示 `humidity`。
 round_temperature:
   required: false
-  description: Round temperature values to the closest integer.
+  description: 将温度值四舍五入到最接近的整数。
   type: boolean
   default: false
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: The action taken on card tap. For more information, see the [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: The action taken on card tap and hold. For more information, see the [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住卡片时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: The action taken on card double-tap. For more information, see the [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的动作。更多信息请参阅[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 show_current: true
@@ -121,11 +121,11 @@ entity: weather.openweathermap
 forecast_type: daily
 ```
 
-### Using icons
+### 使用图标
 
-#### Themeable icons
+#### 可主题化的图标
 
-The default weather icons are themable via a [theme](/integrations/frontend/#themes). Theme variables include:
+默认的天气图标可以通过[主题](/integrations/frontend/#themes)进行主题化。主题变量包括：
 
 ```yaml
 --weather-icon-cloud-front-color
@@ -135,7 +135,7 @@ The default weather icons are themable via a [theme](/integrations/frontend/#the
 --weather-icon-moon-color
 ```
 
-Example theme configuration:
+主题配置示例：
 
 ```yaml
 --weather-icon-cloud-front-color: white
@@ -144,9 +144,9 @@ Example theme configuration:
 --weather-icon-rain-color: purple
 ```
 
-#### Personal icons
+#### 个人图标
 
-Weather icons can be overwritten with your own personal images via a [theme](/integrations/frontend/#themes). Theme variables include:
+天气图标可以通过[主题](/integrations/frontend/#themes)用您自己的个人图片覆盖。主题变量包括：
 
 ```yaml
 --weather-icon-clear-night
@@ -169,7 +169,7 @@ Weather icons can be overwritten with your own personal images via a [theme](/in
 --weather-icon-<state>
 ```
 
-Example theme configuration:
+主题配置示例：
 
 ```yaml
 --weather-icon-sunny: url("/local/sunny.png")

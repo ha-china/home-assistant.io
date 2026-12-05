@@ -1,25 +1,25 @@
 ---
-title: "Do Home Assistant updates break things?"
-description: "Updating Home Assistant is safe for most users. You can create a backup before each update, breaking changes are announced in advance, and you can roll back if something goes wrong."
+title: "Home Assistant 更新会导致问题吗？"
+description: "对大多数用户来说，更新 Home Assistant 是安全的。你可以在每次更新前创建备份，破坏性变更会提前公告，如果出现问题还可以回滚。"
 ha_category: About Home Assistant
 ---
 
-For most users, updating Home Assistant is safe and uneventful.
+对大多数用户来说，更新 Home Assistant 是安全且顺利的。
 
-A lot of the older articles and forum posts you may run into describe a time when updating Home Assistant was a real chore. You had to be careful, read every release note, and often dig into configuration files to fix things afterwards. That is no longer how it works for most people. Today, Home Assistant takes care of upgrading everything for you, including its operating system, the core, the user interface, and your {% term apps %}.
+你可能会遇到的许多旧文章和论坛帖子，描述的是更新 Home Assistant 曾经是一件非常麻烦的事情。那时你必须小心谨慎，阅读每一篇发布说明，并且经常需要深入配置文件来事后修复问题。对大多数人来说，情况早已不再如此。如今，Home Assistant 会为你处理所有升级工作，包括其操作系统、核心（core）、用户界面以及你的 {% term apps %}。
 
-A new version of Home Assistant is released on the first Wednesday of every month, with smaller fix releases in between. A few things make the update process safe by default:
+Home Assistant 每月第一个星期三发布新版本，期间还会有较小的修复版本。有几项机制让更新过程在默认情况下就是安全的：
 
-- You can create a [backup before each update](/common-tasks/general/backups/#setting-up-an-automatic-backup-process), so you can roll back if something does not work for you.
-- Every release is preceded by a public beta period, so issues are usually found and fixed before the stable release.
-- Breaking changes are documented in advance in the [release notes](/blog/categories/core/), so you know what to look for.
-- The built-in [repair system](/integrations/repairs/) proactively flags any issues after an update and walks you through how to resolve them.
-- You can choose when to update, and skip a release if you prefer to wait.
+- 你可以[在每次更新前创建备份](/common-tasks/general/backups/#setting-up-an-automatic-backup-process)，这样如果某些功能不适合你，就可以回滚。
+- 每个版本发布前都有一个公开的测试期，因此问题通常会在稳定版发布之前被发现并修复。
+- 破坏性变更会提前记录在[发布说明](/blog/categories/core/)中，让你知道需要注意什么。
+- 内置的[修复系统](/integrations/repairs/)会在更新后主动标记任何问题，并引导你逐步解决它们。
+- 你可以选择何时更新，如果愿意等待，也可以跳过某个版本。
 
-When something does go wrong after an update, it usually affects a single {% term integration %}, especially community-maintained ones, rather than your whole installation. If you ever get stuck, you can [restore a recent backup](/common-tasks/general/backups/#restoring-a-backup) and you are right back where you started.
+当更新后确实出现问题时，通常只影响单个 {% term integration %}，尤其是社区维护的集成，而不是整个安装。如果你遇到困难，可以[恢复最近的备份](/common-tasks/general/backups/#restoring-a-backup)，回到更新前的状态。
 
-Learn more:
+了解更多：
 
-- [Backups](/common-tasks/general/backups/)
-- [Release notes](/blog/categories/core/)
-- [Repairs](/integrations/repairs/)
+- [备份](/common-tasks/general/backups/)
+- [发布说明](/blog/categories/core/)
+- [修复](/integrations/repairs/)

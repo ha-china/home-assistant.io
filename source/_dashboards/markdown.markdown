@@ -1,29 +1,29 @@
 ---
 type: card
-title: "Markdown card"
+title: "Markdown 卡片"
 sidebar_label: Markdown
-description: "The Markdown card is used to render Markdown"
+description: "Markdown 卡片用于渲染 Markdown"
 related:
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The Markdown card is used to render [Markdown](https://commonmark.org/help/).
+Markdown 卡片用于渲染 [Markdown](https://commonmark.org/help/)。
 
 <p class='img'>
-<img src='/images/dashboards/markdown.png' alt='Screenshot of the markdown card'>
-Screenshot of the Markdown card.
+<img src='/images/dashboards/markdown.png' alt='Markdown 卡片的截图'>
+Markdown 卡片的截图。
 </p>
 
-The renderer uses [Marked.js](https://marked.js.org), which supports [several specifications of Markdown](https://marked.js.org/#specifications), including CommonMark, GitHub Flavored Markdown (GFM) and `markdown.pl`. JavaScript in HTML blocks is not supported.
+渲染器使用 [Marked.js](https://marked.js.org)，它支持 [多种 Markdown 规范](https://marked.js.org/#specifications)，包括 CommonMark、GitHub Flavored Markdown（GFM）和 `markdown.pl`。不支持 HTML 块中的 JavaScript。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当你使用 YAML 模式，或只是更想在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -32,52 +32,52 @@ type:
   type: string
 content:
   required: true
-  description: "Content to render as [Markdown](https://commonmark.org/help/). May contain [templates](/docs/templating/)."
+  description: "要渲染为 [Markdown](https://commonmark.org/help/) 的内容。可以包含[模板](/docs/templating/)。"
   type: string
 title:
   required: false
-  description: The card title.
+  description: 卡片标题。
   type: string
   default: none
 card_size:
   required: false
   type: integer
   default: none
-  description: The algorithm for placing cards aesthetically may have problems with the Markdown card if it contains templates. You can use this value to help it estimate the height of the card in units of 50 pixels (approximately 3 lines of text in default size), for example `4`.
+  description: 用于美观地放置卡片的算法在 Markdown 卡片包含模板时可能会出现问题。你可以使用此值帮助它估算卡片的高度，单位为 50 像素（在默认字号下大约为 3 行文本），例如 `4`。
 entity_id:
   required: false
   type: [string, list]
   default: none
-  description: "A list of entity IDs so a template in `content:` only reacts to the state changes of these entities. This can be used if the automatic analysis fails to find all relevant entities."
+  description: "一个实体 ID 列表，使 `content:` 中的模板仅对这些实体的状态变化做出反应。当自动分析未能找到所有相关实体时，可以使用此选项。"
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片所用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 show_empty:
   required: false
-  description: By default, an empty card will still be shown (resulting in a small empty box). Setting this to `false` hides that empty card instead.
+  description: 默认情况下，空卡片仍会被显示（结果是一个小的空框）。将此设置为 `false` 则会隐藏该空卡片。
   default: true
   type: boolean
 text_only:
   required: false
-  description: Display the card without border, background, padding and title.
+  description: 显示卡片时不显示边框、背景、内边距和标题。
   default: false
   type: boolean
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的动作。请参阅[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: markdown
@@ -87,11 +87,11 @@ content: >
   Starting with Home Assistant 0.72, we're experimenting with a new way of defining your interface.
 ```
 
-### Template variables
+### 模板变量
 
-A special template variable - `config` is set up for the `content` of the card. It contains the configuration of the card.
+为卡片的 `content` 设置了一个特殊的模板变量——`config`。它包含卡片的配置。
 
-For example:
+例如：
 
 
 ```yaml
@@ -114,9 +114,9 @@ card:
 ```
 
 
-A special template variable - `user` is set up for the `content` of the card. It contains the currently logged in user.
+为卡片的 `content` 设置了一个特殊的模板变量——`user`。它包含当前登录的用户。
 
-For example:
+例如：
 
 
 ```yaml
@@ -126,11 +126,11 @@ content: |
 ```
 
 
-### Icons
+### 图标
 
-You can use [Material Design Icons](https://pictogrammers.com/library/mdi/) icons in the `content` of the card.
+你可以在卡片的 `content` 中使用 [Material Design 图标](https://pictogrammers.com/library/mdi/)。
 
-For example:
+例如：
 
 
 ```yaml
@@ -142,13 +142,13 @@ content: |
 
 ## ha-alert
 
-You can also use our [`ha-alert`](https://contributors.home-assistant.io/design/components/alert/) component in the Markdown card.
+你也可以在 Markdown 卡片中使用我们的 [`ha-alert`](https://contributors.home-assistant.io/design/components/alert/) 组件。
 
-Example:
+示例：
 
 <p class='img'>
-<img src='/images/dashboards/markdown_ha-alert.png' alt='Screenshot of the ha-alert elements in a markdown card'>
-Screenshot of the ha-alert elements in a markdown card.
+<img src='/images/dashboards/markdown_ha-alert.png' alt='Markdown 卡片中 ha-alert 元素的截图'>
+Markdown 卡片中 ha-alert 元素的截图。
 </p>
 
 ```yaml
@@ -163,21 +163,21 @@ content: |
 
 ## ha-qr-code
 
-You can also create QR-Codes in the Markdown card.
+你也可以在 Markdown 卡片中创建二维码。
 
 <p class='img'>
-<img src='/images/dashboards/markdown_card_qr_code.png' alt='Screenshot of the markdown card with QR codes'>
-Screenshot of the Markdown card with QR codes.
+<img src='/images/dashboards/markdown_card_qr_code.png' alt='带有二维码的 Markdown 卡片截图'>
+带有二维码的 Markdown 卡片截图。
 </p>
 
-Available parameters:
+可用参数：
 
-- data: The actual data to encode in the QR-Code
-- scale: A scale factor for the QR code, default is 4
-- width: Width of the QR code in pixels
-- margin: A margin around the QR code
-- error-correction-level: low; medium; quartile; high
-- center-image: An image to place on top of the qr code (might need a higher error-correction-level)
+- data：要在二维码中编码的实际数据
+- scale：二维码的缩放系数，默认为 4
+- width：二维码的宽度（像素）
+- margin：二维码周围的边距
+- error-correction-level：low；medium；quartile；high
+- center-image：放置在二维码上方的图像（可能需要更高的 error-correction-level）
 
 ```yaml
 type: markdown
@@ -191,19 +191,19 @@ content: >-
   center-image="https://brands.home-assistant.io/_/tuya/icon@2x.png"></ha-qr-code>
 ```
 
-## Presentation Tables
+## 展示表格
 
-HTML tables with `role="presentation"` receive special styling optimized for layout purposes rather than data display. These tables are useful for creating structured layouts with icons, status information, and formatted content.
+带有 `role="presentation"` 的 HTML 表格会获得特殊样式，针对布局用途而非数据展示进行了优化。这些表格适合用于创建包含图标、状态信息和格式化内容的结构化布局。
 
-### Default Styling
+### 默认样式
 
-Tables marked with `role="presentation"` have:
-- No borders by default
-- No padding by default
-- Middle vertical alignment for cells
+标记为 `role="presentation"` 的表格具有：
+- 默认无边框
+- 默认无内边距
+- 单元格垂直居中对齐
 
-Example: Status Card
-Here's an example creating a status notification with an icon and multi-line text:
+示例：状态卡片
+以下是一个创建带图标和多行文本的状态通知的示例：
 
 ```html
   <table role="presentation">

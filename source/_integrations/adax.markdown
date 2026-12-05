@@ -1,43 +1,43 @@
 ---
-description: Instructions on how to integrate Adax heater into Home Assistant.
+description: 如何将 Adax 取暖器集成到 Home Assistant 的说明。
 ha_release: 2021.8
 ha_domain: adax
 ---
 
-The **Adax** {% term integration %} integrates Adax heaters into Home Assistant and can be configured to use a local or cloud interface.
+**Adax** {% term integration %} 将 Adax 取暖器集成到 Home Assistant，并可通过配置选择使用本地接口或云端接口。
 
-## Local integration
+## 本地集成
 
-The local integration only works with newer Adax heaters with both Bluetooth and Wi-Fi. Home Assistant uses Bluetooth LE to configure the heaters, this means the machine _running_ Home Assistant needs to have a Bluetooth adapter and the heater needs to be in range during setup. Using local control will disable cloud communication and the Adax app will not work.
+本地集成仅适用于同时支持蓝牙和 Wi-Fi 的较新型号 Adax 取暖器。Home Assistant 使用低功耗蓝牙（Bluetooth LE）来配置取暖器，这意味着_运行_ Home Assistant 的机器需要具备蓝牙适配器，且取暖器在安装过程中需要处于信号范围内。使用本地控制会禁用云端通信，Adax 应用将无法使用。
 
-1. Reset the heater by pressing **+** and **OK** until the display shows **Reset**.
-2. Press and hold the **OK** button on the heater until the blue LED starts blinking.
-3. Press **Submit**.
+1. 按下 **+** 和 **OK** 重置取暖器，直到显示屏显示 **Reset**。
+2. 按住取暖器上的 **OK** 按钮，直到蓝色 LED 开始闪烁。
+3. 按下 **提交**。
 
-This process may take several minutes.
+此过程可能需要几分钟。
 
-## Cloud integration
+## 云端集成
 
-For the cloud integration, you'll need your Account ID. This can be found in the Adax WiFi app by pressing **Account**. The ID will be shown as a number between the **log out** and **close account** buttons.
+对于云端集成，您需要您的账户 ID。可以在 Adax WiFi 应用中按下 **账户** 找到它。该 ID 会以数字形式显示在 **退出登录** 和 **关闭账户** 按钮之间。
 
-You will also need a credential, which you can create in the Adax app:
+您还需要一个凭据，可以在 Adax 应用中创建：
 
-1. Navigate to the Account tab.
-2. Go to **Third party integrations**.
-3. Select **Remote API**.
-4. Select **Add Credential**.
-5. Give some name to the created credential (e.g. 'Home Assistant') and copy the generated password.
+1. 导航至账户选项卡。
+2. 进入 **第三方集成**。
+3. 选择 **远程 API**。
+4. 选择 **添加凭据**。
+5. 为所创建的凭据指定一个名称（例如“Home Assistant”），并复制生成的密码。
 
-In the configuration popup you will need the Account ID, and the generated API password (not the account password)
+在配置弹出窗口中，您需要账户 ID 以及生成的 API 密码（而不是账户密码）。
 
 {% include integrations/config_flow.md %}
 
-## Energy monitoring
+## 能耗监测
 
-When using the cloud integration, the Adax integration provides energy monitoring sensors that track the power consumption of your heaters. These sensors are only available when using the cloud connection, as the local integration does not support energy data.
+使用云端集成时，Adax 集成会提供用于监测取暖器功耗的能耗传感器。这些传感器仅在通过云端连接时可用，因为本地集成不支持能耗数据。
 
-The integration creates the following energy sensors:
+该集成会创建以下能耗传感器：
 
-- **Individual energy sensors** - One sensor for each Adax heater showing its energy consumption in Wh
+- **单独的能耗传感器** - 每个 Adax 取暖器一个传感器，以 Wh 为单位显示其能耗
 
-The energy sensors use the `total_increasing` state class, making them suitable for use with Home Assistant's energy dashboard to track your heating costs and consumption over time.
+这些能耗传感器使用 `total_increasing` 状态类别，因此适合与 Home Assistant 的能源仪表盘配合使用，以便随时间追踪您的采暖成本和能耗。

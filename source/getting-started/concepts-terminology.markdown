@@ -1,83 +1,83 @@
 ---
-title: "Concepts and terminology"
-description: "The core concepts behind Home Assistant: integrations, devices, entities, areas, and automations."
+title: "概念与术语"
+description: "Home Assistant 背后的核心概念：集成、设备、实体、区域和自动化。"
 ---
-Now that you are in Home Assistant, let's look at the most important concepts. Home Assistant is built around a small set of building blocks: integrations, devices, entities, areas, and automations. Once you understand how they fit together, the rest of the platform falls into place.
+现在您已经进入 Home Assistant，让我们来了解最重要的概念。Home Assistant 围绕一小组构建模块构建：集成、设备、实体、区域和自动化。一旦您理解了它们如何组合在一起，平台的其余部分也就迎刃而解了。
 
-## Integrations
+## 集成
 
-Integrations are pieces of software that allow Home Assistant to connect to other software and platforms. For example, a product by Philips called Hue would use the Philips Hue {% term integration %} and allow Home Assistant to talk to the hardware controller Hue Bridge. Any Home Assistant compatible {% term devices %} connected to the Hue Bridge would appear in Home Assistant as [devices](#devices).
+集成（integration）是让 Home Assistant 能够连接其他软件和平台的软件组件。例如，Philips 旗下名为 Hue 的产品会使用 Philips Hue {% term integration %}，让 Home Assistant 能够与硬件控制器 Hue Bridge 通信。任何连接到 Hue Bridge 的兼容 Home Assistant 的 {% term devices %} 都会作为[设备](#devices)出现在 Home Assistant 中。
 
 ![Integrations](/images/getting-started/integrations.png)
 
-Some integration cards show an icon:
+一些集成卡片会显示图标：
 
-- The globe icon <img height="28px" src="/images/getting-started/globe-icon.png" alt="Globe icon"/> indicates that this integration requires the internet.
-- The file icon <img height="28px" src="/images/getting-started/config-file_icon.png" alt="Configuration file icon"/> indicates that this integration was not set up via the UI. You have either set it up in your {% term "`configuration.yaml`" %} file, or it is a dependency set up by another integration. If you want to configure it, you will need to do so in your {% term "`configuration.yaml`" %} file.
-- The custom icon <img height="28px" src="/images/getting-started/custom-icon.png" alt="Custom icon"/> indicates that this is not an official Home Assistant integration but that it was custom made. It could be installed from another source, for example from the [Marketplace](/integrations/marketplace/) (formerly known as HACS).
+- 地球图标 <img height="28px" src="/images/getting-started/globe-icon.png" alt="Globe icon"/> 表示该集成需要互联网。
+- 文件图标 <img height="28px" src="/images/getting-started/config-file_icon.png" alt="Configuration file icon"/> 表示该集成不是通过用户界面设置的。您可能是在 {% term "`configuration.yaml`" %} 文件中设置的，或者它是另一个集成设置的依赖项。如果您想配置它，需要在 {% term "`configuration.yaml`" %} 文件中进行。
+- 自定义图标 <img height="28px" src="/images/getting-started/custom-icon.png" alt="Custom icon"/> 表示这不是官方的 Home Assistant 集成，而是自定义制作的。它可能是从其他来源安装的，例如从 [Marketplace](/integrations/marketplace/)（以前称为 HACS）。
 
-For a full list of compatible {% term integrations %}, refer to the [integrations](/integrations) documentation.
+有关兼容 {% term integrations %} 的完整列表，请参阅[集成](/integrations)文档。
 
-Once an {% term integration %} has been added, the hardware and/or data are represented in Home Assistant as [devices and entities](#devices).
+添加 {% term integration %} 后，硬件和/或数据会以[设备和实体](#devices)的形式呈现在 Home Assistant 中。
 
-## Devices
+## 设备
 
-Devices are a logical grouping for one or more {% term entities %}. A {% term device %} may represent a physical {% term device %}, which can have one or more sensors. The sensors appear as entities associated with the {% term device %}. For example, a motion sensor is represented as a {% term device %}. It may provide motion detection, temperature, and light levels as {% term entities %}. Entities have states such as *detected* when motion is detected and *clear* when there is no motion.
+设备（device）是对一个或多个 {% term entities %} 的逻辑分组。一个 {% term device %} 可以代表一个物理 {% term device %}，它可以拥有一个或多个传感器。这些传感器以与该 {% term device %} 关联的实体形式出现。例如，一个运动传感器表示为一个 {% term device %}。它可以提供运动检测、温度和光照强度作为 {% term entities %}。实体具有状态，例如检测到运动时为 *detected*（已检测），没有运动时为 *clear*（无运动）。
 
 ![Home Assistant device](/images/getting-started/home-assistant-device_01.png)
 
-Devices and entities are used throughout Home Assistant. To name a few examples:
+设备和实体在整个 Home Assistant 中都有使用。举几个例子：
 
-- [Dashboards](/getting-started/onboarding_dashboard/) can show a state of an {% term entity %}. For example, if a light is on or off.
-- An [automation](#automations) can be triggered from a state change on an {% term entity %}. For example, a motion sensor entity detects motion and triggers a light to turn on.
-- A predefined color and brightness setting for a light can be saved as a [scene](#scenes).
+- [仪表盘](/getting-started/onboarding_dashboard/)可以显示某个 {% term entity %} 的状态。例如，灯是开还是关。
+- [自动化](#automations)可以由某个 {% term entity %} 的状态变化触发。例如，运动传感器实体检测到运动并触发灯打开。
+- 灯的预定义颜色和亮度设置可以保存为[场景](#scenes)。
 
 ![Home Assistant device](/images/getting-started/home-assistant-device_02.png)
 
-## Entities
+## 实体
 
-Entities are the basic building blocks to hold data in Home Assistant. An {% term entity %} represents a {% term sensor %}, {% term actor %}, or function in Home Assistant. Entities are used to monitor physical properties or to control other {% term entities %}. An {% term entity %} is usually part of a {% term device %} or a {% term service %}. Entities have {% term states %}.
+实体（entity）是 Home Assistant 中保存数据的基本构建模块。一个 {% term entity %} 代表 Home Assistant 中的 {% term sensor %}、{% term actor %} 或功能。实体用于监控物理属性或控制其他 {% term entities %}。一个 {% term entity %} 通常是 {% term device %} 或 {% term service %} 的一部分。实体具有 {% term states %}。
 
-<p class='img'><img src='/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Screenshot showing the Entities table">Screenshot of the Entities table. Each line represents an entity.</p>
+<p class='img'><img src='/images/getting-started/entities.png' style='border: 0;box-shadow: none;' alt="Screenshot showing the Entities table">实体表格的截图。每一行代表一个实体。</p>
 
-## Areas
+## 区域
 
-An area in Home Assistant is a logical grouping of {% term devices %} and {% term entities %} that are meant to match areas (or rooms) in the physical world: your home. For example, the `living room` area groups devices and entities in your living room. Areas allow you to target actions at an entire group of devices. For example, turning off all the lights in the living room.
-These are locations within your home, such as the living room or the dance floor. Areas can be assigned to {% term floors %}.
-Areas can also be used for automatically generated cards, such as the [Area card](/dashboards/area/).
+Home Assistant 中的区域（area）是对 {% term devices %} 和 {% term entities %} 的逻辑分组，旨在对应物理世界（即您的家）中的区域（或房间）。例如，`living room`（客厅）区域会对您客厅中的设备和实体进行分组。区域允许您对整组设备执行操作。例如，关闭客厅里的所有灯。
+这些是您家中的位置，例如客厅或舞池。区域可以分配给 {% term floors %}。
+区域还可用于自动生成的卡片，例如[区域卡片](/dashboards/area/)。
 
-## Automations
+## 自动化
 
-An automation runs a set of steps by itself when something changes in your home. For example, it turns on the lights in the living room when the sun sets. In the visual automation editor, an automation has three sections:
+自动化（automation）会在您家中发生某些变化时自动运行一组步骤。例如，在日落时打开客厅的灯。在可视化自动化编辑器中，一个自动化包含三个部分：
 
-- **When**: the {% term triggers %}
-  - A trigger reacts to a change and starts the automation, for example, when the sun sets or a motion sensor detects motion.
-- **And if**: the {% term conditions %}, which are optional
-  - A condition is a test that must be true for the automation to continue, for example, someone is home.
-- **Then do**: the {% term actions %}
-  - The actions are what the automation does, for example, turn on a light, send a notification, or activate a scene.
-  - You can also add a condition between the actions. The actions after it then only run if the condition is true.
+- **当**：{% term triggers %}
+  - 触发器对变化做出反应并启动自动化，例如，日落时或运动传感器检测到运动时。
+- **并且如果**：{% term conditions %}，这是可选的
+  - 条件是自动化继续执行所必须满足的测试，例如，有人在家。
+- **然后执行**：{% term actions %}
+  - 动作是自动化所做的事情，例如，打开灯、发送通知或激活场景。
+  - 您还可以在动作之间添加条件。只有当条件为真时，其后的动作才会运行。
 
-To learn the basics about {% term automations %}, refer to the [automation basics](/docs/automation/basics/) page or try [creating an automation](/getting-started/automation) yourself.
+要了解 {% term automations %} 的基础知识，请参阅[自动化基础](/docs/automation/basics/)页面，或者亲自尝试[创建一个自动化](/getting-started/automation)。
 
-## Scripts
+## 脚本
 
-A script is a saved list of steps that runs when you start it, for example, from a button on a dashboard, with Assist, or from an {% term automation %}. A step can be an {% term action %}, such as turning on a light, or a building block, such as waiting a few seconds. Unlike an automation, a script has no triggers, so it doesn't start by itself. Scripts are useful when you want to start the same steps from several places, or pass different values to the script each time, such as a message or a brightness level. To learn how to create and use scripts, refer to [Scripts](/docs/script/).
+脚本（script）是保存的步骤列表，在您启动它时运行，例如，通过仪表盘上的按钮、通过 Assist，或从某个 {% term automation %} 启动。一个步骤可以是一个 {% term action %}，例如打开灯，也可以是一个构建模块，例如等待几秒钟。与自动化不同，脚本没有触发器，因此它不会自行启动。当您想从多个地方启动相同的步骤，或者每次向脚本传递不同的值（例如消息或亮度级别）时，脚本非常有用。要了解如何创建和使用脚本，请参阅[脚本](/docs/script/)。
 
 ![Scripts](/images/getting-started/script_01.png)
 
-## Scenes
+## 场景
 
-Scenes allow you to create predefined settings for your {% term devices %}. Similar to a driving mode on phones, or driver profiles in cars, it can change an environment to suit you. For example, your *watching films* {% term scene %} may dim the lighting, switch on the TV and increase its volume. This can be saved as a {% term scene %} and used without having to set individual {% term devices %} every time.
+场景（scene）允许您为 {% term devices %} 创建预定义的设置。类似于手机上的驾驶模式或汽车中的驾驶员配置文件，它可以改变环境以适合您。例如，您的*观看电影* {% term scene %} 可能会调暗灯光、打开电视并调高音量。这可以保存为一个 {% term scene %}，无需每次都单独设置各个 {% term devices %} 即可使用。
 
-To learn how to use {% term scenes %}, refer to the [scene](/integrations/scene/) documentation.
+要了解如何使用 {% term scenes %}，请参阅[场景](/integrations/scene/)文档。
 
 ![Scenes](/images/getting-started/scene_02.png)
 
-## Apps
+## 应用
 
-Apps are applications that run alongside Home Assistant on the same system, such as a file editor. Apps are only available on {% term "Home Assistant Operating System" %}. For details, refer to [Apps and integrations](/docs/apps-and-integrations/#apps).
+应用（App）是与 Home Assistant 在同一系统上运行的应用程序，例如文件编辑器。应用仅在 {% term "Home Assistant Operating System" %} 上可用。详情请参阅[应用与集成](/docs/apps-and-integrations/#apps)。
 
-Among the most used apps are the ones that provide [file access and edit files](/docs/configuration/#to-set-up-access-to-the-files-and-prepare-an-editor) in Home Assistant.
+最常用的应用是那些在 Home Assistant 中提供[文件访问和编辑文件](/docs/configuration/#to-set-up-access-to-the-files-and-prepare-an-editor)功能的应用。
 
 {% include getting-started/next_step.html step="Edit the dashboard" link="/getting-started/onboarding_dashboard/" %}

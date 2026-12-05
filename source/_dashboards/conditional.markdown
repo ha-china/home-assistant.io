@@ -1,29 +1,29 @@
 ---
 type: card
-title: Conditional card
-sidebar_label: Conditional
-description: The Conditional card displays another card based on conditions.
+title: 条件卡片
+sidebar_label: 条件
+description: 条件卡片根据条件显示另一张卡片。
 related:
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
   - docs: /dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally
-    title: Conditional settings on the card's visibility tab
+    title: 卡片可见性选项卡上的条件设置
 ---
 
-The conditional card displays another card based on conditions.
+条件卡片根据条件显示另一张卡片。
 
-![Screenshot of the conditional card](/images/dashboards/conditional_card.gif)
+![条件卡片截图](/images/dashboards/conditional_card.gif)
 
-Most options for this card can be configured via the user interface.
+此卡片的大多数选项都可以通过用户界面进行配置。
 
 {% include dashboard/edit_dashboard.md %}
-Note that while editing the dashboard, the card will always be shown, so be sure to exit editing mode to test the conditions.
+请注意，在编辑仪表盘时，卡片始终会显示，因此请务必退出编辑模式以测试条件。
 
-The conditional card can still be used. However, it is now possible to define a setting to show or hide a card conditionally directly on each card type, on its [Visibility](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally) tab.
+条件卡片仍然可以使用。不过，现在可以直接在每种卡片类型的[可见性](/dashboards/cards/#showing-or-hiding-a-card-or-badge-conditionally)选项卡上定义设置，以有条件地显示或隐藏卡片。
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -32,17 +32,17 @@ type:
   type: string
 conditions:
   required: true
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。
   type: list
 card:
   required: true
-  description: Card to display if all conditions match.
+  description: 当所有条件都满足时要显示的卡片。
   type: map
 {% endconfiguration %}
 
-## Examples
+## 示例
 
-Only show when all the conditions are met:
+仅当所有条件都满足时才显示：
 
 ```yaml
 type: conditional
@@ -66,7 +66,7 @@ card:
     - light.bed_light
 ```
 
-Example condition where only one of the conditions needs to be met:
+只需满足其中一个条件即可显示的条件示例：
 
 ```yaml
 type: conditional
@@ -86,15 +86,15 @@ card:
     - binary_sensor.rookmelder
 ```
 
-## Conditions options
+## 条件选项
 
-You can use conditions about the person viewing the dashboard and their device, such as **User**, **Screen**, **Location**, and **Time**. You can also use the same conditions as in automations, such as **Entity state**, **Entity numeric state**, **Template**, **Sun**, **Zone**, and **Device**.
+您可以使用与查看仪表盘的用户及其设备相关的条件，例如**用户**、**屏幕**、**位置**和**时间**。您也可以使用与自动化中相同的条件，例如**实体状态**、**实体数值状态**、**模板**、**太阳**、**地理位置区域**和**设备**。
 
-When you add or change an **Entity state** or **Entity numeric state** condition in the UI, it is saved in the same format as in automations, with `entity_id` instead of `entity`. The format described in this section keeps working.
+当您在用户界面中添加或更改**实体状态**或**实体数值状态**条件时，它会以与自动化中相同的格式保存，使用 `entity_id` 而不是 `entity`。本节描述的格式仍然有效。
 
-### State
+### 状态
 
-Tests if an entity has a specified state.
+测试实体是否具有指定的状态。
 
 ```yaml
 condition: state
@@ -115,23 +115,23 @@ condition:
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 state:
   required: false
-  description: Entity state or ID to be equal to this value. Can contain an array of states.*
+  description: 实体状态或 ID 等于此值。可以包含一个状态数组。*
   type: [list, string]
 state_not:
   required: false
-  description: Entity state or ID to not be equal to this value. Can contain an array of states.*
+  description: 实体状态或 ID 不等于此值。可以包含一个状态数组。*
   type: [list, string]
 {% endconfiguration %}
 
-*one is required (`state` or `state_not`)
+*必须提供其中一个（`state` 或 `state_not`）
 
-### Numeric state
+### 数值状态
 
-Tests if an entity state matches the thresholds.
+测试实体状态是否匹配阈值。
 
 ```yaml
 condition: numeric_state
@@ -147,23 +147,23 @@ condition:
   type: string
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 above:
   required: false
-  description: Entity state or ID to be above this value.*
+  description: 实体状态或 ID 高于此值。*
   type: string
 below:
   required: false
-  description: Entity state or ID to be below this value.*
+  description: 实体状态或 ID 低于此值。*
   type: string
 {% endconfiguration %}
 
-*at least one is required (`above` or `below`), both are also possible for values between.
+*至少需要提供其中一个（`above` 或 `below`），两者也可以同时使用，以匹配介于两者之间的值。
 
-### Screen
+### 屏幕
 
-Specify the visibility of the card per screen size. Some screen size presets are available in the UI but you can use any CSS media query you want in YAML.
+按屏幕尺寸指定卡片的可见性。用户界面中提供了一些屏幕尺寸预设，但在 YAML 中您可以使用任何想要的 CSS 媒体查询。
 
 ```yaml
 condition: screen
@@ -177,13 +177,13 @@ condition:
   type: string
 media_query:
   required: true
-  description: Media query to check which screen size are allowed to display the card.
+  description: 用于检查哪些屏幕尺寸允许显示卡片的媒体查询。
   type: string
 {% endconfiguration %}
 
-### User
+### 用户
 
-Specify the visibility of the card per user.
+按用户指定卡片的可见性。
 
 ```yaml
 condition: user
@@ -198,31 +198,31 @@ condition:
   type: string
 users:
   required: true
-  description: User ID that can see the card (unique hex value found on the Users configuration page).
+  description: 可以看到该卡片的用户 ID（在用户配置页面找到的唯一十六进制值）。
   type: list
 {% endconfiguration %}
 
-### Location
+### 位置
 
-Specify the visibility of the card based on the current user's location. The location is based on the `person` entity associated with the current user. If the current user does not have a `person` entity, this condition will always resolve to false.
+根据当前用户的位置指定卡片的可见性。位置基于与当前用户关联的 `person` 实体。如果当前用户没有 `person` 实体，则此条件将始终为 false。
 
-Select zones directly, or by label, area, or floor. By default, the card is visible when the person is in any of the selected zones. This matches against the `in_zones` attribute of the `person` entity, which lists every zone the person is in, including passive zones and zones that contain a smaller zone. Set `match_mode: active_zone` to only match the zone shown as the person's state instead. Some older device trackers don't report the zones a person is in, other than Home. For those, both match modes compare the person's state with the names of the selected zones. Set `away: true` to also show the card when the person is away (state `not_home`). Passive zones don't change the person's state, so a person who is only in passive zones is away.
+可以直接选择地理位置区域，也可以通过标签、区域或楼层选择。默认情况下，当人员位于任何所选地理位置区域中时，卡片可见。这会匹配 `person` 实体的 `in_zones` 属性，该属性列出了人员所在的每个地理位置区域，包括被动地理位置区域和包含较小地理位置区域的地理位置区域。设置 `match_mode: active_zone` 可改为仅匹配显示为人员状态的地理位置区域。一些较旧的设备跟踪器不会报告人员所在的地理位置区域（Home 除外）。对于这些情况，两种匹配模式都会将人员的状态与所选地理位置区域的名称进行比较。设置 `away: true` 可在人员离开（状态为 `not_home`）时也显示卡片。被动地理位置区域不会改变人员的状态，因此仅位于被动地理位置区域中的人员被视为离开。
 
-In the dashboard editor, the **Location** condition has the following options.
+在仪表盘编辑器中，**位置**条件具有以下选项。
 
 {% options_ui %}
 Zones:
-  description: The zones to match. You can select zones directly, or by label, area, or floor.
+  description: 要匹配的地理位置区域。您可以直接选择地理位置区域，也可以通过标签、区域或楼层选择。
   required: false
 Match:
-  description: "How the zones are matched. **Any zone they are in** is true when the person is in any of the selected zones, including passive zones. **Zone shown as their state** is true only when one of the selected zones is shown as the person's state, so passive zones never match. Default: **Any zone they are in**."
+  description: "地理位置区域的匹配方式。**他们所在的任何地理位置区域**在人员位于任何所选地理位置区域（包括被动地理位置区域）时为 true。**显示为其状态的地理位置区域**仅当其中一个所选地理位置区域显示为人员的状态时才为 true，因此被动地理位置区域永远不会匹配。默认：**他们所在的任何地理位置区域**。"
   required: false
 Away:
-  description: "Also show the card when the person is away, including when they are only in passive zones. Default: off."
+  description: "在人员离开时也显示卡片，包括他们仅位于被动地理位置区域中的情况。默认：关闭。"
   required: false
 {% endoptions_ui %}
 
-In YAML, these options are `target`, `match_mode`, and `away`.
+在 YAML 中，这些选项是 `target`、`match_mode` 和 `away`。
 
 ```yaml
 condition: location
@@ -231,7 +231,7 @@ target:
 away: true
 ```
 
-In this example, the card is shown when you're in any zone with the `grocery_stores` label, or when you're away.
+在此示例中，当您位于任何带有 `grocery_stores` 标签的地理位置区域中时，或者当您离开时，卡片会显示。
 {% configuration %}
 condition:
   required: true
@@ -239,50 +239,50 @@ condition:
   type: string
 target:
   required: false
-  description: The zones to match. You can select zones directly, or by label, area, or floor.
+  description: 要匹配的地理位置区域。您可以直接选择地理位置区域，也可以通过标签、区域或楼层选择。
   type: map
   keys:
     entity_id:
       required: false
-      description: One or more zone entity IDs, such as `zone.home`.
+      description: 一个或多个地理位置区域实体 ID，例如 `zone.home`。
       type: [string, list]
     label_id:
       required: false
-      description: One or more label IDs. Every zone with one of these labels is matched.
+      description: 一个或多个标签 ID。带有这些标签之一的每个地理位置区域都会被匹配。
       type: [string, list]
     area_id:
       required: false
-      description: One or more area IDs. Every zone in one of these areas is matched.
+      description: 一个或多个区域 ID。这些区域之一中的每个地理位置区域都会被匹配。
       type: [string, list]
     floor_id:
       required: false
-      description: One or more floor IDs. Every zone in an area on one of these floors is matched.
+      description: 一个或多个楼层 ID。位于这些楼层之一的区域中的每个地理位置区域都会被匹配。
       type: [string, list]
 match_mode:
   required: false
-  description: "How the zones are matched. `any_zone` is true when the person is in any of the zones, including passive zones. `active_zone` is true only when one of the zones is shown as the person's state, which is the smallest non-passive zone they are in, so passive zones never match."
+  description: "地理位置区域的匹配方式。`any_zone` 在人员位于任何地理位置区域（包括被动地理位置区域）时为 true。`active_zone` 仅当其中一个地理位置区域显示为人员的状态时才为 true，即他们所处的最小非被动地理位置区域，因此被动地理位置区域永远不会匹配。"
   type: string
   default: any_zone
 away:
   required: false
-  description: Also show the card when the person is away (state `not_home`), including when they are only in passive zones.
+  description: 在人员离开（状态为 `not_home`）时也显示卡片，包括他们仅位于被动地理位置区域中的情况。
   type: boolean
   default: false
 locations:
   required: false
-  description: "Older format: a list of zone names, which if any match the current state of the `person`, will cause this condition to be true. Use `home` for the Home zone and `not_home` for away."
+  description: "旧格式：地理位置区域名称列表，如果其中任何一个与 `person` 的当前状态匹配，则此条件为 true。使用 `home` 表示 Home 地理位置区域，使用 `not_home` 表示离开。"
   type: list
 {% endconfiguration %}
 
-At least one of `target`, `away: true`, or `locations` must be used for this condition to be valid. `target` and `away` can be combined; the condition is true if either matches. `locations` can be combined with `away`, but not with `target` or `match_mode`.
+必须至少使用 `target`、`away: true` 或 `locations` 之一，此条件才有效。`target` 和 `away` 可以组合使用；只要其中任何一个匹配，条件即为 true。`locations` 可以与 `away` 组合使用，但不能与 `target` 或 `match_mode` 组合使用。
 
-Conditions using `locations` keep working. When you open one in the dashboard editor, the editor shows it as zones with **Zone shown as their state** selected, so it matches the same way as before. Each zone name is shown as every zone with that name, `home` as the Home zone, and `not_home` as **Away**. Names that match no zone are kept and shown as not found, so you can remove them.
+使用 `locations` 的条件仍然有效。当您在仪表盘编辑器中打开其中一个时，编辑器会将其显示为选择了**显示为其状态的地理位置区域**的地理位置区域，因此其匹配方式与之前相同。每个地理位置区域名称都显示为具有该名称的每个地理位置区域，`home` 显示为 Home 地理位置区域，`not_home` 显示为**离开**。未匹配到任何地理位置区域的名称会被保留并显示为未找到，以便您可以删除它们。
 
-Opening the condition does not change your configuration. It keeps using `locations` until you change something in it. When you do, it is saved as `target` with `match_mode: active_zone`.
+打开条件不会更改您的配置。它会继续使用 `locations`，直到您对其中的内容进行更改。当您进行更改时，它会保存为带有 `match_mode: active_zone` 的 `target`。
 
-### Time
+### 时间
 
-Specify the visibility of the card based on the current time and day of the week.
+根据当前时间和星期几指定卡片的可见性。
 
 ```yaml
 condition: time
@@ -303,39 +303,39 @@ condition:
   type: string
 after:
   required: false
-  description: Time in 24-hour format (HH:MM) after which the card should be visible.*
+  description: 卡片应在此时间（24 小时制，HH:MM）之后可见。*
   type: string
 before:
   required: false
-  description: Time in 24-hour format (HH:MM) before which the card should be visible.*
+  description: 卡片应在此时间（24 小时制，HH:MM）之前可见。*
   type: string
 weekdays:
   required: false
-  description: List of weekdays on which the card should be visible. Valid values are `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`.
+  description: 卡片应在其上可见的星期几列表。有效值为 `mon`、`tue`、`wed`、`thu`、`fri`、`sat`、`sun`。
   type: list
 {% endconfiguration %}
 
-At least one of `after` or `before` must be used for this condition to be valid. Both can be used together to define a time range as in the example above.
+必须至少使用 `after` 或 `before` 之一，此条件才有效。两者也可以一起使用，如上面的示例那样定义一个时间范围。
 
-### Template
+### 模板
 
-Tests if a template renders `true`. This condition works the same way as the [Template condition](/conditions/template/) in automations and uses the same options.
+测试模板是否渲染为 `true`。此条件的工作方式与自动化中的[模板条件](/conditions/template/)相同，并使用相同的选项。
 
-### Sun
+### 太阳
 
-Tests the position of the sun, for example, whether it is after sunset. This condition works the same way as the [Sun condition](/conditions/sun/) in automations and uses the same options.
+测试太阳的位置，例如是否已过日落。此条件的工作方式与自动化中的[太阳条件](/conditions/sun/)相同，并使用相同的选项。
 
-### Zone
+### 地理位置区域
 
-Tests if a person or device tracker is in a zone. This condition works the same way as the [Zone condition](/conditions/zone/) in automations and uses the same options.
+测试人员或设备跟踪器是否位于某个地理位置区域中。此条件的工作方式与自动化中的[地理位置区域条件](/conditions/zone/)相同，并使用相同的选项。
 
-### Device
+### 设备
 
-Tests a condition that a device provides, for example, whether a light is on. This condition works the same way as the [Device condition](/conditions/device/) in automations. Set it up in the UI, because the options depend on the device.
+测试设备提供的条件，例如灯是否打开。此条件的工作方式与自动化中的[设备条件](/conditions/device/)相同。请在用户界面中进行设置，因为选项取决于设备。
 
 ### And
 
-Specify that all conditions must be met.
+指定必须满足所有条件。
 
 ```yaml
 condition: and
@@ -354,13 +354,13 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}
 
 ### Or
 
-Specify that at least one of the conditions must be met.
+指定必须至少满足其中一个条件。
 
 ```yaml
 condition: or
@@ -379,13 +379,13 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}
 
 ### Not
 
-Specify that at least one of the conditions must not be met.
+指定必须至少有一个条件不满足。
 
 ```yaml
 condition: not
@@ -404,6 +404,6 @@ condition:
   type: string
 conditions:
   required: false
-  description: List of conditions to check. See [available conditions](#conditions-options).
+  description: 要检查的条件列表。请参阅[可用条件](#conditions-options)。
   type: list
 {% endconfiguration %}

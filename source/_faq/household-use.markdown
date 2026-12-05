@@ -1,25 +1,25 @@
 ---
-title: "Can the rest of my household use Home Assistant?"
-description: "Yes. Home Assistant supports multiple users with their own accounts and dashboards. The Home Assistant app for Android and iOS makes it easy for everyone to control the home."
+title: "我的家人可以使用 Home Assistant 吗？"
+description: "可以。Home Assistant 支持多用户，每个用户拥有自己的账户和仪表盘。适用于 Android 和 iOS 的 Home Assistant 应用让家中的每个人都能轻松控制家庭。"
 ha_category: About Home Assistant
 ---
 
-Yes. Home Assistant is designed to be used by an entire household, not just the person who set it up.
+可以。Home Assistant 的设计目标是供整个家庭使用，而不仅仅是搭建它的那个人。
 
-You can [add a user account](/docs/authentication/) for everyone in your home. Each user has their own login, their own settings, and can be marked as an administrator or a regular user. Regular users can control the home but cannot change settings, which keeps things safe for kids and visitors.
+你可以为家中的每个人[添加用户账户](/docs/authentication/)。每个用户都有自己的登录方式和自己的设置，并且可以被标记为管理员或普通用户。普通用户可以控制家庭，但不能更改设置，这对孩子和访客来说更加安全。
 
-A few things help make Home Assistant feel friendly for everyone, not just the person who built it:
+以下几点有助于让 Home Assistant 对每个人都友好易用，而不仅仅是对搭建它的人：
 
-- The [Home Assistant Companion app](https://companion.home-assistant.io/) for Android and iOS lets each family member control the home from their own phone, with their own dashboards and notifications.
-- [Dashboards](/dashboards/) can be customized per user, so each person sees a layout that makes sense to them. A simple "everything in one place" view for partners and children, and a more detailed one for whoever likes to dive into the details.
-- [Voice control](/voice_control/) through the [Home Assistant Voice Preview Edition](/voice-pe/), Apple Home, Google Home, or Amazon Alexa lets anyone in the home control devices by speaking, no app needed.
-- {% term Automations %} run for the whole household automatically, so most day-to-day comfort and convenience just happens in the background without anyone having to think about Home Assistant at all.
+- 适用于 Android 和 iOS 的 [Home Assistant Companion 应用](https://companion.home-assistant.io/)让每位家庭成员都可以用自己的手机控制家庭，并拥有自己的仪表盘和通知。
+- [仪表盘](/dashboards/)可以按用户进行自定义，因此每个人看到的都是对自己有意义的布局。可以为伴侣和孩子提供一个简单的“所有内容集中在一处”的视图，而为喜欢深入研究细节的人提供更详细的视图。
+- 通过 [Home Assistant Voice Preview Edition](/voice-pe/)、Apple Home、Google Home 或 Amazon Alexa 进行[语音控制](/voice_control/)，让家中的任何人只需说话即可控制设备，无需使用应用。
+- {% term Automations %} 会自动为整个家庭运行，因此大多数日常的舒适和便利都会在后台自动完成，完全不需要任何人去考虑 Home Assistant。
 
-A common piece of advice from long-time users is to optimize for the person in your household who is least interested in smart home technology. If the lights, the heating, and the front door just work, the rest of the family will love Home Assistant as much as you do.
+资深用户的一条常见建议是：以家中对智能家居技术最不感兴趣的人为标准进行优化。只要灯光、供暖和前门都能正常工作，其他家人也会和你一样爱上 Home Assistant。
 
-Learn more:
+了解更多：
 
-- [User accounts](/docs/authentication/)
-- [Home Assistant Companion app](https://companion.home-assistant.io/)
-- [Dashboards](/dashboards/)
-- [Voice control](/voice_control/)
+- [用户账户](/docs/authentication/)
+- [Home Assistant Companion 应用](https://companion.home-assistant.io/)
+- [仪表盘](/dashboards/)
+- [语音控制](/voice_control/)

@@ -1,29 +1,29 @@
 ---
 type: card
-title: "Picture glance card"
-sidebar_label: Picture glance
-description: "The picture glance card shows an image and corresponding entity states as an icon. The entities on the right side allow toggle actions, others show the more information dialog."
+title: "图片浏览卡片"
+sidebar_label: 图片浏览
+description: "图片浏览卡片显示一张图片，并以图标形式显示相应实体的状态。右侧的实体允许切换操作，其他实体则显示更多信息对话框。"
 related:
   - docs: /dashboards/actions/
-    title: Card actions
+    title: 卡片操作
   - docs: /integrations/frontend/
-    title: Themes
+    title: 主题
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The picture glance card shows an image and lets you place small icons of entity states on top of that card to control those entities from there. In the image below: the entities on the right allow toggle actions, the others show the more information dialog.
+图片浏览卡片显示一张图片，并允许您在该卡片上方放置实体状态的小图标，以便从那里控制这些实体。在下图中：右侧的实体允许切换操作，其他实体则显示更多信息对话框。
 
 <p class='img'>
-  <img src='/images/dashboards/picture_glance.gif' alt='Picture glance card for a living room'>
-  Picture glance card for a living room.
+  <img src='/images/dashboards/picture_glance.gif' alt='客厅的图片浏览卡片'>
+  客厅的图片浏览卡片。
 </p>
 
 {% include dashboard/add_picture_to_card.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式或只是更喜欢在 UI 的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -32,125 +32,125 @@ type:
   type: string
 entities:
   required: true
-  description: List of entities or entity objects.
+  description: 实体或实体对象的列表。
   type: list
 title:
   required: false
-  description: The card title.
+  description: 卡片标题。
   type: string
 image:
   required: false
-  description: Background image URL (local, web, or `media-source://`)
+  description: 背景图片 URL（本地、网络或 `media-source://`）
   type: string
 image_entity:
   required: false
-  description: Image or person entity to display.
+  description: 要显示的图片或人员实体。
   type: string
 camera_image:
   required: false
-  description: Camera entity as Background image.
+  description: 作为背景图片的摄像头实体。
   type: string
 camera_view:
   required: false
-  description: '"live" will show the live view if `stream` is enabled.'
+  description: '"live" 将在启用 `stream` 时显示实时视图。'
   default: auto
   type: string
 state_image:
   required: false
-  description: Background image based on entity state.
+  description: 基于实体状态的背景图片。
   type: map
   keys:
     state:
       type: string
       required: false
-      description: "`state: image-url`, check the example below."
+      description: "`state: image-url`，请查看下面的示例。"
 state_filter:
   required: false
-  description: '[State-based CSS filters](#how-to-use-state_filter)'
+  description: '[基于状态的 CSS 滤镜](#how-to-use-state_filter)'
   type: map
 aspect_ratio:
   required: false
-  description: 'Forces the height of the image to be a ratio of the width. Valid formats: Height percentage value (`23%`) or ratio expressed with colon or "x" separator (`16:9` or `16x9`). For a ratio, the second element can be omitted and will default to "1" (`1.78` equals `1.78:1`).'
+  description: '强制图片的高度为宽度的比例。有效格式：高度百分比值（`23%`）或以冒号或 "x" 分隔符表示的比例（`16:9` 或 `16x9`）。对于比例，第二个元素可以省略，默认为 "1"（`1.78` 等于 `1.78:1`）。'
   type: string
 fit_mode:
   required: false
-  description: 'Defines the manner in which the image is stretched/clipped to fit the card area. `cover`: The image keeps its aspect ratio and fills the given dimension. The image will be clipped to fit. `contain`: The image keeps its aspect ratio, but is resized to fit within the given dimension. `fill`: The image is resized to fill the given dimension. If necessary, the image will be stretched or squished to fit.'
+  description: '定义图片拉伸/裁剪以适应卡片区域的方式。`cover`：图片保持其宽高比并填满给定尺寸，图片将被裁剪以适应。`contain`：图片保持其宽高比，但会调整大小以适应给定尺寸。`fill`：图片被调整大小以填满给定尺寸，如有必要，图片将被拉伸或压缩以适应。'
   type: string
   default: cover
 entity:
   required: false
-  description: Entity to use for `state_image` and `state_filter`.
+  description: 用于 `state_image` 和 `state_filter` 的实体。
   type: string
 show_state:
   required: false
-  description: Show entity state text.
+  description: 显示实体状态文本。
   type: boolean
   default: false
 theme:
   required: false
-  description: Override the used theme for this card with any loaded theme. For more information about themes, see the [frontend documentation](/integrations/frontend/).
+  description: 使用任何已加载的主题覆盖此卡片使用的主题。有关主题的更多信息，请参阅[前端文档](/integrations/frontend/)。
   type: string
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/).
+  description: 双击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/)。
   type: map
 {% endconfiguration %}
 
-### Options for entities
+### 实体的选项
 
-If you define entities as objects instead of strings, you can add more customization and configuration:
+如果您将实体定义为对象而不是字符串，则可以添加更多自定义和配置：
 
 {% configuration %}
 entity:
   required: true
-  description: Entity ID.
+  description: 实体 ID。
   type: string
 attribute:
   required: false
-  description: Attribute of the entity to display instead of the state.
+  description: 要显示的实体属性，代替状态。
   type: string
 prefix:
   required: false
-  description: Prefix to display before the attribute's value.
+  description: 显示在属性值之前的前缀。
   type: string
 suffix:
   required: false
-  description: Suffix to display after the attribute's value.
+  description: 显示在属性值之后的后缀。
   type: string
 icon:
   required: false
-  description: Overwrites default icon.
+  description: 覆盖默认图标。
   type: string
 show_state:
   required: false
-  description: Show entity state text.
+  description: 显示实体状态文本。
   type: boolean
   default: true
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on card tap and hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 点击并按住卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on card double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击卡片时执行的操作。请参阅[操作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-### How to use state_filter
+### 如何使用 state_filter
 
-Specify different [CSS filters](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
+指定不同的 [CSS 滤镜](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)
 
 ```yaml
 state_filter:
@@ -159,31 +159,31 @@ state_filter:
 entity: switch.decorative_lights
 ```
 
-### Examples
+### 示例
 
-This section lists a few examples of how the picture glance card can be used.
+本节列出了图片浏览卡片的一些使用示例。
 
-### Creating a card to control the camera
+### 创建一个控制摄像头的卡片
 
-If your camera supports <abbr title="pan, tilt, and zoom">PTZ</abbr> (can be moved in different directions), you can use the picture glance card to control the camera.
+如果您的摄像头支持 <abbr title="pan, tilt, and zoom">PTZ</abbr>（可以向不同方向移动），您可以使用图片浏览卡片来控制摄像头。
 
 <p class='img'>
-  <img src='/images/dashboards/picture_glance_camera_control.gif' alt='Picture glance card to control the camera'>
-  Picture glance card to control the camera.
+  <img src='/images/dashboards/picture_glance_camera_control.gif' alt='用于控制摄像头的图片浏览卡片'>
+  用于控制摄像头的图片浏览卡片。
 </p>
 
-1. Select your camera entity.
-    - **Image path** and **Image entity** are not required.
-    ![Select camera entity](/images/dashboards/picture_glance_card_select_camera_entity.png)
-2. If you want something to happen when you tap the card itself, define a tap action.
-   - Here, we toggle a light.
-   ![Select camera entity](/images/dashboards/picture_glance_card_define_tap_action.png)
-3. Select the entities to move the camera left, right, up, or down.
-   ![Select camera entity](/images/dashboards/picture_glance_card_select_camera_arrows.png)
-4. Select **Show code editor**.
-5. For each of the entities, specify an icon, as indicated in the YAML example.
-6. For the buttons to react on press (instead of bringing up the dialog):
-   - For each of the entities, under `tap_action`, use a `button.press` action.
+1. 选择您的摄像头实体。
+    - **图片路径**和**图片实体**不是必需的。
+    ![选择摄像头实体](/images/dashboards/picture_glance_card_select_camera_entity.png)
+2. 如果您希望在点击卡片本身时发生某些事情，请定义一个点击操作。
+   - 在这里，我们切换一盏灯。
+   ![选择摄像头实体](/images/dashboards/picture_glance_card_define_tap_action.png)
+3. 选择用于向左、向右、向上或向下移动摄像头的实体。
+   ![选择摄像头实体](/images/dashboards/picture_glance_card_select_camera_arrows.png)
+4. 选择**显示代码编辑器**。
+5. 为每个实体指定一个图标，如 YAML 示例中所示。
+6. 要让按钮在按下时做出反应（而不是弹出对话框）：
+   - 对于每个实体，在 `tap_action` 下使用 `button.press` 操作。
 
     ```yaml
     camera_view: live
@@ -225,9 +225,9 @@ If your camera supports <abbr title="pan, tilt, and zoom">PTZ</abbr> (can be mov
       target:
         entity_id: light.philips_929003052501_01_huelight
     ```
-7. That's it. You can now control your camera from the picture glance card on your dashboard.
+7. 就是这样。您现在可以从仪表盘上的图片浏览卡片控制您的摄像头了。
 
-### More examples
+### 更多示例
 
 ```yaml
 type: picture-glance
@@ -241,7 +241,7 @@ entities:
 image: /local/living_room.png
 ```
 
-Display a camera image as background:
+显示一张摄像头图片作为背景：
 
 ```yaml
 type: picture-glance
@@ -252,7 +252,7 @@ entities:
 camera_image: camera.demo_camera
 ```
 
-Display a camera image without additional entities:
+显示一张摄像头图片，不带其他实体：
 
 ```yaml
 type: picture-glance
@@ -261,7 +261,7 @@ entities: []
 camera_image: camera.front_garden_camera
 ```
 
-Use different images based on entity state (supports local, web, or `media-source://` URLs):
+根据实体状态使用不同的图片（支持本地、网络或 `media-source://` URL）：
 
 ```yaml
 type: picture-glance

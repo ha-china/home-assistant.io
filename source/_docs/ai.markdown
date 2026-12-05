@@ -1,139 +1,139 @@
 ---
-title: "AI in Home Assistant"
-description: "Learn how to use AI in Home Assistant to control your home in your own words, add AI to your automations, and set up and fix your system."
+title: "Home Assistant 中的 AI"
+description: "了解如何在 Home Assistant 中使用 AI，用您自己的话控制您的家、为您的自动化添加 AI，以及设置和修复您的系统。"
 ---
 
-AI can help you use Home Assistant in several ways. You can talk to your home in your own words, let your automations use AI for a single job, and ask AI to help you set up, organize, and fix Home Assistant.
+AI 可以通过多种方式帮助您使用 Home Assistant。您可以用自己的话与您的家对话，让您的自动化使用 AI 完成单项任务，并让 AI 帮助您设置、整理和修复 Home Assistant。
 
-AI is optional. You decide if and where you use it, and which AI provider you use.
+AI 是可选的。由您决定是否使用、在哪里使用，以及使用哪个 AI 提供商。
 
-## Ways to use AI in Home Assistant
+## 在 Home Assistant 中使用 AI 的方式
 
-AI works in two directions in Home Assistant. With {% term "AI tools" %}, a {% term "conversation agent" %} or an {% term "AI app" %} uses Home Assistant to read and control your home. With an AI task, Home Assistant uses an AI model for a single job, such as describing a camera image.
+AI 在 Home Assistant 中有两个作用方向。借助 {% term "AI tools" %}，{% term "conversation agent" %} 或 {% term "AI app" %} 可以使用 Home Assistant 读取和控制您的家。借助 AI 任务，Home Assistant 使用 AI 模型完成单项任务，例如描述摄像头图像。
 
-### Voice and text control
+### 语音和文本控制
 
-{% term Assist %} is the voice assistant that is built into Home Assistant. You can talk or type to it in the Assist dialog of Home Assistant or of the {% term "Home Assistant Companion app" %}, or talk to it with a {% term "voice satellite" %}.
+{% term Assist %} 是内置于 Home Assistant 的语音助手。您可以在 Home Assistant 或 {% term "Home Assistant Companion app" %} 的 Assist 对话框中与它对话或输入文字，也可以通过 {% term "voice satellite" %} 与它对话。
 
-Assist works without AI. Its built-in conversation agent runs on your own hardware, and understands the built-in sentences and your own custom sentences. A conversation agent that uses AI also understands requests that you word freely, and answers questions about your home. For example, you can ask:
+Assist 无需 AI 即可工作。其内置的对话代理在您自己的硬件上运行，能够理解内置语句和您自己的自定义语句。使用 AI 的对话代理还能理解您自由表述的请求，并回答关于您家的问题。例如，您可以问：
 
-- "What's on my calendar today?"
-- "Which windows are open?"
-- "Turn off the lights in the living room in 5 minutes."
+- "我今天有什么日程？"
+- "哪些窗户是打开的？"
+- "5 分钟后关掉客厅的灯。"
 
-With the **Device control** set of AI tools, an AI conversation agent controls the entities that you [expose to Assist](/voice_control/voice_remote_expose_devices/). The **Home Assistant** set of AI tools reaches every entity. For details, refer to [Sets of AI tools](/integrations/llm/#sets-of-ai-tools). To get started, add an AI integration that provides a conversation agent, and choose it in your assistant. For the steps, refer to [Assist](/voice_control/).
+借助 **Device control** 这组 AI 工具，AI 对话代理可以控制您[向 Assist 公开](/voice_control/voice_remote_expose_devices/)的实体。**Home Assistant** 这组 AI 工具则能访问所有实体。详情请参阅[AI 工具组](/integrations/llm/#sets-of-ai-tools)。要开始使用，请添加一个提供对话代理的 AI 集成，并在您的助手中选择它。有关步骤，请参阅 [Assist](/voice_control/)。
 
-### AI in automations and scripts
+### 自动化和脚本中的 AI
 
-With the [AI Task](/integrations/ai_task/) integration, an {% term automation %} or a {% term script %} can send a single job to an AI model and use the result. There is no conversation, and an AI task can't control your devices. Here are some examples from the documentation:
+借助 [AI Task](/integrations/ai_task/) 集成，{% term automation %} 或 {% term script %} 可以将单项任务发送给 AI 模型并使用结果。这里没有对话，AI 任务也无法控制您的设备。以下是文档中的一些示例：
 
-- [Count the chickens in a coop](/integrations/ai_task/#template-sensor-count-chickens-in-the-coop) from a camera image.
-- [Check a camera image for a delivery driver](/integrations/ai_task/#automation-thank-a-delivery-driver-at-the-front-door), and thank them.
-- [Write a funny reminder](/integrations/ai_task/#automation-notify-when-the-garage-door-is-left-open) when the garage door is left open.
+- 通过摄像头图像[统计鸡舍里的鸡](/integrations/ai_task/#template-sensor-count-chickens-in-the-coop)。
+- [检查摄像头图像中是否有快递员](/integrations/ai_task/#automation-thank-a-delivery-driver-at-the-front-door)，并感谢他们。
+- 当车库门一直开着时，[写一条有趣的提醒](/integrations/ai_task/#automation-notify-when-the-garage-door-is-left-open)。
 
-The **Suggest** button in the Home Assistant interface also uses an AI task. For example, when you save an automation, it suggests a name, a description, a category, and labels. To choose which AI task it uses, refer to [Choosing the preferred AI task entities](/integrations/ai_task/#choosing-the-preferred-ai-task-entities).
+Home Assistant 界面中的 **Suggest** 按钮也使用 AI 任务。例如，当您保存自动化时，它会建议一个名称、描述、类别和标签。要选择它使用哪个 AI 任务，请参阅[选择首选的 AI 任务实体](/integrations/ai_task/#choosing-the-preferred-ai-task-entities)。
 
-Your automations can also send text to a conversation agent. For an example, refer to the [Daily summary by Assist](/voice_control/assist_daily_summary/) tutorial.
+您的自动化也可以向对话代理发送文本。有关示例，请参阅[Assist 每日摘要](/voice_control/assist_daily_summary/)教程。
 
-### Help with configuring and fixing Home Assistant
+### 帮助配置和修复 Home Assistant
 
-With the **Home Assistant** [set of AI tools](/integrations/llm/#sets-of-ai-tools), a conversation agent or an AI app can look into Home Assistant itself. It can read your logs, the status of your integrations, and your automations. It can also change settings. For example, it can organize your areas and devices, or set up the **Energy** dashboard. Only administrators can use this set.
+借助 **Home Assistant** [AI 工具组](/integrations/llm/#sets-of-ai-tools)，对话代理或 AI 应用可以查看 Home Assistant 本身。它可以读取您的日志、集成的状态以及您的自动化。它也可以更改设置。例如，它可以整理您的区域和设备，或设置 **Energy** 仪表盘。只有管理员才能使用这组工具。
 
-For what you can ask, and the steps, refer to [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/). To find a problem with AI, refer to [Troubleshooting with AI](/docs/configuration/troubleshooting/#troubleshooting-with-ai).
+关于您可以询问什么以及相关步骤，请参阅[使用 AI 配置 Home Assistant](/common-tasks/general/configuring-with-ai/)。要使用 AI 查找问题，请参阅[使用 AI 进行故障排查](/docs/configuration/troubleshooting/#troubleshooting-with-ai)。
 
-### Home Assistant in AI apps
+### AI 应用中的 Home Assistant
 
-You might already use an {% term "AI app" %}, such as Claude or ChatGPT, on your phone or computer. With the [Model Context Protocol](/integrations/mcp_server/) integration, that AI app can use Home Assistant. The AI app connects to Home Assistant and can use the {% term "AI tools" %} that you allow. Unless you change the settings, it can use all sets of AI tools.
+您可能已经在手机或电脑上使用 {% term "AI app" %}，例如 Claude 或 ChatGPT。借助 [Model Context Protocol](/integrations/mcp_server/) 集成，该 AI 应用可以使用 Home Assistant。AI 应用连接到 Home Assistant，并可以使用您允许的 {% term "AI tools" %}。除非您更改设置，否则它可以使用所有 AI 工具组。
 
-This is useful in the following situations:
+这在以下情况下很有用：
 
-- You want to talk to your home in the AI app that you already use. For example, ask "Is the garage door closed?" in the app.
-- You want help to configure Home Assistant in a longer conversation. For details, refer to [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/).
+- 您想用已经在使用的 AI 应用与您的家对话。例如，在应用中问 "车库门关了吗？"
+- 您希望在更长的对话中获得配置 Home Assistant 的帮助。详情请参阅[使用 AI 配置 Home Assistant](/common-tasks/general/configuring-with-ai/)。
 
-You need an AI app that supports <abbr title="Model Context Protocol">MCP</abbr> servers. Refer to the [Prerequisites](/integrations/mcp_server/#prerequisites) of the Model Context Protocol integration. To set up your AI app, refer to [Client configuration](/integrations/mcp_server/#client-configuration).
+您需要一个支持 <abbr title="Model Context Protocol">MCP</abbr> 服务器的 AI 应用。请参阅 Model Context Protocol 集成的[前提条件](/integrations/mcp_server/#prerequisites)。要设置您的 AI 应用，请参阅[客户端配置](/integrations/mcp_server/#client-configuration)。
 
-### AI tools from other apps
+### 来自其他应用的 AI 工具
 
-Your AI conversation agent in Assist can also work with other apps that you use. For example, it can search your notes in a note-taking app, or add a task to your project tracker. The other app doesn't need AI. It offers MCP tools, such as "search notes", through an MCP server. The [Model Context Protocol Client](/integrations/mcp/) integration connects Home Assistant to their MCP server and adds the MCP tools of that MCP server as a new set of AI tools. When you ask something, the AI model of your conversation agent decides which AI tools to use.
+Assist 中的 AI 对话代理也可以与您使用的其他应用配合工作。例如，它可以在笔记应用中搜索您的笔记，或向您的项目跟踪器添加任务。其他应用不需要 AI。它通过 MCP 服务器提供 MCP 工具，例如 "搜索笔记"。[Model Context Protocol Client](/integrations/mcp/) 集成将 Home Assistant 连接到它们的 MCP 服务器，并将该 MCP 服务器的 MCP 工具添加为一组新的 AI 工具。当您提出问题时，对话代理的 AI 模型决定使用哪些 AI 工具。
 
-This is useful in the following situations:
+这在以下情况下很有用：
 
-- You want to ask Assist about information outside Home Assistant. For example, ask "What's on my packing list?" when the list is in your notes.
-- You want Assist to remember things between conversations. Some MCP servers store what you tell them.
-- You want Assist to search the web in ways that Home Assistant can't do on its own.
+- 您想向 Assist 询问 Home Assistant 之外的信息。例如，当清单在您的笔记中时，问 "我的打包清单上有什么？"
+- 您希望 Assist 在对话之间记住事情。一些 MCP 服务器会存储您告诉它们的内容。
+- 您希望 Assist 以 Home Assistant 自身无法做到的方式搜索网络。
 
-You need an AI conversation agent that can use AI tools, and an app with an MCP server. You don't need an AI app. With a cloud provider, the results of the AI tools make each request larger, so they add to the cost. For a list of example MCP servers, and what else you need, refer to the [Prerequisites](/integrations/mcp/#prerequisites) of the Model Context Protocol Client integration. For the steps, refer to [Using the MCP tools in a conversation agent](/integrations/mcp/#using-the-mcp-tools-in-a-conversation-agent).
+您需要一个能够使用 AI 工具的 AI 对话代理，以及一个带有 MCP 服务器的应用。您不需要 AI 应用。使用云提供商时，AI 工具的结果会使每次请求变得更大，因此会增加成本。有关示例 MCP 服务器列表以及其他所需条件，请参阅 Model Context Protocol Client 集成的[前提条件](/integrations/mcp/#prerequisites)。有关步骤，请参阅[在对话代理中使用 MCP 工具](/integrations/mcp/#using-the-mcp-tools-in-a-conversation-agent)。
 
-## Cloud services and local models
+## 云服务和本地模型
 
-Conversation agents that use AI and AI tasks need an AI model.
+使用 AI 的对话代理和 AI 任务需要 AI 模型。
 
-A cloud service runs the model on the servers of a provider. You don't need powerful hardware, but your requests go to the provider, and most providers charge for usage.
+云服务在提供商的服务器上运行模型。您不需要强大的硬件，但您的请求会发送到提供商，而且大多数提供商按使用量收费。
 
-- [Anthropic](/integrations/anthropic/): Claude models.
-- [Google Gemini](/integrations/google_generative_ai_conversation/): Gemini models.
-- [OpenAI](/integrations/openai_conversation/): OpenAI models.
-- [OpenRouter](/integrations/open_router/): Many models from different providers, billed by OpenRouter.
-- [OVHcloud AI Endpoints](/integrations/ovhcloud_ai_endpoints/): Open-weight models that are hosted in Europe.
-- [LiteLLM](/integrations/litellm/): Many models through a LiteLLM proxy. Where your requests go depends on the models behind the proxy.
+- [Anthropic](/integrations/anthropic/)：Claude 模型。
+- [Google Gemini](/integrations/google_generative_ai_conversation/)：Gemini 模型。
+- [OpenAI](/integrations/openai_conversation/)：OpenAI 模型。
+- [OpenRouter](/integrations/open_router/)：来自不同提供商的众多模型，由 OpenRouter 计费。
+- [OVHcloud AI Endpoints](/integrations/ovhcloud_ai_endpoints/)：托管在欧洲的开放权重模型。
+- [LiteLLM](/integrations/litellm/)：通过 LiteLLM 代理访问众多模型。您的请求发往何处取决于代理背后的模型。
 
-A local model runs on a computer in your own network, so your requests don't leave your home. It needs a powerful computer. On a less powerful computer, answers are slow, and the model makes more mistakes.
+本地模型在您自己网络中的计算机上运行，因此您的请求不会离开您的家。它需要一台性能强大的计算机。在性能较弱的计算机上，回答会很慢，而且模型会犯更多错误。
 
-- [Ollama](/integrations/ollama/): Models that run on an Ollama server in your home
-- [llama.cpp](/integrations/llama_cpp/): Self-hosted models on servers with an OpenAI-compatible API, such as llama.cpp or vLLM
+- [Ollama](/integrations/ollama/)：在您家中的 Ollama 服务器上运行的模型
+- [llama.cpp](/integrations/llama_cpp/)：在具有 OpenAI 兼容 API 的服务器上自托管的模型，例如 llama.cpp 或 vLLM
 
-## Privacy, cost, and accuracy
+## 隐私、成本和准确性
 
-A few considerations before you use AI:
+使用 AI 之前需要考虑几点：
 
-- Privacy: With a cloud service, your AI provider receives what you say and the information about your home that the AI reads. With the **Device control** set of AI tools, an AI conversation agent only reaches the entities that you [expose to voice assistants](/voice_control/voice_remote_expose_devices/). The **Home Assistant** set of AI tools is the exception: it reaches everything.
-- Cost: Most cloud providers charge for the amount of text that they process. The more entities you expose, the larger each request gets. An automation that uses AI every time it runs adds to the cost too. Check the pricing of your provider, and set usage limits if it offers them.
-- Accuracy: AI can misunderstand a request or give a wrong answer. To keep common commands on your own hardware, turn on **Prefer handling commands locally** in your assistant. Then only the commands that the built-in conversation agent doesn't understand go to AI.
+- 隐私：使用云服务时，您的 AI 提供商会收到您说的话以及 AI 读取的关于您家的信息。借助 **Device control** 这组 AI 工具，AI 对话代理只能访问您[向语音助手公开](/voice_control/voice_remote_expose_devices/)的实体。**Home Assistant** 这组 AI 工具是例外：它能访问一切。
+- 成本：大多数云提供商按其处理的文本量收费。您公开的实体越多，每次请求就越大。每次运行时都使用 AI 的自动化也会增加成本。请查看您的提供商的定价，并在其提供用量限制时进行设置。
+- 准确性：AI 可能误解请求或给出错误答案。为了让常见命令在您自己的硬件上处理，请在您的助手中开启 **Prefer handling commands locally**。这样，只有内置对话代理无法理解的命令才会发送给 AI。
 
-## AI documentation by topic
+## 按主题分类的 AI 文档
 
-Information about using AI in Home Assistant is spread over several parts of the documentation, such as integrations, voice assistants, automations, and troubleshooting. This section lists these pages, grouped by topic.
+关于在 Home Assistant 中使用 AI 的信息分布在文档的多个部分，例如集成、语音助手、自动化和故障排查。本节按主题列出这些页面。
 
-### AI integrations and tools
+### AI 集成和工具
 
-- [AI integrations](/integrations/category/ai_voice/ai_models/): List of integrations that add AI models.
-- [LLM integration](/integrations/llm/): List of the AI tools that let a conversation agent or an AI app read and control Home Assistant, and how to set them up.
-- [AI Task](/integrations/ai_task/): AI for a single job in automations, scripts, and the **Suggest** button.
-- [Model Context Protocol](/integrations/mcp_server/): Connecting AI apps to Home Assistant.
-- [Model Context Protocol Client](/integrations/mcp/): Connecting other apps to your AI conversation agent.
+- [AI 集成](/integrations/category/ai_voice/ai_models/)：添加 AI 模型的集成列表。
+- [LLM 集成](/integrations/llm/)：让对话代理或 AI 应用读取和控制 Home Assistant 的 AI 工具列表，以及如何设置它们。
+- [AI Task](/integrations/ai_task/)：用于自动化、脚本和 **Suggest** 按钮中单项任务的 AI。
+- [Model Context Protocol](/integrations/mcp_server/)：将 AI 应用连接到 Home Assistant。
+- [Model Context Protocol Client](/integrations/mcp/)：将其他应用连接到您的 AI 对话代理。
 
-### Voice and Assist
+### 语音和 Assist
 
-- [Assist](/voice_control/): How assistants and conversation agents work.
-- [Talking to Assist - Sentences starter pack](/voice_control/builtin_sentences/): What the built-in conversation agent understands without AI.
-- [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/): What your assistant can see and control.
-- [Best practices with Assist](/voice_control/best_practices/): Exposing fewer entities, checking names, and letting AI run your scripts.
-- [Aliases](/voice_control/aliases/): Names for entities, areas, and floors that are easy to say.
-- [Create a personality with AI](/voice_control/assist_create_open_ai_personality/)
-- [Exposing scripts to conversation agents that use AI](/voice_control/exposing_scripts_to_llms/)
-- [Adding a custom sentence to trigger an automation](/voice_control/custom_sentences/)
-- [Troubleshooting Assist](/voice_control/troubleshooting/)
+- [Assist](/voice_control/)：助手和对话代理如何工作。
+- [与 Assist 对话 - 语句入门包](/voice_control/builtin_sentences/)：内置对话代理在没有 AI 的情况下能理解什么。
+- [向语音助手公开实体](/voice_control/voice_remote_expose_devices/)：您的助手可以看到和控制什么。
+- [使用 Assist 的最佳实践](/voice_control/best_practices/)：少公开一些实体、检查名称，以及让 AI 运行您的脚本。
+- [别名](/voice_control/aliases/)：便于说出的实体、区域和楼层名称。
+- [使用 AI 创建个性](/voice_control/assist_create_open_ai_personality/)
+- [向使用 AI 的对话代理公开脚本](/voice_control/exposing_scripts_to_llms/)
+- [添加自定义语句以触发自动化](/voice_control/custom_sentences/)
+- [Assist 故障排查](/voice_control/troubleshooting/)
 
-### Automations, scripts, and templates
+### 自动化、脚本和模板
 
-- [AI Task examples](/integrations/ai_task/#examples): Camera, weather, and notification examples.
-- AI Task actions: [Generate data](/actions/ai_task.generate_data/), [Generate image](/actions/ai_task.generate_image/), [Evaluate](/actions/ai_task.evaluate/), and [Clear images](/actions/ai_task.clear_images/).
-- [Process conversation](/actions/conversation.process/): Sending text to a conversation agent.
-- [Start conversation on satellite](/actions/assist_satellite.start_conversation/): Letting a voice satellite speak first.
-- [Sentence trigger](/triggers/conversation/): Checked before an AI conversation agent.
-- [Daily summary by Assist](/voice_control/assist_daily_summary/)
-- [Debugging templates](/docs/templating/debugging/), [Troubleshooting template errors](/docs/templating/errors/), and [Common template patterns](/docs/templating/patterns/).
-- [Testing automations](/docs/automation/testing/): Traces that the AI tools can read.
-- [Troubleshooting automations](/docs/automation/troubleshooting/)
+- [AI Task 示例](/integrations/ai_task/#examples)：摄像头、天气和通知示例。
+- AI Task 动作：[生成数据](/actions/ai_task.generate_data/)、[生成图像](/actions/ai_task.generate_image/)、[评估](/actions/ai_task.evaluate/)和[清除图像](/actions/ai_task.clear_images/)。
+- [处理对话](/actions/conversation.process/)：向对话代理发送文本。
+- [在卫星设备上开始对话](/actions/assist_satellite.start_conversation/)：让语音卫星先说话。
+- [语句触发器](/triggers/conversation/)：在 AI 对话代理之前检查。
+- [Assist 每日摘要](/voice_control/assist_daily_summary/)
+- [调试模板](/docs/templating/debugging/)、[模板错误故障排查](/docs/templating/errors/)和[常见模板模式](/docs/templating/patterns/)。
+- [测试自动化](/docs/automation/testing/)：AI 工具可以读取的跟踪记录。
+- [自动化故障排查](/docs/automation/troubleshooting/)
 
-### Setup, organization, and troubleshooting
+### 设置、整理和故障排查
 
-- [Configuring Home Assistant with AI](/common-tasks/general/configuring-with-ai/)
-- [Troubleshooting with AI](/docs/configuration/troubleshooting/#troubleshooting-with-ai)
-- [Troubleshooting your configuration](/docs/configuration/troubleshooting/)
-- Organizing your home: [Areas](/docs/organizing/areas/), [floors](/docs/organizing/floors/), and [labels](/docs/organizing/labels/).
-- [Home energy management](/docs/energy/): Setting up the **Energy** dashboard.
-- [Repairs](/integrations/repairs/)
-- [Viewing and downloading logs](/common-tasks/general/logs/)
-- [Backups](/common-tasks/general/backups/)
-- [Action history](/docs/tools/dev-tools/#action-history-tab): Which actions were performed, and by what.
+- [使用 AI 配置 Home Assistant](/common-tasks/general/configuring-with-ai/)
+- [使用 AI 进行故障排查](/docs/configuration/troubleshooting/#troubleshooting-with-ai)
+- [配置故障排查](/docs/configuration/troubleshooting/)
+- 整理您的家：[区域](/docs/organizing/areas/)、[楼层](/docs/organizing/floors/)和[标签](/docs/organizing/labels/)。
+- [家庭能源管理](/docs/energy/)：设置 **Energy** 仪表盘。
+- [修复](/integrations/repairs/)
+- [查看和下载日志](/common-tasks/general/logs/)
+- [备份](/common-tasks/general/backups/)
+- [动作历史](/docs/tools/dev-tools/#action-history-tab)：执行了哪些动作，以及由谁执行。

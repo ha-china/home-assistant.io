@@ -1,238 +1,238 @@
 ---
-title: "Automation editors"
-description: "Create and edit automations from the Home Assistant user interface. Use the visual editor to choose triggers, conditions, and actions without writing code, or use the YAML editor to edit the automation's YAML."
+title: "自动化编辑器"
+description: "在 Home Assistant 用户界面中创建和编辑自动化。使用可视化编辑器选择触发器、条件和动作，无需编写代码；或使用 YAML 编辑器编辑自动化的 YAML。"
 related:
   - docs: /getting-started/automation/
-    title: "Tutorial: Create your first automation"
+    title: "教程：创建你的第一个自动化"
 ---
 
-The automation editors let you create and edit automations. You can do it directly from the Home Assistant user interface without writing any YAML in the visual editor, or in the YAML editor. The visual editor walks you through choosing a trigger, optional conditions, and the actions to run.
+自动化编辑器可让您创建和编辑自动化。您可以直接在 Home Assistant 用户界面的可视化编辑器中操作，无需编写任何 YAML，也可以在 YAML 编辑器中进行编辑。可视化编辑器会引导您逐步选择触发器、可选的条件以及要运行的动作。
 
-If you're new to automations, start with the [Tutorial: Create your first automation](/getting-started/automation/). It walks you through creating your first automations in the visual editor, step by step.
+如果您是自动化新手，请从[教程：创建你的第一个自动化](/getting-started/automation/)开始。它会一步一步地引导您在可视化编辑器中创建您的第一个自动化。
 
-## Finding and organizing automations
+## 查找和整理自动化
 
-All your automations are listed in a table under {% my automations title="**Settings** > **Automations & scenes**" %}. In this table, you can:
+您的所有自动化都列在 {% my automations title="**Settings** > **Automations & scenes**" %} 下的表格中。在此表格中，您可以：
 
-- Search for an automation. The search matches the name, the entity ID, and the names of the area, category, and labels.
-- Filter the table with **Filters**, by areas and floors, devices, entities, labels, categories, voice assistants, or blueprints. For example, filter by a device to see all automations that use it.
-- Group the automations with **Group by**, by category, area, or state. By default, the automations are grouped by category.
-- Change several automations at once. Select **Enter selection mode**, select the automations, and then select one of the following:
-  - **Move to category**
-  - **Add label**
-  - **Move to area**
-  - **Enable** or **Disable**, in the **Action** {% icon "mdi:dots-vertical" %} menu
-  - **Delete selected**, in the **Action** {% icon "mdi:dots-vertical" %} menu
+- 搜索自动化。搜索会匹配名称、实体 ID 以及区域、类别和标签的名称。
+- 使用**筛选器**按区域和楼层、设备、实体、标签、类别、语音助手或蓝图筛选表格。例如，按设备筛选可查看使用该设备的所有自动化。
+- 使用**分组依据**按类别、区域或状态对自动化进行分组。默认情况下，自动化按类别分组。
+- 一次更改多个自动化。选择**进入选择模式**，选择自动化，然后选择以下选项之一：
+  - **移动到类别**
+  - **添加标签**
+  - **移动到区域**
+  - 在**操作** {% icon "mdi:dots-vertical" %} 菜单中选择**启用**或**禁用**
+  - 在**操作** {% icon "mdi:dots-vertical" %} 菜单中选择**删除所选**
 
-  On narrow screens, **Move to category**, **Add label**, and **Move to area** are also in the **Action** menu.
+  在窄屏幕上，**移动到类别**、**添加标签**和**移动到区域**也位于**操作**菜单中。
 
-Automations without an `id` can't be selected. Only automations that you wrote in a YAML file can be missing an `id`.
+没有 `id` 的自动化无法被选中。只有您在 YAML 文件中编写的自动化才可能缺少 `id`。
 
-The table works like the other tables in Home Assistant. For the steps, refer to [Working with tables](/docs/organizing/tables/). To use categories in tables, refer to [Categories](/docs/organizing/categories/).
+此表格的使用方式与 Home Assistant 中的其他表格相同。具体步骤请参阅[使用表格](/docs/organizing/tables/)。要在表格中使用类别，请参阅[类别](/docs/organizing/categories/)。
 
-## Editing an automation in the visual editor
+## 在可视化编辑器中编辑自动化
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-    - Result: The visual editor opens and you can edit the automation.
-3. Optional: To add a YAML example, such as one from the documentation, copy the YAML, and in the editor, press <kbd>Ctrl</kbd>+<kbd>V</kbd> (or <kbd>Cmd</kbd>+<kbd>V</kbd> on Mac).
-    - The example can be a full automation, a single trigger, a condition, or an action. For an example to try, refer to [Automation: Send a notification when Home Assistant starts](/integrations/homeassistant/#automation-send-a-notification-when-home-assistant-starts).
-    - If you selected a trigger, condition, or action first, a pasted trigger, condition, or action is added after it.
-    - Otherwise, if the automation already has content or unsaved changes, the **Pasted automation** dialog asks whether to **Append** the pasted YAML or **Replace** the existing content.
-4. Select **Save**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+    - 结果：可视化编辑器打开，您可以编辑该自动化。
+3. 可选：要添加 YAML 示例（例如文档中的示例），请复制 YAML，然后在编辑器中按 <kbd>Ctrl</kbd>+<kbd>V</kbd>（Mac 上为 <kbd>Cmd</kbd>+<kbd>V</kbd>）。
+    - 示例可以是一个完整的自动化、单个触发器、条件或动作。有关可尝试的示例，请参阅[自动化：Home Assistant 启动时发送通知](/integrations/homeassistant/#automation-send-a-notification-when-home-assistant-starts)。
+    - 如果您先选中了触发器、条件或动作，则粘贴的触发器、条件或动作会添加到其后。
+    - 否则，如果自动化已有内容或未保存的更改，**粘贴的自动化**对话框会询问是**追加**粘贴的 YAML 还是**替换**现有内容。
+4. 选择**保存**。
 
-## Editing an automation in YAML
+## 在 YAML 中编辑自动化
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. In the upper-right corner, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Edit in YAML**.
-    - Result: The YAML editor opens and you can change the YAML code.
-    - If you just want to edit the YAML of a trigger, a condition or an action of the automation, select **Menu** {% icon "mdi:dots-vertical" %} in the right corner of the respective element, and select **Edit in YAML**.
-4. Optional: To add a YAML example, such as one from the documentation, copy the YAML, and paste it at the right place in the YAML editor. For example, paste a trigger under `triggers:`, and make sure its indentation matches the other triggers.
-5. Select **Save**.
-6. If you want to go back to the visual editor, select **Menu** {% icon "mdi:dots-vertical" %} again, and then select **Edit in visual editor**.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 在右上角，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**在 YAML 中编辑**。
+    - 结果：YAML 编辑器打开，您可以修改 YAML 代码。
+    - 如果您只想编辑自动化中某个触发器、条件或动作的 YAML，请选择相应元素右侧的**菜单** {% icon "mdi:dots-vertical" %}，然后选择**在 YAML 中编辑**。
+4. 可选：要添加 YAML 示例（例如文档中的示例），请复制 YAML，并将其粘贴到 YAML 编辑器中的正确位置。例如，将触发器粘贴到 `triggers:` 下方，并确保其缩进与其他触发器一致。
+5. 选择**保存**。
+6. 如果想返回可视化编辑器，请再次选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**在可视化编辑器中编辑**。
 
-## Undoing and redoing changes
+## 撤销和重做更改
 
-In the visual editor, you can undo and redo your changes, also after you save them.
+在可视化编辑器中，您可以撤销和重做更改，即使在保存之后也可以。
 
-- To undo a change, in the top bar, select **Undo** {% icon "mdi:undo" %}.
-- To redo a change, in the top bar, select **Redo** {% icon "mdi:redo" %}.
+- 要撤销更改，请在顶部栏中选择**撤销** {% icon "mdi:undo" %}。
+- 要重做更改，请在顶部栏中选择**重做** {% icon "mdi:redo" %}。
 
-On narrow screens, **Undo** and **Redo** are in the **Menu** {% icon "mdi:dots-vertical" %} of the editor. You can also use the [keyboard shortcuts](#list-of-keyboard-shortcuts).
+在窄屏幕上，**撤销**和**重做**位于编辑器的**菜单** {% icon "mdi:dots-vertical" %} 中。您也可以使用[键盘快捷键](#list-of-keyboard-shortcuts)。
 
-## Renaming an automation and adding details
+## 重命名自动化并添加详细信息
 
-When you save a new automation, you give it a name. You can change the name later, and add a description, a [category](/docs/organizing/categories/), [labels](/docs/organizing/labels/), and an [area](/docs/organizing/areas/).
+保存新自动化时，您需要为其命名。您可以稍后更改名称，并添加描述、[类别](/docs/organizing/categories/)、[标签](/docs/organizing/labels/)和[区域](/docs/organizing/areas/)。
 
-1. Open the automation.
-2. In the top bar, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Rename**.
-3. Change the name.
-4. Optional: To add more details, select one of the following:
-   - **Add description**: Enter a description.
-   - **Add category**: Select a category from the list, or select **Add new category** to create one.
-   - **Add labels**: Select **Add label**, and then select a label.
-   - **Add area**: Select an area.
-5. Select **Rename**.
-6. Renaming an automation doesn't change its entity ID. To change the entity ID, select **Menu** {% icon "mdi:dots-vertical" %} > **Settings**, and then change the **Entity ID**.
+1. 打开自动化。
+2. 在顶部栏中，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**重命名**。
+3. 更改名称。
+4. 可选：要添加更多详细信息，请选择以下选项之一：
+   - **添加描述**：输入描述。
+   - **添加类别**：从列表中选择一个类别，或选择**添加新类别**来创建一个。
+   - **添加标签**：选择**添加标签**，然后选择一个标签。
+   - **添加区域**：选择一个区域。
+5. 选择**重命名**。
+6. 重命名自动化不会更改其实体 ID。要更改实体 ID，请选择**菜单** {% icon "mdi:dots-vertical" %} > **设置**，然后更改**实体 ID**。
 
-## Changing the mode of an automation
+## 更改自动化的模式
 
-The [mode](/docs/automation/modes/) decides what happens when an automation starts while it is still running.
+[模式](/docs/automation/modes/)决定了当自动化仍在运行时再次启动会发生什么。
 
-Automations that use a blueprint don't have the mode option.
+使用蓝图的自动化没有模式选项。
 
-1. Open the automation.
-2. In the top bar, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Change mode**.
-3. Select a mode:
-   - **Single**: Doesn't start a new run while the automation is running, and logs a warning. This is the default.
-   - **Restart**: Stops the current run, and starts a new one.
-   - **Queued**: Starts each new run after earlier runs finish. Under **Queue length**, set the maximum number of running and queued runs combined. The default is 10.
-   - **Parallel**: Starts the new run right away, next to the running runs. Under **Max number of parallel runs**, set how many runs can run at the same time. The default is 10.
-4. Select **Change mode**, and then save the automation.
+1. 打开自动化。
+2. 在顶部栏中，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**更改模式**。
+3. 选择一种模式：
+   - **单一**：自动化运行期间不会启动新的运行，并记录警告。这是默认值。
+   - **重启**：停止当前运行，并开始新的运行。
+   - **排队**：在之前的运行完成后开始每个新的运行。在**队列长度**下，设置运行中和排队中的运行总数上限。默认值为 10。
+   - **并行**：立即启动新的运行，与正在运行的运行同时进行。在**最大并行运行数**下，设置可以同时运行的运行数量。默认值为 10。
+4. 选择**更改模式**，然后保存自动化。
 
-## Duplicating, turning off, or deleting an automation
+## 复制、关闭或删除自动化
 
-Open the automation, and in the top bar, select **Menu** {% icon "mdi:dots-vertical" %}. Then select one of the following:
+打开自动化，在顶部栏中选择**菜单** {% icon "mdi:dots-vertical" %}。然后选择以下选项之一：
 
-- **Duplicate**: Opens a copy of the automation in a new editor. The copy is only kept when you save it.
-- **Disable**: Turns off the automation, so it doesn't react to its triggers. To turn it on again, select **Enable**.
-- **Delete**: Deletes the automation after you confirm. You can't undo this.
+- **复制**：在新编辑器中打开自动化的副本。只有保存后副本才会保留。
+- **禁用**：关闭自动化，使其不再响应其触发器。要重新开启，请选择**启用**。
+- **删除**：确认后删除自动化。此操作无法撤销。
 
-To delete several automations at once:
+要一次删除多个自动化：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Select the {% icon "mdi:format-list-checks" %} **Enter selection mode** button.
-3. Select the automations you want to delete.
-4. Select **Action** {% icon "mdi:dots-vertical" %} > **Delete selected**.
-5. To confirm, select **Delete**.
-   - Result: The selected automations are permanently deleted.
-   - Only automations stored in `automations.yaml` can be deleted. Automations that you create in the UI are stored there. If some automations can't be deleted, the **Delete failed** dialog tells you how many. The other automations are still deleted.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 选择 {% icon "mdi:format-list-checks" %} **进入选择模式**按钮。
+3. 选择要删除的自动化。
+4. 选择**操作** {% icon "mdi:dots-vertical" %} > **删除所选**。
+5. 要确认，请选择**删除**。
+   - 结果：所选自动化被永久删除。
+   - 只有存储在 `automations.yaml` 中的自动化才能被删除。您在 UI 中创建的自动化都存储在那里。如果某些自动化无法删除，**删除失败**对话框会告诉您有多少个。其他自动化仍会被删除。
 
-## Working with triggers, conditions, and actions
+## 使用触发器、条件和动作
 
-Each trigger, condition, and action has its own **Menu** {% icon "mdi:dots-vertical" %} on the right side of its row.
+每个触发器、条件和动作在其所在行的右侧都有自己的**菜单** {% icon "mdi:dots-vertical" %}。
 
-After changing a trigger, condition, or action, select **Save** to apply your changes to the automation.
+更改触发器、条件或动作后，选择**保存**以将更改应用到自动化。
 
-### Renaming a trigger, condition, or action
+### 重命名触发器、条件或动作
 
-A name makes it easier to find a trigger, condition, or action in a long automation, and in the [trace](/docs/automation/testing/#traces).
+名称可以让您在长自动化以及[追踪](/docs/automation/testing/#traces)中更容易找到触发器、条件或动作。
 
-1. On the right side of the row, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Rename**.
-2. Enter a name, and select **Submit**.
+1. 在行的右侧，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**重命名**。
+2. 输入名称，然后选择**提交**。
 
-In YAML, the name is stored in `alias`.
+在 YAML 中，名称存储在 `alias` 中。
 
-### Copying, moving, and duplicating triggers, conditions, and actions
+### 复制、移动和复制触发器、条件和动作
 
-- To add a copy in the same automation, in the **Menu** {% icon "mdi:dots-vertical" %} of the row, select **Duplicate**.
-- To copy or move it, in the **Menu** {% icon "mdi:dots-vertical" %} of the row, select **Copy** or **Cut**. Then, in the **Menu** {% icon "mdi:dots-vertical" %} of another row of the same kind, select **Paste**. The copy is inserted after that row. You can also paste it in another automation that you open in the same browser tab.
-- If you cut a row by mistake, select **Undo** in the message that appears, or [undo the change](#undoing-and-redoing-changes).
-- To change the order, drag the row by its handle {% icon "mdi:drag-horizontal-variant" %}.
+- 要在同一自动化中添加副本，请在所在行的**菜单** {% icon "mdi:dots-vertical" %} 中选择**复制**。
+- 要复制或移动它，请在所在行的**菜单** {% icon "mdi:dots-vertical" %} 中选择**复制**或**剪切**。然后，在同一类型的另一行的**菜单** {% icon "mdi:dots-vertical" %} 中选择**粘贴**。副本会插入到该行之后。您也可以将其粘贴到在同一浏览器标签页中打开的另一个自动化中。
+- 如果误剪切了某一行，请在出现的消息中选择**撤销**，或[撤销更改](#undoing-and-redoing-changes)。
+- 要更改顺序，请通过其手柄 {% icon "mdi:drag-horizontal-variant" %} 拖动该行。
 
-### Replacing a trigger, condition, or action
+### 替换触发器、条件或动作
 
-To swap a trigger, condition, or action for a different one, replace it. The new one takes the same place in the automation and keeps the settings it can use. For example, if an action turns on a light and you want it to turn the light off instead, replace it with the turn-off action. The light stays selected.
+要将触发器、条件或动作换成另一个，请替换它。新的会占据自动化中相同的位置，并保留其可用的设置。例如，如果一个动作会打开灯，而您希望它改为关闭灯，请将其替换为关闭动作。灯仍保持选中状态。
 
-1. On the right side of the row, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Replace**.
-   - Result: The **Replace trigger**, **Replace condition**, or **Replace action** dialog opens on the same category as the one you're replacing.
-2. Select the new trigger, condition, or action.
-   - Result: It takes the place of the old one.
-3. Check the new one, and fill in any settings that are missing.
+1. 在行的右侧，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**替换**。
+   - 结果：**替换触发器**、**替换条件**或**替换动作**对话框会在与您要替换的对象相同的类别中打开。
+2. 选择新的触发器、条件或动作。
+   - 结果：它会取代旧的位置。
+3. 检查新的项目，并填写任何缺失的设置。
 
-The following settings are kept:
+以下设置会被保留：
 
-- The target. However, entities, devices, areas, floors, and labels that do not work with the new trigger, condition, or action are removed from it.
-- Each option with the same name and the same kind of input.
-- The trigger ID, the trigger variables, the note, **Continue on error**, and whether it's turned off.
-- The response variable, if the new action returns a response.
+- 目标。但是，不适用于新触发器、条件或动作的实体、设备、区域、楼层和标签会从中移除。
+- 名称相同且输入类型相同的每个选项。
+- 触发器 ID、触发器变量、备注、**出错时继续**以及是否已关闭。
+- 响应变量（如果新动作返回响应）。
 
-The name isn't kept, because it describes the old one. Options that the new one doesn't have, or has in a different form, are also left out, even if the value might still work.
+名称不会被保留，因为它描述的是旧项目。新项目没有的选项，或以不同形式存在的选项，也会被省略，即使其值可能仍然有效。
 
-To go back to the old one, select **Undo** in the message that appears, or [undo the change](#undoing-and-redoing-changes).
+要恢复到旧项目，请在出现的消息中选择**撤销**，或[撤销更改](#undoing-and-redoing-changes)。
 
-You can't replace building blocks that contain other triggers, conditions, or actions, such as **Choose**, **If-then**, **Repeat**, **Run in parallel**, **Run in sequence**, **Wait for a trigger**, **And**, **Or**, and **Not**. Replacing them would remove everything inside them.
+您无法替换包含其他触发器、条件或动作的构建块，例如**选择**、**如果-那么**、**重复**、**并行运行**、**顺序运行**、**等待触发器**、**与**、**或**和**非**。替换它们会移除其中的所有内容。
 
-### Turning off a trigger, condition, or action
+### 关闭触发器、条件或动作
 
-To try an automation without one of its triggers, conditions, or actions, turn it off instead of deleting it.
+要在不使用某个触发器、条件或动作的情况下测试自动化，请将其关闭而不是删除。
 
-1. On the right side of the row, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Disable**.
-   - Result: The row shows **Disabled**. Home Assistant skips it until you turn it on again.
-2. To turn it on again, select **Menu** {% icon "mdi:dots-vertical" %}, and then select **Enable**.
+1. 在行的右侧，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**禁用**。
+   - 结果：该行显示**已禁用**。Home Assistant 会跳过它，直到您重新开启。
+2. 要重新开启，请选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**启用**。
 
-### Continuing after an action fails
+### 在动作失败后继续
 
-By default, an automation stops when an action fails. To continue with the next action after an error, in the **Menu** {% icon "mdi:dots-vertical" %} of the action, select **Continue on error**. The action then shows {% icon "mdi:alert-circle-check" %}. This option does not ignore errors in the automation's configuration, such as a broken template. Only use it for actions whose failure does not matter for the rest of the automation. This option isn't available for conditions under **Then do**.
+默认情况下，当动作失败时自动化会停止。要在出错后继续执行下一个动作，请在动作的**菜单** {% icon "mdi:dots-vertical" %} 中选择**出错时继续**。该动作随后会显示 {% icon "mdi:alert-circle-check" %}。此选项不会忽略自动化配置中的错误，例如损坏的模板。仅将其用于其失败对自动化其余部分没有影响的动作。此选项不适用于**那么执行**下的条件。
 
-An action whose target is unavailable or doesn't exist doesn't fail. Home Assistant skips that target and logs a warning, so the next action runs even without **Continue on error**. The action does fail if an entity that you selected directly doesn't support it, or if the action should return response data and none of its targets match.
+目标不可用或不存在的动作不会失败。Home Assistant 会跳过该目标并记录警告，因此即使没有**出错时继续**，下一个动作也会运行。但如果您直接选择的实体不支持该动作，或者该动作应返回响应数据而其目标都不匹配，则该动作会失败。
 
-### Deleting a trigger, condition, or action
+### 删除触发器、条件或动作
 
-In the **Menu** {% icon "mdi:dots-vertical" %} of the row, select **Delete**. To bring it back, select **Undo** in the message that appears, or [undo the change](#undoing-and-redoing-changes).
+在所在行的**菜单** {% icon "mdi:dots-vertical" %} 中，选择**删除**。要恢复它，请在出现的消息中选择**撤销**，或[撤销更改](#undoing-and-redoing-changes)。
 
-## List of keyboard shortcuts
+## 键盘快捷键列表
 
-The visual editor supports the following keyboard shortcuts. On a Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. Most of the shortcuts don't work while you type in a text field.
+可视化编辑器支持以下键盘快捷键。在 Mac 上，请使用 <kbd>Cmd</kbd> 代替 <kbd>Ctrl</kbd>。大多数快捷键在文本框中输入时不起作用。
 
-- <kbd>Ctrl</kbd>+<kbd>S</kbd>: Save the automation.
-- <kbd>Ctrl</kbd>+<kbd>Z</kbd>: Undo.
-- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd>: Redo.
-- <kbd>Ctrl</kbd>+<kbd>C</kbd>: Copy the selected trigger, condition, or action.
-- <kbd>Ctrl</kbd>+<kbd>X</kbd>: Cut the selected trigger, condition, or action.
-- <kbd>Ctrl</kbd>+<kbd>V</kbd>: Paste after the selected trigger, condition, or action.
-- <kbd>Ctrl</kbd>+<kbd>Delete</kbd> or <kbd>Ctrl</kbd>+<kbd>Backspace</kbd>: Delete the selected trigger, condition, or action.
-- <kbd>Esc</kbd>: Close the settings sidebar of the selected trigger, condition, or action. This shortcut also works in the script editor.
-- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>: Switch between the visual editor and the YAML editor. This shortcut also works in the script and scene editors, in card and dashboard editors, and in **Settings** > **Tools** > **Actions**. It also works while you type in a text field.
+- <kbd>Ctrl</kbd>+<kbd>S</kbd>：保存自动化。
+- <kbd>Ctrl</kbd>+<kbd>Z</kbd>：撤销。
+- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> 或 <kbd>Ctrl</kbd>+<kbd>Y</kbd>：重做。
+- <kbd>Ctrl</kbd>+<kbd>C</kbd>：复制所选的触发器、条件或动作。
+- <kbd>Ctrl</kbd>+<kbd>X</kbd>：剪切所选的触发器、条件或动作。
+- <kbd>Ctrl</kbd>+<kbd>V</kbd>：粘贴到所选的触发器、条件或动作之后。
+- <kbd>Ctrl</kbd>+<kbd>Delete</kbd> 或 <kbd>Ctrl</kbd>+<kbd>Backspace</kbd>：删除所选的触发器、条件或动作。
+- <kbd>Esc</kbd>：关闭所选触发器、条件或动作的设置侧边栏。此快捷键在脚本编辑器中也可用。
+- <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>：在可视化编辑器和 YAML 编辑器之间切换。此快捷键在脚本和场景编辑器、卡片和仪表盘编辑器以及**Settings** > **Tools** > **Actions** 中也可用。在文本框中输入时也可使用。
 
-To see all shortcuts, open the keyboard shortcuts dialog with <kbd>Shift</kbd>+<kbd>?</kbd>.
+要查看所有快捷键，请使用 <kbd>Shift</kbd>+<kbd>?</kbd> 打开键盘快捷键对话框。
 
-## Checking the targeted entities of an automation
+## 检查自动化的目标实体
 
-After creating an automation and adding a trigger, condition, or action that targets a floor, area, device, or label, you can see how many entities are included, as well as their name, state, and other details.
+创建自动化并添加以楼层、区域、设备或标签为目标的触发器、条件或动作后，您可以查看包含多少实体，以及它们的名称、状态和其他详细信息。
 
-### To check the number of targeted entities of a trigger, condition, or action
+### 检查触发器、条件或动作的目标实体数量
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. Add a trigger, condition, or action with a floor, area, device, or label as a target.
-   - Result: The number of entities appears in parentheses in the trigger, condition, or action row.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 添加一个以楼层、区域、设备或标签为目标的触发器、条件或动作。
+   - 结果：实体数量会显示在触发器、条件或动作行的括号中。
 
-### To see which entities are targeted and check their details
+### 查看目标实体并检查其详细信息
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. Add a trigger, condition, or action with a floor, area, device, or label as a target.
-4. In the trigger, condition, or action row, select the target with the entities you want to check.
-   - Result: The **Target details** dialog opens, where you can see a list with the name and state of the entities, grouped by parent target.
-5. From the entities list, select an entity to check its details.
-   - Result: A dialog opens with more information about the entity.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 添加一个以楼层、区域、设备或标签为目标的触发器、条件或动作。
+4. 在触发器、条件或动作行中，选择包含您要检查的实体的目标。
+   - 结果：**目标详细信息**对话框打开，您可以在其中查看按父目标分组的实体名称和状态列表。
+5. 从实体列表中选择一个实体以查看其详细信息。
+   - 结果：会打开一个对话框，显示有关该实体的更多信息。
 
-If a trigger, condition, or action has a single entity as the target, instead of a floor, area, device, or label, select it from the row to open the {% term "more info dialog" %} of the entity.
+如果触发器、条件或动作的目标是单个实体，而不是楼层、区域、设备或标签，请从该行中选择它以打开该实体的 {% term "more info dialog" %}。
 
-## Adding notes to an automation
+## 为自动化添加备注
 
-You can add notes to a trigger, condition, or action in an automation. Use notes to explain why a step exists, or to include additional context.
+您可以为自动化中的触发器、条件或动作添加备注。使用备注来解释某个步骤存在的原因，或提供额外的上下文。
 
-To add a note to a trigger, condition, or action:
+要为触发器、条件或动作添加备注：
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %}.
-2. Open an existing automation, or select **Create automation** > **Create new automation**.
-3. Add a trigger, condition, or action to your automation.
-4. On the right side of the trigger, condition, or action row, select **Menu** {% icon "mdi:dots-vertical" %} and then select **Add note**.
-5. In the **Add note** dialog, enter the text of your note and select **Submit**.
-   - Result: You can read your note by hovering over or selecting the {% icon "mdi:comment-text-outline" %} button.
+1. 前往 {% my automations title="**Settings** > **Automations & scenes**" %}。
+2. 打开现有自动化，或选择**创建自动化** > **创建新自动化**。
+3. 向自动化中添加触发器、条件或动作。
+4. 在触发器、条件或动作行的右侧，选择**菜单** {% icon "mdi:dots-vertical" %}，然后选择**添加备注**。
+5. 在**添加备注**对话框中，输入备注文本并选择**提交**。
+   - 结果：您可以通过悬停或选择 {% icon "mdi:comment-text-outline" %} 按钮来查看您的备注。
 
-## Editing notes in an automation
+## 编辑自动化中的备注
 
-If you want to change a note on a trigger, condition, or action:
+如果您想更改触发器、条件或动作上的备注：
 
-1. Select the trigger, condition, or action row where your note is.
-   - Result: The options of the trigger, condition, or action open.
-2. In the **Note** section, select **Edit**.
-3. Enter the new text or change the existing one and select **Submit**.
+1. 选择备注所在的触发器、条件或动作行。
+   - 结果：触发器、条件或动作的选项会打开。
+2. 在**备注**部分，选择**编辑**。
+3. 输入新文本或更改现有文本，然后选择**提交**。
 
-## Troubleshooting missing automations
+## 排查自动化缺失问题
 
-If you can't see your automation, refer to [My automation doesn't appear in the UI](/docs/automation/troubleshooting/#my-automation-doesnt-appear-in-the-ui).
+如果您看不到您的自动化，请参阅[我的自动化未出现在 UI 中](/docs/automation/troubleshooting/#my-automation-doesnt-appear-in-the-ui)。

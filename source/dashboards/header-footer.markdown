@@ -1,32 +1,32 @@
 ---
-title: "Card headers and footers"
-description: "Add a header or footer to a dashboard card to show extra information such as a graph, a weather forecast, or a list of buttons."
+title: "卡片页眉和页脚"
+description: "在仪表盘卡片上添加页眉或页脚，以显示额外信息，例如图表、天气预报或按钮列表。"
 related:
   - docs: /integrations/entity/
-    title: Entity
+    title: 实体
   - docs: /integrations/entities/
-    title: Entities
+    title: 实体（多个）
   - docs: /integrations/statistics/
-    title: Statistics
+    title: 统计
   - docs: /integrations/actions/
-    title: Card actions
+    title: 卡片动作
 ---
 
-Some dashboard cards have support for header and footer widgets. These widgets fill up the whole available space in a card.
+一些仪表盘卡片支持页眉和页脚小部件。这些小部件会填满卡片中的整个可用空间。
 
-<p class='img'><img src='/images/dashboards/header-footer/screenshot-picture-buttons.png' alt="Screenshot of an entities card with a picture header.">
-Screenshot of an entities card with a picture header and buttons footer.
+<p class='img'><img src='/images/dashboards/header-footer/screenshot-picture-buttons.png' alt="带有图片页眉的实体卡片截图。">
+带有图片页眉和按钮页脚的实体卡片截图。
 </p>
 
-Header and footer can be used on the following cards:
+页眉和页脚可用于以下卡片：
 
-- [Entity](/dashboards/entity/)
-- [Entities](/dashboards/entities/)
-- [Statistic](/dashboards/statistic/)
+- [实体（Entity）](/dashboards/entity/)
+- [实体（Entities）](/dashboards/entities/)
+- [统计（Statistic）](/dashboards/statistic/)
 
-## Picture header & footer
+## 图片页眉和页脚
 
-Widget to show a picture as a header or a footer. A picture can have touch actions associated with it.
+将图片显示为页眉或页脚的小部件。图片可以关联触摸动作。
 
 ```yaml
 header:
@@ -41,29 +41,29 @@ type:
   type: string
 image:
   required: true
-  description: The URL of an image.
+  description: 图片的 URL。
   type: string
 alt_text:
   required: false
-  description: Alternative text for the image. This is necessary for users of assistive technology. The [W3C images tutorial](https://www.w3.org/WAI/tutorials/images/) provides simple guidance for writing alternative text.
+  description: 图片的替代文本。这对于使用辅助技术的用户是必需的。[W3C 图片教程](https://www.w3.org/WAI/tutorials/images/)提供了编写替代文本的简单指南。
   type: string  
 tap_action:
   required: false
-  description: Action taken on card tap. See [action documentation](/dashboards/actions/#tap-action).
+  description: 点击卡片时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
   type: map
 hold_action:
   required: false
-  description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+  description: 长按时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
   type: map
 double_tap_action:
   required: false
-  description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+  description: 双击时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
   type: map
 {% endconfiguration %}
 
-## Buttons header & footer
+## 按钮页眉和页脚
 
-Widget to show entities as buttons in the header or footer.
+将实体显示为页眉或页脚中按钮的小部件。
 
 ```yaml
 footer:
@@ -79,56 +79,56 @@ footer:
 {% configuration header-footer %}
 entities:
   required: true
-  description: A list of entities to show. Each entry is either an entity ID or a map.
+  description: 要显示的实体列表。每个条目可以是实体 ID 或映射。
   type: list
   keys:
     entity:
       required: true
-      description: The entity ID to render.
+      description: 要渲染的实体 ID。
       type: string
     icon:
       required: false
-      description: Override the entity icon. You can use any icon from [Material Design Icons](https://pictogrammers.com/library/mdi/). Prefix the icon name with `mdi:`, ie `mdi:home`.
+      description: 覆盖实体图标。您可以使用 [Material Design Icons](https://pictogrammers.com/library/mdi/) 中的任何图标。在图标名称前加上 `mdi:` 前缀，例如 `mdi:home`。
       type: string
     image:
       required: false
-      description: Override the entity image.
+      description: 覆盖实体图片。
       type: string
     name:
       required: false
-      description: Label for the button.
+      description: 按钮的标签。
       type: string
     show_icon:
       required: false
-      description: Show entity icon.
+      description: 显示实体图标。
       type: boolean
       default: "true"  
     show_name:
       required: false
-      description: Show entity name.
+      description: 显示实体名称。
       type: boolean
       default: "false"
     tap_action:
       required: false
-      description: Action taken on button tap. See [action documentation](/dashboards/actions/#tap-action).
+      description: 点击按钮时执行的动作。参见[动作文档](/dashboards/actions/#tap-action)。
       type: map
     hold_action:
       required: false
-      description: Action taken on tap-and-hold. See [action documentation](/dashboards/actions/#hold-action).
+      description: 长按时执行的动作。参见[动作文档](/dashboards/actions/#hold-action)。
       type: map
     double_tap_action:
       required: false
-      description: Action taken on double tap. See [action documentation](/dashboards/actions/#double-tap-action).
+      description: 双击时执行的动作。参见[动作文档](/dashboards/actions/#double-tap-action)。
       type: map
     
 {% endconfiguration %}
 
-## Graph header & footer
+## 图表页眉和页脚
 
-Widget to show an entity in the sensor domain as a graph in the header or footer.
+将 sensor 域中的实体显示为页眉或页脚中图表的小部件。
 
-<p class='img'><img src='/images/dashboards/header-footer/graph.png' alt="Screenshot of an entities card with a graph footer.">
-Screenshot of an entities card with a graph footer.
+<p class='img'><img src='/images/dashboards/header-footer/graph.png' alt="带有图表页脚的实体卡片截图。">
+带有图表页脚的实体卡片截图。
 </p>
 
 ```yaml
@@ -142,20 +142,20 @@ footer:
 {% configuration header-footer %}
 entity:
   required: true
-  description: Entity ID of `sensor` domain.
+  description: `sensor` 域的实体 ID。
   type: string
 detail:
   required: false
-  description: "Detail level of the graph: `1` or `2` (`1` = one point/hour, `2` = six points/hour)"
+  description: "图表的详细程度：`1` 或 `2`（`1` = 每小时一个数据点，`2` = 每小时六个数据点）"
   type: integer
   default: 1
 hours_to_show:
   required: false
-  description: Hours to show in graph. Minimum is 1 hour. Big values can result in delayed rendering, especially if the selected entities have a lot of state changes.
+  description: 图表中显示的小时数。最小值为 1 小时。较大的值可能导致渲染延迟，尤其是当所选实体有大量状态变化时。
   type: integer
   default: 24
 {% endconfiguration %}
 
 {% note %}
-The `hours_to_show` option controls the time range of historical data shown in the graph. The amount of history available depends on the Recorder's `purge_keep_days` setting. By default, the Recorder purges data older than 10 days. See the [Recorder integration documentation](/integrations/recorder/#purge_keep_days) for more information.
+`hours_to_show` 选项控制图表中显示的历史数据的时间范围。可用的历史数据量取决于 Recorder 的 `purge_keep_days` 设置。默认情况下，Recorder 会清除超过 10 天的数据。更多信息请参见 [Recorder 集成文档](/integrations/recorder/#purge_keep_days)。
 {% endnote %}

@@ -1,71 +1,71 @@
 ---
-title: "Setting up presence detection"
-description: "Set up presence detection in Home Assistant to trigger automations when people arrive home or leave."
+title: "设置存在检测"
+description: "在 Home Assistant 中设置存在检测，以便在人们到家或离开时触发自动化。"
 ---
 
-Presence detection tells Home Assistant who is at home and where they are. That is one of the most useful pieces of information you can give your smart home, because it lets your automations react to people arriving and leaving:
+存在检测让 Home Assistant 知道谁在家以及他们在哪里。这是你能提供给智能家居的最有用的信息之一，因为它能让你的自动化对人们的到来和离开做出反应：
 
-- Get a notification when your child arrives at school
-- Turn on the AC when you leave work
+- 当你的孩子到达学校时收到通知
+- 当你下班离开时打开空调
 
 <p class='img'>
     <img src="/images/dashboards/map-card.png" alt="Screenshot of the Map dashboard in Home Assistant showing four people, two of them at the home zone, one at a shop zone, and one on their own."/>
-    Map dashboard showing a home zone, a shop zone, and the location of four people.
+    地图仪表盘，显示一个家庭地理位置区域、一个商店地理位置区域以及四个人的位置。
 </p>
 
-## About setting up zone presence detection
+## 关于设置地理位置区域存在检测
 
-There are different ways of setting up zone presence detection. One way is to run an app on your phone to send detailed location information to your Home Assistant instance. Another way to detect presence is by checking which {% term devices %} are connected to the network. You can do that if you have a [supported router](/integrations/category/presence_location/network_presence/). By leveraging what your router already knows, you can detect if people are at home.
+设置地理位置区域存在检测有多种方法。一种方法是在手机上运行一个应用，向你的 Home Assistant 实例发送详细的位置信息。另一种检测存在的方法是检查哪些 {% term devices %} 连接到了网络。如果你有一台[受支持的路由器](/integrations/category/presence_location/network_presence/)，就可以这样做。通过利用路由器已经掌握的信息，你可以检测人们是否在家。
 
-## Adding zone presence detection with a mobile phone
+## 使用手机添加地理位置区域存在检测
 
-### Prerequisites
+### 前提条件
 
-- [Home Assistant installed](/installation/)
-- [Onboarding steps](/getting-started/onboarding/) completed
-- [Remote access enabled](/docs/configuration/remote/)
-  - The easiest way to do this is by enabling
+- [已安装 Home Assistant](/installation/)
+- [已完成入门引导步骤](/getting-started/onboarding/)
+- [已启用远程访问](/docs/configuration/remote/)
+  - 最简单的方法是启用
     - [Home Assistant Link](https://nabucasa.com/config/)
-- Mobile phone:
-  - Android (Android 6 or later) or iPhone (iOS 16.4 or later)
-  - Phone plan with Internet access
-  - Access to your local network where Home Assistant is running
-- [Home Assistant Companion app installed](https://companion.home-assistant.io/docs/getting_started/) on your phone.
-  - During the setup procedure, make sure to grant **Location access**.
-    - Location access creates a `device_tracker` entity for that device. This entity can be used in automations and conditions.
+- 手机：
+  - Android（Android 6 或更高版本）或 iPhone（iOS 16.4 或更高版本）
+  - 带有互联网访问功能的手机套餐
+  - 能够访问运行 Home Assistant 的本地网络
+- 在手机上[安装了 Home Assistant Companion 应用](https://companion.home-assistant.io/docs/getting_started/)。
+  - 在设置过程中，请确保授予**位置访问权限**。
+    - 位置访问权限会为该设备创建一个 `device_tracker` 实体（entity）。此实体可用于自动化和条件中。
 
-### To add zone presence detection with a mobile phone
+### 使用手机添加地理位置区域存在检测
 
-1. Open the Home Assistant Companion app on your phone and log in to your Home Assistant instance.
-2. When the app asks for location permission, select **Share my location**.
-   - Then, allow location access all the time, so that Home Assistant also gets your location when the app isn't open:
-     - On iPhone, select **Allow While Using the App** first, and then **Allow always** when your phone asks again.
-     - On Android 6 to 9, select **Allow**. This also allows location access when the app isn't open.
-     - On Android 10, select **Allow all the time**.
-     - On Android 11 and later, the first prompt doesn't offer **Allow all the time**. Allow access while using the app. Then, in the app's location permission in your phone's settings, select **Allow all the time**.
-3. Go to {% my integrations title="**Settings** > **Devices & services**" %} and look for the new integration that was added: **Mobile App**.
-   - Select the **Mobile App** integration, and then select your phone.
-   - Result: The device page opens. You see your phone name and its entities.
-4. To view the location of your phone on the map, open the **Map** dashboard.
-   - You now see a marker on that map with your picture or your initials.
-   - It floats above the current location of your phone. Under **People**, you are listed as **Me**.
-   - To view the details, select that marker, then select **More info**.
-     - Open the **Attributes** list to see the phone's **Latitude**, **Longitude**, and the **Source** of information.
-     - The source is the `device_tracker` entity for that device, for example `device_tracker.pixel_7_pro`.
-5. To view the entity details and the history, go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and in the search field, enter `devi` and select your `device_tracker` entity from the list.
-6. Check your [Zones](/integrations/zone/) to prepare them for automations.
-   - Your home zone was set up during onboarding, but you can edit it.
-   - You can add other zones if you want to automate on them.
-     - For example, if you want the heating to start when you leave your office, you can add a zone called **Office**.
-     - In this case, leaving the office zone would be an automation {% term trigger %}.
-     - You could also use the location information as an automation {% term condition %}, for example, when you have an automation to turn on the light at sunset, but only when you are home.
+1. 在手机上打开 Home Assistant Companion 应用并登录你的 Home Assistant 实例。
+2. 当应用请求位置权限时，选择**分享我的位置**。
+   - 然后，允许始终访问位置，这样即使应用未打开，Home Assistant 也能获取你的位置：
+     - 在 iPhone 上，先选择**使用应用期间允许**，然后当手机再次询问时选择**始终允许**。
+     - 在 Android 6 到 9 上，选择**允许**。这也会在应用未打开时允许位置访问。
+     - 在 Android 10 上，选择**始终允许**。
+     - 在 Android 11 及更高版本上，第一次提示不会提供**始终允许**选项。请允许在使用应用期间访问。然后，在手机设置中该应用的位置权限里，选择**始终允许**。
+3. 前往 {% my integrations title="**Settings** > **Devices & services**" %}，查找新添加的集成（integration）：**Mobile App**。
+   - 选择 **Mobile App** 集成，然后选择你的手机。
+   - 结果：设备页面打开。你会看到你的手机名称及其实体。
+4. 要在地图上查看手机的位置，请打开**地图**仪表盘。
+   - 你现在会在地图上看到一个带有你的照片或姓名首字母的标记。
+   - 它悬浮在手机的当前位置上方。在**人员**下，你被列为**我**。
+   - 要查看详细信息，请选择该标记，然后选择**更多信息**。
+     - 打开**属性**列表，查看手机的**纬度**、**经度**以及信息的**来源**。
+     - 来源是该设备的 `device_tracker` 实体，例如 `device_tracker.pixel_7_pro`。
+5. 要查看实体详情和历史记录，请前往 {% my entities title="**Settings** > **Devices & services** > **Entities**" %}，在搜索框中输入 `devi`，然后从列表中选择你的 `device_tracker` 实体。
+6. 检查你的[地理位置区域](/integrations/zone/)，为自动化做好准备。
+   - 你的家庭地理位置区域在入门引导时已设置，但你可以编辑它。
+   - 如果你想基于其他地理位置区域进行自动化，可以添加其他区域。
+     - 例如，如果你想在离开办公室时启动供暖，可以添加一个名为 **Office** 的地理位置区域。
+     - 在这种情况下，离开办公室区域将是一个自动化 {% term trigger %}。
+     - 你也可以将位置信息用作自动化 {% term condition %}，例如，当你有一个在日落时开灯的自动化，但仅在你在家时才执行。
 
-## Adding presence detection for other persons in your home
+## 为家中的其他人员添加存在检测
 
-1. For each person you want to have presence detection, add a device tracker (for example, their phone).
-   - You can also use a smartwatch for presence detection. To do this, install the [Home Assistant Companion app](https://companion.home-assistant.io/docs/getting_started/) on the device. Make sure to allow location tracking.
-   - To use it for zone presence detection outside your home, the smartwatch requires a mobile plan.
-2. Go to {% my people title="**Settings** > **People**" %} and select the person.
-3. Scroll down and under **Select the devices that belong to this person**, select the device.
+1. 对于每个需要存在检测的人员，添加一个设备追踪器（例如，他们的手机）。
+   - 你也可以使用智能手表进行存在检测。为此，请在该设备上安装 [Home Assistant Companion 应用](https://companion.home-assistant.io/docs/getting_started/)。请确保允许位置追踪。
+   - 要将其用于家庭以外的地理位置区域存在检测，智能手表需要移动数据套餐。
+2. 前往 {% my people title="**Settings** > **People**" %} 并选择该人员。
+3. 向下滚动，在**选择属于此人员的设备**下，选择该设备。
 
 {% include getting-started/next_step.html step="Join the Community" link="/getting-started/join-the-community/" %}

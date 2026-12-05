@@ -1,40 +1,40 @@
 ---
-title: "Troubleshooting the ESP32-S3-BOX-3"
+title: "ESP32-S3-BOX-3 故障排除"
 related:
   - docs: /voice_control/s3_box_voice_assistant/
-    title: Creating a ESP32-S3-BOX-3 voice assistant
+    title: 创建 ESP32-S3-BOX-3 语音助手
   - url: https://esphome.io/projects/
-    title: ESPHome projects website
+    title: ESPHome 项目网站
 ---
 
-This section provides troubleshooting steps for the ESP32-S3-BOX-3 by Espressif.
+本节提供 Espressif ESP32-S3-BOX-3 的故障排除步骤。
 
-## Error: Unable to connect to Wi-Fi
+## 错误：无法连接到 Wi-Fi
 
-### Symptom
+### 症状
 
-The ESP32-S3-BOX-3 shows a message that it is unable to connect to Wi-Fi.
+ESP32-S3-BOX-3 显示无法连接到 Wi-Fi 的消息。
 
-### Resolution
+### 解决方法
 
-1. First, check if your network is ready in general.
-   1. Make sure your router is on and within reach.
-   2. Make sure you have chosen a Wi-Fi network that supports 2.4 GHz. The ESP32-S3-BOX-3 won't show up on a 5 GHz network.
+1. 首先，检查您的网络是否总体正常。
+   1. 确保您的路由器已开启且在可达范围内。
+   2. 确保您选择的 Wi-Fi 网络支持 2.4 GHz。ESP32-S3-BOX-3 不会出现在 5 GHz 网络上。
 
-2. The next step is to make sure you entered the correct Wi-Fi password. Follow the steps either under **Option 1** or **Option 2**, depending on whether or not you have the ESPHome app installed.
-   - **Option 1**: You do not have the ESPHome app installed or you have the app but did **not** adopt the ESP32-S3-BOX-3. If the device is shown in green, it is not adopted. 
+2. 下一步是确保您输入了正确的 Wi-Fi 密码。根据您是否安装了 ESPHome 应用，按照**选项 1**或**选项 2**中的步骤操作。
+   - **选项 1**：您没有安装 ESPHome 应用，或者您有该应用但**没有**采用（adopt）ESP32-S3-BOX-3。如果设备显示为绿色，则表示未被采用。
       ![ESP32-S3-BOX-3 not adopted](/images/assist/esp32-not-adopted.png)
-     1. Make sure the USB cable is plugged into the ESP32-S3-BOX-3.
-     2. Go to the [ESPHome projects website](https://esphome.io/projects/index.html), select the **Connect** button, then **Change Wi-Fi**.
-   - **Option 2**: You already have the ESPHome app installed and adopted the ESP32-S3-BOX-3 on your ESPHome dashboard.
-     1. Make sure the USB cable is plugged into the ESP32-S3-BOX-3.
-     2. In Home Assistant, go to [**Settings** > **Apps** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome), and **Open Web UI**.
-     3. On the **ESP32-S3-BOX-3** app, select edit.
+     1. 确保 USB 线已插入 ESP32-S3-BOX-3。
+     2. 前往 [ESPHome 项目网站](https://esphome.io/projects/index.html)，选择**连接**按钮，然后选择**更改 Wi-Fi**。
+   - **选项 2**：您已经安装了 ESPHome 应用，并在 ESPHome 仪表盘上采用了 ESP32-S3-BOX-3。
+     1. 确保 USB 线已插入 ESP32-S3-BOX-3。
+     2. 在 Home Assistant 中，前往 [**设置** > **应用** > **ESPHome**](https://my.home-assistant.io/redirect/supervisor_addon/?addon=5c53de3b_esphome)，然后选择**打开 Web UI**。
+     3. 在 **ESP32-S3-BOX-3** 应用上，选择编辑。
        ![ESP32-S3-BOX-3 open config file](/images/assist/esps32-s3-edit-config.png)
-        - Result: An editor opens, showing the configuration file.
+        - 结果：将打开一个编辑器，显示配置文件。
        ![ESP32-S3-BOX-3 edit config file](/images/assist/esp32-edit-wifi-credentials.png)
-     4. In the **wifi** section, check if it refers to the `secrets` file (contains `!secret`).
-        If it does not contain a **wifi** section, enter the section below:
+     4. 在 **wifi** 部分，检查它是否引用了 `secrets` 文件（包含 `!secret`）。
+        如果不包含 **wifi** 部分，请输入以下部分：
 
         ```yaml
         wifi:
@@ -42,43 +42,43 @@ The ESP32-S3-BOX-3 shows a message that it is unable to connect to Wi-Fi.
           password: !secret wifi_password
         ```
 
-     5. Close the editor and in the overview, select **Secrets**.
+     5. 关闭编辑器，然后在概览中选择**密钥（Secrets）**。
         ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-open-secrets.png)
-     6. Enter your Wi-Fi credentials.
+     6. 输入您的 Wi-Fi 凭据。
         ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-edit-secrets.png)
 
-## The Wi-Fi dialog never shows after the installation
+## 安装后 Wi-Fi 对话框从未显示
 
-### Symptom
+### 症状
 
-The installation wizard never shows the dialog to connect to the Wi-Fi, but directly returns to the screen with **Install Voice Assistant**.
+安装向导从未显示连接 Wi-Fi 的对话框，而是直接返回到**安装语音助手**的界面。
 
-### Resolution
+### 解决方法
 
-1. Disconnect the USB cable connecting the ESP32-S3-BOX-3 and connect it again.
-2. If this didn't help, check if you are using a USB cable that is power only and does not transfer data.
+1. 断开连接 ESP32-S3-BOX-3 的 USB 线，然后重新连接。
+2. 如果这没有帮助，请检查您使用的 USB 线是否仅支持供电而不传输数据。
 
-## Error: No Home Assistant
+## 错误：没有 Home Assistant
 
-### Symptom
+### 症状
 
-The ESP32-S3-BOX-3 shows a message that there is no Home Assistant.
+ESP32-S3-BOX-3 显示没有 Home Assistant 的消息。
 
-### Description
+### 说明
 
-This message indicates that the device could connect to the Wi-Fi, but is unable to communicate with Home Assistant.
+此消息表示设备可以连接到 Wi-Fi，但无法与 Home Assistant 通信。
 
-### Resolution
+### 解决方法
 
-1. If you see this message during a restart or while an update is running, wait until the restart or update is finished.
-   - In this case, there is nothing you need to do. It is expected that the device temporarily stops communicating.
-2. Make sure your device is on the same network as Home Assistant.
-   - If you have a complex network setup with VLAN, make sure it is in the same VLAN.
-3. Go to {% my integrations title="**Settings** > **Devices & services**" %}.
-   - If the device is shown as **Discovered**, select **Add**.
+1. 如果您在重启期间或更新运行时看到此消息，请等待重启或更新完成。
+   - 在这种情况下，您无需执行任何操作。设备暂时停止通信是正常现象。
+2. 确保您的设备与 Home Assistant 在同一网络上。
+   - 如果您有带 VLAN 的复杂网络设置，请确保它在同一 VLAN 中。
+3. 前往 {% my integrations title="**Settings** > **Devices & services**" %}。
+   - 如果设备显示为**已发现**，请选择**添加**。
      ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-discovered.png)
-   - If it was not discovered, select [**Add integration** > **ESPHome**](https://my.home-assistant.io/redirect/config_flow_start/?domain=esphome).
-4. If you see the screen below, but the ESP32-S3-BOX-3 is not listed, select **Setup another instance of ESPHome**.
+   - 如果未被发现，请选择[**添加集成** > **ESPHome**](https://my.home-assistant.io/redirect/config_flow_start/?domain=esphome)。
+4. 如果您看到下面的界面，但列表中没有 ESP32-S3-BOX-3，请选择**设置另一个 ESPHome 实例**。
 
    ![ESP32-S3-BOX-3 open config file](/images/assist/esp32-s3-box-not-discovered.png)
-   - Go to your router, find the IP address or hostname of your device, and enter it.
+   - 前往您的路由器，找到您设备的 IP 地址或主机名，然后输入它。

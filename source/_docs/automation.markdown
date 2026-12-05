@@ -1,49 +1,49 @@
 ---
-title: "Automating Home Assistant"
-description: "Make your home react on its own with automations. Create them in the automation editor, no coding required, and learn how they work, how to test them, and how to fix them."
+title: "自动化 Home Assistant"
+description: "让您的家通过自动化自动做出反应。在自动化编辑器中创建自动化，无需编写代码，并了解自动化的工作原理、如何测试以及如何修复。"
 ---
 
-An {% term automation %} makes your home react on its own when something happens, for example, turning on the lights at sunset or pausing the music when you receive a call. You create automations in the automation editor, by choosing from your {% term devices %} and {% term entities %}. No coding is required.
+{% term automation %}（自动化）可以让您的家在发生某些事情时自动做出反应，例如在日落时开灯，或在您接到电话时暂停音乐。您可以在自动化编辑器中，通过选择您的{% term devices %}（设备）和{% term entities %}（实体）来创建自动化。无需编写代码。
 
-## Getting started
+## 入门
 
-- To create your first automation step by step, follow the tutorial [Create your first automation](/getting-started/automation/).
-- To learn what an automation is made of, refer to [Understanding automations](/docs/automation/basics/).
-- To use an automation that someone else has already made, refer to [Using automation blueprints](/docs/automation/using_blueprints/).
+- 要逐步创建您的第一个自动化，请按照教程[创建您的第一个自动化](/getting-started/automation/)操作。
+- 要了解自动化的组成部分，请参阅[理解自动化](/docs/automation/basics/)。
+- 要使用他人已经制作好的自动化，请参阅[使用自动化蓝图](/docs/automation/using_blueprints/)。
 
-## Learning more
+## 了解更多
 
-- [How automations react to changes](/docs/automation/how-automations-react-to-changes/): why an automation starts when something happens, not while something is true.
-- [Which tool to use](/docs/automation/which-tool-to-use/): when to use an automation, a script, a scene, a blueprint, or a helper.
+- [自动化如何对变化做出反应](/docs/automation/how-automations-react-to-changes/)：为什么自动化是在某事发生时启动，而不是在某事为真时启动。
+- [使用哪种工具](/docs/automation/which-tool-to-use/)：何时使用自动化、脚本、场景、蓝图或辅助元素。
 
-## What you can use in an automation
+## 自动化中可以使用的内容
 
-To look up what you can use in an automation, use the following references:
+要查询自动化中可以使用的内容，请使用以下参考：
 
-- [All triggers](/triggers/): every trigger, grouped by integration.
-- [All conditions](/conditions/): every condition, grouped by integration.
-- [All actions](/actions/): every action, grouped by integration.
-- [All building blocks](/building-blocks/): the steps that control the flow of actions, such as waiting, choosing, and repeating.
-- [Targets](/docs/automation/targets/): which entities a trigger, condition, or action covers when you select an area, floor, label, or device.
-- [Trigger data in templates](/docs/automation/trigger-data/): the data that each trigger passes to your templates.
+- [所有触发器](/triggers/)：每个触发器，按集成分组。
+- [所有条件](/conditions/)：每个条件，按集成分组。
+- [所有动作](/actions/)：每个动作，按集成分组。
+- [所有构建块](/building-blocks/)：控制动作流程的步骤，例如等待、选择和重复。
+- [目标](/docs/automation/targets/)：当您选择区域、楼层、标签或设备时，触发器、条件或动作所涵盖的实体。
+- [模板中的触发器数据](/docs/automation/trigger-data/)：每个触发器传递给模板的数据。
 
-## Setting up an automation
+## 设置自动化
 
-To create and adjust your automations, refer to the following pages:
+要创建和调整您的自动化，请参阅以下页面：
 
-- [Automation editors](/docs/automation/editor/): how to create and edit automations.
-- [Automation modes](/docs/automation/modes/): what happens when an automation starts while it's still running.
-- [Automations in YAML](/docs/automation/yaml/): the full YAML structure, and the options that are only available in YAML.
+- [自动化编辑器](/docs/automation/editor/)：如何创建和编辑自动化。
+- [自动化模式](/docs/automation/modes/)：当自动化仍在运行时再次启动会发生什么。
+- [YAML 中的自动化](/docs/automation/yaml/)：完整的 YAML 结构，以及仅在 YAML 中可用的选项。
 
-## Scripts, scenes, and blueprints
+## 脚本、场景和蓝图
 
-Automations often work together with scripts, scenes, and blueprints:
+自动化通常与脚本、场景和蓝图配合使用：
 
-- [Scripts](/docs/script/): a saved list of steps that runs when you start it, for example, from an automation or a dashboard.
-- [Scenes](/docs/scene/): set a group of devices to saved states in one step.
-- [Blueprints](/docs/blueprint/): ready-made automations and scripts that you install and adjust for your own home.
+- [脚本](/docs/script/)：保存的步骤列表，在您启动时运行，例如从自动化或仪表盘启动。
+- [场景](/docs/scene/)：一步将一组设备设置为保存的状态。
+- [蓝图](/docs/blueprint/)：现成的自动化和脚本，您可以安装并根据自己的家庭进行调整。
 
-## When something doesn't work
+## 出现问题时
 
-- [Testing automations](/docs/automation/testing/): run an automation or a single step, and read its trace.
-- [Troubleshooting automations](/docs/automation/troubleshooting/): find the cause of common problems by symptom.
+- [测试自动化](/docs/automation/testing/)：运行自动化或单个步骤，并查看其追踪信息。
+- [自动化故障排除](/docs/automation/troubleshooting/)：按症状查找常见问题的原因。

@@ -1,24 +1,24 @@
 ---
-title: "Custom templates and macros"
-description: "Share templates across your configuration with a custom_templates folder and macros."
+title: "自定义模板与宏"
+description: "通过 custom_templates 文件夹和宏，在整个配置中共享模板。"
 related:
   - docs: /template-functions/as_function/
-    title: "`as_function` filter"
+    title: "`as_function` 过滤器"
   - docs: /docs/templating/loops-and-conditions/
-    title: Loops and conditions
+    title: 循环与条件
   - url: https://jinja.palletsprojects.com/en/stable/templates/#macros
-    title: Jinja2 macros documentation
+    title: Jinja2 宏文档
   - url: https://jinja.palletsprojects.com/en/stable/templates/#import-context-behavior
-    title: Jinja2 import context behavior
+    title: Jinja2 导入上下文行为
 ---
 
-When you find yourself writing the same template in two or three places, it is time to save it once and reuse it. Home Assistant has a feature for that: the `custom_templates` folder. Drop a template file in there, and every automation, script, and template entity in your configuration can call it.
+当你发现自己在两三个地方编写相同的模板时，就该把它保存一次并重复使用了。Home Assistant 为此提供了一个功能：`custom_templates` 文件夹。把模板文件放进去，配置中的每个自动化、脚本和模板实体都可以调用它。
 
-This page is optional. If you are starting out with templates, you can skip it. Come back when you notice yourself copy-pasting the same logic around.
+本页内容是可选的。如果你刚开始学习模板，可以跳过它。当你发现自己到处复制粘贴相同的逻辑时，再回来看。
 
-## Setting up the folder
+## 设置文件夹
 
-Create a folder called `custom_templates` inside your Home Assistant configuration directory (the one that holds `configuration.yaml`). Inside it, create files with the `.jinja` extension. To import a file, use its full file name, including `.jinja`, such as `formatter.jinja`.
+在 Home Assistant 配置目录（即存放 `configuration.yaml` 的目录）中创建一个名为 `custom_templates` 的文件夹。在其中创建扩展名为 `.jinja` 的文件。要导入文件，请使用完整的文件名（包括 `.jinja`），例如 `formatter.jinja`。
 
 ```text
 config/
@@ -30,24 +30,24 @@ config/
         └── entities.jinja
 ```
 
-You can also organize your files in subfolders. To import a file from a subfolder, include the subfolder in the name, such as `formatting/entities.jinja`.
+你也可以用子文件夹来组织文件。要从子文件夹导入文件，请在名称中包含子文件夹，例如 `formatting/entities.jinja`。
 
-Home Assistant loads all `.jinja` files in this folder and its subfolders when it starts, and when you [reload custom templates](#reloading-without-a-restart). A file can be up to 5 MiB. Home Assistant skips larger files, so importing them fails.
+Home Assistant 会在启动时，以及当你[重新加载自定义模板](#reloading-without-a-restart)时，加载此文件夹及其子文件夹中的所有 `.jinja` 文件。单个文件最大为 5 MiB。Home Assistant 会跳过更大的文件，因此导入它们会失败。
 
-### Reloading without a restart
+### 无需重启即可重新加载
 
-When you edit a file in `custom_templates`, Home Assistant does not pick up the change automatically. You need to tell it to reload in one of two ways:
+当你编辑 `custom_templates` 中的文件时，Home Assistant 不会自动获取更改。你需要通过以下两种方式之一告诉它重新加载：
 
-- Call the {% my tools_perform_action service="homeassistant.reload_custom_templates" %} action.
-- Go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} and run the `homeassistant.reload_custom_templates` action.
+- 调用 {% my tools_perform_action service="homeassistant.reload_custom_templates" %} 动作。
+- 前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} 并运行 `homeassistant.reload_custom_templates` 动作。
 
-Home Assistant does not need a restart for custom template changes.
+自定义模板的更改无需重启 Home Assistant。
 
-## Sharing a macro
+## 共享宏
 
-A macro is a reusable piece of template that takes arguments and produces a result. Macros are perfect for recipes you apply over and over, like formatting an entity in a consistent way.
+宏（macro）是一段可复用的模板，它接受参数并产生结果。宏非常适合那些反复使用的固定套路，比如以一致的方式格式化实体。
 
-Define the macro in a file under `custom_templates`. For example, `config/custom_templates/formatter.jinja`:
+在 `custom_templates` 下的文件中定义宏。例如，`config/custom_templates/formatter.jinja`：
 
 ```jinja
 {% macro format_entity(entity_id) %}
@@ -55,7 +55,7 @@ Define the macro in a file under `custom_templates`. For example, `config/custom
 {% endmacro %}
 ```
 
-Then, in any template elsewhere in your configuration, import the macro and use it:
+然后，在配置中其他任何模板里，导入该宏并使用它：
 
 {% example %}
 template: |
@@ -67,24 +67,24 @@ output: |
   Indoor temperature: 21.0
 {% endexample %}
 
-If you change the format (say, you want to put the state first), you only update `formatter.jinja`, and every automation that imports it picks up the new format on the next reload.
+如果你更改了格式（比如想把状态放在前面），只需更新 `formatter.jinja`，每个导入它的自动化都会在下一次重新加载时采用新格式。
 
-## Importing vs including
+## 导入与包含
 
-Home Assistant supports both of the usual ways to pull in a template file:
+Home Assistant 支持两种常用的引入模板文件的方式：
 
-- **`{% from 'file.jinja' import thing %}`** loads a specific macro from a file. Use this when you want to call a macro by name.
-- **`{% include 'file.jinja' %}`** runs the entire file as if its contents were at the current spot. Use this for drop-in content.
+- **`{% from 'file.jinja' import thing %}`** 从文件中加载特定的宏。当你想按名称调用宏时使用这种方式。
+- **`{% include 'file.jinja' %}`** 运行整个文件，就像其内容位于当前位置一样。用于直接插入的内容。
 
-For most reuse cases, `import` is cleaner because it keeps the macro names explicit.
+对于大多数复用场景，`import` 更清晰，因为它使宏的名称保持明确。
 
-An imported macro doesn't see the variables of the template that imports it, such as `trigger`, `this`, or variables you set with `{% set %}`. Functions such as `states` still work. To use a variable in the macro, pass it as an argument, or add `with context` to the import, such as `{% from 'formatter.jinja' import format_entity with context %}`. An included file sees these variables without `with context`.
+被导入的宏看不到导入它的模板中的变量，例如 `trigger`、`this`，或你用 `{% set %}` 设置的变量。像 `states` 这样的函数仍然可用。要在宏中使用变量，请将其作为参数传入，或在导入时添加 `with context`，例如 `{% from 'formatter.jinja' import format_entity with context %}`。被包含（include）的文件无需 `with context` 即可看到这些变量。
 
-## Macros that return values
+## 返回值的宏
 
-A regular macro produces text as its result. When you call it, you get back whatever the macro writes. That is fine for formatting strings, but sometimes you want a macro that hands back a number, a list, or a yes-or-no answer.
+普通宏以文本作为结果。调用它时，你得到的是宏所写出的内容。这对格式化字符串来说没问题，但有时你想要一个能返回数字、列表或“是/否”答案的宏。
 
-The trick is to define a macro that takes a special argument called `returns`, then call it through the [`as_function`](/template-functions/as_function/) filter. That makes the macro behave like a normal function call.
+技巧是定义一个接受名为 `returns` 的特殊参数的宏，然后通过 [`as_function`](/template-functions/as_function/) 过滤器调用它。这使宏的行为像普通的函数调用一样。
 
 {% example %}
 template: |
@@ -99,22 +99,22 @@ template: |
 output: "It's a switch!"
 {% endexample %}
 
-Read that out loud: "define a macro that answers whether an entity ID starts with `switch.`, then turn it into a function, then use that function inside an `if`". This pattern lets you build up your own library of small utility functions that return actual values.
+大声读出来就是：“定义一个宏，判断实体 ID 是否以 `switch.` 开头，然后把它变成函数，再在 `if` 中使用该函数”。这种模式让你能够构建自己的小型实用函数库，它们会返回真正的值。
 
-## When to use custom templates
+## 何时使用自定义模板
 
-Reach for the `custom_templates` folder when:
+在以下情况下可以使用 `custom_templates` 文件夹：
 
-- You have a formatting snippet you repeat across notifications, dashboards, or template entities.
-- You have a calculation (like a complicated condition check) that shows up in many automations.
-- You want your own library of helper macros that do specific things.
+- 你有一段格式化代码片段，在通知、仪表盘或模板实体中反复使用。
+- 你有一个计算（比如复杂的条件检查）出现在许多自动化中。
+- 你想要一个自己的辅助宏库，用于完成特定任务。
 
-For one-off templates, this is overkill. Write the template inline where you need it.
+对于一次性的模板，这样做就大材小用了。直接在需要的地方内联编写模板即可。
 
-## Next steps
+## 后续步骤
 
-- Review the [template functions reference](/template-functions/) for existing filters and functions that might already do what you need.
-- See [`as_function`](/template-functions/as_function/) for details on macros that return values.
-- For the conceptual basics of templates, see [Template syntax](/docs/templating/syntax/) and [Loops and conditions](/docs/templating/loops-and-conditions/).
+- 查看[模板函数参考](/template-functions/)，了解现有的过滤器和函数，也许已经有能满足你需求的功能。
+- 有关返回值的宏的详细信息，请参阅 [`as_function`](/template-functions/as_function/)。
+- 有关模板的概念基础，请参阅[模板语法](/docs/templating/syntax/)和[循环与条件](/docs/templating/loops-and-conditions/)。
 
 {% include template_functions/stuck.md %}

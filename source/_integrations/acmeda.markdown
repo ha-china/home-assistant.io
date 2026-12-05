@@ -1,26 +1,26 @@
 ---
-description: Instructions on setting up Rollease Acmeda Automate within Home Assistant.
+description: 在 Home Assistant 中设置 Rollease Acmeda Automate 的说明。
 ha_release: 0.111
 ha_domain: acmeda
 ---
 
-The **Rollease Acmeda Automate** {% term integration %} allows you to control and monitor covers via your Rollease Acmeda Automate hub. The integrations communicates directly with hubs on the local network, rather than connecting via the cloud or via RS-485. Devices are represented as a cover for monitoring and control as well as a sensor for monitoring battery condition.
+**Rollease Acmeda Automate** {% term integration %} 允许您通过 Rollease Acmeda Automate 集线器控制和监控窗帘。该集成直接与本地网络中的集线器通信，而不是通过云端或 RS-485 连接。设备以窗帘（cover）的形式进行监控和控制，并以传感器的形式监控电池状况。
 
-## Supported devices
+## 支持的设备
 
 - Automate Pulse Hub v1
 
 {% include integrations/config_flow.md %}
 
-## Multiple hubs
+## 多个集线器
 
-Multiple hubs work transparently with discovery, so you don't have to do anything special to set them up.
+多个集线器可以通过发现功能透明地协同工作，因此您无需进行任何特殊设置。
 
-## Caveats
+## 注意事项
 
-If the IP address for the hub changes, you will need to re-register it with Home Assistant again. To avoid this, you may set up a DHCP reservation on your router for your hub so that it always has the same IP address.
+如果集线器的 IP 地址发生变化，您需要重新将其注册到 Home Assistant。为避免这种情况，您可以在路由器上为集线器设置 DHCP 保留，使其始终拥有相同的 IP 地址。
 
-The integration has the following limitations:
+该集成具有以下限制：
 
-- Covers with position as well as tilt are not supported.
-- The integration doesn't use rooms and scenes configured in the hub, use the equivalent functionality in Home Assistant instead.
+- 不支持同时具有位置和倾斜功能的窗帘。
+- 该集成不使用集线器中配置的房间和场景，请改用 Home Assistant 中的等效功能。

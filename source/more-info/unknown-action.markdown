@@ -1,18 +1,18 @@
 ---
-title: "No page for this action"
-description: "There is no documentation page for the action you requested."
+title: "此操作没有对应页面"
+description: "您请求的操作没有对应的文档页面。"
 sidebar: false
 ---
 
-There is no documentation page for the action you were looking for. This can have a few reasons:
+您要查找的操作没有对应的文档页面。这可能有以下几个原因：
 
-- The action comes from a custom integration. Custom integrations and tools that add their own actions document those actions themselves. Check the documentation of the custom integration you installed.
-- The action is named after something you created. Some actions are named after your own scripts or commands, like `script.good_morning` or `shell_command.clean_up`. These don't have their own page. See the documentation of the integration instead, like [scripts](/integrations/script/), [shell commands](/integrations/shell_command/), or [RESTful commands](/integrations/rest_command/).
-- The action was removed or deprecated. Actions that are no longer supported are removed from the documentation. If an automation or script still uses it, Home Assistant usually tells you what to use instead under {% my repairs title="**Settings** > **System** > **Repairs**" %}.
+- 该操作来自自定义集成。自定义集成以及添加自己操作的工具会自行记录这些操作。请查看您安装的自定义集成的文档。
+- 该操作以您创建的内容命名。有些操作以您自己的脚本或命令命名，例如 `script.good_morning` 或 `shell_command.clean_up`。这些操作没有自己的页面。请参阅相应集成的文档，例如[脚本](/integrations/script/)、[shell 命令](/integrations/shell_command/)或 [RESTful 命令](/integrations/rest_command/)。
+- 该操作已被移除或弃用。不再受支持的操作会从文档中移除。如果某个自动化或脚本仍在使用它，Home Assistant 通常会在 {% my repairs title="**Settings** > **System** > **Repairs**" %} 下告诉您应该改用什么。
 
-To find an action on your own system, go to {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} and search for it. Every available action is listed there, along with any description and options it provides.
+要在您自己的系统上查找某个操作，请前往 {% my tools_actions title="**Settings** > **Tools** > **Actions**" %} 并进行搜索。所有可用的操作都会列在那里，并附有其描述和提供的选项。
 
-You can also browse all [documented actions](/actions/), or search the documentation using the search at the top of this page.
+您也可以浏览所有[已记录的操作](/actions/)，或使用本页面顶部的搜索功能搜索文档。
 
 <script type="text/javascript">
 document.addEventListener("DOMContentLoaded", function () {

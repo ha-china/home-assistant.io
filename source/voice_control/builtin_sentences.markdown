@@ -1,34 +1,34 @@
 ---
-title: Talking to Assist - Sentences starter pack
+title: 与 Assist 对话 - 句子入门包
 related:
   - docs: /voice_control/aliases/
-    title: Create aliases
+    title: 创建别名
   - docs: /voice_control/custom_sentences/
-    title: Create your own sentences
+    title: 创建你自己的句子
   - docs: /voice_control/troubleshooting/
-    title: Sentence troubleshooting
+    title: 句子故障排除
   - url: https://github.com/home-assistant/intents/tree/main/sentences
-    title: Built-in sentence definitions
+    title: 内置句子定义
   - url: https://github.com/home-assistant/intents/tree/main/responses
-    title: Built-in response definitions
+    title: 内置回复定义
   - url: https://contributors.home-assistant.io/translate/voice/template-syntax/
-    title: Template sentence syntax documentation
+    title: 模板句子语法文档
   - url: https://github.com/home-assistant/intents/tree/main/sentences
-    title: Sentence test cases
+    title: 句子测试用例
   - docs: /voice_control/best_practices/
-    title: Best practices with Assist
+    title: Assist 的最佳实践
 ---
 
-Home Assistant comes with [built-in sentences](https://github.com/home-assistant/intents/tree/main/sentences) contributed by the community for [dozens of languages](https://contributors.home-assistant.io/translate/voice/languages/).
+Home Assistant 自带由社区贡献、支持[数十种语言](https://contributors.home-assistant.io/translate/voice/languages/)的[内置句子](https://github.com/home-assistant/intents/tree/main/sentences)。
 
-## Prerequisites
+## 前提条件
 
-- The entities you want to control with Assist must be [exposed to Assist](/voice_control/voice_remote_expose_devices/).
-- When using the names of entities or areas, make sure to use them exactly as they are defined in Home Assistant, or, [create an alias](/voice_control/aliases/).
+- 你想用 Assist 控制的实体必须已[暴露给 Assist](/voice_control/voice_remote_expose_devices/)。
+- 使用实体或区域（area）的名称时，请确保与它们在 Home Assistant 中定义的名称完全一致，或者[创建一个别名](/voice_control/aliases/)。
 
-## Device control
+## 设备控制
 
-### Turning entities on and off
+### 打开和关闭实体
 
 - *turn on the living room light*
 - *turn off ceiling fan*
@@ -36,45 +36,45 @@ Home Assistant comes with [built-in sentences](https://github.com/home-assistant
 - *lock all the doors*
 - *open the main door*
 
-### Lights
+### 灯光
 
 - *Change kitchen lights brightness to 50%*
 - *Set bed light to green*
 - *set bed light brightness to 50%*
 - *set living room brightness to 50%*
 - *set brightness to 50%*
-  - Uses area of voice satellite
+  - 使用语音卫星所在区域
 - *set kitchen lights to red*
 - *set lights to red*
-  - Uses area of voice satellite
+  - 使用语音卫星所在区域
 - *turn on the lights in the living room*
 
-### Fans
+### 风扇
 
 - *set kitchen fan speed to 50%*
 - *kitchen fans 50%*
 
-### Climate
+### 温控
 
 - *what is the temperature in the living room?*
 - *set bedroom temp to 21 degrees*
 - *set the fan mode to auto*
 - *set the bedroom fan mode to low*
 
-### Covers
+### 窗帘
 
 - *Close the garage door*
 - *Open kitchen window*
 - *Which curtains are closed*
 - *Set bedroom curtain to 50%*
 
-### Scenes and scripts
+### 场景和脚本
 
 - *Run stealth mode script*
 - *Activate dinner scene*
 - *Turn kitchen dinner scene on*
 
-### Media player
+### 媒体播放器
 
 - *next item on TV*
 - *next track*
@@ -85,11 +85,11 @@ Home Assistant comes with [built-in sentences](https://github.com/home-assistant
 - *skip track on the TV*
 - *skip to the next song on the TV*
 - *pause|resume*
-  - pauses or resumes music on voice satellite or in current area
+  - 暂停或恢复语音卫星或当前区域中的音乐
 - *pause|resume "area" music*
-  - pauses or resumes music in area
+  - 暂停或恢复某个区域中的音乐
 - *pause|resume "entity"*
-  - pauses or resumes music on media player
+  - 暂停或恢复媒体播放器上的音乐
 - *unpause TV*
 - *TV unpause*
 - *set TV volume to 90 percent*
@@ -100,229 +100,229 @@ Home Assistant comes with [built-in sentences](https://github.com/home-assistant
 - *volume up*
 - *turn up the volume in the living room*
 
-To play media by name, use a media player that can search for the type of media you want to play. [Music Assistant](/integrations/music_assistant/), [Sonos](/integrations/sonos/), and [Jellyfin](/integrations/jellyfin/) support media search for different types of media.
+要按名称播放媒体，请使用能够搜索你想要播放的媒体类型的媒体播放器。[Music Assistant](/integrations/music_assistant/)、[Sonos](/integrations/sonos/) 和 [Jellyfin](/integrations/jellyfin/) 支持不同类型媒体的搜索。
 
 - *play the track Bohemian Rhapsody*
 - *play the song Bohemian Rhapsody in the kitchen*
 
-### Vacuum
+### 吸尘器
 
 - *return rover to base*
 - *start rover*
 
-To send a vacuum to clean an area, the vacuum must support cleaning areas, and its areas must be mapped to Home Assistant areas. For the steps, refer to [Mapping your vacuum areas to Home Assistant areas](/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas).
+要让吸尘器前往某个区域清扫，吸尘器必须支持区域清扫功能，并且其区域必须已映射到 Home Assistant 区域。具体步骤请参阅[将吸尘器区域映射到 Home Assistant 区域](/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas)。
 
 - *clean the living room*
 - *vacuum in here*
-  - Uses area of voice satellite
+  - 使用语音卫星所在区域
 - *clean living room with rover*
 
-### Lawn mower
+### 割草机
 
 - *start mowing*
 - *start clippy*
-  - Starts the lawn mower named "Clippy"
+  - 启动名为 "Clippy" 的割草机
 - *dock the mower*
 - *stop mowing*
-  - Sends the lawn mower back to its dock
+  - 让割草机返回其充电座
 
-### Lists
+### 列表
 
 - *Add bread to my shopping list*
 - *check off bread from my shopping list*
 - *Add decorating christmas tree to my december chores list*
-  - needs a todo list name "december chores"
+  - 需要一个名为 "december chores" 的待办列表
 - *add clean out garage to weekend list*
-  - needs a todo list named "Weekend"
+  - 需要一个名为 "Weekend" 的待办列表
 - *complete clean out garage on my weekend list*
 - *delete clean out garage in my weekend list*
 
-## Weather
+## 天气
 
 - *what's the weather?*
 - *what's the weather like in London?*
-  - Needs a weather entity named "London"
+  - 需要一个名为 "London" 的天气实体
 
-## Date and time
+## 日期和时间
 
 - *what time is it?*
 - *what's the date?*
 
-## Broadcasting
+## 广播
 
 - *broadcast that dinner is ready*
-  - Plays the message on all other voice satellites that can play announcements. For example, [Home Assistant Voice Preview Edition](/voice-pe/) can. Analog phones that you connect through [Voice over IP](/integrations/voip/) don't get the message.
+  - 在所有其他可以播放公告的语音卫星上播放该消息。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 就可以。通过[网络电话（Voice over IP）](/integrations/voip/)连接的模拟电话则不会收到该消息。
 
-The built-in conversation agent always plays the message on all of these voice satellites. To play it in one area or on one floor only, use an AI {% term "conversation agent" %} that uses the [**Device control**](/integrations/llm/#sets-of-ai-tools) set of AI tools. Then you can say, for example:
+内置对话代理（conversation agent）总是在所有这些语音卫星上播放消息。要只在某个区域或某一层楼播放，请使用带有[**设备控制**](/integrations/llm/#sets-of-ai-tools) AI 工具集的 AI {% term "conversation agent" %}。然后你就可以说，例如：
 
 - *tell the kitchen that dinner is ready*
-  - Plays the message on the voice satellites in the area called Kitchen.
+  - 在名为 Kitchen 的区域中的语音卫星上播放该消息。
 - *broadcast on the upstairs floor that the movie starts*
-  - Plays the message on the voice satellites in all areas on the floor called Upstairs.
+  - 在名为 Upstairs 的楼层上所有区域的语音卫星上播放该消息。
 
-A voice satellite is in an area if the satellite or its device is assigned to that area. You don't need to expose the voice satellites to Assist. The voice satellite that you talk to doesn't play the message. For details, refer to the **Broadcast message** AI tool in [List of Device control AI tools](/integrations/llm/#list-of-device-control-ai-tools).
+如果语音卫星或其设备被分配到某个区域，则该语音卫星就位于该区域。你无需将语音卫星暴露给 Assist。你正在与之对话的语音卫星不会播放该消息。详情请参阅[设备控制 AI 工具列表](/integrations/llm/#list-of-device-control-ai-tools)中的 **Broadcast message** AI 工具。
 
-## Timers
+## 定时器
 
-Timers created with Assist are voice timers. They are separate from [Timer helper](/integrations/timer/) entities (`timer.*`). On supported voice satellites, such as [ESPHome](/integrations/esphome/) voice satellites including [Home Assistant Voice Preview Edition](/voice-pe/), voice timers are exposed through a [Timer list](/integrations/timer_list/) entity that you can view and control in dashboards, scripts, and automations.
+使用 Assist 创建的定时器是语音定时器。它们与[定时器辅助元素（Timer helper）](/integrations/timer/)实体（`timer.*`）是分开的。在受支持的语音卫星上，例如包括 [Home Assistant Voice Preview Edition](/voice-pe/) 在内的 [ESPHome](/integrations/esphome/) 语音卫星，语音定时器会通过一个[定时器列表（Timer list）](/integrations/timer_list/)实体暴露出来，你可以在仪表盘、脚本和自动化中查看和控制它。
 
-A voice timer belongs to the {% term "voice satellite" %} where you start it. The voice satellite must support timers. For example, [Home Assistant Voice Preview Edition](/voice-pe/) supports them. The Assist dialog in Home Assistant doesn't. If you start a timer where timers aren't supported, Assist responds that the device doesn't support timers.
+语音定时器属于你启动它的那个{% term "voice satellite" %}。该语音卫星必须支持定时器。例如，[Home Assistant Voice Preview Edition](/voice-pe/) 支持定时器，而 Home Assistant 中的 Assist 对话框则不支持。如果你在不支持定时器的设备上启动定时器，Assist 会回复该设备不支持定时器。
 
-### Starting
+### 启动
 
 - *set a timer for 5 minutes*
 - *5 minute timer*
 - *set a 20 minute timer for pizza*
 - *set a timer for 1 hour and 3 minutes*
-  - Break it up into hours, minutes, and seconds instead of using a technical term like *set a timer for 63 minutes*.
+  - 请将其拆分为小时、分钟和秒，而不是使用像 *set a timer for 63 minutes* 这样的技术性表达。
 
-### Cancelling
+### 取消
 
 - *cancel timer*
-  - If several timers are running, Assist first looks for a timer of the voice satellite that you talk to. Then it looks in the area of the voice satellite, and then on its floor. If it still finds more than one timer, name the timer, or cancel all timers.
+  - 如果有多个定时器正在运行，Assist 会先查找你正在对话的语音卫星上的定时器，然后查找该语音卫星所在区域的定时器，再查找其所在楼层的定时器。如果仍然找到多个定时器，请说出定时器的名称，或取消所有定时器。
 - *cancel 5 minute timer*
 - *cancel pizza timer*
 - *cancel kitchen timer*
-  - Must have been set by a voice satellite in the kitchen
+  - 必须是由厨房中的语音卫星设置的
 - *cancel all timers*
-  - Cancels the voice timers of all voice satellites
+  - 取消所有语音卫星的语音定时器
 - *cancel all kitchen timers*
 
-### Pausing and resuming
+### 暂停和恢复
 
 - *pause timer*
 - *resume timer*
 
-### Adding/Removing Time
+### 增加/减少时间
 
 - *add 5 minutes to pizza timer*
 - *add 5 minutes to kitchen timer*
 - *remove 1 minute from timer*
 - *remove 1 minute from 5 minute timer*
 
-### Status
+### 状态
 
 - *timer status*
 - *how much time is left on pizza timer?*
 - *how much time is left on kitchen timer?*
 - *how much time is left on 5 minute timer?*
 
-<p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>Timers running on an S3-Box-3B, with countdown text and a loading bar!</p>
+<p class='img'><lite-youtube videoid="v3mNdTsX4J0" videotitle="Voice timers with countdown text and loading bar"></lite-youtube>在 S3-Box-3B 上运行的定时器，带有倒计时文本和加载条！</p>
 
-To learn how to set this up, refer to the [ESP32-S3-Box-3B tutorial](/voice_control/s3_box_voice_assistant/).
+要了解如何进行此设置，请参阅 [ESP32-S3-Box-3B 教程](/voice_control/s3_box_voice_assistant/)。
 
-### Combining timers and device control to add a delay
+### 将定时器与设备控制结合以添加延迟
 
-Unlike regular voice timers, delayed commands can't be canceled, paused, or changed. They also work where voice timers aren't supported. For example, they work in the Assist dialog in Home Assistant.
+与普通语音定时器不同，延迟命令无法被取消、暂停或更改。它们也可以在不支持语音定时器的地方使用。例如，它们可以在 Home Assistant 的 Assist 对话框中使用。
 
 - *Turn off the lights in the living room in 5 minutes*
 - *Pause TV in 10 minutes*
 - *Open the blinds in 5 minutes*
 
-## Aborting
+## 中止
 
-- *Nevermind*: If you triggered the wake word by mistake and want to stop Home Assistant from listening
+- *Nevermind*：如果你误触发了唤醒词，想让 Home Assistant 停止监听
 
-## Troubleshooting
+## 故障排除
 
 {% details "Assist answers “Sorry, I couldn't understand that”" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-Assist answers "Sorry, I couldn't understand that".
+Assist 回复 "Sorry, I couldn't understand that"。
 
-#### Description
+#### 描述
 
-The **Home Assistant** {% term "conversation agent" %} only understands sentences that match one of its built-in sentences for your language, or one of your own sentences. A small change in the wording can stop a sentence from matching. The community adds new sentences all the time, and there are too many to list them all on this page.
+**Home Assistant** {% term "conversation agent" %} 只能理解与其内置的、适用于你的语言的句子之一相匹配的句子，或者你自己创建的句子。措辞上的细微变化就可能导致句子无法匹配。社区一直在添加新句子，数量太多，无法在本页全部列出。
 
-#### Resolution
+#### 解决方法
 
-To find a sentence that works in your language, follow these steps.
+要找到适用于你的语言的句子，请按照以下步骤操作。
 
-1. Test the sentence:
-   - Go to {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}.
-   - Select your language, enter the sentence, and select **Parse sentences**.
-   - If the result shows **No intent matched**, Assist doesn't understand this sentence. For more on the sentence parser, refer to [Testing a sentence without running it](/voice_control/troubleshooting/#testing-a-sentence-without-running-it).
-2. Look at the tested sentences for your language.
-   - On GitHub, open the [tests](https://github.com/OHF-Voice/intents/tree/main/tests) folder, and then the folder of your language. For example, `en` for English.
-   - Each folder in it is named after an {% term intent %}. For example, `HassTurnOn` turns things on, and `HassLightSet` changes the brightness or color of lights.
-   - Open a file in the folder of the intent. Each file tests one kind of sentence. For example, `area_domain.yaml` tests sentences with an area and a kind of entity, like *turn on the lights in the kitchen*.
-   - The area and entity names in the test files are only examples. Use the names from your home instead.
-3. To see all the sentences that Assist understands for an intent, open the same intent folder in the [sentences](https://github.com/OHF-Voice/intents/tree/main/sentences) folder of your language.
-   - For example, `HassTurnOn/area_domain.yaml` contains these sentences, among others:
+1. 测试该句子：
+   - 前往 {% my tools_assist title="**Settings** > **Tools** > **Assist**" %}。
+   - 选择你的语言，输入该句子，然后选择 **Parse sentences**。
+   - 如果结果显示 **No intent matched**，则 Assist 无法理解该句子。有关句子解析器的更多信息，请参阅[在不运行的情况下测试句子](/voice_control/troubleshooting/#testing-a-sentence-without-running-it)。
+2. 查看适用于你的语言的已测试句子。
+   - 在 GitHub 上，打开 [tests](https://github.com/OHF-Voice/intents/tree/main/tests) 文件夹，然后打开你的语言的文件夹。例如，英语为 `en`。
+   - 其中的每个文件夹都以一个{% term intent %}命名。例如，`HassTurnOn` 用于打开设备，`HassLightSet` 用于更改灯光的亮度或颜色。
+   - 打开该意图文件夹中的一个文件。每个文件测试一种句子。例如，`area_domain.yaml` 测试带有区域和某种实体类型的句子，如 *turn on the lights in the kitchen*。
+   - 测试文件中的区域和实体名称只是示例。请改用你家中实际的名称。
+3. 要查看 Assist 能为某个意图理解的所有句子，请在你语言的 [sentences](https://github.com/OHF-Voice/intents/tree/main/sentences) 文件夹中打开相同的意图文件夹。
+   - 例如，`HassTurnOn/area_domain.yaml` 中包含以下句子（还有其他句子）：
 
      ```yaml
      - "<turn> on [<all>] [<the>] {area} <light>"
      - "(light up|illuminate) [<the>] {area}"
      ```
 
-   - () mean alternative elements.
-   - [] mean optional elements.
-   - {} mean a list, like the names of your areas.
-   - &lt;&gt; mean an expansion rule. For these English examples, refer to the [English expansion rules](https://github.com/OHF-Voice/intents/tree/main/rules/en).
-   - The syntax is explained in detail in the [template sentence syntax documentation](https://contributors.home-assistant.io/translate/voice/template-syntax/).
-4. Rephrase your sentence to match one of these sentences, and test it again, as in step 1.
-   - Result: The sentence parser shows the intent and the entities that your sentence targets.
-5. If none of the built-in sentences fits, add your own sentence. For the steps, refer to [Create your own sentences](/voice_control/custom_sentences/).
+   - () 表示可选元素之一。
+   - [] 表示可选元素。
+   - {} 表示一个列表，例如你的区域名称。
+   - &lt;&gt; 表示扩展规则。有关这些英语示例，请参阅[英语扩展规则](https://github.com/OHF-Voice/intents/tree/main/rules/en)。
+   - 该语法在[模板句子语法文档](https://contributors.home-assistant.io/translate/voice/template-syntax/)中有详细说明。
+4. 改写你的句子以匹配其中某个句子，然后像步骤 1 中那样再次测试。
+   - 结果：句子解析器会显示你的句子所针对的意图和实体。
+5. 如果没有内置句子符合需求，请添加你自己的句子。具体步骤请参阅[创建你自己的句子](/voice_control/custom_sentences/)。
 
 {% enddetails %}
 
 {% details "Assist answers “Sorry, I am not aware of any device called …”" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-Assist answers "Sorry, I am not aware of any device called …", with the name that you used. For an area, it answers "Sorry, I am not aware of any area called …".
+Assist 回复 "Sorry, I am not aware of any device called …"，其中包含你使用的名称。对于区域，它会回复 "Sorry, I am not aware of any area called …"。
 
-#### Description
+#### 描述
 
-Assist understood the sentence, but no {% term entity %} or {% term area %} in Home Assistant has the name that you used.
+Assist 理解了该句子，但 Home Assistant 中没有名称与你所用名称相同的{% term entity %}或{% term area %}。
 
-#### Resolution
+#### 解决方法
 
-1. Use the name of the entity or area exactly as it's defined in Home Assistant.
-2. If you call it by another name, add that name as an alias. For the steps, refer to [Create aliases](/voice_control/aliases/).
-3. Say the sentence again.
-   - Result: Assist does what you asked.
+1. 请使用与 Home Assistant 中定义完全一致的实体或区域名称。
+2. 如果你习惯用其他名称称呼它，请将该名称添加为别名。具体步骤请参阅[创建别名](/voice_control/aliases/)。
+3. 再次说出该句子。
+   - 结果：Assist 会执行你的要求。
 
 {% enddetails %}
 
 {% details "Assist answers “Sorry, … is not exposed”" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-Assist answers "Sorry, … is not exposed", with the name of the entity.
+Assist 回复 "Sorry, … is not exposed"，其中包含实体的名称。
 
-#### Description
+#### 描述
 
-Assist found the {% term entity %}, but the entity isn't exposed to Assist. Assist can only control entities that you expose to it.
+Assist 找到了该{% term entity %}，但该实体未暴露给 Assist。Assist 只能控制你暴露给它的实体。
 
-#### Resolution
+#### 解决方法
 
-1. Expose the entity to Assist. For the steps, refer to [Exposing entities to voice assistants](/voice_control/voice_remote_expose_devices/).
-2. Say the sentence again.
-   - Result: Assist does what you asked.
+1. 将该实体暴露给 Assist。具体步骤请参阅[将实体暴露给语音助手](/voice_control/voice_remote_expose_devices/)。
+2. 再次说出该句子。
+   - 结果：Assist 会执行你的要求。
 
 {% enddetails %}
 
 {% details "Assist controls other entities instead of the one you named" %}
 
-<h3 class="no_toc">Symptom</h3>
+<h3 class="no_toc">症状</h3>
 
-You used the name of an entity, such as `Light` in "turn on the light", but Assist controlled the matching entities in the area of the voice satellite instead.
+你使用了某个实体的名称，例如 "turn on the light" 中的 `Light`，但 Assist 却控制了语音卫星所在区域中相匹配的实体。
 
-#### Description
+#### 描述
 
-The name of the entity also describes a kind of device, such as `Light` or `Fan`. If the entity isn't in the area or on the floor that your sentence points to, Assist controls the matching entities there instead. If you don't say an area or a floor, this is the area of the voice satellite. For details, refer to [When a name also describes a kind of device](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device).
+实体的名称同时也描述了一种设备类型，例如 `Light` 或 `Fan`。如果该实体不在你的句子所指向的区域或楼层中，Assist 会转而控制那里的相匹配实体。如果你没有说出区域或楼层，则默认为语音卫星所在的区域。详情请参阅[当名称同时描述一种设备类型时](/voice_control/aliases/#when-a-name-also-describes-a-kind-of-device)。
 
-#### Resolution
+#### 解决方法
 
-1. Say the area or the floor of the entity in your sentence. For example, "turn on the kitchen light".
-2. If you want to control the entity from anywhere, give it a name or an alias that doesn't describe a kind of device, such as `Desk lamp`. For the steps, refer to [Adding an alias of an entity](/voice_control/aliases/#adding-an-alias-of-an-entity).
-3. Say the sentence again.
-   - Result: Assist controls the entity.
+1. 在句子中说出实体所在的区域或楼层。例如，"turn on the kitchen light"。
+2. 如果你想从任何地方控制该实体，请给它起一个不描述设备类型的名称或别名，例如 `Desk lamp`。具体步骤请参阅[为实体添加别名](/voice_control/aliases/#adding-an-alias-of-an-entity)。
+3. 再次说出该句子。
+   - 结果：Assist 会控制该实体。
 
 {% enddetails %}
 
-## More sentences
+## 更多句子
 
-You can extend the [built-in sentences](https://github.com/home-assistant/intents/tree/main/sentences) or [add your own](/voice_control/custom_sentences) to trigger any action in Home Assistant.
+你可以扩展[内置句子](https://github.com/home-assistant/intents/tree/main/sentences)，或者[添加你自己的句子](/voice_control/custom_sentences)，以触发 Home Assistant 中的任何动作。

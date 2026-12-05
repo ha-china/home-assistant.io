@@ -1,31 +1,31 @@
 ---
-title: "Loops and conditions"
-description: "Make decisions and repeat work in your templates with if, for, and set."
+title: "循环与条件"
+description: "在模板中使用 if、for 和 set 进行判断并重复执行工作。"
 related:
   - docs: /template-functions/namespace/
-    title: "`namespace` function"
+    title: "`namespace` 函数"
   - docs: /template-functions/range/
-    title: "`range` function"
+    title: "`range` 函数"
   - docs: /template-functions/iif/
-    title: "`iif` function"
+    title: "`iif` 函数"
   - docs: /docs/templating/patterns/
-    title: Common template patterns
+    title: 常见模板模式
   - docs: /docs/templating/syntax/
-    title: Template syntax
+    title: 模板语法
 ---
 
-So far, the templates we've looked at have been straightforward: read a value, show it, maybe do a small calculation. But the moment your template needs to decide something ("is it cold outside?") or go through a list of things ("show me every light that is on"), you need a couple more tools.
+到目前为止，我们看到的模板都很简单直接：读取一个值、显示它，或者做一点小计算。但一旦你的模板需要做出判断（“外面冷吗？”）或者遍历一组东西（“显示所有打开的灯”），你就需要更多的工具。
 
-That is what this page is about. We will cover two ideas that work together to make templates much more useful:
+这就是本页要讲的内容。我们将介绍两个相互配合、能让模板功能强大得多的概念：
 
-- A **condition** is a question with a yes-or-no answer that decides what happens next. "Is the front door open?" "Is the temperature below zero?"
-- A **loop** is a way to do the same thing once for each item in a list. "For every light in the house, show its name and state."
+- **条件（condition）** 是一个只有“是”或“否”两种答案的问题，它决定接下来发生什么。“前门开着吗？”“温度低于零度吗？”
+- **循环（loop）** 是对列表中的每一项都执行一次相同操作的方法。“对于房子里的每一盏灯，显示它的名称和状态。”
 
-Both live inside `{% ... %}` markers, because they run logic without adding anything to the output by themselves. And both will feel familiar if you've ever written a shopping list ("if I'm out of milk, add it to the list") or followed a recipe ("for each onion, chop it finely").
+两者都位于 `{% ... %}` 标记之内，因为它们执行逻辑，但本身不会向输出添加任何内容。如果你曾经写过购物清单（“如果没有牛奶了，就把它加到清单里”）或者照着菜谱做菜（“对每个洋葱，切成细末”），这两种概念都会让你感到熟悉。
 
-## Conditions with if
+## 使用 if 的条件语句
 
-The `if` statement runs the text inside it only when its condition is true. When the condition is false, that text is skipped.
+`if` 语句只有在其条件为真时才会运行其中的文本。当条件为假时，这些文本会被跳过。
 
 {% example %}
 template: |
@@ -37,13 +37,13 @@ template: |
 output: "The sun is up."
 {% endexample %}
 
-Read that out loud: "If the sun is above the horizon, show 'The sun is up'. Otherwise, show 'The sun is down'." That is exactly what the template does.
+把它读出来：“如果太阳在地平线之上，显示 'The sun is up'。否则，显示 'The sun is down'。”这正是这个模板所做的事情。
 
-Every `if` must be closed with `{% endif %}`. The `{% else %}` part is optional but often useful.
+每个 `if` 都必须用 `{% endif %}` 关闭。`{% else %}` 部分是可选的，但通常很有用。
 
-### Multiple paths with elif
+### 使用 elif 实现多条路径
 
-When you have more than two outcomes, use `{% elif %}` ("else if") to chain conditions together. Home Assistant checks them in order and runs the first one that is true.
+当结果不止两种时，可以使用 `{% elif %}`（“else if”）把多个条件串联起来。Home Assistant 会按顺序检查它们，并运行第一个为真的分支。
 
 {% example %}
 template: |
@@ -60,11 +60,11 @@ template: |
 output: "Comfortable."
 {% endexample %}
 
-You can add as many `elif` branches as you need.
+你可以根据需要添加任意多个 `elif` 分支。
 
-### Inline if for one-liners
+### 用于单行代码的内联 if
 
-If you only need to pick between two values, you can write the `if` on one line. This is often handier inside `{{ ... }}` than writing a whole `if/else` block.
+如果你只需要在两个值之间做选择，可以把 `if` 写在一行上。在 `{{ ... }}` 内部，这通常比写一整个 `if/else` 块更方便。
 
 {% example %}
 template: |
@@ -73,11 +73,11 @@ template: |
 output: "It is warm."
 {% endexample %}
 
-Read it left to right: "warm, if the temperature is over 20, otherwise cool". Natural English.
+从左到右读：“warm，如果温度超过 20，否则 cool”。就像自然的英语一样。
 
-## Loops with for
+## 使用 for 的循环语句
 
-A `for` loop repeats whatever is inside it once for each item in a list. The word right after `for` is a name you pick; each time the loop runs, it holds the current item.
+`for` 循环会对列表中的每一项重复执行它里面的内容。紧跟在 `for` 后面的单词是你自己起的名字；每次循环运行时，它都保存着当前这一项。
 
 {% example %}
 template: |
@@ -90,13 +90,13 @@ output: |
   Bedroom: off
 {% endexample %}
 
-In plain English: "for each light in the list of lights, show its name and state". The name `light` is only a label; you could call it `x` or `item` or `thingy` and it would still work.
+用通俗的话说：“对于灯列表中的每一盏灯，显示它的名称和状态”。名称 `light` 只是一个标签；你可以把它叫做 `x`、`item` 或 `thingy`，它照样能工作。
 
-Every `for` must be closed with `{% endfor %}`.
+每个 `for` 都必须用 `{% endfor %}` 关闭。
 
-### Filtering with if inside a for
+### 在 for 中使用 if 进行过滤
 
-You can tell a `for` loop to skip items that don't match a condition by adding `if` at the end:
+你可以在 `for` 循环末尾加上 `if`，让它跳过不满足条件的项：
 
 {% example %}
 template: |
@@ -110,19 +110,19 @@ output: |
     - Hallway
 {% endexample %}
 
-That reads as: "for each light in the list of lights, where its state is 'on', show a bullet with the name". Items that don't match are skipped.
+这可以读作：“对于灯列表中的每一盏灯，如果它的状态是 'on'，就显示一个带名称的列表项”。不匹配的项会被跳过。
 
-### Knowing where you are: the loop variable
+### 了解当前进度：loop 变量
 
-Inside a loop, templates give you a special variable called `loop` that tells you where you are. These are the fields you'll use most:
+在循环内部，模板会提供一个名为 `loop` 的特殊变量，告诉你当前进行到哪里了。以下是你最常用到的字段：
 
-- `loop.first`: `True` on the first time through, `False` otherwise.
-- `loop.last`: `True` on the last time through.
-- `loop.index`: the current position, starting at 1.
-- `loop.index0`: the current position, starting at 0 (handy if you're used to programming).
-- `loop.length`: the total number of items.
+- `loop.first`：第一次循环时为 `True`，否则为 `False`。
+- `loop.last`：最后一次循环时为 `True`。
+- `loop.index`：当前位置，从 1 开始。
+- `loop.index0`：当前位置，从 0 开始（如果你有编程经验会很顺手）。
+- `loop.length`：列表项的总数。
 
-That last-item check is useful when you want to format a list neatly:
+当你想把列表格式化得整齐一些时，“最后一项”的判断就很有用：
 
 {% example %}
 template: |
@@ -135,11 +135,11 @@ output: |
   3. Zack
 {% endexample %}
 
-The comma is added for every item except the last one.
+逗号会加在除最后一项之外的每一项后面。
 
-## Variables with set
+## 使用 set 的变量
 
-Templates can get long, and typing the same thing twice makes them harder to read. `set` lets you give a value a name so you can reuse it.
+模板可能会变得很长，而把同样的内容写两遍会让它更难阅读。`set` 允许你给一个值起个名字，以便重复使用。
 
 {% example %}
 template: |
@@ -150,11 +150,11 @@ template: |
 output: "It is 22.5 °C outside."
 {% endexample %}
 
-Now `temp` and `unit` can be used anywhere in the template. If the name of the sensor changes, you only need to update it once.
+现在 `temp` 和 `unit` 可以在模板的任何地方使用。如果传感器的名称变了，你只需要更新一处。
 
-### A common gotcha: variables and loops
+### 一个常见的坑：变量与循环
 
-Here is something that catches everyone at least once. A variable changed inside a loop does not stick around after the loop ends.
+这里有一个几乎每个人都会至少踩一次的坑。在循环内部修改的变量，在循环结束后不会保留下来。
 
 {% example %}
 template: |
@@ -166,9 +166,9 @@ template: |
 output: "0"
 {% endexample %}
 
-You'd think `count` would end up at 3 (or however many lights are on), but it doesn't. The `set count = count + 1` inside the loop creates a brand new `count` each time, one that only exists inside that loop iteration. The outer `count` never changes.
+你可能以为 `count` 最后会是 3（或者有多少盏灯开着就是多少），但事实并非如此。循环内部的 `set count = count + 1` 每次都会创建一个全新的 `count`，它只存在于那一次循环迭代中。外层的 `count` 从未改变。
 
-The fix is to use a [`namespace`](/template-functions/namespace/). Think of a namespace as a small box that holds values. Changes to what's inside the box persist, because you're updating the box, not replacing it.
+解决办法是使用 [`namespace`](/template-functions/namespace/)。可以把命名空间想象成一个存放值的小盒子。对盒子内部内容的修改会保留下来，因为你更新的是盒子本身，而不是替换它。
 
 {% example %}
 template: |
@@ -180,14 +180,14 @@ template: |
 output: "3"
 {% endexample %}
 
-This looks weird the first time, but it becomes natural quickly. Whenever you need to count something or build up a result inside a loop, reach for [`namespace`](/template-functions/namespace/).
+第一次看到会觉得奇怪，但很快就会习惯。每当需要在循环内部计数或累积结果时，就使用 [`namespace`](/template-functions/namespace/)。
 
-## Breaking out of loops early
+## 提前跳出循环
 
-Sometimes you want a loop to stop before reaching the end of the list. Home Assistant has two extra statements for that:
+有时你希望循环在到达列表末尾之前就停止。Home Assistant 为此提供了两个额外的语句：
 
-- `{% break %}` stops the loop right away.
-- `{% continue %}` skips to the next item without finishing the current one.
+- `{% break %}` 立即停止循环。
+- `{% continue %}` 跳过当前项，直接处理下一项。
 
 {% example %}
 template: |
@@ -209,16 +209,16 @@ output: |
   Desk
 {% endexample %}
 
-This one skips lights that are off (with `continue`), and stops entirely once three have been shown (with `break`).
+这个例子会跳过关闭的灯（使用 `continue`），并在显示三盏之后完全停止（使用 `break`）。
 
-## The do statement
+## do 语句
 
-You may see `{% do %}` mentioned in Jinja documentation elsewhere. It runs an expression without printing anything, which in plain Jinja is useful for things like `{% do items.append(value) %}` to mutate a list.
+你可能会在其他 Jinja 文档中看到 `{% do %}`。它运行一个表达式但不输出任何内容，在原生 Jinja 中，它常用于像 `{% do items.append(value) %}` 这样修改列表的操作。
 
-Home Assistant's template environment is sandboxed. Mutation methods like `.append()`, `.pop()`, and `.update()` are blocked for safety, so `{% do %}` is rarely needed in Home Assistant templates. To build up a list or counter across loop iterations, use a [`namespace`](/template-functions/namespace/) with `{% set %}` instead.
+Home Assistant 的模板环境是沙箱化的。出于安全考虑，像 `.append()`、`.pop()` 和 `.update()` 这类修改（mutation）方法是被禁止的，因此在 Home Assistant 模板中很少需要用到 `{% do %}`。要在循环迭代之间累积列表或计数器，请改用带 `{% set %}` 的 [`namespace`](/template-functions/namespace/)。
 
-## Next steps
+## 下一步
 
-- For the full list of filters and tests you can use inside `if` conditions, see the [template functions reference](/template-functions/).
-- Common counting and aggregation patterns live on the [Common template patterns](/docs/templating/patterns/) page.
-- When using these statements inside YAML, keep the [Templates in YAML](/docs/templating/yaml/) page handy for quoting rules.
+- 有关可在 `if` 条件中使用的过滤器和测试的完整列表，请参阅[模板函数参考](/template-functions/)。
+- 常见的计数和聚合模式请查看[常见模板模式](/docs/templating/patterns/)页面。
+- 在 YAML 中使用这些语句时，请随时参考 [YAML 中的模板](/docs/templating/yaml/)页面以了解引号规则。

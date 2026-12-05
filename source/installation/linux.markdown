@@ -1,44 +1,44 @@
 ---
 title: "Linux"
-description: "Run Home Assistant on your Linux computer, in a virtual machine or as a container."
+description: "在您的 Linux 计算机上、虚拟机中或以容器方式运行 Home Assistant。"
 installation_type: linux
 ---
 {% comment %}
 The tabs for each hypervisor come from source/_includes/installation/vm/, and the Container section from source/_includes/installation/container.md.
 {% endcomment %}
 
-This page describes two ways to run Home Assistant on a computer that runs Linux:
+本页面介绍了在运行 Linux 的计算机上运行 Home Assistant 的两种方式：
 
-- [Home Assistant Operating System in a virtual machine](#install-home-assistant-operating-system): Your computer keeps running Linux, and the {% term "Home Assistant Operating System" %} runs in a virtual machine next to it.
-- [Home Assistant Container](#install-home-assistant-container): With {% term "Home Assistant Container" %}, Home Assistant runs in a container on your Linux system. For example, you can use Docker. The Container installation type doesn't support {% term apps %}.
+- [虚拟机中的 Home Assistant Operating System](#install-home-assistant-operating-system)：您的计算机继续运行 Linux，而 {% term "Home Assistant Operating System" %} 在其旁边的虚拟机中运行。
+- [Home Assistant Container](#install-home-assistant-container)：使用 {% term "Home Assistant Container" %}，Home Assistant 在您 Linux 系统上的容器中运行。例如，您可以使用 Docker。Container 安装类型不支持 {% term apps %}（应用）。
 
-If you want to use the computer only for Home Assistant, install the Home Assistant Operating System directly on it instead. For the steps, refer to [Generic x86-64](/installation/generic-x86-64/).
+如果您想将这台计算机专用于 Home Assistant，请改为直接在其上安装 Home Assistant Operating System。具体步骤请参阅 [Generic x86-64](/installation/generic-x86-64/)。
 
-## Install Home Assistant Operating System
+## 安装 Home Assistant Operating System
 
 {% assign release_url = "https://github.com/home-assistant/operating-system/releases/download" %}
 
-Prerequisites:
+前提条件：
 
-- A hypervisor on your Linux computer. For example, VirtualBox or KVM.
+- 在您的 Linux 计算机上安装一个虚拟机管理程序（hypervisor）。例如 VirtualBox 或 KVM。
 
-### Download the appropriate image
+### 下载合适的镜像
 
 - [VirtualBox][vdi] (.vdi)
 - [KVM][qcow2] (.qcow2)
 
-After downloading the image, extract it if necessary. For example, if it comes in a ZIP file, unzip it.
+下载镜像后，如有必要请将其解压。例如，如果它是 ZIP 文件，请将其解压。
 
-### Create and configure the virtual machine
+### 创建并配置虚拟机
 
-When creating the virtual machine, assign memory and CPU resources based on your expected workload. You can increase these resources later if your workload grows.
+创建虚拟机时，请根据预期的工作负载分配内存和 CPU 资源。如果工作负载增加，您可以稍后增加这些资源。
 
-The virtual machine needs at least the following resources:
+虚拟机至少需要以下资源：
 
-- Memory: 2 GB of RAM
-- Processors: 2 vCPUs
+- 内存：2 GB RAM
+- 处理器：2 个 vCPU
 
-To create the virtual machine, follow the instructions for the hypervisor you use:
+要创建虚拟机，请按照您所使用的虚拟机管理程序的说明操作：
 
 {% tabbed_block %}
 
@@ -48,17 +48,17 @@ To create the virtual machine, follow the instructions for the hypervisor you us
 
 {% endtabbed_block %}
 
-### Start up your virtual machine
+### 启动您的虚拟机
 
-1. Start the virtual machine.
-   - Result: The Home Assistant Operating System starts. This can take a few minutes.
-2. In the browser of your computer, go to <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>.
+1. 启动虚拟机。
+   - 结果：Home Assistant Operating System 启动。这可能需要几分钟时间。
+2. 在您计算机的浏览器中，访问 <a href="http://homeassistant.local" target="_blank">homeassistant.local</a>。
 
 {% note %}
-If you have a stricter network configuration, you might need to access Home Assistant at <a href="http://homeassistant" target="_blank">homeassistant</a> or `http://X.X.X.X` (replace X.X.X.X with your virtual machine's IP address).
+如果您的网络配置较为严格，您可能需要通过 <a href="http://homeassistant" target="_blank">homeassistant</a> 或 `http://X.X.X.X`（将 X.X.X.X 替换为您虚拟机的 IP 地址）来访问 Home Assistant。
 {% endnote %}
 
-With the Home Assistant Operating System installed and accessible, you can continue with onboarding.
+在 Home Assistant Operating System 安装完成并可访问后，您可以继续进行入门引导（onboarding）。
 
 {% include getting-started/next_step.html step="Onboarding" link="/getting-started/onboarding/" %}
 
@@ -67,21 +67,21 @@ With the Home Assistant Operating System installed and accessible, you can conti
 
 {% include installation/container.md %}
 
-## Troubleshooting
+## 故障排除
 
 {% details "Home Assistant doesn't open on other devices" %}
 
-### Symptom: Home Assistant doesn't open on other devices
+### 症状：Home Assistant 无法在其他设备上打开
 
-You use {% term "Home Assistant Container" %}. Home Assistant opens on the Linux computer itself, but not in the browser of another device on your network.
+您使用的是 {% term "Home Assistant Container" %}。Home Assistant 可以在 Linux 计算机本身上打开，但无法在网络中其他设备的浏览器中打开。
 
-#### Description
+#### 描述
 
-Many Linux distributions block incoming connections with a firewall. Other devices then can't reach Home Assistant on port 8123.
+许多 Linux 发行版会通过防火墙阻止传入连接。这样其他设备就无法通过 8123 端口访问 Home Assistant。
 
-#### Resolution
+#### 解决方法
 
-In the firewall of your Linux computer, allow incoming TCP connections on port 8123. How to do this depends on your Linux distribution and firewall. For example, with UFW on Ubuntu or Debian, enter the following command:
+在您 Linux 计算机的防火墙中，允许 8123 端口上的传入 TCP 连接。具体操作方法取决于您的 Linux 发行版和防火墙。例如，在 Ubuntu 或 Debian 上使用 UFW 时，请输入以下命令：
 
 ```bash
 sudo ufw allow 8123/tcp

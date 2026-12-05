@@ -1,102 +1,102 @@
 ---
-title: "Radio frequency"
+title: "射频"
 connectivity: rf
-description: "Radio frequency control uses radio signals to send commands to devices such as remote outlets and garage doors. These signals can pass through walls."
+description: "射频控制使用无线电信号向设备（如遥控插座和车库门）发送命令。这些信号可以穿墙。"
 related:
   - docs: /integrations/radio_frequency/
-    title: Radio Frequency integration
+    title: 射频集成
   - url: https://esphome.io/projects/?type=irrf
-    title: ESPHome radio frequency proxy projects
+    title: ESPHome 射频代理项目
 ---
 
-Radio frequency (RF) control uses radio signals, on a frequency such as 433&nbsp;MHz, to send commands to a device. Many remote outlets, garage doors, and string lights come with an RF remote control. Unlike infrared, RF signals can pass through walls.
+射频（RF）控制使用无线电信号（例如 433&nbsp;MHz 频率）向设备发送命令。许多遥控插座、车库门和彩灯串都配有射频遥控器。与红外线不同，射频信号可以穿墙。
 
-You can control radio frequency-controlled devices, such as a remote outlet, garage door, or string lights, from Home Assistant without touching the handheld remote control. Home Assistant can also receive signals from a handheld <abbr title="Radio frequency">RF</abbr> remote. Home Assistant does this through a [radio frequency remote adapter](#radio-frequency-remote-adapters). To learn how the integrations work together, refer to the [Radio Frequency](/integrations/radio_frequency/) {% term integration %}.
+您可以在 Home Assistant 中控制射频控制的设备（如遥控插座、车库门或彩灯串），而无需触碰手持遥控器。Home Assistant 还可以接收手持射频（RF）遥控器发出的信号。Home Assistant 通过[射频遥控适配器](#radio-frequency-remote-adapters)实现这一点。要了解这些集成如何协同工作，请参阅[射频](/integrations/radio_frequency/){% term integration %}（integration）文档。
 
-This page explains which remote adapters you can use, how to set up radio frequency control, and where to place your remote adapters.
+本页介绍您可以使用哪些遥控适配器、如何设置射频控制，以及遥控适配器的放置位置。
 
-## Radio frequency remote adapters
+## 射频遥控适配器
 
-A radio frequency remote adapter is a small device that sends and receives RF signals on behalf of Home Assistant. It connects to Home Assistant over Wi-Fi, Ethernet, or other technology. A radio frequency remote adapter is also known as a radio frequency proxy.
+射频遥控适配器是一种小型设备，代表 Home Assistant 发送和接收射频信号。它通过 Wi-Fi、以太网或其他技术连接到 Home Assistant。射频遥控适配器也称为射频代理（radio frequency proxy）。
 
-- For some devices, there is a ready-made radio frequency proxy project that you can install from your browser. To see what is available, refer to the [ESPHome radio frequency proxy projects](https://esphome.io/projects/?type=irrf).
-- The [Broadlink](/integrations/broadlink/#radio-frequency) integration also provides radio frequency remote adapters, for 433&nbsp;MHz and 315&nbsp;MHz.
+- 对于某些设备，有现成的射频代理项目，可以直接从浏览器安装。要查看可用项目，请参阅 [ESPHome 射频代理项目](https://esphome.io/projects/?type=irrf)。
+- [Broadlink](/integrations/broadlink/#radio-frequency) 集成也提供射频遥控适配器，支持 433&nbsp;MHz 和 315&nbsp;MHz。
 
-Make sure the remote adapter supports the frequency and modulation that your device uses, such as 433.92&nbsp;MHz <abbr title="On-Off Keying">OOK</abbr>.
+请确保遥控适配器支持您的设备所使用的频率和调制方式，例如 433.92&nbsp;MHz 的 OOK（On-Off Keying，开关键控）。
 
-## Setting up radio frequency control in Home Assistant
+## 在 Home Assistant 中设置射频控制
 
-You can set up a radio frequency remote adapter (proxy) to control devices directly from Home Assistant.
+您可以设置射频遥控适配器（代理），直接从 Home Assistant 控制设备。
 
-Prerequisites:
+前提条件：
 
-- Administrator rights in Home Assistant.
-- A radio frequency-controlled device, such as a remote outlet, garage door, or string lights.
-- A radio frequency remote adapter that supports the frequency and modulation that your device uses. For devices to choose from, refer to [Radio frequency remote adapters](#radio-frequency-remote-adapters).
+- Home Assistant 的管理员权限。
+- 一个射频控制的设备，例如遥控插座、车库门或彩灯串。
+- 一个支持您的设备所使用频率和调制方式的射频遥控适配器。可选设备请参阅[射频遥控适配器](#radio-frequency-remote-adapters)。
 
-1. Place the radio frequency remote adapter within range of the radio frequency-controlled device. For more details, refer to [About device placement and coverage](#about-device-placement-and-coverage).
-2. In Home Assistant, add the integration for your radio frequency remote adapter. Home Assistant creates a separate radio frequency {% term entity %} for each transmitter and receiver it provides.
-   - To add the integration, follow the steps in the integration documentation.
-3. Add the integration for your radio frequency-controlled device, such as [Honeywell String Lights](/integrations/honeywell_string_lights/). To find all of them, browse the [Radio frequency-controlled category](/integrations/#radio-frequency-controlled).
-   - To add the integration, follow the steps in the integration documentation.
-   - During integration setup, when you are asked which radio frequency transmitter to use, select the transmitter from your radio frequency remote adapter.
-4. If some radio frequency-controlled devices are out of range or respond unreliably, place additional radio frequency remote adapters closer to them.
-   - During setup of the radio frequency-controlled device, select the remote adapter that is within range and provides the most reliable signal.
+1. 将射频遥控适配器放置在射频控制设备的信号范围内。更多详情，请参阅[关于设备放置与覆盖范围](#about-device-placement-and-coverage)。
+2. 在 Home Assistant 中，为您的射频遥控适配器添加集成。Home Assistant 会为其提供的每个发射器和接收器创建一个单独的射频{% term entity %}（实体）。
+   - 要添加集成，请按照该集成的文档中的步骤操作。
+3. 为您的射频控制设备添加集成，例如 [Honeywell String Lights](/integrations/honeywell_string_lights/)。要查找所有此类设备，请浏览[射频控制类别](/integrations/#radio-frequency-controlled)。
+   - 要添加集成，请按照该集成的文档中的步骤操作。
+   - 在集成设置过程中，当询问您使用哪个射频发射器时，请选择您的射频遥控适配器上的发射器。
+4. 如果某些射频控制设备超出信号范围或响应不可靠，请将额外的射频遥控适配器放置在离它们更近的位置。
+   - 在设置射频控制设备时，请选择在信号范围内且信号最可靠的遥控适配器。
 
-## About device placement and coverage
+## 关于设备放置与覆盖范围
 
-Radio frequency is a radio-based technology. Unlike infrared, <abbr title="Radio frequency">RF</abbr> signals can pass through walls, furniture, and other objects, so a single remote adapter can often reach devices in more than one room. Range and reliability still depend on where you place the adapter.
+射频是一种基于无线电的技术。与红外线不同，射频（RF）信号可以穿过墙壁、家具和其他物体，因此单个遥控适配器通常可以覆盖多个房间中的设备。但信号范围和可靠性仍取决于适配器的放置位置。
 
-For the best results, keep the following in mind:
+为获得最佳效果，请注意以下几点：
 
-- Place the radio frequency remote adapter within the range supported by your adapter's transmitter strength and the device's receiver sensitivity.
-- Keep some distance between the adapter and large metal objects, which can block or reflect RF signals.
-- If your adapter has an antenna, position it for the best coverage. Its orientation can affect range and signal strength.
-- Avoid placing the adapter near sources of radio interference, such as other devices on the same frequency (for example, 433.92&nbsp;MHz), Wi-Fi routers, or USB 3.0 hardware. To see how much USB 3.0 hardware can affect nearby radio devices, refer to [Connectivity issues due to interference](https://support.nabucasa.com/hc/en-us/articles/26124431414557-Connectivity-issues-due-to-interference).
+- 将射频遥控适配器放置在其发射器强度和设备接收器灵敏度所支持的范围内。
+- 让适配器与大型金属物体保持一定距离，金属会阻挡或反射射频信号。
+- 如果您的适配器带有天线，请调整其位置以获得最佳覆盖效果。天线的朝向会影响信号范围和强度。
+- 避免将适配器放置在无线电干扰源附近，例如同频率的其他设备（如 433.92&nbsp;MHz）、Wi-Fi 路由器或 USB 3.0 硬件。要了解 USB 3.0 硬件对附近无线电设备的影响程度，请参阅[干扰导致的连接问题](https://support.nabucasa.com/hc/en-us/articles/26124431414557-Connectivity-issues-due-to-interference)。
 
-If some devices are out of range or respond unreliably, add another radio frequency remote adapter closer to them. During setup of each radio frequency-controlled device, select the remote adapter that is within range and provides the most reliable signal.
+如果某些设备超出信号范围或响应不可靠，请在其附近添加另一个射频遥控适配器。在设置每个射频控制设备时，请选择在信号范围内且信号最可靠的遥控适配器。
 
-## Viewing your radio frequency remote adapters
+## 查看您的射频遥控适配器
 
-You can see all your radio frequency remote adapters in one place from the **Radio frequency** configuration panel.
+您可以在**射频**配置面板中集中查看所有射频遥控适配器。
 
-1. Go to {% my config_radiofrequency title="**Settings** > **Connectivity** > **Radio frequency**" %}.
-   - At the top, a status summary shows how many of your radio frequency remote adapters are currently online.
-2. Select **Devices** to open the list of radio frequency remote adapters. For each one, you can see:
-   - The name of the adapter.
-   - When it was last used.
-3. To view more details, select a radio frequency remote adapter to open its device page.
+1. 前往 {% my config_radiofrequency title="**Settings** > **Connectivity** > **Radio frequency**" %}。
+   - 顶部会显示状态摘要，显示当前有多少射频遥控适配器在线。
+2. 选择**设备**以打开射频遥控适配器列表。对于每个适配器，您可以看到：
+   - 适配器的名称。
+   - 上次使用时间。
+3. 要查看更多详情，请选择一个射频遥控适配器以打开其设备页面。
 
-## Radio frequency terminology
+## 射频术语
 
-This section explains the key terms that the Home Assistant documentation uses to describe radio frequency control.
+本节介绍 Home Assistant 文档中用于描述射频控制的关键术语。
 
-### Radio frequency remote adapter (proxy)
+### 射频遥控适配器（代理）
 
-A device that relays <abbr title="Radio frequency">RF</abbr> commands on behalf of Home Assistant. A radio frequency remote adapter is also known as a radio frequency proxy.
+一种代表 Home Assistant 中继射频（RF）命令的设备。射频遥控适配器也称为射频代理（radio frequency proxy）。
 
-It has the following characteristics:
+它具有以下特点：
 
-- The radio frequency remote adapter is the hardware device.
-- The radio frequency remote adapter contains one or more transmitters, and sometimes a receiver.
-- Each transmitter and receiver is shown as a separate {% term entity %} in Home Assistant.
+- 射频遥控适配器是硬件设备。
+- 射频遥控适配器包含一个或多个发射器，有时还包含一个接收器。
+- 每个发射器和接收器在 Home Assistant 中都显示为单独的{% term entity %}（实体）。
 
-To choose one, refer to [Radio frequency remote adapters](#radio-frequency-remote-adapters).
+要选择适配器，请参阅[射频遥控适配器](#radio-frequency-remote-adapters)。
 
-#### Radio frequency transmitter
+#### 射频发射器
 
-The component of your remote adapter that sends out RF signals. This is the same kind of signal a physical remote sends. A transmitter is what actually controls a device. In Home Assistant, each transmitter appears as a radio frequency {% term entity %} that other integrations can use.
+遥控适配器中发送射频信号的组件。它与物理遥控器发送的信号类型相同。发射器才是真正控制设备的组件。在 Home Assistant 中，每个发射器都显示为一个射频{% term entity %}（实体），供其他集成使用。
 
-#### Radio frequency receiver
+#### 射频接收器
 
-The component of your remote adapter that receives RF signals from a device like a handheld remote. Home Assistant updates the entity's {% term state %} each time the receiver picks up a signal, and integrations for radio frequency-controlled devices can use those signals. In Home Assistant, each receiver appears as a radio frequency {% term entity %}.
+遥控适配器中接收来自手持遥控器等设备的射频信号的组件。每当接收器接收到信号时，Home Assistant 都会更新该实体的{% term state %}（状态），射频控制设备的集成可以使用这些信号。在 Home Assistant 中，每个接收器都显示为一个射频{% term entity %}（实体）。
 
-The receiver entity's state shows only when it last received a signal. It doesn't show which signal it was, such as which remote button was pressed. To act on specific buttons, you need an integration that uses the receiver.
+接收器实体只显示上次接收到信号的时间。它不会显示接收到的是哪个信号，例如按下了遥控器的哪个按钮。要对特定按钮做出响应，您需要使用该接收器的集成。
 
-### Radio frequency-controlled device
+### 射频控制设备
 
-The appliance you want to control, such as a remote outlet, garage door, or string lights. It listens for RF signals but does not connect to your network. Integrations for these devices are listed in the [Radio frequency-controlled category](/integrations/#radio-frequency-controlled).
+您想要控制的电器，例如遥控插座、车库门或彩灯串。它监听射频信号，但不连接到您的网络。这些设备的集成列在[射频控制类别](/integrations/#radio-frequency-controlled)中。
 
-### Radio frequency entity
+### 射频实体
 
-The Home Assistant representation of a single transmitter or receiver. This is what you select when configuring an integration for a radio frequency-controlled device.
+单个发射器或接收器在 Home Assistant 中的表示。在为射频控制设备配置集成时，您选择的就是它。

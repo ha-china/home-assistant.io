@@ -1,12 +1,12 @@
 <section class="sharing aside-module grid__item one-whole lap-one-half">
-  <h2 class="h1 title epsilon">{% icon "mdi:ios-share" %} Share this post</h2>
+  <h2 class="h1 title epsilon">{% icon "mdi:ios-share" %} 分享这篇文章</h2>
   <ul class="divided">
   {% if site.twitter_tweet_button %}
     <li>
       <a
         target="_blank"
         href="https://twitter.com/intent/tweet?url={{ page.url | canonical_url | url_encode }}&text={{ page.title | append: ' via @home_assistant' | url_encode }}"
-      >Tweet</a>
+      >推文</a>
     </li>
   {% endif %}
   {% if site.facebook_like %}
@@ -14,7 +14,7 @@
       <a
         target="_blank"
         href="https://www.facebook.com/sharer.php?u={{ page.url | canonical_url | url_encode }}"
-      >Share on Facebook</a>
+      >分享到 Facebook</a>
     </li>
   {% endif %}
   </ul>

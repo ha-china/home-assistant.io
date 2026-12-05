@@ -1,20 +1,20 @@
 ---
 type: card
-title: "Horizontal stack card"
-sidebar_label: Horizontal stack
-description: "The horizontal stack card allows you to stack together multiple cards, so they always sit next to each other in the space of one column."
+title: "水平堆叠卡片"
+sidebar_label: 水平堆叠
+description: "水平堆叠卡片允许您将多张卡片堆叠在一起，使它们始终在一列的空间中并排显示。"
 related:
   - docs: /dashboards/cards/
-    title: Dashboard cards
+    title: 仪表盘卡片
 ---
 
-The horizontal stack card allows you to stack together multiple cards, so they always sit next to each other in the space of one column.
+水平堆叠卡片允许您将多张卡片堆叠在一起，使它们始终在一列的空间中并排显示。
 
 {% include dashboard/edit_dashboard.md %}
 
-## YAML configuration
+## YAML 配置
 
-The following YAML options are available when you use YAML mode or just prefer to use YAML in the code editor in the UI.
+当您使用 YAML 模式，或者只是更喜欢在用户界面的代码编辑器中使用 YAML 时，可以使用以下 YAML 选项。
 
 {% configuration %}
 type:
@@ -23,15 +23,15 @@ type:
   type: string
 title:
   required: false
-  description: Title of stack.
+  description: 堆叠的标题。
   type: string
 cards:
   required: true
-  description: List of cards.
+  description: 卡片列表。
   type: list
 {% endconfiguration %}
 
-### Example
+### 示例
 
 ```yaml
 type: horizontal-stack
@@ -46,6 +46,6 @@ cards:
 ```
 
 <p class='img'>
-  <img src='/images/dashboards/horizontal_stack.png' alt='Two picture cards in a horizontal stack card'>
-  Two picture cards in a horizontal stack card.
+  <img src='/images/dashboards/horizontal_stack.png' alt='水平堆叠卡片中的两张图片卡片'>
+  水平堆叠卡片中的两张图片卡片。
 </p>

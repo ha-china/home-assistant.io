@@ -1,30 +1,30 @@
 ---
-title: "Run in parallel"
+title: "并行运行"
 building_block: parallel
 category: running_together
-description: "Start several actions at the same time."
+description: "同时启动多个动作。"
 related_building_blocks:
   - sequence
 ---
 
-The **Run in parallel** building block starts several actions at the same time, instead of one after the other. Use it when the actions don't depend on each other and the order doesn't matter, for example, to send several notifications at once.
+**并行运行**构建块会同时启动多个动作，而不是一个接一个地运行。当这些动作彼此不依赖且顺序无关紧要时可以使用它，例如同时发送多条通知。
 
-## Using this building block from the user interface
+## 在用户界面中使用此构建块
 
-1. Go to {% my automations title="**Settings** > **Automations & scenes**" %} and select an automation. To edit a script, go to the **Scripts** tab and select the script.
-2. In the **Then do** section of an automation, or the **Sequence** section of a script, select **Add action**.
-3. Select **Blocks**, then select **Run in parallel**.
-4. Inside the building block, select **Add action**, and add the actions to start at the same time.
-   - To run some of them in order, add a [**Run in sequence**](/building-blocks/sequence/) building block, and add those actions to it.
-5. Select **Save**.
+1. 前往 {% my automations title="**设置** > **自动化与场景**" %} 并选择一个自动化。要编辑脚本，请前往 **脚本** 标签页并选择该脚本。
+2. 在自动化的 **然后执行** 部分，或脚本的 **序列** 部分，选择 **添加动作**。
+3. 选择 **构建块**，然后选择 **并行运行**。
+4. 在构建块内部，选择 **添加动作**，并添加要同时启动的动作。
+   - 要按顺序运行其中一些动作，请添加一个 [**顺序运行**](/building-blocks/sequence/) 构建块，并将这些动作添加到其中。
+5. 选择 **保存**。
 
-### Options in the UI
+### 用户界面中的选项
 
-This building block has no options. You add the actions inside it.
+此构建块没有选项。您可以在其中添加动作。
 
-## Using this building block in YAML
+## 在 YAML 中使用此构建块
 
-In YAML, use `parallel` with a list of actions. This example sends two messages at the same time:
+在 YAML 中，使用 `parallel` 加上一个动作列表。此示例同时发送两条消息：
 
 {% example %}
 automation: |
@@ -46,7 +46,7 @@ automation: |
             message: "These messages are sent at the same time!"
 {% endexample %}
 
-### Options in YAML
+### YAML 中的选项
 
 {% options_yaml %}
 parallel:
@@ -55,18 +55,18 @@ parallel:
   type: list
 {% endoptions_yaml %}
 
-## Good to know
+## 了解更多
 
-- Most automations and scripts work well with actions that run one after the other. Use **Run in parallel** only when the actions don't depend on each other.
-- The actions start at the same time, but they don't always finish in the same order.
-- If one action fails, the other actions keep running until they are finished or fail too.
-- Variables that one action creates or changes can conflict with variables of another action. Give them different names.
+- 大多数自动化和脚本使用一个接一个运行的动作即可正常工作。仅当动作彼此不依赖时才使用 **并行运行**。
+- 动作会同时启动，但不一定按相同的顺序完成。
+- 如果某个动作失败，其他动作会继续运行，直到完成或也失败为止。
+- 某个动作创建或更改变量时，可能会与其他动作的变量冲突。请为它们使用不同的名称。
 
-## Examples
+## 示例
 
-### Script: Wait for motion in one group, and send a message right away in another
+### 脚本：等待一个组中的移动检测，同时在另一个组中立即发送消息
 
-This script runs a sequence and an action at the same time. The first is a group that waits for motion and then sends a message. The second sends a message right away, without waiting for the first group.
+此脚本同时运行一个序列和一个动作。第一个是一个等待移动检测然后发送消息的组。第二个立即发送消息，无需等待第一个组。
 
 {% details "YAML example" %}
 
